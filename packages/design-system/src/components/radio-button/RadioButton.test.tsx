@@ -376,6 +376,61 @@ describe('RadioButton', () => {
     await user.click(radio);
     expect(radio).not.toBeChecked();
   });
+  it('automatically associates the shorthand description without adding it to the name', () => {
+    render(
+      <RadioButton.Group aria-label="Shipping">
+        <RadioButton value="standard" label="Standard" description="3–5 business days" />
+      </RadioButton.Group>,
+    );
+
+    const radio = screen.getByRole('radio', { name: 'Standard' });
+    const description = screen.getByText('3–5 business days');
+    expect(radio).toHaveAccessibleDescription('3–5 business days');
+    expect(radio).toHaveAttribute('aria-describedby', description.id);
+    expect(description.closest('label')).toBeNull();
+  });
+
+  it('preserves caller description references alongside the shorthand description', () => {
+    render(
+      <>
+        <p id="shipping-help">Choose your delivery speed.</p>
+        <RadioButton.Group aria-label="Shipping">
+          <RadioButton
+            id="standard"
+            value="standard"
+            label="Standard"
+            description="3–5 business days"
+            aria-describedby="shipping-help"
+          />
+        </RadioButton.Group>
+      </>,
+    );
+
+    const radio = screen.getByRole('radio', { name: 'Standard' });
+    expect(radio).toHaveAttribute('aria-describedby', 'shipping-help standard-description');
+    expect(radio).toHaveAccessibleDescription('Choose your delivery speed. 3–5 business days');
+  });
+
+  it.each([false, true])(
+    'preserves shorthand description click behavior with disabled=%s',
+    async (disabled) => {
+      const user = userEvent.setup({ pointerEventsCheck: 0 });
+      render(
+        <RadioButton.Group aria-label="Shipping">
+          <RadioButton
+            value="standard"
+            label="Standard"
+            description="3–5 business days"
+            disabled={disabled}
+          />
+        </RadioButton.Group>,
+      );
+
+      const radio = screen.getByRole('radio', { name: 'Standard' });
+      await user.click(screen.getByText('3–5 business days'));
+      expect(radio).toHaveAttribute('aria-checked', String(!disabled));
+    },
+  );
 });
 
 describe('RadioButtonGroup', () => {

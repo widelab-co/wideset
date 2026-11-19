@@ -40,7 +40,7 @@ type RadioButtonPropsBase = Omit<
 type RadioButtonPropsWithLabel = RadioButtonPropsBase & {
   /** Shorthand label rendered next to the radio. Mutually exclusive with `children`. */
   label: string;
-  /** Supplementary text shown below the shorthand label. Requires `label`. */
+  /** Supplementary text below the shorthand label, automatically linked with `aria-describedby`. Requires `label`. */
   description?: string;
   children?: never;
 };

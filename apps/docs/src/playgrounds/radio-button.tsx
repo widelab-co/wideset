@@ -18,7 +18,7 @@ export default playground({
   hide: ['required'],
   content: [{ key: 'description', label: 'Description', type: 'switch', default: true }],
   render: (v, { props }) => (
-    <RadioButton.Group defaultValue="annual">
+    <RadioButton.Group defaultValue="annual" aria-label="Billing period">
       {OPTIONS.map(({ value, label, description }) => (
         <RadioButton
           key={value}
@@ -35,11 +35,11 @@ export default playground({
       const text = v.description ? ` description="${description}"` : '';
       return `  <RadioButton value="${value}" label="${label}"${text}${attrs()} />`;
     });
-    return `<RadioButton.Group defaultValue="annual">\n${radios.join('\n')}\n</RadioButton.Group>`;
+    return `<RadioButton.Group defaultValue="annual" aria-label="Billing period">\n${radios.join('\n')}\n</RadioButton.Group>`;
   },
   // The composed form, so the label and description are parts of their own.
   anatomy: () => (
-    <RadioButton.Group defaultValue="annual">
+    <RadioButton.Group defaultValue="annual" aria-label="Billing period">
       <RadioButton value="annual">
         <RadioButton.Label>Annual billing</RadioButton.Label>
         <RadioButton.Description>Two months free every year</RadioButton.Description>

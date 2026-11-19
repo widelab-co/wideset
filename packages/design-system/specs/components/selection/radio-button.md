@@ -75,9 +75,10 @@ the group, see [RadioButtonGroup](./radio-button-group.md).
 
 ## Accessibility
 
-- The shorthand `description` sits inside the label and is read with it. The composed
-  `RadioButton.Description` sits outside; clicking it still selects the radio, but give it an `id`
-  and point the radio's `aria-describedby` at it so it is announced.
+- The shorthand `description` sits outside the label and is automatically linked through
+  `aria-describedby`, preserving any references you supply. Clicking it still selects the radio.
+- For a composed `RadioButton.Description`, give it an `id` and point the radio's
+  `aria-describedby` at it so it is announced.
 - Name the group, not each radio: see [RadioButtonGroup](./radio-button-group.md).
 
 ## Do / Don't
