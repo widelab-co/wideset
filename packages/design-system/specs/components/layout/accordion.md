@@ -86,8 +86,8 @@ chevron is drawn for you. Named exports (`AccordionItem`, …) are the same part
 - Radix gives the button, `aria-expanded`, `aria-controls` and arrow-key navigation.
 - Title and caption both form the trigger's accessible name; keep the caption short.
 - `Accordion.Icon` is hidden from screen readers.
-- Triggers are not wrapped in headings. If the sections are part of the page outline, add a
-  visible heading above the accordion; don't rely on triggers as headings.
+- Each trigger button is automatically wrapped in a level-three heading (`<h3>`) through
+  Radix Accordion.Header. The trigger's ref and props still target the button.
 
 ## Do / Don't
 

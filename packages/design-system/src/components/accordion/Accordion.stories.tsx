@@ -25,6 +25,7 @@ const meta = {
         component: `Accordion organizes content into collapsible sections.
 Use the \`contained\` variant when sections should be visually separated by cards.
 Use \`single\` to allow only one section open at a time, \`multiple\` to allow several.
+Each trigger button is automatically wrapped in an \`h3\` heading for heading navigation.
 
 Use Tabs when sections should replace one another without expanding inline.
 

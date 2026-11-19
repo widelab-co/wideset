@@ -1,6 +1,7 @@
 import { RiBugLine } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Accordion } from './Accordion';
@@ -36,6 +37,46 @@ describe('Accordion', () => {
       render(<Accordion type="single" className="custom-class" data-testid="accordion-root" />);
 
       expect(screen.getByTestId('accordion-root')).toHaveClass('w-full', 'custom-class');
+    });
+
+    it('wraps plain and composed trigger labels in level-three headings', () => {
+      render(
+        <Accordion type="single" collapsible>
+          <Accordion.Item value="shipping">
+            <Accordion.Trigger>Shipping</Accordion.Trigger>
+          </Accordion.Item>
+          <Accordion.Item value="returns">
+            <Accordion.Trigger>
+              <Accordion.Title>Returns</Accordion.Title>
+            </Accordion.Trigger>
+          </Accordion.Item>
+        </Accordion>,
+      );
+
+      for (const name of ['Shipping', 'Returns']) {
+        expect(screen.getByRole('heading', { name, level: 3 })).toContainElement(
+          screen.getByRole('button', { name }),
+        );
+      }
+    });
+
+    it('keeps trigger refs and consumer props on the button', () => {
+      const ref = createRef<HTMLButtonElement>();
+      render(
+        <Accordion type="single" collapsible>
+          <Accordion.Item value="shipping">
+            <Accordion.Trigger ref={ref} className="custom-trigger" data-example="shipping">
+              Shipping
+            </Accordion.Trigger>
+          </Accordion.Item>
+        </Accordion>,
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Shipping' });
+      expect(ref.current).toBe(trigger);
+      expect(trigger).toHaveClass('custom-trigger');
+      expect(trigger).toHaveAttribute('data-example', 'shipping');
+      expect(screen.getByRole('heading', { name: 'Shipping' })).not.toHaveAttribute('data-example');
     });
   });
 
@@ -343,6 +384,7 @@ describe('Accordion', () => {
       expect(slots).toEqual([
         'accordion',
         'accordion-item',
+        'accordion-header',
         'accordion-trigger',
         'accordion-icon',
         'accordion-title',

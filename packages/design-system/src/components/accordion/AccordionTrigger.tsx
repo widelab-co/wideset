@@ -14,22 +14,24 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
     const { disabled } = useAccordionItemContext();
 
     return (
-      <RadixAccordion.Trigger
-        ref={ref}
-        className={cn(accordionTriggerVariants({ contained }), className)}
-        aria-disabled={disabled || undefined}
-        data-slot="accordion-trigger"
-        {...props}
-      >
-        {children}
-        <RiArrowDownSLine
-          aria-hidden="true"
-          className={cn(
-            'text-ws-dynamic-on-secondary-default size-ws-11 ml-auto group-data-[state=open]/trigger:rotate-180',
-            accordionChevronMotionVariants({ enabled: motion }),
-          )}
-        />
-      </RadixAccordion.Trigger>
+      <RadixAccordion.Header data-slot="accordion-header">
+        <RadixAccordion.Trigger
+          ref={ref}
+          className={cn(accordionTriggerVariants({ contained }), className)}
+          aria-disabled={disabled || undefined}
+          data-slot="accordion-trigger"
+          {...props}
+        >
+          {children}
+          <RiArrowDownSLine
+            aria-hidden="true"
+            className={cn(
+              'text-ws-dynamic-on-secondary-default size-ws-11 ml-auto group-data-[state=open]/trigger:rotate-180',
+              accordionChevronMotionVariants({ enabled: motion }),
+            )}
+          />
+        </RadixAccordion.Trigger>
+      </RadixAccordion.Header>
     );
   },
 );
