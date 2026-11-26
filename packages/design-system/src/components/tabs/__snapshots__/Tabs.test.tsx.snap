@@ -9,7 +9,7 @@ exports[`Tabs Snapshots > matches snapshot for disabled tab item 1`] = `
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -74,7 +74,7 @@ exports[`Tabs Snapshots > matches snapshot for disabled tabs 1`] = `
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -141,7 +141,7 @@ exports[`Tabs Snapshots > matches snapshot for fullWidth type > Tabs with regula
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex w-full justify-stretch border-ws-static-subtle border-b"
+    class="relative flex justify-stretch border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -204,7 +204,7 @@ exports[`Tabs Snapshots > matches snapshot for fullWidth type > Tabs with regula
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex w-full justify-stretch border-ws-static-subtle border-b"
+    class="relative flex justify-stretch border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -403,7 +403,7 @@ exports[`Tabs Snapshots > matches snapshot for pill type > Tabs with regular typ
     <button
       aria-controls="radix-:id-1:-content-tab1"
       aria-selected="true"
-      class="text-ws-static-base focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full border-ws-dynamic-secondary-default border-1 hover:border-ws-dynamic-secondary-hover aria-selected:not-focus-visible:bg-ws-dynamic-primary-alpha-strong-default aria-selected:text-ws-dynamic-primary-default! aria-selected:border-transparent! typography-label-strong-md gap-ws-3 px-ws-9 py-ws-5 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
+      class="focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full text-ws-static-subtle border-1 border-transparent [&_svg]:text-current not-aria-selected:hover:bg-ws-dynamic-tertiary-alpha-hover hover:text-ws-static-strong not-aria-selected:active:bg-ws-dynamic-tertiary-alpha-pressed aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover aria-selected:text-ws-static-strong typography-label-strong-md gap-ws-3 px-ws-9 py-ws-5 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-orientation="horizontal"
       data-radix-collection-item=""
       data-slot="tabs-item"
@@ -422,7 +422,7 @@ exports[`Tabs Snapshots > matches snapshot for pill type > Tabs with regular typ
     <button
       aria-controls="radix-:id-1:-content-tab2"
       aria-selected="false"
-      class="text-ws-static-base focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full border-ws-dynamic-secondary-default border-1 hover:border-ws-dynamic-secondary-hover aria-selected:not-focus-visible:bg-ws-dynamic-primary-alpha-strong-default aria-selected:text-ws-dynamic-primary-default! aria-selected:border-transparent! typography-label-strong-md gap-ws-3 px-ws-9 py-ws-5 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
+      class="focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full text-ws-static-subtle border-1 border-transparent [&_svg]:text-current not-aria-selected:hover:bg-ws-dynamic-tertiary-alpha-hover hover:text-ws-static-strong not-aria-selected:active:bg-ws-dynamic-tertiary-alpha-pressed aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover aria-selected:text-ws-static-strong typography-label-strong-md gap-ws-3 px-ws-9 py-ws-5 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-orientation="horizontal"
       data-radix-collection-item=""
       data-slot="tabs-item"
@@ -461,7 +461,7 @@ exports[`Tabs Snapshots > matches snapshot for pill type > Tabs with regular typ
     <button
       aria-controls="radix-:id-1:-content-tab1"
       aria-selected="true"
-      class="text-ws-static-base focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full border-ws-dynamic-secondary-default border-1 hover:border-ws-dynamic-secondary-hover aria-selected:not-focus-visible:bg-ws-dynamic-primary-alpha-strong-default aria-selected:text-ws-dynamic-primary-default! aria-selected:border-transparent! typography-label-strong-sm gap-ws-2 px-ws-5 py-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
+      class="focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full text-ws-static-subtle border-1 border-transparent [&_svg]:text-current not-aria-selected:hover:bg-ws-dynamic-tertiary-alpha-hover hover:text-ws-static-strong not-aria-selected:active:bg-ws-dynamic-tertiary-alpha-pressed aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover aria-selected:text-ws-static-strong typography-label-strong-sm gap-ws-2 px-ws-5 py-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-orientation="horizontal"
       data-radix-collection-item=""
       data-slot="tabs-item"
@@ -480,7 +480,7 @@ exports[`Tabs Snapshots > matches snapshot for pill type > Tabs with regular typ
     <button
       aria-controls="radix-:id-1:-content-tab2"
       aria-selected="false"
-      class="text-ws-static-base focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full border-ws-dynamic-secondary-default border-1 hover:border-ws-dynamic-secondary-hover aria-selected:not-focus-visible:bg-ws-dynamic-primary-alpha-strong-default aria-selected:text-ws-dynamic-primary-default! aria-selected:border-transparent! typography-label-strong-sm gap-ws-2 px-ws-5 py-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
+      class="focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default box-border flex cursor-pointer items-center justify-center disabled:text-ws-static-subtle disabled:pointer-events-none disabled:cursor-not-allowed rounded-ws-control-full text-ws-static-subtle border-1 border-transparent [&_svg]:text-current not-aria-selected:hover:bg-ws-dynamic-tertiary-alpha-hover hover:text-ws-static-strong not-aria-selected:active:bg-ws-dynamic-tertiary-alpha-pressed aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover aria-selected:text-ws-static-strong typography-label-strong-sm gap-ws-2 px-ws-5 py-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-orientation="horizontal"
       data-radix-collection-item=""
       data-slot="tabs-item"
@@ -509,7 +509,7 @@ exports[`Tabs Snapshots > matches snapshot for regular type > Tabs with regular 
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -572,7 +572,7 @@ exports[`Tabs Snapshots > matches snapshot for regular type > Tabs with regular 
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -635,7 +635,7 @@ exports[`Tabs Snapshots > matches snapshot for tabs with custom children 1`] = `
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -684,7 +684,7 @@ exports[`Tabs Snapshots > matches snapshot for tabs with divider 1`] = `
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -747,7 +747,7 @@ exports[`Tabs Snapshots > matches snapshot for tabs with icon and count 1`] = `
 >
   <div
     aria-orientation="horizontal"
-    class="relative flex gap-ws-12 w-fit border-ws-static-subtle border-b"
+    class="relative flex gap-ws-12 border-ws-static-subtle w-full border-b"
     data-orientation="horizontal"
     data-slot="tabs-list"
     role="tablist"
@@ -788,12 +788,12 @@ exports[`Tabs Snapshots > matches snapshot for tabs with icon and count 1`] = `
       >
         Tab with Icon and Count
       </span>
-      <div
-        class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-caption-strong-md h-ws-11 min-w-ws-11 gap-ws-2 px-ws-4 has-[>svg:only-child]:w-ws-11 has-[>svg:only-child]:px-0 rounded-ws-control-full bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral ml-ws-3"
+      <span
+        class="typography-label-sm text-ws-static-subtle inline-flex shrink-0 items-center whitespace-nowrap tabular-nums ml-ws-3"
         data-slot="tabs-count"
       >
         42
-      </div>
+      </span>
     </button>
     <span
       aria-hidden="true"
