@@ -13,6 +13,8 @@ import { RadioButton } from '../radio-button/RadioButton';
 import { Select } from '../select/Select';
 import { TextInput } from '../text-input/TextInput';
 import { Textarea } from '../textarea/Textarea';
+import SelfLabelledControlExample from './examples/form-field/self-labelled-control';
+import selfLabelledControlSource from './examples/form-field/self-labelled-control?raw';
 import StatesExample from './examples/form-field/states';
 import statesSource from './examples/form-field/states?raw';
 import VariantsExample from './examples/form-field/variants';
@@ -109,6 +111,11 @@ export const States: Story = {
   args: { label: '', children: null },
 };
 
+export const SelfLabelledControl: Story = {
+  ...exampleStory(SelfLabelledControlExample, selfLabelledControlSource),
+  args: { label: null, children: null },
+};
+
 export const Composition: Story = {
   args: { ...Default.args },
   parameters: {
@@ -145,16 +152,15 @@ export const Composition: Story = {
           </RadioButton.Group>
         </FormField>
         <FormField
-          label="Agreements"
-          htmlFor="terms"
-          helperText="Accept if you agree"
-          helperTextId="terms-help"
+          variant="horizontal"
+          label="Notifications"
+          WrapperComponent="fieldset"
+          helperText="Choose where to receive account updates."
         >
-          <Checkbox
-            id="terms"
-            aria-describedby="terms-help"
-            label="I accept terms and conditions"
-          />
+          <Checkbox.Group aria-label="Notifications">
+            <Checkbox label="Email" defaultChecked />
+            <Checkbox label="Text message" />
+          </Checkbox.Group>
         </FormField>
         <FormField
           label="Your comment"

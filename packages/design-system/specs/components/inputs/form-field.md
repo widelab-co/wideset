@@ -41,16 +41,17 @@ storybook: form-formfield--default
 </FormField>
 ```
 
-FormField renders the label row (the label, its info button, the aside), then the control you
-pass, then the helper or error text. The label and the text are internal parts (`FieldLabel` with
-its `RequiredIndicator`, `Suffix`, `Tooltip` and `Aside`, `HelperText`); they are not exported, so reach them only
-through FormField's props.
+The label row holds the label, its info button and the aside. With `label={null}`, FormField
+omits the label and renders the row only if an info button or aside is present. A horizontal
+field keeps its label column to align the control with labelled fields. The label and the
+helper or error text use the internal parts `FieldLabel` and `HelperText`, accessed through
+FormField's props.
 
 ## Choosing props
 
 | Prop               | Value                        | Use for                                                                                         |
 | ------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `label`            | ReactNode                    | Always. Short noun phrase.                                                                      |
+| `label`            | ReactNode                    | Short noun phrase. Use `null` for a self-labelled control that needs a hint or error.           |
 | `htmlFor`          | the control's `id`           | Links the label to the control. Not generated: match it yourself.                               |
 | `helperText`       | string                       | A hint the user needs before typing (format, limits, why).                                      |
 | `errorText`        | string                       | The validation message. Replaces `helperText` while set.                                        |
@@ -81,6 +82,8 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
 - Labels: sentence case, no colon, no "Enter…". Helper text: one sentence, a period at the end.
 - Error text says how to fix it: "Enter an email address like name@company.com.", not "Invalid".
 - One `variant` per form.
+- Pass `label={null}` to add a hint or validation to a control with its own label, such as a
+  terms checkbox.
 
 ## Accessibility
 
@@ -122,8 +125,8 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
 
 - Props other than `className`, `variant`, `WrapperComponent`, the texts, `helperTextId`,
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
-  among them (`htmlFor`, `id`, `data-*`) land on the `<label>`. Only `className` and the `ref`
-  reach the root.
+  among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
+  and the `ref` reach the root.
 - The control is wired only when `children` is one element (not a Fragment). Wrap several
   controls and wire `aria-describedby` yourself with `helperTextId`.
 - Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on

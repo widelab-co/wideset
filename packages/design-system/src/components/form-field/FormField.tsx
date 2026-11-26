@@ -31,6 +31,10 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
     },
     ref,
   ) => {
+    const hasLabel = hasContent(label);
+    const hasTooltip = hasContent(tooltip);
+    const hasAside = hasContent(aside);
+    const hasLabelRow = hasLabel || hasTooltip || hasAside;
     const generatedHelperTextId = React.useId();
     const helperTextId = helperTextIdProp || generatedHelperTextId;
     const hasHelperText = Boolean(errorText || helperText);
@@ -64,26 +68,32 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
 
     const content = (
       <>
-        <div className={formFieldLabelVariants({ variant })}>
-          <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
-            <FieldLabel {...props}>
-              {label}
-              <FieldLabel.RequiredIndicator />
-              {hasContent(suffix) && (
-                <>
-                  {' '}
-                  <FieldLabel.Suffix>{suffix}</FieldLabel.Suffix>
-                </>
-              )}
-            </FieldLabel>
-            {hasContent(tooltip) && (
-              <FieldLabel.Tooltip aria-label={tooltipAriaLabel}>{tooltip}</FieldLabel.Tooltip>
+        {(hasLabelRow || variant === 'horizontal') && (
+          <div className={formFieldLabelVariants({ variant })}>
+            {hasLabelRow && (
+              <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
+                {hasLabel && (
+                  <FieldLabel {...props}>
+                    {label}
+                    <FieldLabel.RequiredIndicator />
+                    {hasContent(suffix) && (
+                      <>
+                        {' '}
+                        <FieldLabel.Suffix>{suffix}</FieldLabel.Suffix>
+                      </>
+                    )}
+                  </FieldLabel>
+                )}
+                {hasTooltip && (
+                  <FieldLabel.Tooltip aria-label={tooltipAriaLabel}>{tooltip}</FieldLabel.Tooltip>
+                )}
+                {hasAside && <FieldLabel.Aside>{aside}</FieldLabel.Aside>}
+              </div>
             )}
-            {hasContent(aside) && <FieldLabel.Aside>{aside}</FieldLabel.Aside>}
+            {variant === 'horizontal' && helperTextComponent}
           </div>
-          {variant === 'horizontal' && helperTextComponent}
-        </div>
-        <div className={formFieldContentVariants({ variant })}>
+        )}
+        <div data-slot="form-field-content" className={formFieldContentVariants({ variant })}>
           {control}
           {variant === 'vertical' && helperTextComponent}
         </div>
