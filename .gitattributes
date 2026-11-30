@@ -1,4 +1,4 @@
-# Generated files: kept out of `git diff` output and collapsed in GitHub reviews.
+# Generated files: collapsed in GitHub diffs and left out of language stats.
 # Skill references copied from packages/design-system/specs by pnpm build:skills.
 packages/skills/skills/*/references/specs/** linguist-generated
 packages/skills/skills/*/references/good-practices/** linguist-generated
