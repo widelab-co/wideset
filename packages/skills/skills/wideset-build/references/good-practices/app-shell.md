@@ -40,8 +40,9 @@
   `className` (`h-[24rem]`).
 - `AppShell.Main`, `AppShell.PageBar` and `AppShell.SidebarTrigger` throw outside an `AppShell`.
 - `AppShell.SidebarTrigger` needs a `Sidebar` in the same `AppShell`; without one it renders nothing.
-  The server HTML has an inert, hidden copy in its place, so the page bar does not shift on
-  hydration; the real button replaces it once the Sidebar registers, before the first paint.
+  Until hydration, an inert copy (visible, `aria-hidden`, not clickable) holds its place, so the
+  page bar does not shift when the real button replaces it. With no `Sidebar`, hydration removes
+  the copy and the bar shifts by its width.
 - One `Sidebar` per `AppShell`: the trigger follows the first one; a second one is ignored.
 - `AppShell.PageBar` sticks to the top of `AppShell.Main`. When the content under it scrolls by
   itself (`min-h-0 flex-1` with its own overflow), the bar simply stays above it.

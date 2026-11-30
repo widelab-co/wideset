@@ -353,6 +353,21 @@ describe('AppShell', () => {
         expect(container.querySelector('[aria-expanded]')).toBeNull();
       });
 
+      it('keeps the caller style on the inert copy', () => {
+        const container = document.createElement('div');
+        container.innerHTML = renderToString(
+          <AppShell>
+            <Sidebar id="sidebar" />
+            <AppShell.Main>
+              <AppShell.SidebarTrigger style={{ marginRight: 24 }} />
+            </AppShell.Main>
+          </AppShell>,
+        );
+        expect(
+          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
+        ).toHaveStyle({ marginRight: '24px' });
+      });
+
       it('drops the inert copy after hydration in a shell with no Sidebar', async () => {
         const app = (
           <AppShell>
