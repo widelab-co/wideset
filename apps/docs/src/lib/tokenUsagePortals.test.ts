@@ -3,6 +3,13 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import ComboBoxStage from '../../../../packages/design-system/src/components/combo-box/examples/combo-box/default';
+import DropdownMenuStage from '../../../../packages/design-system/src/components/dropdown/examples/dropdown-menu/default';
+import ModalStage from '../../../../packages/design-system/src/components/modal/examples/modal/default';
+import PopupStage from '../../../../packages/design-system/src/components/popup/examples/popup/default';
+import SidepanelStage from '../../../../packages/design-system/src/components/sidepanel/examples/sidepanel/default';
+import StatusModalStage from '../../../../packages/design-system/src/components/status-modal/examples/status-modal/default';
+import TooltipStage from '../../../../packages/design-system/src/components/tooltip/examples/tooltip/default';
 import { resolveUtility, type TokenClassData } from '../../scripts/token-classes.mjs';
 import tokenClassData from '../generated/token-classes.json';
 import { segments } from './tokenClasses';
@@ -10,7 +17,83 @@ import type { tokenUsage } from './tokenUsage';
 
 const options = [{ label: 'Poland', value: 'poland' }];
 
-describe('token usage of portalled menus', () => {
+/** Opens a stage whose root does not take `defaultOpen`: a click on its trigger. */
+const clickTrigger = (container: HTMLElement) => {
+  const trigger = container.querySelector<HTMLElement>('[data-slot$="-trigger"], button');
+  if (!trigger) throw new Error('The stage has no trigger to open it');
+  trigger.click();
+};
+
+type PortalCase = {
+  id: string;
+  slot: string;
+  part: string;
+  partDefaults: Record<string, unknown>;
+  menu: () => ReturnType<typeof createElement>;
+  /** Opens the stage after the first render, when `defaultOpen` cannot. */
+  open?: (container: HTMLElement) => void;
+};
+
+/**
+ * The other entries of PORTALLED, read from each component's playground stage opened. Toast is
+ * left out: its container exists only while a toast is on screen.
+ */
+const portalledStages: PortalCase[] = [
+  {
+    id: 'combo-box',
+    slot: 'combo-box-content',
+    part: 'ComboBoxContent',
+    partDefaults: {},
+    menu: () => createElement(ComboBoxStage),
+    open: clickTrigger,
+  },
+  {
+    id: 'dropdown-menu',
+    slot: 'dropdown-menu-content',
+    part: 'DropdownMenuContent',
+    partDefaults: {},
+    menu: () => createElement(DropdownMenuStage, { defaultOpen: true }),
+  },
+  ...(['modal-overlay', 'modal-content'] as const).map((slot) => ({
+    id: 'modal',
+    slot,
+    part: slot === 'modal-overlay' ? 'ModalOverlay' : 'ModalContent',
+    partDefaults: {},
+    menu: () => createElement(ModalStage),
+    open: clickTrigger,
+  })),
+  {
+    id: 'popup',
+    slot: 'popup-container',
+    part: 'PopupContainer',
+    partDefaults: {},
+    menu: () => createElement(PopupStage),
+    open: clickTrigger,
+  },
+  {
+    id: 'sidepanel',
+    slot: 'sidepanel-panel',
+    part: 'SidepanelPanel',
+    partDefaults: {},
+    menu: () => createElement(SidepanelStage, { defaultOpen: true }),
+  },
+  ...(['status-modal-overlay', 'status-modal-content'] as const).map((slot) => ({
+    id: 'status-modal',
+    slot,
+    part: slot === 'status-modal-overlay' ? 'StatusModalOverlay' : 'StatusModalContent',
+    partDefaults: {},
+    menu: () => createElement(StatusModalStage, { defaultOpen: true }),
+  })),
+  ...(['tooltip-content', 'tooltip-arrow'] as const).map((slot) => ({
+    id: 'tooltip',
+    slot,
+    part: slot === 'tooltip-content' ? 'TooltipContent' : 'TooltipArrow',
+    partDefaults: {},
+    menu: () => createElement(TooltipStage, { defaultOpen: true }),
+  })),
+];
+
+describe('token usage of portalled parts', () => {
   let components: ReturnType<typeof tokenUsage>['components'];
 
   beforeAll(async () => {
@@ -79,9 +162,10 @@ describe('token usage of portalled menus', () => {
       partDefaults: {},
       menu: () => createElement(MultiSelect, { options, defaultOpen: true }),
     },
-  ])(
+    ...portalledStages,
+  ] as PortalCase[])(
     'matches $slot with part props $partDefaults',
-    async ({ id, slot, part, partDefaults, menu }) => {
+    async ({ id, slot, part, partDefaults, menu, open }) => {
       const { defaults, uses } = components[id];
       const activeValues = new Map([...Object.entries(defaults), ...Object.entries(partDefaults)]);
       const expected = new Set(
@@ -102,6 +186,7 @@ describe('token usage of portalled menus', () => {
       const root = createRoot(container);
       try {
         await act(async () => root.render(menu()));
+        if (open) await act(async () => open(container));
         const content = document.body.querySelector(`[data-slot="${slot}"]`);
         if (!content) throw new Error(`Could not find the portalled ${slot}`);
         expect(container.contains(content)).toBe(false);

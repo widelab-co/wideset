@@ -69,10 +69,18 @@ const MOTION = { enabled: true };
 
 /** Update this map when a portalled part changes its variant functions or their arguments. */
 export const PORTALLED: Record<string, Record<string, PortalledPart>> = {
+  // ComboBox.Content is a Popup.Container, so Popup's classes come first; its own sizing to the
+  // trigger (copied from ComboBoxContent.tsx) comes last and replaces Select's min width.
   'combo-box': {
     'combo-box-content': {
       args: { ...MOTION, position: 'popper' },
-      classes: [selectContentVariants, comboBoxContentMotionVariants],
+      classes: [
+        popupContainerClassName,
+        popupContainerMotionVariants,
+        selectContentVariants,
+        comboBoxContentMotionVariants,
+        'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
+      ],
     },
   },
   'dropdown-menu': {
