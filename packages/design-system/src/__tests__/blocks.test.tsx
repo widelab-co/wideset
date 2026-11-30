@@ -574,3 +574,50 @@ describe('Selection bars', () => {
     expect(getByRole('heading', { name: 'Customers' })).toHaveFocus();
   });
 });
+
+describe('Files row menu', () => {
+  // A dialog opened from a row's menu outlives the menu: closed, it hands focus back to the row.
+  const PRICING = 'Orbit pricing one-pager.pdf';
+  const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  const openRowAction = async (name: string, action: string, layout?: string) => {
+    const { default: Files } = await import('../blocks/files');
+    const user = userEvent.setup();
+    const view = render(<Files />);
+    if (layout) await user.click(view.getByRole('radio', { name: layout }));
+    await user.click(view.getByRole('button', { name: `Actions for ${name}` }));
+    await user.click(await view.findByRole('menuitem', { name: action }));
+    await view.findByRole('dialog');
+    return { user, view };
+  };
+
+  it('returns focus to the row menu when Rename is cancelled', async () => {
+    const { user, view } = await openRowAction(PRICING, 'Rename');
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(view.getByRole('button', { name: `Actions for ${PRICING}` })).toHaveFocus();
+  });
+
+  it('returns focus to the tile menu when Rename is cancelled in the grid', async () => {
+    const { user, view } = await openRowAction(PRICING, 'Rename', 'Grid view');
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(view.getByRole('button', { name: `Actions for ${PRICING}` })).toHaveFocus();
+  });
+
+  it('returns focus to the renamed row', async () => {
+    const { user, view } = await openRowAction(PRICING, 'Rename');
+    const field = view.getByRole('textbox', { name: 'Name' });
+    await user.clear(field);
+    await user.type(field, 'Orbit pricing.pdf{Enter}');
+    await settle();
+    expect(view.getByRole('button', { name: 'Actions for Orbit pricing.pdf' })).toHaveFocus();
+  });
+
+  it('returns focus to the table when the moved row leaves the folder', async () => {
+    const { user, view } = await openRowAction(PRICING, 'Move');
+    await user.click(view.getByRole('radio', { name: 'Proposals' }));
+    await user.click(view.getByRole('button', { name: 'Move here' }));
+    await settle();
+    expect(view.getByRole('checkbox', { name: 'Select all files' })).toHaveFocus();
+  });
+});

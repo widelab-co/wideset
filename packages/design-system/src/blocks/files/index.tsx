@@ -52,8 +52,10 @@ type FolderDialogState = {
   ids: string[];
   open: boolean;
   fromBar?: boolean;
+  /** The item whose row menu opened it. */
+  fromRow?: string;
 };
-type NameDialogState = { key: number; open: boolean; fromBar?: boolean } & (
+type NameDialogState = { key: number; open: boolean; fromBar?: boolean; fromRow?: string } & (
   { kind: 'rename'; id: string } | { kind: 'collection'; ids: string[] }
 );
 
@@ -106,6 +108,25 @@ function FilesPage() {
     event.preventDefault();
     focusOr(selectAllRef.current, titleRef.current);
   };
+  const listRef = useRef<HTMLDivElement>(null);
+  /**
+   * A dialog opened from a row's menu outlives the menu: back to that row's ⋯, or, when the row
+   * has left the list, to the table's header checkbox, the first row left, or the page title.
+   */
+  const returnFocusToRow = (id: string) => (event: Event) => {
+    const menu = (selector: string) =>
+      listRef.current?.querySelector<HTMLElement>(selector) ?? null;
+    event.preventDefault();
+    const row = menu(`[data-row-menu="${CSS.escape(id)}"]`);
+    if (row) row.focus();
+    else focusOr(selectAllRef.current, menu('[data-row-menu]') ?? titleRef.current);
+  };
+  const closeFocus = (dialog: { fromBar?: boolean; fromRow?: string }) =>
+    dialog.fromBar
+      ? returnFocusToList
+      : dialog.fromRow
+        ? returnFocusToRow(dialog.fromRow)
+        : undefined;
   const [dragging, setDragging] = useState(false);
   const [folderDialog, setFolderDialog] = useState<FolderDialogState>();
   const [nameDialog, setNameDialog] = useState<NameDialogState>();
@@ -319,10 +340,22 @@ function FilesPage() {
     if (action === 'pin') change([item.id], () => ({ pinned: !item.pinned }));
     if (action === 'delete') trash([item.id]);
     if (action === 'move') {
-      setFolderDialog({ key: ++opened.current, mode: 'move', ids: [item.id], open: true });
+      setFolderDialog({
+        key: ++opened.current,
+        mode: 'move',
+        ids: [item.id],
+        open: true,
+        fromRow: item.id,
+      });
     }
     if (action === 'rename') {
-      setNameDialog({ key: ++opened.current, kind: 'rename', id: item.id, open: true });
+      setNameDialog({
+        key: ++opened.current,
+        kind: 'rename',
+        id: item.id,
+        open: true,
+        fromRow: item.id,
+      });
     }
   };
 
@@ -520,6 +553,7 @@ function FilesPage() {
 
           {/* The list takes dropped files: while files are held over it, the drop zone covers it. */}
           <div
+            ref={listRef}
             className="relative"
             onDragEnter={(event) => hasFiles(event) && setDragging(true)}
             onDragOver={(event) => hasFiles(event) && event.preventDefault()}
@@ -592,7 +626,7 @@ function FilesPage() {
           folders={items.filter((item) => item.kind === 'folder' && isLive(item))}
           open={folderDialog.open}
           onOpenChange={(next) => setFolderDialog({ ...folderDialog, open: next })}
-          onCloseAutoFocus={folderDialog.fromBar ? returnFocusToList : undefined}
+          onCloseAutoFocus={closeFocus(folderDialog)}
           onConfirm={(parent) =>
             folderDialog.mode === 'move'
               ? moveTo(folderDialog.ids, parent)
@@ -629,7 +663,7 @@ function FilesPage() {
           }
           open={nameDialog.open}
           onOpenChange={(next) => setNameDialog({ ...nameDialog, open: next })}
-          onCloseAutoFocus={nameDialog.fromBar ? returnFocusToList : undefined}
+          onCloseAutoFocus={closeFocus(nameDialog)}
           onSubmit={(name) =>
             nameDialog.kind === 'rename'
               ? change([nameDialog.id], () => ({ name, modified: NOW }))
