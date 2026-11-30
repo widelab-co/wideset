@@ -35,10 +35,7 @@ export type ActionBarActionsProps = ComponentPropsWithoutRef<typeof ToolbarPrimi
 };
 
 /** One control in the toolbar; wrap a Button, IconButton or Checkbox with `asChild`. */
-export type ActionBarItemProps = ComponentPropsWithoutRef<typeof ToolbarPrimitive.Button> & {
-  /** Text of a small tooltip shown on hover and focus. On an icon-only control, repeat its `aria-label`. */
-  tooltip?: ReactNode;
-};
+export type ActionBarItemProps = ComponentPropsWithoutRef<typeof ToolbarPrimitive.Button>;
 
 export type ActionBarWithSubComponents = ForwardRefExoticComponent<
   ActionBarProps & RefAttributes<HTMLDivElement>

@@ -3,7 +3,7 @@
 '@wideset/skills': patch
 ---
 
-ActionBar is composed from parts: `ActionBar.Label` for the text, `ActionBar.Actions` for the raised segment, and `ActionBar.Item` around each control, also available as `ActionBarLabel`, `ActionBarActions` and `ActionBarItem`. `ActionBar.Actions` is a toolbar: Tab enters it once and the arrow keys move between its items. `ActionBar.Item` takes `tooltip` for a small tooltip on its control.
+ActionBar is composed from parts: `ActionBar.Label` for the text, `ActionBar.Actions` for the raised segment, and `ActionBar.Item` around each control, also available as `ActionBarLabel`, `ActionBarActions` and `ActionBarItem`. `ActionBar.Actions` is a toolbar: Tab enters it once and the arrow keys move between its items. For a tooltip, wrap the item in `Tooltip` and `Tooltip.Trigger asChild`.
 
 **Breaking:** `amountSelected`, `onClose` and `closeAriaLabel` are removed, and the bar has a new floating surface. Move the count into `ActionBar.Label`, and the close action and the other controls into `ActionBar.Item`s inside `ActionBar.Actions`:
 
@@ -17,12 +17,26 @@ ActionBar is composed from parts: `ActionBar.Label` for the text, `ActionBar.Act
 <ActionBar isOpen={count > 0}>
   <ActionBar.Label>{count} selected</ActionBar.Label>
   <ActionBar.Actions>
-    <ActionBar.Item tooltip="Clear selection" asChild>
-      <IconButton variant="secondary" preset="ghost" size="sm" icon={RiCloseLine} aria-label="Clear selection" onClick={clear} />
-    </ActionBar.Item>
-    <ActionBar.Item tooltip="Delete" asChild>
-      <IconButton variant="danger" preset="ghost" size="sm" icon={RiDeleteBinLine} aria-label="Delete" />
-    </ActionBar.Item>
+    <Tooltip size="sm" arrow={false}>
+      <Tooltip.Trigger asChild>
+        <ActionBar.Item asChild>
+          <IconButton variant="secondary" preset="ghost" size="sm" icon={RiCloseLine} aria-label="Clear selection" onClick={clear} />
+        </ActionBar.Item>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <Tooltip.Label>Clear selection</Tooltip.Label>
+      </Tooltip.Content>
+    </Tooltip>
+    <Tooltip size="sm" arrow={false}>
+      <Tooltip.Trigger asChild>
+        <ActionBar.Item asChild>
+          <IconButton variant="danger" preset="ghost" size="sm" icon={RiDeleteBinLine} aria-label="Delete" />
+        </ActionBar.Item>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <Tooltip.Label>Delete</Tooltip.Label>
+      </Tooltip.Content>
+    </Tooltip>
   </ActionBar.Actions>
 </ActionBar>
 ```

@@ -35,7 +35,7 @@ Use it for actions on a selection of table rows, list items or files, or on the 
 <ActionBar isOpen>               — the floating container; keep it mounted and toggle isOpen
   <ActionBar.Label>              — the text, such as "4 rows selected" or "Unsaved changes"
   <ActionBar.Actions>            — the raised segment, a toolbar: one Tab stop, arrow keys inside
-    <ActionBar.Item asChild>     — one control; tooltip="…" adds a small tooltip
+    <ActionBar.Item asChild>     — one control; wrap it in a Tooltip for a small tooltip
       <IconButton preset="ghost" size="sm">  — clear and secondary icon actions
       <Button size="sm">         — the main action, filled
   </ActionBar.Actions>

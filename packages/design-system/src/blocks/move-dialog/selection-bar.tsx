@@ -1,5 +1,5 @@
 import { RiArchiveLine, RiCloseLine, RiDownloadLine, RiFolderTransferLine } from '@remixicon/react';
-import { ActionBar, Button, IconButton } from '@wideset/react';
+import { ActionBar, Button, IconButton, Tooltip } from '@wideset/react';
 import { type RefObject, useLayoutEffect, useRef } from 'react';
 
 type SelectionBarProps = {
@@ -37,16 +37,23 @@ export function SelectionBar({
     <ActionBar ref={barRef} isOpen={count > 0}>
       <ActionBar.Label>{count} selected</ActionBar.Label>
       <ActionBar.Actions>
-        <ActionBar.Item tooltip="Clear selection" asChild>
-          <IconButton
-            icon={RiCloseLine}
-            aria-label="Clear selection"
-            variant="secondary"
-            preset="ghost"
-            size="sm"
-            onClick={onClear}
-          />
-        </ActionBar.Item>
+        <Tooltip size="sm" arrow={false}>
+          <Tooltip.Trigger asChild>
+            <ActionBar.Item asChild>
+              <IconButton
+                icon={RiCloseLine}
+                aria-label="Clear selection"
+                variant="secondary"
+                preset="ghost"
+                size="sm"
+                onClick={onClear}
+              />
+            </ActionBar.Item>
+          </Tooltip.Trigger>
+          <Tooltip.Content>
+            <Tooltip.Label>Clear selection</Tooltip.Label>
+          </Tooltip.Content>
+        </Tooltip>
         <ActionBar.Item asChild>
           <Button variant="secondary" preset="border" size="sm" onClick={onDownload}>
             <Button.Icon icon={RiDownloadLine} />

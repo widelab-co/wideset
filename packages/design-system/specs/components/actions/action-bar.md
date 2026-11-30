@@ -1,6 +1,6 @@
 ---
 name: ActionBar
-import: import { ActionBar } from '@wideset/react'
+import: import { ActionBar, Tooltip } from '@wideset/react'
 group: actions
 status: stable
 parts: [ActionBar, ActionBarLabel, ActionBarActions, ActionBarItem]
@@ -32,37 +32,52 @@ storybook: components-actionbar--default
 <ActionBar isOpen={selected.length > 0}>
   <ActionBar.Label>{selected.length} rows selected</ActionBar.Label>
   <ActionBar.Actions>
-    <ActionBar.Item tooltip="Clear selection" asChild>
-      <IconButton
-        variant="secondary"
-        preset="ghost"
-        size="sm"
-        icon={RiCloseLine}
-        aria-label="Clear selection"
-      />
-    </ActionBar.Item>
+    <Tooltip size="sm" arrow={false}>
+      <Tooltip.Trigger asChild>
+        <ActionBar.Item asChild>
+          <IconButton
+            variant="secondary"
+            preset="ghost"
+            size="sm"
+            icon={RiCloseLine}
+            aria-label="Clear selection"
+          />
+        </ActionBar.Item>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <Tooltip.Label>Clear selection</Tooltip.Label>
+      </Tooltip.Content>
+    </Tooltip>
     <ActionBar.Item asChild>
       <Button variant="secondary" size="sm">
         <Button.Icon icon={RiSendPlaneLine} />
         Publish
       </Button>
     </ActionBar.Item>
-    <ActionBar.Item tooltip="Delete" asChild>
-      <IconButton
-        variant="danger"
-        preset="ghost"
-        size="sm"
-        icon={RiDeleteBin6Line}
-        aria-label="Delete"
-      />
-    </ActionBar.Item>
+    <Tooltip size="sm" arrow={false}>
+      <Tooltip.Trigger asChild>
+        <ActionBar.Item asChild>
+          <IconButton
+            variant="danger"
+            preset="ghost"
+            size="sm"
+            icon={RiDeleteBin6Line}
+            aria-label="Delete"
+          />
+        </ActionBar.Item>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <Tooltip.Label>Delete</Tooltip.Label>
+      </Tooltip.Content>
+    </Tooltip>
   </ActionBar.Actions>
 </ActionBar>
 ```
 
 The floating container holds `ActionBar.Label` and `ActionBar.Actions`, the raised segment
 beside it. Every control in the segment is wrapped in `ActionBar.Item asChild`: the item makes
-it one stop of the toolbar, and `tooltip` gives it a small tooltip.
+it one stop of the toolbar. A tooltip wraps the item: `<Tooltip size="sm" arrow={false}>`, then
+`<Tooltip.Trigger asChild>`, then `<ActionBar.Item asChild>`.
 
 ## Choosing props
 
@@ -73,7 +88,6 @@ it one stop of the toolbar, and `tooltip` gives it a small tooltip.
 |                                     | `top`                      | Something already occupies the bottom (chat button, banner).      |
 | `align`                             | `center` (default)         | A full-width table or page.                                       |
 |                                     | `left` / `right`           | The context lives in one column (list beside a detail pane).      |
-| `tooltip` on `ActionBar.Item`       | text                       | Icon-only actions; repeat the control's `aria-label`.             |
 | `disabled` on `ActionBar.Item`      | `true`                     | An action that does not apply now; the toolbar skips it.          |
 | `aria-label` on `ActionBar.Actions` | `'Actions'` (default)      | Name the toolbar, such as "Actions for the selected clients".     |
 
@@ -87,7 +101,7 @@ it one stop of the toolbar, and `tooltip` gives it a small tooltip.
 - The label says what the actions apply to: "4 rows selected", "1 file selected", "Unsaved
   changes". Write the plural yourself; the bar formats nothing.
 - A few actions, all `size="sm"`: the main one a filled `Button variant="secondary"`, the rest
-  ghost or bordered `IconButton`s with a `tooltip`, a destructive one last with
+  ghost or bordered `IconButton`s, each in a small `Tooltip`, a destructive one last with
   `variant="danger"`. A clear or dismiss action is a ghost `IconButton` with `RiCloseLine`.
 - More than four actions: put the rest behind a "More actions" `IconButton` (`RiMoreFill`) that
   opens a `DropdownMenu`.
@@ -103,7 +117,7 @@ it one stop of the toolbar, and `tooltip` gives it a small tooltip.
 - `ActionBar.Label` is plain text. To announce a changing count, render a status message
   outside the bar (`<p role="status" className="sr-only">`): the bar is hidden while closed, so
   a live region inside it misses the first selection and the clearing.
-- Icon-only actions need `aria-label`; `tooltip` describes the control but does not name it.
+- Icon-only actions need `aria-label`; their tooltip repeats it but does not name the control.
 - An action that empties the selection closes the bar under the focused button: move focus back
   to the list, such as the header's Select all checkbox.
 
@@ -131,8 +145,9 @@ it one stop of the toolbar, and `tooltip` gives it a small tooltip.
 - `isOpen` defaults to `false`; a bar without it renders invisible.
 - The bar holds no state: its label and actions read your selection or page state, and the
   actions change it.
-- A trigger (`DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item: `<Trigger asChild>`, then
-  `<ActionBar.Item asChild>`, then the button.
+- A trigger (`Tooltip.Trigger`, `DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item:
+  `<Trigger asChild>`, then `<ActionBar.Item asChild>`, then the button. Inside it, the arrow
+  keys still reach the item.
 - Put `disabled` on `ActionBar.Item`, not on the button inside, so the toolbar knows to skip it.
 - The bar is `position: fixed` to the viewport, also for a table inside a card: it stays on
   screen while the user scrolls and selects. An ancestor with `transform`, `filter` or

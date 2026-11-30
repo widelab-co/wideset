@@ -37,8 +37,9 @@
 - `isOpen` defaults to `false`; a bar without it renders invisible.
 - The bar holds no state: its label and actions read your selection or page state, and the
   actions change it.
-- A trigger (`DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item: `<Trigger asChild>`, then
-  `<ActionBar.Item asChild>`, then the button.
+- A trigger (`Tooltip.Trigger`, `DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item:
+  `<Trigger asChild>`, then `<ActionBar.Item asChild>`, then the button. Inside it, the arrow
+  keys still reach the item.
 - Put `disabled` on `ActionBar.Item`, not on the button inside, so the toolbar knows to skip it.
 - The bar is `position: fixed` to the viewport, also for a table inside a card: it stays on
   screen while the user scrolls and selects. An ancestor with `transform`, `filter` or

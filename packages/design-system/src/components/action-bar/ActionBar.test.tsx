@@ -4,6 +4,9 @@ import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from '../checkbox/Checkbox';
+import { Tooltip, TooltipTrigger } from '../tooltip/Tooltip';
+import { TooltipContent } from '../tooltip/TooltipContent';
+import { TooltipLabel } from '../tooltip/TooltipLabel';
 import { ActionBar } from './ActionBar';
 import { ActionBarActions } from './ActionBarActions';
 import { ActionBarItem } from './ActionBarItem';
@@ -249,32 +252,30 @@ describe('ActionBar.Item', () => {
     expect(item).toHaveAttribute('aria-describedby', 'hint');
   });
 
-  it('shows its tooltip on hover', async () => {
-    const user = userEvent.setup();
-    render(
-      <ActionBarActions>
-        <ActionBarItem tooltip="Delete the selected rows" asChild>
-          <button type="button" aria-label="Delete">
-            ×
-          </button>
-        </ActionBarItem>
-      </ActionBarActions>,
-    );
-
-    await user.hover(screen.getByRole('button', { name: 'Delete' }));
-    expect(await screen.findByRole('tooltip')).toHaveTextContent('Delete the selected rows');
-  });
-
-  it('renders no tooltip without the prop', async () => {
+  it('keeps a Tooltip-wrapped item in the toolbar and shows the tooltip', async () => {
     const user = userEvent.setup();
     render(
       <ActionBarActions>
         <ActionBarItem>Publish</ActionBarItem>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <ActionBarItem asChild>
+              <button type="button" aria-label="Delete">
+                ×
+              </button>
+            </ActionBarItem>
+          </TooltipTrigger>
+          <TooltipContent>
+            <TooltipLabel>Delete the selected rows</TooltipLabel>
+          </TooltipContent>
+        </Tooltip>
       </ActionBarActions>,
     );
 
-    await user.hover(screen.getByRole('button', { name: 'Publish' }));
-    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    await user.tab();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveFocus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Delete the selected rows');
   });
 
   it.each([
