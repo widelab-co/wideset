@@ -3,6 +3,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { AppShellContext } from '../app-shell/AppShell.context';
+import { useIsomorphicLayoutEffect } from '../app-shell/AppShell.hooks';
 import type { AppShellSidebarState } from '../app-shell/AppShell.types';
 import { SidebarContext } from './Sidebar.context';
 import type { SidebarProps } from './Sidebar.types';
@@ -11,10 +12,6 @@ import {
   sidebarSurfaceByDirection,
   sidebarVariants,
 } from './Sidebar.variants';
-
-// React 18 warns about useLayoutEffect during server rendering.
-const useIsomorphicLayoutEffect =
-  typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
 const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
   (

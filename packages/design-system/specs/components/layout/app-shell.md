@@ -146,7 +146,8 @@ below are `bg-ws-static-foreground rounded-ws-container-md`, with no border and 
   `className` (`h-[24rem]`).
 - `AppShell.Main`, `AppShell.PageBar` and `AppShell.SidebarTrigger` throw outside an `AppShell`.
 - `AppShell.SidebarTrigger` needs a `Sidebar` in the same `AppShell`; without one it renders nothing.
-  It is not in the server HTML: it appears once the Sidebar registers, before the first paint.
+  The server HTML has an inert, hidden copy in its place, so the page bar does not shift on
+  hydration; the real button replaces it once the Sidebar registers, before the first paint.
 - One `Sidebar` per `AppShell`: the trigger follows the first one; a second one is ignored.
 - `AppShell.PageBar` sticks to the top of `AppShell.Main`. When the content under it scrolls by
   itself (`min-h-0 flex-1` with its own overflow), the bar simply stays above it.
