@@ -41,6 +41,54 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
 </div>
 `;
 
+exports[`Avatar > Snapshots > should match snapshot for a large group with a selected avatar with status 1`] = `
+<div>
+  <div
+    class="w-full is-group group -space-x-ws-4 isolate flex flex-nowrap items-center whitespace-nowrap"
+    data-slot="avatar-group"
+  >
+    <span
+      class="relative inline-flex"
+      data-slot="avatar"
+      style="z-index: 2;"
+    >
+      <span
+        class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-md h-ws-16 w-ws-16 [&_svg]:size-ws-11 [--mask-edge:0.5px] [--mask-position:7px] [--mask-radius:7px] rounded-full mask-[radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))] [mask-clip:no-clip] [mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [mask-repeat:no-repeat] [--mask-bleed:6px] [-webkit-mask-clip:no-clip] [-webkit-mask-image:radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [-webkit-mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))] outline-ws-static-container outline-solid outline-3 bg-ws-non-semantic-yellow-subtle text-ws-non-semantic-yellow-on-subtle"
+        data-slot="avatar-initials"
+      >
+        WD
+      </span>
+      <span
+        aria-hidden="true"
+        class="outline-ws-dynamic-primary-strong-default pointer-events-none absolute inset-0 outline-2 outline-offset-2 outline-solid rounded-full [--mask-edge:0.5px] [--mask-position:7px] [--mask-radius:7px] mask-[radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))] [mask-clip:no-clip] [mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [mask-repeat:no-repeat] [--mask-bleed:6px] [-webkit-mask-clip:no-clip] [-webkit-mask-image:radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [-webkit-mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))]"
+      />
+      <div
+        class="right-ws-2 bottom-ws-2 z-ws-base absolute rounded-full size-ws-6 bg-ws-semantic-inverse-positive"
+        data-slot="avatar-status"
+      >
+        <span
+          class="sr-only"
+        >
+          online
+        </span>
+      </div>
+    </span>
+    <span
+      class="relative inline-flex"
+      data-slot="avatar"
+      style="z-index: 1;"
+    >
+      <span
+        class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-md h-ws-16 w-ws-16 [&_svg]:size-ws-11 [--mask-edge:0.5px] [--mask-position:7px] [--mask-radius:7px] rounded-full outline-ws-static-container outline-solid outline-3 bg-ws-non-semantic-indigo-subtle text-ws-non-semantic-indigo-on-subtle"
+        data-slot="avatar-initials"
+      >
+        WD1
+      </span>
+    </span>
+  </div>
+</div>
+`;
+
 exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`] = `
 <div>
   <div

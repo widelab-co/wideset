@@ -1,12 +1,17 @@
 import { RiBugLine } from '@remixicon/react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from './Avatar';
 import { avatarRoundedOrb, avatarSquareOrb } from './Avatar.assets';
 import { AVATAR_COLORS, getAvatarColor } from './Avatar.colors';
 import { avatarVariants, moreVariants, selectionRingVariants } from './Avatar.variants';
+
+vi.mock('./Avatar.variants', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./Avatar.variants')>();
+  return { ...actual, avatarVariants: vi.fn(actual.avatarVariants) };
+});
 
 describe('Avatar', () => {
   afterEach(() => {
@@ -410,14 +415,15 @@ describe('Avatar', () => {
   });
 
   describe('Group ring', () => {
-    // Figma strokes each avatar of a row outside in Static/Fill/Container, 2px (3px from Large).
-    const ring = (element: Element) =>
-      element.className.split(/\s+/).filter((name) => /^outline-(\d|ws-static)/.test(name));
-    const boxes =
-      '[data-slot="avatar-fallback"], [data-slot="avatar-initials"], [data-slot="avatar-icon"], [data-slot="avatar-agent"]';
+    // Which avatars a row group rings; the ring itself is in the snapshots.
+    const grouped = () => vi.mocked(avatarVariants).mock.calls.map(([props]) => props?.grouped);
 
-    it('should ring every avatar of a row 2px in the container colour', () => {
-      const { container } = render(
+    beforeEach(() => {
+      vi.mocked(avatarVariants).mockClear();
+    });
+
+    it('should set grouped on every kind of avatar in a row group', () => {
+      render(
         <Avatar.Group>
           <Avatar src="https://example.com/ada.png" alt="Ada" />
           <Avatar initials="CD" />
@@ -426,97 +432,24 @@ describe('Avatar', () => {
         </Avatar.Group>,
       );
 
-      const found = [...container.querySelectorAll(boxes)];
-
-      expect(found).toHaveLength(4);
-      for (const box of found) {
-        expect(ring(box)).toEqual(['outline-ws-static-container', 'outline-2']);
-      }
+      expect(grouped().length).toBeGreaterThanOrEqual(4);
+      expect(new Set(grouped())).toEqual(new Set([true]));
     });
 
-    it.each(['lg', 'xl', '2xl'] as const)('should widen the ring to 3px at %s', (size) => {
-      render(
-        <Avatar.Group size={size}>
-          <Avatar initials="CD" />
-        </Avatar.Group>,
-      );
-
-      expect(ring(screen.getByText('CD'))).toEqual(['outline-ws-static-container', 'outline-3']);
-    });
-
-    it('should follow the avatar’s own size rather than the group’s', () => {
-      render(
-        <Avatar.Group size="md">
-          <Avatar initials="AB" />
-          <Avatar initials="CD" size="lg" />
-        </Avatar.Group>,
-      );
-
-      expect(ring(screen.getByText('AB'))).toContain('outline-2');
-      expect(ring(screen.getByText('CD'))).toContain('outline-3');
-    });
-
-    it('should not ring a grid, where avatars do not overlap', () => {
+    it('should not set grouped in a grid, where avatars do not overlap', () => {
       render(
         <Avatar.Group layout="grid">
           <Avatar initials="CD" />
         </Avatar.Group>,
       );
 
-      expect(ring(screen.getByText('CD'))).toEqual([]);
+      expect(grouped()).toEqual([false]);
     });
 
-    it('should not ring an avatar outside a group', () => {
+    it('should not set grouped on an avatar outside a group', () => {
       render(<Avatar initials="CD" />);
 
-      expect(ring(screen.getByText('CD'))).toEqual([]);
-    });
-
-    it('should not ring the overflow badge, which sits behind the others', () => {
-      render(
-        <Avatar.Group>
-          <Avatar initials="CD" />
-          <Avatar.More>+3</Avatar.More>
-        </Avatar.Group>,
-      );
-
-      expect(ring(screen.getByText('+3'))).toEqual([]);
-    });
-
-    it('should keep the ring when a status dot masks the avatar box', () => {
-      // A mask clips everything outside the border box, the outline included, unless no-clip.
-      render(
-        <Avatar.Group>
-          <Avatar initials="CD" status="online" />
-        </Avatar.Group>,
-      );
-
-      expect(screen.getByText('CD')).toHaveClass(
-        'outline-2',
-        '[mask-clip:no-clip]',
-        '[-webkit-mask-clip:no-clip]',
-      );
-    });
-
-    it('should draw the status notch once, so it cannot cut the ring’s top and left edges', () => {
-      // A repeated mask tile puts a notch in the neighbouring tiles too, right where the ring
-      // runs; one tile, larger than the box by `--mask-bleed`, covers the ring instead.
-      const { container } = render(
-        <Avatar.Group>
-          <Avatar initials="CD" status="online" selected />
-        </Avatar.Group>,
-      );
-      const selection = container.querySelector('span[aria-hidden="true"]') as HTMLElement;
-
-      for (const masked of [screen.getByText('CD'), selection]) {
-        expect(masked).toHaveClass(
-          '[--mask-bleed:6px]',
-          '[mask-repeat:no-repeat]',
-          '[-webkit-mask-repeat:no-repeat]',
-        );
-        expect(masked.className).toContain('[mask-size:calc(100%_+_2*var(--mask-bleed))');
-        expect(masked.className).toContain('[mask-position:calc(-1*var(--mask-bleed))');
-      }
+      expect(grouped()).toEqual([false]);
     });
   });
 
@@ -881,6 +814,16 @@ describe('Avatar', () => {
           <Avatar status="online" />
           <Avatar status="offline" />
           <Avatar status="unavailable" />
+        </Avatar.Group>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+
+    it('should match snapshot for a large group with a selected avatar with status', () => {
+      const { container } = render(
+        <Avatar.Group size="lg">
+          <Avatar initials="WD" status="online" selected />
+          <Avatar initials="WD1" />
         </Avatar.Group>,
       );
       expect(container).toMatchSnapshot();
