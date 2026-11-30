@@ -6,11 +6,19 @@ type SelectionBarProps = {
   count: number;
   /** Where focus goes when an action in the bar empties the selection and the bar closes. */
   returnFocusRef: RefObject<HTMLElement | null>;
+  /** Where focus goes when the list has nothing left to select: the page title. */
+  fallbackFocusRef: RefObject<HTMLElement | null>;
   onClear: () => void;
   onDownload: () => void;
   onMove: () => void;
   onArchive: () => void;
 };
+
+/** Focuses `target`, or `fallback` when the target is gone or disabled because the list is empty. */
+export function focusOr(target: HTMLElement | null, fallback: HTMLElement | null) {
+  target?.focus();
+  if (document.activeElement !== target) fallback?.focus();
+}
 
 /**
  * What can be done to every selected file at once, floating over the page while anything is
@@ -21,6 +29,7 @@ type SelectionBarProps = {
 export function SelectionBar({
   count,
   returnFocusRef,
+  fallbackFocusRef,
   onClear,
   onDownload,
   onMove,
@@ -29,9 +38,9 @@ export function SelectionBar({
   const barRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (count === 0 && barRef.current?.contains(document.activeElement)) {
-      returnFocusRef.current?.focus();
+      focusOr(returnFocusRef.current, fallbackFocusRef.current);
     }
-  }, [count, returnFocusRef]);
+  }, [count, returnFocusRef, fallbackFocusRef]);
 
   return (
     <ActionBar ref={barRef} isOpen={count > 0}>

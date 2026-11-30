@@ -39,7 +39,7 @@ import { PageHeader } from './page-header';
 import { PlacesNav } from './places-nav';
 import { RestoreTable } from './restore-table';
 import type { RowAction } from './row-menu';
-import { SelectionBar } from './selection-bar';
+import { focusOr, SelectionBar } from './selection-bar';
 import { FilesSidebar } from './sidebar';
 
 /** One column of the page: the header and the body share its edges. */
@@ -99,11 +99,12 @@ function FilesPage() {
   const [view, setView] = useState<View>('list');
   const [selected, setSelected] = useState<string[]>([]);
   const selectAllRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   /** A dialog opened from the selection bar that emptied the selection: back to the table. */
   const returnFocusToList = (event: Event) => {
     if (selected.length > 0) return;
     event.preventDefault();
-    selectAllRef.current?.focus();
+    focusOr(selectAllRef.current, titleRef.current);
   };
   const [dragging, setDragging] = useState(false);
   const [folderDialog, setFolderDialog] = useState<FolderDialogState>();
@@ -452,6 +453,7 @@ function FilesPage() {
   return (
     <div className={cn(COLUMN, 'gap-ws-12 pt-ws-14 pb-ws-16 flex flex-col')}>
       <PageHeader
+        titleRef={titleRef}
         onUpload={browse}
         quiet={Boolean(folderDialog?.open || nameDialog?.open || emptying)}
       />
@@ -540,6 +542,7 @@ function FilesPage() {
 
       <SelectionBar
         returnFocusRef={selectAllRef}
+        fallbackFocusRef={titleRef}
         count={putAway ? 0 : selected.length}
         collections={collections}
         onClear={() => setSelected([])}

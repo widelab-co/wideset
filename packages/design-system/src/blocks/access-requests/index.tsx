@@ -56,6 +56,7 @@ function AccessPage() {
   const [seatsUsed, setSeatsUsed] = useState(workspace.members);
   const [selected, setSelected] = useState<string[]>([]);
   const selectAllRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const [inviting, setInviting] = useState(false);
   // The person stays while the dialog closes, so its words do not vanish under the fade.
   const [blocking, setBlocking] = useState<{ person: AccessRequest; open: boolean }>();
@@ -126,7 +127,11 @@ function AccessPage() {
 
   return (
     <div className={cn(COLUMN, 'gap-ws-12 pt-ws-14 pb-ws-16 flex flex-col')}>
-      <PageHeader onInvite={() => setInviting(true)} quiet={inviting || Boolean(blocking?.open)} />
+      <PageHeader
+        titleRef={titleRef}
+        onInvite={() => setInviting(true)}
+        quiet={inviting || Boolean(blocking?.open)}
+      />
 
       <Tabs value={tab} onValueChange={(value) => setTab(value as Tab)} className="gap-ws-9">
         <Tabs.List aria-label="Access" className="w-full">
@@ -191,6 +196,7 @@ function AccessPage() {
 
       <SelectionBar
         returnFocusRef={selectAllRef}
+        fallbackFocusRef={titleRef}
         // The bar answers requests, so it shows only on their tab.
         count={tab === 'requests' ? selected.length : 0}
         seatsUsed={seatsUsed}

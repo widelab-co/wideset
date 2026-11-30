@@ -52,6 +52,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<string[]>([]);
   const selectAllRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const inSegment = SEGMENTS.find((item) => item.value === segment)!.match;
   const query = filters.query.trim().toLowerCase();
@@ -93,7 +94,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
           divider={false}
           className="min-h-0 flex-1"
         >
-          <PageHeader line={!canvas} />
+          <PageHeader titleRef={titleRef} line={!canvas} />
           <Tabs.Content
             value={segment}
             className="px-ws-12 ws-scrollbar min-h-0 flex-1 overflow-y-auto"
@@ -138,6 +139,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
       </AppShell.Main>
       <SelectionBar
         returnFocusRef={selectAllRef}
+        fallbackFocusRef={titleRef}
         count={selected.length}
         onClear={() => setSelected([])}
         onAssign={(owner) => {

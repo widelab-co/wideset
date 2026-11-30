@@ -514,24 +514,32 @@ describe('Selection bars', () => {
   // Emptying the selection closes the bar under the focused control: focus goes to the table.
   const Harness = ({
     Bar,
+    emptyList,
   }: {
     Bar: ComponentType<{
       count: number;
       returnFocusRef: React.RefObject<HTMLElement | null>;
+      fallbackFocusRef: React.RefObject<HTMLElement | null>;
       onClear: () => void;
       onAssign: () => void;
     }>;
+    emptyList?: boolean;
   }) => {
     const [count, setCount] = useState(2);
     const target = useRef<HTMLButtonElement>(null);
+    const title = useRef<HTMLHeadingElement>(null);
     return (
       <>
-        <button type="button" ref={target}>
+        <h1 ref={title} tabIndex={-1}>
+          Customers
+        </h1>
+        <button type="button" ref={target} disabled={emptyList && count === 0}>
           Select all
         </button>
         <Bar
           count={count}
           returnFocusRef={target}
+          fallbackFocusRef={title}
           onClear={() => setCount(0)}
           onAssign={() => setCount(0)}
         />
@@ -556,5 +564,13 @@ describe('Selection bars', () => {
     await user.click(owner);
     await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
     expect(getByRole('button', { name: 'Select all' })).toHaveFocus();
+  });
+
+  it('returns focus to the page title when the list has nothing left to select', async () => {
+    const { SelectionBar } = await import('../blocks/customers/selection-bar');
+    const user = userEvent.setup();
+    const { getByRole } = render(<Harness Bar={SelectionBar} emptyList />);
+    await user.click(getByRole('button', { name: 'Clear selection' }));
+    expect(getByRole('heading', { name: 'Customers' })).toHaveFocus();
   });
 });

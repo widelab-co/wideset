@@ -24,7 +24,7 @@ import { formatFiles } from './format';
 import { MoveDialog, pathOf } from './move-dialog';
 import { MoveToast } from './move-toast';
 import { PageHeader } from './page-header';
-import { SelectionBar } from './selection-bar';
+import { focusOr, SelectionBar } from './selection-bar';
 import { FilesSidebar } from './sidebar';
 
 /** One column of the page: the header and the body share its edges. */
@@ -49,11 +49,12 @@ function FilesScreen() {
   const [folder, setFolder] = useState(START_FOLDER);
   const [selected, setSelected] = useState(START_SELECTION);
   const selectAllRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   /** The dialog opens from the selection bar; once it empties the selection, back to the table. */
   const returnFocusToList = (event: Event) => {
     if (selected.length > 0) return;
     event.preventDefault();
-    selectAllRef.current?.focus();
+    focusOr(selectAllRef.current, titleRef.current);
   };
   const [dialog, setDialog] = useState<DialogState>({ key: 0, open: true, ids: START_SELECTION });
   // Where files last went: the dialog opens on it next time.
@@ -185,7 +186,7 @@ function FilesScreen() {
         {/* The page scrolls inside the card, so the card's corners stay put. */}
         <div className="ws-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className={cn(COLUMN, 'gap-ws-12 pt-ws-14 pb-ws-16 flex flex-col')}>
-            <PageHeader title={title} />
+            <PageHeader titleRef={titleRef} title={title} />
             {subfolders.length + here.length > 0 ? (
               <FilesTable
                 selectAllRef={selectAllRef}
@@ -206,6 +207,7 @@ function FilesScreen() {
 
       <SelectionBar
         returnFocusRef={selectAllRef}
+        fallbackFocusRef={titleRef}
         count={selected.length}
         onClear={() => setSelected([])}
         onDownload={() =>

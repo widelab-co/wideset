@@ -5,6 +5,12 @@ import { type RefObject, useLayoutEffect, useRef } from 'react';
 import { ApprovePopup } from './approve-popup';
 import type { Role } from './data';
 
+/** Focuses `target`, or `fallback` when the target is gone or disabled because the list is empty. */
+export function focusOr(target: HTMLElement | null, fallback: HTMLElement | null) {
+  target?.focus();
+  if (document.activeElement !== target) fallback?.focus();
+}
+
 /**
  * The answer for every selected request at once, floating over the page while anything is
  * selected. Approve asks for one role for all of them first, as in the row; Decline declines
@@ -15,6 +21,7 @@ export function SelectionBar({
   count,
   seatsUsed,
   returnFocusRef,
+  fallbackFocusRef,
   onClear,
   onApprove,
   onDecline,
@@ -22,6 +29,8 @@ export function SelectionBar({
   count: number;
   seatsUsed: number;
   returnFocusRef: RefObject<HTMLElement | null>;
+  /** Where focus goes when the list has nothing left to select: the page title. */
+  fallbackFocusRef: RefObject<HTMLElement | null>;
   onClear: () => void;
   onApprove: (role: Role) => void;
   onDecline: () => void;
@@ -29,14 +38,14 @@ export function SelectionBar({
   const barRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (count === 0 && barRef.current?.contains(document.activeElement)) {
-      returnFocusRef.current?.focus();
+      focusOr(returnFocusRef.current, fallbackFocusRef.current);
     }
-  }, [count, returnFocusRef]);
+  }, [count, returnFocusRef, fallbackFocusRef]);
   // A menu or panel opened from the bar hands focus back to its button, which closed with the bar.
   const returnFocusIfClosed = (event: Event) => {
     if (count > 0) return;
     event.preventDefault();
-    returnFocusRef.current?.focus();
+    focusOr(returnFocusRef.current, fallbackFocusRef.current);
   };
 
   return (

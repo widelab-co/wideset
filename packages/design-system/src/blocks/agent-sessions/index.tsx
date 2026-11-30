@@ -62,6 +62,7 @@ export default function AgentSessions() {
   const [filters, setFilters] = useState(NO_FILTERS);
   const [selected, setSelected] = useState<string[]>([]);
   const selectAllRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const words = filters.query.trim().toLowerCase();
   const shown = mapSessions(all, (sessions) =>
@@ -147,7 +148,7 @@ export default function AgentSessions() {
         {/* The page scrolls inside the card, so the card's corners stay put. */}
         <div className="ws-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className={cn(COLUMN, 'gap-ws-12 pt-ws-14 pb-ws-16 flex flex-col')}>
-            <PageHeader />
+            <PageHeader titleRef={titleRef} />
             <section aria-label="Sessions" className="gap-ws-9 flex flex-col">
               <SessionsToolbar values={filters} onChange={setFilters} />
               <SessionsTable
@@ -165,6 +166,7 @@ export default function AgentSessions() {
 
       <SelectionBar
         returnFocusRef={selectAllRef}
+        fallbackFocusRef={titleRef}
         count={picked.length}
         canStop={picked.some(({ state }) => state === 'working' || state === 'needs-you')}
         onClear={() => setSelected([])}

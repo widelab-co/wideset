@@ -5,6 +5,12 @@ import { type RefObject, useLayoutEffect, useRef } from 'react';
 import { type OwnerId, OWNERS } from './data';
 import { PersonAvatar } from './person-avatar';
 
+/** Focuses `target`, or `fallback` when the target is gone or disabled because the list is empty. */
+export function focusOr(target: HTMLElement | null, fallback: HTMLElement | null) {
+  target?.focus();
+  if (document.activeElement !== target) fallback?.focus();
+}
+
 /**
  * The actions on the selected rows, floating over the page while anything is selected. When an
  * action empties the selection, focus goes back to the table's header checkbox instead of
@@ -13,25 +19,28 @@ import { PersonAvatar } from './person-avatar';
 export function SelectionBar({
   count,
   returnFocusRef,
+  fallbackFocusRef,
   onClear,
   onAssign,
 }: {
   count: number;
   returnFocusRef: RefObject<HTMLElement | null>;
+  /** Where focus goes when the list has nothing left to select: the page title. */
+  fallbackFocusRef: RefObject<HTMLElement | null>;
   onClear: () => void;
   onAssign: (owner: OwnerId) => void;
 }) {
   const barRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (count === 0 && barRef.current?.contains(document.activeElement)) {
-      returnFocusRef.current?.focus();
+      focusOr(returnFocusRef.current, fallbackFocusRef.current);
     }
-  }, [count, returnFocusRef]);
+  }, [count, returnFocusRef, fallbackFocusRef]);
   // A menu or panel opened from the bar hands focus back to its button, which closed with the bar.
   const returnFocusIfClosed = (event: Event) => {
     if (count > 0) return;
     event.preventDefault();
-    returnFocusRef.current?.focus();
+    focusOr(returnFocusRef.current, fallbackFocusRef.current);
   };
 
   return (
