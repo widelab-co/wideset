@@ -1,25 +1,20 @@
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from 'src/lib/utils';
 
 import { useButtonContext } from './Button.context';
 import type { ButtonIconProps } from './Button.types';
 import { buttonIconVariants } from './ButtonIcon.variants';
 
-const ButtonIcon = ({ icon: Icon, className }: ButtonIconProps) => {
+const ButtonIcon = ({ icon: Icon, className, ...props }: ButtonIconProps) => {
   const { size } = useButtonContext();
 
   return (
-    <Slot
+    <Icon
       data-slot="button-icon"
-      className={cn(
-        buttonIconVariants({
-          size,
-        }),
-        className,
-      )}
-    >
-      <Icon aria-hidden="true" focusable="false" />
-    </Slot>
+      className={cn(buttonIconVariants({ size }), className)}
+      {...props}
+      aria-hidden="true"
+      focusable="false"
+    />
   );
 };
 

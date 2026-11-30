@@ -1,9 +1,11 @@
 import { RiBugLine } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import type { MouseEventHandler } from 'react';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { Button } from './Button';
+import type { ButtonIconProps } from './Button.types';
 
 describe('Button', () => {
   describe('Basic rendering', () => {
@@ -241,6 +243,40 @@ describe('Button with Button.Icon', () => {
     expect(button).toBeInTheDocument();
     const svg = button.querySelector('svg');
     expect(svg).toHaveClass('h-ws-11 w-ws-11');
+  });
+
+  it('renders adjacent text and numbers in one label beside the icon', () => {
+    const count = 3;
+    render(
+      <Button>
+        <Button.Icon icon={RiBugLine} />
+        Save {count} files
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Save 3 files' });
+    expect(button.children).toHaveLength(2);
+    expect(button.firstElementChild).toHaveAttribute('data-slot', 'button-icon');
+    expect(button.lastElementChild).toHaveClass('px-ws-2');
+    expect(button.lastElementChild?.textContent).toBe('Save 3 files');
+  });
+
+  it('forwards DOM props to the icon SVG', () => {
+    expectTypeOf<ButtonIconProps['onClick']>().toEqualTypeOf<
+      MouseEventHandler<SVGSVGElement> | undefined
+    >();
+
+    render(
+      <Button>
+        <Button.Icon icon={RiBugLine} id="report-icon" data-icon="report" />
+        Report issue
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Report issue' });
+    const icon = button.querySelector('svg');
+    expect(icon).toHaveAttribute('id', 'report-icon');
+    expect(icon).toHaveAttribute('data-icon', 'report');
   });
 });
 
