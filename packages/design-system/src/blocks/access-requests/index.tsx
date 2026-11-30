@@ -9,7 +9,7 @@ import {
   ToastProvider,
   useToast,
 } from '@wideset/react';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { BlockDialog } from './block-dialog';
 import { BlockedTable } from './blocked-table';
@@ -55,6 +55,7 @@ function AccessPage() {
   const [blocked, setBlocked] = useState(initialBlocked);
   const [seatsUsed, setSeatsUsed] = useState(workspace.members);
   const [selected, setSelected] = useState<string[]>([]);
+  const selectAllRef = useRef<HTMLButtonElement>(null);
   const [inviting, setInviting] = useState(false);
   // The person stays while the dialog closes, so its words do not vanish under the fade.
   const [blocking, setBlocking] = useState<{ person: AccessRequest; open: boolean }>();
@@ -142,6 +143,7 @@ function AccessPage() {
 
         <Tabs.Content value="requests">
           <RequestsTable
+            selectAllRef={selectAllRef}
             rows={requests}
             seatsUsed={seatsUsed}
             selected={selected}
@@ -188,6 +190,7 @@ function AccessPage() {
       </Tabs>
 
       <SelectionBar
+        returnFocusRef={selectAllRef}
         // The bar answers requests, so it shows only on their tab.
         count={tab === 'requests' ? selected.length : 0}
         seatsUsed={seatsUsed}

@@ -1,5 +1,5 @@
 import { AppShell, cn, Tabs } from '@wideset/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { CustomersTable, type Sort } from './customers-table';
 import { account, type Customer, CUSTOMERS, type OwnerId, SEGMENTS, type SortKey } from './data';
@@ -51,6 +51,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
   const [sort, setSort] = useState<Sort>({ key: 'lastActivity', direction: 'desc' });
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<string[]>([]);
+  const selectAllRef = useRef<HTMLButtonElement>(null);
 
   const inSegment = SEGMENTS.find((item) => item.value === segment)!.match;
   const query = filters.query.trim().toLowerCase();
@@ -113,6 +114,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
                 onSortChange={(key) => sortBy(key)}
               />
               <CustomersTable
+                selectAllRef={selectAllRef}
                 rows={rows}
                 sort={sort}
                 // A second click on the sorted column turns it round.
@@ -135,6 +137,7 @@ export default function Customers({ direction = 'flat' }: { direction?: Directio
         </Tabs>
       </AppShell.Main>
       <SelectionBar
+        returnFocusRef={selectAllRef}
         count={selected.length}
         onClear={() => setSelected([])}
         onAssign={(owner) => {

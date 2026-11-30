@@ -48,6 +48,13 @@ function FilesScreen() {
   const [files, setFiles] = useState(FILES);
   const [folder, setFolder] = useState(START_FOLDER);
   const [selected, setSelected] = useState(START_SELECTION);
+  const selectAllRef = useRef<HTMLButtonElement>(null);
+  /** The dialog opens from the selection bar; once it empties the selection, back to the table. */
+  const returnFocusToList = (event: Event) => {
+    if (selected.length > 0) return;
+    event.preventDefault();
+    selectAllRef.current?.focus();
+  };
   const [dialog, setDialog] = useState<DialogState>({ key: 0, open: true, ids: START_SELECTION });
   // Where files last went: the dialog opens on it next time.
   const [lastPlace, setLastPlace] = useState(START_DESTINATION);
@@ -181,6 +188,7 @@ function FilesScreen() {
             <PageHeader title={title} />
             {subfolders.length + here.length > 0 ? (
               <FilesTable
+                selectAllRef={selectAllRef}
                 folders={subfolders}
                 files={here}
                 selected={selected}
@@ -197,6 +205,7 @@ function FilesScreen() {
       </AppShell.Main>
 
       <SelectionBar
+        returnFocusRef={selectAllRef}
         count={selected.length}
         onClear={() => setSelected([])}
         onDownload={() =>
@@ -210,6 +219,7 @@ function FilesScreen() {
         key={dialog.key}
         open={dialog.open}
         onOpenChange={(open) => setDialog({ ...dialog, open })}
+        onCloseAutoFocus={returnFocusToList}
         count={dialog.ids.length}
         folders={folders}
         current={folder}

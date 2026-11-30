@@ -18,13 +18,13 @@ export { AccordionTrigger } from './components/accordion/AccordionTrigger';
 export { ActionBar } from './components/action-bar/ActionBar';
 export type {
   ActionBarActionsProps,
-  ActionBarCountProps,
+  ActionBarItemProps,
+  ActionBarLabelProps,
   ActionBarProps,
-  ActionBarSelectAllProps,
 } from './components/action-bar/ActionBar.types';
 export { ActionBarActions } from './components/action-bar/ActionBarActions';
-export { ActionBarCount } from './components/action-bar/ActionBarCount';
-export { ActionBarSelectAll } from './components/action-bar/ActionBarSelectAll';
+export { ActionBarItem } from './components/action-bar/ActionBarItem';
+export { ActionBarLabel } from './components/action-bar/ActionBarLabel';
 export { ActionTile } from './components/action-tile/ActionTile';
 export type {
   DescriptionProps as ActionTileDescriptionProps,

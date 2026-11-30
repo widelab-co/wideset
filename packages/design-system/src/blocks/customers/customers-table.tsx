@@ -1,4 +1,5 @@
 import { Avatar, Checkbox, StatusBadge, Table, Tag } from '@wideset/react';
+import type { Ref } from 'react';
 
 import { type Customer, HEALTH, OWNERS, PLAN_LABEL, type SortKey } from './data';
 import { EmptyState } from './empty-state';
@@ -15,6 +16,7 @@ const COLUMN_COUNT = 8;
  * for the keyboard, and the header's checkbox takes the whole page.
  */
 export function CustomersTable({
+  selectAllRef,
   rows,
   sort,
   onSort,
@@ -23,6 +25,7 @@ export function CustomersTable({
   onAssignToMe,
   onClearFilters,
 }: {
+  selectAllRef?: Ref<HTMLButtonElement>;
   rows: Customer[];
   sort: Sort;
   onSort: (key: SortKey) => void;
@@ -55,6 +58,7 @@ export function CustomersTable({
           <Table.Row>
             <Table.Header className="w-[3.25rem]">
               <Checkbox
+                ref={selectAllRef}
                 aria-label="Select all customers on this page"
                 disabled={rows.length === 0}
                 checked={picked === 0 ? false : picked === ids.length ? true : 'indeterminate'}

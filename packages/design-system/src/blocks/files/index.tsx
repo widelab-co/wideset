@@ -46,8 +46,14 @@ import { FilesSidebar } from './sidebar';
 const COLUMN = 'px-ws-14 mx-auto w-full max-w-[80rem]';
 const MB = 1024 * 1024;
 
-type FolderDialogState = { key: number; mode: 'move' | 'copy'; ids: string[]; open: boolean };
-type NameDialogState = { key: number; open: boolean } & (
+type FolderDialogState = {
+  key: number;
+  mode: 'move' | 'copy';
+  ids: string[];
+  open: boolean;
+  fromBar?: boolean;
+};
+type NameDialogState = { key: number; open: boolean; fromBar?: boolean } & (
   { kind: 'rename'; id: string } | { kind: 'collection'; ids: string[] }
 );
 
@@ -92,6 +98,13 @@ function FilesPage() {
   const [sort, setSort] = useState<SortKey>('modified');
   const [view, setView] = useState<View>('list');
   const [selected, setSelected] = useState<string[]>([]);
+  const selectAllRef = useRef<HTMLButtonElement>(null);
+  /** A dialog opened from the selection bar that emptied the selection: back to the table. */
+  const returnFocusToList = (event: Event) => {
+    if (selected.length > 0) return;
+    event.preventDefault();
+    selectAllRef.current?.focus();
+  };
   const [dragging, setDragging] = useState(false);
   const [folderDialog, setFolderDialog] = useState<FolderDialogState>();
   const [nameDialog, setNameDialog] = useState<NameDialogState>();
@@ -354,6 +367,7 @@ function FilesPage() {
       <RestoreTable rows={rows} trash={place === 'trash'} onRestore={restore} />
     ) : view === 'list' ? (
       <FilesTable
+        selectAllRef={selectAllRef}
         rows={rows}
         selected={selected}
         onSelectedChange={setSelected}
@@ -525,15 +539,28 @@ function FilesPage() {
       </div>
 
       <SelectionBar
+        returnFocusRef={selectAllRef}
         count={putAway ? 0 : selected.length}
         collections={collections}
         onClear={() => setSelected([])}
         onDownload={() => download(selected)}
         onMove={() =>
-          setFolderDialog({ key: ++opened.current, mode: 'move', ids: selected, open: true })
+          setFolderDialog({
+            key: ++opened.current,
+            mode: 'move',
+            ids: selected,
+            open: true,
+            fromBar: true,
+          })
         }
         onCopy={() =>
-          setFolderDialog({ key: ++opened.current, mode: 'copy', ids: selected, open: true })
+          setFolderDialog({
+            key: ++opened.current,
+            mode: 'copy',
+            ids: selected,
+            open: true,
+            fromBar: true,
+          })
         }
         onAddToCollection={(id) =>
           addToCollection(
@@ -542,7 +569,13 @@ function FilesPage() {
           )
         }
         onNewCollection={() =>
-          setNameDialog({ key: ++opened.current, kind: 'collection', ids: selected, open: true })
+          setNameDialog({
+            key: ++opened.current,
+            kind: 'collection',
+            ids: selected,
+            open: true,
+            fromBar: true,
+          })
         }
         onArchive={() => archive(selected)}
         onDelete={() => trash(selected)}
@@ -556,6 +589,7 @@ function FilesPage() {
           folders={items.filter((item) => item.kind === 'folder' && isLive(item))}
           open={folderDialog.open}
           onOpenChange={(next) => setFolderDialog({ ...folderDialog, open: next })}
+          onCloseAutoFocus={folderDialog.fromBar ? returnFocusToList : undefined}
           onConfirm={(parent) =>
             folderDialog.mode === 'move'
               ? moveTo(folderDialog.ids, parent)
@@ -592,6 +626,7 @@ function FilesPage() {
           }
           open={nameDialog.open}
           onOpenChange={(next) => setNameDialog({ ...nameDialog, open: next })}
+          onCloseAutoFocus={nameDialog.fromBar ? returnFocusToList : undefined}
           onSubmit={(name) =>
             nameDialog.kind === 'rename'
               ? change([nameDialog.id], () => ({ name, modified: NOW }))

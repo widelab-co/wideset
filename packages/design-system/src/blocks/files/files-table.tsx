@@ -1,5 +1,6 @@
 import { RiPushpinFill, RiPushpinLine } from '@remixicon/react';
 import { Checkbox, cn, IconButton, ProgressBar, Table } from '@wideset/react';
+import type { Ref } from 'react';
 
 import { type Item, PEOPLE } from './data';
 import { FileIcon } from './file-icon';
@@ -8,6 +9,8 @@ import { PersonAvatar } from './person-avatar';
 import { type RowAction, RowMenu } from './row-menu';
 
 type FilesTableProps = {
+  /** The header checkbox, where focus goes when the selection is cleared from the bar. */
+  selectAllRef?: Ref<HTMLButtonElement>;
   rows: Item[];
   selected: string[];
   onSelectedChange: (ids: string[]) => void;
@@ -23,6 +26,7 @@ type FilesTableProps = {
  * where its date will be, and cannot be selected yet.
  */
 export function FilesTable({
+  selectAllRef,
   rows,
   selected,
   onSelectedChange,
@@ -43,6 +47,7 @@ export function FilesTable({
           <Table.Row>
             <Table.Header className="w-[3.25rem]">
               <Checkbox
+                ref={selectAllRef}
                 aria-label="Select all files"
                 disabled={ids.length === 0}
                 checked={picked === 0 ? false : picked === ids.length ? true : 'indeterminate'}

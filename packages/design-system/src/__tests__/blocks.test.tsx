@@ -1,6 +1,6 @@
 import { act, cleanup, render, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentType, StrictMode, useState } from 'react';
+import { type ComponentType, StrictMode, useRef, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
@@ -507,5 +507,54 @@ describe('Agent session', () => {
     act(() => result.current.session.choose('asking', 'only', 'Chosen answer'));
     expect(answerOf(result.current.turns, 'only')).toBe('Chosen answer');
     expect(sent(result.current.turns)[0]).toBe('Chosen answer');
+  });
+});
+
+describe('Selection bars', () => {
+  // Emptying the selection closes the bar under the focused control: focus goes to the table.
+  const Harness = ({
+    Bar,
+  }: {
+    Bar: ComponentType<{
+      count: number;
+      returnFocusRef: React.RefObject<HTMLElement | null>;
+      onClear: () => void;
+      onAssign: () => void;
+    }>;
+  }) => {
+    const [count, setCount] = useState(2);
+    const target = useRef<HTMLButtonElement>(null);
+    return (
+      <>
+        <button type="button" ref={target}>
+          Select all
+        </button>
+        <Bar
+          count={count}
+          returnFocusRef={target}
+          onClear={() => setCount(0)}
+          onAssign={() => setCount(0)}
+        />
+      </>
+    );
+  };
+
+  it('returns focus to the table when Clear selection empties it', async () => {
+    const { SelectionBar } = await import('../blocks/customers/selection-bar');
+    const user = userEvent.setup();
+    const { getByRole } = render(<Harness Bar={SelectionBar} />);
+    await user.click(getByRole('button', { name: 'Clear selection' }));
+    expect(getByRole('button', { name: 'Select all' })).toHaveFocus();
+  });
+
+  it('returns focus to the table when a menu opened from the bar empties it', async () => {
+    const { SelectionBar } = await import('../blocks/customers/selection-bar');
+    const user = userEvent.setup();
+    const { getByRole, findAllByRole } = render(<Harness Bar={SelectionBar} />);
+    await user.click(getByRole('button', { name: 'Assign owner' }));
+    const [owner] = await findAllByRole('menuitem');
+    await user.click(owner);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    expect(getByRole('button', { name: 'Select all' })).toHaveFocus();
   });
 });

@@ -6,6 +6,7 @@ import {
   RiLoader4Line,
 } from '@remixicon/react';
 import { Card, Checkbox, cn, StatusBadge, Table } from '@wideset/react';
+import type { Ref } from 'react';
 
 import { ChecksMark } from './checks-mark';
 import { type CodeSession, NOW, type Repository, STATES } from './data';
@@ -24,6 +25,8 @@ const IN_CARD =
   '[&_tr>*:first-child]:pl-ws-11 [&_tr>*:last-child]:pr-ws-11 [&_tbody:last-child>tr:last-child>*]:border-b-0';
 
 type SessionsTableProps = {
+  /** The header checkbox, where focus goes when the selection is cleared from the bar. */
+  selectAllRef?: Ref<HTMLButtonElement>;
   /** The repositories with the sessions the filter and the search left. */
   repositories: Repository[];
   selected: string[];
@@ -43,6 +46,7 @@ type SessionsTableProps = {
  * keyboard, and the session's name opens it.
  */
 export function SessionsTable({
+  selectAllRef,
   repositories,
   selected,
   onSelectedChange,
@@ -71,6 +75,7 @@ export function SessionsTable({
             {/* The card's inset, the box and the cell's own padding: 20 + 20 + 16. */}
             <Table.Header className="w-[3.5rem]">
               <Checkbox
+                ref={selectAllRef}
                 aria-label="Select all sessions"
                 disabled={ids.length === 0}
                 checked={picked === 0 ? false : picked === ids.length ? true : 'indeterminate'}

@@ -1,4 +1,5 @@
 import { Checkbox, Table } from '@wideset/react';
+import type { Ref } from 'react';
 
 import { type FileEntry, type Folder, PEOPLE } from './data';
 import { FileIcon } from './file-icon';
@@ -6,6 +7,8 @@ import { formatDateTime, formatModified, formatSize } from './format';
 import { PersonAvatar } from './person-avatar';
 
 type FilesTableProps = {
+  /** The header checkbox, where focus goes when the selection is cleared from the bar. */
+  selectAllRef?: Ref<HTMLButtonElement>;
   folders: Folder[];
   files: FileEntry[];
   selected: string[];
@@ -19,6 +22,7 @@ type FilesTableProps = {
  * here: what is moved, archived or downloaded from this page is files.
  */
 export function FilesTable({
+  selectAllRef,
   folders,
   files,
   selected,
@@ -64,6 +68,7 @@ export function FilesTable({
           <Table.Row>
             <Table.Header className="w-[3.25rem]">
               <Checkbox
+                ref={selectAllRef}
                 aria-label="Select all files"
                 disabled={ids.length === 0}
                 checked={picked === 0 ? false : picked === ids.length ? true : 'indeterminate'}

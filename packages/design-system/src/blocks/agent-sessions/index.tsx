@@ -1,5 +1,5 @@
 import { AppShell, cn } from '@wideset/react';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { account, chatGroups, product, workspace } from './canon';
 import { codeGroups, type CodeSession, NOW, repositories, type Repository } from './data';
@@ -61,6 +61,7 @@ export default function AgentSessions() {
   const [all, setAll] = useState(repositories);
   const [filters, setFilters] = useState(NO_FILTERS);
   const [selected, setSelected] = useState<string[]>([]);
+  const selectAllRef = useRef<HTMLButtonElement>(null);
 
   const words = filters.query.trim().toLowerCase();
   const shown = mapSessions(all, (sessions) =>
@@ -150,6 +151,7 @@ export default function AgentSessions() {
             <section aria-label="Sessions" className="gap-ws-9 flex flex-col">
               <SessionsToolbar values={filters} onChange={setFilters} />
               <SessionsTable
+                selectAllRef={selectAllRef}
                 repositories={shown}
                 selected={selected}
                 onSelectedChange={setSelected}
@@ -162,6 +164,7 @@ export default function AgentSessions() {
       </AppShell.Main>
 
       <SelectionBar
+        returnFocusRef={selectAllRef}
         count={picked.length}
         canStop={picked.some(({ state }) => state === 'working' || state === 'needs-you')}
         onClear={() => setSelected([])}

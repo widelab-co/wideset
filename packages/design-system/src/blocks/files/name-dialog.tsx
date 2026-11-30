@@ -14,6 +14,8 @@ type NameDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (name: string) => void;
+  /** Where focus goes when the dialog closes, instead of back to what opened it. */
+  onCloseAutoFocus?: (event: Event) => void;
 };
 
 /**
@@ -31,6 +33,7 @@ export function NameDialog({
   open,
   onOpenChange,
   onSubmit,
+  onCloseAutoFocus,
 }: NameDialogProps) {
   const fieldId = useId();
   const [name, setName] = useState(initial);
@@ -59,7 +62,7 @@ export function NameDialog({
         onOpenChange(next);
       }}
     >
-      <Modal.Content>
+      <Modal.Content onCloseAutoFocus={onCloseAutoFocus}>
         <form onSubmit={save} noValidate>
           <Modal.Header>
             <Modal.Title>{title}</Modal.Title>

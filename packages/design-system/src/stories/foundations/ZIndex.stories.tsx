@@ -388,16 +388,20 @@ function LayersPage() {
       </div>
 
       <ActionBar isOpen>
-        <ActionBar.Count>3 selected</ActionBar.Count>
+        <ActionBar.Label>3 selected</ActionBar.Label>
         <ActionBar.Actions>
-          <Button preset="border" variant="secondary" size="sm">
-            <Button.Icon icon={RiDownloadLine} />
-            ActionBar — z-ws-sticky
-          </Button>
-          <Button preset="border" variant="danger" size="sm">
-            <Button.Icon icon={RiDeleteBinLine} />
-            Delete
-          </Button>
+          <ActionBar.Item asChild>
+            <Button preset="border" variant="secondary" size="sm">
+              <Button.Icon icon={RiDownloadLine} />
+              ActionBar — z-ws-sticky
+            </Button>
+          </ActionBar.Item>
+          <ActionBar.Item asChild>
+            <Button preset="border" variant="danger" size="sm">
+              <Button.Icon icon={RiDeleteBinLine} />
+              Delete
+            </Button>
+          </ActionBar.Item>
         </ActionBar.Actions>
       </ActionBar>
     </ToastProvider>

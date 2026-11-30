@@ -18,6 +18,8 @@ type FolderDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: (parent: string | null) => void;
+  /** Where focus goes when the dialog closes, instead of back to what opened it. */
+  onCloseAutoFocus?: (event: Event) => void;
 };
 
 /** Folders under a parent, A to Z, each followed by its own, with their depth. */
@@ -43,6 +45,7 @@ export function FolderDialog({
   open,
   onOpenChange,
   onConfirm,
+  onCloseAutoFocus,
 }: FolderDialogProps) {
   const [destination, setDestination] = useState<string>();
 
@@ -65,7 +68,7 @@ export function FolderDialog({
         onOpenChange(next);
       }}
     >
-      <Modal.Content>
+      <Modal.Content onCloseAutoFocus={onCloseAutoFocus}>
         <Modal.Header>
           <Modal.Title>{`${verb} ${what}`}</Modal.Title>
           <Modal.Description>

@@ -1,39 +1,63 @@
 import { RiCloseLine, RiDeleteBinLine, RiDownloadLine, RiUserSharedLine } from '@remixicon/react';
 import { ActionBar, Button, DropdownMenu, IconButton, ListItem } from '@wideset/react';
+import { type RefObject, useLayoutEffect, useRef } from 'react';
 
 import { type OwnerId, OWNERS } from './data';
 import { PersonAvatar } from './person-avatar';
 
-/** The actions on the selected rows, floating over the page while anything is selected. */
+/**
+ * The actions on the selected rows, floating over the page while anything is selected. When an
+ * action empties the selection, focus goes back to the table's header checkbox instead of
+ * falling to the top of the page with the closing bar.
+ */
 export function SelectionBar({
   count,
+  returnFocusRef,
   onClear,
   onAssign,
 }: {
   count: number;
+  returnFocusRef: RefObject<HTMLElement | null>;
   onClear: () => void;
   onAssign: (owner: OwnerId) => void;
 }) {
+  const barRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (count === 0 && barRef.current?.contains(document.activeElement)) {
+      returnFocusRef.current?.focus();
+    }
+  }, [count, returnFocusRef]);
+  // A menu or panel opened from the bar hands focus back to its button, which closed with the bar.
+  const returnFocusIfClosed = (event: Event) => {
+    if (count > 0) return;
+    event.preventDefault();
+    returnFocusRef.current?.focus();
+  };
+
   return (
-    <ActionBar isOpen={count > 0}>
-      <ActionBar.Count>{count} selected</ActionBar.Count>
+    <ActionBar ref={barRef} isOpen={count > 0}>
+      <ActionBar.Label>{count} selected</ActionBar.Label>
       <ActionBar.Actions>
-        <IconButton
-          icon={RiCloseLine}
-          aria-label="Clear selection"
-          variant="secondary"
-          preset="ghost"
-          size="sm"
-          onClick={onClear}
-        />
+        <ActionBar.Item tooltip="Clear selection" asChild>
+          <IconButton
+            icon={RiCloseLine}
+            aria-label="Clear selection"
+            variant="secondary"
+            preset="ghost"
+            size="sm"
+            onClick={onClear}
+          />
+        </ActionBar.Item>
         <DropdownMenu>
           <DropdownMenu.Trigger asChild>
-            <Button variant="secondary" preset="border" size="sm">
-              <Button.Icon icon={RiUserSharedLine} />
-              Assign owner
-            </Button>
+            <ActionBar.Item asChild>
+              <Button variant="secondary" preset="border" size="sm">
+                <Button.Icon icon={RiUserSharedLine} />
+                Assign owner
+              </Button>
+            </ActionBar.Item>
           </DropdownMenu.Trigger>
-          <DropdownMenu.Content side="top" align="start">
+          <DropdownMenu.Content side="top" align="start" onCloseAutoFocus={returnFocusIfClosed}>
             {(Object.keys(OWNERS) as OwnerId[]).map((id) => (
               <DropdownMenu.Item key={id} onSelect={() => onAssign(id)}>
                 <ListItem.Prefix>
@@ -46,14 +70,18 @@ export function SelectionBar({
             ))}
           </DropdownMenu.Content>
         </DropdownMenu>
-        <Button variant="secondary" preset="border" size="sm">
-          <Button.Icon icon={RiDownloadLine} />
-          Export
-        </Button>
-        <Button variant="danger" preset="border" size="sm">
-          <Button.Icon icon={RiDeleteBinLine} />
-          Delete
-        </Button>
+        <ActionBar.Item asChild>
+          <Button variant="secondary" preset="border" size="sm">
+            <Button.Icon icon={RiDownloadLine} />
+            Export
+          </Button>
+        </ActionBar.Item>
+        <ActionBar.Item asChild>
+          <Button variant="danger" preset="border" size="sm">
+            <Button.Icon icon={RiDeleteBinLine} />
+            Delete
+          </Button>
+        </ActionBar.Item>
       </ActionBar.Actions>
     </ActionBar>
   );

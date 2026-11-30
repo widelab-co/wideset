@@ -14,6 +14,7 @@ export function ApprovePopup({
   seatsUsed,
   side = 'bottom',
   onApprove,
+  onCloseAutoFocus,
   children,
 }: {
   /** Who is let in: "Approve Aiko Tanaka", "Approve 3 people". */
@@ -24,6 +25,8 @@ export function ApprovePopup({
   seatsUsed: number;
   side?: 'top' | 'bottom';
   onApprove: (role: Role) => void;
+  /** Where focus goes when the panel closes, instead of back to its button. */
+  onCloseAutoFocus?: (event: Event) => void;
   /** The button that opens it. */
   children: ReactNode;
 }) {
@@ -43,7 +46,12 @@ export function ApprovePopup({
       }}
     >
       <Popup.Trigger asChild>{children}</Popup.Trigger>
-      <Popup.Container side={side} align="end" className="w-[22rem]">
+      <Popup.Container
+        side={side}
+        align="end"
+        className="w-[22rem]"
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
         <Popup.Header>
           <Popup.Title>{title}</Popup.Title>
         </Popup.Header>

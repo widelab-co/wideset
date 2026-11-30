@@ -3,7 +3,7 @@ name: ActionBar
 import: import { ActionBar } from '@wideset/react'
 group: actions
 status: stable
-parts: [ActionBar, ActionBarActions, ActionBarCount, ActionBarSelectAll]
+parts: [ActionBar, ActionBarLabel, ActionBarActions, ActionBarItem]
 related: [Button, IconButton, Checkbox, Tooltip, Table]
 docs: https://wideset.co/components/action-bar
 storybook: components-actionbar--default
@@ -11,93 +11,101 @@ storybook: components-actionbar--default
 
 # ActionBar
 
-> A floating bar with the selection count, Select all and the actions for the selected items.
+> A floating container with a short label and the actions for what the user is working on.
 
 ## When to use
 
-- Bulk actions on selected table rows, list items or files: Publish, Export, Delete.
-- The bar appears while something is selected and goes away when the selection is cleared.
+- Actions on a selection of table rows, list items or files: Publish, Export, Delete.
+- Actions on the state of a page that the user should not lose sight of, such as "Unsaved
+  changes" with Discard and Save.
+- The bar appears while that context exists and goes away when it ends.
 
 ## When not to use
 
-- Actions that are always available, without a selection → `Button` / `IconButton` in the page
-  or table header.
-- Feedback after the bulk action ran → `Toast`.
+- Actions that are always available → `Button` / `IconButton` in the page or table header.
+- Feedback after an action ran → `Toast`.
 - One default action with alternatives → `SplitButton`.
 
 ## Anatomy
 
 ```tsx
 <ActionBar isOpen={selected.length > 0}>
-  <ActionBar.Count>{selected.length} rows selected</ActionBar.Count>
+  <ActionBar.Label>{selected.length} rows selected</ActionBar.Label>
   <ActionBar.Actions>
-    <ActionBar.SelectAll
-      checked={selected.length > 0 && (selected.length === rows.length || 'indeterminate')}
-      onCheckedChange={(checked) => setSelected(checked === true ? rows.map((row) => row.id) : [])}
-    />
-    <Button variant="secondary" size="sm">
-      <Button.Icon icon={RiSendPlaneLine} />
-      Publish
-    </Button>
-    <Tooltip size="sm" arrow={false}>
-      <Tooltip.Trigger asChild>
-        <IconButton
-          variant="danger"
-          preset="ghost"
-          size="sm"
-          icon={RiDeleteBin6Line}
-          aria-label="Delete"
-        />
-      </Tooltip.Trigger>
-      <Tooltip.Content>
-        <Tooltip.Label>Delete</Tooltip.Label>
-      </Tooltip.Content>
-    </Tooltip>
+    <ActionBar.Item tooltip="Clear selection" asChild>
+      <IconButton
+        variant="secondary"
+        preset="ghost"
+        size="sm"
+        icon={RiCloseLine}
+        aria-label="Clear selection"
+      />
+    </ActionBar.Item>
+    <ActionBar.Item asChild>
+      <Button variant="secondary" size="sm">
+        <Button.Icon icon={RiSendPlaneLine} />
+        Publish
+      </Button>
+    </ActionBar.Item>
+    <ActionBar.Item tooltip="Delete" asChild>
+      <IconButton
+        variant="danger"
+        preset="ghost"
+        size="sm"
+        icon={RiDeleteBin6Line}
+        aria-label="Delete"
+      />
+    </ActionBar.Item>
   </ActionBar.Actions>
 </ActionBar>
 ```
 
-`ActionBar.Count` sits on the bar; `ActionBar.Actions` is the raised segment beside it, with
-an optional `ActionBar.SelectAll` first and the actions after it.
+The floating container holds `ActionBar.Label` and `ActionBar.Actions`, the raised segment
+beside it. Every control in the segment is wrapped in `ActionBar.Item asChild`: the item makes
+it one stop of the toolbar, and `tooltip` gives it a small tooltip.
 
 ## Choosing props
 
-| Prop                               | Value                      | Use for                                                        |
-| ---------------------------------- | -------------------------- | -------------------------------------------------------------- |
-| `isOpen`                           | `false` (default) / `true` | Visibility. Tie it to "selection is not empty".                |
-| `position`                         | `bottom` (default)         | Stays clear of the table header and page title.                |
-|                                    | `top`                      | Something already occupies the bottom (chat button, banner).   |
-| `align`                            | `center` (default)         | A full-width table.                                            |
-|                                    | `left` / `right`           | The selection lives in one column (list beside a detail pane). |
-| `checked` on `ActionBar.SelectAll` | `'indeterminate'`          | Some items are selected; a click selects the rest.             |
-|                                    | `true`                     | Every item is selected; a click clears the selection.          |
-| `label` on `ActionBar.SelectAll`   | `'Select all'` (default)   | Translate it, or name the items ("Select all clients").        |
+| Prop                                | Value                      | Use for                                                           |
+| ----------------------------------- | -------------------------- | ----------------------------------------------------------------- |
+| `isOpen`                            | `false` (default) / `true` | Visibility. Tie it to the context, such as "selection not empty". |
+| `position`                          | `bottom` (default)         | Stays clear of the table header and page title.                   |
+|                                     | `top`                      | Something already occupies the bottom (chat button, banner).      |
+| `align`                             | `center` (default)         | A full-width table or page.                                       |
+|                                     | `left` / `right`           | The context lives in one column (list beside a detail pane).      |
+| `tooltip` on `ActionBar.Item`       | text                       | Icon-only actions; repeat the control's `aria-label`.             |
+| `disabled` on `ActionBar.Item`      | `true`                     | An action that does not apply now; the toolbar skips it.          |
+| `aria-label` on `ActionBar.Actions` | `'Actions'` (default)      | Name the toolbar, such as "Actions for the selected clients".     |
 
 ## States
 
 - Open: fades and slides in. Closed: stays mounted, invisible, `aria-hidden` and `inert`, so it
   can animate out.
-- While the bar is open Select all is never unchecked: `'indeterminate'` for some, `true` for all.
 
 ## Content
 
-- The count says what is selected: "4 rows selected", "1 file selected". Write the plural
-  yourself; the bar formats nothing.
-- A few actions, all `size="sm"`: the main one a labelled `Button variant="secondary"`, the rest
-  `IconButton variant="secondary"` with a `Tooltip`, a destructive one last with
-  `variant="danger"`.
+- The label says what the actions apply to: "4 rows selected", "1 file selected", "Unsaved
+  changes". Write the plural yourself; the bar formats nothing.
+- A few actions, all `size="sm"`: the main one a filled `Button variant="secondary"`, the rest
+  ghost or bordered `IconButton`s with a `tooltip`, a destructive one last with
+  `variant="danger"`. A clear or dismiss action is a ghost `IconButton` with `RiCloseLine`.
 - More than four actions: put the rest behind a "More actions" `IconButton` (`RiMoreFill`) that
   opens a `DropdownMenu`.
+- For a selection, Select all stays in the table or list header as a `Checkbox`; the bar does
+  not repeat it.
 
 ## Accessibility
 
-- `ActionBar.Count` is a polite live region (`role="status"`): a screen reader reads the count
-  as it changes, without moving focus.
+- `ActionBar.Actions` is a toolbar: Tab enters it once, the arrow keys, Home and End move
+  between its items, and Tab leaves it. Wrap every control in `ActionBar.Item`, or the arrow
+  keys skip it.
 - Closed, the bar is `inert` and hidden from assistive tech; it cannot be tabbed into.
-- Tab order is the visual order: Select all, then the actions.
-- Icon-only actions need `aria-label`.
-- An action that clears the selection closes the bar under the focused button: move focus back
-  to the table, such as the first row's checkbox.
+- `ActionBar.Label` is plain text. To announce a changing count, render a status message
+  outside the bar (`<p role="status" className="sr-only">`): the bar is hidden while closed, so
+  a live region inside it misses the first selection and the clearing.
+- Icon-only actions need `aria-label`; `tooltip` describes the control but does not name it.
+- An action that empties the selection closes the bar under the focused button: move focus back
+  to the list, such as the header's Select all checkbox.
 
 ## Do / Don't
 
@@ -111,25 +119,28 @@ an optional `ActionBar.SelectAll` first and the actions after it.
 // Don't: actions straight on the bar, outside ActionBar.Actions
 <ActionBar isOpen><Button size="sm">Delete</Button></ActionBar>
 
+// Don't: a control without ActionBar.Item (the arrow keys skip it)
+<ActionBar.Actions><Button size="sm">Delete</Button></ActionBar.Actions>
+
 // Don't: md / lg buttons inside
-<ActionBar.Actions><Button>Delete</Button></ActionBar.Actions>   // use size="sm"
+<ActionBar.Item asChild><Button>Delete</Button></ActionBar.Item>   // use size="sm"
 ```
 
 ## Gotchas
 
 - `isOpen` defaults to `false`; a bar without it renders invisible.
-- The bar holds no selection: `ActionBar.SelectAll` is a `Checkbox`. Pass `checked`, and fill or
-  clear the selection in `onCheckedChange`.
-- Add a button inside `ActionBar.Actions` to clear a partial selection in one step.
-- When migrating, move the formatted `amountSelected` into `ActionBar.Count`, wrap the actions
-  in `ActionBar.Actions`, and use a labelled button for the legacy `onClose` action.
+- The bar holds no state: its label and actions read your selection or page state, and the
+  actions change it.
+- A trigger (`DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item: `<Trigger asChild>`, then
+  `<ActionBar.Item asChild>`, then the button.
+- Put `disabled` on `ActionBar.Item`, not on the button inside, so the toolbar knows to skip it.
 - The bar is `position: fixed` to the viewport, also for a table inside a card: it stays on
   screen while the user scrolls and selects. An ancestor with `transform`, `filter` or
   `contain` (an animated page wrapper, for one) becomes its containing block and pins it to
   that element instead; render the bar outside such a wrapper.
-- Default copy is English ("Select all"); pass `label` to translate it.
+- Default copy is English (the toolbar's `'Actions'`); pass `aria-label` to translate it.
 
 ## API
 
-Full props: `https://wideset-docs.widelab.workers.dev/components/action-bar.md` · Types:
+Full props: `https://wideset.co/components/action-bar.md` · Types:
 `packages/design-system/src/components/action-bar/ActionBar.types.ts`

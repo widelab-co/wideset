@@ -8,6 +8,7 @@ import {
   SplitButton,
   Table,
 } from '@wideset/react';
+import type { Ref } from 'react';
 
 import { ApprovePopup } from './approve-popup';
 import type { AccessRequest, Role } from './data';
@@ -24,6 +25,7 @@ const COLUMNS = 5;
  * declines at once and keeps blocking behind its arrow, since it needs a dialog.
  */
 export function RequestsTable({
+  selectAllRef,
   rows,
   seatsUsed,
   selected,
@@ -32,6 +34,7 @@ export function RequestsTable({
   onDecline,
   onBlock,
 }: {
+  selectAllRef?: Ref<HTMLButtonElement>;
   rows: AccessRequest[];
   seatsUsed: number;
   selected: string[];
@@ -56,6 +59,7 @@ export function RequestsTable({
         <Table.Row>
           <Table.Header className="w-[3.25rem]">
             <Checkbox
+              ref={selectAllRef}
               aria-label="Select all requests"
               disabled={rows.length === 0}
               checked={picked === 0 ? false : picked === rows.length ? true : 'indeterminate'}

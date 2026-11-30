@@ -2,14 +2,15 @@
 
 ## When to use
 
-- Bulk actions on selected table rows, list items or files: Publish, Export, Delete.
-- The bar appears while something is selected and goes away when the selection is cleared.
+- Actions on a selection of table rows, list items or files: Publish, Export, Delete.
+- Actions on the state of a page that the user should not lose sight of, such as "Unsaved
+  changes" with Discard and Save.
+- The bar appears while that context exists and goes away when it ends.
 
 ## When not to use
 
-- Actions that are always available, without a selection → `Button` / `IconButton` in the page
-  or table header.
-- Feedback after the bulk action ran → `Toast`.
+- Actions that are always available → `Button` / `IconButton` in the page or table header.
+- Feedback after an action ran → `Toast`.
 - One default action with alternatives → `SplitButton`.
 
 ## Do / Don't
@@ -24,20 +25,23 @@
 // Don't: actions straight on the bar, outside ActionBar.Actions
 <ActionBar isOpen><Button size="sm">Delete</Button></ActionBar>
 
+// Don't: a control without ActionBar.Item (the arrow keys skip it)
+<ActionBar.Actions><Button size="sm">Delete</Button></ActionBar.Actions>
+
 // Don't: md / lg buttons inside
-<ActionBar.Actions><Button>Delete</Button></ActionBar.Actions>   // use size="sm"
+<ActionBar.Item asChild><Button>Delete</Button></ActionBar.Item>   // use size="sm"
 ```
 
 ## Gotchas
 
 - `isOpen` defaults to `false`; a bar without it renders invisible.
-- The bar holds no selection: `ActionBar.SelectAll` is a `Checkbox`. Pass `checked`, and fill or
-  clear the selection in `onCheckedChange`.
-- Add a button inside `ActionBar.Actions` to clear a partial selection in one step.
-- When migrating, move the formatted `amountSelected` into `ActionBar.Count`, wrap the actions
-  in `ActionBar.Actions`, and use a labelled button for the legacy `onClose` action.
+- The bar holds no state: its label and actions read your selection or page state, and the
+  actions change it.
+- A trigger (`DropdownMenu.Trigger`, `Popup.Trigger`) wraps the item: `<Trigger asChild>`, then
+  `<ActionBar.Item asChild>`, then the button.
+- Put `disabled` on `ActionBar.Item`, not on the button inside, so the toolbar knows to skip it.
 - The bar is `position: fixed` to the viewport, also for a table inside a card: it stays on
   screen while the user scrolls and selects. An ancestor with `transform`, `filter` or
   `contain` (an animated page wrapper, for one) becomes its containing block and pins it to
   that element instead; render the bar outside such a wrapper.
-- Default copy is English ("Select all"); pass `label` to translate it.
+- Default copy is English (the toolbar's `'Actions'`); pass `aria-label` to translate it.

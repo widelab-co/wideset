@@ -10,12 +10,15 @@ import {
   RiStackLine,
 } from '@remixicon/react';
 import { ActionBar, Button, DropdownMenu, IconButton, ListItem } from '@wideset/react';
+import { type RefObject, useLayoutEffect, useRef } from 'react';
 
 import type { Collection } from './data';
 
 type SelectionBarProps = {
   count: number;
   collections: Collection[];
+  /** Where focus goes when an action in the bar empties the selection and the bar closes. */
+  returnFocusRef: RefObject<HTMLElement | null>;
   onClear: () => void;
   onDownload: () => void;
   onMove: () => void;
@@ -29,11 +32,14 @@ type SelectionBarProps = {
 /**
  * What can be done to every selected file at once, floating over the page while anything is
  * selected: take it, put it somewhere, gather it into a collection, put it away. Delete is last
- * and red; it only moves the files to the trash, with Undo in its toast.
+ * and red; it only moves the files to the trash, with Undo in its toast. When an action empties
+ * the selection, focus goes back to the table's header checkbox instead of falling to the top
+ * of the page with the closing bar.
  */
 export function SelectionBar({
   count,
   collections,
+  returnFocusRef,
   onClear,
   onDownload,
   onMove,
@@ -43,39 +49,67 @@ export function SelectionBar({
   onArchive,
   onDelete,
 }: SelectionBarProps) {
+  const barRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (count === 0 && barRef.current?.contains(document.activeElement)) {
+      returnFocusRef.current?.focus();
+    }
+  }, [count, returnFocusRef]);
+  // A menu or panel opened from the bar hands focus back to its button, which closed with the bar.
+  const returnFocusIfClosed = (event: Event) => {
+    if (count > 0) return;
+    event.preventDefault();
+    returnFocusRef.current?.focus();
+  };
+
   return (
-    <ActionBar isOpen={count > 0}>
-      <ActionBar.Count>{count} selected</ActionBar.Count>
+    <ActionBar ref={barRef} isOpen={count > 0}>
+      <ActionBar.Label>{count} selected</ActionBar.Label>
       <ActionBar.Actions>
-        <IconButton
-          icon={RiCloseLine}
-          aria-label="Clear selection"
-          variant="secondary"
-          preset="ghost"
-          size="sm"
-          onClick={onClear}
-        />
-        <Button variant="secondary" preset="border" size="sm" onClick={onDownload}>
-          <Button.Icon icon={RiDownloadLine} />
-          Download
-        </Button>
-        <Button variant="secondary" preset="border" size="sm" onClick={onMove}>
-          <Button.Icon icon={RiFolderTransferLine} />
-          Move
-        </Button>
-        <Button variant="secondary" preset="border" size="sm" onClick={onCopy}>
-          <Button.Icon icon={RiFileCopyLine} />
-          Copy
-        </Button>
+        <ActionBar.Item tooltip="Clear selection" asChild>
+          <IconButton
+            icon={RiCloseLine}
+            aria-label="Clear selection"
+            variant="secondary"
+            preset="ghost"
+            size="sm"
+            onClick={onClear}
+          />
+        </ActionBar.Item>
+        <ActionBar.Item asChild>
+          <Button variant="secondary" preset="border" size="sm" onClick={onDownload}>
+            <Button.Icon icon={RiDownloadLine} />
+            Download
+          </Button>
+        </ActionBar.Item>
+        <ActionBar.Item asChild>
+          <Button variant="secondary" preset="border" size="sm" onClick={onMove}>
+            <Button.Icon icon={RiFolderTransferLine} />
+            Move
+          </Button>
+        </ActionBar.Item>
+        <ActionBar.Item asChild>
+          <Button variant="secondary" preset="border" size="sm" onClick={onCopy}>
+            <Button.Icon icon={RiFileCopyLine} />
+            Copy
+          </Button>
+        </ActionBar.Item>
         <DropdownMenu>
           <DropdownMenu.Trigger asChild>
-            <Button variant="secondary" preset="border" size="sm">
-              <Button.Icon icon={RiStackLine} />
-              Add to collection
-              <Button.Icon icon={RiArrowDownSLine} />
-            </Button>
+            <ActionBar.Item asChild>
+              <Button variant="secondary" preset="border" size="sm">
+                <Button.Icon icon={RiStackLine} />
+                Add to collection
+                <Button.Icon icon={RiArrowDownSLine} />
+              </Button>
+            </ActionBar.Item>
           </DropdownMenu.Trigger>
-          <DropdownMenu.Content side="top" align="start" className="w-[14rem]">
+          <DropdownMenu.Content
+            side="top"
+            align="start"
+            className="w-[14rem]"
+            onCloseAutoFocus={returnFocusIfClosed}
+          >
             {collections.map((collection) => (
               <DropdownMenu.Item
                 key={collection.id}
@@ -100,14 +134,18 @@ export function SelectionBar({
             </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu>
-        <Button variant="secondary" preset="border" size="sm" onClick={onArchive}>
-          <Button.Icon icon={RiArchiveLine} />
-          Archive
-        </Button>
-        <Button variant="danger" preset="border" size="sm" onClick={onDelete}>
-          <Button.Icon icon={RiDeleteBinLine} />
-          Delete
-        </Button>
+        <ActionBar.Item asChild>
+          <Button variant="secondary" preset="border" size="sm" onClick={onArchive}>
+            <Button.Icon icon={RiArchiveLine} />
+            Archive
+          </Button>
+        </ActionBar.Item>
+        <ActionBar.Item asChild>
+          <Button variant="danger" preset="border" size="sm" onClick={onDelete}>
+            <Button.Icon icon={RiDeleteBinLine} />
+            Delete
+          </Button>
+        </ActionBar.Item>
       </ActionBar.Actions>
     </ActionBar>
   );

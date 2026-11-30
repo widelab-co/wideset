@@ -1,10 +1,10 @@
 /**
- * Selecting rows opens the bar; clearing the selection closes it. Select all, in the header and
- * in the bar, shares the rows' state: indeterminate while only some rows are selected, it
- * selects the rest, and once every row is selected it clears them. Clear selection works from
- * either state and returns focus to the table header. The count is a polite live
- * region, so a screen reader reads it out as it changes. Keep the bar mounted and toggle
- * `isOpen`, so it can animate out.
+ * Selecting rows opens the bar; clearing the selection closes it. Select all lives in the table
+ * header, a plain Checkbox: indeterminate while only some rows are selected, it selects the rest,
+ * and once every row is selected it clears them. The bar does not repeat it. Clear selection
+ * returns focus to that header checkbox. The count is announced by a status message outside the
+ * bar, which stays exposed while the bar is closed. Keep the bar mounted and toggle `isOpen`, so
+ * it can animate out.
  */
 import {
   RiCloseLine,
@@ -12,7 +12,7 @@ import {
   RiSendPlaneLine,
   RiShareForwardLine,
 } from '@remixicon/react';
-import { ActionBar, Button, Checkbox, IconButton, Table, Tooltip } from '@wideset/react';
+import { ActionBar, Button, Checkbox, IconButton, Table } from '@wideset/react';
 import { useRef, useState } from 'react';
 
 const clients = [
@@ -32,10 +32,12 @@ export default function ActionBarSelection() {
   const selectAll = (checked: boolean | 'indeterminate') =>
     setSelected(checked === true ? clients.map((client) => client.id) : []);
 
-  const updateFromBar = (checked: boolean | 'indeterminate') => {
-    selectAll(checked);
-    if (checked === false) headerCheckboxRef.current?.focus();
+  const clearSelection = () => {
+    setSelected([]);
+    headerCheckboxRef.current?.focus();
   };
+
+  const count = `${selected.length} ${selected.length === 1 ? 'row' : 'rows'} selected`;
 
   return (
     <div className="relative h-[23rem] w-[34rem] max-w-full [transform:translateZ(0)]">
@@ -72,61 +74,45 @@ export default function ActionBarSelection() {
           ))}
         </Table.Body>
       </Table>
+      <p role="status" className="sr-only">
+        {selected.length > 0 ? count : 'Selection cleared'}
+      </p>
       <ActionBar isOpen={selected.length > 0}>
-        <ActionBar.Count>
-          {selected.length} {selected.length === 1 ? 'row' : 'rows'} selected
-        </ActionBar.Count>
-        <ActionBar.Actions>
-          <ActionBar.SelectAll
-            checked={allSelected || (selected.length > 0 ? 'indeterminate' : false)}
-            onCheckedChange={updateFromBar}
-          />
-          <Tooltip size="sm" arrow={false}>
-            <Tooltip.Trigger asChild>
-              <IconButton
-                variant="secondary"
-                preset="ghost"
-                size="sm"
-                icon={RiCloseLine}
-                aria-label="Clear selection"
-                onClick={() => updateFromBar(false)}
-              />
-            </Tooltip.Trigger>
-            <Tooltip.Content>
-              <Tooltip.Label>Clear selection</Tooltip.Label>
-            </Tooltip.Content>
-          </Tooltip>
-          <Button variant="secondary" size="sm">
-            <Button.Icon icon={RiSendPlaneLine} />
-            Publish
-          </Button>
-          <Tooltip size="sm" arrow={false}>
-            <Tooltip.Trigger asChild>
-              <IconButton
-                variant="secondary"
-                size="sm"
-                icon={RiShareForwardLine}
-                aria-label="Forward"
-              />
-            </Tooltip.Trigger>
-            <Tooltip.Content>
-              <Tooltip.Label>Forward</Tooltip.Label>
-            </Tooltip.Content>
-          </Tooltip>
-          <Tooltip size="sm" arrow={false}>
-            <Tooltip.Trigger asChild>
-              <IconButton
-                variant="danger"
-                preset="ghost"
-                size="sm"
-                icon={RiDeleteBin6Line}
-                aria-label="Delete"
-              />
-            </Tooltip.Trigger>
-            <Tooltip.Content>
-              <Tooltip.Label>Delete</Tooltip.Label>
-            </Tooltip.Content>
-          </Tooltip>
+        <ActionBar.Label>{count}</ActionBar.Label>
+        <ActionBar.Actions aria-label="Actions for the selected clients">
+          <ActionBar.Item tooltip="Clear selection" asChild>
+            <IconButton
+              variant="secondary"
+              preset="ghost"
+              size="sm"
+              icon={RiCloseLine}
+              aria-label="Clear selection"
+              onClick={clearSelection}
+            />
+          </ActionBar.Item>
+          <ActionBar.Item asChild>
+            <Button variant="secondary" size="sm">
+              <Button.Icon icon={RiSendPlaneLine} />
+              Publish
+            </Button>
+          </ActionBar.Item>
+          <ActionBar.Item tooltip="Forward" asChild>
+            <IconButton
+              variant="secondary"
+              size="sm"
+              icon={RiShareForwardLine}
+              aria-label="Forward"
+            />
+          </ActionBar.Item>
+          <ActionBar.Item tooltip="Delete" asChild>
+            <IconButton
+              variant="danger"
+              preset="ghost"
+              size="sm"
+              icon={RiDeleteBin6Line}
+              aria-label="Delete"
+            />
+          </ActionBar.Item>
         </ActionBar.Actions>
       </ActionBar>
     </div>

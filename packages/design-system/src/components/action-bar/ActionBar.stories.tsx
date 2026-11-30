@@ -20,23 +20,24 @@ const meta = {
   tags: ['autodocs'],
   component: ActionBar,
   subcomponents: {
-    'ActionBar.Count': ActionBar.Count,
+    'ActionBar.Label': ActionBar.Label,
     'ActionBar.Actions': ActionBar.Actions,
-    'ActionBar.SelectAll': ActionBar.SelectAll,
+    'ActionBar.Item': ActionBar.Item,
   },
   parameters: {
     docs: {
       description: {
-        component: `ActionBar is a floating bar that appears while items are selected, with the selection count, Select all and the actions for the selection.
-Use it for bulk actions on table rows, list items or files. Actions that need no selection belong in the page or table header as Buttons; confirm a finished bulk action with a Toast.
+        component: `ActionBar is a floating container for actions on what the user is working on, with a short label beside them.
+Use it for actions on a selection of table rows, list items or files, or on the current state of a page, such as unsaved changes. Actions that do not depend on that context belong in the page or table header as Buttons; confirm a finished bulk action with a Toast.
 
 **Composition:**
 \`\`\`
-<ActionBar isOpen>         — the floating bar; keep it mounted and toggle isOpen
-  <ActionBar.Count>        — the selection count, read out politely as it changes
-  <ActionBar.Actions>      — the raised segment
-    <ActionBar.SelectAll>  — selects every item, or clears them once all are selected
-    <Button size="sm">     — the actions; icon-only ones get an aria-label and a Tooltip
+<ActionBar isOpen>               — the floating container; keep it mounted and toggle isOpen
+  <ActionBar.Label>              — the text, such as "4 rows selected" or "Unsaved changes"
+  <ActionBar.Actions>            — the raised segment, a toolbar: one Tab stop, arrow keys inside
+    <ActionBar.Item asChild>     — one control; tooltip="…" adds a small tooltip
+      <IconButton preset="ghost" size="sm">  — clear and secondary icon actions
+      <Button size="sm">         — the main action, filled
   </ActionBar.Actions>
 </ActionBar>
 \`\`\``,
@@ -44,9 +45,6 @@ Use it for bulk actions on table rows, list items or files. Actions that need no
     },
   },
   argTypes: {
-    amountSelected: { table: { disable: true } },
-    onClose: { table: { disable: true } },
-    closeAriaLabel: { table: { disable: true } },
     isOpen: {
       control: 'boolean',
       table: {
@@ -103,8 +101,7 @@ export const Default: Story = {
       },
     },
   },
-  // preview.tsx turns every on* prop into an action; onClose would bring back the legacy bar.
-  render: (args) => <DefaultExample {...args} onClose={undefined} />,
+  render: (args) => <DefaultExample {...args} />,
   args: {
     isOpen: true,
     position: 'bottom',

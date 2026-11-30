@@ -20,6 +20,8 @@ type MoveDialogProps = {
   onCreateFolder: (name: string, parent: string) => string;
   onMove: (destination: string) => void;
   onArchive: () => void;
+  /** Where focus goes when the dialog closes, instead of back to what opened it. */
+  onCloseAutoFocus?: (event: Event) => void;
 };
 
 /** "Proposals / 2026": a folder's path under All files, or All files itself. */
@@ -55,6 +57,7 @@ export function MoveDialog({
   onCreateFolder,
   onMove,
   onArchive,
+  onCloseAutoFocus,
 }: MoveDialogProps) {
   const tree = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState('');
@@ -91,6 +94,7 @@ export function MoveDialog({
   return (
     <Modal open={open} onOpenChange={onOpenChange}>
       <Modal.Content
+        onCloseAutoFocus={onCloseAutoFocus}
         // While a new folder is being named, Esc drops the name, not the dialog.
         onEscapeKeyDown={(event) => naming && event.preventDefault()}
       >

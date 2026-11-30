@@ -1,10 +1,9 @@
 /**
- * `center` (the default) suits a full-width table. Align the bar `left` or `right` when the
- * selection lives in one column of the layout, such as a list beside a detail panel, so the bar
- * stays under the items it acts on. The bar is fixed to the viewport: each box here contains it
+ * `center` (the default) suits a full-width page or table. Align the bar `left` or `right`
+ * when what it acts on lives in one column of the layout, such as a form beside a preview, so
+ * the bar stays under it. The bar is fixed to the viewport: each box here contains it
  * only so the example stays on the card.
  */
-import { RiSendPlaneLine } from '@remixicon/react';
 import { ActionBar, Button } from '@wideset/react';
 
 export default function ActionBarAlignments() {
@@ -16,13 +15,16 @@ export default function ActionBarAlignments() {
           className="rounded-ws-control-lg border-ws-static-base relative h-[5.5rem] [transform:translateZ(0)] overflow-hidden border"
         >
           <ActionBar isOpen align={align}>
-            <ActionBar.Count>2 rows selected</ActionBar.Count>
+            <ActionBar.Label>Unsaved changes</ActionBar.Label>
             <ActionBar.Actions>
-              <ActionBar.SelectAll checked="indeterminate" />
-              <Button variant="secondary" size="sm">
-                <Button.Icon icon={RiSendPlaneLine} />
-                Publish
-              </Button>
+              <ActionBar.Item asChild>
+                <Button variant="secondary" preset="ghost" size="sm">
+                  Discard
+                </Button>
+              </ActionBar.Item>
+              <ActionBar.Item asChild>
+                <Button size="sm">Save</Button>
+              </ActionBar.Item>
             </ActionBar.Actions>
           </ActionBar>
         </div>

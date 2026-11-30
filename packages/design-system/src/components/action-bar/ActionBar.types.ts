@@ -1,3 +1,4 @@
+import type * as ToolbarPrimitive from '@radix-ui/react-toolbar';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ComponentPropsWithoutRef,
@@ -7,50 +8,42 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { CheckboxProps } from '../checkbox/Checkbox.types';
 import type { actionBarVariants } from './ActionBar.variants';
 import type { ActionBarActions } from './ActionBarActions';
-import type { ActionBarCount } from './ActionBarCount';
-import type { ActionBarSelectAll } from './ActionBarSelectAll';
+import type { ActionBarItem } from './ActionBarItem';
+import type { ActionBarLabel } from './ActionBarLabel';
 
-/** Floating actions for the current selection. */
+/** A floating container for actions on what the user is working on. */
 export type ActionBarProps = {
-  /** @deprecated Use `ActionBar.Count` with the formatted selection count. */
-  amountSelected?: number | [count: number, format: (amount: number) => ReactNode];
   /** Controls visibility of the action bar. Defaults to `false`. */
   isOpen?: boolean;
-  /** @deprecated Compose a clear-selection button inside `ActionBar.Actions`. */
-  onClose?: () => void;
-  /** Compose the selection count and its actions. */
+  /** `ActionBar.Label` and `ActionBar.Actions`. */
   children?: ReactNode;
-  /** @deprecated Label the clear-selection button directly. The legacy default is `'Close'`. */
-  closeAriaLabel?: string;
 } & Omit<ComponentPropsWithoutRef<'div'>, 'children'> &
   VariantProps<typeof actionBarVariants> &
   MotionProps;
 
-/** The selection count, read out politely when it changes. */
-export type ActionBarCountProps = ComponentPropsWithoutRef<'p'> & {
-  /** Localized text describing the current selection. */
+/** The bar's text, such as "4 rows selected" or "Unsaved changes". */
+export type ActionBarLabelProps = ComponentPropsWithoutRef<'p'>;
+
+/** The raised segment holding the actions: a toolbar, one Tab stop, arrow keys between items. */
+export type ActionBarActionsProps = ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root> & {
+  /** Accessible name of the toolbar. Defaults to `'Actions'`. */
+  'aria-label'?: string;
+  /** `ActionBar.Item`s, each wrapping one control. */
   children?: ReactNode;
 };
 
-/** The raised segment for the selection controls. */
-export type ActionBarActionsProps = ComponentPropsWithoutRef<'div'> & {
-  /** Optional Select all checkbox followed by actions for the selection. */
-  children?: ReactNode;
-};
-
-/** A checkbox for selecting or clearing all items in the current scope. */
-export type ActionBarSelectAllProps = Omit<CheckboxProps, 'label' | 'description' | 'children'> & {
-  /** Visible label of the checkbox. Defaults to `'Select all'`. */
-  label?: string;
+/** One control in the toolbar; wrap a Button, IconButton or Checkbox with `asChild`. */
+export type ActionBarItemProps = ComponentPropsWithoutRef<typeof ToolbarPrimitive.Button> & {
+  /** Text of a small tooltip shown on hover and focus. On an icon-only control, repeat its `aria-label`. */
+  tooltip?: ReactNode;
 };
 
 export type ActionBarWithSubComponents = ForwardRefExoticComponent<
   ActionBarProps & RefAttributes<HTMLDivElement>
 > & {
-  Count: typeof ActionBarCount;
+  Label: typeof ActionBarLabel;
   Actions: typeof ActionBarActions;
-  SelectAll: typeof ActionBarSelectAll;
+  Item: typeof ActionBarItem;
 };
