@@ -38,6 +38,7 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
           <span
             aria-hidden
             data-slot="app-shell-sidebar-trigger-placeholder"
+            style={props.style}
             className={cn(
               iconButtonVariants({ variant: 'secondary', preset: 'ghost', size: 'sm' }),
               appShellSidebarTriggerVariants(),
