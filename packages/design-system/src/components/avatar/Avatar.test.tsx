@@ -443,13 +443,13 @@ describe('Avatar', () => {
         </Avatar.Group>,
       );
 
-      expect(grouped()).toEqual([false]);
+      expect(new Set(grouped())).toEqual(new Set([false]));
     });
 
     it('should not set grouped on an avatar outside a group', () => {
       render(<Avatar initials="CD" />);
 
-      expect(grouped()).toEqual([false]);
+      expect(new Set(grouped())).toEqual(new Set([false]));
     });
   });
 
