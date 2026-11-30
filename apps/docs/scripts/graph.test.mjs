@@ -16,6 +16,13 @@ import { docs } from './paths.mjs';
 const file = join(docs, 'dist/graph.json');
 const built = existsSync(file);
 const graph = built ? JSON.parse(readFileSync(file, 'utf8')) : null;
+
+if (!built) {
+  console.warn(
+    'graph.test.mjs: skipped, no docs build (apps/docs/dist/graph.json). ' +
+      'Run `pnpm --filter @wideset/docs build` to check the graph agents receive.',
+  );
+}
 const uses = (id) => graph.componentTokens[id].uses;
 const find = (id, part, className) =>
   uses(id).find((use) => use.part === part && use.className === className);
