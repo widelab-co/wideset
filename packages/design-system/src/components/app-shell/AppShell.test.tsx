@@ -333,7 +333,7 @@ describe('AppShell', () => {
         expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded');
       });
 
-      it('is not in the server HTML, where the Sidebar never registers', () => {
+      it('holds its place in the server HTML with an inert copy', () => {
         const html = renderToString(
           <AppShell>
             <Sidebar id="sidebar" defaultCollapsed />
@@ -342,19 +342,39 @@ describe('AppShell', () => {
             </AppShell.Main>
           </AppShell>,
         );
-        expect(html).toContain('data-slot="sidebar"');
-        expect(html).not.toContain('data-slot="app-shell-sidebar-trigger"');
+        const container = document.createElement('div');
+        container.innerHTML = html;
+        const placeholder = container.querySelector(
+          '[data-slot="app-shell-sidebar-trigger-placeholder"]',
+        );
+        expect(placeholder).toHaveAttribute('aria-hidden', 'true');
+        expect(placeholder?.tagName).toBe('SPAN');
+        expect(container.querySelector('button')).toBeNull();
+        expect(container.querySelector('[aria-expanded]')).toBeNull();
       });
 
-      it('is not in the server HTML of a shell with no Sidebar', () => {
-        const html = renderToString(
+      it('drops the inert copy after hydration in a shell with no Sidebar', async () => {
+        const app = (
           <AppShell>
             <AppShell.Main>
               <AppShell.SidebarTrigger />
             </AppShell.Main>
-          </AppShell>,
+          </AppShell>
         );
-        expect(html).not.toContain('data-slot="app-shell-sidebar-trigger"');
+        const container = document.createElement('div');
+        container.innerHTML = renderToString(app);
+        document.body.appendChild(container);
+        const onRecoverableError = vi.fn();
+
+        await act(async () => {
+          hydrateRoot(container, app, { onRecoverableError });
+        });
+
+        expect(
+          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
+        ).toBeNull();
+        expect(onRecoverableError).not.toHaveBeenCalled();
+        container.remove();
       });
 
       it('appears after hydration with the state of the Sidebar', async () => {
@@ -378,6 +398,9 @@ describe('AppShell', () => {
         const trigger = screen.getByRole('button', { name: 'Expand sidebar' });
         expect(trigger).toHaveAttribute('aria-expanded', 'false');
         expect(trigger).toHaveAttribute('aria-controls', 'sidebar');
+        expect(
+          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
+        ).toBeNull();
         expect(onRecoverableError).not.toHaveBeenCalled();
         container.remove();
       });
