@@ -2,7 +2,10 @@ import { RiSideBarLine } from '@remixicon/react';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
+import { ButtonContext } from '../button/Button.context';
+import { ButtonIcon } from '../button/ButtonIcon';
 import { IconButton } from '../button/IconButton';
+import { iconButtonVariants } from '../button/IconButton.variants';
 import { useAppShellContext } from './AppShell.context';
 import { useIsomorphicLayoutEffect } from './AppShell.hooks';
 import type { AppShellSidebarTriggerProps } from './AppShell.types';
@@ -31,20 +34,20 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
       if (isMounted) return null;
 
       return (
-        <IconButton
-          asChild
-          data-slot="app-shell-sidebar-trigger-placeholder"
-          icon={RiSideBarLine}
-          variant="secondary"
-          preset="ghost"
-          size="sm"
-          iconClassName="text-ws-static-subtle size-ws-9"
-          defaultMotion={false}
-          aria-hidden
-          className={cn(appShellSidebarTriggerVariants(), 'pointer-events-none', className)}
-        >
-          <span />
-        </IconButton>
+        <ButtonContext.Provider value={{ size: 'sm', preset: 'ghost' }}>
+          <span
+            aria-hidden
+            data-slot="app-shell-sidebar-trigger-placeholder"
+            className={cn(
+              iconButtonVariants({ variant: 'secondary', preset: 'ghost', size: 'sm' }),
+              appShellSidebarTriggerVariants(),
+              'pointer-events-none',
+              className,
+            )}
+          >
+            <ButtonIcon icon={RiSideBarLine} className="text-ws-static-subtle size-ws-9" />
+          </span>
+        </ButtonContext.Provider>
       );
     }
 
