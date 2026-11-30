@@ -1,7 +1,11 @@
 import '@testing-library/jest-dom';
 
 import { configure } from '@testing-library/react';
-import { vi } from 'vitest';
+import { expect, vi } from 'vitest';
+
+import { stableIdSerializer } from './__tests__/helpers/stable-id-serializer';
+
+expect.addSnapshotSerializer(stableIdSerializer);
 
 // Render in StrictMode, as apps do in development, so stale state and leaky effects fail here.
 configure({ reactStrictMode: true });
