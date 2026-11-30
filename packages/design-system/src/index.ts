@@ -74,8 +74,8 @@ export type {
 } from './components/button/Button.types';
 export { ButtonIcon } from './components/button/ButtonIcon';
 export { ButtonTruncatedText } from './components/button/ButtonTruncatedText';
-export { IconButton, IconButtonIcon } from './components/button/IconButton';
-export type { IconButtonIconProps, IconButtonProps } from './components/button/IconButton.types';
+export { IconButton } from './components/button/IconButton';
+export type { IconButtonProps } from './components/button/IconButton.types';
 export { LinkButton, LinkButtonTruncatedText } from './components/button/LinkButton';
 export type {
   LinkButtonProps,
@@ -115,8 +115,17 @@ export { Checkbox, CheckboxDescription, CheckboxLabel } from './components/check
 export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox/Checkbox.types';
 export { CheckboxGroup } from './components/checkbox/CheckboxGroup';
 export { Chip } from './components/chip/Chip';
-export type { ChipIconProps, ChipProps } from './components/chip/Chip.types';
+export type {
+  ChipActionProps,
+  ChipIconButtonProps,
+  ChipIconProps,
+  ChipLabelProps,
+  ChipProps,
+} from './components/chip/Chip.types';
+export { ChipAction } from './components/chip/ChipAction';
 export { ChipIcon } from './components/chip/ChipIcon';
+export { ChipIconButton } from './components/chip/ChipIconButton';
+export { ChipLabel } from './components/chip/ChipLabel';
 export { ComboBox, ComboBoxIcon, ComboBoxPrefix } from './components/combo-box/ComboBox';
 export type {
   ComboBoxContentProps,
@@ -278,6 +287,24 @@ export type {
 } from './components/multi-select/MultiSelect.types';
 export { MultiSelectOption } from './components/multi-select/MultiSelectOption';
 export { MultiSelectValue } from './components/multi-select/MultiSelectValue';
+export { NavigationBar } from './components/navigation-bar/NavigationBar';
+export type {
+  NavigationBarActionsProps,
+  NavigationBarEndProps,
+  NavigationBarIconProps,
+  NavigationBarItemProps,
+  NavigationBarLabelProps,
+  NavigationBarNavProps,
+  NavigationBarProps,
+  NavigationBarStartProps,
+} from './components/navigation-bar/NavigationBar.types';
+export { NavigationBarActions } from './components/navigation-bar/NavigationBarActions';
+export { NavigationBarEnd } from './components/navigation-bar/NavigationBarEnd';
+export { NavigationBarIcon } from './components/navigation-bar/NavigationBarIcon';
+export { NavigationBarItem } from './components/navigation-bar/NavigationBarItem';
+export { NavigationBarLabel } from './components/navigation-bar/NavigationBarLabel';
+export { NavigationBarNav } from './components/navigation-bar/NavigationBarNav';
+export { NavigationBarStart } from './components/navigation-bar/NavigationBarStart';
 export { Pagination } from './components/pagination/Pagination';
 export type {
   PaginationNumbersProps,

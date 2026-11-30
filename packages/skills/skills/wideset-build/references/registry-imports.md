@@ -35,7 +35,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { Button } from '@/components/ui/wideset/button/Button';`
 - `import { ButtonIcon } from '@/components/ui/wideset/button/ButtonIcon';`
 - `import { ButtonTruncatedText } from '@/components/ui/wideset/button/ButtonTruncatedText';`
-- `import { IconButton, IconButtonIcon } from '@/components/ui/wideset/button/IconButton';`
+- `import { IconButton } from '@/components/ui/wideset/button/IconButton';`
 - `import { LinkButton, LinkButtonTruncatedText } from '@/components/ui/wideset/button/LinkButton';`
 - `import { SplitButton, SplitButtonIcon, SplitButtonTruncatedText } from '@/components/ui/wideset/button/SplitButton';`
 - `import { Calendar } from '@/components/ui/wideset/calendar/Calendar';`
@@ -50,7 +50,10 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { Checkbox, CheckboxDescription, CheckboxLabel } from '@/components/ui/wideset/checkbox/Checkbox';`
 - `import { CheckboxGroup } from '@/components/ui/wideset/checkbox/CheckboxGroup';`
 - `import { Chip } from '@/components/ui/wideset/chip/Chip';`
+- `import { ChipAction } from '@/components/ui/wideset/chip/ChipAction';`
 - `import { ChipIcon } from '@/components/ui/wideset/chip/ChipIcon';`
+- `import { ChipIconButton } from '@/components/ui/wideset/chip/ChipIconButton';`
+- `import { ChipLabel } from '@/components/ui/wideset/chip/ChipLabel';`
 - `import { ComboBox, ComboBoxIcon, ComboBoxPrefix } from '@/components/ui/wideset/combo-box/ComboBox';`
 - `import { ComboBoxContent } from '@/components/ui/wideset/combo-box/ComboBoxContent';`
 - `import { ComboBoxItem } from '@/components/ui/wideset/combo-box/ComboBoxItem';`
@@ -100,6 +103,14 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { MultiSelect, MultiSelectContent, MultiSelectGroup, MultiSelectLabel, MultiSelectSeparator, MultiSelectTrigger } from '@/components/ui/wideset/multi-select/MultiSelect';`
 - `import { MultiSelectOption } from '@/components/ui/wideset/multi-select/MultiSelectOption';`
 - `import { MultiSelectValue } from '@/components/ui/wideset/multi-select/MultiSelectValue';`
+- `import { NavigationBar } from '@/components/ui/wideset/navigation-bar/NavigationBar';`
+- `import { NavigationBarActions } from '@/components/ui/wideset/navigation-bar/NavigationBarActions';`
+- `import { NavigationBarEnd } from '@/components/ui/wideset/navigation-bar/NavigationBarEnd';`
+- `import { NavigationBarIcon } from '@/components/ui/wideset/navigation-bar/NavigationBarIcon';`
+- `import { NavigationBarItem } from '@/components/ui/wideset/navigation-bar/NavigationBarItem';`
+- `import { NavigationBarLabel } from '@/components/ui/wideset/navigation-bar/NavigationBarLabel';`
+- `import { NavigationBarNav } from '@/components/ui/wideset/navigation-bar/NavigationBarNav';`
+- `import { NavigationBarStart } from '@/components/ui/wideset/navigation-bar/NavigationBarStart';`
 - `import { Pagination } from '@/components/ui/wideset/pagination/Pagination';`
 - `import { PaginationNumbers } from '@/components/ui/wideset/pagination/PaginationNumbers';`
 - `import { PaginationOverflow } from '@/components/ui/wideset/pagination/PaginationOverflow';`
@@ -237,13 +248,13 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { AgentProps as AvatarAgentProps, AvatarGroupContextType, AvatarProps, GroupProps as AvatarGroupProps, IconProps as AvatarIconProps, ImageProps as AvatarImageProps, InitialsProps as AvatarInitialsProps, MoreProps as AvatarMoreProps, StatusProps as AvatarStatusProps } from '@/components/ui/wideset/avatar/Avatar.types';`
 - `import type { BreadcrumbsDividerProps, BreadcrumbsItemProps, BreadcrumbsProps, BreadcrumbsWithSubComponents } from '@/components/ui/wideset/breadcrumbs/Breadcrumbs.types';`
 - `import type { ButtonContextValue, ButtonIconProps, ButtonProps, ButtonTruncatedTextProps } from '@/components/ui/wideset/button/Button.types';`
-- `import type { IconButtonIconProps, IconButtonProps } from '@/components/ui/wideset/button/IconButton.types';`
+- `import type { IconButtonProps } from '@/components/ui/wideset/button/IconButton.types';`
 - `import type { LinkButtonProps, LinkButtonTruncatedTextProps } from '@/components/ui/wideset/button/LinkButton.types';`
 - `import type { SplitButtonIconProps, SplitButtonProps, SplitButtonTruncatedTextProps } from '@/components/ui/wideset/button/SplitButton.types';`
 - `import type { CalendarProps } from '@/components/ui/wideset/calendar/Calendar.types';`
 - `import type { CardActionProps, CardContentProps, CardDescriptionProps, CardFooterProps, CardHeaderProps, CardMediaProps, CardProps, CardTitleProps } from '@/components/ui/wideset/card/Card.types';`
 - `import type { CheckboxGroupProps, CheckboxProps } from '@/components/ui/wideset/checkbox/Checkbox.types';`
-- `import type { ChipIconProps, ChipProps } from '@/components/ui/wideset/chip/Chip.types';`
+- `import type { ChipActionProps, ChipIconButtonProps, ChipIconProps, ChipLabelProps, ChipProps } from '@/components/ui/wideset/chip/Chip.types';`
 - `import type { ComboBoxContentProps, ComboBoxContextValue, ComboBoxHighlightedLabelProps, ComboBoxIconProps, ComboBoxItemProps, ComboBoxOption, ComboBoxPrefixProps, ComboBoxProps, ComboBoxTriggerProps } from '@/components/ui/wideset/combo-box/ComboBox.types';`
 - `import type { DatePickerProps } from '@/components/ui/wideset/datepicker/DatePicker.types';`
 - `import type { DateRangePickerProps, DateRangePreset, DateRangeValue } from '@/components/ui/wideset/daterangepicker/DateRangePicker.types';`
@@ -258,6 +269,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { ListItemContentProps, ListItemDescriptionProps, ListItemLabelProps, ListItemPrefixProps, ListItemProps, ListItemSuffixProps, ListItemWithSubComponents } from '@/components/ui/wideset/list-item/ListItem.types';`
 - `import type { ModalBodyProps, ModalCloseProps, ModalContentProps, ModalDescriptionProps, ModalFooterProps, ModalHeaderProps, ModalOverlayProps, ModalProps, ModalTitleProps, ModalTriggerProps } from '@/components/ui/wideset/modal/Modal.types';`
 - `import type { MultiSelectContentProps, MultiSelectGroupProps, MultiSelectLabelProps, MultiSelectOptionProps, MultiSelectOptionType, MultiSelectProps, MultiSelectSeparatorProps, MultiSelectTriggerProps, MultiSelectValueProps } from '@/components/ui/wideset/multi-select/MultiSelect.types';`
+- `import type { NavigationBarActionsProps, NavigationBarEndProps, NavigationBarIconProps, NavigationBarItemProps, NavigationBarLabelProps, NavigationBarNavProps, NavigationBarProps, NavigationBarStartProps } from '@/components/ui/wideset/navigation-bar/NavigationBar.types';`
 - `import type { PaginationNumbersProps, PaginationOverflowProps, PaginationProps, PaginationRowsPerPageProps, PaginationType } from '@/components/ui/wideset/pagination/Pagination.types';`
 - `import type { PopupCloseProps, PopupContainerProps, PopupContentProps, PopupDescriptionProps, PopupFooterProps, PopupHeaderProps, PopupProps, PopupTitleProps, PopupTriggerProps } from '@/components/ui/wideset/popup/Popup.types';`
 - `import type { ProgressBarDescriptionProps, ProgressBarHeaderProps, ProgressBarLabelProps, ProgressBarProps, ProgressBarStatus, ProgressBarTrackProps, ProgressBarType, ProgressBarValueProps, ProgressBarWithSubComponents } from '@/components/ui/wideset/progress-bar/ProgressBar.types';`
