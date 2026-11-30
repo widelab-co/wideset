@@ -51,6 +51,7 @@ export function RowMenu({ item, onAction }: { item: Item; onAction: (action: Row
           variant="secondary"
           preset="ghost"
           aria-label={`Actions for ${item.name}`}
+          data-row-menu={item.id}
         />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="end" className="w-[13rem]">
