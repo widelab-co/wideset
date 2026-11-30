@@ -3,8 +3,9 @@
  * header, a plain Checkbox: indeterminate while only some rows are selected, it selects the rest,
  * and once every row is selected it clears them. The bar does not repeat it. The status Select,
  * searchable, sets the status of every selected row at once and shows the status they share.
- * Clear selection returns focus to that header checkbox. The count is announced by a status message outside the bar, which stays
- * exposed while the bar is closed. Keep the bar mounted and toggle `isOpen`, so it can animate out.
+ * Clear selection returns focus to that header checkbox. The count is announced by a status
+ * message outside the bar, which stays exposed while the bar is closed. Keep the bar mounted and
+ * toggle `isOpen`, so it can animate out.
  */
 import { RiCloseLine, RiDeleteBin6Line, RiShareForwardLine } from '@remixicon/react';
 import {

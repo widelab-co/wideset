@@ -1,8 +1,8 @@
 /**
  * `bottom` (the default) keeps the bar out of the way of the page title and the headers; use
  * `top` when something else already sits at the bottom of the screen, such as a cookie banner
- * or a chat button. Here the bar holds a page's unsaved changes, with Discard and Save. The bar is fixed to the viewport: each box here contains it only so
- * the example stays on the card.
+ * or a chat button. Here the bar holds a page's unsaved changes, with Discard and Save. The bar is
+ * fixed to the viewport: each box here contains it only so the example stays on the card.
  */
 import { ActionBar, Button } from '@wideset/react';
 

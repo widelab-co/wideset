@@ -5,7 +5,7 @@
 
 ActionBar is composed from parts: `ActionBar.Label` for the text, `ActionBar.Actions` for the raised segment, and `ActionBar.Item` around each control, also available as `ActionBarLabel`, `ActionBarActions` and `ActionBarItem`. `ActionBar.Actions` is a toolbar: Tab enters it once and the arrow keys move between its items. For a tooltip, wrap the item in `Tooltip` and `Tooltip.Trigger asChild`.
 
-**Breaking:** `amountSelected`, `onClose` and `closeAriaLabel` are removed, and the bar has a new floating surface. Move the count into `ActionBar.Label`, and the close action and the other controls into `ActionBar.Item`s inside `ActionBar.Actions`:
+**Breaking:** `amountSelected`, `onClose` and `closeAriaLabel` are removed, and the bar has a new floating surface: the static background with the high shadow, the medium container radius, even padding, and rows that wrap within the viewport. Move the count into `ActionBar.Label`, and the close action and the other controls into `ActionBar.Item`s inside `ActionBar.Actions`:
 
 ```tsx
 // Before

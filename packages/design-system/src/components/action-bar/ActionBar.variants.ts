@@ -27,6 +27,17 @@ export const actionBarVariants = cva(
   },
 );
 
+export const actionBarLabelVariants = cva(
+  'px-ws-7 typography-label-sm text-ws-static-strong min-w-0 wrap-break-word',
+);
+
+export const actionBarActionsVariants = cva(
+  cn(
+    'gap-ws-3 px-ws-7 py-ws-4 flex min-w-0 flex-wrap items-center self-stretch',
+    'rounded-ws-control-xl bg-ws-static-foreground shadow-ws-controls-control',
+  ),
+);
+
 export const actionBarMotionVariants = cva('', {
   variants: {
     enabled: {

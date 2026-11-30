@@ -1,6 +1,6 @@
 ---
 name: ActionBar
-import: import { ActionBar, Tooltip } from '@wideset/react'
+import: import { ActionBar } from '@wideset/react'
 group: actions
 status: stable
 parts: [ActionBar, ActionBarLabel, ActionBarActions, ActionBarItem]
