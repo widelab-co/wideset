@@ -602,6 +602,7 @@ jobs:
       # No publish here: on develop this only opens/updates the Version PR
       # (bump package.json + CHANGELOG, consume changesets). Publishing happens on main.
       - name: Create Version Packages PR
+        id: changesets
         uses: changesets/action@v1 # consider pinning to a full SHA
         with:
           version: pnpm version-packages
@@ -609,6 +610,14 @@ jobs:
           commit: 'Version Packages'
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+
+      # pr-labels.yaml gets no run for a PR this job opens with GITHUB_TOKEN, so label it here.
+      - name: Label the Version Packages PR
+        if: steps.changesets.outputs.pullRequestNumber != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.changesets.outputs.pullRequestNumber }}
+        run: gh api "repos/${{ github.repository }}/issues/$PR/labels" -f "labels[]=chore" --silent
 
   chromatic:
     name: Publish to Chromatic
