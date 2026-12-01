@@ -5,19 +5,20 @@ const root = path.resolve(__dirname, '../..');
 
 export const compileCss = (entry: string, inline = '') => {
   const script = `
-    const { preprocessCSS, resolveConfig } = await import('vite');
+    const { default: postcss } = await import('postcss');
     const fs = await import('fs');
+    const { createRequire } = await import('module');
     const [root, entry, inline] = process.argv.slice(1);
     const from = root + '/src/styles/' + entry;
-    const config = await resolveConfig(
-      { root, logLevel: 'silent', css: { postcss: root + '/postcss.config.cjs' } },
-      'serve',
-    );
-    const source =
-      fs.readFileSync(from, 'utf-8') +
-      (inline ? '\\n@source inline("' + inline + '");\\n' : '');
-    const { code } = await preprocessCSS(source, from, config);
-    process.stdout.write(code);
+    const require = createRequire(root + '/postcss.config.cjs');
+    const { plugins } = require('./postcss.config.cjs');
+    const processor = postcss(Object.entries(plugins).map(([name, options]) => require(name)(options)));
+    const source = postcss.parse(fs.readFileSync(from, 'utf-8'), { from });
+    if (inline) {
+      source.append(postcss.atRule({ name: 'source', params: 'inline("' + inline + '")' }));
+    }
+    const { css } = await processor.process(source, { from });
+    process.stdout.write(css);
   `;
   return execFileSync(
     process.execPath,

@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
-const FENCED_CODE = /^ {0,3}(([`~])\2{2,}).*\n([\s\S]*?)^ {0,3}\1\2*[ \t]*$/gm;
+const FENCED_CODE =
+  /^ {0,3}(([`~])\2{2,})(?!\2)(?:(?<=~)[^\r\n]*|[^`\r\n]*)\r?\n([\s\S]*?)^ {0,3}\1\2*[ \t]*\r?$/gm;
 
 const CANDIDATE = /(?:\[[^\]\s]*\]|[^\s'"`{}<>,;=\\])+/g;
 

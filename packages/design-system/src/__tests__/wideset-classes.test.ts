@@ -23,10 +23,34 @@ describe('widesetClassesIn', () => {
       classes: ['p-ws-6'],
     },
     {
+      name: 'a class in a spec with CRLF line endings',
+      file: 'specs/components/card.md',
+      text: '```tsx\r\np-ws-6\r\n```\r\np-ws-prose\r\n',
+      classes: ['p-ws-6'],
+    },
+    {
       name: 'a class in a spec fenced with tildes',
       file: 'specs/components/card.md',
       text: '~~~tsx\n<Card className="p-ws-6" />\n~~~\n',
       classes: ['p-ws-6'],
+    },
+    {
+      name: 'a class in a longer fence containing shorter and different markers',
+      file: 'specs/components/card.md',
+      text: '````tsx\n```\n~~~\np-ws-6\n`````\np-ws-prose\n',
+      classes: ['p-ws-6'],
+    },
+    {
+      name: 'only code when a backtick appears in a fence info string in prose',
+      file: 'specs/components/card.md',
+      text: '```a`b\np-ws-prose\n```tsx\np-ws-6\n```\n',
+      classes: ['p-ws-6'],
+    },
+    {
+      name: 'a class with an opacity modifier and a class with important removed',
+      file: 'src/components/card/Card.tsx',
+      text: '"bg-ws-static-strong/50 p-ws-6!"',
+      classes: ['bg-ws-static-strong/50', 'p-ws-6'],
     },
     {
       name: 'a class after a variant, without the variant',

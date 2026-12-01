@@ -29,4 +29,11 @@ describe('Wideset classes', () => {
       .sort();
     expect(missing).toEqual([]);
   }, 120_000);
+
+  it('compiles a candidate containing quotes and a backslash', () => {
+    const candidate = String.raw`content-['a"b\_c']`;
+    const css = compileCss('index.css', candidate);
+
+    expect(hasRule(css, candidate)).toBe(true);
+  }, 120_000);
 });
