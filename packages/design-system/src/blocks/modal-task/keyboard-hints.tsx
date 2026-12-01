@@ -1,8 +1,8 @@
 import {
   type RemixiconComponentType,
-  RiArrowDownSLine,
+  RiArrowDownLine,
   RiArrowLeftLine,
-  RiArrowUpSLine,
+  RiArrowUpLine,
 } from '@remixicon/react';
 import { Button, IconButton, Modal } from '@wideset/react';
 import { forwardRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
@@ -35,8 +35,8 @@ export function KeyboardHints({ onMove, onBack }: KeyboardHintsProps) {
         <Hint
           keys={
             <span className="gap-ws-3 flex">
-              <KeyButton icon={RiArrowUpSLine} name="Up arrow" onClick={move(-1)} />
-              <KeyButton icon={RiArrowDownSLine} name="Down arrow" onClick={move(1)} />
+              <KeyButton icon={RiArrowUpLine} name="Up arrow" onClick={move(-1)} />
+              <KeyButton icon={RiArrowDownLine} name="Down arrow" onClick={move(1)} />
             </span>
           }
         >

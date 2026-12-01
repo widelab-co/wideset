@@ -1,6 +1,6 @@
 import {
-  RiArrowDownSLine,
-  RiArrowUpSLine,
+  RiArrowDownLine,
+  RiArrowUpLine,
   RiCornerDownLeftLine,
   RiSearchLine,
 } from '@remixicon/react';
@@ -177,8 +177,8 @@ function PaletteBody({ commands, recent, suggested, onRun }: PaletteBodyProps) {
           <Hint
             keys={
               <span className="gap-ws-3 flex">
-                <KeyButton icon={RiArrowUpSLine} name="Up arrow" onClick={() => move(-1)} />
-                <KeyButton icon={RiArrowDownSLine} name="Down arrow" onClick={() => move(1)} />
+                <KeyButton icon={RiArrowUpLine} name="Up arrow" onClick={() => move(-1)} />
+                <KeyButton icon={RiArrowDownLine} name="Down arrow" onClick={() => move(1)} />
               </span>
             }
           >
