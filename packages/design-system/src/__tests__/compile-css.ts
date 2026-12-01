@@ -3,12 +3,6 @@ import path from 'path';
 
 const root = path.resolve(__dirname, '../..');
 
-/**
- * Compiles a theme entry in src/styles/ through Vite's CSS pipeline, as Storybook does: it also
- * drops @imports that follow other statements, which plain PostCSS would not catch. Runs in a
- * child process because esbuild cannot load inside the jsdom test environment. `inline` adds
- * classes (space-separated) that no component uses, so their compiled rules can be asserted.
- */
 export const compileCss = (entry: string, inline = '') => {
   const script = `
     const { preprocessCSS, resolveConfig } = await import('vite');
