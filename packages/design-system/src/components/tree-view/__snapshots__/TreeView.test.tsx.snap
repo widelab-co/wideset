@@ -9,9 +9,9 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
   tabindex="0"
 >
   <li
-    aria-describedby="_r_1_"
+    aria-describedby=":id-2:"
     aria-expanded="true"
-    aria-labelledby="_r_0_"
+    aria-labelledby=":id-1:"
     aria-level="1"
     class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-branch"
@@ -55,14 +55,14 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       <span
         class="min-w-0 flex-1 truncate"
         data-slot="tree-view-label"
-        id="_r_0_"
+        id=":id-1:"
       >
         src
       </span>
       <span
         class="min-w-ws-9 typography-label-sm flex shrink-0 items-center justify-center tabular-nums text-ws-static-subtle in-data-disabled:text-ws-dynamic-secondary-disabled"
         data-slot="tree-view-suffix"
-        id="_r_1_"
+        id=":id-2:"
       >
         2
       </span>
@@ -73,7 +73,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       role="group"
     >
       <li
-        aria-labelledby="_r_2_"
+        aria-labelledby=":id-3:"
         aria-level="2"
         aria-selected="true"
         class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
@@ -93,14 +93,14 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
           <span
             class="min-w-0 flex-1 truncate"
             data-slot="tree-view-label"
-            id="_r_2_"
+            id=":id-3:"
           >
             app.tsx
           </span>
         </div>
       </li>
       <li
-        aria-labelledby="_r_4_"
+        aria-labelledby=":id-4:"
         aria-level="2"
         aria-selected="false"
         class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
@@ -120,7 +120,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
           <span
             class="min-w-0 flex-1 truncate"
             data-slot="tree-view-label"
-            id="_r_4_"
+            id=":id-4:"
           >
             main.tsx
           </span>
@@ -129,7 +129,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     </ul>
   </li>
   <li
-    aria-labelledby="_r_6_"
+    aria-labelledby=":id-5:"
     aria-level="1"
     aria-selected="false"
     class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
@@ -149,7 +149,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       <span
         class="min-w-0 flex-1 truncate"
         data-slot="tree-view-label"
-        id="_r_6_"
+        id=":id-5:"
       >
         package.json
       </span>
@@ -158,7 +158,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
   <li
     aria-disabled="true"
     aria-expanded="false"
-    aria-labelledby="_r_8_"
+    aria-labelledby=":id-6:"
     aria-level="1"
     class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-branch"
@@ -188,14 +188,14 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       <span
         class="min-w-0 flex-1 truncate"
         data-slot="tree-view-label"
-        id="_r_8_"
+        id=":id-6:"
       >
         private
       </span>
     </div>
   </li>
   <li
-    aria-labelledby="_r_a_"
+    aria-labelledby=":id-7:"
     aria-level="1"
     aria-selected="false"
     class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
@@ -215,7 +215,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       <span
         class="min-w-0 flex-1 truncate"
         data-slot="tree-view-label"
-        id="_r_a_"
+        id=":id-7:"
       >
         README.md
       </span>
