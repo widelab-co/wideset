@@ -251,7 +251,7 @@ design can bind it.
 
 ## Skills
 
-There are two sets. **Consumer skills** (`packages/skills`, published as `@wideset/skills`) teach
+There are two sets. **Consumer skills** (`packages/skills`, the package `@wideset/skills`, not on npm yet) teach
 agents to build apps _with_ Wideset. Guidance is written once in `packages/design-system/specs/`;
 `pnpm build:skills` copies the README, patterns and component group READMEs to
 `references/specs/`, and writes `references/good-practices/<id>.md` from each component spec: its

@@ -173,6 +173,32 @@ only a subtree. The package ships the tokens, not a toggle; switching is yours:
 document.documentElement.classList.toggle('dark');
 ```
 
+`useTheme()` from `@wideset/react` reads and sets that class: `isDarkTheme`, `toggleTheme`,
+`setDarkTheme` and `setLightTheme`.
+
+Wideset does not follow the system setting by itself. Without the class the components are
+light, also for someone whose system is dark, so an app chooses its theme instead of getting
+one it did not design for. If the rest of your page reacts to `prefers-color-scheme` (the
+`create-next-app` template does), the page turns dark and the components stay light: remove
+that media query, or follow the system by setting the class before the first paint. In
+`<head>`, as an inline script so it runs before anything is drawn:
+
+```html
+<script>
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => document.documentElement.classList.toggle('dark', system.matches);
+  apply();
+  system.addEventListener('change', apply);
+</script>
+```
+
+In Next.js put it in the root layout with `dangerouslySetInnerHTML` and add
+`suppressHydrationWarning` to `<html>`, since the class is set before React hydrates.
+
+Surfaces that draw their own background (`Card`, `Modal`, `Sidepanel`, `Popup`, `StatusModal`)
+also set their text color, so their content stays readable on a page whose own text color is
+different. Text you place straight on the page takes the page's color.
+
 Override dark values under the same selector:
 
 ```css
