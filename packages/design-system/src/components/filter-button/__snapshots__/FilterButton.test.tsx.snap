@@ -653,7 +653,7 @@ exports[`FilterButton Snapshots > matches snapshot with the list open 1`] = `
       data-slot="filter-button-wrapper"
     >
       <button
-        aria-controls="radix-_r_1c_"
+        aria-controls="radix-:id-1:"
         aria-expanded="true"
         aria-haspopup="dialog"
         class="text-ws-static-base border-ws-dynamic-secondary-default bg-ws-static-highlight-base shadow-ws-controls-control placeholder:text-ws-static-subtle hover:border-ws-dynamic-secondary-hover active:border-ws-dynamic-secondary-pressed relative flex max-w-full cursor-pointer items-center overflow-hidden border text-nowrap focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:outline-solid [&>svg]:text-ws-dynamic-secondary-default [&_svg]:size-ws-9 [&_svg]:shrink-0 rounded-ws-control-lg typography-label-sm h-ws-forms-sm gap-ws-3 pr-ws-5 pl-ws-6 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
@@ -688,12 +688,12 @@ exports[`FilterButton Snapshots > matches snapshot with the list open 1`] = `
     style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 8px); min-width: max-content; --radix-popper-available-width: -20px; --radix-popper-available-height: -18px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px; --radix-popper-transform-origin: 0% 0px;"
   >
     <div
-      class="flex flex-col bg-ws-static-overlay shadow-ws-high outline-hidden origin-radix-popover transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:ws-slide-in-from-top-2 data-[side=left]:slide-in-from-right-ws-2 data-[side=right]:ws-slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-ws-2 ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-fast) data-[state=closed]:duration-(--ws-motion-duration-quick) rounded-ws-container-sm p-ws-3 z-ws-popout max-h-[var(--radix-popover-content-available-height)] w-auto min-w-[max(var(--radix-popover-trigger-width),var(--spacing-ws-28))]"
+      class="flex flex-col bg-ws-static-overlay shadow-ws-high outline-hidden transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick) rounded-ws-container-sm p-ws-3 z-ws-popout max-h-[var(--radix-popover-content-available-height)] w-auto min-w-[max(var(--radix-popover-trigger-width),var(--spacing-ws-28))]"
       data-align="start"
       data-side="bottom"
       data-slot="popup-container"
       data-state="open"
-      id="radix-_r_1c_"
+      id="radix-:id-1:"
       role="dialog"
       style="--radix-popover-content-transform-origin: var(--radix-popper-transform-origin); --radix-popover-content-available-width: var(--radix-popper-available-width); --radix-popover-content-available-height: var(--radix-popper-available-height); --radix-popover-trigger-width: var(--radix-popper-anchor-width); --radix-popover-trigger-height: var(--radix-popper-anchor-height);"
       tabindex="-1"
@@ -720,7 +720,7 @@ exports[`FilterButton Snapshots > matches snapshot with the list open 1`] = `
               class="group relative flex cursor-pointer border disabled:wds-disabled focus-visible:wds-focus-visible radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled w-ws-control-md h-ws-control-md rounded-ws-control-md outline-ws-dynamic-primary-strong-default disabled:text-ws-dynamic-on-primary-disabled radix-state-unchecked:border-ws-static-strong radix-state-unchecked:bg-ws-static-highlight-base radix-state-unchecked:hover:border-ws-dynamic-secondary-hover radix-state-unchecked:active:border-ws-dynamic-secondary-pressed radix-state-checked:border-none radix-state-checked:bg-ws-dynamic-primary-default radix-state-checked:hover:bg-ws-dynamic-primary-hover radix-state-checked:hover:text-ws-dynamic-on-primary-hover radix-state-checked:active:bg-ws-dynamic-primary-pressed radix-state-checked:active:text-ws-dynamic-on-primary-pressed radix-state-indeterminate:border-none radix-state-indeterminate:bg-ws-dynamic-primary-default radix-state-indeterminate:hover:bg-ws-dynamic-primary-hover radix-state-indeterminate:hover:text-ws-dynamic-on-primary-hover radix-state-indeterminate:active:bg-ws-dynamic-primary-pressed radix-state-indeterminate:active:text-ws-dynamic-on-primary-pressed transition-[background-color,border-color] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-smooth-out) pointer-events-none"
               data-slot="checkbox"
               data-state="unchecked"
-              id="_r_1d_"
+              id=":id-2:"
               role="checkbox"
               tabindex="-1"
               type="button"
@@ -750,7 +750,7 @@ exports[`FilterButton Snapshots > matches snapshot with the list open 1`] = `
               class="group relative flex cursor-pointer border disabled:wds-disabled focus-visible:wds-focus-visible radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled w-ws-control-md h-ws-control-md rounded-ws-control-md outline-ws-dynamic-primary-strong-default disabled:text-ws-dynamic-on-primary-disabled radix-state-unchecked:border-ws-static-strong radix-state-unchecked:bg-ws-static-highlight-base radix-state-unchecked:hover:border-ws-dynamic-secondary-hover radix-state-unchecked:active:border-ws-dynamic-secondary-pressed radix-state-checked:border-none radix-state-checked:bg-ws-dynamic-primary-default radix-state-checked:hover:bg-ws-dynamic-primary-hover radix-state-checked:hover:text-ws-dynamic-on-primary-hover radix-state-checked:active:bg-ws-dynamic-primary-pressed radix-state-checked:active:text-ws-dynamic-on-primary-pressed radix-state-indeterminate:border-none radix-state-indeterminate:bg-ws-dynamic-primary-default radix-state-indeterminate:hover:bg-ws-dynamic-primary-hover radix-state-indeterminate:hover:text-ws-dynamic-on-primary-hover radix-state-indeterminate:active:bg-ws-dynamic-primary-pressed radix-state-indeterminate:active:text-ws-dynamic-on-primary-pressed transition-[background-color,border-color] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-smooth-out) pointer-events-none"
               data-slot="checkbox"
               data-state="unchecked"
-              id="_r_1e_"
+              id=":id-3:"
               role="checkbox"
               tabindex="-1"
               type="button"
