@@ -1,12 +1,17 @@
 import { RiBugLine } from '@remixicon/react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from './Avatar';
 import { avatarRoundedOrb, avatarSquareOrb } from './Avatar.assets';
 import { AVATAR_COLORS, getAvatarColor } from './Avatar.colors';
 import { avatarVariants, moreVariants, selectionRingVariants } from './Avatar.variants';
+
+vi.mock('./Avatar.variants', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./Avatar.variants')>();
+  return { ...actual, avatarVariants: vi.fn(actual.avatarVariants) };
+});
 
 describe('Avatar', () => {
   afterEach(() => {
@@ -409,6 +414,45 @@ describe('Avatar', () => {
     });
   });
 
+  describe('Group ring', () => {
+    // Which avatars a row group rings; the ring itself is in the snapshots.
+    const grouped = () => vi.mocked(avatarVariants).mock.calls.map(([props]) => props?.grouped);
+
+    beforeEach(() => {
+      vi.mocked(avatarVariants).mockClear();
+    });
+
+    it('should set grouped on every kind of avatar in a row group', () => {
+      render(
+        <Avatar.Group>
+          <Avatar src="https://example.com/ada.png" alt="Ada" />
+          <Avatar initials="CD" />
+          <Avatar aria-label="Bug" icon={<RiBugLine />} />
+          <Avatar agent />
+        </Avatar.Group>,
+      );
+
+      expect(grouped().length).toBeGreaterThanOrEqual(4);
+      expect(new Set(grouped())).toEqual(new Set([true]));
+    });
+
+    it('should not set grouped in a grid, where avatars do not overlap', () => {
+      render(
+        <Avatar.Group layout="grid">
+          <Avatar initials="CD" />
+        </Avatar.Group>,
+      );
+
+      expect(new Set(grouped())).toEqual(new Set([false]));
+    });
+
+    it('should not set grouped on an avatar outside a group', () => {
+      render(<Avatar initials="CD" />);
+
+      expect(new Set(grouped())).toEqual(new Set([false]));
+    });
+  });
+
   describe('Review regressions', () => {
     const hueOf = (el: HTMLElement | null) =>
       el?.className.match(/bg-ws-non-semantic-([a-z]+)-subtle/)?.[1] ?? null;
@@ -770,6 +814,16 @@ describe('Avatar', () => {
           <Avatar status="online" />
           <Avatar status="offline" />
           <Avatar status="unavailable" />
+        </Avatar.Group>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+
+    it('should match snapshot for a large group with a selected avatar with status', () => {
+      const { container } = render(
+        <Avatar.Group size="lg">
+          <Avatar initials="WD" status="online" selected />
+          <Avatar initials="WD1" />
         </Avatar.Group>,
       );
       expect(container).toMatchSnapshot();
