@@ -1,4 +1,4 @@
-import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentType, StrictMode, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -189,6 +189,33 @@ describe('Payment form keyboard navigation', () => {
 
     await user.keyboard('{ArrowLeft}');
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+});
+
+describe('Task side panel navigation', () => {
+  it('keeps the focus in the panel when a footer key moves to the next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setIndex(direction === 'next' ? 1 : 0)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
   });
 });
 

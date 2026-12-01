@@ -1,9 +1,9 @@
 import {
   type RemixiconComponentType,
   RiAddLine,
-  RiArrowDownSLine,
+  RiArrowDownLine,
   RiArrowLeftLine,
-  RiArrowUpSLine,
+  RiArrowUpLine,
   RiChat2Line,
   RiCloseLine,
   RiMoreFill,
@@ -23,7 +23,7 @@ import {
   Tag,
   type TagProps,
 } from '@wideset/react';
-import { Fragment, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, type KeyboardEvent, type MouseEvent, type ReactNode, useRef } from 'react';
 
 /*
   The task side panel, one file so it can be copied on its own: the Gantt starting point carries a
@@ -88,19 +88,23 @@ export function TaskSidepanel({
   onNavigate,
   onParent,
 }: TaskSidepanelProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  // The next record remounts the content, and a focused control in it goes too: focus then
+  // returns to the panel, so the next arrow still reaches it.
+  const navigate = (direction: 'previous' | 'next') => {
+    onNavigate?.(direction);
+    requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (panel && !panel.contains(document.activeElement)) panel.focus();
+    });
+  };
   // The footer promises only the keys that work: each hint comes with its handler.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;
     if (target.closest('input, textarea, [contenteditable="true"], [role="tablist"]')) return;
     if (onNavigate && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
       event.preventDefault();
-      // The next record remounts the content, and a focused control in it goes too: focus then
-      // returns to the panel, so the next arrow still reaches it.
-      const panel = event.currentTarget;
-      onNavigate(event.key === 'ArrowUp' ? 'previous' : 'next');
-      requestAnimationFrame(() => {
-        if (!panel.contains(document.activeElement)) panel.focus();
-      });
+      navigate(event.key === 'ArrowUp' ? 'previous' : 'next');
     } else if (onParent && event.key === 'ArrowLeft') {
       event.preventDefault();
       onParent();
@@ -109,6 +113,7 @@ export function TaskSidepanel({
   return (
     <Sidepanel open={open} onOpenChange={onOpenChange} modal={false}>
       <Sidepanel.Panel
+        ref={panelRef}
         size="sm"
         // Without the scrim, Figma raises the panel on Elevation/High (an override on the instance).
         className="shadow-ws-high"
@@ -259,14 +264,14 @@ export function TaskSidepanel({
                   keys={
                     <span className="gap-ws-3 flex">
                       <KeyButton
-                        icon={RiArrowUpSLine}
+                        icon={RiArrowUpLine}
                         name="Up arrow"
-                        onClick={() => onNavigate('previous')}
+                        onClick={() => navigate('previous')}
                       />
                       <KeyButton
-                        icon={RiArrowDownSLine}
+                        icon={RiArrowDownLine}
                         name="Down arrow"
-                        onClick={() => onNavigate('next')}
+                        onClick={() => navigate('next')}
                       />
                     </span>
                   }
