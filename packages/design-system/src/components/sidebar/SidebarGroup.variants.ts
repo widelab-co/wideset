@@ -4,7 +4,7 @@ import { cn } from 'src/lib/utils';
 import { hoverTintMotion } from '../../motion/recipes';
 
 /** The ring sits inside the row, as on the items: an outer one would be clipped by the scroll area. */
-const insetFocus =
+export const insetFocus =
   'focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current';
 
 export const sidebarGroupVariants = cva(
@@ -29,28 +29,6 @@ export const sidebarGroupTriggerVariants = cva(
 );
 
 export const sidebarGroupContentVariants = cva('flex min-w-0 flex-col gap-[inherit]');
-
-// The row owns its height. The collapsible variant's button supplies its own padding.
-export const sidebarSectionHeaderVariants = cva('flex min-w-0 items-end contain-inline-size', {
-  variants: {
-    collapsible: { true: 'h-ws-18', false: 'h-ws-16 px-ws-5 py-ws-3' },
-  },
-});
-
-/** The whole header is the toggle, with the chevron following the title in its colour. */
-export const sidebarSectionHeaderToggleVariants = cva(
-  cn(
-    'rounded-ws-control-lg p-ws-5 gap-ws-3 flex w-full min-w-0 cursor-pointer items-center text-left',
-    'text-ws-static-subtle hover:text-ws-static-strong',
-    insetFocus,
-  ),
-  {
-    variants: {
-      collapsed: { true: 'justify-center', false: '' },
-    },
-    defaultVariants: { collapsed: false },
-  },
-);
 
 /** Closed it points at the row (right), open it turns down to the rows it shows. */
 export const sidebarGroupChevronVariants = cva('size-ws-10 shrink-0', {

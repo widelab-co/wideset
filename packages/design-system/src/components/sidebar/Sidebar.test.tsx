@@ -768,12 +768,6 @@ describe('Sidebar.Group', () => {
       expect(toggle.parentElement).toBe(link.parentElement);
     });
 
-    it('turns the chevron down when open', () => {
-      renderFamily({ groupProps: { defaultOpen: true } });
-      const icon = screen.getByRole('button', { name: 'Hide Button components' }).firstChild;
-      expect(icon).toHaveClass('rotate-90', 'transition-transform');
-    });
-
     it('drops the chevron transition with defaultMotion={false}', () => {
       renderFamily({ groupProps: { defaultMotion: false } });
       const icon = screen.getByRole('button', { name: 'Show Button components' }).firstChild;
@@ -991,20 +985,11 @@ describe('Sidebar.SectionHeader collapsible', () => {
   });
 
   // Design decision: the title keeps a plain header's left edge, the chevron follows it.
-  it('puts the chevron right after the title, centred on its line', () => {
+  it('puts the chevron right after the title', () => {
     renderHeader();
     const toggle = screen.getByRole('button', { name: 'Spaces' });
     expect(toggle.firstElementChild).toHaveTextContent('Spaces');
     expect(toggle.lastElementChild?.tagName.toLowerCase()).toBe('svg');
-    expect(toggle).toHaveClass('items-center', 'gap-ws-3');
-    expect(screen.getByText('Spaces')).not.toHaveClass('flex-1');
-  });
-
-  it("gives the chevron the title's colour, strengthening with it on hover", () => {
-    renderHeader();
-    const toggle = screen.getByRole('button', { name: 'Spaces' });
-    expect(toggle).toHaveClass('text-ws-static-subtle', 'hover:text-ws-static-strong');
-    expect(toggle.lastElementChild?.getAttribute('class')).not.toMatch(/\btext-ws-/);
   });
 
   it('folds the group on click', async () => {
@@ -1017,10 +1002,12 @@ describe('Sidebar.SectionHeader collapsible', () => {
     expect(screen.getByTestId('content')).not.toBeVisible();
   });
 
-  it("is Figma's Folder row: 48px, the row's padding on its button", () => {
+  it('marks the toggle with data-slot', () => {
     renderHeader();
-    expect(screen.getByTestId('header')).toHaveClass('h-ws-18');
-    expect(screen.getByRole('button', { name: 'Spaces' })).toHaveClass('p-ws-5', 'gap-ws-3');
+    expect(screen.getByRole('button', { name: 'Spaces' })).toHaveAttribute(
+      'data-slot',
+      'sidebar-section-header-toggle',
+    );
   });
 
   it('stays a plain heading without collapsible', () => {

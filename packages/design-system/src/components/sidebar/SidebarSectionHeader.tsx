@@ -4,12 +4,11 @@ import { cn } from 'src/lib/utils';
 
 import { SidebarContext, useSidebarGroupContext } from './Sidebar.context';
 import type { SidebarSectionHeaderProps } from './Sidebar.types';
+import { sidebarGroupChevronVariants, sidebarGroupMotionVariants } from './SidebarGroup.variants';
 import {
-  sidebarGroupChevronVariants,
-  sidebarGroupMotionVariants,
   sidebarSectionHeaderToggleVariants,
   sidebarSectionHeaderVariants,
-} from './SidebarGroup.variants';
+} from './SidebarSectionHeader.variants';
 
 /**
  * A collapsible section toggle places the chevron next to the title so the title keeps the
@@ -22,6 +21,7 @@ const SectionHeaderToggle = ({ children }: { children: React.ReactNode }) => {
   return (
     <button
       type="button"
+      data-slot="sidebar-section-header-toggle"
       aria-expanded={isOpen}
       aria-controls={contentId}
       onClick={toggle}

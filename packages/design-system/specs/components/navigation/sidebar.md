@@ -111,6 +111,9 @@ The root fills its parent's height; place it in a full-height flex row next to t
   stay mounted but hidden. Collapsed, a group headed by an item hides its chevron and its rows
   (the rail shows the head's icon); a collapsible section shows its chevron alone and still folds.
 - A collapsible section header puts its chevron right after the title, in the title's colour.
+
+## Content
+
 - Labels are page names, one or two words, sentence case.
 - Every item has an icon: collapsed mode shows nothing else.
 - A count or badge on a row is its `suffix` (`suffix={3}`): it sits on the row's right edge,
