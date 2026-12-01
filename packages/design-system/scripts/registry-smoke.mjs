@@ -366,6 +366,18 @@ export default function Page() {
         </TabsList>
         <TabsContent value="one">Tab content</TabsContent>
       </Tabs>
+      <TreeView aria-label="Files" defaultExpanded={['src']}>
+        <TreeViewBranch value="src">
+          <TreeViewRow>
+            <TreeViewLabel>src</TreeViewLabel>
+          </TreeViewRow>
+          <TreeViewGroup>
+            <TreeViewItem value="src/app.tsx">
+              <TreeViewLabel>app.tsx</TreeViewLabel>
+            </TreeViewItem>
+          </TreeViewGroup>
+        </TreeViewBranch>
+      </TreeView>
       <Modal>
         <ModalTrigger asChild>
           <Button>Open</Button>
@@ -400,6 +412,12 @@ import { TabsContent } from '@/components/ui/wideset/tabs/TabsContent';
 import { TabsItem } from '@/components/ui/wideset/tabs/TabsItem';
 import { TabsLabel } from '@/components/ui/wideset/tabs/TabsLabel';
 import { TabsList } from '@/components/ui/wideset/tabs/TabsList';
+import { TreeView } from '@/components/ui/wideset/tree-view/TreeView';
+import { TreeViewBranch } from '@/components/ui/wideset/tree-view/TreeViewBranch';
+import { TreeViewGroup } from '@/components/ui/wideset/tree-view/TreeViewGroup';
+import { TreeViewItem } from '@/components/ui/wideset/tree-view/TreeViewItem';
+import { TreeViewLabel } from '@/components/ui/wideset/tree-view/TreeViewLabel';
+import { TreeViewRow } from '@/components/ui/wideset/tree-view/TreeViewRow';
 import { cn } from '@/lib/wideset/utils';`,
   }),
   // The npm package: client bundle for components, server-safe entry for cn().
@@ -421,6 +439,12 @@ import { cn } from '@/lib/wideset/utils';`,
   TabsItem,
   TabsLabel,
   TabsList,
+  TreeView,
+  TreeViewBranch,
+  TreeViewGroup,
+  TreeViewItem,
+  TreeViewLabel,
+  TreeViewRow,
 } from '@wideset/react';
 import { cn } from '@wideset/react/utils';
 
@@ -599,6 +623,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       throw new Error(`${route} was built but does not render "${marker}"`);
     }
     log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
+  }
+  // Server-rendered parts arrive as client references: a part that recognised its children by
+  // type would render the open folder as a leaf, with no group.
+  for (const route of ['index', 'pkg']) {
+    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
+    if (!html.includes('aria-expanded="true"') || !html.includes('app.tsx')) {
+      throw new Error(`${route}: TreeView rendered its open folder as a leaf`);
+    }
+    log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
   }
   log(`ok    Next.js App Router: ${all.length} items installed, 3 pages built`);
 }

@@ -6,10 +6,12 @@ import { useDefaultMotion } from '../../motion/MotionProvider';
 import { TreeViewContext } from './TreeView.context';
 import { parentItem, typeAheadTarget, visibleItems } from './TreeView.logic';
 import type { TreeViewProps, TreeViewWithSubComponents } from './TreeView.types';
+import { TreeViewBranch } from './TreeViewBranch';
 import { TreeViewGroup } from './TreeViewGroup';
 import { TreeViewIcon } from './TreeViewIcon';
 import { TreeViewItem } from './TreeViewItem';
 import { TreeViewLabel } from './TreeViewLabel';
+import { TreeViewRow } from './TreeViewRow';
 import { TreeViewSuffix } from './TreeViewSuffix';
 
 const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
@@ -25,6 +27,8 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       className,
       onClick,
       onKeyDown,
+      onFocus,
+      onBlur,
       children,
       ...props
     },
@@ -42,25 +46,13 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
     const isExpandedControlled = expanded !== undefined;
     const currentExpanded = isExpandedControlled ? expanded : internalExpanded;
 
-    // The one item in the Tab order (roving tabindex): the last one focused since the selection
-    // last changed, else the selected one. `fallback` marks the first item standing in while the
-    // selected one is off screen (nothing selected, its folder shut, filtered out).
-    const [focused, setFocusedState] = useState<{ item: string; fallback?: boolean }>();
-    const setFocused = useCallback((item: string) => setFocusedState({ item }), []);
-    const tabStop = focused?.item ?? currentValue;
-
-    // An item that unmounts while it holds the tab stop (a stateful child removed it, with no
-    // re-render of the tree) bumps this, so the effect below runs and moves the tab stop on.
-    const [releases, setReleases] = useState(0);
-    const releaseTabStop = useCallback(() => setReleases((count) => count + 1), []);
-
-    // A new selection, from a click or from outside the tree, takes the tab stop back. Adjusted
-    // during render (React's "storing information from previous renders"), so no stale frame.
-    const [lastValue, setLastValue] = useState(currentValue);
-    if (lastValue !== currentValue) {
-      setLastValue(currentValue);
-      setFocusedState(undefined);
-    }
+    // Tab enters the tree on the list itself, which hands the focus on (as Radix's roving focus
+    // does), so no item has to hold the tab stop in state and an arrow key re-renders nothing.
+    const lastFocused = useRef<string | undefined>(undefined);
+    const [isTabbingOut, setIsTabbingOut] = useState(false);
+    useEffect(() => {
+      lastFocused.current = undefined;
+    }, [currentValue]);
 
     const toggle = (item: string) => {
       const next = currentExpanded.includes(item)
@@ -82,30 +74,51 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
     /** A click on an item's row; the item is the row's parent. */
     const handleClick = (event: React.MouseEvent<HTMLUListElement>) => {
       onClick?.(event);
-      const row = (event.target as HTMLElement).closest('[data-slot="tree-view-item-row"]');
+      const row = (event.target as HTMLElement).closest('[data-slot="tree-view-row"]');
       if (!event.defaultPrevented && row?.parentElement) activate(row.parentElement);
     };
 
-    // Keeps the tab stop on screen, so Tab always lands in the tree: a focused item that went
-    // away, or a fallback once the selected item is back, gives way to the selected item; with
-    // the selected item off screen, the first item stands in.
-    useEffect(() => {
+    const focusElement = (item: HTMLElement | null | undefined) => item?.focus();
+
+    /** The list hands the focus to the last focused item, else the selected one, else the first. */
+    const handleFocus = (event: React.FocusEvent<HTMLUListElement>) => {
+      onFocus?.(event);
+      const root = tree.current;
+      const target = event.target as HTMLElement;
+      if (target.getAttribute('role') === 'treeitem') lastFocused.current = target.dataset.value;
+      if (event.defaultPrevented || !root || target !== root) return;
+      const items = visibleItems(root);
+      const byValue = (value: string | undefined) =>
+        items.find((item) => item.dataset.value === value);
+      focusElement(byValue(lastFocused.current) ?? byValue(currentValue) ?? items[0]);
+    };
+
+    const handleBlur = (event: React.FocusEvent<HTMLUListElement>) => {
+      onBlur?.(event);
+      if (!tree.current?.contains(event.relatedTarget)) setIsTabbingOut(false);
+    };
+
+    // A removed item that had the focus passes it to its parent, else the nearest item.
+    const restoreFocus = useCallback((removed: HTMLElement) => {
       const root = tree.current;
       if (!root) return;
-      const shown = visibleItems(root).map((item) => item.dataset.value);
-      const selectedShown = currentValue !== undefined && shown.includes(currentValue);
-      if (focused && (!shown.includes(focused.item) || (focused.fallback && selectedShown))) {
-        setFocusedState(undefined);
-      } else if (!focused && !selectedShown && shown[0] !== undefined) {
-        setFocusedState({ item: shown[0], fallback: true });
+      const items = visibleItems(root);
+      const index = items.indexOf(removed);
+      const ancestors: HTMLElement[] = [];
+      for (let parent = parentItem(removed); parent; parent = parentItem(parent)) {
+        ancestors.push(parent);
       }
-    }, [focused, currentValue, currentExpanded, children, releases]);
-
-    const focusElement = (item: HTMLElement | null | undefined) => {
-      if (!item) return;
-      item.focus();
-      setFocused(item.dataset.value ?? '');
-    };
+      const candidates = [
+        ...ancestors,
+        ...items.slice(index + 1),
+        ...items.slice(0, index).reverse(),
+      ];
+      queueMicrotask(() => {
+        const active = root.ownerDocument.activeElement;
+        if (active && active !== root.ownerDocument.body) return;
+        candidates.find((item) => item.isConnected)?.focus();
+      });
+    }, []);
 
     /** Arrow keys, Home, End, Enter, Space and type-ahead, as the WAI-ARIA tree pattern has them. */
     const handleKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
@@ -113,6 +126,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       const root = tree.current;
       const item = event.target as HTMLElement;
       if (event.defaultPrevented || !root || item.getAttribute('role') !== 'treeitem') return;
+      if (event.key === 'Tab' && event.shiftKey) return setIsTabbingOut(true);
       // Alt+Left is the browser's Back, Ctrl/Cmd+Home scroll the page: leave chords alone. A
       // letter typed with a modifier still types ahead: AltGr (Ctrl+Alt on Windows) and Option
       // on a Mac type letters such as ł or ż.
@@ -165,12 +179,10 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       () => ({
         currentValue,
         currentExpanded,
-        tabStop,
         motion,
-        focusItem: setFocused,
-        releaseTabStop,
+        restoreFocus,
       }),
-      [currentValue, currentExpanded, tabStop, motion, setFocused, releaseTabStop],
+      [currentValue, currentExpanded, motion, restoreFocus],
     );
 
     return (
@@ -179,8 +191,11 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
           ref={composedRef}
           role="tree"
           data-slot="tree-view"
-          className={cn('flex flex-col', className)}
+          tabIndex={isTabbingOut ? -1 : 0}
+          className={cn('flex flex-col outline-none', className)}
           onClick={handleClick}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           {...props}
         >
@@ -192,10 +207,21 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
 ) as TreeViewWithSubComponents;
 
 TreeView.displayName = 'TreeView';
+TreeView.Branch = TreeViewBranch;
 TreeView.Item = TreeViewItem;
+TreeView.Row = TreeViewRow;
 TreeView.Group = TreeViewGroup;
 TreeView.Icon = TreeViewIcon;
 TreeView.Label = TreeViewLabel;
 TreeView.Suffix = TreeViewSuffix;
 
-export { TreeView, TreeViewGroup, TreeViewIcon, TreeViewItem, TreeViewLabel, TreeViewSuffix };
+export {
+  TreeView,
+  TreeViewBranch,
+  TreeViewGroup,
+  TreeViewIcon,
+  TreeViewItem,
+  TreeViewLabel,
+  TreeViewRow,
+  TreeViewSuffix,
+};

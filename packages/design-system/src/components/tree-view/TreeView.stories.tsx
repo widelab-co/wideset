@@ -24,6 +24,8 @@ const meta = {
   component: TreeView,
   tags: ['autodocs'],
   subcomponents: {
+    'TreeView.Branch': TreeView.Branch,
+    'TreeView.Row': TreeView.Row,
     'TreeView.Item': TreeView.Item,
     'TreeView.Icon': TreeView.Icon,
     'TreeView.Label': TreeView.Label,
@@ -34,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component: `TreeView shows a hierarchy whose levels fold open and shut, such as the files and folders of a repository.
-An item with a \`TreeView.Group\` is a branch: clicking it, Enter or Space folds it. An item without one is a leaf: clicking it selects it (\`value\`).
+A \`TreeView.Branch\` (a folder) holds a row and a group: clicking it, Enter or Space folds it. A \`TreeView.Item\` (a file) is a leaf: clicking it selects it (\`value\`).
 The keyboard follows the WAI-ARIA tree pattern: arrows move and fold, Home and End jump, a letter jumps to the next item that starts with it.
 
 Use Sidebar for an app's navigation, and Accordion for a few titled sections of content.
@@ -42,14 +44,16 @@ Use Sidebar for an app's navigation, and Accordion for a few titled sections of 
 **Composition:**
 \`\`\`
 <TreeView>                  — root, owns \`value\` (selected leaf) and \`expanded\` (open branches)
-  <TreeView.Item>           — one item, owns its \`value\`
-    <TreeView.Icon>         — optional leading icon; \`expandedIcon\` while its group is open
-    <TreeView.Label>        — the item's name
-    <TreeView.Suffix>       — optional trailing count, letter or dot
-    <TreeView.Group>        — the items one level in; makes the item a branch
-      <TreeView.Item />
+  <TreeView.Branch>         — an item that holds others, owns its \`value\`
+    <TreeView.Row>          — the branch's row, after a chevron
+      <TreeView.Icon>       — optional leading icon; \`expandedIcon\` while the branch is open
+      <TreeView.Label>      — the item's name
+      <TreeView.Suffix>     — optional trailing count, letter or dot
+    </TreeView.Row>
+    <TreeView.Group>        — the items one level in, shown while the branch is open
+      <TreeView.Item>       — a leaf; its children are its row (Icon, Label, Suffix)
     </TreeView.Group>
-  </TreeView.Item>
+  </TreeView.Branch>
 </TreeView>
 \`\`\``,
       },
@@ -106,23 +110,29 @@ export const Default: Story = {
   },
   render: (args) => (
     <TreeView {...args}>
-      <TreeView.Item value="e2e">
-        <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-        <TreeView.Label>e2e</TreeView.Label>
+      <TreeView.Branch value="e2e">
+        <TreeView.Row>
+          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+          <TreeView.Label>e2e</TreeView.Label>
+        </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="e2e/bookings.spec.ts">
             <TreeView.Icon icon={RiCodeSSlashLine} />
             <TreeView.Label>bookings.spec.ts</TreeView.Label>
           </TreeView.Item>
         </TreeView.Group>
-      </TreeView.Item>
-      <TreeView.Item value="src">
-        <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-        <TreeView.Label>src</TreeView.Label>
+      </TreeView.Branch>
+      <TreeView.Branch value="src">
+        <TreeView.Row>
+          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+          <TreeView.Label>src</TreeView.Label>
+        </TreeView.Row>
         <TreeView.Group>
-          <TreeView.Item value="src/features">
-            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-            <TreeView.Label>features</TreeView.Label>
+          <TreeView.Branch value="src/features">
+            <TreeView.Row>
+              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+              <TreeView.Label>features</TreeView.Label>
+            </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="src/features/bookings-table.tsx">
                 <TreeView.Icon icon={RiCodeSSlashLine} />
@@ -133,13 +143,13 @@ export const Default: Story = {
                 <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
               </TreeView.Item>
             </TreeView.Group>
-          </TreeView.Item>
+          </TreeView.Branch>
           <TreeView.Item value="src/main.tsx">
             <TreeView.Icon icon={RiCodeSSlashLine} />
             <TreeView.Label>main.tsx</TreeView.Label>
           </TreeView.Item>
         </TreeView.Group>
-      </TreeView.Item>
+      </TreeView.Branch>
       <TreeView.Item value="package.json">
         <TreeView.Icon icon={RiBracesLine} />
         <TreeView.Label>package.json</TreeView.Label>
@@ -219,17 +229,19 @@ export const Composition: Story = {
             (file) => file.change && file.path.startsWith(`${path}/`),
           );
           return (
-            <TreeView.Item key={path} value={path}>
-              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-              <TreeView.Label>{name}</TreeView.Label>
-              {changed && (
-                <TreeView.Suffix>
-                  <span className="bg-ws-semantic-inverse-info size-ws-4 rounded-ws-control-full" />
-                  <span className="sr-only">has changes</span>
-                </TreeView.Suffix>
-              )}
+            <TreeView.Branch key={path} value={path}>
+              <TreeView.Row>
+                <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+                <TreeView.Label>{name}</TreeView.Label>
+                {changed && (
+                  <TreeView.Suffix>
+                    <span className="bg-ws-semantic-inverse-info size-ws-4 rounded-ws-control-full" />
+                    <span className="sr-only">has changes</span>
+                  </TreeView.Suffix>
+                )}
+              </TreeView.Row>
               <TreeView.Group>{items(`${path}/`)}</TreeView.Group>
-            </TreeView.Item>
+            </TreeView.Branch>
           );
         }),
         ...files.map((file) => {
@@ -337,15 +349,19 @@ export const Controlled: Story = {
           expanded={expanded}
           onExpandedChange={setExpanded}
         >
-          <TreeView.Item value="marketing">
-            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-            <TreeView.Label>Marketing</TreeView.Label>
-            <TreeView.Suffix>3</TreeView.Suffix>
+          <TreeView.Branch value="marketing">
+            <TreeView.Row>
+              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+              <TreeView.Label>Marketing</TreeView.Label>
+              <TreeView.Suffix>3</TreeView.Suffix>
+            </TreeView.Row>
             <TreeView.Group>
-              <TreeView.Item value="marketing/campaigns">
-                <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-                <TreeView.Label>Campaigns</TreeView.Label>
-                <TreeView.Suffix>2</TreeView.Suffix>
+              <TreeView.Branch value="marketing/campaigns">
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+                  <TreeView.Label>Campaigns</TreeView.Label>
+                  <TreeView.Suffix>2</TreeView.Suffix>
+                </TreeView.Row>
                 <TreeView.Group>
                   <TreeView.Item value="marketing/campaigns/spring">
                     <TreeView.Icon icon={RiFileTextLine} />
@@ -356,24 +372,26 @@ export const Controlled: Story = {
                     <TreeView.Label>Black Friday</TreeView.Label>
                   </TreeView.Item>
                 </TreeView.Group>
-              </TreeView.Item>
+              </TreeView.Branch>
               <TreeView.Item value="marketing/brand-guide">
                 <TreeView.Icon icon={RiFileTextLine} />
                 <TreeView.Label>Brand guide</TreeView.Label>
               </TreeView.Item>
             </TreeView.Group>
-          </TreeView.Item>
-          <TreeView.Item value="product">
-            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-            <TreeView.Label>Product</TreeView.Label>
-            <TreeView.Suffix>1</TreeView.Suffix>
+          </TreeView.Branch>
+          <TreeView.Branch value="product">
+            <TreeView.Row>
+              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+              <TreeView.Label>Product</TreeView.Label>
+              <TreeView.Suffix>1</TreeView.Suffix>
+            </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="product/roadmap">
                 <TreeView.Icon icon={RiFileTextLine} />
                 <TreeView.Label>Roadmap 2027</TreeView.Label>
               </TreeView.Item>
             </TreeView.Group>
-          </TreeView.Item>
+          </TreeView.Branch>
         </TreeView>
       </div>
     );

@@ -14,15 +14,19 @@ export default function TreeViewSuffixes() {
         defaultExpanded={['marketing']}
         className="w-[16rem] max-w-full"
       >
-        <TreeView.Item value="marketing">
-          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-          <TreeView.Label>Marketing</TreeView.Label>
-          <TreeView.Suffix>3</TreeView.Suffix>
+        <TreeView.Branch value="marketing">
+          <TreeView.Row>
+            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+            <TreeView.Label>Marketing</TreeView.Label>
+            <TreeView.Suffix>3</TreeView.Suffix>
+          </TreeView.Row>
           <TreeView.Group>
-            <TreeView.Item value="marketing/campaigns">
-              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-              <TreeView.Label>Campaigns</TreeView.Label>
-              <TreeView.Suffix>2</TreeView.Suffix>
+            <TreeView.Branch value="marketing/campaigns">
+              <TreeView.Row>
+                <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+                <TreeView.Label>Campaigns</TreeView.Label>
+                <TreeView.Suffix>2</TreeView.Suffix>
+              </TreeView.Row>
               <TreeView.Group>
                 <TreeView.Item value="marketing/campaigns/spring">
                   <TreeView.Icon icon={RiFileTextLine} />
@@ -33,26 +37,28 @@ export default function TreeViewSuffixes() {
                   <TreeView.Label>Black Friday</TreeView.Label>
                 </TreeView.Item>
               </TreeView.Group>
-            </TreeView.Item>
+            </TreeView.Branch>
             <TreeView.Item value="marketing/brand-guide">
               <TreeView.Icon icon={RiFileTextLine} />
               <TreeView.Label>Brand guide</TreeView.Label>
             </TreeView.Item>
           </TreeView.Group>
-        </TreeView.Item>
+        </TreeView.Branch>
       </TreeView>
       <TreeView
         aria-label="Changed files"
         defaultExpanded={['bookings']}
         className="w-[16rem] max-w-full"
       >
-        <TreeView.Item value="bookings">
-          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-          <TreeView.Label>bookings</TreeView.Label>
-          <TreeView.Suffix>
-            <span className="bg-ws-semantic-inverse-info size-ws-4 rounded-ws-control-full" />
-            <span className="sr-only">has changes</span>
-          </TreeView.Suffix>
+        <TreeView.Branch value="bookings">
+          <TreeView.Row>
+            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+            <TreeView.Label>bookings</TreeView.Label>
+            <TreeView.Suffix>
+              <span className="bg-ws-semantic-inverse-info size-ws-4 rounded-ws-control-full" />
+              <span className="sr-only">has changes</span>
+            </TreeView.Suffix>
+          </TreeView.Row>
           <TreeView.Group>
             <TreeView.Item value="bookings/export-csv.ts">
               <TreeView.Icon icon={RiCodeSSlashLine} />
@@ -71,7 +77,7 @@ export default function TreeViewSuffixes() {
               </TreeView.Suffix>
             </TreeView.Item>
           </TreeView.Group>
-        </TreeView.Item>
+        </TreeView.Branch>
       </TreeView>
     </div>
   );

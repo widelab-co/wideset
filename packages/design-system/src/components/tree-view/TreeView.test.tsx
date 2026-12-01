@@ -1,7 +1,7 @@
 import { RiFolderLine, RiFolderOpenLine } from '@remixicon/react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef, useState } from 'react';
+import { createRef, Profiler, type ReactNode, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { TreeView } from './TreeView';
@@ -9,10 +9,12 @@ import type { TreeViewProps } from './TreeView.types';
 
 const Files = (props: Partial<TreeViewProps>) => (
   <TreeView aria-label="Files" {...props}>
-    <TreeView.Item value="src">
-      <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} data-testid="src-icon" />
-      <TreeView.Label>src</TreeView.Label>
-      <TreeView.Suffix>2</TreeView.Suffix>
+    <TreeView.Branch value="src">
+      <TreeView.Row>
+        <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} data-testid="src-icon" />
+        <TreeView.Label>src</TreeView.Label>
+        <TreeView.Suffix>2</TreeView.Suffix>
+      </TreeView.Row>
       <TreeView.Group>
         <TreeView.Item value="src/app.tsx">
           <TreeView.Label>app.tsx</TreeView.Label>
@@ -21,18 +23,20 @@ const Files = (props: Partial<TreeViewProps>) => (
           <TreeView.Label>main.tsx</TreeView.Label>
         </TreeView.Item>
       </TreeView.Group>
-    </TreeView.Item>
+    </TreeView.Branch>
     <TreeView.Item value="package.json">
       <TreeView.Label>package.json</TreeView.Label>
     </TreeView.Item>
-    <TreeView.Item value="private" disabled>
-      <TreeView.Label>private</TreeView.Label>
+    <TreeView.Branch value="private" disabled>
+      <TreeView.Row>
+        <TreeView.Label>private</TreeView.Label>
+      </TreeView.Row>
       <TreeView.Group>
         <TreeView.Item value="private/keys.json">
           <TreeView.Label>keys.json</TreeView.Label>
         </TreeView.Item>
       </TreeView.Group>
-    </TreeView.Item>
+    </TreeView.Branch>
     <TreeView.Item value="README.md">
       <TreeView.Label>README.md</TreeView.Label>
     </TreeView.Item>
@@ -40,6 +44,12 @@ const Files = (props: Partial<TreeViewProps>) => (
 );
 
 const item = (name: string) => screen.getByRole('treeitem', { name });
+
+/** Tab out of the tree and back in. */
+const reenter = async () => {
+  act(() => (document.activeElement as HTMLElement).blur());
+  await userEvent.tab();
+};
 
 describe('TreeView', () => {
   describe('Rendering', () => {
@@ -114,15 +124,56 @@ describe('TreeView', () => {
       const { container } = render(<Files defaultExpanded={['src']} />);
       for (const slot of [
         'tree-view',
+        'tree-view-branch',
         'tree-view-item',
-        'tree-view-item-row',
-        'tree-view-item-chevron',
+        'tree-view-row',
+        'tree-view-row-chevron',
         'tree-view-icon',
         'tree-view-label',
         'tree-view-suffix',
         'tree-view-group',
       ])
         expect(container.querySelector(`[data-slot="${slot}"]`)).toBeInTheDocument();
+    });
+
+    it('folds a branch whose row and group sit in components of their own', async () => {
+      const FolderRow = ({ name }: { name: string }) => (
+        <TreeView.Row>
+          <TreeView.Label>{name}</TreeView.Label>
+        </TreeView.Row>
+      );
+      const Contents = ({ children }: { children: ReactNode }) => (
+        <TreeView.Group>{children}</TreeView.Group>
+      );
+      render(
+        <TreeView aria-label="Files" defaultExpanded={['src']}>
+          <TreeView.Branch value="src">
+            <FolderRow name="src" />
+            <Contents>
+              <TreeView.Item value="src/app.tsx">
+                <TreeView.Label>app.tsx</TreeView.Label>
+              </TreeView.Item>
+            </Contents>
+          </TreeView.Branch>
+        </TreeView>,
+      );
+      expect(item('src')).toHaveAttribute('aria-expanded', 'true');
+      expect(item('app.tsx')).toHaveAttribute('aria-level', '2');
+    });
+
+    it('throws when a group is not inside a branch', () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      expect(() =>
+        render(
+          <TreeView aria-label="Files">
+            <TreeView.Item value="src">
+              <TreeView.Label>src</TreeView.Label>
+              <TreeView.Group />
+            </TreeView.Item>
+          </TreeView>,
+        ),
+      ).toThrow('TreeView.Group must be used within a <TreeView.Branch>');
+      vi.mocked(console.error).mockRestore();
     });
 
     it('swaps to expandedIcon while the group is open', async () => {
@@ -227,48 +278,73 @@ describe('TreeView', () => {
   });
 
   describe('Keyboard', () => {
-    it('has one tab stop, on the first item when nothing is selected', async () => {
+    it('enters on the first item when nothing is selected', async () => {
       render(<Files />);
       await userEvent.tab();
       expect(item('src')).toHaveFocus();
-      expect(screen.getAllByRole('treeitem').filter((el) => el.tabIndex === 0)).toHaveLength(1);
     });
 
-    it('puts the tab stop on the selected item', async () => {
+    it('puts no item in the Tab order, so the tree is one tab stop', () => {
+      render(<Files defaultExpanded={['src']} defaultValue="README.md" />);
+      expect(screen.getAllByRole('treeitem').filter((el) => el.tabIndex === 0)).toHaveLength(0);
+    });
+
+    it('enters on the selected item', async () => {
       render(<Files defaultValue="README.md" />);
       await userEvent.tab();
       expect(item('README.md')).toHaveFocus();
     });
 
-    it('gives the tab stop back to the selected item when its folder opens again', async () => {
-      const { rerender } = render(<Files expanded={['src']} value="src/app.tsx" />);
-      rerender(<Files expanded={[]} value="src/app.tsx" />);
-      expect(item('src')).toHaveAttribute('tabindex', '0');
-      rerender(<Files expanded={['src']} value="src/app.tsx" />);
-      expect(item('app.tsx')).toHaveAttribute('tabindex', '0');
-      expect(item('src')).toHaveAttribute('tabindex', '-1');
+    it('enters on the last focused item', async () => {
+      render(<Files defaultValue="README.md" />);
+      await userEvent.tab();
+      await userEvent.keyboard('{Home}{ArrowDown}');
+      await reenter();
+      expect(item('package.json')).toHaveFocus();
     });
 
-    it('drops the focused item when the selection changes, even back to an old one', async () => {
+    it('leaves with Shift+Tab instead of landing back in the tree', async () => {
+      render(
+        <>
+          <button type="button">Before</button>
+          <Files defaultValue="README.md" />
+        </>,
+      );
+      await userEvent.tab();
+      await userEvent.tab();
+      expect(item('README.md')).toHaveFocus();
+      await userEvent.tab({ shift: true });
+      expect(screen.getByRole('button', { name: 'Before' })).toHaveFocus();
+    });
+
+    it('enters on the first item while the selected one is in a shut folder', async () => {
+      render(<Files expanded={[]} value="src/app.tsx" />);
+      await userEvent.tab();
+      expect(item('src')).toHaveFocus();
+    });
+
+    it('forgets the last focused item when the selection changes, even back to an old one', async () => {
       const { rerender } = render(<Files value="README.md" />);
       await userEvent.tab();
       await userEvent.keyboard('{Home}');
       expect(item('src')).toHaveFocus();
       rerender(<Files value="package.json" />);
       rerender(<Files value="README.md" />);
-      expect(item('README.md')).toHaveAttribute('tabindex', '0');
+      await reenter();
+      expect(item('README.md')).toHaveFocus();
     });
 
-    it('gives the tab stop back to the selected item when the focused one goes', async () => {
+    it('moves the focus to the parent when the focused item goes', async () => {
       const { rerender } = render(<Files expanded={['src']} value="README.md" />);
       await userEvent.tab();
       await userEvent.keyboard('{Home}{ArrowDown}');
       expect(item('app.tsx')).toHaveFocus();
       rerender(<Files expanded={[]} value="README.md" />);
-      expect(item('README.md')).toHaveAttribute('tabindex', '0');
+      await act(async () => {});
+      expect(item('src')).toHaveFocus();
     });
 
-    it('moves the tab stop on when a stateful child removes the focused item', async () => {
+    it('moves the focus to the next item when a stateful child removes the focused one', async () => {
       let removeChangelog = () => {};
       const Rest = () => {
         const [shown, setShown] = useState(true);
@@ -285,13 +361,16 @@ describe('TreeView', () => {
             <TreeView.Label>README.md</TreeView.Label>
           </TreeView.Item>
           <Rest />
+          <TreeView.Item value="LICENSE">
+            <TreeView.Label>LICENSE</TreeView.Label>
+          </TreeView.Item>
         </TreeView>,
       );
       await userEvent.tab();
-      await userEvent.keyboard('{End}');
+      await userEvent.keyboard('{ArrowDown}');
       expect(item('CHANGELOG.md')).toHaveFocus();
-      act(() => removeChangelog());
-      expect(item('README.md')).toHaveAttribute('tabindex', '0');
+      await act(async () => removeChangelog());
+      expect(item('LICENSE')).toHaveFocus();
     });
 
     it('types ahead with a letter typed through Option or AltGr', async () => {
@@ -310,14 +389,28 @@ describe('TreeView', () => {
       expect(item('Łódź')).toHaveFocus();
     });
 
-    it('gives the tab stop to an item selected from outside', async () => {
+    it('moves with the arrow keys without re-rendering', async () => {
+      const onRender = vi.fn();
+      render(
+        <Profiler id="tree" onRender={onRender}>
+          <Files defaultExpanded={['src']} />
+        </Profiler>,
+      );
+      await userEvent.tab();
+      onRender.mockClear();
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{End}');
+      expect(item('README.md')).toHaveFocus();
+      expect(onRender).not.toHaveBeenCalled();
+    });
+
+    it('enters on an item selected from outside', async () => {
       const { rerender } = render(<Files value="" />);
       await userEvent.tab();
       await userEvent.keyboard('{ArrowDown}');
       expect(item('package.json')).toHaveFocus();
       rerender(<Files value="README.md" />);
-      expect(item('README.md')).toHaveAttribute('tabindex', '0');
-      expect(item('package.json')).toHaveAttribute('tabindex', '-1');
+      await reenter();
+      expect(item('README.md')).toHaveFocus();
     });
 
     it('moves with ArrowDown and ArrowUp', async () => {
@@ -350,10 +443,12 @@ describe('TreeView', () => {
     it('keeps the focus on an open branch whose group is empty', async () => {
       render(
         <TreeView aria-label="Files" defaultExpanded={['empty']}>
-          <TreeView.Item value="empty">
-            <TreeView.Label>empty</TreeView.Label>
+          <TreeView.Branch value="empty">
+            <TreeView.Row>
+              <TreeView.Label>empty</TreeView.Label>
+            </TreeView.Row>
             <TreeView.Group />
-          </TreeView.Item>
+          </TreeView.Branch>
           <TreeView.Item value="next">
             <TreeView.Label>next</TreeView.Label>
           </TreeView.Item>
@@ -419,19 +514,23 @@ describe('TreeView', () => {
     it('moves from a nested disabled open branch to its parent', async () => {
       render(
         <TreeView aria-label="Files" defaultExpanded={['src', 'src/vendor']}>
-          <TreeView.Item value="src">
-            <TreeView.Label>src</TreeView.Label>
+          <TreeView.Branch value="src">
+            <TreeView.Row>
+              <TreeView.Label>src</TreeView.Label>
+            </TreeView.Row>
             <TreeView.Group>
-              <TreeView.Item value="src/vendor" disabled>
-                <TreeView.Label>vendor</TreeView.Label>
+              <TreeView.Branch value="src/vendor" disabled>
+                <TreeView.Row>
+                  <TreeView.Label>vendor</TreeView.Label>
+                </TreeView.Row>
                 <TreeView.Group>
                   <TreeView.Item value="src/vendor/lib.js">
                     <TreeView.Label>lib.js</TreeView.Label>
                   </TreeView.Item>
                 </TreeView.Group>
-              </TreeView.Item>
+              </TreeView.Branch>
             </TreeView.Group>
-          </TreeView.Item>
+          </TreeView.Branch>
         </TreeView>,
       );
       await userEvent.tab();

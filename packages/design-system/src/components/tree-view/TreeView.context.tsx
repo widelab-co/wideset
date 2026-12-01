@@ -17,6 +17,9 @@ export const TreeViewItemContext = createContext<TreeViewItemContextType | null>
 
 export const useTreeViewItemContext = () => {
   const context = useContext(TreeViewItemContext);
-  if (!context) throw new Error('useTreeViewItemContext must be used within a <TreeView.Item>');
+  if (!context)
+    throw new Error(
+      'useTreeViewItemContext must be used within a <TreeView.Item> or <TreeView.Branch>',
+    );
   return context;
 };

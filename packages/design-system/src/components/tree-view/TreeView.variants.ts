@@ -11,13 +11,13 @@ import { hoverTintMotion } from '../../motion/recipes';
 export const treeViewItemVariants = cva(
   cn(
     'outline-none',
-    '[&:focus-visible>[data-slot=tree-view-item-row]]:wds-focus-visible',
-    '[&:focus-visible>[data-slot=tree-view-item-row]]:-outline-offset-2',
-    '[&:focus-visible>[data-slot=tree-view-item-row]]:outline-ws-dynamic-primary-strong-default',
+    '[&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible',
+    '[&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2',
+    '[&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default',
   ),
 );
 
-export const treeViewItemRowVariants = cva(
+export const treeViewRowVariants = cva(
   cn(
     'gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none',
     'hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong',

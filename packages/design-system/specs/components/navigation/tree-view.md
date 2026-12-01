@@ -3,7 +3,17 @@ name: TreeView
 import: import { TreeView } from '@wideset/react'
 group: navigation
 status: beta
-parts: [TreeView, TreeViewItem, TreeViewIcon, TreeViewLabel, TreeViewSuffix, TreeViewGroup]
+parts:
+  [
+    TreeView,
+    TreeViewBranch,
+    TreeViewRow,
+    TreeViewItem,
+    TreeViewIcon,
+    TreeViewLabel,
+    TreeViewSuffix,
+    TreeViewGroup,
+  ]
 related: [Sidebar, Accordion, Breadcrumbs]
 docs: https://wideset.co/components/tree-view
 storybook: components-treeview--default
@@ -30,22 +40,26 @@ storybook: components-treeview--default
 
 ```tsx
 <TreeView aria-label="Files" defaultExpanded={['src']} defaultValue="src/main.tsx">
-  <TreeView.Item value="src">
-    <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} /> {/* optional */}
-    <TreeView.Label>src</TreeView.Label>
-    <TreeView.Suffix>2</TreeView.Suffix> {/* optional: a count, a letter, a dot */}
+  <TreeView.Branch value="src">
+    <TreeView.Row>
+      <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} /> {/* optional */}
+      <TreeView.Label>src</TreeView.Label>
+      <TreeView.Suffix>2</TreeView.Suffix> {/* optional: a count, a letter, a dot */}
+    </TreeView.Row>
     <TreeView.Group>
       <TreeView.Item value="src/main.tsx">
         <TreeView.Icon icon={RiCodeSSlashLine} />
         <TreeView.Label>main.tsx</TreeView.Label>
       </TreeView.Item>
     </TreeView.Group>
-  </TreeView.Item>
+  </TreeView.Branch>
 </TreeView>
 ```
 
-An item with a `TreeView.Group` is a branch: it folds. An item without one is a leaf: it is
-selected. Named exports (`TreeViewItem`, …) are the same parts for Server Components.
+A `TreeView.Branch` holds others: it folds, and takes a `TreeView.Row` and a `TreeView.Group`.
+A `TreeView.Item` is a leaf: it is selected, and its children are its row. Choose between them
+from the data (does the node have children?). Named exports (`TreeViewBranch`, …) are the same
+parts for Server Components.
 
 ## Choosing props
 
@@ -53,7 +67,7 @@ selected. Named exports (`TreeViewItem`, …) are the same parts for Server Comp
 | ------------------------------ | ------------------ | ------------------------------------------------------------------ |
 | `value` / `defaultValue`       | a leaf's `value`   | The one selected leaf; `""` keeps a controlled tree unselected.    |
 | `expanded` / `defaultExpanded` | branch `value`s    | Which branches are open; control it for Expand all / Collapse all. |
-| `disabled`                     | on `TreeView.Item` | An item that exists but cannot be opened or picked now.            |
+| `disabled`                     | on Item or Branch  | An item that exists but cannot be opened or picked now.            |
 | `expandedIcon`                 | on `TreeView.Icon` | The open-folder glyph while the branch is open.                    |
 
 ## Accessibility
@@ -81,8 +95,8 @@ selected. Named exports (`TreeViewItem`, …) are the same parts for Server Comp
 
 ## Gotchas
 
-- Render `TreeView.Group` as a direct child of `TreeView.Item`. Wrapping the group in another
-  component makes the item behave as a leaf.
+- A folder with no children yet is still a `TreeView.Branch` when the user can open it (an
+  empty group); a `TreeView.Group` inside a `TreeView.Item` throws.
 - A branch is never the selected `value`: clicking it only folds it. A tree where a folder is
   also a page is not supported yet.
 - `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected".

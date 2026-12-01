@@ -17,14 +17,18 @@ export default function TreeViewDefault(props: Partial<TreeViewProps>) {
       className="w-[18rem] max-w-full"
       {...props}
     >
-      <TreeView.Item value="src">
-        <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-        <TreeView.Label>src</TreeView.Label>
-        <TreeView.Suffix>3</TreeView.Suffix>
+      <TreeView.Branch value="src">
+        <TreeView.Row>
+          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+          <TreeView.Label>src</TreeView.Label>
+          <TreeView.Suffix>3</TreeView.Suffix>
+        </TreeView.Row>
         <TreeView.Group>
-          <TreeView.Item value="src/features">
-            <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-            <TreeView.Label>features</TreeView.Label>
+          <TreeView.Branch value="src/features">
+            <TreeView.Row>
+              <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+              <TreeView.Label>features</TreeView.Label>
+            </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="src/features/bookings-table.tsx">
                 <TreeView.Icon icon={RiCodeSSlashLine} />
@@ -35,13 +39,13 @@ export default function TreeViewDefault(props: Partial<TreeViewProps>) {
                 <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
               </TreeView.Item>
             </TreeView.Group>
-          </TreeView.Item>
+          </TreeView.Branch>
           <TreeView.Item value="src/main.tsx">
             <TreeView.Icon icon={RiCodeSSlashLine} />
             <TreeView.Label>main.tsx</TreeView.Label>
           </TreeView.Item>
         </TreeView.Group>
-      </TreeView.Item>
+      </TreeView.Branch>
       <TreeView.Item value="package.json">
         <TreeView.Icon icon={RiBracesLine} />
         <TreeView.Label>package.json</TreeView.Label>

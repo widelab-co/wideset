@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useTreeViewItemContext } from './TreeView.context';
@@ -8,12 +8,17 @@ import { treeViewQuietPartClassName } from './TreeView.variants';
 // A column at least an icon wide, so single letters and dots line up down the tree.
 const TreeViewSuffix = React.forwardRef<HTMLSpanElement, TreeViewSuffixProps>(
   ({ id, className, ...props }, ref) => {
-    const { suffixId } = useTreeViewItemContext();
+    const { generatedSuffixId, setSuffixId } = useTreeViewItemContext();
+    const suffixId = id ?? generatedSuffixId;
+    useEffect(() => {
+      setSuffixId(suffixId);
+      return () => setSuffixId(undefined);
+    }, [suffixId, setSuffixId]);
 
     return (
       <span
         ref={ref}
-        id={id ?? suffixId}
+        id={suffixId}
         data-slot="tree-view-suffix"
         className={cn(
           'min-w-ws-9 typography-label-sm flex shrink-0 items-center justify-center tabular-nums',

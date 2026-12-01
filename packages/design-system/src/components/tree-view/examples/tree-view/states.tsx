@@ -20,9 +20,11 @@ export default function TreeViewStates() {
       defaultValue="docs/onboarding.md"
       className="w-[18rem] max-w-full"
     >
-      <TreeView.Item value="docs">
-        <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
-        <TreeView.Label>docs</TreeView.Label>
+      <TreeView.Branch value="docs">
+        <TreeView.Row>
+          <TreeView.Icon icon={RiFolderLine} expandedIcon={RiFolderOpenLine} />
+          <TreeView.Label>docs</TreeView.Label>
+        </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="docs/onboarding.md">
             <TreeView.Icon icon={RiMarkdownLine} />
@@ -39,17 +41,19 @@ export default function TreeViewStates() {
             </TreeView.Label>
           </TreeView.Item>
         </TreeView.Group>
-      </TreeView.Item>
-      <TreeView.Item value="private" disabled>
-        <TreeView.Icon icon={RiFolderLine} />
-        <TreeView.Label>private</TreeView.Label>
+      </TreeView.Branch>
+      <TreeView.Branch value="private" disabled>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiFolderLine} />
+          <TreeView.Label>private</TreeView.Label>
+        </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="private/keys.json">
             <TreeView.Icon icon={RiBracesLine} />
             <TreeView.Label>keys.json</TreeView.Label>
           </TreeView.Item>
         </TreeView.Group>
-      </TreeView.Item>
+      </TreeView.Branch>
     </TreeView>
   );
 }
