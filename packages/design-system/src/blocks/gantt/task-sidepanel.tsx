@@ -23,7 +23,14 @@ import {
   Tag,
   type TagProps,
 } from '@wideset/react';
-import { Fragment, type KeyboardEvent, type MouseEvent, type ReactNode, useRef } from 'react';
+import {
+  Fragment,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from 'react';
 
 /*
   The task side panel, one file so it can be copied on its own: the Gantt starting point carries a
@@ -89,15 +96,19 @@ export function TaskSidepanel({
   onParent,
 }: TaskSidepanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  // The next record remounts the content, and a focused control in it goes too: focus then
-  // returns to the panel, so the next arrow still reaches it.
+  const navigated = useRef(false);
   const navigate = (direction: 'previous' | 'next') => {
+    navigated.current = true;
     onNavigate?.(direction);
-    requestAnimationFrame(() => {
-      const panel = panelRef.current;
-      if (panel && !panel.contains(document.activeElement)) panel.focus();
-    });
   };
+  // The next record remounts the content, and a focused control in it goes too: once it has
+  // arrived, however late, focus returns to the panel, so the next arrow still reaches it.
+  useEffect(() => {
+    if (!navigated.current) return;
+    navigated.current = false;
+    const panel = panelRef.current;
+    if (panel && !panel.contains(document.activeElement)) panel.focus();
+  }, [task.title]);
   // The footer promises only the keys that work: each hint comes with its handler.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;

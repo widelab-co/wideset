@@ -246,6 +246,31 @@ describe('Task side panel navigation', () => {
     expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
   });
+
+  it('keeps the focus in the panel when the next record arrives late', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setTimeout(() => setIndex(direction === 'next' ? 1 : 0), 100)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(await screen.findByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
 });
 
 describe('Agent research', () => {
