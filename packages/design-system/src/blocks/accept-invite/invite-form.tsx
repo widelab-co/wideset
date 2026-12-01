@@ -1,8 +1,7 @@
 import { RiEyeLine, RiEyeOffLine, RiLockLine } from '@remixicon/react';
-import { Avatar, Button, Checkbox, FormField, TextInput } from '@wideset/react';
+import { Avatar, Button, Checkbox, FormField, TextInput, TextLink } from '@wideset/react';
 import { type FormEvent, useId, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { INVITATION, MIN_PASSWORD_LENGTH, ROUTES } from './data';
 
 type Field = 'name' | 'password' | 'terms';

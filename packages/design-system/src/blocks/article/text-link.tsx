@@ -1,4 +1,4 @@
-// TODO(custom): this block underlines links on hover and focus. Wideset TextLink uses a persistent underline.
+// TODO(custom): a link inside a sentence underlined on hover and focus; Wideset TextLink lacks this underline style.
 import { cn } from '@wideset/react';
 import type { AnchorHTMLAttributes } from 'react';
 
