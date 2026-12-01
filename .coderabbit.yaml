@@ -39,7 +39,7 @@ reviews:
     drafts: false
     # Regular expressions on the branch a PR merges into; ^feature/ covers PRs stacked on another
     # PR's branch.
-    base_branches: ['develop', 'main', '^feature/']
+    base_branches: ['^develop$', '^main$', '^feature/']
 
   path_filters:
     - '!**/__snapshots__/**'
