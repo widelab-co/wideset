@@ -5,7 +5,7 @@ group: data-display
 status: stable
 parts: [Count]
 related: [StatusBadge, Tag, Tabs]
-docs: https://wideset-docs.widelab.workers.dev/components/count
+docs: https://wideset.co/components/count
 storybook: components-count--default
 ---
 
@@ -89,5 +89,5 @@ One part, one size, two looks (`contained`). The quantity is its children.
 
 ## API
 
-Full props: `https://wideset-docs.widelab.workers.dev/components/count.md` · Types:
+Full props: `https://wideset.co/components/count.md` · Types:
 `packages/design-system/src/components/count/Count.types.ts`

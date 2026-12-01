@@ -34,10 +34,23 @@ export const tabsListVariants = cva('relative flex', {
       sm: '',
       lg: '',
     },
+    divider: {
+      true: '',
+      false: '',
+    },
   },
+  compoundVariants: [
+    // The divider spans the container; the tabs stay left-aligned on it.
+    {
+      type: ['regular', 'fullWidth'],
+      divider: true,
+      className: 'border-ws-static-subtle w-full border-b',
+    },
+  ],
   defaultVariants: {
     type: 'regular',
     size: 'sm',
+    divider: false,
   },
 });
 

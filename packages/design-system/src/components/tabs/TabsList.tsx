@@ -12,19 +12,13 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
   ({ className, children, ...props }, ref) => {
     const { size, type, divider, motion } = useTabsContext();
     const travels = type !== 'pills';
-    const underline = travels && type !== 'ghost';
     const { ref: indicatorRef, indicator } = useTabsIndicator(travels);
     const composedRef = useComposedRefs(ref, indicatorRef);
 
     return (
       <RadixTabs.List
         ref={composedRef}
-        className={cn(
-          tabsListVariants({ size, type }),
-          // The divider spans the container; the tabs stay left-aligned on it.
-          { 'border-ws-static-subtle w-full border-b': divider && underline },
-          className,
-        )}
+        className={cn(tabsListVariants({ size, type, divider }), className)}
         data-slot="tabs-list"
         {...props}
       >
