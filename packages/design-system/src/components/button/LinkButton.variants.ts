@@ -4,8 +4,6 @@ import { cn } from 'src/lib/utils';
 import { hoverTintMotion } from '../../motion/recipes';
 import { buttonClassNames } from './Button.variants';
 
-// Figma's focused Link Button: Corner Radius/Control/sm and the variant's Alpha/Default fill; the
-// ring itself is buttonClassNames' focus-visible:wds-focus-visible.
 export const linkButtonVariants = cva(
   cn(
     buttonClassNames,
@@ -49,7 +47,6 @@ export const linkButtonVariants = cva(
           '[&[aria-disabled="true"]]:text-ws-dynamic-inverse-disabled',
         ),
       },
-      // Figma pads both sizes Gap/5 × Gap/3 (8 × 4px), so size changes the label only.
       size: {
         sm: 'typography-label-strong-sm px-ws-5 py-ws-3',
         lg: 'typography-label-strong-md px-ws-5 py-ws-3',
