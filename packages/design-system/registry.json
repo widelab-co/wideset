@@ -20,7 +20,7 @@
       "name": "logic",
       "type": "registry:lib",
       "title": "Date helpers",
-      "description": "Date formatting and range helpers shared by the date pickers.",
+      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber) shared by components.",
       "files": [
         {
           "path": "src/logic/date.ts",
@@ -570,6 +570,19 @@
           "path": "src/components/multi-select/MultiSelect.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/multi-select/MultiSelect.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-bar",
+      "type": "registry:ui",
+      "title": "NavigationBar",
+      "description": "NavigationBar is the app's top bar: the menu button and logo, page links or breadcrumbs, and the tools that apply on every page.",
+      "files": [
+        {
+          "path": "src/components/navigation-bar/NavigationBar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/navigation-bar/NavigationBar.tsx"
         }
       ]
     },

@@ -143,7 +143,7 @@ export default function CancelSubscription() {
                 aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 aria-expanded={!collapsed}
                 aria-controls={sidebarId}
-                onClick={() => setCollapsed(!collapsed)}
+                onClick={() => setCollapsed((collapsed) => !collapsed)}
                 className="-ml-ws-5"
               />
               <Breadcrumbs separator="arrow">
@@ -159,7 +159,7 @@ export default function CancelSubscription() {
           </div>
 
           {/* The page scrolls inside the card, so the card's corners stay put. */}
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="ws-scrollbar min-h-0 flex-1 overflow-y-auto">
             <CancelSubscriptionPage />
           </div>
         </AppShell.Main>

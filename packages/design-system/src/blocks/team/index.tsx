@@ -51,7 +51,7 @@ function TeamPage() {
 
   const invite = (emails: string[], role: Invitation['role']) => {
     const sent = NOW.toISOString();
-    setInvitations([
+    setInvitations((invitations) => [
       ...emails.map((email) => ({ id: email, email, role, invitedBy: account.name, sent })),
       ...invitations,
     ]);
@@ -94,7 +94,7 @@ function TeamPage() {
   };
 
   return (
-    <main className="px-ws-16 min-w-0 flex-1 overflow-y-auto">
+    <main className="px-ws-16 ws-scrollbar min-w-0 flex-1 overflow-y-auto">
       <div className="gap-ws-14 py-ws-14 mx-auto flex w-full max-w-[80rem] flex-col">
         <PageHeader seatsUsed={members.length} onInvite={openInvite} inviteRef={headerInvite} />
 

@@ -19,6 +19,9 @@ Sources of truth, in order: Figma → code → specs. Writing or changing a spec
   palette classes (`text-gray-900`) are wrong: see [tokens.md](tokens.md).
 - Icons are Remix components passed by reference through the `icon` prop: `icon={RiCheckLine}`
   ([iconography](foundations/iconography.md)).
+- An element of your own that scrolls (`overflow-auto`, `overflow-y-auto`) takes `ws-scrollbar`,
+  so its bar matches Wideset's; a whole app takes `ws-scrollbars` on `<html>`. Wideset's own scroll
+  containers already have it, and a bar hidden on purpose (`[scrollbar-width:none]`) stays hidden.
 - Deprecated components (`status: deprecated`) name their replacement on their first line; use
   the replacement even when older code uses the deprecated one.
 
@@ -108,6 +111,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
   data.
 - [Sidebar](components/navigation/sidebar.md): the permanent app navigation that collapses to
   icons.
+- [NavigationBar](components/navigation/navigation-bar.md): the top bar: a handful of page links
+  or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](components/navigation/progress-stepper.md): named, ordered steps of a flow.
 
 ### [Overlays](components/overlays/README.md)
@@ -135,8 +140,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 
 ### [Layout](components/layout/README.md)
 
-- [AppShell](components/layout/app-shell.md): the screen's frame; one `direction` (inset by
-  default, flat, frame, canvas) sets the window, sidebar and page.
+- [AppShell](components/layout/app-shell.md): the screen's frame; one `direction` (inset, flat,
+  frame or canvas; the directions pattern says which) sets the window, sidebar and page.
 - [Card](components/layout/card.md): a bounded surface for one subject; not clickable, not a page
   wrapper.
 - [Accordion](components/layout/accordion.md): named sections opened in place.
@@ -170,7 +175,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 Wideset has no page templates; patterns are compositions of real components with `ws` layout
 classes.
 
-- [App shell](patterns/app-shell.md): `AppShell` with a Sidebar and the one scrolling main area.
+- [App shell](patterns/app-shell.md): `AppShell` with a Sidebar, or a NavigationBar on top, and
+  the one scrolling main area.
 - [Form page](patterns/form-page.md): FormFields, validation, submit and cancel.
 - [List and filters](patterns/list-and-filters.md): search, filters, table, pagination, empty and
   loading.

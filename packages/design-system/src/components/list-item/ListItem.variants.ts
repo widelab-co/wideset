@@ -1,14 +1,14 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
-import { hoverTintMotion, pressMotion } from '../../motion/recipes';
+import { hoverTintMotion } from '../../motion/recipes';
 
 export const listItemVariants = cva(
   cn(
     // Figma renders menu row labels at Font/Weight/Normal (480). Shared by every
     // dropdown, select and menu in the library.
     'rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none',
-    'aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none',
+    'group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none',
   ),
   {
     variants: {
@@ -39,9 +39,20 @@ export const listItemVariants = cva(
   },
 );
 
+export const listItemCheckVariants = cva('size-ws-11 shrink-0', {
+  variants: {
+    variant: {
+      primary:
+        'text-ws-dynamic-primary-default group-aria-disabled/list-item:text-ws-dynamic-primary-disabled',
+      danger: '',
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});
+
 export const listItemMotionVariants = cva('', {
   variants: {
-    enabled: { true: cn(hoverTintMotion, pressMotion), false: '' },
+    enabled: { true: hoverTintMotion, false: '' },
   },
   defaultVariants: { enabled: true },
 });

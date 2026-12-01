@@ -81,7 +81,7 @@ function ProfilePage() {
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               aria-expanded={!collapsed}
               aria-controls={sidebarId}
-              onClick={() => setCollapsed(!collapsed)}
+              onClick={() => setCollapsed((collapsed) => !collapsed)}
               className="-ml-ws-5"
             />
             <Breadcrumbs separator="arrow">
@@ -94,7 +94,7 @@ function ProfilePage() {
         </div>
 
         {/* The page scrolls inside the card, so the card's corners stay put. */}
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="ws-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className={cn(COLUMN, 'gap-ws-14 pt-ws-14 pb-ws-16 flex flex-col')}>
             <div className="gap-ws-11 flex flex-col">
               <ProfileHeader
