@@ -14,6 +14,7 @@ import {
   addStyleImports,
   addViteAlias,
   detectProject,
+  globalCssConflicts,
   newComponentsJson,
   projectInfo,
   viteAliasSnippet,
@@ -268,6 +269,25 @@ async function init(ctx, { nested = false } = {}) {
       );
     } else {
       manual.push(`Import once, after your other stylesheets:\nimport '${fontSpecifier}';`);
+    }
+  }
+
+  // 6. The app's own global CSS: nothing in it is changed, only pointed out.
+  if (existsSync(join(cwd, project.css))) {
+    const conflicts = globalCssConflicts(readFileSync(join(cwd, project.css), 'utf8'));
+    if (conflicts.reset) {
+      manual.push(
+        `${project.css} resets margin or padding on "*" outside a cascade layer, which overrides\n` +
+          'the spacing of every Wideset component. Move that rule into "@layer base { … }":\n' +
+          'https://wideset.co/docs/installation#existing-global-css',
+      );
+    }
+    if (conflicts.colorScheme) {
+      manual.push(
+        `${project.css} switches colors on prefers-color-scheme. Wideset turns dark with a "dark"\n` +
+          'class on <html>, so the page and the components can disagree. Remove that block, or set\n' +
+          'the class when the system is dark: https://wideset.co/docs/theming#dark-mode',
+      );
     }
   }
 

@@ -12,6 +12,7 @@ import {
   addStyleImports,
   addViteAlias,
   detectProject,
+  globalCssConflicts,
   parseJsonc,
   withRegistry,
 } from './project.mjs';
@@ -295,7 +296,60 @@ describe('detectProject', () => {
   });
 });
 
+// app/globals.css as create-next-app writes it without Tailwind.
+const NEXT_GLOBALS = `:root {
+  --background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+`;
+
+describe('globalCssConflicts', () => {
+  it('finds the unlayered reset and the prefers-color-scheme switch of create-next-app', () => {
+    expect(globalCssConflicts(NEXT_GLOBALS)).toEqual({ reset: true, colorScheme: true });
+  });
+
+  it('accepts a reset inside a layer, one without spacing, and commented-out rules', () => {
+    const css = `@layer base {
+  * { margin: 0; padding: 0 }
+}
+*, *::before { box-sizing: border-box }
+/* * { margin: 0 } */
+.card * { margin: 0 }
+@media (min-width: 40rem) { body { margin: 0 } }
+`;
+    expect(globalCssConflicts(css)).toEqual({ reset: false, colorScheme: false });
+  });
+});
+
 describe('wideset init', () => {
+  it('points out global CSS that works against the components and leaves it unchanged', async () => {
+    viteApp();
+    write('src/index.css', NEXT_GLOBALS);
+    const { code, out } = await run(['init', '--registry', REGISTRY]);
+    expect(code).toBe(0);
+    expect(out).toContain('src/index.css resets margin or padding on "*"');
+    expect(out).toContain('src/index.css switches colors on prefers-color-scheme');
+    expect(read('src/index.css')).toBe(NEXT_GLOBALS);
+  });
+
+  it('says nothing about global CSS that is fine', async () => {
+    viteApp();
+    write('src/index.css', 'body { margin: 0 }\n');
+    const { out } = await run(['init', '--registry', REGISTRY]);
+    expect(out).not.toContain('One more thing by hand');
+  });
+
   it('sets up a create-vite app and adds the stylesheets through shadcn', async () => {
     viteApp();
     const { code, shadcn } = await run(['init', '--registry', REGISTRY]);

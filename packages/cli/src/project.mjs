@@ -94,6 +94,49 @@ export function detectProject(cwd) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// The app's own global CSS
+
+/**
+ * What in an app's global stylesheet works against Wideset. Only top-level rules count: Wideset's
+ * CSS sits in cascade layers, and a rule outside any layer beats every layer whatever its
+ * specificity, so a bare `* { padding: 0 }` removes the padding of every component.
+ */
+export function globalCssConflicts(text) {
+  const css = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  const found = { reset: false, colorScheme: false };
+  let depth = 0;
+  let start = 0;
+  let prelude = '';
+  for (let i = 0; i < css.length; i++) {
+    const ch = css[i];
+    if (ch === '{') {
+      if (depth === 0) {
+        prelude = css.slice(start, i).trim();
+        start = i + 1;
+      }
+      depth++;
+    } else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        const body = css.slice(start, i);
+        if (prelude.startsWith('@')) {
+          if (/^@media\b.*prefers-color-scheme\s*:\s*dark/.test(prelude)) found.colorScheme = true;
+        } else if (
+          prelude.split(',').some((selector) => /^\*(::?[\w-]+)?$/.test(selector.trim())) &&
+          /(^|[;\s])(padding|margin)\s*:/.test(body)
+        ) {
+          found.reset = true;
+        }
+        start = i + 1;
+      }
+    } else if (ch === ';' && depth === 0) {
+      start = i + 1;
+    }
+  }
+  return found;
+}
+
+// ---------------------------------------------------------------------------------------------
 // components.json
 
 export function newComponentsJson(project, registryTemplate) {
