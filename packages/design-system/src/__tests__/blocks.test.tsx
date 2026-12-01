@@ -192,6 +192,35 @@ describe('Payment form keyboard navigation', () => {
   });
 });
 
+describe('Task modal keyboard navigation', () => {
+  it('moves on from a tab with Up and Down', async () => {
+    const { TaskModal } = await import('../blocks/modal-task/task-modal');
+    const { task } = await import('../blocks/modal-task/data');
+    const user = userEvent.setup();
+    render(<TaskModal task={task} open onOpenChange={() => {}} />);
+
+    const dialog = screen.getByRole('dialog');
+    const rect = new DOMRect(0, 0, 16, 16);
+    const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+    for (const element of dialog.querySelectorAll<HTMLElement>('*')) {
+      vi.spyOn(element, 'getClientRects').mockReturnValue(rects);
+    }
+    const tab = screen.getByRole('tab', { name: 'Activity log' });
+
+    tab.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).toHaveFocus();
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+});
+
 describe('Task side panel navigation', () => {
   it('keeps the focus in the panel when a footer key moves to the next record', async () => {
     const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');

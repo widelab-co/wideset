@@ -117,6 +117,14 @@ const OWN_ARROWS =
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** A horizontal tablist answers only Left and Right: Up and Down still move through the modal. */
+const ownsKey = (target: Element, key: string) => {
+  const owner = target.closest(OWN_ARROWS);
+  if (!owner) return false;
+  const vertical = key === 'ArrowUp' || key === 'ArrowDown';
+  return !(vertical && owner.closest('[role="tablist"][data-orientation="horizontal"]'));
+};
+
 /** In a text field the caret moves with Left, unless it stands at the very start. */
 const caretAtStart = (target: Element) =>
   !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) ||
@@ -124,7 +132,10 @@ const caretAtStart = (target: Element) =>
 
 function moveFocus(container: HTMLElement, from: Element | null, step: Step): boolean {
   const controls = [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-    (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,
+    (element) =>
+      element.tabIndex >= 0 &&
+      element.getClientRects().length > 0 &&
+      (element === from || !element.contains(from)),
   );
   const index = controls.indexOf(from as HTMLElement);
   const next =
@@ -144,7 +155,7 @@ export function modalKeys(onBack: () => void) {
   return (event: KeyboardEvent<HTMLElement>) => {
     const { key, target, currentTarget } = event;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (!(target instanceof Element) || target.closest(OWN_ARROWS)) return;
+    if (!(target instanceof Element) || ownsKey(target, key)) return;
     if (key === 'ArrowUp' || key === 'ArrowDown') {
       if (moveFocus(currentTarget, target, key === 'ArrowDown' ? 1 : -1)) event.preventDefault();
     } else if (key === 'ArrowLeft' && !event.shiftKey && caretAtStart(target)) {
