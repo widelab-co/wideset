@@ -12,7 +12,6 @@ export function Hint({ keys, children }: { keys: ReactNode; children: string }) 
   );
 }
 
-/** A pointer press on a key keeps the focus in the field, so the keyboard keeps working. */
 const keepFocus = (event: MouseEvent) => event.preventDefault();
 
 type KeyButtonProps = (
@@ -22,10 +21,6 @@ type KeyButtonProps = (
   onClick?: () => void;
 };
 
-/**
- * A key the hint names, drawn as Figma draws it here: an `xs` Border button, clickable for the
- * pointer. Out of the Tab order: from the keyboard, the key itself does the job.
- */
 export const KeyButton = forwardRef<HTMLButtonElement, KeyButtonProps>(
   ({ icon, name, children, onClick, ...props }, ref) =>
     icon ? (

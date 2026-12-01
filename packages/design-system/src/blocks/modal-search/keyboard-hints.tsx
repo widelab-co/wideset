@@ -10,9 +10,7 @@ import { forwardRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 
 type Step = 1 | -1;
 
 type KeyboardHintsProps = {
-  /** Up and Down; by default they move the focus to the previous or next control of the modal. */
   onMove?: (step: Step) => void;
-  /** Left: back to where the modal was opened from. */
   onBack: () => void;
 };
 
@@ -71,7 +69,6 @@ function Hint({ keys, children }: { keys: ReactNode; children: string }) {
   );
 }
 
-/** A pointer press on a key keeps the focus where it was, so the key acts from there. */
 const keepFocus = (event: MouseEvent) => event.preventDefault();
 
 type KeyButtonProps = (
@@ -81,10 +78,6 @@ type KeyButtonProps = (
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-/**
- * A key the hint names, drawn as Figma draws it here: an `xs` Border button, clickable for the
- * pointer. Out of the Tab order: from the keyboard, the key itself does the job.
- */
 const KeyButton = forwardRef<HTMLButtonElement, KeyButtonProps>(
   ({ icon, name, children, onClick, ...props }, ref) =>
     icon ? (
@@ -129,10 +122,6 @@ const caretAtStart = (target: Element) =>
   !(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) ||
   (target.selectionStart === 0 && target.selectionEnd === 0);
 
-/**
- * Moves the focus to the previous or next visible control in the Tab order of `container`. From
- * outside that order, Down goes to the first control and Up to the last.
- */
 function moveFocus(container: HTMLElement, from: Element | null, step: Step): boolean {
   const controls = [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
     (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,

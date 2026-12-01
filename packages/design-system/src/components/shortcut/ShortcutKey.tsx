@@ -15,15 +15,9 @@ import { shortcutKeyVariants } from './Shortcut.variants';
 type KeySymbol = {
   symbol: 'command' | 'shift' | 'option' | 'control' | 'enter' | 'arrow';
   name: string;
-  /** Drawn instead of the glyph: Remix icons, as the rest of Wideset draws these keys. */
   icon?: RemixiconComponentType;
 };
 
-/**
- * The glyphs of Figma's `.Shortcut Symbol`: the variant each one draws and the name a screen
- * reader announces instead of the glyph's Unicode name. The modifiers are drawn as text, Enter and
- * the arrows as Remix icons. Any other key is the Letter variant and is read as written.
- */
 const SYMBOLS = new Map<string, KeySymbol>([
   ['⌘', { symbol: 'command', name: 'Command' }],
   ['⇧', { symbol: 'shift', name: 'Shift' }],

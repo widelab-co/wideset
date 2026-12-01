@@ -382,13 +382,8 @@ function Hint({ keys, children }: { keys: ReactNode; children: string }) {
   );
 }
 
-/** A pointer press on a key keeps the focus where it was, so the panel keeps its keys. */
 const keepFocus = (event: MouseEvent) => event.preventDefault();
 
-/**
- * A key the hint names, drawn as Figma draws it here: an `xs` Border button that does what the
- * key does, for the pointer. Out of the Tab order: from the keyboard, the key itself does the job.
- */
 function KeyButton({
   icon,
   name,

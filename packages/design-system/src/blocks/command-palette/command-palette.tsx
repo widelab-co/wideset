@@ -98,7 +98,6 @@ function PaletteBody({ commands, recent, suggested, onRun }: PaletteBodyProps) {
     }
   };
 
-  /** The hint's `>` key: lists the actions only, as typing `>` does. */
   const actionsOnly = () => {
     if (!query.trimStart().startsWith(ACTIONS_PREFIX)) setQuery(ACTIONS_PREFIX + query);
     setActive(0);

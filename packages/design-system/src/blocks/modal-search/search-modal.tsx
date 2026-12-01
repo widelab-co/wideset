@@ -74,7 +74,6 @@ export function SearchModal({
     document.getElementById(optionId(next))?.scrollIntoView({ block: 'nearest' });
   };
 
-  /** Back a level: from a tab to All, and from All to the page it was opened from. */
   const back = () => {
     if (scope === 'all') onOpenChange(false);
     else {
