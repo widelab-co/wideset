@@ -135,8 +135,6 @@ Wideset's CSS is in cascade layers, and a rule outside any layer beats every lay
 - A reset on `*` (`* { margin: 0; padding: 0 }`, in `create-next-app` without Tailwind) removes the padding of every component. Move it into `@layer base { … }`, or delete it when `preflight` is imported. A new layer name of your own does not work: it is declared after Wideset's and wins again.
 - `@media (prefers-color-scheme: dark)` on the page (also from `create-next-app`) gives a dark page with light components, because Wideset turns dark only with the `dark` class. Remove the block, or set the class from the system setting: `https://wideset.co/docs/theming.md`.
 
-`npx wideset init` reports both and does not edit the file.
-
 ## Providers
 
 Mount these once, high in the tree, only when needed:
