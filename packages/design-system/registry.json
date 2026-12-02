@@ -91,6 +91,19 @@
       ]
     },
     {
+      "name": "use-modifier",
+      "type": "registry:hook",
+      "title": "useModifier",
+      "description": "The shortcut modifier on the user's platform: ⌘ on Apple devices, Ctrl elsewhere.",
+      "files": [
+        {
+          "path": "src/hooks/useModifier.ts",
+          "type": "registry:hook",
+          "target": "hooks/wideset/useModifier.ts"
+        }
+      ]
+    },
+    {
       "name": "use-theme",
       "type": "registry:hook",
       "title": "useTheme",

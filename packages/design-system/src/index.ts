@@ -651,6 +651,8 @@ export { TooltipLabel } from './components/tooltip/TooltipLabel';
 export { cn } from './lib/utils';
 
 // Hooks
+export type { Modifier } from './hooks/useModifier';
+export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';

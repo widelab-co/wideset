@@ -236,6 +236,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { TooltipContent } from '@/components/ui/wideset/tooltip/TooltipContent';`
 - `import { TooltipDescription } from '@/components/ui/wideset/tooltip/TooltipDescription';`
 - `import { TooltipLabel } from '@/components/ui/wideset/tooltip/TooltipLabel';`
+- `import { useModifier } from '@/hooks/wideset/useModifier';`
 - `import { useTheme } from '@/hooks/wideset/useTheme';`
 - `import { MotionProvider, useShake } from '@/lib/wideset/motion';`
 - `import { cn } from '@/lib/wideset/utils';`
@@ -301,4 +302,5 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { TimePickerProps } from '@/components/ui/wideset/timepicker/Timepicker.types';`
 - `import type { ToastActionProps, ToastContainerProps, ToastContextType, ToastDescriptionProps, ToastIconActionProps, ToastItem, ToastMessageProps, ToastPosition, ToastProps, ToastProviderProps, ToastShowOptions, ToastStatus, ToastVariant, ToastWithSubComponents } from '@/components/ui/wideset/toast/Toast.types';`
 - `import type { TooltipArrowProps, TooltipContentProps, TooltipDescriptionProps, TooltipLabelProps, TooltipPortalProps, TooltipProps, TooltipSize, TooltipTriggerProps, TooltipVariant } from '@/components/ui/wideset/tooltip/Tooltip.types';`
+- `import type { Modifier } from '@/hooks/wideset/useModifier';`
 - `import type { MotionProps, MotionProviderProps } from '@/lib/wideset/motion';`

@@ -66,8 +66,9 @@ One `Shortcut.Key` per key, in the order they are pressed. `ShortcutKey` is the 
   `Tab`, `Del`).
 - Modifiers first, in the order macOS prints them (⌃ ⌥ ⇧ ⌘), then the key: `⇧⌘8`, not `⌘⇧8`.
   No `+` between keys.
-- The component does not detect the platform. On Windows and Linux write `Ctrl`, `Alt` and
-  `Shift` as words.
+- The component does not detect the platform. For the primary modifier use `useModifier()`: `⌘`
+  on Apple devices, `Ctrl` elsewhere, and `Ctrl` in server-rendered HTML until hydration. On
+  Windows and Linux write the other modifiers as words: `Alt`, `Shift`.
 
 ## Accessibility
 

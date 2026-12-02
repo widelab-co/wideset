@@ -83,7 +83,6 @@ const AGENT_KIT = [
   'home.tsx',
   'person-avatar.tsx',
   'people.assets.ts',
-  'use-modifier.ts',
   'menu-sub.tsx',
   'menu-choice.tsx',
 ];

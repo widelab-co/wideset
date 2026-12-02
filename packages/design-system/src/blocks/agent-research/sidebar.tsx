@@ -17,6 +17,7 @@ import {
   Sidebar,
   type SidebarProps,
   TextInput,
+  useModifier,
 } from '@wideset/react';
 import { type MouseEvent, useEffect, useId, useRef, useState } from 'react';
 
@@ -24,7 +25,6 @@ import { BrandMark } from './brand-mark';
 import type { Mode, ThreadGroup } from './model';
 import { PersonAvatar } from './person-avatar';
 import { ThreadMark } from './thread-mark';
-import { useModifier } from './use-modifier';
 
 type AgentSidebarProps = Pick<SidebarProps, 'id' | 'collapsed' | 'onCollapsedChange'> & {
   product: string;

@@ -10,7 +10,7 @@ import {
   RiPriceTag3Line,
   RiUserSharedLine,
 } from '@remixicon/react';
-import { DropdownMenu, ListItem, Shortcut } from '@wideset/react';
+import { DropdownMenu, ListItem, Shortcut, useModifier } from '@wideset/react';
 import { useRef } from 'react';
 
 import { type Customer, PEOPLE, type PersonId, type TagId, TAGS } from './data';
@@ -18,7 +18,6 @@ import { MenuCheck } from './menu-check';
 import { MenuChoice } from './menu-choice';
 import { MenuSub } from './menu-sub';
 import { PersonAvatar } from './person-avatar';
-import { useModifier } from './use-modifier';
 
 export type MenuAction = 'open' | 'open-new-tab' | 'copy-link' | 'duplicate' | 'archive' | 'delete';
 
