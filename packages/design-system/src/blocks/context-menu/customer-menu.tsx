@@ -11,7 +11,7 @@ import {
   RiUserSharedLine,
 } from '@remixicon/react';
 import { DropdownMenu, ListItem, Shortcut, useModifier } from '@wideset/react';
-import { useRef } from 'react';
+import { type KeyboardEvent, useRef } from 'react';
 
 import { type Customer, PEOPLE, type PersonId, type TagId, TAGS } from './data';
 import { MenuCheck } from './menu-check';
@@ -44,6 +44,17 @@ const shortcuts = (modifier: string): Partial<Record<MenuAction, string[]>> => (
   delete: ['Del'],
 });
 
+/** The action a shortcut runs from the open menu. A plain Enter stays the highlighted item's. */
+const shortcutFor = (event: KeyboardEvent<HTMLElement>): MenuAction | undefined => {
+  const mod = event.metaKey || event.ctrlKey;
+  const key = event.key.toLowerCase();
+  if (mod && event.key === 'Enter') return 'open-new-tab';
+  if (mod && key === 'c') return 'copy-link';
+  if (mod && key === 'd') return 'duplicate';
+  if (!mod && !event.altKey && key === 'e') return 'archive';
+  if (event.key === 'Delete' || event.key === 'Backspace') return 'delete';
+};
+
 type CustomerMenuProps = {
   /** The customer the menu is for; kept while the menu closes, so its rows do not change. */
   customer: Customer;
@@ -59,7 +70,7 @@ type CustomerMenuProps = {
  * The actions on one customer, the same menu wherever it opens from: a right-click on the row,
  * its ⋯ button, or Shift F10 and the Menu key on a focused row. Grouped by what they do to the
  * record: go to it, copy it, hand it over or label it, put it away, and Delete last and red.
- * Every row with a shortcut shows its keys, which work on the focused row too. Assign to and Add
+ * Every row with a shortcut shows its keys, which work in the open menu and on the focused row. Assign to and Add
  * tag are submenus; the owner is a choice of one, the tags toggle and keep the menu open.
  */
 export function CustomerMenu({
@@ -125,6 +136,15 @@ export function CustomerMenu({
         className="w-[16rem]"
         // The browser's own menu must not open over this one.
         onContextMenu={(event) => event.preventDefault()}
+        onKeyDown={(event) => {
+          // Keys pressed in a submenu are the submenu's own.
+          if (!event.currentTarget.contains(event.target as Node)) return;
+          const action = shortcutFor(event);
+          if (!action) return;
+          event.preventDefault();
+          afterClose.current = action;
+          onOpenChange(false);
+        }}
         onCloseAutoFocus={(event) => {
           // Closed with a click, the menu has already kept the focus where it is; closed with the
           // keyboard, the focus goes back to the row or the button, never to the hidden anchor.

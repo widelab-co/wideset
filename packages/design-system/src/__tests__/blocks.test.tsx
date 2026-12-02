@@ -299,6 +299,49 @@ describe('Task side panel navigation', () => {
   });
 });
 
+describe('Context menu shortcuts', () => {
+  const renderMenu = async () => {
+    const { default: ContextMenuBlock } = await import('../blocks/context-menu');
+    const user = userEvent.setup();
+    render(<ContextMenuBlock />);
+    await screen.findByRole('menu');
+    return user;
+  };
+
+  it('runs a shortcut pressed while the menu is open and gives the focus back to the row', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{Meta>}d{/Meta}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute('data-customer', 'kestrel.io');
+  });
+
+  it('leaves Enter to the highlighted item', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /Duplicate/ })).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByText('Opening Kestrel Analytics')).not.toBeInTheDocument();
+  });
+
+  it('leaves the keys in a submenu to the submenu', async () => {
+    const user = await renderMenu();
+
+    screen.getByRole('menuitem', { name: /Assign to/ }).focus();
+    await user.keyboard('{ArrowRight}');
+    await screen.findByRole('menuitemradio', { name: /Elena/ });
+    await user.keyboard('e');
+
+    expect(screen.queryByText('Archived Kestrel Analytics')).not.toBeInTheDocument();
+    expect(screen.getByRole('menuitemradio', { name: /Elena/ })).toHaveFocus();
+  });
+});
+
 describe('Agent research', () => {
   // Stop keeps what is there: a source cut short stays in the list, unfinished and not counted.
   it('keeps a source cut short by Stop, not counted as read', async () => {
