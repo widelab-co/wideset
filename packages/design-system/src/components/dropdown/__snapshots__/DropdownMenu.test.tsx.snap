@@ -4,7 +4,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for basic drop
 <div
   aria-labelledby="radix-:id-2:"
   aria-orientation="vertical"
-  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
   data-align="center"
   data-orientation="vertical"
   data-radix-menu-content=""
@@ -69,7 +69,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
 <div
   aria-labelledby="radix-:id-2:"
   aria-orientation="vertical"
-  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
   data-align="center"
   data-orientation="vertical"
   data-radix-menu-content=""
@@ -104,7 +104,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
 <div
   aria-labelledby="radix-:id-2:"
   aria-orientation="vertical"
-  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
   data-align="center"
   data-orientation="vertical"
   data-radix-menu-content=""
@@ -141,7 +141,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
 <div
   aria-labelledby="radix-:id-2:"
   aria-orientation="vertical"
-  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
   data-align="center"
   data-orientation="vertical"
   data-radix-menu-content=""
@@ -182,7 +182,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
 <div
   aria-labelledby="radix-:id-2:"
   aria-orientation="vertical"
-  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
   data-align="center"
   data-orientation="vertical"
   data-radix-menu-content=""
@@ -212,7 +212,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
   </div>
   <div
     aria-orientation="horizontal"
-    class="border-ws-static-base -mx-ws-3 my-ws-4 border-t"
+    class="-mx-ws-3 grid h-ws-7 content-center border-ws-static-base before:border-t-(length:--border-width-ws-width-sm) before:border-inherit"
     data-slot="dropdown-menu-separator"
     role="separator"
   />
