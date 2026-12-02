@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -82,6 +83,20 @@ describe('TextLink', () => {
         </TextLink>,
       );
       fireEvent.click(screen.getByRole('link', { name: 'sign-in link' }));
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('is reached with Tab and followed with Enter', async () => {
+      const user = userEvent.setup();
+      const onClick = vi.fn();
+      render(
+        <TextLink href="#magic-link" onClick={onClick}>
+          sign-in link
+        </TextLink>,
+      );
+      await user.tab();
+      expect(screen.getByRole('link', { name: 'sign-in link' })).toHaveFocus();
+      await user.keyboard('{Enter}');
       expect(onClick).toHaveBeenCalledTimes(1);
     });
   });
