@@ -107,6 +107,8 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
 - Preset ranges are worked out from `today` (the current date unless the prop is set). Week
   presets start on Monday unless `weekStartsOn` is set, while the calendar grid follows its own
   default; pass `weekStartsOn` so both agree.
+- `defaultDatePreset` reads the current date while rendering. A Next.js prerender with
+  `cacheComponents` stops there: pass `today` or wrap the picker in `<Suspense>`.
 - A controlled `activeDatePreset` other than `custom` wins over `selected` in the field's text.
 - Default display format differs from `DatePicker` (`MM/dd/yy` vs `MM.dd.yyyy`); set `dateFormat`
   on both when they appear together.

@@ -184,7 +184,15 @@ body {
 }
 ```
 
-A new Next.js app comes with Tailwind, which brings its own reset, so skip `preflight`.
+Paths are under `src/app/` if you chose a `src/` directory. An app with Tailwind has its reset
+already, so skip `preflight`; an app created without Tailwind imports
+`@wideset/react/preflight` after `styles`, and its `globals.css` needs the two changes in
+[Existing global CSS](#existing-global-css).
+
+`create-next-app` turns on `cacheComponents`, and a prerender then stops at anything that reads
+the clock while it renders. `Calendar` shown directly on a page and `DateRangePicker` with
+`defaultDatePreset` both need today's date: pass `today`, or wrap them in `<Suspense>`. The
+other components, `DatePicker` and `ToastProvider` included, prerender as they are.
 
 Wideset components are Client Components, and each module starts with `'use client'`, so you can
 import them straight into a Server Component; only what you import reaches the client bundle. Two
@@ -219,3 +227,31 @@ export default function Page() {
 React Router, Astro, Parcel and webpack resolve the package's `exports` like Vite, so the Vite
 steps apply. A bundler that does not know `'use client'` may log "Module level directives cause
 errors when bundled"; it ignores the directive, and the warning is harmless.
+
+## Existing global CSS
+
+Wideset's stylesheet is written in [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
+A rule of yours outside any layer beats every layer, whatever its specificity and wherever it is
+imported. Two things in an app's own CSS therefore show up in the components.
+
+**A reset on `*`.** `* { margin: 0; padding: 0 }` removes the padding of every button, input and
+card. Put it in the `base` layer, below the components:
+
+```css
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+```
+
+The name matters: `base` is one of Wideset's layers, and a new layer of your own would be declared
+after them and win again. With `preflight` imported you can delete the rule instead. The same goes
+for unlayered rules on `button`, `input` or `a` in an older codebase.
+
+**Colors switched by `prefers-color-scheme`.** Wideset turns dark with a `dark` class, not with the
+system setting (see [Dark mode](/docs/theming#dark-mode)). A stylesheet that flips the page with
+`@media (prefers-color-scheme: dark)`, as the `create-next-app` template does, leaves light
+components on a dark page. Remove that block, or set the class when the system is dark.

@@ -5,7 +5,7 @@ import { menuFadeMotion } from '../../motion/recipes';
 
 export const popupContainerClassName = cn(
   'rounded-ws-container-lg flex w-[492px] flex-col',
-  'bg-ws-static-overlay',
+  'bg-ws-static-overlay text-ws-static-base',
   'shadow-ws-high',
   'z-ws-popout',
   'outline-hidden',

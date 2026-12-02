@@ -282,6 +282,19 @@ describe('useToast actions, twice in one act', () => {
     return api as Required<typeof api>;
   };
 
+  it('counts the remaining time from the moment a toast is added', () => {
+    const api = renderWithApi();
+    act(() => {
+      api.current.showToast({
+        content: 'Import is running',
+        variant: 'expanded',
+        duration: 5000,
+        footer: (remainingMs) => `Closes in ${Math.ceil(remainingMs / 1000)} seconds`,
+      });
+    });
+    expect(screen.getByText('Closes in 5 seconds')).toBeInTheDocument();
+  });
+
   it('shows both toasts', () => {
     const api = renderWithApi();
     act(() => {

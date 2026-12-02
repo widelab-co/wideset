@@ -126,6 +126,15 @@ export default function Page() {
 
 The dotted form (`Card.Header`) is fine in client components. Every member has a named export: `Component` + `Member`.
 
+`create-next-app` turns on `cacheComponents`, and a prerender stops at code that reads the clock while rendering. `Calendar` placed directly on a page and `DateRangePicker` with `defaultDatePreset` need today's date: pass `today` or wrap them in `<Suspense>`. Other components prerender as they are.
+
+## The app's own global CSS
+
+Wideset's CSS is in cascade layers, and a rule outside any layer beats every layer. Read the app's global stylesheet before judging a broken layout:
+
+- A reset on `*` (`* { margin: 0; padding: 0 }`, in `create-next-app` without Tailwind) removes the padding of every component. Move it into `@layer base { … }`, or delete it when `preflight` is imported. A new layer name of your own does not work: it is declared after Wideset's and wins again.
+- `@media (prefers-color-scheme: dark)` on the page (also from `create-next-app`) gives a dark page with light components, because Wideset turns dark only with the `dark` class. Remove the block, or set the class from the system setting: `https://wideset.co/docs/theming.md`.
+
 ## Providers
 
 Mount these once, high in the tree, only when needed:
@@ -155,4 +164,5 @@ Override primitives (`--ws-colors-*`) first: every role and class built on them 
 1. Render one `Button`. It should show the brand fill, not a browser-default button.
 2. Add `className="bg-ws-static-container"` to a `div` in your own code. If it has no background, the theme is not imported into your Tailwind build.
 3. Toggle `dark` on `<html>`. Surfaces should flip without further code.
-4. Run the project's type-check and build.
+4. Compare a `Button`'s padding with the docs. Zero padding means an unlayered reset in the app's CSS.
+5. Run the project's type-check and build.
