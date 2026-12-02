@@ -70,8 +70,9 @@ type CustomerMenuProps = {
  * The actions on one customer, the same menu wherever it opens from: a right-click on the row,
  * its ⋯ button, or Shift F10 and the Menu key on a focused row. Grouped by what they do to the
  * record: go to it, copy it, hand it over or label it, put it away, and Delete last and red.
- * Every row with a shortcut shows its keys, which work in the open menu and on the focused row. Assign to and Add
- * tag are submenus; the owner is a choice of one, the tags toggle and keep the menu open.
+ * Every row with a shortcut shows its keys, which work in the open menu and on the focused row.
+ * Assign to and Add tag are submenus; the owner is a choice of one, the tags toggle and keep the
+ * menu open.
  */
 export function CustomerMenu({
   customer,

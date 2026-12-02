@@ -25,8 +25,6 @@ export type ShortcutProps = HTMLAttributes<HTMLElement> & {
   variant?: VariantProps<typeof shortcutVariants>['variant'];
   /** The keys, one `Shortcut.Key` each, in the order they are pressed. */
   children?: ReactNode;
-  /** Additional CSS classes for layout overrides. */
-  className?: string;
 };
 
 /** One key of a `Shortcut`. */
@@ -37,8 +35,6 @@ export type ShortcutKeyProps = HTMLAttributes<HTMLElement> & {
    * Control; `↵`, `↑`, `↓`, `←` and `→` are drawn as icons and read as Enter and the arrow keys.
    */
   children?: ReactNode;
-  /** Additional CSS classes for layout overrides. */
-  className?: string;
 };
 
 export type ShortcutWithSubComponents = ForwardRefExoticComponent<
