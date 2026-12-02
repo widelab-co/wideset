@@ -24,7 +24,10 @@ type CommonProps = {
   contained?: VariantProps<typeof accordionTriggerVariants>['contained'];
 };
 
-export type AccordionContextType = CommonProps & { motion: boolean };
+export type AccordionContextType = CommonProps & {
+  motion: boolean;
+  headingLevel: NonNullable<AccordionProps['headingLevel']>;
+};
 
 /** An individual item within `Accordion`. */
 export type AccordionItemProps = ComponentProps<typeof RadixAccordion.Item>;
@@ -50,7 +53,12 @@ export type AccordionIconProps = RemixiconProps & {
 };
 
 /** Collapsible sections with single or multiple expanded items. */
-export type AccordionProps = ComponentProps<typeof RadixAccordion.Root> & CommonProps & MotionProps;
+export type AccordionProps = ComponentProps<typeof RadixAccordion.Root> &
+  CommonProps &
+  MotionProps & {
+    /** Heading level for the item triggers. Match the surrounding section. Defaults to `3`. */
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+  };
 
 export type AccordionWithSubComponents = React.ForwardRefExoticComponent<
   React.PropsWithoutRef<AccordionProps> & React.RefAttributes<HTMLDivElement>

@@ -69,6 +69,7 @@ chevron is drawn for you. Named exports (`AccordionItem`, …) are the same part
 | `contained`                                | `false` (default)                            | Divider-separated rows; inside a card or panel that frames them. |
 |                                            | `true`                                       | Each section its own bordered card; standalone on a page.        |
 | `disabled`                                 | on root or `Accordion.Item`                  | Lock all sections, or one (it keeps its open/closed state).      |
+| `headingLevel`                             | `2`–`6` (`3` by default)                     | Match the item headings to the surrounding section.              |
 
 ## States
 
@@ -86,8 +87,7 @@ chevron is drawn for you. Named exports (`AccordionItem`, …) are the same part
 - Radix gives the button, `aria-expanded`, `aria-controls` and arrow-key navigation.
 - Title and caption both form the trigger's accessible name; keep the caption short.
 - `Accordion.Icon` is hidden from screen readers.
-- Triggers are not wrapped in headings. If the sections are part of the page outline, add a
-  visible heading above the accordion; don't rely on triggers as headings.
+- Each trigger button sits inside a heading so users can navigate between sections by heading.
 
 ## Do / Don't
 
