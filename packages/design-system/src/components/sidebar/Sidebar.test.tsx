@@ -254,10 +254,10 @@ describe('Sidebar', () => {
       expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
     });
 
-    it('should not render section when collapsed and Sidebar.Collapsed is omitted', () => {
-      const { container } = render(
+    it('should leave a section empty and hidden when its only slot is for the other mode', () => {
+      render(
         <Sidebar collapsed>
-          <Sidebar.Section className="custom-wrapper">
+          <Sidebar.Section data-testid="section">
             <Sidebar.Expanded>
               <div>Expanded Content</div>
             </Sidebar.Expanded>
@@ -265,7 +265,8 @@ describe('Sidebar', () => {
         </Sidebar>,
       );
       expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
-      expect(container.querySelector('.custom-wrapper')).not.toBeInTheDocument();
+      expect(screen.getByTestId('section')).toBeEmptyDOMElement();
+      expect(screen.getByTestId('section')).toHaveClass('empty:hidden');
     });
 
     it('should keep content without a mode wrapper in both modes', async () => {
