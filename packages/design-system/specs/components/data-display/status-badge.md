@@ -52,7 +52,7 @@ Named exports `StatusBadgeIcon`, `StatusBadgeLabel` are the same parts.
 | `emphasis` | `low` (default)                | Tables and lists where many badges sit together.            |
 |            | `high`                         | The one status that must be seen (a failed payment up top). |
 | `size`     | `md` (default) / `sm` / `lg`   | `sm` dense tables; `lg` beside a card or page title.        |
-| `shape`    | `square` (default) / `rounded` | Square lines up with cells; rounded for counts on cards.    |
+| `shape`    | `square` (default) / `rounded` | Square lines up with cells; rounded is a pill for cards.    |
 
 ## Content
 
