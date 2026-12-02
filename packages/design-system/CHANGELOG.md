@@ -2,26 +2,116 @@
 
 ## 1.2.0
 
-### Minor Changes
+### Breaking changes
 
-- 9f46ca1: Wrap Accordion triggers in semantic headings and add `headingLevel` to match the surrounding section. The default is `3`.
-- 0d54bab: Fix extra spacing in Button labels made of adjacent text and numbers. `Button.Icon` and `SplitButton.Icon` now forward refs and props such as `onClick`, `style`, and `title` to the SVG.
-- 550ea81: **Breaking:** Divider no longer accepts `children` in its props type. Children were previously accepted by TypeScript but ignored at runtime. Use the existing `text` prop for the optional label; rendering and horizontal orientation are unchanged.
-- c661b10: Access the DOM elements of `Modal.Close`, `Modal.Title`, `Modal.Description`, and `Modal.Body` through refs.
-- f9ce94c: New `NavigationBar`, the app's top bar: `NavigationBar.Start` for the menu button and logo, `NavigationBar.Nav` with `NavigationBar.Item` page links (`active`, `disabled`, `asChild` for router links) composed from `NavigationBar.Icon` and `NavigationBar.Label`, or `Breadcrumbs` on a nested page, and `NavigationBar.End` with `NavigationBar.Actions` for search, a segmented control and icon actions. The line under it is `divider`, on by default. The skills learn when to use it over a `Sidebar`.
-- fc1ded2: `Spreadsheet`: Tab leaves the grid without briefly focusing a control in a cell, and Firefox no longer stops on the grid's scroll container.
-- 5244b33: Match DropdownMenu submenu and radio-item styling to the main menu, tighten separator spacing, let long menus scroll within the viewport with 10px of default edge padding, and portal submenus by default.
-- 6e631a9: `Card` (bordered), `Modal`, `Sidepanel`, `StatusModal`, `Popup` and the pop-ups built on it (`ComboBox`, `DatePicker`, `DateRangePicker`, `FilterButton`) set their own text color (`text-ws-static-base`) next to their background. Their content used to inherit the page's color, which made it unreadable on a page with light text, such as the `create-next-app` template when the system is dark.
+- **Button:** `Button.Icon` and `SplitButton.Icon` use SVG event types and reject `children`. Update explicitly typed handlers to `SVGSVGElement`, use `className` for the icon color, and put any label beside the icon:
 
-### Patch Changes
+  ```tsx
+  // Before
+  const onIconClick: MouseEventHandler<HTMLDivElement> = (event) => log(event.currentTarget.id);
 
-- 1bc7a15: `Avatar.Group` in a row now rings each avatar in the container colour (2px, 3px from `lg`), so overlapping avatars no longer run into each other. The status notch no longer also cuts into the top and left of that ring or of the `selected` ring.
-- b0c30b1: `LinkButton` matches Figma's Link Button: both sizes pad 8 × 4px, so `lg` is 28px tall instead of 32px and `sm` has 8px sides instead of 10px; a focused link's ring has 4px corners instead of 6px and the box takes the variant's alpha fill.
-- d456a17: The selected check on `ListItem` rows (`Select` and `ComboBox` options) is 20px in the primary text colour, as in Figma, instead of 18px in the row's text colour.
-- 373fdc4: Menus, selects, comboboxes, pickers and `Popup` open and close with a short fade on the motion tokens (no zoom or slide). `Tooltip` zooms by its `--ws-motion-scale-small` token, which reduced motion flattens. The `MultiSelect` tag remove button, `Chip.Action` and `Chip.IconButton` no longer shrink on press. Skills: `wideset-craft` states the rule.
-- b0c6b8d: `ToastProvider`, `DatePicker` and `TimePicker` no longer read the clock while rendering, so `next build` passes in an app with `cacheComponents` on, which is what `create-next-app` now generates. `Calendar` shown directly on a page and `DateRangePicker` with `defaultDatePreset` still need today's date: pass `today` or wrap them in `<Suspense>`.
-- bfc8710: The notes shadcn prints for the stylesheet items no longer assume Vite: they name the app entry point for Next.js too. The setup skill covers an app's own global CSS: a `*` reset outside a cascade layer, and colors switched on `prefers-color-scheme`.
-- 85599d0: `Select` and `MultiSelect` end the field as Figma does: the arrow and the clear button are 24 / 32 / 40px icon buttons side by side, 4px from the right edge, one text inset (12 / 16 / 16px) after the value, with a 20px arrow at lg (it was 16px). This applies to the Border and Ghost presets, and so to `TimePicker` and the rows-per-page field in `Pagination`, which use `Select`; that field is 80px wide (it was 72px), so a three-digit value still fits. The clear button no longer sits on a hand-tuned offset, and `MultiSelect` sets its tags 4 / 8 / 8px from the edge, so two tags fit on one line next to the clear button again. `MultiSelect` no longer passes `hasClearButton` to `MultiSelectValue`; the prop stays for custom compositions that put their own clear button over the value.
+  // After
+  const onIconClick: MouseEventHandler<SVGSVGElement> = (event) => log(event.currentTarget.id);
+  ```
+
+- **Card, Modal, Popup, Sidepanel, StatusModal:** these surfaces set their own text color (`text-ws-static-base`) next to their background, and so do the pop-ups built on `Popup` (`ComboBox`, `DatePicker`, `DateRangePicker`, `FilterButton`). `Card` does it when it is bordered. Their content no longer takes the color of the page or of a wrapper, which made it unreadable on a page with light text, such as the `create-next-app` template when the system is dark. If you relied on the inherited color, set it on the surface itself:
+
+  ```tsx
+  // Before: the card's content took the wrapper's color
+  <div className="text-ws-static-strong">
+    <Card>
+      <Card.Content>Three invoices are due this week.</Card.Content>
+    </Card>
+  </div>
+
+  // After: set it on the surface
+  <Card className="text-ws-static-strong">
+    <Card.Content>Three invoices are due this week.</Card.Content>
+  </Card>
+  ```
+
+- **Divider:** no longer accepts `children` in its props type. Children were accepted by TypeScript but ignored at runtime. Use the `text` prop for the optional label:
+
+  ```tsx
+  // Before: accepted by TypeScript, but the label was not rendered
+  <Divider>or</Divider>
+
+  // After
+  <Divider text="or" />
+  ```
+
+- **DropdownMenu:** `DropdownMenu.SubTrigger` and `DropdownMenu.RadioItem` include a chevron and a checkmark, respectively. If you supply your own indicator, pass a single custom row through `asChild`:
+
+  ```tsx
+  // Before
+  <DropdownMenu.RadioItem value="asc">
+    <DropdownMenu.ItemIndicator aria-hidden>✓</DropdownMenu.ItemIndicator>
+    Ascending
+  </DropdownMenu.RadioItem>
+
+  // After
+  <DropdownMenu.RadioItem value="asc" asChild>
+    <div>
+      <DropdownMenu.ItemIndicator aria-hidden>✓</DropdownMenu.ItemIndicator>
+      Ascending
+    </div>
+  </DropdownMenu.RadioItem>
+  ```
+
+- **Modal:** `Modal.Close` accepts children only when `asChild` is `true`, and requires a single element in that mode. Use `<Modal.Close />` for the default X. If `asChild` depended on a boolean, choose which form to render:
+
+  ```tsx
+  // Before
+  <Modal.Close asChild={useCustomClose}>
+    <Button>Cancel</Button>
+  </Modal.Close>;
+
+  // After
+  useCustomClose ? (
+    <Modal.Close asChild>
+      <Button>Cancel</Button>
+    </Modal.Close>
+  ) : (
+    <Modal.Close />
+  );
+  ```
+
+- **Spreadsheet:** the grid writes `tabindex="-1"` on its scroll container and on controls in cells. Update DOM snapshots and `userEvent.tab()` tests that expected those controls in the Tab order, and give a scroll container inside a cell `tabIndex={-1}`:
+
+  ```tsx
+  <Spreadsheet.Cell>
+    <div tabIndex={-1} className="overflow-auto">
+      …
+    </div>
+  </Spreadsheet.Cell>
+  ```
+
+### New components
+
+- **NavigationBar:** the app's top bar. `NavigationBar.Start` holds the menu button and logo. `NavigationBar.Nav` holds `NavigationBar.Item` page links (`active`, `disabled`, `asChild` for router links) composed from `NavigationBar.Icon` and `NavigationBar.Label`, or `Breadcrumbs` on a nested page. `NavigationBar.End` with `NavigationBar.Actions` holds search, a segmented control and icon actions. The line under the bar is `divider`, on by default.
+
+### Features
+
+- **Accordion:** triggers are wrapped in semantic headings. `headingLevel` sets the level to match the surrounding section; the default is `3`.
+- **Button:** `Button.Icon` and `SplitButton.Icon` forward refs and props such as `onClick`, `style` and `title` to the SVG.
+- **DropdownMenu:** long menus scroll within the viewport with 10px of default edge padding, and submenus are portaled by default.
+- **Modal:** refs reach the DOM elements of `Modal.Close`, `Modal.Title`, `Modal.Description` and `Modal.Body`.
+
+### Fixes
+
+- **Button:** no extra spacing in labels made of adjacent text and numbers.
+- **DatePicker, TimePicker, ToastProvider:** no longer read the clock while rendering, so `next build` passes in an app with `cacheComponents` on, which is what `create-next-app` now generates. `Calendar` shown directly on a page and `DateRangePicker` with `defaultDatePreset` still need today's date: pass `today` or wrap them in `<Suspense>`.
+- **Registry:** the notes shadcn prints for the stylesheet items no longer assume Vite: they name the app entry point for Next.js too.
+- **Spreadsheet:** Tab leaves the grid without briefly focusing a control in a cell, and Firefox no longer stops on the grid's scroll container.
+
+### Design (Figma parity)
+
+- **Avatar:** `Avatar.Group` in a row rings each avatar in the container color (2px, 3px from `lg`), so overlapping avatars no longer run into each other. The status notch no longer also cuts into the top and left of that ring or of the `selected` ring.
+- **DropdownMenu:** submenus and radio items are styled like the main menu, and separators have tighter spacing.
+- **LinkButton:** both sizes pad 8 × 4px, so `lg` is 28px tall instead of 32px and `sm` has 8px sides instead of 10px. A focused link's ring has 4px corners instead of 6px, and the box takes the variant's alpha fill.
+- **ListItem:** the selected check on rows (`Select` and `ComboBox` options) is 20px in the primary text color instead of 18px in the row's text color.
+- **Motion:** menus, selects, comboboxes, pickers and `Popup` open and close with a short fade on the motion tokens (no zoom or slide). `Tooltip` zooms by its `--ws-motion-scale-small` token, which reduced motion flattens. The `MultiSelect` tag remove button, `Chip.Action` and `Chip.IconButton` no longer shrink on press.
+- **Select:** `Select` and `MultiSelect` end the field as Figma does: the arrow and the clear button are 24 / 32 / 40px icon buttons side by side, 4px from the right edge, one text inset (12 / 16 / 16px) after the value, with a 20px arrow at `lg` (it was 16px). This applies to the Border and Ghost presets, and so to `TimePicker` and the rows-per-page field in `Pagination`, which use `Select`; that field is 80px wide (it was 72px), so a three-digit value still fits. `MultiSelect` sets its tags 4 / 8 / 8px from the edge, so two tags fit on one line next to the clear button again. `MultiSelect` no longer passes `hasClearButton` to `MultiSelectValue`; the prop stays for custom compositions that put their own clear button over the value.
 
 ## 1.1.0
 
