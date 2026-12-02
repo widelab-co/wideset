@@ -11,6 +11,7 @@ import type { RadioButtonLabel } from './RadioButtonLabel';
 export type RadioButtonContextType = {
   disabled?: boolean;
   id?: string;
+  registerDescription?: (id: string) => () => void;
 };
 
 type RadioButtonItemPrimitiveProps = React.ComponentPropsWithoutRef<

@@ -431,6 +431,44 @@ describe('RadioButton', () => {
       expect(radio).toHaveAttribute('aria-checked', String(!disabled));
     },
   );
+
+  it('associates composed descriptions and removes their references when unmounted', () => {
+    const renderRadio = (showTracking: boolean) => (
+      <>
+        <p id="shipping-help">Choose your delivery speed.</p>
+        <RadioButton.Group aria-label="Shipping">
+          <RadioButton value="standard" aria-describedby="shipping-help delivery-window">
+            <RadioButton.Label>Standard</RadioButton.Label>
+            <RadioButton.Description id="delivery-window">
+              Ships in 3 to 5 days.
+            </RadioButton.Description>
+            {showTracking && (
+              <div>
+                <RadioButton.Description>Tracking included.</RadioButton.Description>
+              </div>
+            )}
+          </RadioButton>
+        </RadioButton.Group>
+      </>
+    );
+
+    const { rerender } = render(renderRadio(true));
+    const radio = screen.getByRole('radio', { name: 'Standard' });
+    const tracking = screen.getByText('Tracking included.');
+
+    expect(radio).toHaveAttribute(
+      'aria-describedby',
+      `shipping-help delivery-window ${tracking.id}`,
+    );
+    expect(radio).toHaveAccessibleDescription(
+      'Choose your delivery speed. Ships in 3 to 5 days. Tracking included.',
+    );
+
+    rerender(renderRadio(false));
+
+    expect(radio).toHaveAttribute('aria-describedby', 'shipping-help delivery-window');
+    expect(radio).toHaveAccessibleDescription('Choose your delivery speed. Ships in 3 to 5 days.');
+  });
 });
 
 describe('RadioButtonGroup', () => {
@@ -685,7 +723,9 @@ describe('RadioButton Snapshots', () => {
       <RadioButton.Group>
         <RadioButton value="option1" id="snapshot-11">
           <RadioButton.Label>Test radio button</RadioButton.Label>
-          <RadioButton.Description>This is a description</RadioButton.Description>
+          <RadioButton.Description id="snapshot-11-description">
+            This is a description
+          </RadioButton.Description>
         </RadioButton>
       </RadioButton.Group>,
     );
