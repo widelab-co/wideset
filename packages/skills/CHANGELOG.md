@@ -1,5 +1,20 @@
 # @wideset/skills
 
+## 1.2.0
+
+### Minor Changes
+
+- 5244b33: Match DropdownMenu submenu and radio-item styling to the main menu, tighten separator spacing, let long menus scroll within the viewport with 10px of default edge padding, and portal submenus by default.
+
+### Patch Changes
+
+- 1bc7a15: `Avatar.Group` in a row now rings each avatar in the container colour (2px, 3px from `lg`), so overlapping avatars no longer run into each other. The status notch no longer also cuts into the top and left of that ring or of the `selected` ring.
+- 373fdc4: Menus, selects, comboboxes, pickers and `Popup` open and close with a short fade on the motion tokens (no zoom or slide). `Tooltip` zooms by its `--ws-motion-scale-small` token, which reduced motion flattens. The `MultiSelect` tag remove button, `Chip.Action` and `Chip.IconButton` no longer shrink on press. Skills: `wideset-craft` states the rule.
+- f9ce94c: New `NavigationBar`, the app's top bar: `NavigationBar.Start` for the menu button and logo, `NavigationBar.Nav` with `NavigationBar.Item` page links (`active`, `disabled`, `asChild` for router links) composed from `NavigationBar.Icon` and `NavigationBar.Label`, or `Breadcrumbs` on a nested page, and `NavigationBar.End` with `NavigationBar.Actions` for search, a segmented control and icon actions. The line under it is `divider`, on by default. The skills learn when to use it over a `Sidebar`.
+- b0c6b8d: `ToastProvider`, `DatePicker` and `TimePicker` no longer read the clock while rendering, so `next build` passes in an app with `cacheComponents` on, which is what `create-next-app` now generates. `Calendar` shown directly on a page and `DateRangePicker` with `defaultDatePreset` still need today's date: pass `today` or wrap them in `<Suspense>`.
+- bfc8710: The notes shadcn prints for the stylesheet items no longer assume Vite: they name the app entry point for Next.js too. The setup skill covers an app's own global CSS: a `*` reset outside a cascade layer, and colors switched on `prefers-color-scheme`.
+- 9c5f813: The default visual direction is named once, in the directions pattern; `wideset-build`, `wideset-craft` and the AppShell specs point there instead of repeating it.
+
 ## 1.1.0
 
 ### Minor Changes

@@ -1,5 +1,28 @@
 # @wideset/react
 
+## 1.2.0
+
+### Minor Changes
+
+- 9f46ca1: Wrap Accordion triggers in semantic headings and add `headingLevel` to match the surrounding section. The default is `3`.
+- 0d54bab: Fix extra spacing in Button labels made of adjacent text and numbers. `Button.Icon` and `SplitButton.Icon` now forward refs and props such as `onClick`, `style`, and `title` to the SVG.
+- 550ea81: **Breaking:** Divider no longer accepts `children` in its props type. Children were previously accepted by TypeScript but ignored at runtime. Use the existing `text` prop for the optional label; rendering and horizontal orientation are unchanged.
+- c661b10: Access the DOM elements of `Modal.Close`, `Modal.Title`, `Modal.Description`, and `Modal.Body` through refs.
+- f9ce94c: New `NavigationBar`, the app's top bar: `NavigationBar.Start` for the menu button and logo, `NavigationBar.Nav` with `NavigationBar.Item` page links (`active`, `disabled`, `asChild` for router links) composed from `NavigationBar.Icon` and `NavigationBar.Label`, or `Breadcrumbs` on a nested page, and `NavigationBar.End` with `NavigationBar.Actions` for search, a segmented control and icon actions. The line under it is `divider`, on by default. The skills learn when to use it over a `Sidebar`.
+- fc1ded2: `Spreadsheet`: Tab leaves the grid without briefly focusing a control in a cell, and Firefox no longer stops on the grid's scroll container.
+- 5244b33: Match DropdownMenu submenu and radio-item styling to the main menu, tighten separator spacing, let long menus scroll within the viewport with 10px of default edge padding, and portal submenus by default.
+- 6e631a9: `Card` (bordered), `Modal`, `Sidepanel`, `StatusModal`, `Popup` and the pop-ups built on it (`ComboBox`, `DatePicker`, `DateRangePicker`, `FilterButton`) set their own text color (`text-ws-static-base`) next to their background. Their content used to inherit the page's color, which made it unreadable on a page with light text, such as the `create-next-app` template when the system is dark.
+
+### Patch Changes
+
+- 1bc7a15: `Avatar.Group` in a row now rings each avatar in the container colour (2px, 3px from `lg`), so overlapping avatars no longer run into each other. The status notch no longer also cuts into the top and left of that ring or of the `selected` ring.
+- b0c30b1: `LinkButton` matches Figma's Link Button: both sizes pad 8 × 4px, so `lg` is 28px tall instead of 32px and `sm` has 8px sides instead of 10px; a focused link's ring has 4px corners instead of 6px and the box takes the variant's alpha fill.
+- d456a17: The selected check on `ListItem` rows (`Select` and `ComboBox` options) is 20px in the primary text colour, as in Figma, instead of 18px in the row's text colour.
+- 373fdc4: Menus, selects, comboboxes, pickers and `Popup` open and close with a short fade on the motion tokens (no zoom or slide). `Tooltip` zooms by its `--ws-motion-scale-small` token, which reduced motion flattens. The `MultiSelect` tag remove button, `Chip.Action` and `Chip.IconButton` no longer shrink on press. Skills: `wideset-craft` states the rule.
+- b0c6b8d: `ToastProvider`, `DatePicker` and `TimePicker` no longer read the clock while rendering, so `next build` passes in an app with `cacheComponents` on, which is what `create-next-app` now generates. `Calendar` shown directly on a page and `DateRangePicker` with `defaultDatePreset` still need today's date: pass `today` or wrap them in `<Suspense>`.
+- bfc8710: The notes shadcn prints for the stylesheet items no longer assume Vite: they name the app entry point for Next.js too. The setup skill covers an app's own global CSS: a `*` reset outside a cascade layer, and colors switched on `prefers-color-scheme`.
+- 85599d0: `Select` and `MultiSelect` end the field as Figma does: the arrow and the clear button are 24 / 32 / 40px icon buttons side by side, 4px from the right edge, one text inset (12 / 16 / 16px) after the value, with a 20px arrow at lg (it was 16px). This applies to the Border and Ghost presets, and so to `TimePicker` and the rows-per-page field in `Pagination`, which use `Select`; that field is 80px wide (it was 72px), so a three-digit value still fits. The clear button no longer sits on a hand-tuned offset, and `MultiSelect` sets its tags 4 / 8 / 8px from the edge, so two tags fit on one line next to the clear button again. `MultiSelect` no longer passes `hasClearButton` to `MultiSelectValue`; the prop stays for custom compositions that put their own clear button over the value.
+
 ## 1.1.0
 
 ### Breaking changes
@@ -75,11 +98,13 @@
 
   ```tsx
   // Before
-  <Switch className="w-full justify-between" label="Email notifications" />
-  interface SettingProps extends SwitchProps { hint?: string }
+  <Switch className="w-full justify-between" label="Email notifications" />;
+  interface SettingProps extends SwitchProps {
+    hint?: string;
+  }
 
   // After
-  <Switch wrapperClassName="w-full justify-between" label="Email notifications" />
+  <Switch wrapperClassName="w-full justify-between" label="Email notifications" />;
   type SettingProps = SwitchProps & { hint?: string };
   ```
 
