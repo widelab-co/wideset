@@ -44,7 +44,7 @@ const shortcuts = (modifier: string): Partial<Record<MenuAction, string[]>> => (
   delete: ['Del'],
 });
 
-/** The action a shortcut runs from the open menu. A plain Enter stays the highlighted item's. */
+// A plain Enter stays the highlighted item's.
 const shortcutFor = (event: KeyboardEvent<HTMLElement>): MenuAction | undefined => {
   const mod = event.metaKey || event.ctrlKey;
   const key = event.key.toLowerCase();

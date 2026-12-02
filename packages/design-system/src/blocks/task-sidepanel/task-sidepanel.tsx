@@ -89,8 +89,7 @@ export function TaskSidepanel({
   onParent,
 }: TaskSidepanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  // The next record remounts the content, taking a focused control in it along: focus moves to
-  // the panel first, so the next arrow still reaches it, however late the record arrives.
+  // The next record remounts the content, and a control focused in it would go with it.
   const navigate = (direction: 'previous' | 'next') => {
     const panel = panelRef.current;
     if (panel?.contains(document.activeElement)) panel.focus();
