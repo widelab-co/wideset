@@ -1,7 +1,7 @@
 import { RiBugLine } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { MouseEventHandler } from 'react';
+import { createRef, type MouseEventHandler } from 'react';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { Button } from './Button';
@@ -261,20 +261,22 @@ describe('Button with Button.Icon', () => {
     expect(button.lastElementChild?.textContent).toBe('Save 3 files');
   });
 
-  it('forwards DOM props to the icon SVG', () => {
+  it('forwards refs and DOM props to the icon SVG', () => {
     expectTypeOf<ButtonIconProps['onClick']>().toEqualTypeOf<
       MouseEventHandler<SVGSVGElement> | undefined
     >();
 
+    const iconRef = createRef<SVGSVGElement>();
     render(
       <Button>
-        <Button.Icon icon={RiBugLine} id="report-icon" data-icon="report" />
+        <Button.Icon ref={iconRef} icon={RiBugLine} id="report-icon" data-icon="report" />
         Report issue
       </Button>,
     );
 
     const button = screen.getByRole('button', { name: 'Report issue' });
     const icon = button.querySelector('svg');
+    expect(iconRef.current).toBe(icon);
     expect(icon).toHaveAttribute('id', 'report-icon');
     expect(icon).toHaveAttribute('data-icon', 'report');
   });

@@ -2,9 +2,9 @@
 '@wideset/react': minor
 ---
 
-Fix extra spacing in Button labels made of adjacent text and numbers, and forward DOM props from `Button.Icon` to its SVG.
+Fix extra spacing in Button labels made of adjacent text and numbers. `Button.Icon` and `SplitButton.Icon` now forward refs and props such as `onClick`, `style`, and `title` to the SVG.
 
-**Breaking:** `Button.Icon` and `SplitButton.Icon` now use SVG event types. Update explicitly typed handlers to use `SVGSVGElement`, and use `className` for icon color.
+**Breaking:** `Button.Icon` and `SplitButton.Icon` now use SVG event types and reject `children`. Update explicitly typed handlers to use `SVGSVGElement`, use `className` for icon color, and put any label beside the icon.
 
 Before
 

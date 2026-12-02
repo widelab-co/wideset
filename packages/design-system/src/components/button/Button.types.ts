@@ -40,7 +40,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
   };
 
 /** An icon rendered within `Button`. */
-export type ButtonIconProps = Omit<RemixiconProps, 'ref'> & {
+export type ButtonIconProps = RemixiconProps & {
   /** Icon component rendered inside the button. */
   icon: RemixiconComponentType;
   /** Additional CSS classes merged onto the SVG icon. */
