@@ -76,6 +76,17 @@ npx shadcn@latest add @wideset/button @wideset/select
 Then import `@/styles/wideset.css` once at your app's entry point. `wideset init` does that step
 for you.
 
+An app without Tailwind also needs the browser reset. Add it and import it first:
+
+```bash
+npx shadcn@latest add @wideset/preflight
+```
+
+```tsx
+import '@/styles/wideset-preflight.css';
+import '@/styles/wideset.css';
+```
+
 ## Install the package
 
 The package gives you the same components from `node_modules`, with fixes and new components

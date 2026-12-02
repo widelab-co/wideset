@@ -37,8 +37,7 @@ for the reader and link to the page that has it.
 
 A feature is what was built. The reader wants what it does for them. Write the second.
 
-- "Supports incremental builds" → "Only the files you changed are rebuilt, so a save takes
-  seconds."
+- "The config file is optional" → "You can start without writing a config file."
 
 If you cannot finish the sentence "…which means you…", the feature is not worth a line.
 
@@ -48,7 +47,8 @@ If you cannot finish the sentence "…which means you…", the feature is not wo
   first sentence.
 - Address the reader as "you". Use plain verbs: is, has, use, change.
 - No slogans, and no adjectives any product could claim (powerful, seamless, modern, robust). A
-  claim stays only if a competitor could not use the sentence unchanged.
+  promotional claim stays only if a competitor could not use the sentence unchanged. Facts the
+  reader needs to act stay, unique or not.
 - No contrast with something nobody proposed ("not just X, but Y").
 - After a bold label comes the benefit in one line, not the mechanism.
 - No closing line that repeats the section, no groups of three for rhythm, no em dashes.
