@@ -1,6 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
+import { menuFadeMotion } from '../../motion/recipes';
+
 // Match Radix Select's viewport inset. collisionPadding takes a number in pixels.
 export const dropdownMenuCollisionPadding = 10;
 
@@ -55,22 +57,7 @@ export const dropdownMenuTriggerVariants = cva('cursor-pointer', {
 
 export const dropdownMenuContentMotionVariants = cva('', {
   variants: {
-    enabled: {
-      true: cn(
-        'origin-radix-dropdown-menu',
-        'transition-none',
-        'data-[state=open]:animate-in data-[state=closed]:animate-out',
-        'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
-        'data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95',
-        'data-[side=bottom]:ws-slide-in-from-top-2',
-        'data-[side=left]:slide-in-from-right-ws-2',
-        'data-[side=right]:ws-slide-in-from-left-2',
-        'data-[side=top]:slide-in-from-bottom-ws-2',
-        'ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-fast)',
-        'data-[state=closed]:duration-(--ws-motion-duration-quick)',
-      ),
-      false: '',
-    },
+    enabled: { true: menuFadeMotion, false: '' },
   },
   defaultVariants: { enabled: true },
 });
