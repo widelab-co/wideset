@@ -78,6 +78,25 @@ describe('Accordion', () => {
       expect(trigger).toHaveAttribute('data-example', 'shipping');
       expect(screen.getByRole('heading', { name: 'Shipping' })).not.toHaveAttribute('data-example');
     });
+
+    it('uses the root heading level for every trigger', () => {
+      render(
+        <Accordion type="single" headingLevel={4}>
+          <Accordion.Item value="shipping">
+            <Accordion.Trigger>Shipping</Accordion.Trigger>
+          </Accordion.Item>
+          <Accordion.Item value="returns">
+            <Accordion.Trigger>Returns</Accordion.Trigger>
+          </Accordion.Item>
+        </Accordion>,
+      );
+
+      for (const name of ['Shipping', 'Returns']) {
+        expect(screen.getByRole('heading', { name, level: 4 })).toContainElement(
+          screen.getByRole('button', { name }),
+        );
+      }
+    });
   });
 
   describe('Interaction', () => {

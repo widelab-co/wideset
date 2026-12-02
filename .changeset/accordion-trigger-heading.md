@@ -1,5 +1,5 @@
 ---
-'@wideset/react': patch
+'@wideset/react': minor
 ---
 
-Wrap each Accordion trigger button in a semantic level-three heading using Radix Accordion.Header so sections are available to heading navigation. Existing trigger refs, props, and styling remain on the button; consumer composition is unchanged.
+Wrap Accordion triggers in semantic headings and add `headingLevel` to match the surrounding section. The default is `3`.
