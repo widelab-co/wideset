@@ -33,7 +33,7 @@ the default export from `@/blocks/wideset/<id>`. Browse the install commands and
 
 Prefer updates through semver to owning the code? Install
 [`@wideset/react`](https://www.npmjs.com/package/@wideset/react) instead. The
-[CLI guide](https://wideset.co/docs/cli) covers both, and calling the shadcn
+[Installation guide](https://wideset.co/docs/installation) covers both, and calling the shadcn
 CLI yourself.
 
 ## License

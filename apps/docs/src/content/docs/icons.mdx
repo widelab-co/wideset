@@ -28,6 +28,9 @@ import { Button, IconButton } from '@wideset/react';
 Pass the component itself, not an element: `icon={RiArrowRightLine}`, not
 `icon={<RiArrowRightLine />}`. The component sizes it for you.
 
+In Next.js, put this in a file that starts with `'use client'`. An icon is passed as a function,
+and a Server Component cannot pass one. See [Next.js](/docs/installation#nextjs).
+
 ## Size and colour
 
 Inside a component the icon is sized and coloured for you. On its own, an icon is `1em` and

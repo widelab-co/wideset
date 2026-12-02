@@ -217,8 +217,7 @@ createRoot(document.getElementById('root')!).render(<div />);
   await run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app, {
     quiet: true,
   });
-  // No `shadcn init`: the docs tell consumers to copy this components.json instead, so this is the
-  // path under test. Keep it identical to the snippet in README.md / apps/docs/src/content/docs/cli.mdx.
+  // No `shadcn init`: a hand-written components.json is the path under test.
   writeFileSync(
     join(app, 'components.json'),
     JSON.stringify(
