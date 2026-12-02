@@ -270,6 +270,33 @@ describe('Task side panel navigation', () => {
     expect(await screen.findByText(tasks[1].title)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
   });
+
+  it('leaves the focus outside alone after a key that found no next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (other)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setIndex(1)}>
+            Open other task
+          </button>
+          <TaskSidepanel task={tasks[index]} open onOpenChange={() => {}} onNavigate={() => {}} />
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+    const outside = screen.getByRole('button', { name: 'Open other task' });
+    await user.click(outside);
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    expect(outside).toHaveFocus();
+  });
 });
 
 describe('Agent research', () => {
