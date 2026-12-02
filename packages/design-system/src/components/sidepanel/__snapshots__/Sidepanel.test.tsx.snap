@@ -36,7 +36,7 @@ exports[`Sidepanel Snapshots > matches snapshot for default sidepanel 1`] = `
     tabindex="-1"
   >
     <div
-      class="p-ws-12 flex flex-col border-ws-static-base border-b"
+      class="p-ws-12 flex flex-col has-[>[data-slot=sidepanel-actions]]:gap-ws-5 has-[>[data-slot=sidepanel-actions]]:flex-row has-[>[data-slot=sidepanel-actions]]:flex-wrap has-[>[data-slot=sidepanel-actions]]:items-start [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:min-w-0 [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:grow [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:basis-1/2 border-ws-static-base border-b"
       data-slot="sidepanel-header"
     >
       <h2
@@ -155,7 +155,7 @@ exports[`Sidepanel Snapshots > matches snapshot for left sidepanel 1`] = `
     tabindex="-1"
   >
     <div
-      class="p-ws-12 flex flex-col border-ws-static-base border-b"
+      class="p-ws-12 flex flex-col has-[>[data-slot=sidepanel-actions]]:gap-ws-5 has-[>[data-slot=sidepanel-actions]]:flex-row has-[>[data-slot=sidepanel-actions]]:flex-wrap has-[>[data-slot=sidepanel-actions]]:items-start [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:min-w-0 [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:grow [&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:basis-1/2 border-ws-static-base border-b"
       data-slot="sidepanel-header"
     >
       <h2

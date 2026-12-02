@@ -17,8 +17,9 @@ Table (see list-and-filters)
   └ Table.Cell → IconButton "Open <name>"      — the keyboard-reachable opener
 Sidepanel open onOpenChange                     — one, outside the table, controlled
 └ Sidepanel.Panel size onCloseAutoFocus         — side="right" (default)
-  ├ Sidepanel.Actions > Sidepanel.Close asChild > IconButton
-  ├ Sidepanel.Header > Sidepanel.Title + Sidepanel.Description
+  ├ Sidepanel.Header
+  │ ├ div > Sidepanel.Title + Sidepanel.Description
+  │ └ Sidepanel.Actions > Sidepanel.Close
   ├ Sidepanel.Content                           — scrolls; dl of fields, StatusBadge, Avatar …
   └ Sidepanel.Footer                            — primary action + Sidepanel.Close (Cancel)
 ```
@@ -26,7 +27,7 @@ Sidepanel open onOpenChange                     — one, outside the table, cont
 ## Example
 
 ```tsx
-import { RiArrowRightSLine, RiCloseLine } from '@remixicon/react';
+import { RiArrowRightSLine } from '@remixicon/react';
 import { Avatar, Button, IconButton, Sidepanel, StatusBadge, Table } from '@wideset/react';
 import { useRef, useState } from 'react';
 
@@ -82,22 +83,16 @@ export function Orders({ orders }: { orders: Order[] }) {
             opener.current?.focus();
           }}
         >
-          <Sidepanel.Actions>
-            <Sidepanel.Close asChild>
-              <IconButton
-                aria-label="Close"
-                icon={RiCloseLine}
-                variant="secondary"
-                preset="border"
-                size="sm"
-              />
-            </Sidepanel.Close>
-          </Sidepanel.Actions>
           {order && (
             <>
               <Sidepanel.Header>
-                <Sidepanel.Title>Order {order.number}</Sidepanel.Title>
-                <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+                <div>
+                  <Sidepanel.Title>Order {order.number}</Sidepanel.Title>
+                  <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+                </div>
+                <Sidepanel.Actions>
+                  <Sidepanel.Close />
+                </Sidepanel.Actions>
               </Sidepanel.Header>
               <Sidepanel.Content>
                 <dl className="gap-x-ws-9 gap-y-ws-7 grid grid-cols-[auto_1fr] items-center">

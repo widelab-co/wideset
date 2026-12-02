@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { ModalLayerContext } from '../../overlays/ModalLayer.context';
 import { ModalContext } from './Modal.context';
 import type { ModalContentProps } from './Modal.types';
 import { modalContainerMotionVariants, modalContainerVariants } from './Modal.variants';
@@ -58,7 +59,7 @@ const ModalContent = React.forwardRef<
         {...restProps}
       >
         <ModalContext.Provider value={{ showCloseButton, motion }}>
-          {children}
+          <ModalLayerContext.Provider value>{children}</ModalLayerContext.Provider>
           {/* After {children} so tab order stays right. The container is fixed,
               so this needs no `relative` anywhere. */}
           {showCloseButton && (

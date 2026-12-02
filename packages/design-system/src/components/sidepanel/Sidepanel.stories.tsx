@@ -1,4 +1,4 @@
-import { RiCloseLine, RiSearchLine } from '@remixicon/react';
+import { RiSearchLine } from '@remixicon/react';
 import type { ArgTypes, Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentPropsWithoutRef } from 'react';
 import { useArgs } from 'storybook/preview-api';
@@ -6,6 +6,7 @@ import { useArgs } from 'storybook/preview-api';
 import { exampleStory } from '../../stories/example';
 import { Button } from '../button/Button';
 import { IconButton } from '../button/IconButton';
+import { Modal } from '../modal/Modal';
 import SideExample from './examples/sidepanel/side';
 import sideSource from './examples/sidepanel/side?raw';
 import SizesExample from './examples/sidepanel/sizes';
@@ -79,16 +80,20 @@ Use Modal for a focused confirmation and Popup for lightweight content anchored 
 <Sidepanel>                      — root, controls open state
   <Sidepanel.Trigger />          — opens the panel
   <Sidepanel.Panel>              — panel surface; controls side and size
-    <Sidepanel.Actions>          — top-right action bar (close, search, etc.)
-      <Sidepanel.Close />        — closes the panel when triggered
-    </Sidepanel.Actions>
-    <Sidepanel.Header divider>   — top section with title and description
-      <Sidepanel.Title />        — accessible dialog title
-      <Sidepanel.Description />  — optional supporting text
+    <Sidepanel.Header divider>   — title, description, and optional actions
+      <div>
+        <Sidepanel.Title />      — accessible dialog title
+        <Sidepanel.Description /> — optional supporting text
+      </div>
+      <Sidepanel.Actions>        — close, search, and other header controls
+        <Sidepanel.Close />      — styled close icon
+      </Sidepanel.Actions>
     </Sidepanel.Header>
     <Sidepanel.Content />        — scrollable body
     <Sidepanel.Footer divider>   — action area
-      <Sidepanel.Close />        — closes the panel when triggered
+      <Sidepanel.Close asChild>
+        <Button>Cancel</Button>
+      </Sidepanel.Close>
     </Sidepanel.Footer>
   </Sidepanel.Panel>
 </Sidepanel>
@@ -213,31 +218,23 @@ export const Composition: Story = {
           <Button size="md">Open sidepanel</Button>
         </Sidepanel.Trigger>
         <Sidepanel.Panel side={side} size={size}>
-          <Sidepanel.Actions>
-            <IconButton
-              aria-label="Search"
-              icon={RiSearchLine}
-              preset="border"
-              variant="secondary"
-              size="sm"
-              type="button"
-              className="size-ws-forms-sm p-0"
-            />
-            <Sidepanel.Close asChild>
+          <Sidepanel.Header>
+            <div>
+              <Sidepanel.Title>Sidepanel Title</Sidepanel.Title>
+              <Sidepanel.Description>Sidepanel Description</Sidepanel.Description>
+            </div>
+            <Sidepanel.Actions>
               <IconButton
-                aria-label="Close sidepanel"
-                icon={RiCloseLine}
+                aria-label="Search"
+                icon={RiSearchLine}
                 preset="border"
                 variant="secondary"
                 size="sm"
                 type="button"
                 className="size-ws-forms-sm p-0"
               />
-            </Sidepanel.Close>
-          </Sidepanel.Actions>
-          <Sidepanel.Header>
-            <Sidepanel.Title>Sidepanel Title</Sidepanel.Title>
-            <Sidepanel.Description>Sidepanel Description</Sidepanel.Description>
+              <Sidepanel.Close />
+            </Sidepanel.Actions>
           </Sidepanel.Header>
           <Sidepanel.Content>Content here</Sidepanel.Content>
           <Sidepanel.Footer>
@@ -252,4 +249,138 @@ export const Composition: Story = {
       </Sidepanel>
     );
   },
+};
+
+export const TempBareClose: Story = {
+  name: 'Temporary - Default close icon',
+  tags: ['!autodocs'],
+  render: () => (
+    <Sidepanel>
+      <Sidepanel.Trigger asChild>
+        <Button>Open sidepanel</Button>
+      </Sidepanel.Trigger>
+      <Sidepanel.Panel size="sm">
+        <Sidepanel.Header>
+          <div>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+            <Sidepanel.Description>Order #4821 is awaiting shipment.</Sidepanel.Description>
+          </div>
+          <Sidepanel.Actions>
+            <Sidepanel.Close />
+            <Sidepanel.Close asChild>
+              <Button variant="secondary" preset="border" size="sm">
+                Cancel
+              </Button>
+            </Sidepanel.Close>
+          </Sidepanel.Actions>
+        </Sidepanel.Header>
+      </Sidepanel.Panel>
+    </Sidepanel>
+  ),
+};
+
+export const TempHeaderActions: Story = {
+  name: 'Temporary - Header actions',
+  tags: ['!autodocs'],
+  render: () => (
+    <Sidepanel>
+      <Sidepanel.Trigger asChild>
+        <Button>Open sidepanel</Button>
+      </Sidepanel.Trigger>
+      <Sidepanel.Panel size="sm">
+        <Sidepanel.Header>
+          <div>
+            <Sidepanel.Title>Notification preferences for shared workspace reports</Sidepanel.Title>
+            <Sidepanel.Description>Choose who receives the weekly report.</Sidepanel.Description>
+          </div>
+          <Sidepanel.Actions>
+            <Button size="sm" variant="secondary" preset="border">
+              Export
+            </Button>
+            <Button size="sm" variant="secondary" preset="border">
+              Manage access
+            </Button>
+            <Sidepanel.Close />
+          </Sidepanel.Actions>
+        </Sidepanel.Header>
+      </Sidepanel.Panel>
+    </Sidepanel>
+  ),
+};
+
+export const TempSidepanelOverModal: Story = {
+  name: 'Temporary - Sidepanel opened from a Modal',
+  tags: ['!autodocs'],
+  render: () => (
+    <Modal>
+      <Modal.Trigger asChild>
+        <Button>Open modal</Button>
+      </Modal.Trigger>
+      <Modal.Content>
+        <Modal.Header>
+          <Modal.Title>Edit order #4821</Modal.Title>
+          <Modal.Description>Review the order history while this modal is open.</Modal.Description>
+        </Modal.Header>
+        <Modal.Body>
+          <Sidepanel>
+            <Sidepanel.Trigger asChild>
+              <Button>Open sidepanel</Button>
+            </Sidepanel.Trigger>
+            <Sidepanel.Panel size="sm">
+              <Sidepanel.Header>
+                <Sidepanel.Title>Order history</Sidepanel.Title>
+                <Sidepanel.Description>Recent changes to order #4821.</Sidepanel.Description>
+              </Sidepanel.Header>
+              <Sidepanel.Content>The order was marked as awaiting shipment.</Sidepanel.Content>
+              <Sidepanel.Footer>
+                <Sidepanel.Close asChild>
+                  <Button variant="secondary" preset="border">
+                    Close sidepanel
+                  </Button>
+                </Sidepanel.Close>
+              </Sidepanel.Footer>
+            </Sidepanel.Panel>
+          </Sidepanel>
+        </Modal.Body>
+      </Modal.Content>
+    </Modal>
+  ),
+};
+
+export const TempModalOverSidepanel: Story = {
+  name: 'Temporary - Modal opened from a Sidepanel',
+  tags: ['!autodocs'],
+  render: () => (
+    <Sidepanel>
+      <Sidepanel.Trigger asChild>
+        <Button>Open sidepanel</Button>
+      </Sidepanel.Trigger>
+      <Sidepanel.Panel size="sm">
+        <Sidepanel.Header>
+          <Sidepanel.Title>Order #4821</Sidepanel.Title>
+          <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+        </Sidepanel.Header>
+        <Sidepanel.Content>
+          <Modal>
+            <Modal.Trigger asChild>
+              <Button>Open modal</Button>
+            </Modal.Trigger>
+            <Modal.Content>
+              <Modal.Header>
+                <Modal.Title>Confirm shipment</Modal.Title>
+                <Modal.Description>Mark order #4821 as shipped?</Modal.Description>
+              </Modal.Header>
+            </Modal.Content>
+          </Modal>
+        </Sidepanel.Content>
+        <Sidepanel.Footer>
+          <Sidepanel.Close asChild>
+            <Button variant="secondary" preset="border">
+              Close sidepanel
+            </Button>
+          </Sidepanel.Close>
+        </Sidepanel.Footer>
+      </Sidepanel.Panel>
+    </Sidepanel>
+  ),
 };

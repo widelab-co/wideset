@@ -91,6 +91,19 @@
       ]
     },
     {
+      "name": "modal-layer",
+      "type": "registry:lib",
+      "title": "Modal layer context",
+      "description": "Shares the modal layer with nested overlays.",
+      "files": [
+        {
+          "path": "src/overlays/ModalLayer.context.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/overlays/ModalLayer.context.ts"
+        }
+      ]
+    },
+    {
       "name": "use-theme",
       "type": "registry:hook",
       "title": "useTheme",
