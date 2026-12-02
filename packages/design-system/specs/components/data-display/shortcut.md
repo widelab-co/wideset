@@ -11,7 +11,7 @@ storybook: components-shortcut--default
 
 # Shortcut
 
-> The keys that run an action, shown where the action is offered. It only displays them.
+> Shows the keyboard shortcut for an action, where the action is offered. Display only.
 
 ## When to use
 

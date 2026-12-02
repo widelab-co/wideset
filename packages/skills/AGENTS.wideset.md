@@ -80,7 +80,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Avatar: a person, team or the agent orb next to a name.
 - Tag: a static category label; colour is categorical.
 - StatusBadge: a static state label.
-- Shortcut: the keys that run an action, at the end of a menu row or in help text; it only shows them.
+- Shortcut: shows the keyboard shortcut for an action, such as ⌘ K in a menu row or in help text. Display only.
 - AppShell: the screen's frame; one `direction` (inset, flat, frame or canvas; the directions pattern says which) sets the window, sidebar and page.
 - Card: a bounded surface for one subject; not clickable, not a page wrapper.
 - Accordion: named sections opened in place.

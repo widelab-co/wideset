@@ -14,8 +14,8 @@ and keyboard shortcuts. They show; they don't collect input. Selection and filte
 - [Avatar](avatar.md) — a person, team or agent next to a name; `Avatar.Group` for several.
 - [Tag](tag.md) — which category something belongs to; colour is categorical.
 - [StatusBadge](status-badge.md) — what state something is in; colour is semantic.
-- [Shortcut](shortcut.md) — the keys that run an action, at the end of a menu row or in help
-  text; it only shows them, your app listens for them.
+- [Shortcut](shortcut.md) — shows the keyboard shortcut for an action, such as ⌘ K in a menu
+  row or in help text. Display only: your app listens for the keys.
 
 ## Tag vs StatusBadge vs Chip
 
