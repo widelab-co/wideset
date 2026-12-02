@@ -30,6 +30,7 @@ const NO_ELEMENT = new Set([
   'Sidepanel',
   'StatusModal',
   'SystemAlertMessage',
+  'ToastContext',
   'ToastMessage',
   'ToastProvider',
   'Tooltip',
@@ -48,7 +49,6 @@ const NOT_YET_FORWARDING = new Set([
   'AvatarInitials',
   'AvatarMore',
   'AvatarStatus',
-  'ButtonIcon',
   'ButtonTruncatedText',
   'Calendar',
   'CardAction',
@@ -87,7 +87,6 @@ const NOT_YET_FORWARDING = new Set([
   'SelectSearch',
   'SidebarHeader',
   'SidebarSection',
-  'SplitButtonIcon',
   'SplitButtonTruncatedText',
   'StatusBadgeIcon',
   'StatusModalBody',
@@ -120,8 +119,12 @@ const components = Object.entries(lib).filter(
     (typeof value === 'function' ||
       (typeof value === 'object' && value !== null && '$$typeof' in value)),
 );
-const isPlainFunction = (value: unknown) =>
-  typeof value === 'function' && !('$$typeof' in (value as object));
+const forwardsRef = (value: unknown): boolean => {
+  if (typeof value !== 'object' || value === null) return false;
+  const { $$typeof, type } = value as { $$typeof?: symbol; type?: unknown };
+  if ($$typeof === Symbol.for('react.forward_ref')) return true;
+  return $$typeof === Symbol.for('react.memo') && forwardsRef(type);
+};
 
 describe('ref forwarding', () => {
   it('finds the public components', () => {
@@ -131,12 +134,12 @@ describe('ref forwarding', () => {
   it.each(components.filter(([name]) => !NO_ELEMENT.has(name) && !NOT_YET_FORWARDING.has(name)))(
     '%s forwards its ref',
     (_name, value) => {
-      expect(isPlainFunction(value)).toBe(false);
+      expect(forwardsRef(value)).toBe(true);
     },
   );
 
   it.each([...NOT_YET_FORWARDING])('%s is still listed as not forwarding', (name) => {
     // Fixed? Then take it off NOT_YET_FORWARDING.
-    expect(isPlainFunction(lib[name as keyof typeof lib])).toBe(true);
+    expect(forwardsRef(lib[name as keyof typeof lib])).toBe(false);
   });
 });
