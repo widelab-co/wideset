@@ -125,15 +125,25 @@ script in `<head>`:
 
 ```html
 <script>
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  const apply = () => document.documentElement.classList.toggle('dark', system.matches);
-  apply();
-  system.addEventListener('change', apply);
+  {
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => document.documentElement.classList.toggle('dark', system.matches);
+    apply();
+    system.addEventListener('change', apply);
+  }
 </script>
 ```
 
-In Next.js, put it in the root layout with `dangerouslySetInnerHTML` and add
-`suppressHydrationWarning` to `<html>`.
+This always follows the system: when the setting changes, it replaces a theme chosen through
+`useTheme()`. To let people choose, store their choice and run this only when none is stored.
+
+In Next.js put it in the root layout with `dangerouslySetInnerHTML` and add
+`suppressHydrationWarning` to `<html>`, since the class is set before React hydrates.
+
+Surfaces that draw their own background (`Card`, `Modal`, `Sidepanel`, `StatusModal`, `Popup` and
+the pop-ups of `ComboBox`, `DatePicker`, `DateRangePicker` and `FilterButton`) also set their text
+color, so their content stays readable on a page whose own text color is
+different. Text you place straight on the page takes the page's color.
 
 ## One component
 

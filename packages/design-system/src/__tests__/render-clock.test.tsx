@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { Calendar } from '../components/calendar/Calendar';
 import { DatePicker } from '../components/datepicker/DatePicker';
 import { DateRangePicker } from '../components/daterangepicker/DateRangePicker';
 import { TimePicker } from '../components/timepicker/Timepicker';
@@ -30,6 +31,8 @@ const countClockReads = (element: React.ReactElement) => {
   return reads;
 };
 
+const TODAY = new Date(2026, 10, 3);
+
 describe('rendering without reading the clock', () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -38,7 +41,16 @@ describe('rendering without reading the clock', () => {
     ['DatePicker', <DatePicker key="date" defaultSelected="2026-11-03" />],
     ['DateRangePicker', <DateRangePicker key="range" />],
     ['TimePicker', <TimePicker key="time" format="12h" />],
+    ['Calendar with today', <Calendar key="calendar" mode="single" today={TODAY} />],
+    [
+      'DateRangePicker with a preset and today',
+      <DateRangePicker key="preset" defaultDatePreset="thisMonth" today={TODAY} />,
+    ],
   ])('%s', (_name, element) => {
     expect(countClockReads(element)).toBe(0);
+  });
+
+  it('Calendar without today reads the clock, even with a selected day', () => {
+    expect(countClockReads(<Calendar mode="single" selected={TODAY} />)).toBeGreaterThan(0);
   });
 });
