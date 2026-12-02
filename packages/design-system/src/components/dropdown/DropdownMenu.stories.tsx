@@ -469,32 +469,6 @@ export const Composition: Story = {
   },
 };
 
-const folders = [
-  'Inbox',
-  'Archive',
-  'Design',
-  'Engineering',
-  'Marketing',
-  'Sales',
-  'Support',
-  'Finance',
-  'Legal',
-  'Hiring',
-  'Onboarding',
-  'Roadmap',
-  'Research',
-  'Releases',
-  'Brand',
-  'Website',
-  'Mobile app',
-  'Partners',
-  'Events',
-  'Q1 planning',
-  'Q2 planning',
-  'Q3 planning',
-  'Q4 planning',
-];
-
 export const LongMenu: Story = {
   parameters: {
     docs: {
@@ -503,24 +477,52 @@ export const LongMenu: Story = {
       },
     },
   },
-  render: () => (
-    <DropdownMenu>
-      <DropdownMenu.Trigger asChild>
-        <Button variant="secondary" preset="border">
-          Move to
-          <Button.Icon icon={RiArrowDownSLine} />
-        </Button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start">
-        {folders.map((folder) => (
-          <DropdownMenu.Item key={folder}>
-            <ListItem.Prefix>
-              <RiFolderLine className="size-ws-9" />
-            </ListItem.Prefix>
-            <ListItem.Label>{folder}</ListItem.Label>
-          </DropdownMenu.Item>
-        ))}
-      </DropdownMenu.Content>
-    </DropdownMenu>
-  ),
+  render: () => {
+    const folders = [
+      'Inbox',
+      'Archive',
+      'Design',
+      'Engineering',
+      'Marketing',
+      'Sales',
+      'Support',
+      'Finance',
+      'Legal',
+      'Hiring',
+      'Onboarding',
+      'Roadmap',
+      'Research',
+      'Releases',
+      'Brand',
+      'Website',
+      'Mobile app',
+      'Partners',
+      'Events',
+      'Q1 planning',
+      'Q2 planning',
+      'Q3 planning',
+      'Q4 planning',
+    ];
+
+    return (
+      <DropdownMenu>
+        <DropdownMenu.Trigger asChild>
+          <Button variant="secondary" preset="border">
+            Move to
+            <Button.Icon icon={RiArrowDownSLine} />
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content align="start">
+          {folders.map((folder) => (
+            <DropdownMenu.Item key={folder}>
+              <ListItem.Prefix>
+                <RiFolderLine className="size-ws-9" />
+              </ListItem.Prefix>
+              <ListItem.Label>{folder}</ListItem.Label>
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    );
+  },
 };
