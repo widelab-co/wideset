@@ -1,34 +1,107 @@
 ---
 title: Installation
-description: Install the package, import the stylesheet, load the font.
-order: 2
+description: Add Wideset to a React project, as source you own or as a package.
+order: 3
 ---
 
-Install Wideset as a package when you want fixes and updates through semver. If you would
-rather copy the source into your repo and edit it, use the [CLI](/docs/cli) instead.
+There are two ways to add Wideset. Pick one per project.
 
-|          | Package                         | CLI                                  |
-| -------- | ------------------------------- | ------------------------------------ |
-| Code     | In `node_modules`, not editable | Copied into your repo, yours to edit |
-| Updates  | Through semver                  | None; the code is yours from then on |
-| Best for | Long-lived products             | Prototypes, heavily branded projects |
+|          | [Scaffold with the CLI](#scaffold-with-the-cli) | [Install the package](#install-the-package) |
+| -------- | ----------------------------------------------- | ------------------------------------------- |
+| Code     | Copied into your repo, yours to edit            | In `node_modules`, not editable             |
+| Updates  | None; the code is yours from then on            | Through semver                              |
+| Best for | Prototypes, heavily branded projects            | Long-lived products                         |
 
-## Requirements
+Both need React 18 or 19.
 
-- React 18 or 19 (a peer dependency: your app provides it).
-- A bundler that resolves package `exports`: Vite, Next.js, Remix, Astro all do.
+## Scaffold with the CLI
 
-## 1. Install
+The CLI copies a component's source into your project, with everything it depends on. It works
+in Vite and Next.js projects with TypeScript, with or without Tailwind.
+
+### 1. Run init
+
+```bash
+npx wideset init
+```
+
+Run it once. It writes `components.json`, adds the `@/*` path alias, imports the Wideset
+stylesheet at your app's entry point and sets Inter as the page font. Pass `--no-font` to keep
+your own font.
+
+Already using shadcn? `init` keeps your `components.json` and only registers the `@wideset`
+namespace.
+
+### 2. Add components
+
+```bash
+npx wideset add button select
+```
+
+Files land in `components/ui/wideset/`, with their helpers in `lib/wideset/` and
+`hooks/wideset/`. `npx wideset list` shows every component, and `npx wideset add --all` installs
+them all.
+
+### 3. Use them
+
+```tsx
+import { Button } from '@/components/ui/wideset/button/Button';
+
+export function Example() {
+  return <Button>Save</Button>;
+}
+```
+
+### Add a block
+
+A block is a whole screen. It installs the same way, under `blocks/wideset/`:
+
+```bash
+npx wideset add block-calendar
+```
+
+The [Blocks catalog](/blocks) has the command and the file list for each one.
+
+### With the shadcn CLI
+
+Wideset is a [shadcn registry](https://ui.shadcn.com/docs/registry), and `wideset` runs the
+shadcn CLI underneath. In a project that already has a `components.json` you can call shadcn
+yourself:
+
+```bash
+npx shadcn@latest registry add @wideset=https://wideset.co/r/{name}.json
+npx shadcn@latest add @wideset/button @wideset/select
+```
+
+Then import `@/styles/wideset.css` once at your app's entry point. `wideset init` does that step
+for you.
+
+An app without Tailwind also needs the browser reset. Add it and import it first:
+
+```bash
+npx shadcn@latest add @wideset/preflight
+```
+
+```tsx
+import '@/styles/wideset-preflight.css';
+import '@/styles/wideset.css';
+```
+
+## Install the package
+
+The package gives you the same components from `node_modules`, with fixes and new components
+arriving as updates.
+
+### 1. Install
 
 ```bash
 npm install @wideset/react @remixicon/react
 ```
 
-Components that take an icon expect a [Remix Icon](https://remixicon.com) component, so you
-import icons from `@remixicon/react` yourself. Radix, clsx, tailwind-merge and
-class-variance-authority are bundled; there is nothing else to install.
+Components take their icons from [Remix Icon](https://remixicon.com). Everything else Wideset
+needs is bundled.
 
-## 2. Import the stylesheet
+### 2. Import the stylesheet
 
 Once, at your app's entry point (`main.tsx`, `app/layout.tsx`), before your own styles so your
 overrides win:
@@ -37,43 +110,24 @@ overrides win:
 import '@wideset/react/styles';
 ```
 
-| Export                     | What it is                                        | When                                                                            |
-| -------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `@wideset/react/styles`    | Tokens, component CSS and the classes they use    | Always                                                                          |
-| `@wideset/react/preflight` | Tailwind's browser reset                          | Only if your app does not use Tailwind                                          |
-| `@wideset/react/theme`     | `@theme` tokens and `@utility` classes, as source | Tailwind v4 apps that want `*-ws-*` classes in their own code, next to `styles` |
+Two more stylesheets are there when you need them:
 
-Without Tailwind, add the reset too:
+| Import                     | Add it when                                                              |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `@wideset/react/preflight` | Your app does not use Tailwind. It is Tailwind's browser reset.          |
+| `@wideset/react/theme`     | Your app uses Tailwind v4 and you want Wideset classes in your own code. |
 
-```tsx
-import '@wideset/react/styles';
-import '@wideset/react/preflight';
-```
-
-With Tailwind v4, to use `bg-ws-*`, `p-ws-*` or `typography-*` in your own code, add the theme to
-your Tailwind entry CSS. It adds to `styles`, it does not replace it: the components are already
-compiled in `styles`, and `theme` only lets your build generate the same classes for your markup.
+The theme goes in your Tailwind entry CSS, next to `styles` and never in place of it:
 
 ```css
 @import 'tailwindcss';
 @import '@wideset/react/theme';
 ```
 
-Every Wideset class carries `ws` (`p-ws-4`, `rounded-ws-control-md`), so the theme sits next to
-your own Tailwind config or shadcn without changing them. It has no `@plugin`: the `radix-*` and
-`animate-*` variants Wideset builds with need
-[tailwindcss-radix](https://github.com/ecklf/tailwindcss-radix) and
-[tailwindcss-animate](https://github.com/jamiebuilds/tailwindcss-animate) in your setup if you
-use them in your own code.
+### 3. Load the font
 
-## 3. Load the font
-
-The `wideset` CLI does this step for you: `npx wideset init` adds variable Inter as
-`styles/wideset-font.css` (skip it with `--no-font`). With the npm package, do it by hand.
-
-Wideset loads no font and components set none: they inherit the font on `body`, so your brand
-font applies to them too. The package defines `--font-ws-sans` (Inter, then the system stack).
-Load Inter and apply it:
+Components inherit the font on `body`. Wideset is designed with Inter, and `--font-ws-sans` holds
+the stack:
 
 ```css
 body {
@@ -81,7 +135,7 @@ body {
 }
 ```
 
-**Vite and other bundlers:** `npm install @fontsource-variable/inter`, then
+In Vite, `npm install @fontsource-variable/inter`, then:
 
 ```tsx
 import '@fontsource-variable/inter';
@@ -93,7 +147,7 @@ import '@fontsource-variable/inter';
 }
 ```
 
-**Next.js:** `next/font` sets the variable for you.
+In Next.js, `next/font` sets the variable for you:
 
 ```tsx
 import { Inter } from 'next/font/google';
@@ -103,106 +157,28 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
 // <html className={inter.variable}> in the root layout
 ```
 
-Use a variable font. Wideset's weights come from Figma and are not round numbers
-(`font-ws-medium` is 520); a static font rounds them to its nearest cut, so 520 looks
-semibold. Both options above give you variable Inter.
+Use a variable font. Wideset's weights are not round numbers (medium is 520), and a static font
+rounds them to its nearest cut.
 
-## 4. Use a component
+### 4. Use a component
 
 ```tsx
-import { RiArrowRightLine } from '@remixicon/react';
 import { Button } from '@wideset/react';
 
 export function Example() {
-  return (
-    <Button>
-      Continue
-      <Button.Icon icon={RiArrowRightLine} />
-    </Button>
-  );
+  return <Button>Save</Button>;
 }
 ```
 
-Types come from the same entry: `import type { ButtonProps } from '@wideset/react'`.
+## Next.js
 
-## By framework
+Wideset components are Client Components and each module starts with `'use client'`, so you can
+import them straight into a Server Component. Two rules apply there:
 
-The steps above, put together for each setup.
-
-### Vite
-
-```bash
-npm install @wideset/react @remixicon/react @fontsource-variable/inter
-```
-
-```tsx
-// src/main.tsx
-import '@fontsource-variable/inter';
-import '@wideset/react/styles';
-import '@wideset/react/preflight'; // only without Tailwind
-import './index.css';
-```
-
-```css
-/* src/index.css */
-:root {
-  --font-ws-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-}
-body {
-  font-family: var(--font-ws-sans);
-}
-```
-
-### Next.js (App Router)
-
-```bash
-npm install @wideset/react @remixicon/react
-```
-
-```tsx
-// app/layout.tsx
-import '@wideset/react/styles';
-import './globals.css';
-
-import { Inter } from 'next/font/google';
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className={inter.variable}>
-      <body>{children}</body>
-    </html>
-  );
-}
-```
-
-```css
-/* app/globals.css */
-body {
-  font-family: var(--font-ws-sans);
-}
-```
-
-Paths are under `src/app/` if you chose a `src/` directory. An app with Tailwind has its reset
-already, so skip `preflight`; an app created without Tailwind imports
-`@wideset/react/preflight` after `styles`, and its `globals.css` needs the two changes in
-[Existing global CSS](#existing-global-css).
-
-`create-next-app` turns on `cacheComponents`, and a prerender then stops at anything that reads
-the clock while it renders. `Calendar` shown directly on a page and `DateRangePicker` with
-`defaultDatePreset` both need today's date: pass `today`, or wrap them in `<Suspense>`. The
-other components, `DatePicker` and `ToastProvider` included, prerender as they are.
-
-Wideset components are Client Components, and each module starts with `'use client'`, so you can
-import them straight into a Server Component; only what you import reaches the client bundle. Two
-rules apply in a Server Component (a file without `'use client'`):
-
-- Use the named export of a part, not the dotted one. A Server Component only sees a client
-  module's named exports, so `Card.Header` is `undefined` there and `CardHeader` works.
-- Anything that passes a function needs a Client Component. An icon prop
-  (`<Button.Icon icon={RiArrowRightLine} />`) is a function, like `onClick`; put that piece in a
-  file that starts with `'use client'`.
+- Use the named export of a part. `Card.Header` is `undefined` in a Server Component, and
+  `CardHeader` works.
+- Anything that passes a function needs a Client Component. An icon prop is a function, like
+  `onClick`, so put that piece in a file that starts with `'use client'`.
 
 ```tsx
 // app/page.tsx: a Server Component
@@ -220,22 +196,19 @@ export default function Page() {
 }
 ```
 
-`cn` works in Server Components too; `@wideset/react/utils` exports it on its own.
-
-### Other bundlers
-
-React Router, Astro, Parcel and webpack resolve the package's `exports` like Vite, so the Vite
-steps apply. A bundler that does not know `'use client'` may log "Module level directives cause
-errors when bundled"; it ignores the directive, and the warning is harmless.
+`create-next-app` turns on `cacheComponents`, and a prerender then stops at anything that reads
+the clock while it renders. `Calendar` shown directly on a page and `DateRangePicker` with
+`defaultDatePreset` need today's date: pass `today`, or wrap them in `<Suspense>`.
 
 ## Existing global CSS
 
-Wideset's stylesheet is written in [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
-A rule of yours outside any layer beats every layer, whatever its specificity and wherever it is
-imported. Two things in an app's own CSS therefore show up in the components.
+Wideset's stylesheet is written in
+[cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), and a rule of yours
+outside any layer beats every layer. Two things in an app's own CSS therefore show up in the
+components.
 
 **A reset on `*`.** `* { margin: 0; padding: 0 }` removes the padding of every button, input and
-card. Put it in the `base` layer, below the components:
+card. Put it in the `base` layer, which is one of Wideset's and sits below the components:
 
 ```css
 @layer base {
@@ -247,11 +220,8 @@ card. Put it in the `base` layer, below the components:
 }
 ```
 
-The name matters: `base` is one of Wideset's layers, and a new layer of your own would be declared
-after them and win again. With `preflight` imported you can delete the rule instead. The same goes
-for unlayered rules on `button`, `input` or `a` in an older codebase.
-
-**Colors switched by `prefers-color-scheme`.** Wideset turns dark with a `dark` class, not with the
-system setting (see [Dark mode](/docs/theming#dark-mode)). A stylesheet that flips the page with
+**Colours switched by `prefers-color-scheme`.** Wideset turns dark with a `dark` class and
+ignores the system setting. A stylesheet that flips the page with
 `@media (prefers-color-scheme: dark)`, as the `create-next-app` template does, leaves light
-components on a dark page. Remove that block, or set the class when the system is dark.
+components on a dark page. Remove that block, or set the class when the system is dark, as shown
+in [Dark mode](/docs/theming#dark-mode).
