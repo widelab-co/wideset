@@ -1,27 +1,26 @@
-import { Slot } from '@radix-ui/react-slot';
+import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useButtonContext } from './Button.context';
 import type { ButtonIconProps } from './Button.types';
 import { buttonIconVariants } from './ButtonIcon.variants';
 
-const ButtonIcon = ({ icon: Icon, className }: ButtonIconProps) => {
-  const { size } = useButtonContext();
+const ButtonIcon = forwardRef<SVGSVGElement, ButtonIconProps>(
+  ({ icon: Icon, className, ...props }, ref) => {
+    const { size } = useButtonContext();
 
-  return (
-    <Slot
-      data-slot="button-icon"
-      className={cn(
-        buttonIconVariants({
-          size,
-        }),
-        className,
-      )}
-    >
-      <Icon aria-hidden="true" focusable="false" />
-    </Slot>
-  );
-};
+    return (
+      <Icon
+        ref={ref}
+        data-slot="button-icon"
+        className={cn(buttonIconVariants({ size }), className)}
+        {...props}
+        aria-hidden="true"
+        focusable="false"
+      />
+    );
+  },
+);
 
 ButtonIcon.displayName = 'Button.Icon';
 
