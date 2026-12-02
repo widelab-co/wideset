@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { exampleStory } from '../../stories/example';
 import InTextExample from './examples/text-link/in-text';
 import inTextSource from './examples/text-link/in-text?raw';
+import UnderlineExample from './examples/text-link/underline';
+import underlineSource from './examples/text-link/underline?raw';
 import { TextLink } from './TextLink';
 
 const meta = {
@@ -35,6 +37,17 @@ Use it in paragraphs, helper text and notes. A standalone route, such as the lin
         type: { summary: 'boolean' },
       },
     },
+    underline: {
+      control: 'inline-radio',
+      options: ['always', 'hover'],
+      description:
+        'When the underline shows. `always` for a link inside prose; `hover` for a link in a short line of interface text, underlined on hover and keyboard focus.',
+      table: {
+        category: 'Appearance',
+        defaultValue: { summary: "'always'" },
+        type: { summary: "'always' | 'hover'" },
+      },
+    },
     className: {
       control: 'text',
       table: { category: 'Appearance', type: { summary: 'string' } },
@@ -63,6 +76,8 @@ export const Default: Story = {
 
 export const InText: Story = exampleStory(InTextExample, inTextSource);
 
+export const Underline: Story = exampleStory(UnderlineExample, underlineSource);
+
 export const Composition: Story = {
   parameters: {
     docs: {
@@ -76,6 +91,7 @@ export const Composition: Story = {
     children: { table: { disable: true } },
     href: { table: { disable: true } },
     asChild: { table: { disable: true } },
+    underline: { table: { disable: true } },
     className: { table: { disable: true } },
   },
   render: () => (

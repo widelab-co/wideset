@@ -3,16 +3,16 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { TextLinkProps } from './TextLink.types';
-import { textLinkClassName } from './TextLink.variants';
+import { textLinkVariants } from './TextLink.variants';
 
 export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(
-  ({ asChild = false, className, ...props }, ref) => {
+  ({ asChild = false, className, underline, ...props }, ref) => {
     const Comp = asChild ? Slot : 'a';
     return (
       <Comp
         ref={ref}
         data-slot="text-link"
-        className={cn(textLinkClassName, className)}
+        className={cn(textLinkVariants({ underline }), className)}
         {...props}
       />
     );

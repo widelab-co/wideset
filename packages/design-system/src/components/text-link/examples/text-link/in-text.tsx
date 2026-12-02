@@ -1,8 +1,9 @@
 /**
  * TextLink has no type of its own: it takes the size, weight and line height of the text around
  * it and adds only the primary colour and an underline, so the same link sits in a body paragraph
- * and in small print. The underline stays in every state, since colour alone does not tell a link
- * from the words around it. Hover and press change the colour; keyboard focus draws the ring.
+ * and in small print. By default the underline stays in every state, since colour alone does not
+ * tell a link from the words around it. Hover and press change the colour; keyboard focus draws
+ * the ring.
  */
 import { TextLink } from '@wideset/react';
 

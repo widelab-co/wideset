@@ -109,6 +109,15 @@ describe('TextLink Snapshots', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
+  it('matches snapshot with the underline on hover', () => {
+    const { container } = render(
+      <TextLink href="/terms" underline="hover">
+        Terms of service
+      </TextLink>,
+    );
+    expect(container.firstChild).toMatchSnapshot();
+  });
+
   it('matches snapshot with asChild', () => {
     const { container } = render(
       <TextLink asChild>

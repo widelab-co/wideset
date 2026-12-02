@@ -17,6 +17,8 @@ storybook: components-textlink--default
 
 - A link inside running text: the help line under a sign-in form ("reset your password"), helper
   text, a note, a legal line ("Terms of service").
+- A link in a short line of interface text: a value in a details list (an e-mail, "Book a
+  meeting"), a deal name in a header, a footer link → `underline="hover"`.
 
 ## When not to use
 
@@ -38,11 +40,19 @@ storybook: components-textlink--default
 ```
 
 Renders an `<a>` with no type of its own: size, weight and line height come from the text around
-it. It adds the primary colour and an underline.
+it. It adds the primary colour and an underline: `underline="always"` (the default) keeps it,
+`underline="hover"` shows it on hover and keyboard focus only.
+
+```tsx
+<TextLink href={`mailto:${email}`} underline="hover">
+  {email}
+</TextLink>
+```
 
 ## States
 
-- Hover and press change the colour; keyboard focus draws the focus ring. The underline stays.
+- Hover and press change the colour; keyboard focus draws the focus ring. With the default
+  `underline="always"` the underline stays; with `"hover"` it appears on hover and focus.
 - There is no visited and no disabled state: a link that cannot be followed is plain text.
 
 ## Content
@@ -54,6 +64,7 @@ it. It adds the primary colour and an underline.
 ## Accessibility
 
 - The underline is what tells a link from the words around it; do not remove it with `className`.
+  Inside prose keep `underline="always"`: with `"hover"` only the colour marks the link at rest.
 - A link that opens a new tab says so in its text ("opens in a new tab").
 
 ## Do / Don't
@@ -66,6 +77,9 @@ it. It adds the primary colour and an underline.
 
 // Don't: a LinkButton inside a sentence; its padding and label weight break the line
 <p>Payments moved. <LinkButton href="/billing" underlined>See billing</LinkButton></p>
+
+// Don't: a hover-only underline inside a paragraph; at rest only colour marks the link
+<p>Payments moved. See <TextLink href="/billing" underline="hover">billing</TextLink>.</p>
 
 // Don't: a link that runs an action
 <TextLink onClick={resendCode}>Resend the code</TextLink>   // → Button
