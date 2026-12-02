@@ -13,6 +13,7 @@ exports[`Accordion > Snapshots > should match snapshot for contained variant 1`]
     data-state="open"
   >
     <h3
+      class="m-0"
       data-orientation="vertical"
       data-slot="accordion-header"
       data-state="open"
@@ -64,6 +65,7 @@ exports[`Accordion > Snapshots > should match snapshot for contained variant 1`]
     data-state="closed"
   >
     <h3
+      class="m-0"
       data-orientation="vertical"
       data-slot="accordion-header"
       data-state="closed"
@@ -122,6 +124,7 @@ exports[`Accordion > Snapshots > should match snapshot for default accordion 1`]
     data-state="open"
   >
     <h3
+      class="m-0"
       data-orientation="vertical"
       data-slot="accordion-header"
       data-state="open"
@@ -173,6 +176,7 @@ exports[`Accordion > Snapshots > should match snapshot for default accordion 1`]
     data-state="closed"
   >
     <h3
+      class="m-0"
       data-orientation="vertical"
       data-slot="accordion-header"
       data-state="closed"
@@ -232,6 +236,7 @@ exports[`Accordion > Snapshots > should match snapshot for disabled accordion 1`
     data-state="open"
   >
     <h3
+      class="m-0"
       data-disabled=""
       data-orientation="vertical"
       data-slot="accordion-header"
@@ -288,6 +293,7 @@ exports[`Accordion > Snapshots > should match snapshot for disabled accordion 1`
     data-state="closed"
   >
     <h3
+      class="m-0"
       data-disabled=""
       data-orientation="vertical"
       data-slot="accordion-header"

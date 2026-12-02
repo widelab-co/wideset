@@ -16,7 +16,7 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
 
     return (
       <RadixAccordion.Header asChild data-slot="accordion-header">
-        <Heading>
+        <Heading className="m-0">
           <RadixAccordion.Trigger
             ref={ref}
             className={cn(accordionTriggerVariants({ contained }), className)}
