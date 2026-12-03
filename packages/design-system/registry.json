@@ -91,6 +91,19 @@
       ]
     },
     {
+      "name": "use-modifier",
+      "type": "registry:hook",
+      "title": "useModifier",
+      "description": "The shortcut modifier on the user's platform: ⌘ on Apple devices, Ctrl elsewhere.",
+      "files": [
+        {
+          "path": "src/hooks/useModifier.ts",
+          "type": "registry:hook",
+          "target": "hooks/wideset/useModifier.ts"
+        }
+      ]
+    },
+    {
       "name": "use-theme",
       "type": "registry:hook",
       "title": "useTheme",
@@ -726,6 +739,19 @@
           "path": "src/components/select/Select.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/select/Select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut",
+      "type": "registry:ui",
+      "title": "Shortcut",
+      "description": "Shortcut shows the keyboard shortcut for an action: its keys, in the order they are pressed.",
+      "files": [
+        {
+          "path": "src/components/shortcut/Shortcut.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/shortcut/Shortcut.tsx"
         }
       ]
     },
