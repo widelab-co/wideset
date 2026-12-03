@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Pagination } from './Pagination';
@@ -115,6 +116,18 @@ describe('Pagination', () => {
     expect(screen.getByText('Rows per page')).toBeInTheDocument();
     expect(screen.getByLabelText('Go to previous page')).toBeInTheDocument();
     expect(screen.getByLabelText('Go to next page')).toBeInTheDocument();
+  });
+
+  describe('Numbers ref', () => {
+    it('forwards the ref to the numbers container', () => {
+      const ref = createRef<HTMLDivElement>();
+      const { container } = render(
+        <Pagination pagesCount={10}>
+          <Pagination.Numbers ref={ref} />
+        </Pagination>,
+      );
+      expect(ref.current).toBe(container.querySelector('[data-slot="pagination-numbers"]'));
+    });
   });
 
   it('throws error when pagesCount is lower than 1', () => {

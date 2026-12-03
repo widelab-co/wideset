@@ -27,7 +27,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `StatusBadge is a small, non-interactive label used to convey status, category, or count at a glance.
+        component: `StatusBadge is a small, non-interactive label used to convey a status at a glance.
 Use \`color\` to communicate semantic meaning and \`emphasis\` to control visual weight — \`low\` for subtle, background-level context and \`high\` when the badge needs to stand out.
 
 Use Chip for interactive selection or dismissal.

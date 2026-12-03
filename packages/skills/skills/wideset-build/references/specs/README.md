@@ -125,6 +125,7 @@ Sources of truth, in order: Figma → code → specs.
 - [StatusBadge](../good-practices/status-badge.md): a static state label.
 - [Shortcut](../good-practices/shortcut.md): shows the keyboard shortcut for an action,
   such as ⌘ K in a menu row or in help text. Display only.
+- [Count](../good-practices/count.md): how many items sit behind a label.
 
 ### [Layout](components/layout/README.md)
 

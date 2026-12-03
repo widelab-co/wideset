@@ -16,6 +16,7 @@ and keyboard shortcuts. They show; they don't collect input. Selection and filte
 - [StatusBadge](../../../good-practices/status-badge.md) — what state something is in; colour is semantic.
 - [Shortcut](../../../good-practices/shortcut.md) — shows the keyboard shortcut for an action, such as ⌘ K in a menu
   row or in help text. Display only: your app listens for the keys.
+- [Count](../../../good-practices/count.md) — how many items sit behind a label (a list group, a heading, a filter).
 
 ## Tag vs StatusBadge vs Chip
 

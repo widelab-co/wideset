@@ -1,6 +1,6 @@
 /**
  * Square is the default and lines up with table cells and other rectangular elements. Rounded is
- * a pill, a softer look for counts and badges on cards. Pick one shape per product.
+ * a pill, a softer look for badges on cards. Pick one shape per product.
  */
 import { StatusBadge } from '@wideset/react';
 

@@ -139,6 +139,7 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [StatusBadge](components/data-display/status-badge.md): a static state label.
 - [Shortcut](components/data-display/shortcut.md): shows the keyboard shortcut for an action,
   such as ⌘ K in a menu row or in help text. Display only.
+- [Count](components/data-display/count.md): how many items sit behind a label.
 
 ### [Layout](components/layout/README.md)
 
