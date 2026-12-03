@@ -103,8 +103,6 @@ export type TreeViewItemContextType = {
   motion: boolean;
   generatedLabelId: string;
   generatedSuffixId: string;
-  /** A label with its own `id` gives it to the item's `aria-labelledby`. */
-  setLabelId: (id: string | undefined) => void;
   /** A suffix gives its `id` to the item's `aria-describedby` while it is there. */
   setSuffixId: (id: string | undefined) => void;
 };

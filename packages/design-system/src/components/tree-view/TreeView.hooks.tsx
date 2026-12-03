@@ -29,7 +29,6 @@ export const useTreeViewNode = ({
   const level = useContext(TreeViewLevelContext);
   const generatedLabelId = useId();
   const generatedSuffixId = useId();
-  const [customLabelId, setLabelId] = useState<string>();
   const [suffixId, setSuffixId] = useState<string>();
   const element = useRef<HTMLLIElement>(null);
   const composedRef = useComposedRefs(ref, element);
@@ -54,7 +53,6 @@ export const useTreeViewNode = ({
       motion,
       generatedLabelId,
       generatedSuffixId,
-      setLabelId,
       setSuffixId,
     }),
     [isBranch, expanded, selected, disabled, motion, generatedLabelId, generatedSuffixId],
@@ -64,7 +62,7 @@ export const useTreeViewNode = ({
     role: 'treeitem',
     'data-value': value,
     'aria-level': level,
-    'aria-labelledby': customLabelId ?? generatedLabelId,
+    'aria-labelledby': generatedLabelId,
     // The suffix (a count, "modified") is read after the name, not as part of it.
     'aria-describedby': suffixId,
     'aria-expanded': isBranch ? expanded : undefined,

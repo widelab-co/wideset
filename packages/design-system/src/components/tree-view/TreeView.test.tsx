@@ -1,7 +1,8 @@
 import { RiFolderLine, RiFolderOpenLine } from '@remixicon/react';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, Profiler, type ReactNode, useState } from 'react';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { TreeView } from './TreeView';
@@ -91,8 +92,38 @@ describe('TreeView', () => {
           </TreeView.Item>
         </TreeView>,
       );
-      expect(item('src')).toHaveAttribute('aria-labelledby', 'src-name');
+      expect(screen.getByText('src').closest('[data-slot="tree-view-label"]')).toHaveAttribute(
+        'id',
+        'src-name',
+      );
       expect(item('src')).toHaveAccessibleDescription('2');
+    });
+
+    it('names each item by its label in the server HTML, with or without its own id', () => {
+      const container = document.createElement('div');
+      container.innerHTML = renderToString(
+        <TreeView aria-label="Files" defaultExpanded={['src']}>
+          <TreeView.Branch value="src">
+            <TreeView.Row>
+              <TreeView.Label id="src-name">src</TreeView.Label>
+              <TreeView.Suffix>2</TreeView.Suffix>
+            </TreeView.Row>
+            <TreeView.Group>
+              <TreeView.Item value="src/app.tsx">
+                <TreeView.Label>app.tsx</TreeView.Label>
+              </TreeView.Item>
+            </TreeView.Group>
+          </TreeView.Branch>
+        </TreeView>,
+      );
+      document.body.append(container);
+      try {
+        expect(within(container).getByRole('treeitem', { name: 'src' })).toBeInTheDocument();
+        expect(within(container).getByRole('treeitem', { name: 'app.tsx' })).toBeInTheDocument();
+        expect(container.querySelector('#src-name')).toHaveTextContent('src');
+      } finally {
+        container.remove();
+      }
     });
 
     it('reads the suffix as the description, after the name', () => {
