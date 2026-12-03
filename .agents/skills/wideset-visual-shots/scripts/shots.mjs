@@ -74,6 +74,20 @@ const app = APPS[opt.app];
 if (!app) throw new Error(`--app must be one of ${Object.keys(APPS).join(', ')}.`);
 if (opt.app === 'custom' && !opt.cmd && !opt.url)
   throw new Error('--app custom needs --cmd or --url.');
+if (opt.app === 'custom' && opt.ref && !opt.cmd && !opt['ref-url'])
+  throw new Error('--app custom with --ref needs --cmd or --ref-url for the before side.');
+if (!['light', 'dark', 'both'].includes(opt.theme))
+  throw new Error('--theme must be light, dark or both.');
+const int = (name, min) => {
+  const n = Number(opt[name]);
+  if (!Number.isInteger(n) || n < min) throw new Error(`--${name} must be an integer ≥ ${min}.`);
+  return n;
+};
+const W = int('width', 1);
+const H = int('height', 1);
+const PARALLEL = int('parallel', 1);
+const THRESHOLD = int('threshold', 0);
+for (const name of ['port', 'ref-port']) int(name, 1);
 const isStorybook = opt.app === 'storybook';
 
 const CHROME =
@@ -81,8 +95,6 @@ const CHROME =
   (process.platform === 'darwin'
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : 'google-chrome');
-const W = Number(opt.width);
-const H = Number(opt.height);
 const themes = opt.theme === 'both' ? ['light', 'dark'] : [opt.theme];
 const repo = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
@@ -140,15 +152,20 @@ async function startServer(dir, port, label) {
   const log = join(out, `${opt.app}-${label}.log`);
   const fd = openSync(log, 'w');
   served.push(dir);
-  children.push(
-    spawn('sh', ['-c', app.cmd.replaceAll('{port}', port)], {
-      cwd: dir,
-      detached: true,
-      stdio: ['ignore', fd, fd],
-    }),
-  );
+  const child = spawn('sh', ['-c', app.cmd.replaceAll('{port}', port)], {
+    cwd: dir,
+    detached: true,
+    stdio: ['ignore', fd, fd],
+  });
+  children.push(child);
+  // Exit 0 is not a failure: a server that detaches itself (Astro under an agent) ends its shell.
+  let failed;
+  child.on('exit', (code, signal) => {
+    if (code !== 0) failed = signal ?? `exit code ${code}`;
+  });
   for (let t = Date.now(); Date.now() - t < 180_000; await sleep(1000)) {
     if (await responds(url)) return url;
+    if (failed) throw new Error(`${opt.app} (${label}) stopped (${failed}); see ${log}`);
   }
   throw new Error(`${opt.app} (${label}) did not start within 3 minutes; see ${log}`);
 }
@@ -170,6 +187,13 @@ function prepareWorktree(ref) {
   return dir;
 }
 
+const requestedIds = opt.ids
+  ? readFileSync(opt.ids, 'utf8')
+      .split('\n')
+      .map((id) => id.trim())
+      .filter(Boolean)
+  : null;
+
 // A shot's id: a story id, or a page path ("/docs/installation"; "/" is the home page).
 async function storyIds(url) {
   if (!isStorybook) {
@@ -180,11 +204,13 @@ async function storyIds(url) {
     if (!paths.length) throw new Error(`--app ${opt.app} needs --paths or --pages.`);
     return paths.map((p) => (p.startsWith('/') ? p : `/${p}`));
   }
-  if (opt.ids) return readFileSync(opt.ids, 'utf8').trim().split('\n').filter(Boolean);
   const { entries } = await (await fetch(`${url}/index.json`)).json();
-  return Object.entries(entries)
-    .filter(([id, e]) => e.type === 'story' && id.startsWith(opt.stories))
+  const stories = Object.entries(entries)
+    .filter(([, e]) => e.type === 'story')
     .map(([id]) => id);
+  return requestedIds
+    ? requestedIds.filter((id) => stories.includes(id))
+    : stories.filter((id) => id.startsWith(opt.stories));
 }
 
 // ── Chrome over the DevTools protocol ──────────────────────────────────────────
@@ -208,17 +234,25 @@ async function startChrome() {
     ],
     { stdio: 'ignore' },
   );
+  let spawnError;
+  chrome.on('error', (e) => {
+    spawnError = e;
+  });
   let version;
-  for (let i = 0; i < 100 && !version; i++) {
+  for (let i = 0; i < 100 && !version && !spawnError; i++) {
     await sleep(200);
     version = await fetch(`http://127.0.0.1:${port}/json/version`)
       .then((r) => r.json())
       .catch(() => null);
   }
-  if (!version) throw new Error(`Chrome did not start (${CHROME}); set CHROME to its binary.`);
+  if (!version) {
+    const why = spawnError ? `: ${spawnError.message}` : '';
+    throw new Error(`Chrome did not start (${CHROME}${why}); set CHROME to its binary.`);
+  }
   const ws = new WebSocket(version.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener('open', r, { once: true }));
   let seq = 0;
+  let closed = false;
   const pending = new Map();
   ws.addEventListener('message', (e) => {
     const m = JSON.parse(e.data);
@@ -227,8 +261,15 @@ async function startChrome() {
       pending.delete(m.id);
     }
   });
+  ws.addEventListener('close', () => {
+    closed = true;
+    for (const settle of pending.values())
+      settle({ error: { message: 'Chrome closed the connection' } });
+    pending.clear();
+  });
   send = (method, params = {}, sessionId) =>
     new Promise((res, rej) => {
+      if (closed) return rej(new Error(`${method}: Chrome closed the connection`));
       const id = ++seq;
       pending.set(id, (m) =>
         m.error ? rej(new Error(`${method}: ${m.error.message}`)) : res(m.result),
@@ -237,9 +278,16 @@ async function startChrome() {
     });
 }
 
-const evaluate = async (expression, s) =>
-  (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, s))
-    .result.value;
+const evaluate = async (expression, s) => {
+  const { result, exceptionDetails } = await send(
+    'Runtime.evaluate',
+    { expression, awaitPromise: true, returnByValue: true },
+    s,
+  );
+  if (exceptionDetails)
+    throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+  return result.value;
+};
 
 async function openTab() {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
@@ -289,8 +337,16 @@ async function shoot(url, id, theme) {
       },
       s,
     );
-    await send('Page.navigate', { url: pageUrl(url, id) }, s);
+    const { errorText } = await send('Page.navigate', { url: pageUrl(url, id) }, s);
+    if (errorText) throw new Error(errorText);
     const ok = await evaluate(isStorybook ? READY : PAGE_READY, s);
+    if (!isStorybook) {
+      const status = await evaluate(
+        `performance.getEntriesByType('navigation')[0]?.responseStatus ?? 0`,
+        s,
+      );
+      if (status >= 400) throw new Error(`HTTP ${status}`);
+    }
     // Transitions and animations off first, so the theme switch and anything still easing in land
     // on their end state; the caret is hidden because it blinks. Then the theme class:
     // storybook-dark-mode sets it from the manager, which a bare iframe does not have; the docs
@@ -350,6 +406,7 @@ async function compare(a, b) {
 }
 
 // ── Run ────────────────────────────────────────────────────────────────────────
+await startChrome();
 const afterUrl = opt.url ?? (await startServer(repo, opt.port, 'after'));
 let beforeUrl = opt['ref-url'];
 if (!beforeUrl && opt.ref)
@@ -358,12 +415,18 @@ if (!beforeUrl && opt.ref)
 const afterIds = await storyIds(afterUrl);
 const beforeIds = beforeUrl ? await storyIds(beforeUrl) : [];
 const ids = [...new Set([...afterIds, ...beforeIds])].sort();
-if (!ids.length) throw new Error(`No story id starts with "${opt.stories}".`);
+const unknown = requestedIds?.filter((id) => !ids.includes(id)) ?? [];
+if (unknown.length) console.warn(`Not in any Storybook, skipped: ${unknown.join(', ')}`);
+if (!ids.length)
+  throw new Error(
+    requestedIds
+      ? `No id from ${opt.ids} is a story.`
+      : `No story id starts with "${opt.stories}".`,
+  );
 console.log(
   `${ids.length} ${isStorybook ? 'stories' : 'pages'} × ${themes.length} theme(s) → ${out}`,
 );
 
-await startChrome();
 const sides = beforeUrl ? ['before', 'after'] : ['after'];
 for (const side of sides) mkdirSync(join(out, side), { recursive: true });
 if (beforeUrl) mkdirSync(join(out, 'diff'), { recursive: true });
@@ -379,7 +442,7 @@ const rows = [];
 const queue = [...jobs];
 let done = 0;
 await Promise.all(
-  Array.from({ length: Number(opt.parallel) }, async () => {
+  Array.from({ length: PARALLEL }, async () => {
     while (queue.length) {
       const job = queue.shift();
       const row = { ...job, notes: [] };
@@ -409,11 +472,15 @@ await Promise.all(
       }
       row.has = Object.keys(shots);
       if (shots.before && shots.after) {
-        const { pct, px, png } = await compare(shots.before, shots.after);
-        row.pct = pct;
-        row.px = px;
-        if (png) writeFileSync(join(out, 'diff', job.file), Buffer.from(png, 'base64'));
-        row.diff = !!png;
+        try {
+          const { pct, px, png } = await compare(shots.before, shots.after);
+          row.pct = pct;
+          row.px = px;
+          if (png) writeFileSync(join(out, 'diff', job.file), Buffer.from(png, 'base64'));
+          row.diff = !!png;
+        } catch (e) {
+          row.notes.push(`comparison failed: ${e.message}`);
+        }
       }
       rows.push(row);
       process.stdout.write(`\r${++done}/${jobs.length}`);
@@ -423,7 +490,7 @@ await Promise.all(
 process.stdout.write('\n');
 
 // ── Report ─────────────────────────────────────────────────────────────────────
-const threshold = Number(opt.threshold);
+const threshold = THRESHOLD;
 rows.sort(
   (a, b) =>
     b.notes.length - a.notes.length || (b.pct ?? -1) - (a.pct ?? -1) || a.id.localeCompare(b.id),

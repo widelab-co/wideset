@@ -80,7 +80,10 @@ points/Calendar` → `starting-points--calendar`.
   timer in `starting-points--call`, anything showing "now") differs every run. Check the diff
   picture before reporting it; `--threshold 50` hides it.
 - A two-word text change on a 1440×900 screen is ≈ 900 px (0.07 %), so never judge by percent.
-- "not in before/after": the story or page exists on one side only (new or removed).
+- "not in before/after": the story exists on one side only (new or removed). Pages are opened on
+  both sides: a page that answers HTTP 400 or above on a side gets "before: HTTP 404" (or
+  "after: …") and no shot, which is how a new or removed page shows.
+- "comparison failed": both shots exist but the diff could not be computed; compare by eye.
 - `size changed`: the screenshots have different dimensions (common with `--full-page` when the
   page grew); compare the two pictures by eye.
 

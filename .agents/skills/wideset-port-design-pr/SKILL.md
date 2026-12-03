@@ -133,9 +133,12 @@ Collect, into `$log/port.md`:
   A commit already in `develop` is left out of the split; one covered by someone else's open PR
   is reported with its link, and the developer decides who continues before step 3.
 - **What runs on install or start:** before running anything from the fork's commits
-  (`pnpm install`, a build, Storybook), read what the range changes in `package.json` scripts,
-  `pnpm-workspace.yaml`, `.husky/`, and the Vite and Storybook config. A change there that is not
-  clearly harmless is a question for the developer, not something to run.
+  (`pnpm install`, a build, Storybook, tests), read what the range changes in `package.json`
+  scripts, `pnpm-workspace.yaml`, `.husky/`, the config those commands load (Vite, Vitest, Astro,
+  PostCSS, `.storybook/`) and every file a script runs (`scripts/` in any package, such as
+  `apps/docs/scripts/generate.mjs` and `packages/design-system/scripts/build-registry.mjs`; the
+  `*.cjs` token generators). A change there that is not clearly harmless is a question for the
+  developer, not something to run.
 
 The step is done when `port.md` lists every commit of the range with its author and whether it is
 still needed, every `OPEN:` line, and every feedback item with a decision and its evidence.
@@ -170,7 +173,9 @@ the fork PR link). Without a ClickUp tool in this session, ask the developer for
 
 Show the developer a table: range → commits (`<first>..<last>`) → files → base → branch name
 (`feature/<task-id>/<topic>[-<n>]`, `fix/…` for a correction; `git ls-remote origin <name>` must
-print nothing, since a rejected push still lets `gh pr create` open a PR on an old head). Under it, the ClickUp task (found,
+print nothing, since a rejected push still lets `gh pr create` open a PR on an old head; on a
+retry, a branch this port already pushed is reused once its head and PR are checked, as in
+step 7). Under it, the ClickUp task (found,
 with its link and status, or the proposed one), and each commit author with no GitHub account
 from step 2 and whom you propose to credit (usually the fork PR's author); only the developer
 can confirm that an unknown identity is the designer.
