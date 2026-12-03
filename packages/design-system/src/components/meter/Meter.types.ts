@@ -36,11 +36,6 @@ export type MeterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> 
      * Without children both types render only their track: the bar, or the ring.
      */
     children?: React.ReactNode;
-    /**
-     * Renders the root onto its single child element, which then holds the parts, e.g.
-     * `<Meter asChild><section>…</section></Meter>`. Without one, the root stays a `<div>`.
-     */
-    asChild?: boolean;
   };
 
 export type MeterContextValue = {

@@ -93,10 +93,6 @@ The application sets \`status\` by its own thresholds; a value above \`max\` fil
       control: false,
       table: { category: 'Content', type: { summary: 'ReactNode' } },
     },
-    asChild: {
-      control: false,
-      table: { category: 'Behavior', type: { summary: 'boolean' } },
-    },
     defaultMotion: {
       control: 'boolean',
       table: { category: 'Behavior', type: { summary: 'boolean' } },
