@@ -37,6 +37,8 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { JSDOM } from 'jsdom';
+
 import { buildRegistry } from './build-registry.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -663,12 +665,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
   }
   // Server-rendered parts arrive as client references: a part that recognised its children by
-  // type would render the open folder as a leaf, with no group.
+  // type would render the open folder as a leaf, with no group. The page's inline scripts carry
+  // the RSC payload with every label in it, so only the parsed markup counts.
   for (const route of ['index', 'pkg']) {
     const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
-    if (!html.includes('aria-expanded="true"') || !html.includes('app.tsx')) {
-      throw new Error(`${route}: TreeView rendered its open folder as a leaf`);
-    }
+    const { document } = new JSDOM(html).window;
+    const leaf = [
+      ...document.querySelectorAll(
+        '[role="treeitem"][aria-expanded="true"] [role="group"] [role="treeitem"]',
+      ),
+    ].find((item) => item.textContent.trim() === 'app.tsx');
+    if (!leaf) throw new Error(`${route}: TreeView rendered its open folder as a leaf`);
     log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
   }
   log(
