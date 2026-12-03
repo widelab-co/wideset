@@ -174,9 +174,9 @@ the fork PR link). Without a ClickUp tool in this session, ask the developer for
 Show the developer a table: range → commits (`<first>..<last>`) → files → base → branch name
 (`feature/<task-id>/<topic>[-<n>]`, `fix/…` for a correction; `git ls-remote origin <name>` must
 print nothing, since a rejected push still lets `gh pr create` open a PR on an old head; on a
-retry, a branch this port already pushed is reused once its head and PR are checked, as in
-step 7). Under it, the ClickUp task (found,
-with its link and status, or the proposed one), and each commit author with no GitHub account
+retry, a branch this port already pushed is reused once its head and PR are checked, as in step
+4). Under it, the ClickUp task (found, with its link and status, or the proposed one), and each
+commit author with no GitHub account
 from step 2 and whom you propose to credit (usually the fork PR's author); only the developer
 can confirm that an unknown identity is the designer.
 
@@ -194,6 +194,12 @@ For each range, in order:
 git switch -c feature/<task-id>/<topic> origin/develop    # or the previous range's branch
 git cherry-pick -x <first>^..<last>
 ```
+
+On a retry, a range whose branch already exists continues from it instead: `git switch <branch>`,
+or `git switch -c <branch> origin/<branch>` when only the remote has it, after checking that its
+commits carry this range's `-x` lines (`git log --format='%h %s%n%b' <base>..<branch>`). Then
+cherry-pick only the commits it does not have yet; a pushed branch's existing commits are not
+rewritten.
 
 Cherry-pick merges in three ways like `git apply -3` but keeps each commit's author and message,
 and `-x` records the source SHA. On a conflict, resolve towards the current `develop`, leave out
@@ -299,10 +305,12 @@ retry reuses what is done. After approval, one push per branch (several pushes p
 here), parents first:
 
 ```bash
-git push -u origin feature/<task-id>/<topic>
-gh pr create -R widelab-co/wideset --base develop --head feature/<task-id>/<topic> \
-  --title "<type>(<scope>): <subject>" --body-file -
+git push -u origin feature/<task-id>/<topic> &&
+  gh pr create -R widelab-co/wideset --base develop --head feature/<task-id>/<topic> \
+    --title "<type>(<scope>): <subject>" --body-file -
 ```
+
+A rejected push means someone else pushed that name since step 3: stop and report it, with no PR.
 
 The title is conventional, from the fork PR's title without `[design]`. A stacked range uses
 `--base <previous range's branch>`. The body follows `.github/pull_request_template.md`:
