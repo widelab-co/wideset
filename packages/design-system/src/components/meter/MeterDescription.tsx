@@ -8,9 +8,9 @@ import type { MeterDescriptionProps } from './Meter.types';
 
 const MeterDescription = React.forwardRef<HTMLSpanElement, MeterDescriptionProps>(
   ({ id, children, ...props }, ref) => {
-    const { status, registerDescription } = useMeterContext();
-    const generatedId = React.useId();
-    const descriptionId = id ?? generatedId;
+    const context = useMeterContext();
+    const { status, registerDescription } = context;
+    const descriptionId = id ?? context.descriptionId;
     const hasText = hasContent(children);
 
     React.useLayoutEffect(

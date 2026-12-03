@@ -1,5 +1,6 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
+import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -88,6 +89,21 @@ describe('Semantics', () => {
 });
 
 describe('Accessible name warning', () => {
+  it('warns when aria-labelledby points at nothing', () => {
+    render(<Meter value={40} aria-labelledby="missing-heading" />);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
+  });
+
+  it('warns when the Label part is empty', () => {
+    render(
+      <Meter value={40}>
+        <Meter.Label />
+        <Meter.Track />
+      </Meter>,
+    );
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
+  });
+
   it('warns when the meter has no name', () => {
     render(<Meter value={40} />);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
@@ -96,7 +112,13 @@ describe('Accessible name warning', () => {
   it.each([
     ['a Label part', <LabelledMeter key="label" value={40} />],
     ['aria-label', <Meter key="aria-label" value={40} aria-label="Storage" />],
-    ['aria-labelledby', <Meter key="labelledby" value={40} aria-labelledby="storage-heading" />],
+    [
+      'aria-labelledby',
+      <>
+        <h2 id="storage-heading">Storage</h2>
+        <Meter value={40} aria-labelledby="storage-heading" />
+      </>,
+    ],
   ])('does not warn with %s', (_name, element) => {
     render(element);
     expect(warn).not.toHaveBeenCalled();
@@ -203,25 +225,81 @@ describe('Label and description ids', () => {
     expect(meter).toHaveAccessibleDescription('40 of 100 GB used');
   });
 
-  it('keeps explicit part IDs and root naming in the server HTML', () => {
+  it('names and describes parts rendered by a wrapper component in the server HTML', () => {
+    const WrappedParts = () => (
+      <>
+        <Meter.Label>Storage</Meter.Label>
+        <Meter.Description>Plan usage</Meter.Description>
+      </>
+    );
+    const markup = renderToString(
+      <Meter value={40}>
+        <WrappedParts />
+      </Meter>,
+    );
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+    document.createDocumentFragment().append(container);
+    const meter = within(container).getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAccessibleDescription('Plan usage');
+  });
+
+  it('keeps a caller aria-labelledby in the server HTML', () => {
     const markup = renderToString(
       <>
         <h2 id="usage-heading">Monthly usage</h2>
-        <Meter asChild value={40} aria-labelledby="usage-heading">
-          <section>
-            <Meter.Label id="storage-label">Storage</Meter.Label>
-            <Meter.Description id="storage-description">Plan usage</Meter.Description>
-          </section>
-        </Meter>
+        <LabelledMeter value={40} aria-labelledby="usage-heading" />
       </>,
     );
     const container = document.createElement('div');
     container.innerHTML = markup;
     document.createDocumentFragment().append(container);
     const meter = within(container).getByRole('meter', { name: 'Monthly usage' });
-    expect(meter.querySelector('#storage-label')).toHaveTextContent('Storage');
+    expect(meter).toHaveAttribute('aria-labelledby', 'usage-heading');
+  });
+
+  it('hydrates the server HTML without a mismatch and drops a missing description', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const meter = <LabelledMeter value={40} />;
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(meter);
+    document.body.append(container);
+
+    const recoverable = vi.fn();
+    const root = await act(async () =>
+      hydrateRoot(container, meter, { onRecoverableError: recoverable }),
+    );
+
+    const hydrated = screen.getByRole('meter', { name: 'Storage' });
+    expect(hydrated).not.toHaveAttribute('aria-describedby');
+    expect(error).not.toHaveBeenCalled();
+    expect(recoverable).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    container.remove();
+    error.mockRestore();
+  });
+
+  it("points at the parts' own ids once mounted", () => {
+    render(
+      <Meter value={40}>
+        <Meter.Label id="storage-label">Storage</Meter.Label>
+        <Meter.Description id="storage-description">Plan usage</Meter.Description>
+      </Meter>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAttribute('aria-labelledby', 'storage-label');
     expect(meter).toHaveAttribute('aria-describedby', 'storage-description');
-    expect(meter).toHaveAccessibleDescription('Plan usage');
+  });
+
+  it('drops the part relationships after mount when the parts are missing', () => {
+    render(
+      <Meter value={40} aria-label="Storage">
+        <Meter.Track />
+      </Meter>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter).not.toHaveAttribute('aria-labelledby');
+    expect(meter).not.toHaveAttribute('aria-describedby');
   });
 
   it('clears registered relationships when wrapped parts unmount', () => {

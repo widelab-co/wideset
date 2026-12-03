@@ -92,9 +92,9 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
   unnamed meter warns in the console.
 - A meter without a description needs an `aria-label` that states the meaning of any non-neutral
   status ("API calls, close to the monthly limit").
-- For server rendering, compose the label and description directly, inside `Meter.Header`, or
-  inside HTML elements or fragments. When a custom component renders these parts, pass explicit
-  `aria-labelledby` and `aria-describedby` on the meter with the matching part IDs.
+- Server-rendered HTML already links `Meter.Label` and `Meter.Description`. A part given its own
+  `id` is linked only after hydration; to link it in that HTML too, pass the same id as
+  `aria-labelledby` or `aria-describedby` on the meter.
 - `Meter.Value` text is visual only. Screen readers hear the percentage; set `aria-valuetext`
   when the shown value means something else.
 - An error description is not an alert: a reading is not an event. If going over a limit must

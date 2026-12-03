@@ -9,9 +9,8 @@ import { useInvalidPropWarnings, usePartId } from '../gauge/Gauge.hooks';
 import { toPercent, validateMax } from '../gauge/Gauge.logic';
 import { gaugeRootVariants } from '../gauge/Gauge.variants';
 import { MeterContext } from './Meter.context';
-import { useUnnamedWarning } from './Meter.hooks';
+import { useHasMounted, useUnnamedWarning } from './Meter.hooks';
 import { measuredValue } from './Meter.logic';
-import { prepareMeterParts } from './Meter.parts';
 import type { MeterContextValue, MeterProps, MeterWithSubComponents } from './Meter.types';
 import { MeterDescription } from './MeterDescription';
 import { MeterHeader } from './MeterHeader';
@@ -38,8 +37,11 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const ref = useComposedRefs(forwardedRef, meterRef);
     const motion = useDefaultMotion(defaultMotion);
     const meterId = React.useId();
-    const [labelId, registerLabel] = usePartId();
-    const [descriptionId, registerDescription] = usePartId();
+    const labelId = `${meterId}-label`;
+    const descriptionId = `${meterId}-description`;
+    const [mountedLabelId, registerLabel] = usePartId();
+    const [mountedDescriptionId, registerDescription] = usePartId();
+    const hasMounted = useHasMounted();
 
     useInvalidPropWarnings('Meter', valueProp, maxProp);
     useUnnamedWarning(meterRef);
@@ -49,15 +51,37 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const isOverMax = value > max;
 
     const context = React.useMemo<MeterContextValue>(
-      () => ({ value, max, percent, status, type, motion, registerLabel, registerDescription }),
-      [value, max, percent, status, type, motion, registerLabel, registerDescription],
+      () => ({
+        value,
+        max,
+        percent,
+        status,
+        type,
+        motion,
+        labelId,
+        descriptionId,
+        registerLabel,
+        registerDescription,
+      }),
+      [
+        value,
+        max,
+        percent,
+        status,
+        type,
+        motion,
+        labelId,
+        descriptionId,
+        registerLabel,
+        registerDescription,
+      ],
     );
 
-    const parts = prepareMeterParts(children, meterId);
-    const labelledBy = props['aria-labelledby'] || labelId || parts.labelId;
+    const partLabelId = hasMounted ? mountedLabelId : labelId;
+    const partDescriptionId = hasMounted ? mountedDescriptionId : descriptionId;
+    const labelledBy = props['aria-labelledby'] || partLabelId;
     const describedBy =
-      [props['aria-describedby'], descriptionId || parts.descriptionId].filter(Boolean).join(' ') ||
-      undefined;
+      [props['aria-describedby'], partDescriptionId].filter(Boolean).join(' ') || undefined;
     const valueText = props['aria-valuetext'] ?? (isOverMax ? `${percent}%` : undefined);
 
     const semantics = {
@@ -68,14 +92,12 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     } as const;
 
     const isSlotted =
-      Boolean(asChild) &&
-      React.isValidElement(parts.children) &&
-      parts.children.type !== React.Fragment;
+      Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
     const Root = isSlotted ? Slot : 'div';
     const content = isSlotted ? (
-      React.cloneElement(parts.children as React.ReactElement<Record<string, unknown>>, semantics)
+      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
     ) : hasContent(children) ? (
-      parts.children
+      children
     ) : (
       <MeterTrack />
     );

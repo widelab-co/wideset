@@ -7,9 +7,9 @@ import type { MeterLabelProps } from './Meter.types';
 
 const MeterLabel = React.forwardRef<HTMLLabelElement, MeterLabelProps>(
   ({ id, children, ...props }, ref) => {
-    const { registerLabel } = useMeterContext();
-    const generatedId = React.useId();
-    const labelId = id ?? generatedId;
+    const context = useMeterContext();
+    const { registerLabel } = context;
+    const labelId = id ?? context.labelId;
     const isNamed = hasContent(children);
 
     React.useLayoutEffect(
