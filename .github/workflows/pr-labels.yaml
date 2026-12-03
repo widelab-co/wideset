@@ -1,0 +1,61 @@
+name: PR labels
+
+# Labels a PR as soon as it opens: its type from the branch prefix, `clickup` when the branch or
+# title carries a ClickUp task ID, `design contribution` for PRs from design. It runs on
+# `pull_request`, not `pull_request_target` (blocked by default in public repositories), so it
+# runs this file from the PR itself and labels only PRs from branches of this repository: a fork's
+# token cannot write labels. A PR opened with the built-in GITHUB_TOKEN starts no run here, so the
+# Version Packages job in build.yaml labels its own PR. The script never checks out the PR's code,
+# and PR text reaches it only through env.
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  labels:
+    name: Labels
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write # add labels to the PR; every label already exists, so no `issues: write`
+    steps:
+      - name: Add labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          labels=()
+          case "$BRANCH" in
+            feature/* | feat/*) labels+=(enhancement) ;;
+            fix/*) labels+=(bug) ;;
+            docs/*) labels+=(documentation) ;;
+            chore/* | refactor/* | test/* | changeset-release/*) labels+=(chore) ;;
+            design/*) labels+=("design contribution") ;;
+          esac
+          # ClickUp task IDs: `[CU-<id>]` anywhere in the title, or a branch segment `CU-<id>`, or a
+          # bare ID in ClickUp's 9- or 11-character form (`869dt2w9q`, `1amndjnjwf0`):
+          # `fix/1amndjnjwf0/…`, `feature/CU-869dt2w9q/…`.
+          clickup=false
+          [[ "$TITLE" =~ \[CU-[0-9a-z]+\] ]] && clickup=true
+          IFS=/ read -ra segments <<< "$BRANCH"
+          for segment in "${segments[@]}"; do
+            if [[ "$segment" =~ ^CU-[0-9a-z]+$ ]] ||
+              [[ "$segment" =~ ^[0-9]([0-9a-z]{8}|[0-9a-z]{10})$ && "$segment" =~ [a-z] ]]; then
+              clickup=true
+            fi
+          done
+          [[ "$clickup" == true ]] && labels+=(clickup)
+          if [[ "$AUTHOR" == themce77 && ! " ${labels[*]} " =~ " design contribution " ]]; then
+            labels+=("design contribution")
+          fi
+          [[ ${#labels[@]} -eq 0 ]] && exit 0
+          args=()
+          for label in "${labels[@]}"; do args+=(-f "labels[]=$label"); done
+          gh api "repos/$REPO/issues/$PR/labels" "${args[@]}" --silent

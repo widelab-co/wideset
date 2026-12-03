@@ -1,3 +1,4 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
@@ -42,39 +43,54 @@ import { MultiSelectValue } from './MultiSelectValue';
 
 const SELECT_ALL_VALUE = 'wideset_multi_select_all' as const;
 
-export const MultiSelect = ({
-  options = [],
-  className,
-  id,
-  name,
-  placeholder,
-  hideArrow,
-  size,
-  preset,
-  variant = 'primary',
-  children,
-  value,
-  defaultValue,
-  onValueChange,
-  disabled,
-  clearable,
-  onClear,
-  maxVisibleTags,
-  multiValuesLabel,
-  portalContainer,
-  open,
-  defaultOpen,
-  onOpenChange,
-  modal,
-  hasSelectAll = false,
-  hasSearch = false,
-  noResultsLabel = 'No results found',
-  selectAllLabel = 'Select all',
-  deselectAllLabel = 'Deselect all',
-  clearSelectionAriaLabel = 'Clear selection',
-  defaultMotion,
-  ...triggerProps
-}: MultiSelectProps) => {
+type MultiSelectWithSubComponents = React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<MultiSelectProps> & React.RefAttributes<HTMLButtonElement>
+> & {
+  Trigger: typeof MultiSelectTrigger;
+  Content: typeof MultiSelectContent;
+  Value: typeof MultiSelectValue;
+  Option: typeof MultiSelectOption;
+  Group: typeof MultiSelectGroup;
+  Label: typeof MultiSelectLabel;
+  Separator: typeof MultiSelectSeparator;
+};
+
+export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(function MultiSelect(
+  {
+    options = [],
+    className,
+    id,
+    name,
+    placeholder,
+    hideArrow,
+    size,
+    preset,
+    variant = 'primary',
+    children,
+    value,
+    defaultValue,
+    onValueChange,
+    disabled,
+    clearable,
+    onClear,
+    maxVisibleTags,
+    multiValuesLabel,
+    portalContainer,
+    open,
+    defaultOpen,
+    onOpenChange,
+    modal,
+    hasSelectAll = false,
+    hasSearch = false,
+    noResultsLabel = 'No results found',
+    selectAllLabel = 'Select all',
+    deselectAllLabel = 'Deselect all',
+    clearSelectionAriaLabel = 'Clear selection',
+    defaultMotion,
+    ...triggerProps
+  },
+  forwardedRef,
+) {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = value !== undefined;
   const isOpenControlled = open !== undefined;
@@ -90,6 +106,7 @@ export const MultiSelect = ({
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const composedTriggerRef = useComposedRefs(forwardedRef, triggerRef);
 
   const searchRef = useCallback((input: HTMLInputElement | null) => {
     searchInputRef.current = input;
@@ -280,7 +297,6 @@ export const MultiSelect = ({
           <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
             <DropdownMenu.Trigger asChild>
               <SelectTrigger
-                ref={triggerRef}
                 data-slot="multi-select-trigger"
                 id={id}
                 name={name}
@@ -293,6 +309,7 @@ export const MultiSelect = ({
                 hideArrow={hideArrow}
                 shouldUsePrimitive={false}
                 {...triggerProps}
+                ref={composedTriggerRef}
                 onKeyDown={handleTriggerKeyDown}
                 data-disabled={disabled}
               >
@@ -330,6 +347,7 @@ export const MultiSelect = ({
               portalContainer={portalContainer}
               align="start"
               sideOffset={4}
+              className="p-ws-3"
               onKeyDown={handleContentKeyDown}
             >
               {hasSearch && (
@@ -411,7 +429,7 @@ export const MultiSelect = ({
       )}
     </SelectContext.Provider>
   );
-};
+}) as MultiSelectWithSubComponents;
 
 MultiSelect.displayName = 'MultiSelect';
 

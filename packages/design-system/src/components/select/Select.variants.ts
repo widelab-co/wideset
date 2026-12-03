@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
-import { hoverTintMotion } from '../../motion/recipes';
+import { hoverTintMotion, menuFadeMotion } from '../../motion/recipes';
 
 export const selectTriggerVariants = cva(
   cn(
@@ -175,23 +175,13 @@ export const selectContentVariants = cva(
 
 export const selectContentMotionVariants = cva('', {
   variants: {
-    enabled: {
-      true: cn(
-        'origin-radix-select',
-        'transition-none',
-        'animate-in fade-in-0 zoom-in-95',
-        'duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)',
-        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
-        'data-[state=closed]:duration-(--ws-motion-duration-quick)',
-      ),
-      false: '',
-    },
+    enabled: { true: menuFadeMotion, false: '' },
   },
   defaultVariants: { enabled: true },
 });
 
-// Select and MultiSelect: the clear button is Figma's icon button (24 / 32 / 40px), IconButton at
-// this size.
+// Select, MultiSelect and ComboBox: the clear button is Figma's icon button (24 / 32 / 40px),
+// IconButton at this size.
 export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 
 // It is a sibling of the trigger (a button cannot hold a button), drawn over it right before the
@@ -199,7 +189,7 @@ export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 // arrow and the 4px edge inset, and the 1px shift past the trigger's border. Logical sides keep it
 // right in a right-to-left layout.
 export const selectTriggerClearButtonVariants = cva(
-  '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 rounded-full p-0',
+  '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 p-0',
   {
     variants: {
       size: {

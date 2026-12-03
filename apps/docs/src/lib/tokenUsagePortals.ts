@@ -1,8 +1,15 @@
-import { comboBoxContentMotionVariants } from '../../../../packages/design-system/src/components/combo-box/ComboBox.variants';
 import {
+  dropdownMenuContentClassName,
   dropdownMenuContentMotionVariants,
-  dropdownMenuContentVariants,
+  dropdownMenuRadioItemVariants,
+  dropdownMenuSubTriggerIconClassName,
+  dropdownMenuSubTriggerSuffixClassName,
+  dropdownMenuSubTriggerVariants,
 } from '../../../../packages/design-system/src/components/dropdown/DropdownMenu.variants';
+import {
+  listItemMotionVariants,
+  listItemVariants,
+} from '../../../../packages/design-system/src/components/list-item/ListItem.variants';
 import {
   modalContainerMotionVariants,
   modalContainerVariants,
@@ -51,7 +58,7 @@ import type { Values } from './playground-kit';
  * `classes` are called with every combination of the selects and switches of `from` (a props
  * table in src/generated/controls.json), plus `args`; a string is a class list with no axes.
  * `inner` is the same for an element inside the part with no slot of its own (Select's
- * viewport). An empty `classes` is a part that renders its child (`asChild` triggers).
+ * viewport). An empty `classes` means the part supplies no classes of its own.
  *
  * The build fails when a playground draws a `data-slot` by hand that has no entry here, and
  * when an entry names a part its component does not have (src/lib/tokenUsage.ts).
@@ -66,6 +73,11 @@ export type PortalledPart = {
 
 /** Motion classes are only there when motion is on, which is the default. */
 const MOTION = { enabled: true };
+const DROPDOWN_CONTENT: PortalledPart = {
+  args: MOTION,
+  classes: [dropdownMenuContentClassName, dropdownMenuContentMotionVariants],
+};
+const DROPDOWN_ROW = { ...MOTION, defaultRow: true };
 
 /** Update this map when a portalled part changes its variant functions or their arguments. */
 export const PORTALLED: Record<string, Record<string, PortalledPart>> = {
@@ -78,15 +90,23 @@ export const PORTALLED: Record<string, Record<string, PortalledPart>> = {
         popupContainerClassName,
         popupContainerMotionVariants,
         selectContentVariants,
-        comboBoxContentMotionVariants,
         'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
       ],
     },
   },
   'dropdown-menu': {
-    'dropdown-menu-content': {
-      args: MOTION,
-      classes: [dropdownMenuContentVariants, dropdownMenuContentMotionVariants],
+    'dropdown-menu-content': DROPDOWN_CONTENT,
+    'dropdown-menu-sub-content': DROPDOWN_CONTENT,
+    'dropdown-menu-checkbox-item': { classes: [] },
+    'dropdown-menu-item-indicator': { classes: [] },
+    'dropdown-menu-radio-item': {
+      args: DROPDOWN_ROW,
+      classes: [listItemVariants, listItemMotionVariants, dropdownMenuRadioItemVariants],
+    },
+    'dropdown-menu-sub-trigger': {
+      args: DROPDOWN_ROW,
+      classes: [listItemVariants, listItemMotionVariants, dropdownMenuSubTriggerVariants],
+      inner: [dropdownMenuSubTriggerSuffixClassName, dropdownMenuSubTriggerIconClassName],
     },
   },
   modal: {
@@ -101,7 +121,7 @@ export const PORTALLED: Record<string, Record<string, PortalledPart>> = {
     'multi-select-content': {
       args: MOTION,
       classes: [
-        dropdownMenuContentVariants,
+        dropdownMenuContentClassName,
         dropdownMenuContentMotionVariants,
         selectMenuContentVariants,
       ],

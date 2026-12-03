@@ -11,7 +11,7 @@ storybook: components-button-linkbutton--default
 
 # LinkButton
 
-> Navigate somewhere, with real link semantics and a text-style, button-sized hit area.
+> Navigate somewhere, with real link semantics, a text-style look and a padded hit area.
 
 ## When to use
 

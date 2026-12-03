@@ -1,4 +1,4 @@
-import { MultiSelect, Select } from '@wideset/react';
+import { DropdownMenu, MultiSelect, Select } from '@wideset/react';
 import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -23,6 +23,31 @@ const clickTrigger = (container: HTMLElement) => {
   if (!trigger) throw new Error('The stage has no trigger to open it');
   trigger.click();
 };
+
+const dropdownWithSubmenu = () =>
+  createElement(
+    DropdownMenu,
+    { open: true, modal: false },
+    createElement(DropdownMenu.Trigger, null, 'File options'),
+    createElement(
+      DropdownMenu.Content,
+      null,
+      createElement(
+        DropdownMenu.Sub,
+        { open: true },
+        createElement(DropdownMenu.SubTrigger, null, 'Sort by'),
+        createElement(
+          DropdownMenu.SubContent,
+          null,
+          createElement(
+            DropdownMenu.RadioGroup,
+            { value: 'name' },
+            createElement(DropdownMenu.RadioItem, { value: 'name' }, 'Name'),
+          ),
+        ),
+      ),
+    ),
+  );
 
 type PortalCase = {
   id: string;
@@ -53,6 +78,27 @@ const portalledStages: PortalCase[] = [
     part: 'DropdownMenuContent',
     partDefaults: {},
     menu: () => createElement(DropdownMenuStage, { defaultOpen: true }),
+  },
+  {
+    id: 'dropdown-menu',
+    slot: 'dropdown-menu-sub-content',
+    part: 'DropdownMenuSubContent',
+    partDefaults: {},
+    menu: dropdownWithSubmenu,
+  },
+  {
+    id: 'dropdown-menu',
+    slot: 'dropdown-menu-sub-trigger',
+    part: 'DropdownMenuSubTrigger',
+    partDefaults: {},
+    menu: dropdownWithSubmenu,
+  },
+  {
+    id: 'dropdown-menu',
+    slot: 'dropdown-menu-radio-item',
+    part: 'DropdownMenuRadioItem',
+    partDefaults: {},
+    menu: dropdownWithSubmenu,
   },
   ...(['modal-overlay', 'modal-content'] as const).map((slot) => ({
     id: 'modal',

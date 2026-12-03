@@ -1,24 +1,62 @@
 ---
 title: Introduction
-description: Wideset is a React component library with a matching Figma library, built on Radix primitives, Tailwind CSS v4 and design tokens.
+description: An open-source React component library with a matching Figma library, for building products that look the way they were designed.
 order: 1
 ---
 
-## Start here
+Wideset is a set of accessible React components and the Figma library they are built from. It
+runs on Radix primitives and Tailwind CSS v4, and it is free.
 
-- **[Installation](/docs/installation)**: install the package and update through semver.
-- **[CLI](/docs/cli)**: copy a component's source into your repo and own it.
+Most libraries ask you to choose. Install a package and work within its limits, or copy the code
+and maintain it yourself. Wideset ships both ways, so the choice depends on the project and not
+on the library.
 
-## How it works
+It is built around these ideas:
 
-- **Tokens.** Every visual value is a CSS variable, and every class carries `ws` (`p-ws-4`). See
-  [Theming](/docs/theming).
-- **Composition.** Components expose their parts instead of configuration props:
-  `<Button><Button.Icon icon={RiCheckLine} /></Button>`.
-- **Figma.** The design file is the source of truth, and the code matches it.
+- **Design and code in sync**: the code and Figma file are in sync.
+- **Package or source**: install it and get updates, or copy the code and own it.
+- **Themeable**: change the tokens and every component follows your brand.
+- **Composable**: components are made of parts you arrange yourself.
+- **AI-ready**: LLMs can read the component specs, rules and library of skills.
 
-## Browse
+## Design and code in sync
 
-- [Components](/components)
-- [Foundations](/docs/colors)
-- [Working with AI](/docs/ai)
+Wideset is designed in Figma before it is written in React, and the code follows the file. A
+screen your designer builds from the Figma library can be built from the same components in
+code.
+
+## Package or source
+
+Install the package when you want fixes and new components to arrive as updates. Copy a
+component's source into your repo with the CLI when you would rather edit it and keep it as your
+own code. The components are the same either way.
+
+[Installation](/docs/installation) covers both.
+
+## Themeable
+
+Colour, type, spacing and corner radius are design tokens. Change a token and every component
+that uses it follows, so a rebrand is a short list of values.
+
+Wideset's tokens have their own names. They sit beside your existing Tailwind setup, or beside
+shadcn components, without changing either. See [Theming](/docs/theming).
+
+## Composable
+
+A component is a set of parts. A card has a header, a title, content and a footer, and you put
+them together in the order your screen needs. Every component works this way, so once you know
+one, you know how the rest are put together.
+
+When you need more than a component, [Blocks](/blocks) are whole screens built from them:
+sign-in, settings, a dashboard, an inbox. Copy one and change it from there.
+
+## AI-ready
+
+An assistant can read a component's props from the source. It cannot read there which component
+fits the job, so every component page says when to use it and what to avoid. The same guidance
+is available as Markdown and as skills. See [Working with AI](/docs/ai).
+
+## Next steps
+
+Follow the [Quick start](/docs/quick-start) to build a first screen, or browse the
+[Components](/components).

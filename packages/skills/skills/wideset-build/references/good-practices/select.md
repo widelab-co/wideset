@@ -32,6 +32,8 @@
 ## Gotchas
 
 - In simple mode, `className`, `aria-*` and other HTML props go to the trigger.
+- In simple mode, `ref` goes to the trigger button too, so `asChild` wrappers (a toolbar item, a
+  tooltip trigger) can register and focus it. In composed mode, put the `ref` on `Select.Trigger`.
 - In composed mode, the root only holds state (`value`, `defaultValue`, `onValueChange`, `open`,
   `disabled`, `required`, `name`). `id`, `size`, `preset`, `variant`, `className` and `aria-*` go on
   `Select.Trigger`; `options`, `clearable` and `hasSearch` do nothing. `FormField`'s
