@@ -100,7 +100,6 @@ const NOT_YET_FORWARDING = new Set([
   'TableHead',
   'TableHeader',
   'TableRow',
-  'TabsCount',
   'TabsIcon',
   'TextInputButton',
   'TextInputIcon',
