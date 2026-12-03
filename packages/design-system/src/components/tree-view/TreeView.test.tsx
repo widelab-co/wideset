@@ -113,6 +113,22 @@ describe('TreeView', () => {
       );
     });
 
+    it('names an item by label HTML given through dangerouslySetInnerHTML, with its own id', () => {
+      render(
+        <TreeView aria-label="Files">
+          <TreeView.Item value="readme">
+            <TreeView.Row>
+              <TreeView.Label
+                id="readme-name"
+                dangerouslySetInnerHTML={{ __html: '<b>README</b>.md' }}
+              />
+            </TreeView.Row>
+          </TreeView.Item>
+        </TreeView>,
+      );
+      expect(item('README.md')).toBeInTheDocument();
+    });
+
     it('names each item by its label in the server HTML, with or without its own id', () => {
       const container = document.createElement('div');
       container.innerHTML = renderToString(
