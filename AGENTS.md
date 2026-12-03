@@ -288,3 +288,4 @@ checks out as a plain text file.
 | `wideset-component-docs`       | a component's docs page: examples, playground and its tuning                            |
 | `wideset-component-anatomy`    | a docs page's Anatomy section: composition, look, audit                                 |
 | `wideset-docs-writing`         | the wording of docs site pages: what each page is for, altitude, not sounding generated |
+| `wideset-visual-shots`         | before/after screenshots of stories or docs pages against a git ref, with a pixel diff  |
