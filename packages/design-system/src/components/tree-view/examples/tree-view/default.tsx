@@ -31,28 +31,38 @@ export default function TreeViewDefault(props: Partial<TreeViewProps>) {
             </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="src/features/bookings-table.tsx">
-                <TreeView.Icon icon={RiCodeSSlashLine} />
-                <TreeView.Label>bookings-table.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiCodeSSlashLine} />
+                  <TreeView.Label>bookings-table.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
               <TreeView.Item value="src/features/bookings-toolbar.tsx">
-                <TreeView.Icon icon={RiCodeSSlashLine} />
-                <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiCodeSSlashLine} />
+                  <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
           <TreeView.Item value="src/main.tsx">
-            <TreeView.Icon icon={RiCodeSSlashLine} />
-            <TreeView.Label>main.tsx</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiCodeSSlashLine} />
+              <TreeView.Label>main.tsx</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView.Group>
       </TreeView.Branch>
       <TreeView.Item value="package.json">
-        <TreeView.Icon icon={RiBracesLine} />
-        <TreeView.Label>package.json</TreeView.Label>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiBracesLine} />
+          <TreeView.Label>package.json</TreeView.Label>
+        </TreeView.Row>
       </TreeView.Item>
       <TreeView.Item value="README.md">
-        <TreeView.Icon icon={RiMarkdownLine} />
-        <TreeView.Label>README.md</TreeView.Label>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiMarkdownLine} />
+          <TreeView.Label>README.md</TreeView.Label>
+        </TreeView.Row>
       </TreeView.Item>
     </TreeView>
   );

@@ -374,7 +374,9 @@ export default function Page() {
           </TreeViewRow>
           <TreeViewGroup>
             <TreeViewItem value="src/app.tsx">
-              <TreeViewLabel>app.tsx</TreeViewLabel>
+              <TreeViewRow>
+                <TreeViewLabel>app.tsx</TreeViewLabel>
+              </TreeViewRow>
             </TreeViewItem>
           </TreeViewGroup>
         </TreeViewBranch>

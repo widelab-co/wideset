@@ -27,18 +27,24 @@ export default function TreeViewStates() {
         </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="docs/onboarding.md">
-            <TreeView.Icon icon={RiMarkdownLine} />
-            <TreeView.Label>onboarding.md</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiMarkdownLine} />
+              <TreeView.Label>onboarding.md</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
           <TreeView.Item value="docs/archive.md" disabled>
-            <TreeView.Icon icon={RiMarkdownLine} />
-            <TreeView.Label>archive.md</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiMarkdownLine} />
+              <TreeView.Label>archive.md</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
           <TreeView.Item value="docs/quarterly-revenue-reconciliation.md">
-            <TreeView.Icon icon={RiFileTextLine} />
-            <TreeView.Label>
-              quarterly-revenue-reconciliation-for-the-finance-team.md
-            </TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiFileTextLine} />
+              <TreeView.Label>
+                quarterly-revenue-reconciliation-for-the-finance-team.md
+              </TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView.Group>
       </TreeView.Branch>
@@ -49,8 +55,10 @@ export default function TreeViewStates() {
         </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="private/keys.json">
-            <TreeView.Icon icon={RiBracesLine} />
-            <TreeView.Label>keys.json</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiBracesLine} />
+              <TreeView.Label>keys.json</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView.Group>
       </TreeView.Branch>

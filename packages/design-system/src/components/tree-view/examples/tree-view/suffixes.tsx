@@ -29,18 +29,24 @@ export default function TreeViewSuffixes() {
               </TreeView.Row>
               <TreeView.Group>
                 <TreeView.Item value="marketing/campaigns/spring">
-                  <TreeView.Icon icon={RiFileTextLine} />
-                  <TreeView.Label>Spring launch</TreeView.Label>
+                  <TreeView.Row>
+                    <TreeView.Icon icon={RiFileTextLine} />
+                    <TreeView.Label>Spring launch</TreeView.Label>
+                  </TreeView.Row>
                 </TreeView.Item>
                 <TreeView.Item value="marketing/campaigns/black-friday">
-                  <TreeView.Icon icon={RiFileTextLine} />
-                  <TreeView.Label>Black Friday</TreeView.Label>
+                  <TreeView.Row>
+                    <TreeView.Icon icon={RiFileTextLine} />
+                    <TreeView.Label>Black Friday</TreeView.Label>
+                  </TreeView.Row>
                 </TreeView.Item>
               </TreeView.Group>
             </TreeView.Branch>
             <TreeView.Item value="marketing/brand-guide">
-              <TreeView.Icon icon={RiFileTextLine} />
-              <TreeView.Label>Brand guide</TreeView.Label>
+              <TreeView.Row>
+                <TreeView.Icon icon={RiFileTextLine} />
+                <TreeView.Label>Brand guide</TreeView.Label>
+              </TreeView.Row>
             </TreeView.Item>
           </TreeView.Group>
         </TreeView.Branch>
@@ -61,20 +67,24 @@ export default function TreeViewSuffixes() {
           </TreeView.Row>
           <TreeView.Group>
             <TreeView.Item value="bookings/export-csv.ts">
-              <TreeView.Icon icon={RiCodeSSlashLine} />
-              <TreeView.Label>export-csv.ts</TreeView.Label>
-              <TreeView.Suffix className="text-ws-semantic-positive typography-caption-strong-md">
-                <span aria-hidden="true">A</span>
-                <span className="sr-only">added</span>
-              </TreeView.Suffix>
+              <TreeView.Row>
+                <TreeView.Icon icon={RiCodeSSlashLine} />
+                <TreeView.Label>export-csv.ts</TreeView.Label>
+                <TreeView.Suffix className="text-ws-semantic-positive typography-caption-strong-md">
+                  <span aria-hidden="true">A</span>
+                  <span className="sr-only">added</span>
+                </TreeView.Suffix>
+              </TreeView.Row>
             </TreeView.Item>
             <TreeView.Item value="bookings/bookings-table.tsx">
-              <TreeView.Icon icon={RiCodeSSlashLine} />
-              <TreeView.Label>bookings-table.tsx</TreeView.Label>
-              <TreeView.Suffix className="text-ws-semantic-info typography-caption-strong-md">
-                <span aria-hidden="true">M</span>
-                <span className="sr-only">modified</span>
-              </TreeView.Suffix>
+              <TreeView.Row>
+                <TreeView.Icon icon={RiCodeSSlashLine} />
+                <TreeView.Label>bookings-table.tsx</TreeView.Label>
+                <TreeView.Suffix className="text-ws-semantic-info typography-caption-strong-md">
+                  <span aria-hidden="true">M</span>
+                  <span className="sr-only">modified</span>
+                </TreeView.Suffix>
+              </TreeView.Row>
             </TreeView.Item>
           </TreeView.Group>
         </TreeView.Branch>

@@ -23,3 +23,11 @@ export const useTreeViewItemContext = () => {
     );
   return context;
 };
+
+export const TreeViewRowContext = createContext(false);
+
+/** Throws outside a `TreeView.Row`, so a leaf written without its row fails on render. */
+export const useTreeViewRowContext = (part: string) => {
+  if (!useContext(TreeViewRowContext))
+    throw new Error(`${part} must be used within a <TreeView.Row>`);
+};

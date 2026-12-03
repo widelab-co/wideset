@@ -1,12 +1,13 @@
 import React from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useTreeViewItemContext } from './TreeView.context';
+import { useTreeViewItemContext, useTreeViewRowContext } from './TreeView.context';
 import type { TreeViewLabelProps } from './TreeView.types';
 
 const TreeViewLabel = React.forwardRef<HTMLSpanElement, TreeViewLabelProps>(
   ({ id, className, children, ...props }, ref) => {
     const { generatedLabelId } = useTreeViewItemContext();
+    useTreeViewRowContext('TreeView.Label');
 
     return (
       <span

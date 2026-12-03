@@ -5,7 +5,6 @@ import { TreeViewItemContext } from './TreeView.context';
 import { useTreeViewNode } from './TreeView.hooks';
 import type { TreeViewItemProps } from './TreeView.types';
 import { treeViewItemVariants } from './TreeView.variants';
-import { TreeViewRow } from './TreeViewRow';
 
 const TreeViewItem = React.forwardRef<HTMLLIElement, TreeViewItemProps>(
   ({ value, disabled = false, className, children, ...props }, ref) => {
@@ -26,7 +25,7 @@ const TreeViewItem = React.forwardRef<HTMLLIElement, TreeViewItemProps>(
           {...props}
           ref={composedRef}
         >
-          <TreeViewRow>{children}</TreeViewRow>
+          {children}
         </li>
       </TreeViewItemContext.Provider>
     );

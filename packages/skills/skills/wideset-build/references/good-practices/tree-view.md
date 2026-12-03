@@ -20,7 +20,11 @@
 <TreeView aria-label="Docs" value={page} onValueChange={setPage}>…</TreeView>
 
 // Don't: a link or button inside a row; the row is the control
-<TreeView.Item value="a"><TreeView.Label><a href="/a">a</a></TreeView.Label></TreeView.Item>
+<TreeView.Item value="a">
+  <TreeView.Row>
+    <TreeView.Label><a href="/a">a</a></TreeView.Label>
+  </TreeView.Row>
+</TreeView.Item>
 ```
 
 - Keep `value`s unique across the whole tree; paths (`src/main.tsx`) make that easy.
@@ -30,6 +34,7 @@
 
 - A folder with no children yet is still a `TreeView.Branch` when the user can open it (an
   empty group); a `TreeView.Group` inside a `TreeView.Item` throws.
+- A leaf needs its `TreeView.Row` too: `TreeView.Label`, `.Icon` and `.Suffix` throw outside one.
 - A branch is never the selected `value`: clicking it only folds it. A tree where a folder is
   also a page is not supported yet.
 - `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected".

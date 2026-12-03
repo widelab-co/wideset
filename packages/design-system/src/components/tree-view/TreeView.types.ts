@@ -39,9 +39,9 @@ export type TreeViewProps = Omit<HTMLAttributes<HTMLUListElement>, 'defaultValue
   };
 
 /**
- * A leaf of the tree, such as a file: selected by click, Enter or Space. Its children are its
- * row (`TreeView.Icon`, `TreeView.Label`, `TreeView.Suffix`); it lays them out itself. Every
- * item needs a `TreeView.Label`: it is the item's name and what type-ahead matches.
+ * A leaf of the tree, such as a file: selected by click, Enter or Space. Its child is a
+ * `TreeView.Row`, as in a branch. Every item needs a `TreeView.Label`: it is the item's name and
+ * what type-ahead matches.
  */
 export type TreeViewItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> & {
   /** Identifies the item in `value`. Unique across the tree. */
@@ -67,7 +67,10 @@ export type TreeViewBranchProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'>
   disabled?: boolean;
 };
 
-/** A branch's row: its icon, label and suffix, after a chevron that turns when it opens. */
+/**
+ * What an item or a branch shows and is clicked by: its icon, label and suffix. A branch's row
+ * starts with a chevron that turns when it opens; a leaf's keeps the same space empty.
+ */
 export type TreeViewRowProps = HTMLAttributes<HTMLDivElement>;
 
 /** A branch's items, one level in; shown only while the branch is open. */

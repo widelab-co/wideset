@@ -18,15 +18,21 @@ const Files = (props: Partial<TreeViewProps>) => (
       </TreeView.Row>
       <TreeView.Group>
         <TreeView.Item value="src/app.tsx">
-          <TreeView.Label>app.tsx</TreeView.Label>
+          <TreeView.Row>
+            <TreeView.Label>app.tsx</TreeView.Label>
+          </TreeView.Row>
         </TreeView.Item>
         <TreeView.Item value="src/main.tsx">
-          <TreeView.Label>main.tsx</TreeView.Label>
+          <TreeView.Row>
+            <TreeView.Label>main.tsx</TreeView.Label>
+          </TreeView.Row>
         </TreeView.Item>
       </TreeView.Group>
     </TreeView.Branch>
     <TreeView.Item value="package.json">
-      <TreeView.Label>package.json</TreeView.Label>
+      <TreeView.Row>
+        <TreeView.Label>package.json</TreeView.Label>
+      </TreeView.Row>
     </TreeView.Item>
     <TreeView.Branch value="private" disabled>
       <TreeView.Row>
@@ -34,12 +40,16 @@ const Files = (props: Partial<TreeViewProps>) => (
       </TreeView.Row>
       <TreeView.Group>
         <TreeView.Item value="private/keys.json">
-          <TreeView.Label>keys.json</TreeView.Label>
+          <TreeView.Row>
+            <TreeView.Label>keys.json</TreeView.Label>
+          </TreeView.Row>
         </TreeView.Item>
       </TreeView.Group>
     </TreeView.Branch>
     <TreeView.Item value="README.md">
-      <TreeView.Label>README.md</TreeView.Label>
+      <TreeView.Row>
+        <TreeView.Label>README.md</TreeView.Label>
+      </TreeView.Row>
     </TreeView.Item>
   </TreeView>
 );
@@ -74,8 +84,10 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="src">
-            <TreeView.Label>src</TreeView.Label>
-            <TreeView.Suffix id="src-count">2</TreeView.Suffix>
+            <TreeView.Row>
+              <TreeView.Label>src</TreeView.Label>
+              <TreeView.Suffix id="src-count">2</TreeView.Suffix>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -87,8 +99,10 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="src">
-            <TreeView.Label id="src-name">src</TreeView.Label>
-            <TreeView.Suffix>2</TreeView.Suffix>
+            <TreeView.Row>
+              <TreeView.Label id="src-name">src</TreeView.Label>
+              <TreeView.Suffix>2</TreeView.Suffix>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -110,7 +124,9 @@ describe('TreeView', () => {
             </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="src/app.tsx">
-                <TreeView.Label>app.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Label>app.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
@@ -182,7 +198,9 @@ describe('TreeView', () => {
             <FolderRow name="src" />
             <Contents>
               <TreeView.Item value="src/app.tsx">
-                <TreeView.Label>app.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Label>app.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </Contents>
           </TreeView.Branch>
@@ -198,12 +216,30 @@ describe('TreeView', () => {
         render(
           <TreeView aria-label="Files">
             <TreeView.Item value="src">
-              <TreeView.Label>src</TreeView.Label>
+              <TreeView.Row>
+                <TreeView.Label>src</TreeView.Label>
+              </TreeView.Row>
               <TreeView.Group />
             </TreeView.Item>
           </TreeView>,
         ),
       ).toThrow('TreeView.Group must be used within a <TreeView.Branch>');
+      vi.mocked(console.error).mockRestore();
+    });
+
+    it.each([
+      ['TreeView.Label', <TreeView.Label key="label">src</TreeView.Label>],
+      ['TreeView.Icon', <TreeView.Icon key="icon" icon={RiFolderLine} />],
+      ['TreeView.Suffix', <TreeView.Suffix key="suffix">2</TreeView.Suffix>],
+    ])('throws when %s is not inside a row', (part, element) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      expect(() =>
+        render(
+          <TreeView aria-label="Files">
+            <TreeView.Item value="src">{element}</TreeView.Item>
+          </TreeView>,
+        ),
+      ).toThrow(`${part} must be used within a <TreeView.Row>`);
       vi.mocked(console.error).mockRestore();
     });
 
@@ -230,7 +266,9 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="a" className="custom" data-testid="a">
-            <TreeView.Label>a</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>a</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -253,7 +291,9 @@ describe('TreeView', () => {
             </TreeView.Row>
             <TreeView.Group {...rest('group')}>
               <TreeView.Item value="src/app.tsx" {...rest('item')}>
-                <TreeView.Label>app.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Label>app.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
@@ -271,8 +311,10 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="src">
-            <TreeView.Icon ref={ref} icon={RiFolderLine} />
-            <TreeView.Label>src</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon ref={ref} icon={RiFolderLine} />
+              <TreeView.Label>src</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -338,7 +380,9 @@ describe('TreeView', () => {
             </div>
             <TreeView.Group>
               <TreeView.Item value="src/app.tsx">
-                <TreeView.Label>app.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Label>app.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
@@ -440,18 +484,24 @@ describe('TreeView', () => {
         removeChangelog = () => setShown(false);
         return shown ? (
           <TreeView.Item value="CHANGELOG.md">
-            <TreeView.Label>CHANGELOG.md</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>CHANGELOG.md</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         ) : null;
       };
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="README.md">
-            <TreeView.Label>README.md</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>README.md</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
           <Rest />
           <TreeView.Item value="LICENSE">
-            <TreeView.Label>LICENSE</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>LICENSE</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -466,10 +516,14 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Cities">
           <TreeView.Item value="gdansk">
-            <TreeView.Label>Gdańsk</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>Gdańsk</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
           <TreeView.Item value="lodz">
-            <TreeView.Label>Łódź</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>Łódź</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -539,7 +593,9 @@ describe('TreeView', () => {
             <TreeView.Group />
           </TreeView.Branch>
           <TreeView.Item value="next">
-            <TreeView.Label>next</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>next</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );
@@ -614,7 +670,9 @@ describe('TreeView', () => {
                 </TreeView.Row>
                 <TreeView.Group>
                   <TreeView.Item value="src/vendor/lib.js">
-                    <TreeView.Label>lib.js</TreeView.Label>
+                    <TreeView.Row>
+                      <TreeView.Label>lib.js</TreeView.Label>
+                    </TreeView.Row>
                   </TreeView.Item>
                 </TreeView.Group>
               </TreeView.Branch>
@@ -635,7 +693,9 @@ describe('TreeView', () => {
       render(
         <TreeView aria-label="Files" onValueChange={onValueChange}>
           <TreeView.Item value="archive.md" disabled>
-            <TreeView.Label>archive.md</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Label>archive.md</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView>,
       );

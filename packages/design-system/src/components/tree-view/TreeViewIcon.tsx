@@ -1,13 +1,14 @@
 import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useTreeViewItemContext } from './TreeView.context';
+import { useTreeViewItemContext, useTreeViewRowContext } from './TreeView.context';
 import type { TreeViewIconProps } from './TreeView.types';
 import { treeViewQuietPartClassName } from './TreeView.variants';
 
 const TreeViewIcon = forwardRef<SVGSVGElement, TreeViewIconProps>(
   ({ icon, expandedIcon, className, ...props }, ref) => {
     const { expanded } = useTreeViewItemContext();
+    useTreeViewRowContext('TreeView.Icon');
     const Icon = expanded && expandedIcon ? expandedIcon : icon;
 
     return (

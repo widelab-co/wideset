@@ -48,8 +48,10 @@ storybook: components-treeview--default
     </TreeView.Row>
     <TreeView.Group>
       <TreeView.Item value="src/main.tsx">
-        <TreeView.Icon icon={RiCodeSSlashLine} />
-        <TreeView.Label>main.tsx</TreeView.Label>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiCodeSSlashLine} />
+          <TreeView.Label>main.tsx</TreeView.Label>
+        </TreeView.Row>
       </TreeView.Item>
     </TreeView.Group>
   </TreeView.Branch>
@@ -57,9 +59,9 @@ storybook: components-treeview--default
 ```
 
 A `TreeView.Branch` holds others: it folds, and takes a `TreeView.Row` and a `TreeView.Group`.
-A `TreeView.Item` is a leaf: it is selected, and its children are its row. Choose between them
-from the data (does the node have children?). Named exports (`TreeViewBranch`, …) are the same
-parts for Server Components.
+A `TreeView.Item` is a leaf: it is selected, and takes a `TreeView.Row`. The row is what the user
+sees and clicks; Item and Branch are the node. Choose between them from the data (does the node
+have children?). Named exports (`TreeViewBranch`, …) are the same parts for Server Components.
 
 ## Choosing props
 
@@ -87,7 +89,11 @@ parts for Server Components.
 <TreeView aria-label="Docs" value={page} onValueChange={setPage}>…</TreeView>
 
 // Don't: a link or button inside a row; the row is the control
-<TreeView.Item value="a"><TreeView.Label><a href="/a">a</a></TreeView.Label></TreeView.Item>
+<TreeView.Item value="a">
+  <TreeView.Row>
+    <TreeView.Label><a href="/a">a</a></TreeView.Label>
+  </TreeView.Row>
+</TreeView.Item>
 ```
 
 - Keep `value`s unique across the whole tree; paths (`src/main.tsx`) make that easy.
@@ -97,6 +103,7 @@ parts for Server Components.
 
 - A folder with no children yet is still a `TreeView.Branch` when the user can open it (an
   empty group); a `TreeView.Group` inside a `TreeView.Item` throws.
+- A leaf needs its `TreeView.Row` too: `TreeView.Label`, `.Icon` and `.Suffix` throw outside one.
 - A branch is never the selected `value`: clicking it only folds it. A tree where a folder is
   also a page is not supported yet.
 - `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected".

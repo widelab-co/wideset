@@ -51,7 +51,8 @@ Use Sidebar for an app's navigation, and Accordion for a few titled sections of 
       <TreeView.Suffix>     — optional trailing count, letter or dot
     </TreeView.Row>
     <TreeView.Group>        — the items one level in, shown while the branch is open
-      <TreeView.Item>       — a leaf; its children are its row (Icon, Label, Suffix)
+      <TreeView.Item>       — a leaf, owns its \`value\`
+        <TreeView.Row>      — its row, as in a branch; the chevron's space stays empty
     </TreeView.Group>
   </TreeView.Branch>
 </TreeView>
@@ -117,8 +118,10 @@ export const Default: Story = {
         </TreeView.Row>
         <TreeView.Group>
           <TreeView.Item value="e2e/bookings.spec.ts">
-            <TreeView.Icon icon={RiCodeSSlashLine} />
-            <TreeView.Label>bookings.spec.ts</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiCodeSSlashLine} />
+              <TreeView.Label>bookings.spec.ts</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView.Group>
       </TreeView.Branch>
@@ -135,28 +138,38 @@ export const Default: Story = {
             </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="src/features/bookings-table.tsx">
-                <TreeView.Icon icon={RiCodeSSlashLine} />
-                <TreeView.Label>bookings-table.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiCodeSSlashLine} />
+                  <TreeView.Label>bookings-table.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
               <TreeView.Item value="src/features/bookings-toolbar.tsx">
-                <TreeView.Icon icon={RiCodeSSlashLine} />
-                <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiCodeSSlashLine} />
+                  <TreeView.Label>bookings-toolbar.tsx</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
           <TreeView.Item value="src/main.tsx">
-            <TreeView.Icon icon={RiCodeSSlashLine} />
-            <TreeView.Label>main.tsx</TreeView.Label>
+            <TreeView.Row>
+              <TreeView.Icon icon={RiCodeSSlashLine} />
+              <TreeView.Label>main.tsx</TreeView.Label>
+            </TreeView.Row>
           </TreeView.Item>
         </TreeView.Group>
       </TreeView.Branch>
       <TreeView.Item value="package.json">
-        <TreeView.Icon icon={RiBracesLine} />
-        <TreeView.Label>package.json</TreeView.Label>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiBracesLine} />
+          <TreeView.Label>package.json</TreeView.Label>
+        </TreeView.Row>
       </TreeView.Item>
       <TreeView.Item value="README.md">
-        <TreeView.Icon icon={RiMarkdownLine} />
-        <TreeView.Label>README.md</TreeView.Label>
+        <TreeView.Row>
+          <TreeView.Icon icon={RiMarkdownLine} />
+          <TreeView.Label>README.md</TreeView.Label>
+        </TreeView.Row>
       </TreeView.Item>
     </TreeView>
   ),
@@ -248,20 +261,22 @@ export const Composition: Story = {
           const name = file.path.slice(prefix.length);
           return (
             <TreeView.Item key={file.path} value={file.path}>
-              <TreeView.Icon icon={iconOf(name)} />
-              <TreeView.Label>{name}</TreeView.Label>
-              {file.change && (
-                <TreeView.Suffix
-                  className={
-                    file.change === 'added'
-                      ? 'text-ws-semantic-positive typography-caption-strong-md'
-                      : 'text-ws-semantic-info typography-caption-strong-md'
-                  }
-                >
-                  <span aria-hidden="true">{file.change === 'added' ? 'A' : 'M'}</span>
-                  <span className="sr-only">{file.change}</span>
-                </TreeView.Suffix>
-              )}
+              <TreeView.Row>
+                <TreeView.Icon icon={iconOf(name)} />
+                <TreeView.Label>{name}</TreeView.Label>
+                {file.change && (
+                  <TreeView.Suffix
+                    className={
+                      file.change === 'added'
+                        ? 'text-ws-semantic-positive typography-caption-strong-md'
+                        : 'text-ws-semantic-info typography-caption-strong-md'
+                    }
+                  >
+                    <span aria-hidden="true">{file.change === 'added' ? 'A' : 'M'}</span>
+                    <span className="sr-only">{file.change}</span>
+                  </TreeView.Suffix>
+                )}
+              </TreeView.Row>
             </TreeView.Item>
           );
         }),
@@ -364,18 +379,24 @@ export const Controlled: Story = {
                 </TreeView.Row>
                 <TreeView.Group>
                   <TreeView.Item value="marketing/campaigns/spring">
-                    <TreeView.Icon icon={RiFileTextLine} />
-                    <TreeView.Label>Spring launch</TreeView.Label>
+                    <TreeView.Row>
+                      <TreeView.Icon icon={RiFileTextLine} />
+                      <TreeView.Label>Spring launch</TreeView.Label>
+                    </TreeView.Row>
                   </TreeView.Item>
                   <TreeView.Item value="marketing/campaigns/black-friday">
-                    <TreeView.Icon icon={RiFileTextLine} />
-                    <TreeView.Label>Black Friday</TreeView.Label>
+                    <TreeView.Row>
+                      <TreeView.Icon icon={RiFileTextLine} />
+                      <TreeView.Label>Black Friday</TreeView.Label>
+                    </TreeView.Row>
                   </TreeView.Item>
                 </TreeView.Group>
               </TreeView.Branch>
               <TreeView.Item value="marketing/brand-guide">
-                <TreeView.Icon icon={RiFileTextLine} />
-                <TreeView.Label>Brand guide</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiFileTextLine} />
+                  <TreeView.Label>Brand guide</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
@@ -387,8 +408,10 @@ export const Controlled: Story = {
             </TreeView.Row>
             <TreeView.Group>
               <TreeView.Item value="product/roadmap">
-                <TreeView.Icon icon={RiFileTextLine} />
-                <TreeView.Label>Roadmap 2027</TreeView.Label>
+                <TreeView.Row>
+                  <TreeView.Icon icon={RiFileTextLine} />
+                  <TreeView.Label>Roadmap 2027</TreeView.Label>
+                </TreeView.Row>
               </TreeView.Item>
             </TreeView.Group>
           </TreeView.Branch>
