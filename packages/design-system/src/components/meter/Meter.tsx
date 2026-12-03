@@ -11,6 +11,7 @@ import { gaugeRootVariants } from '../gauge/Gauge.variants';
 import { MeterContext } from './Meter.context';
 import { useUnnamedWarning } from './Meter.hooks';
 import { measuredValue } from './Meter.logic';
+import { prepareMeterParts } from './Meter.parts';
 import type { MeterContextValue, MeterProps, MeterWithSubComponents } from './Meter.types';
 import { MeterDescription } from './MeterDescription';
 import { MeterHeader } from './MeterHeader';
@@ -36,6 +37,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const meterRef = React.useRef<HTMLDivElement>(null);
     const ref = useComposedRefs(forwardedRef, meterRef);
     const motion = useDefaultMotion(defaultMotion);
+    const meterId = React.useId();
     const [labelId, registerLabel] = usePartId();
     const [descriptionId, registerDescription] = usePartId();
 
@@ -51,9 +53,11 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       [value, max, percent, status, type, motion, registerLabel, registerDescription],
     );
 
-    const labelledBy = props['aria-labelledby'] || labelId;
+    const parts = prepareMeterParts(children, meterId);
+    const labelledBy = props['aria-labelledby'] || labelId || parts.labelId;
     const describedBy =
-      [props['aria-describedby'], descriptionId].filter(Boolean).join(' ') || undefined;
+      [props['aria-describedby'], descriptionId || parts.descriptionId].filter(Boolean).join(' ') ||
+      undefined;
     const valueText = props['aria-valuetext'] ?? (isOverMax ? `${percent}%` : undefined);
 
     const semantics = {
@@ -64,12 +68,14 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     } as const;
 
     const isSlotted =
-      Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
+      Boolean(asChild) &&
+      React.isValidElement(parts.children) &&
+      parts.children.type !== React.Fragment;
     const Root = isSlotted ? Slot : 'div';
     const content = isSlotted ? (
-      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
+      React.cloneElement(parts.children as React.ReactElement<Record<string, unknown>>, semantics)
     ) : hasContent(children) ? (
-      children
+      parts.children
     ) : (
       <MeterTrack />
     );

@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Meter } from './Meter';
@@ -193,6 +194,56 @@ describe('Parts', () => {
 });
 
 describe('Label and description ids', () => {
+  it('names and describes the meter in the server HTML', () => {
+    const markup = renderToString(<LabelledMeter value={40} description="40 of 100 GB used" />);
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+    document.createDocumentFragment().append(container);
+    const meter = within(container).getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAccessibleDescription('40 of 100 GB used');
+  });
+
+  it('keeps explicit part IDs and root naming in the server HTML', () => {
+    const markup = renderToString(
+      <>
+        <h2 id="usage-heading">Monthly usage</h2>
+        <Meter asChild value={40} aria-labelledby="usage-heading">
+          <section>
+            <Meter.Label id="storage-label">Storage</Meter.Label>
+            <Meter.Description id="storage-description">Plan usage</Meter.Description>
+          </section>
+        </Meter>
+      </>,
+    );
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+    document.createDocumentFragment().append(container);
+    const meter = within(container).getByRole('meter', { name: 'Monthly usage' });
+    expect(meter.querySelector('#storage-label')).toHaveTextContent('Storage');
+    expect(meter).toHaveAttribute('aria-describedby', 'storage-description');
+    expect(meter).toHaveAccessibleDescription('Plan usage');
+  });
+
+  it('clears registered relationships when wrapped parts unmount', () => {
+    const WrappedParts = () => (
+      <>
+        <Meter.Label>Storage</Meter.Label>
+        <Meter.Description>Plan usage</Meter.Description>
+      </>
+    );
+    const { rerender } = render(
+      <Meter value={40}>
+        <WrappedParts />
+      </Meter>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAccessibleDescription('Plan usage');
+
+    rerender(<Meter value={40} aria-label="Usage" />);
+    expect(meter).not.toHaveAttribute('aria-labelledby');
+    expect(meter).not.toHaveAttribute('aria-describedby');
+  });
+
   it('names the meter by the Label', () => {
     render(<LabelledMeter value={40} label="Storage" />);
     const label = screen.getByText('Storage');

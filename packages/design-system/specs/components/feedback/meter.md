@@ -90,8 +90,11 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
 
 - Name it: `Meter.Label` on a bar, `aria-label` on a circle. There is no fallback name; an
   unnamed meter warns in the console.
-- A circle has no description, so when its status is not neutral, put the meaning in
-  `aria-label` ("API calls, close to the monthly limit"); colour alone says nothing.
+- A meter without a description needs an `aria-label` that states the meaning of any non-neutral
+  status ("API calls, close to the monthly limit").
+- For server rendering, compose the label and description directly, inside `Meter.Header`, or
+  inside HTML elements or fragments. When a custom component renders these parts, pass explicit
+  `aria-labelledby` and `aria-describedby` on the meter with the matching part IDs.
 - `Meter.Value` text is visual only. Screen readers hear the percentage; set `aria-valuetext`
   when the shown value means something else.
 - An error description is not an alert: a reading is not an event. If going over a limit must
