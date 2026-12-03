@@ -9,7 +9,15 @@
 // registry); packages/cli/package.json, since the CLI reads its shadcn pin from it at runtime;
 // or the consumer skills in packages/skills, Markdown included: that is their content.
 // Anything else (CI, docs/, scripts, tooling, contributor skills in .agents/) is internal and
-// needs nothing.
+// needs nothing. packages/skills/templates/ ships through AGENTS.wideset.md.
+//
+// The branch's changesets must also name each package with shipping changes
+// (packages/design-system → @wideset/react, packages/cli → wideset, packages/skills →
+// @wideset/skills), so its changelog gets the line. Skills files that `pnpm build:skills`
+// regenerates from the library (references/specs, good-practices, registry-imports,
+// AGENTS.wideset.md) are covered by the component's changeset (RELEASING.md); only hand-edited
+// skills files ask for @wideset/skills. Empty changesets pass only when no changeset on the
+// branch names a package.
 //
 // A shipping change with no release on purpose (refactor with identical output, a test helper
 // under src/) still needs a changeset, an empty one: `pnpm changeset --empty`, with the reason in
@@ -22,11 +30,20 @@ if (!base) {
   process.exit(2);
 }
 
+const PACKAGES = {
+  'design-system': '@wideset/react',
+  cli: 'wideset',
+  skills: '@wideset/skills',
+};
 const SHIPPING = /^packages\/(design-system|cli)\/src\//;
 // The CLI's package.json ships in its tarball and pins the shadcn version `wideset add` runs.
 const SHIPPING_FILES = /^packages\/cli\/package\.json$/;
 const SHIPPING_SKILLS =
-  /^packages\/skills\/(skills\/|agents\/|cursor\/|AGENTS\.wideset\.md$|\.claude-plugin\/)/;
+  /^packages\/skills\/(skills\/|agents\/|cursor\/|templates\/|AGENTS\.wideset\.md$|\.claude-plugin\/)/;
+// Written by `pnpm build:skills` from packages/design-system: ships, but under the component's
+// changeset.
+const GENERATED_SKILLS =
+  /^packages\/skills\/(skills\/wideset-build\/references\/(specs\/|good-practices(\/|\.md$)|registry-imports\.md$)|AGENTS\.wideset\.md$)/;
 const NOT_SHIPPING = [
   /\.stories\.tsx?$/,
   /\.test\.tsx?$/,
@@ -63,12 +80,17 @@ const changesets = diff('A').filter(
   (f) => /^\.changeset\/[^/]+\.md$/.test(f) && !f.endsWith('README.md'),
 );
 
-if (shipping.length === 0 || changesets.length > 0) process.exit(0);
+if (shipping.length === 0) process.exit(0);
 
-const shown = shipping.slice(0, 10).map((f) => `  ${f}`);
-if (shipping.length > 10) shown.push(`  … and ${shipping.length - 10} more`);
-console.error(
-  [
+const fail = (lines) => {
+  console.error(lines.join('\n'));
+  process.exit(1);
+};
+
+if (changesets.length === 0) {
+  const shown = shipping.slice(0, 10).map((f) => `  ${f}`);
+  if (shipping.length > 10) shown.push(`  … and ${shipping.length - 10} more`);
+  fail([
     '✖ No changeset. These files ship to consumers:',
     ...shown,
     '',
@@ -76,6 +98,35 @@ console.error(
     '  Nothing to release:      pnpm changeset --empty    (write why in the file body)',
     '',
     '  Commit the file in .changeset/ and push again. See RELEASING.md.',
-  ].join('\n'),
-);
-process.exit(1);
+  ]);
+}
+
+// Package names from each changeset's front matter ('@wideset/react': patch).
+const named = new Set();
+for (const file of changesets) {
+  const text = execFileSync('git', ['show', `${head}:${file}`], { encoding: 'utf8' });
+  const front = text.match(/^---\r?\n([\s\S]*?)\r?\n?---/);
+  const names = [...(front?.[1] ?? '').matchAll(/^\s*['"]?([^'":\s]+)['"]?\s*:/gm)].map(
+    (m) => m[1],
+  );
+  names.forEach((name) => named.add(name));
+}
+if (named.size === 0) process.exit(0);
+
+const missing = new Map();
+for (const f of shipping) {
+  if (GENERATED_SKILLS.test(f)) continue;
+  const pkg = PACKAGES[f.split('/')[1]];
+  if (pkg && !named.has(pkg)) missing.set(pkg, [...(missing.get(pkg) ?? []), f]);
+}
+if (missing.size === 0) process.exit(0);
+
+fail([
+  "✖ The branch's changesets do not name every package it changes:",
+  ...[...missing].flatMap(([pkg, files]) => [
+    `  ${pkg}  (${files.length} file${files.length === 1 ? '' : 's'}, e.g. ${files[0]})`,
+  ]),
+  '',
+  `  Add a line such as  '${[...missing.keys()][0]}': patch  to a changeset in .changeset/.`,
+  '  Nothing to release on purpose: pnpm changeset --empty, with the reason in the body.',
+]);
