@@ -13,6 +13,7 @@ const SidepanelActions = forwardRef<HTMLDivElement, SidepanelActionsProps>(
         className,
       )}
       {...props}
+      data-sidepanel-actions=""
     />
   ),
 );

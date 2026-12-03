@@ -2,7 +2,7 @@
 '@wideset/react': minor
 ---
 
-Give Sidepanel a styled default close button, keep header actions clear of long titles, and layer Sidepanel above the Modal it opens from.
+Style Sidepanel's default close button, keep header actions clear of titles, fix layering above a parent Modal, and allow a custom portal container.
 
 **Breaking:** Move `Sidepanel.Actions` inside `Sidepanel.Header` and group the title and description in a wrapper next to it.
 

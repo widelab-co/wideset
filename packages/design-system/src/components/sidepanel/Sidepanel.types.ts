@@ -10,7 +10,13 @@ export type SidepanelProps = SidepanelPrimitive.DialogProps;
 /** Props for the Sidepanel panel surface. Controls which edge it slides in from and its size. */
 export type SidepanelPanelProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Content> &
   VariantProps<typeof sidepanelPanelVariants> &
-  MotionProps;
+  MotionProps & {
+    /**
+     * DOM container for the panel and its scrim. Defaults to `document.body`.
+     * Use the default when opening from a Modal that hides the custom host from screen readers.
+     */
+    portalContainer?: ComponentPropsWithoutRef<typeof SidepanelPrimitive.Portal>['container'];
+  };
 
 /** The backdrop behind the dialog surface. */
 export type SidepanelOverlayProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Overlay> &

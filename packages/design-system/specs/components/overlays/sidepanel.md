@@ -75,17 +75,21 @@ scrolling body; Header and Footer stay fixed.
 
 ## Choosing props
 
-| Prop      | Value                              | Use for                                                    |
-| --------- | ---------------------------------- | ---------------------------------------------------------- |
-| `side`    | on Panel: `right` (default)        | Details and edit forms, next to the content they describe. |
-|           | `left`                             | Navigation or filters that read before the content.        |
-| `size`    | on Panel: `sm`                     | Details and short forms.                                   |
-|           | `md` (default)                     | Longer forms.                                              |
-|           | `lg`                               | Tables or side-by-side content.                            |
-| `divider` | on Header / Footer, default `true` | `false` when the content already separates itself.         |
+| Prop              | Value                              | Use for                                                                        |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| `side`            | on Panel: `right` (default)        | Details and edit forms, next to the content they describe.                     |
+|                   | `left`                             | Navigation or filters that read before the content.                            |
+| `size`            | on Panel: `sm`                     | Details and short forms.                                                       |
+|                   | `md` (default)                     | Longer forms.                                                                  |
+|                   | `lg`                               | Tables or side-by-side content.                                                |
+| `portalContainer` | on Panel: DOM container            | Mounts the panel and scrim in a custom container. Defaults to `document.body`. |
+| `divider`         | on Header / Footer, default `true` | `false` when the content already separates itself.                             |
 
 Pick the smallest `size` that fits; on narrow screens every size takes the full width.
 State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Radix Dialog).
+
+Leave `portalContainer` unset when opening a Sidepanel from a Modal if the custom host is in a
+separate DOM branch. The Modal can hide that branch from screen readers.
 
 ## States
 

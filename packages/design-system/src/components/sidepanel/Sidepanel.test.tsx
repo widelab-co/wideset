@@ -69,6 +69,23 @@ describe('Sidepanel', () => {
         expect(document.querySelector('.custom-panel')).toBeInTheDocument();
       });
     });
+
+    it('renders the panel and scrim in the supplied portal container', async () => {
+      const { container: portalHost } = render(<div />);
+
+      render(
+        <Sidepanel defaultOpen>
+          <Sidepanel.Panel portalContainer={portalHost} aria-describedby={undefined}>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+          </Sidepanel.Panel>
+        </Sidepanel>,
+      );
+
+      expect(portalHost).toContainElement(
+        await screen.findByRole('dialog', { name: 'Order details' }),
+      );
+      expect(portalHost.querySelector('[data-slot="sidepanel-overlay"]')).toBeInTheDocument();
+    });
   });
 
   describe('Interaction', () => {

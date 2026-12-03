@@ -7,13 +7,13 @@ export const sidepanelCloseClassName = 'size-ws-forms-sm shrink-0 p-0';
 export const sidepanelHeaderVariants = cva(
   [
     'p-ws-12 flex flex-col',
-    'has-[>[data-slot=sidepanel-actions]]:gap-ws-5',
-    'has-[>[data-slot=sidepanel-actions]]:flex-row',
-    'has-[>[data-slot=sidepanel-actions]]:flex-wrap',
-    'has-[>[data-slot=sidepanel-actions]]:items-start',
-    '[&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:min-w-0',
-    '[&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:grow',
-    '[&:has(>[data-slot=sidepanel-actions])>:not([data-slot=sidepanel-actions])]:basis-1/2',
+    'has-[>[data-sidepanel-actions]]:gap-ws-5',
+    'has-[>[data-sidepanel-actions]]:flex-row',
+    'has-[>[data-sidepanel-actions]]:flex-wrap',
+    'has-[>[data-sidepanel-actions]]:items-start',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:min-w-0',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:grow',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:basis-1/2',
   ],
   {
     variants: { divider: { true: 'border-ws-static-base border-b' } },
