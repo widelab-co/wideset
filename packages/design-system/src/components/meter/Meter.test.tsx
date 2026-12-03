@@ -423,17 +423,17 @@ describe('Props', () => {
     expect(screen.getByText('40 of 100 GB used')).toHaveClass('description-class');
   });
 
-  it('renders onto its child with asChild', () => {
+  it('keeps meter semantics on its root when the parts are in a fragment', () => {
     render(
-      <Meter asChild value={40} aria-label="Storage">
-        <section data-testid="section">
+      <Meter value={40}>
+        <>
+          <Meter.Label>Storage</Meter.Label>
           <Meter.Track />
-        </section>
+        </>
       </Meter>,
     );
-    const section = screen.getByTestId('section');
-    expect(section).toHaveAttribute('role', 'meter');
-    expect(section).toHaveAttribute('aria-valuenow', '40');
-    expect(section).toHaveAttribute('data-slot', 'meter');
+
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter.tagName).toBe('DIV');
   });
 });

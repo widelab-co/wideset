@@ -1,5 +1,4 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
-import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
@@ -27,7 +26,6 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       status = 'neutral',
       type = 'bar',
       defaultMotion,
-      asChild,
       children,
       ...props
     },
@@ -91,20 +89,9 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       'aria-valuemax': max,
     } as const;
 
-    const isSlotted =
-      Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
-    const Root = isSlotted ? Slot : 'div';
-    const content = isSlotted ? (
-      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
-    ) : hasContent(children) ? (
-      children
-    ) : (
-      <MeterTrack />
-    );
-
     return (
       <MeterContext.Provider value={context}>
-        <Root
+        <div
           data-slot="meter"
           data-type={type}
           data-status={status}
@@ -116,8 +103,8 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
           {...semantics}
           className={cn(gaugeRootVariants({ type }), className)}
         >
-          {content}
-        </Root>
+          {hasContent(children) ? children : <MeterTrack />}
+        </div>
       </MeterContext.Provider>
     );
   },
