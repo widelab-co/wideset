@@ -1,5 +1,18 @@
 # @wideset/react
 
+## 1.3.0
+
+### Minor Changes
+
+- 62fe7c8: New `Count`: how many items sit behind a label (a tab, a list group, a section heading, a filter). By default it is the plain grey number read with the label before it; `contained` draws it in a 24px outlined pill, for a count beside an icon or on its own.
+- e21d59d: `Sidebar` gains collapsible groups: `Sidebar.Group` (`SidebarGroup`; `open` / `defaultOpen` / `onOpenChange`) folds the rows in its `Sidebar.GroupContent` (`SidebarGroupContent`) under a head, either a `Sidebar.Item` with a `Sidebar.GroupTrigger` (`SidebarGroupTrigger`) chevron beside it or a `<Sidebar.SectionHeader collapsible>`. Both toggles are buttons with `aria-expanded`; collapsed, the rail hides an item group's chevron and rows and keeps a collapsible section's chevron.
+- 62fe7c8: Tabs: with the divider on, a `regular` list is full width, so its bottom line runs across the container; the tabs stay left-aligned and the underline still sits under the active tab. `divider={false}` keeps the list fitted to its tabs.
+
+### Patch Changes
+
+- 0c2e7af: The clear button in `Select`, `MultiSelect` and `ComboBox` takes the `IconButton` radius for its size instead of a circle, as in Figma (6px in a small field, 8px in a medium or large one); in `TextInput.ClearButton` and `Search` it is 6px in a small field (was 8px).
+- f86b000: `Select`, `MultiSelect` and `Pagination.Numbers` forward their `ref` (to the trigger button, and to the page numbers row). They now work inside `asChild` wrappers on React 18, and a passed ref no longer replaces the one they use internally, so focus still returns to the trigger after clearing.
+
 ## 1.2.0
 
 ### Breaking changes
