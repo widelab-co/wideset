@@ -164,8 +164,8 @@ export const selectContentMotionVariants = cva('', {
   defaultVariants: { enabled: true },
 });
 
-// Select and MultiSelect: the clear button is Figma's icon button (24 / 32 / 40px), IconButton at
-// this size.
+// Select, MultiSelect and ComboBox: the clear button is Figma's icon button (24 / 32 / 40px),
+// IconButton at this size.
 export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 
 // It is a sibling of the trigger (a button cannot hold a button), drawn over it right before the
@@ -173,7 +173,7 @@ export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 // arrow and the 4px edge inset, and the 1px shift past the trigger's border. Logical sides keep it
 // right in a right-to-left layout.
 export const selectTriggerClearButtonVariants = cva(
-  '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 rounded-full p-0',
+  '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 p-0',
   {
     variants: {
       size: {
