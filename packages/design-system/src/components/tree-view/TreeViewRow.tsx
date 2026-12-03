@@ -17,6 +17,8 @@ const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
         data-disabled={disabled || undefined}
         className={cn(treeViewRowVariants({ selected, branch: isBranch, motion }), className)}
         {...props}
+        // After the props: a caller may rename data-slot, but clicks and the focus ring need the row.
+        data-tree-view-row=""
       >
         {isBranch ? (
           <RiArrowRightSLine

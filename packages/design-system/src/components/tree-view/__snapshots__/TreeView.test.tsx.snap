@@ -13,7 +13,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     aria-expanded="true"
     aria-labelledby=":id-1:"
     aria-level="1"
-    class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+    class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-branch"
     data-value="src"
     role="treeitem"
@@ -22,6 +22,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     <div
       class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default text-ws-static-base transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-slot="tree-view-row"
+      data-tree-view-row=""
     >
       <svg
         aria-hidden="true"
@@ -76,7 +77,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
         aria-labelledby=":id-3:"
         aria-level="2"
         aria-selected="true"
-        class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+        class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
         data-slot="tree-view-item"
         data-value="src/app.tsx"
         role="treeitem"
@@ -85,6 +86,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
         <div
           class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default bg-ws-dynamic-tertiary-alpha-strong-default text-ws-static-strong transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
           data-slot="tree-view-row"
+          data-tree-view-row=""
         >
           <span
             aria-hidden="true"
@@ -103,7 +105,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
         aria-labelledby=":id-4:"
         aria-level="2"
         aria-selected="false"
-        class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+        class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
         data-slot="tree-view-item"
         data-value="src/main.tsx"
         role="treeitem"
@@ -112,6 +114,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
         <div
           class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default text-ws-static-strong transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
           data-slot="tree-view-row"
+          data-tree-view-row=""
         >
           <span
             aria-hidden="true"
@@ -132,7 +135,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     aria-labelledby=":id-5:"
     aria-level="1"
     aria-selected="false"
-    class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+    class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-item"
     data-value="package.json"
     role="treeitem"
@@ -141,6 +144,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     <div
       class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default text-ws-static-strong transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-slot="tree-view-row"
+      data-tree-view-row=""
     >
       <span
         aria-hidden="true"
@@ -160,7 +164,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     aria-expanded="false"
     aria-labelledby=":id-6:"
     aria-level="1"
-    class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+    class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-branch"
     data-value="private"
     role="treeitem"
@@ -170,6 +174,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
       class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default text-ws-static-base transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-disabled="true"
       data-slot="tree-view-row"
+      data-tree-view-row=""
     >
       <svg
         aria-hidden="true"
@@ -198,7 +203,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     aria-labelledby=":id-7:"
     aria-level="1"
     aria-selected="false"
-    class="outline-none [&:focus-visible>[data-slot=tree-view-row]]:wds-focus-visible [&:focus-visible>[data-slot=tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-slot=tree-view-row]]:outline-ws-dynamic-primary-strong-default"
+    class="outline-none [&:focus-visible>[data-tree-view-row]]:wds-focus-visible [&:focus-visible>[data-tree-view-row]]:-outline-offset-2 [&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default"
     data-slot="tree-view-item"
     data-value="README.md"
     role="treeitem"
@@ -207,6 +212,7 @@ exports[`TreeView > Rendering > matches the snapshot 1`] = `
     <div
       class="gap-ws-3 px-ws-5 h-ws-13 rounded-ws-control-lg typography-label-sm flex w-full cursor-pointer items-center text-left select-none hover:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-data-disabled:text-ws-static-strong active:not-data-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed data-disabled:text-ws-dynamic-secondary-disabled data-disabled:cursor-default text-ws-static-strong transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
       data-slot="tree-view-row"
+      data-tree-view-row=""
     >
       <span
         aria-hidden="true"

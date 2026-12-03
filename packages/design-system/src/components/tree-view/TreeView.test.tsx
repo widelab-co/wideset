@@ -267,6 +267,29 @@ describe('TreeView', () => {
       expect(item('src')).toHaveAttribute('aria-expanded', 'false');
     });
 
+    it('folds a branch whose row has its own data-slot and sits in a wrapper', async () => {
+      render(
+        <TreeView aria-label="Files">
+          <TreeView.Branch value="src">
+            <div>
+              <TreeView.Row data-slot="file-row">
+                <TreeView.Label>src</TreeView.Label>
+              </TreeView.Row>
+            </div>
+            <TreeView.Group>
+              <TreeView.Item value="src/app.tsx">
+                <TreeView.Label>app.tsx</TreeView.Label>
+              </TreeView.Item>
+            </TreeView.Group>
+          </TreeView.Branch>
+        </TreeView>,
+      );
+      await userEvent.click(screen.getByText('src'));
+      expect(item('src')).toHaveAttribute('aria-expanded', 'true');
+      await userEvent.click(screen.getByText('app.tsx'));
+      expect(item('app.tsx')).toHaveAttribute('aria-selected', 'true');
+    });
+
     it('does not fold a disabled branch', async () => {
       const onExpandedChange = vi.fn();
       render(<Files onExpandedChange={onExpandedChange} />);

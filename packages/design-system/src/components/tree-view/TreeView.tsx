@@ -71,11 +71,12 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       onValueChange?.(itemValue);
     };
 
-    /** A click on an item's row; the item is the row's parent. */
+    /** A click on an item's row activates the item that holds the row. */
     const handleClick = (event: React.MouseEvent<HTMLUListElement>) => {
       onClick?.(event);
-      const row = (event.target as HTMLElement).closest('[data-slot="tree-view-row"]');
-      if (!event.defaultPrevented && row?.parentElement) activate(row.parentElement);
+      const row = (event.target as HTMLElement).closest('[data-tree-view-row]');
+      const item = row?.closest<HTMLElement>('[role="treeitem"]');
+      if (!event.defaultPrevented && item) activate(item);
     };
 
     const focusElement = (item: HTMLElement | null | undefined) => item?.focus();
