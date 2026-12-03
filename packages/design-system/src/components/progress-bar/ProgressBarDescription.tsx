@@ -10,8 +10,7 @@ const ProgressBarDescription = React.forwardRef<HTMLSpanElement, ProgressBarDesc
     const { status, registerDescription } = useProgressBarContext();
     const generatedId = React.useId();
     const descriptionId = id ?? generatedId;
-    const state = status === 'neutral' ? 'default' : status;
-    const showIcon = state === 'success' || state === 'error' || state === 'warning';
+    const showIcon = status === 'success' || status === 'error';
     const hasText = hasContent(children);
 
     React.useLayoutEffect(
@@ -26,7 +25,7 @@ const ProgressBarDescription = React.forwardRef<HTMLSpanElement, ProgressBarDesc
         ref={ref}
         data-slot="progress-bar-description"
         {...props}
-        state={state}
+        state={status}
         showIcon={showIcon}
         id={descriptionId}
       >

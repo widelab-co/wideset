@@ -1,0 +1,310 @@
+import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Meter } from './Meter';
+import type { MeterProps } from './Meter.types';
+
+const LabelledMeter = ({
+  label = 'Storage',
+  description,
+  formatValue,
+  ...props
+}: MeterProps & {
+  label?: string;
+  description?: string;
+  formatValue?: (value: number, max: number) => string;
+}) => (
+  <Meter {...props}>
+    <Meter.Header>
+      <Meter.Label>{label}</Meter.Label>
+      <Meter.Value formatValue={formatValue} />
+    </Meter.Header>
+    <Meter.Track />
+    {description && <Meter.Description>{description}</Meter.Description>}
+  </Meter>
+);
+
+let warn: ReturnType<typeof vi.spyOn>;
+
+beforeEach(() => {
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  warn.mockRestore();
+});
+
+describe('Meter Snapshots', () => {
+  it('matches snapshot for the composed bar', () => {
+    const { container } = render(
+      <LabelledMeter value={64} description="64 of 100 GB used" status="warning" />,
+    );
+    expect(container.firstChild).toMatchSnapshot();
+  });
+
+  it.each(['neutral', 'success', 'warning', 'error'] as const)(
+    'matches snapshot for the %s circle',
+    (status) => {
+      const { container } = render(
+        <Meter type="circle" status={status} value={75} aria-label="API calls" />,
+      );
+      expect(container.firstChild).toMatchSnapshot();
+    },
+  );
+});
+
+describe('Semantics', () => {
+  it('is a meter, not a progressbar', () => {
+    render(<LabelledMeter value={40} />);
+    expect(screen.getByRole('meter', { name: 'Storage' })).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
+  it('exposes the value, min and max', () => {
+    render(<LabelledMeter value={24} max={40} label="Seats" />);
+    const meter = screen.getByRole('meter', { name: 'Seats' });
+    expect(meter).toHaveAttribute('aria-valuenow', '24');
+    expect(meter).toHaveAttribute('aria-valuemin', '0');
+    expect(meter).toHaveAttribute('aria-valuemax', '40');
+  });
+
+  it('sets no aria-valuetext within the range', () => {
+    render(<LabelledMeter value={40} />);
+    expect(screen.getByRole('meter')).not.toHaveAttribute('aria-valuetext');
+  });
+
+  it('keeps the meter semantics when a caller passes role or aria-valuenow', () => {
+    render(<Meter value={40} aria-label="Storage" role="progressbar" aria-valuenow={3} />);
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('does not invent a name', () => {
+    render(<Meter value={40} />);
+    expect(screen.getByRole('meter')).not.toHaveAttribute('aria-label');
+  });
+});
+
+describe('Accessible name warning', () => {
+  it('warns when the meter has no name', () => {
+    render(<Meter value={40} />);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
+  });
+
+  it.each([
+    ['a Label part', <LabelledMeter key="label" value={40} />],
+    ['aria-label', <Meter key="aria-label" value={40} aria-label="Storage" />],
+    ['aria-labelledby', <Meter key="labelledby" value={40} aria-labelledby="storage-heading" />],
+  ])('does not warn with %s', (_name, element) => {
+    render(element);
+    expect(warn).not.toHaveBeenCalled();
+  });
+});
+
+describe('Over the range', () => {
+  it('fills the bar to 100% at most', () => {
+    render(<LabelledMeter value={120} />);
+    const fill = screen.getByRole('meter').querySelector('[data-slot="meter-track"] > div');
+    expect(fill).toHaveStyle('transform: translateX(-0%)');
+  });
+
+  it('clamps aria-valuenow at max', () => {
+    render(<LabelledMeter value={120} />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '100');
+  });
+
+  it('shows the real percentage in Meter.Value', () => {
+    render(<LabelledMeter value={120} />);
+    expect(screen.getByText('120%')).toBeInTheDocument();
+  });
+
+  it('passes the real value to formatValue', () => {
+    const formatValue = vi.fn((value: number, max: number) => `${value} of ${max} GB`);
+    render(<LabelledMeter value={120} formatValue={formatValue} />);
+    expect(formatValue).toHaveBeenCalledWith(120, 100);
+    expect(screen.getByText('120 of 100 GB')).toBeInTheDocument();
+  });
+
+  it('announces the real percentage through aria-valuetext', () => {
+    render(<LabelledMeter value={120} />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuetext', '120%');
+  });
+
+  it('keeps a caller aria-valuetext', () => {
+    render(<LabelledMeter value={120} aria-valuetext="120 of 100 GB" />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuetext', '120 of 100 GB');
+  });
+
+  it('fills the ring to 100% at most', () => {
+    render(<Meter type="circle" value={300} aria-label="API calls" />);
+    const arc = screen.getByRole('meter').querySelector('[stroke-dasharray]');
+    expect(arc).toHaveAttribute('stroke-dashoffset', '0');
+  });
+});
+
+describe('Invalid numbers', () => {
+  it('clamps a negative value to 0', () => {
+    render(<LabelledMeter value={-10} />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
+    expect(screen.getByText('0%')).toBeInTheDocument();
+  });
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY])('renders 0 and warns for value %s', (value) => {
+    render(<LabelledMeter value={value} />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter `value` must be'));
+  });
+
+  it.each([0, -5, Number.NaN])('falls back to max 100 and warns for max %s', (max) => {
+    render(<LabelledMeter value={50} max={max} />);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuemax', '100');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter `max` must be'));
+  });
+});
+
+describe('Parts', () => {
+  it('renders only the track without children', () => {
+    render(<Meter value={40} aria-label="Storage" />);
+    const meter = screen.getByRole('meter');
+    expect(meter.children).toHaveLength(1);
+    expect(meter.firstElementChild).toHaveAttribute('data-slot', 'meter-track');
+  });
+
+  it('sets data-slot on every part', () => {
+    const { container } = render(<LabelledMeter value={40} description="40 of 100 GB used" />);
+    const slots = [...container.querySelectorAll('[data-slot^="meter"]')].map((el) =>
+      el.getAttribute('data-slot'),
+    );
+    expect(slots).toEqual([
+      'meter',
+      'meter-header',
+      'meter-label',
+      'meter-value',
+      'meter-track',
+      'meter-description',
+    ]);
+  });
+
+  it('throws when a part is used outside Meter', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() => render(<Meter.Value />)).toThrow('useMeterContext must be used within a <Meter>');
+  });
+});
+
+describe('Label and description ids', () => {
+  it('names the meter by the Label', () => {
+    render(<LabelledMeter value={40} label="Storage" />);
+    const label = screen.getByText('Storage');
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-labelledby', label.id);
+  });
+
+  it('describes the meter by the Description', () => {
+    render(<LabelledMeter value={40} description="40 of 100 GB used" />);
+    expect(screen.getByRole('meter')).toHaveAccessibleDescription('40 of 100 GB used');
+  });
+
+  it('keeps a caller aria-describedby next to the Description', () => {
+    render(
+      <>
+        <p id="plan-note">Included in your plan</p>
+        <LabelledMeter value={40} description="40 of 100 GB used" aria-describedby="plan-note" />
+      </>,
+    );
+    expect(screen.getByRole('meter')).toHaveAccessibleDescription(
+      'Included in your plan 40 of 100 GB used',
+    );
+  });
+
+  it('does not point aria-describedby at an icon-only Description', () => {
+    render(
+      <Meter value={92} status="warning" aria-label="API calls">
+        <Meter.Track />
+        <Meter.Description />
+      </Meter>,
+    );
+    expect(screen.getByRole('meter')).not.toHaveAttribute('aria-describedby');
+  });
+});
+
+describe('Status', () => {
+  it.each(['success', 'warning', 'error'] as const)(
+    'adds a decorative icon to the description for %s',
+    (status) => {
+      render(<LabelledMeter status={status} value={92} description="Status text" />);
+      const icon = screen.getByText('Status text').querySelector('svg');
+      expect(icon).toHaveAttribute('aria-hidden', 'true');
+    },
+  );
+
+  it('keeps the neutral description free of icons', () => {
+    render(<LabelledMeter value={40} description="40 of 100 GB used" />);
+    expect(screen.getByText('40 of 100 GB used').querySelector('svg')).not.toBeInTheDocument();
+  });
+
+  it('does not announce an error description as an alert, since a reading is not an event', () => {
+    render(<LabelledMeter status="error" value={120} description="Over your plan" />);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('keeps the ring for every status instead of an icon', () => {
+    render(<Meter type="circle" status="success" value={100} aria-label="Raised" />);
+    expect(screen.getByRole('meter').querySelector('[stroke-dasharray]')).toBeInTheDocument();
+  });
+});
+
+describe('Props', () => {
+  it('forwards the ref to the root', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<Meter ref={ref} value={40} aria-label="Storage" />);
+    expect(ref.current).toBe(screen.getByRole('meter'));
+  });
+
+  it('passes rest props to the root', () => {
+    render(
+      <Meter
+        value={40}
+        aria-label="Storage"
+        className="custom-class"
+        data-testid="storage-meter"
+        title="Storage used"
+      />,
+    );
+    const meter = screen.getByRole('meter');
+    expect(meter).toHaveClass('custom-class');
+    expect(meter).toHaveAttribute('data-testid', 'storage-meter');
+    expect(meter).toHaveAttribute('title', 'Storage used');
+  });
+
+  it('passes rest props to the parts', () => {
+    render(
+      <Meter value={40}>
+        <Meter.Header data-testid="header">
+          <Meter.Label className="label-class">Storage</Meter.Label>
+          <Meter.Value data-testid="value" />
+        </Meter.Header>
+        <Meter.Track data-testid="track" />
+        <Meter.Description className="description-class">40 of 100 GB used</Meter.Description>
+      </Meter>,
+    );
+    expect(screen.getByTestId('header')).toHaveAttribute('data-slot', 'meter-header');
+    expect(screen.getByText('Storage')).toHaveClass('label-class');
+    expect(screen.getByTestId('value')).toHaveTextContent('40%');
+    expect(screen.getByTestId('track')).toHaveAttribute('data-slot', 'meter-track');
+    expect(screen.getByText('40 of 100 GB used')).toHaveClass('description-class');
+  });
+
+  it('renders onto its child with asChild', () => {
+    render(
+      <Meter asChild value={40} aria-label="Storage">
+        <section data-testid="section">
+          <Meter.Track />
+        </section>
+      </Meter>,
+    );
+    const section = screen.getByTestId('section');
+    expect(section).toHaveAttribute('role', 'meter');
+    expect(section).toHaveAttribute('aria-valuenow', '40');
+    expect(section).toHaveAttribute('data-slot', 'meter');
+  });
+});

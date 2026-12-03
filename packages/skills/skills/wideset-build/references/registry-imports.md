@@ -92,6 +92,12 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ListItemLabel } from '@/components/ui/wideset/list-item/ListItemLabel';`
 - `import { ListItemPrefix } from '@/components/ui/wideset/list-item/ListItemPrefix';`
 - `import { ListItemSuffix } from '@/components/ui/wideset/list-item/ListItemSuffix';`
+- `import { Meter } from '@/components/ui/wideset/meter/Meter';`
+- `import { MeterDescription } from '@/components/ui/wideset/meter/MeterDescription';`
+- `import { MeterHeader } from '@/components/ui/wideset/meter/MeterHeader';`
+- `import { MeterLabel } from '@/components/ui/wideset/meter/MeterLabel';`
+- `import { MeterTrack } from '@/components/ui/wideset/meter/MeterTrack';`
+- `import { MeterValue } from '@/components/ui/wideset/meter/MeterValue';`
 - `import { Modal, ModalTrigger } from '@/components/ui/wideset/modal/Modal';`
 - `import { ModalBody } from '@/components/ui/wideset/modal/ModalBody';`
 - `import { ModalClose } from '@/components/ui/wideset/modal/ModalClose';`
@@ -272,6 +278,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { IllustrationName, IllustrationProps, IllustrationSize } from '@/components/ui/wideset/illustration/Illustration.types';`
 - `import type { InlineAlertActionProps, InlineAlertItem, InlineAlertMessageProps, InlineAlertOrientation, InlineAlertOutletHandle, InlineAlertOutletProps, InlineAlertProps, InlineAlertShowConfig, InlineAlertStatus, InlineAlertTitleProps, InlineAlertWithSubComponents } from '@/components/ui/wideset/inline-alert/InlineAlert.types';`
 - `import type { ListItemContentProps, ListItemDescriptionProps, ListItemLabelProps, ListItemPrefixProps, ListItemProps, ListItemSuffixProps, ListItemWithSubComponents } from '@/components/ui/wideset/list-item/ListItem.types';`
+- `import type { MeterDescriptionProps, MeterHeaderProps, MeterLabelProps, MeterProps, MeterStatus, MeterTrackProps, MeterType, MeterValueProps, MeterWithSubComponents } from '@/components/ui/wideset/meter/Meter.types';`
 - `import type { ModalBodyProps, ModalCloseProps, ModalContentProps, ModalDescriptionProps, ModalFooterProps, ModalHeaderProps, ModalOverlayProps, ModalProps, ModalTitleProps, ModalTriggerProps } from '@/components/ui/wideset/modal/Modal.types';`
 - `import type { MultiSelectContentProps, MultiSelectGroupProps, MultiSelectLabelProps, MultiSelectOptionProps, MultiSelectOptionType, MultiSelectProps, MultiSelectSeparatorProps, MultiSelectTriggerProps, MultiSelectValueProps } from '@/components/ui/wideset/multi-select/MultiSelect.types';`
 - `import type { NavigationBarActionsProps, NavigationBarEndProps, NavigationBarIconProps, NavigationBarItemProps, NavigationBarLabelProps, NavigationBarNavProps, NavigationBarProps, NavigationBarStartProps } from '@/components/ui/wideset/navigation-bar/NavigationBar.types';`
