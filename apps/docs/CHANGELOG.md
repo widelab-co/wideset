@@ -1,5 +1,26 @@
 # @wideset/docs
 
+## 0.0.2
+
+### Patch Changes
+
+- Updated dependencies [9f46ca1]
+- Updated dependencies [1bc7a15]
+- Updated dependencies [0d54bab]
+- Updated dependencies [550ea81]
+- Updated dependencies [b0c30b1]
+- Updated dependencies [d456a17]
+- Updated dependencies [373fdc4]
+- Updated dependencies [c661b10]
+- Updated dependencies [f9ce94c]
+- Updated dependencies [b0c6b8d]
+- Updated dependencies [bfc8710]
+- Updated dependencies [85599d0]
+- Updated dependencies [fc1ded2]
+- Updated dependencies [5244b33]
+- Updated dependencies [6e631a9]
+  - @wideset/react@1.2.0
+
 ## 0.0.1
 
 ### Patch Changes

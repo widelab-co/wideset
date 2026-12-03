@@ -48,6 +48,11 @@ Use Tabs when sections should replace one another without expanding inline.
     defaultMotion: {
       table: { category: 'Behavior', type: { summary: 'boolean' } },
     },
+    headingLevel: {
+      control: 'select',
+      options: [2, 3, 4, 5, 6],
+      table: { category: 'Behavior', defaultValue: { summary: '3' } },
+    },
     contained: {
       control: 'boolean',
       table: {

@@ -217,8 +217,7 @@ createRoot(document.getElementById('root')!).render(<div />);
   await run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app, {
     quiet: true,
   });
-  // No `shadcn init`: the docs tell consumers to copy this components.json instead, so this is the
-  // path under test. Keep it identical to the snippet in README.md / apps/docs/src/content/docs/cli.mdx.
+  // No `shadcn init`: a hand-written components.json is the path under test.
   writeFileSync(
     join(app, 'components.json'),
     JSON.stringify(
@@ -469,6 +468,41 @@ export default function Page() {
 `,
 };
 
+// create-next-app turns cacheComponents on, and a prerender then fails on any read of the clock
+// during render. These are the components that deal in time, under a provider as an app has it.
+const nextClockPage = ({ marker, imports }) => `'use client';
+
+${imports}
+
+export default function Page() {
+  return (
+    <ToastProvider>
+      <main>
+        <h1>${marker}</h1>
+        <DatePicker defaultSelected="2026-11-03" />
+        <DateRangePicker />
+        <TimePicker />
+      </main>
+    </ToastProvider>
+  );
+}
+`;
+
+const NEXT_CLOCK_PAGES = {
+  'app/clock/page.tsx': nextClockPage({
+    marker: 'Scaffolded clock page',
+    imports: `import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';
+import { DateRangePicker } from '@/components/ui/wideset/daterangepicker/DateRangePicker';
+import { TimePicker } from '@/components/ui/wideset/timepicker/Timepicker';
+import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
+  }),
+  'app/pkg-clock/page.tsx': nextClockPage({
+    marker: 'Package clock page',
+    imports:
+      "import { DatePicker, DateRangePicker, TimePicker, ToastProvider } from '@wideset/react';",
+  }),
+};
+
 async function runNext(work, registry) {
   const app = join(work, 'next-app');
   rmSync(app, { recursive: true, force: true });
@@ -549,7 +583,7 @@ async function runNext(work, registry) {
       2,
     ),
   );
-  write('next.config.mjs', 'export default {};\n');
+  write('next.config.mjs', 'export default { cacheComponents: true };\n');
   write('postcss.config.mjs', "export default { plugins: { '@tailwindcss/postcss': {} } };\n");
   write('app/globals.css', '@import "tailwindcss";\n');
   write(
@@ -605,7 +639,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     if (read(path).includes('use client')) throw new Error(`${path} must stay server-safe`);
   }
 
-  for (const [path, content] of Object.entries(NEXT_PAGES)) write(path, content);
+  for (const [path, content] of Object.entries({ ...NEXT_PAGES, ...NEXT_CLOCK_PAGES })) {
+    write(path, content);
+  }
   write('app/layout.tsx', `import '@/styles/wideset.css';\n${read('app/layout.tsx')}`);
 
   log('next build (type-check + prerender)');
@@ -615,6 +651,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ['index', 'Scaffolded server card'],
     ['pkg', 'Package server card'],
     ['dot', 'Dot form client card'],
+    ['clock', 'Scaffolded clock page'],
+    ['pkg-clock', 'Package clock page'],
   ];
   for (const [route, marker] of expectations) {
     const file = join(app, '.next', 'server', 'app', `${route}.html`);
@@ -633,7 +671,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     }
     log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
   }
-  log(`ok    Next.js App Router: ${all.length} items installed, 3 pages built`);
+  log(
+    `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,
+  );
 }
 
 async function main() {

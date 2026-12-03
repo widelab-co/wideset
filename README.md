@@ -15,7 +15,7 @@ An open source React design system with a matching Figma library, <br/> built fo
 
 [![Docs](https://img.shields.io/badge/Docs-wideset.co-6741d9?logo=readthedocs&logoColor=white)](https://wideset.co/docs)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://storybook.wideset.co)
-[![shadcn registry](https://img.shields.io/badge/shadcn-registry-000000?logo=shadcnui&logoColor=white)](https://wideset.co/docs/cli)
+[![shadcn registry](https://img.shields.io/badge/shadcn-registry-000000?logo=shadcnui&logoColor=white)](https://wideset.co/docs/installation)
 [![Agent skills](https://img.shields.io/badge/Agent-skills-d97757?logo=anthropic&logoColor=white)](https://wideset.co/docs/ai)
 
 **[Docs](https://wideset.co/docs)** · **[Storybook](https://storybook.wideset.co)** · **[npm](https://www.npmjs.com/package/@wideset/react)** · **[Contributing](CONTRIBUTING.md)** · **[Discussions](https://github.com/widelab-co/wideset/discussions)**
@@ -100,7 +100,7 @@ npx wideset add button
 
 `init` sets up `components.json`, the `@/*` alias and the stylesheet; in a shadcn project it only
 registers the `@wideset` namespace. The
-**[CLI guide](https://wideset.co/docs/cli)** also shows how to call the
+**[Installation guide](https://wideset.co/docs/installation)** also shows how to call the
 shadcn CLI yourself.
 
 ### Working with AI
