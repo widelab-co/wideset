@@ -66,7 +66,7 @@ src/styles/                    theme entry points, generated tokens and hand-mai
 src/styles/tokens/README.md    Figma export, token generation and manual shadow maintenance guide
 src/lib/utils.ts               cn() + tailwind-merge config for custom size tokens
 specs/                         agent-facing usage specs: components by group, foundations, tokens, patterns (specs/README.md)
-src/__tests__/                 active gates: named exports, built client boundary, examples
+src/__tests__/                 active gates: named exports, ref forwarding, built client boundary, examples
 src/blocks/<id>/               starting points: whole screens as consumer code, listed in src/blocks/index.ts (src/blocks/README.md)
 src/app/                       local Vite demo (pnpm --filter @wideset/react dev), not the library entry
 scripts/build-registry.mjs     shadcn registry build (registry.json lists the entry files)
@@ -115,6 +115,12 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
+  A component that renders an element is `forwardRef` even when it works without it: React 19
+  passes `ref` as a prop, React 18 (still in the peer range) drops it, and an `asChild` parent
+  (toolbar item, tooltip trigger) then cannot register or focus the element. When the component
+  needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
+  `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
+  fails for a public component that does not forward.
 - **Comments.** Avoid comments: names and structure should make the code clear. Write one only
   where the code cannot say why it is not obvious, never why it changed or where a value came from
   ("Figma: …", "was X, now Y"): that belongs in the commit message, changeset or PR.
@@ -251,7 +257,7 @@ design can bind it.
 
 ## Skills
 
-There are two sets. **Consumer skills** (`packages/skills`, published as `@wideset/skills`) teach
+There are two sets. **Consumer skills** (`packages/skills`, the package `@wideset/skills`, not on npm yet) teach
 agents to build apps _with_ Wideset. Guidance is written once in `packages/design-system/specs/`;
 `pnpm build:skills` copies the README, patterns and component group READMEs to
 `references/specs/`, and writes `references/good-practices/<id>.md` from each component spec: its
@@ -272,13 +278,14 @@ Copilot, Gemini CLI, Amp and Junie. Claude Code reads them through the `.claude/
 On Windows enable Developer Mode and `git config core.symlinks true` before cloning, or the symlink
 checks out as a plain text file.
 
-| Skill                          | Use it for                                                                             |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| `wideset-code-review`          | reviewing a PR, branch or working tree: safety, standards, intent                      |
-| `wideset-pr-review-resolve`    | evaluating PR feedback, fixing locally, drafting replies and publishing after approval |
-| `wideset-port-design-pr`       | porting a designer's PR from the fork widelab-co/wideset-design: split, apply, review  |
-| `wideset-component-convention` | reviewing a component against the conventions above; DS-readiness                      |
-| `wideset-storybook-docs`       | formatting rules for Storybook MDX pages (form only, not content)                      |
-| `wideset-component-docs`       | a component's docs page: examples, playground and its tuning                           |
-| `wideset-component-anatomy`    | a docs page's Anatomy section: composition, look, audit                                |
-| `wideset-visual-shots`         | before/after screenshots of stories or docs pages against a git ref, with a pixel diff |
+| Skill                          | Use it for                                                                              |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| `wideset-code-review`          | reviewing a PR, branch or working tree: safety, standards, intent                       |
+| `wideset-pr-review-resolve`    | evaluating PR feedback, fixing locally, drafting replies and publishing after approval  |
+| `wideset-port-design-pr`       | porting a designer's PR from the fork widelab-co/wideset-design: split, apply, review   |
+| `wideset-component-convention` | reviewing a component against the conventions above; DS-readiness                       |
+| `wideset-storybook-docs`       | formatting rules for Storybook MDX pages (form only, not content)                       |
+| `wideset-component-docs`       | a component's docs page: examples, playground and its tuning                            |
+| `wideset-component-anatomy`    | a docs page's Anatomy section: composition, look, audit                                 |
+| `wideset-docs-writing`         | the wording of docs site pages: what each page is for, altitude, not sounding generated |
+| `wideset-visual-shots`         | before/after screenshots of stories or docs pages against a git ref, with a pixel diff  |

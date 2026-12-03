@@ -88,6 +88,9 @@ Check each refactored component for:
 - [ ] `displayName` is set on every component file
 - [ ] Known props destructured, rest spread via `{...props}` to the base element
 - [ ] `ref` forwarded to the base element
+- [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the forwarded one via `useComposedRefs`, and the merged `ref` is written **after** `{...props}`: on React 19 a caller's `ref` arrives in `props` and would replace it
+- [ ] A test passes an outer `ref` and checks that it lands on the element; where jsdom can reproduce the behaviour built on the internal ref, the test also checks that it still works with the outer ref (e.g. focus returns to the trigger after clear)
+- [ ] A new public component that renders an element is not added to `NOT_YET_FORWARDING` in `src/__tests__/forward-ref.test.ts`; that list only shrinks
 - [ ] `className` merged via `cn()` from `src/lib/utils` (never string concat or template literal)
 - [ ] Uses composition (children/subcomponents), not configuration props (e.g. `<Button><Button.Icon /></Button>` over `<Button icon="check" />`)
 - [ ] Compound subcomponents attached as properties (e.g. `Button.Icon = ButtonIcon`)
