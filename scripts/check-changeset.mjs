@@ -101,14 +101,14 @@ if (changesets.length === 0) {
   ]);
 }
 
-// Package names from each changeset's front matter ('@wideset/react': patch).
+// Package names from each changeset's front matter, block ('@wideset/react': patch) or flow
+// ({"@wideset/react": "patch"}) style; comments dropped.
 const named = new Set();
 for (const file of changesets) {
   const text = execFileSync('git', ['show', `${head}:${file}`], { encoding: 'utf8' });
   const front = text.match(/^---\r?\n([\s\S]*?)\r?\n?---/);
-  const names = [...(front?.[1] ?? '').matchAll(/^\s*['"]?([^'":\s]+)['"]?\s*:/gm)].map(
-    (m) => m[1],
-  );
+  const yaml = (front?.[1] ?? '').replace(/#.*$/gm, '');
+  const names = [...yaml.matchAll(/(?:^|[{,\s])['"]?([^'"{}:,\s]+)['"]?\s*:/gm)].map((m) => m[1]);
   names.forEach((name) => named.add(name));
 }
 if (named.size === 0) process.exit(0);
@@ -128,5 +128,6 @@ fail([
   ]),
   '',
   `  Add a line such as  '${[...missing.keys()][0]}': patch  to a changeset in .changeset/.`,
-  '  Nothing to release on purpose: pnpm changeset --empty, with the reason in the body.',
+  '  An empty changeset does not cover it: one passes only when no changeset on the branch names',
+  '  a package.',
 ]);
