@@ -566,3 +566,17 @@ return (
     defaultItemsPerPage: 10,
   },
 };
+
+export const EmptyResults: Story = {
+  args: {
+    pagesCount: 0,
+    rowsPerPageOptions: [10, 25, 50],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Keep the rows-per-page selector available when there are no results.',
+      },
+    },
+  },
+};

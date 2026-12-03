@@ -22,7 +22,7 @@ storybook: components-pagination--default
 
 - Steps of a flow that must be done in order → `ProgressStepper`.
 - Switching between sections of a page → `Tabs`.
-- Fewer items than one page holds: render no pagination at all.
+- At most one page of results and no need for a rows-per-page selector.
 
 ## Anatomy
 
@@ -53,21 +53,23 @@ Compose only to reorder or restyle the pieces; pick `Numbers` or `Overflow`, nev
 
 ## Choosing props
 
-| Prop                 | Value               | Use for                                                                 |
-| -------------------- | ------------------- | ----------------------------------------------------------------------- |
-| `type`               | `numbers` (default) | Page buttons plus an ellipsis menu; jump to a nearby page in one click. |
-|                      | `overflow`          | Prev, page select, Next; constant width for long sets and narrow bars.  |
-| `maxVisiblePages`    | number (default 7)  | How many numbered buttons `numbers` shows before folding into ellipses. |
-| `rowsPerPageOptions` | `number[]`          | Shows the rows-per-page select. Default `false` hides it.               |
-| `pagesCount`         | 0 or number ≥ 1     | Total pages. Use 0 for empty results. Defaults to 1.                    |
+| Prop                 | Value                      | Use for                                                                 |
+| -------------------- | -------------------------- | ----------------------------------------------------------------------- |
+| `type`               | `numbers` (default)        | Page buttons plus an ellipsis menu; jump to a nearby page in one click. |
+|                      | `overflow`                 | Prev, page select, Next; constant width for long sets and narrow bars.  |
+| `maxVisiblePages`    | number (default 7)         | How many numbered buttons `numbers` shows before folding into ellipses. |
+| `rowsPerPageOptions` | `number[]`                 | Shows the rows-per-page select. Default `false` hides it.               |
+| `pagesCount`         | 0 or number ≥ 1            | Total pages. Use 0 for empty results. Defaults to 1.                    |
+| `getPageHref`        | `(page: number) => string` | Use native browser navigation when each page has its own URL.           |
 
-State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; rows per page:
-`itemsPerPage` + `onChangeItemsPerPage` or `defaultItemsPerPage` (default 10).
+For in-place pagination, use `activePage` + `onChangeActivePage` or `defaultActivePage`.
+For rows per page, use `itemsPerPage` + `onChangeItemsPerPage` or `defaultItemsPerPage` (default 10).
 
 ## States
 
 - First page disables Prev; last page disables Next.
 - When there are pages, out-of-range pages are clamped to `1…pagesCount`.
+- At zero pages, the page controls are hidden. The rows-per-page selector stays visible when configured.
 
 ## Content
 
@@ -80,15 +82,16 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 
 - The root is a `nav` landmark labelled by `navigationAriaLabel`; give it a specific label when
   a page has more than one ("Invoices pages").
-- The current page carries `aria-current="page"`; arrow buttons have their own names.
+- The current numbered page carries `aria-current="page"`. Previous and next controls have their own names.
+- With `getPageHref`, numbered pages and available previous and next controls render as links.
 
 ## Do / Don't
 
 - Do reset to page 1 in `onChangeItemsPerPage`; Pagination does not do it for you.
 - Do recompute `pagesCount` when the page size or the data changes.
+- Do pass `pagesCount={0}` when there are no results and users should still be able to change the page size.
 - Do use `getPageHref` when each page has its own URL. Derive `activePage` from that URL.
 - Don't put `Pagination.Numbers` and `Pagination.Overflow` in the same bar.
-- Don't render Pagination for a single page of results.
 
 ```tsx
 <Pagination pagesCount={12} activePage={pageFromUrl} getPageHref={(page) => `?page=${page}`} />
@@ -102,10 +105,9 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
   `options` on the part.
 - Pagination does not slice data; it only reports the page. Fetch or slice yourself.
 - Parts throw outside `<Pagination>`.
-- Pass `pagesCount={0}` for empty results. Page controls are hidden and the rows-per-page selector
-  stays available when configured.
-- With `getPageHref`, numbered pages and available arrows render as links. Page dropdowns navigate
-  to the same URLs. Use `onChangeActivePage` for in-place pagination without `getPageHref`.
+- `getPageHref` enables native browser navigation, including from the page dropdowns, and skips
+  `onChangeActivePage`. For client-side routing with button controls, omit `getPageHref` and
+  navigate from `onChangeActivePage`.
 
 ## API
 

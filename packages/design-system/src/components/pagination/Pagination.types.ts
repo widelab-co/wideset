@@ -13,9 +13,9 @@ export type PaginationProps = ComponentProps<'nav'> &
     defaultActivePage?: number;
     /** Total pages available. Pass 0 to hide the page controls when there are no results. */
     pagesCount?: number;
-    /** Returns a destination URL for each page. Page controls become links, and page selects navigate to the same URLs. */
+    /** Returns the URL for native browser navigation. Derive `activePage` from the current URL. */
     getPageHref?: (page: number) => string;
-    /** Called when a page is selected in button mode. */
+    /** Called when a page is selected without `getPageHref`. */
     onChangeActivePage?: (page: number) => void;
     /** Controlled rows-per-page value. */
     itemsPerPage?: number;

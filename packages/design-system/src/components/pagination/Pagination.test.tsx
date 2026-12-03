@@ -159,6 +159,22 @@ describe('Pagination', () => {
         expect(screen.queryAllByRole('button')).toHaveLength(0);
       },
     );
+
+    it('applies empty-state hiding when composed controls render nothing', () => {
+      render(
+        <Pagination pagesCount={0} rowsPerPageOptions={[10, 25]}>
+          <>
+            <Pagination.RowsPerPage options={[]} />
+            <Pagination.Numbers />
+            <Pagination.Overflow />
+          </>
+        </Pagination>,
+      );
+
+      const navigation = screen.getByRole('navigation', { hidden: true });
+      expect(navigation).toHaveClass('empty:hidden');
+      expect(navigation).toBeEmptyDOMElement();
+    });
   });
 
   describe('Keyboard', () => {

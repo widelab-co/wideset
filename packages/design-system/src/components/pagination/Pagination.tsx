@@ -137,6 +137,7 @@ const Pagination = ({
         className={cn(
           'flex items-center',
           rowsPerPageOptions ? 'justify-between' : 'justify-end',
+          pagesCount === 0 && 'empty:hidden',
           className,
         )}
         {...props}
