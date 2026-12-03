@@ -104,6 +104,8 @@ have children?). Named exports (`TreeViewBranch`, …) are the same parts for Se
 - A folder with no children yet is still a `TreeView.Branch` when the user can open it (an
   empty group); a `TreeView.Group` inside a `TreeView.Item` throws.
 - A leaf needs its `TreeView.Row` too: `TreeView.Label`, `.Icon` and `.Suffix` throw outside one.
+- The suffix becomes the item's description once the page hydrates; the server HTML carries the
+  name only.
 - A branch is never the selected `value`: clicking it only folds it. A tree where a folder is
   also a page is not supported yet.
 - `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected".

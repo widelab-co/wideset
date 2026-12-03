@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useTreeViewItemContext, useTreeViewRowContext } from './TreeView.context';
+import { useAssertInTreeViewRow, useTreeViewItemContext } from './TreeView.context';
 import type { TreeViewSuffixProps } from './TreeView.types';
 import { treeViewQuietPartClassName } from './TreeView.variants';
 
@@ -9,7 +9,7 @@ import { treeViewQuietPartClassName } from './TreeView.variants';
 const TreeViewSuffix = React.forwardRef<HTMLSpanElement, TreeViewSuffixProps>(
   ({ id, className, ...props }, ref) => {
     const { generatedSuffixId, setSuffixId } = useTreeViewItemContext();
-    useTreeViewRowContext('TreeView.Suffix');
+    useAssertInTreeViewRow('TreeView.Suffix');
     const suffixId = id ?? generatedSuffixId;
     useEffect(() => {
       setSuffixId(suffixId);

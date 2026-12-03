@@ -1,13 +1,13 @@
 import React from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useTreeViewItemContext, useTreeViewRowContext } from './TreeView.context';
+import { useAssertInTreeViewRow, useTreeViewItemContext } from './TreeView.context';
 import type { TreeViewLabelProps } from './TreeView.types';
 
 const TreeViewLabel = React.forwardRef<HTMLSpanElement, TreeViewLabelProps>(
   ({ id, className, children, ...props }, ref) => {
     const { generatedLabelId } = useTreeViewItemContext();
-    useTreeViewRowContext('TreeView.Label');
+    useAssertInTreeViewRow('TreeView.Label');
 
     return (
       <span
@@ -20,8 +20,8 @@ const TreeViewLabel = React.forwardRef<HTMLSpanElement, TreeViewLabelProps>(
         {id === undefined ? (
           children
         ) : (
-          // The item is named by the generated id, known before this label renders, so the
-          // server HTML names it correctly even when the caller takes the label's own id.
+          // The item points at the generated id, which exists before this label renders; a
+          // caller's id stays on the outer span.
           <span id={generatedLabelId}>{children}</span>
         )}
       </span>

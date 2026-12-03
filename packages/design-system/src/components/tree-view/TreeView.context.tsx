@@ -26,8 +26,8 @@ export const useTreeViewItemContext = () => {
 
 export const TreeViewRowContext = createContext(false);
 
-/** Throws outside a `TreeView.Row`, so a leaf written without its row fails on render. */
-export const useTreeViewRowContext = (part: string) => {
+/** Throws outside a `TreeView.Row`: a label, icon or suffix belongs in a row. */
+export const useAssertInTreeViewRow = (part: string) => {
   if (!useContext(TreeViewRowContext))
     throw new Error(`${part} must be used within a <TreeView.Row>`);
 };

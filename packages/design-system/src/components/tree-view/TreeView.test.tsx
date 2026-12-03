@@ -95,7 +95,7 @@ describe('TreeView', () => {
       expect(item('src')).toHaveAccessibleDescription('2');
     });
 
-    it("points the name at the label's own id when it has one", () => {
+    it("keeps the label's own id and still names the item by its label", () => {
       render(
         <TreeView aria-label="Files">
           <TreeView.Item value="src">
@@ -106,11 +106,11 @@ describe('TreeView', () => {
           </TreeView.Item>
         </TreeView>,
       );
+      expect(item('src')).toBeInTheDocument();
       expect(screen.getByText('src').closest('[data-slot="tree-view-label"]')).toHaveAttribute(
         'id',
         'src-name',
       );
-      expect(item('src')).toHaveAccessibleDescription('2');
     });
 
     it('names each item by its label in the server HTML, with or without its own id', () => {

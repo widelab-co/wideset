@@ -45,7 +45,7 @@ Use Sidebar for an app's navigation, and Accordion for a few titled sections of 
 \`\`\`
 <TreeView>                  — root, owns \`value\` (selected leaf) and \`expanded\` (open branches)
   <TreeView.Branch>         — an item that holds others, owns its \`value\`
-    <TreeView.Row>          — the branch's row, after a chevron
+    <TreeView.Row>          — the branch's row; it starts with a chevron
       <TreeView.Icon>       — optional leading icon; \`expandedIcon\` while the branch is open
       <TreeView.Label>      — the item's name
       <TreeView.Suffix>     — optional trailing count, letter or dot
@@ -53,6 +53,8 @@ Use Sidebar for an app's navigation, and Accordion for a few titled sections of 
     <TreeView.Group>        — the items one level in, shown while the branch is open
       <TreeView.Item>       — a leaf, owns its \`value\`
         <TreeView.Row>      — its row, as in a branch; the chevron's space stays empty
+        </TreeView.Row>
+      </TreeView.Item>
     </TreeView.Group>
   </TreeView.Branch>
 </TreeView>
