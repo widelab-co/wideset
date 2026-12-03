@@ -39,5 +39,7 @@
 - `type` defaults to `button`, so a form needs `type="submit"` set explicitly.
 - `Button.Icon` reads size from the parent and throws outside `Button`, `IconButton` or
   `SplitButton`; it does not work inside `LinkButton`.
+- `Button.Icon` refs and DOM props target its SVG. Type explicit icon event handlers using
+  `SVGSVGElement`.
 - With `asChild` the child must be exactly one element.
 - Animations follow `MotionProvider`; `defaultMotion={false}` turns them off for one button.

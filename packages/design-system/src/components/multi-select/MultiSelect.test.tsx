@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { MultiSelect } from './MultiSelect';
@@ -224,6 +225,43 @@ describe('MultiSelect', () => {
 
       expect(screen.queryByRole('button', { name: 'Clear selection' })).not.toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Select countries/ })).toHaveFocus();
+    });
+
+    it('forwards the ref to the trigger', () => {
+      const ref = createRef<HTMLButtonElement>();
+      render(<MultiSelect ref={ref} options={baseOptions} placeholder="Select countries" />);
+      expect(ref.current).toBe(screen.getByRole('button', { name: /Select countries/ }));
+    });
+
+    it('keeps returning focus to the trigger after clearing when a ref is passed', async () => {
+      const user = userEvent.setup();
+      const ref = createRef<HTMLButtonElement>();
+      render(
+        <MultiSelect
+          ref={ref}
+          options={baseOptions}
+          defaultValue={['poland']}
+          clearable
+          placeholder="Select countries"
+        />,
+      );
+      await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+      expect(screen.getByRole('button', { name: /Select countries/ })).toHaveFocus();
+    });
+
+    it('renders the clear button beside the trigger, not inside it', () => {
+      render(
+        <MultiSelect
+          options={baseOptions}
+          defaultValue={['poland']}
+          clearable
+          placeholder="Select countries"
+        />,
+      );
+      const trigger = screen.getByRole('button', { name: /Poland/ });
+      const clearButton = screen.getByRole('button', { name: 'Clear selection' });
+      expect(trigger).not.toContainElement(clearButton);
+      expect(clearButton.parentElement).toBe(trigger.parentElement);
     });
   });
 

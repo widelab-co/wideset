@@ -1,3 +1,4 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { RiCloseLine } from '@remixicon/react';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
@@ -17,9 +18,10 @@ import type {
 } from './Select.types';
 import {
   selectClearButtonIconVariants,
-  selectClearButtonVariants,
+  selectClearButtonSize,
+  selectTriggerClearButtonVariants,
+  selectTriggerClearPaddingVariants,
   selectValuePrefixVariants,
-  selectValueRightPaddingVariants,
 } from './Select.variants';
 import { SelectContent } from './SelectContent';
 import { SelectLabel } from './SelectLabel';
@@ -28,33 +30,51 @@ import { SelectSearch } from './SelectSearch';
 import { SelectSeparator } from './SelectSeparator';
 import { SelectTrigger } from './SelectTrigger';
 
-export const Select = ({
-  options,
-  placeholder,
-  className,
-  variant = 'primary',
-  size,
-  preset,
-  hideArrow,
-  clearable,
-  id,
-  name,
-  children,
-  onClear,
-  onValueChange,
-  value,
-  defaultValue,
-  open,
-  defaultOpen,
-  onOpenChange,
-  dir,
-  required,
-  disabled,
-  hasSearch = false,
-  clearSelectionAriaLabel = 'Clear selection',
-  defaultMotion,
-  ...triggerProps
-}: SelectProps) => {
+type SelectWithSubComponents = React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<SelectProps> & React.RefAttributes<HTMLButtonElement>
+> & {
+  Group: typeof SelectGroup;
+  Value: typeof SelectValue;
+  ItemText: typeof SelectItemText;
+  ItemIndicator: typeof SelectItemIndicator;
+  Content: typeof SelectContent;
+  Option: typeof SelectOption;
+  Label: typeof SelectLabel;
+  Search: typeof SelectSearch;
+  Separator: typeof SelectSeparator;
+  Trigger: typeof SelectTrigger;
+};
+
+export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function Select(
+  {
+    options,
+    placeholder,
+    className,
+    variant = 'primary',
+    size,
+    preset,
+    hideArrow,
+    clearable,
+    id,
+    name,
+    children,
+    onClear,
+    onValueChange,
+    value,
+    defaultValue,
+    open,
+    defaultOpen,
+    onOpenChange,
+    dir,
+    required,
+    disabled,
+    hasSearch = false,
+    clearSelectionAriaLabel = 'Clear selection',
+    defaultMotion,
+    ...triggerProps
+  },
+  forwardedRef,
+) {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string>(defaultValue ?? '');
@@ -91,6 +111,7 @@ export const Select = ({
   };
 
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const composedTriggerRef = useComposedRefs(forwardedRef, triggerRef);
 
   const handleClear = () => {
     handleValueChange('');
@@ -161,7 +182,6 @@ export const Select = ({
 
   const trigger = (
     <SelectTrigger
-      ref={triggerRef}
       className={className}
       variant={variant}
       size={size}
@@ -171,6 +191,7 @@ export const Select = ({
       id={id}
       name={name}
       {...triggerProps}
+      ref={composedTriggerRef}
     >
       {/* The value row takes the space the arrow leaves and cuts a long label with an ellipsis:
           a field never wraps to a second line. */}
@@ -184,7 +205,7 @@ export const Select = ({
           <span
             className={cn(
               'min-w-0 flex-1 truncate',
-              hasClearButton && selectValueRightPaddingVariants({ size }),
+              hasClearButton && selectTriggerClearPaddingVariants({ size, hideArrow }),
             )}
           >
             {selectedOption?.label}
@@ -194,7 +215,7 @@ export const Select = ({
             placeholder={placeholder}
             className={cn(
               'min-w-0 flex-1 truncate',
-              hasClearButton && selectValueRightPaddingVariants({ size }),
+              hasClearButton && selectTriggerClearPaddingVariants({ size, hideArrow }),
             )}
           />
         )}
@@ -246,7 +267,8 @@ export const Select = ({
                   icon={RiCloseLine}
                   preset="ghost"
                   variant="secondary"
-                  className={selectClearButtonVariants({ size, hideArrow })}
+                  size={selectClearButtonSize[size ?? 'md']}
+                  className={selectTriggerClearButtonVariants({ size, hideArrow })}
                   iconClassName={selectClearButtonIconVariants({ size })}
                 />
               )}
@@ -283,7 +305,7 @@ export const Select = ({
       )}
     </SelectContext.Provider>
   );
-};
+}) as SelectWithSubComponents;
 
 Select.displayName = 'Select';
 

@@ -1,6 +1,7 @@
 import { RiCalendarLine, RiFolderLine } from '@remixicon/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from '../avatar/Avatar';
@@ -656,6 +657,22 @@ describe('Select', () => {
     });
   });
 
+  describe('Ref', () => {
+    it('forwards the ref to the trigger', () => {
+      const ref = createRef<HTMLButtonElement>();
+      render(<Select ref={ref} options={baseOptions} placeholder="Select country" />);
+      expect(ref.current).toBe(screen.getByRole('combobox'));
+    });
+
+    it('keeps returning focus to the trigger after clearing when a ref is passed', async () => {
+      const user = userEvent.setup();
+      const ref = createRef<HTMLButtonElement>();
+      render(<Select ref={ref} options={baseOptions} defaultValue="poland" clearable />);
+      await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+      expect(screen.getByRole('combobox')).toHaveFocus();
+    });
+  });
+
   describe('Hide arrow', () => {
     it('shows arrow by default', () => {
       render(<Select options={baseOptions} placeholder="Select country" />);
@@ -669,6 +686,23 @@ describe('Select', () => {
       const trigger = screen.getByRole('combobox');
       const arrowIcon = trigger.querySelector('svg');
       expect(arrowIcon).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Arrow and clear button placement', () => {
+    it('renders the clear button beside the combobox, not inside it', () => {
+      render(<Select options={baseOptions} defaultValue="poland" clearable />);
+      const combobox = screen.getByRole('combobox');
+      const clearButton = screen.getByRole('button', { name: 'Clear selection' });
+      expect(combobox).not.toContainElement(clearButton);
+      expect(clearButton.parentElement).toBe(combobox.parentElement);
+    });
+
+    it('lets a className padding replace the trigger padding', () => {
+      render(<Select options={baseOptions} className="px-ws-3" placeholder="Select country" />);
+      const combobox = screen.getByRole('combobox');
+      expect(combobox).toHaveClass('px-ws-3');
+      expect(combobox).not.toHaveClass('px-ws-9');
     });
   });
 
