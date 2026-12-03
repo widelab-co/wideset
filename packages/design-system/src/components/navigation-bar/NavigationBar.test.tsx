@@ -10,7 +10,6 @@ type ItemProps = Omit<React.ComponentProps<typeof NavigationBar.Item>, 'asChild'
   label: string;
 };
 
-/** A page link composed the way a consumer writes it. */
 const Item = ({ label, ...props }: ItemProps) => (
   <NavigationBar.Item {...props}>
     <NavigationBar.Icon icon={RiHome5Line} />
@@ -106,7 +105,6 @@ describe('NavigationBar', () => {
     it('keeps a disabled asChild router link from navigating', () => {
       const navigate = vi.fn();
       const onLinkClick = vi.fn();
-      // Mimics a router Link that navigates on click without checking defaultPrevented.
       const RouterLink = ({
         to,
         onClick,
@@ -146,7 +144,6 @@ describe('NavigationBar', () => {
     });
 
     it('renders as its child with asChild, which holds the parts', () => {
-      // Mimics a router Link: forwards className and props onto the anchor.
       const RouterLink = ({
         to,
         children,

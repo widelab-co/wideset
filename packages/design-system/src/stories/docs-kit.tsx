@@ -1,10 +1,3 @@
-/**
- * Shared building blocks for Storybook MDX docs pages.
- * Rules for using them: .agents/skills/wideset-storybook-docs/SKILL.md
- * Docs-only: not exported from the package.
- * Colours and radius come from Wideset tokens through Tailwind utilities, never hex or rgba.
- * Boxes use a full, even border; never a one-sided accent border.
- */
 import { AnchorMdx } from '@storybook/addon-docs/blocks';
 import type { ReactNode } from 'react';
 
@@ -85,8 +78,6 @@ export const Card = ({
   </div>
 );
 
-/** Numbered step for procedures; `tagline` is an optional one-line summary under the title. */
-/** `Configure the registry` → `configure-the-registry`: the anchor "On this page" links to. */
 const slug = (text: string) =>
   text
     .toLowerCase()

@@ -18,11 +18,6 @@ export type TextInputInfoProps = React.HTMLAttributes<HTMLDivElement> &
     content?: 'text' | 'icon' | 'iconButton';
   };
 
-/**
- * Matched on `displayName` rather than on the component identity: `TextInput.types`
- * already imports Prefix/Suffix, so importing the subcomponents here would close an
- * import cycle back into this file.
- */
 const CONTENT_BY_DISPLAY_NAME: Record<string, 'text' | 'icon' | 'iconButton'> = {
   'TextInput.IconButton': 'iconButton',
   'TextInput.ClearButton': 'iconButton',
@@ -43,8 +38,6 @@ const inferContent = (children: React.ReactNode): 'text' | 'icon' | 'iconButton'
     return 'icon';
   });
 
-  // An icon button dominates: it brings its own padding, so the affix tightens
-  // around it even when it sits next to other content.
   if (kinds.includes('iconButton')) return 'iconButton';
   return kinds.every((k) => k === 'text') ? 'text' : 'icon';
 };

@@ -11,7 +11,6 @@ const AvatarIcon = ({ size, shape, icon, className, status }: IconProps) => {
   return (
     <div
       data-slot="avatar-icon"
-      // Decorative: the name comes from `aria-label` on the Avatar root.
       aria-hidden="true"
       className={cn(
         'flex items-center justify-center',

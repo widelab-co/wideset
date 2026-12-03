@@ -114,7 +114,6 @@ describe('LinkButton', () => {
   });
 });
 
-// Snapshot Tests
 describe('LinkButton Snapshots', () => {
   const variants: Array<'primary' | 'secondary' | 'danger' | 'success' | 'inverse'> = [
     'primary',

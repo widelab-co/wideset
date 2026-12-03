@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 
 const root = path.resolve(__dirname, '../..');
 
-// The bands are whatever utilities/z-index.css defines (`--ws-z-index-{name}` → `z-ws-{name}`).
 const bands = new Set(
   Array.from(
     fs
@@ -14,7 +13,6 @@ const bands = new Set(
   ),
 );
 
-// Shipped source only: tests, stories and snapshots may quote the classes this test forbids.
 const sourceFiles = (dir: string): string[] =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
@@ -22,8 +20,7 @@ const sourceFiles = (dir: string): string[] =>
     return /\.tsx?$/.test(entry.name) && !/\.(test|stories)\.tsx?$/.test(entry.name) ? [full] : [];
   });
 
-// Read once for all three scans: reading src/ per test went over vitest's 5s default when the
-// pre-push hook runs every package's tests at once.
+// Keep: per-test reads of src/ exceed vitest's 5s timeout under the pre-push hook.
 const sources = sourceFiles(path.resolve(root, 'src')).map((file) => ({
   file: path.relative(root, file).replace(/\\/g, '/'),
   lines: fs.readFileSync(file, 'utf-8').split(/\r?\n/),
@@ -40,11 +37,6 @@ const matches = (pattern: RegExp) =>
     ),
   );
 
-/**
- * Overlay order only holds if every component sits on a named band. A class that falls outside
- * the scale compiles silently: Tailwind's `z-50` is a plain 50 below every band, and a removed
- * `z-ws-5` compiles to nothing at all. See src/stories/foundations/ZIndex.stories.tsx.
- */
 describe('Z-index bands', () => {
   it('reads the bands from z-index.css', () => {
     expect(bands.size).toBeGreaterThan(0);

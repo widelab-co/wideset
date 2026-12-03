@@ -21,10 +21,7 @@ export const dividerLineVariants = cva('min-w-ws-14 flex-1 shrink-0 border-solid
   },
 });
 
-/* Dashed lines render as an SVG stroke, not border-dashed: the CSS dash pitch
-   is UA-defined, while Figma specifies exactly 4/4. The stroke binds to the
-   same --border-color-static-* vars the solid border uses — stroke-* utilities
-   would miss them (semantic colors live outside the Tailwind color theme). */
+// Keep: border-dashed has a browser-defined dash pitch, so the dashes are an SVG stroke.
 export const dividerDashedLineVariants = cva('min-w-ws-14 flex-1 shrink-0', {
   variants: {
     emphasis: {

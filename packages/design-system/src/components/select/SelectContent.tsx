@@ -36,9 +36,6 @@ export const SelectContent = React.forwardRef<
           defaultMotion={motion}
           collisionPadding={10}
           className={cn(
-            // Figma's Dropdown Menu container: Gap/3 (4px) inset, Gap/0 between rows.
-            // Width floor: never narrower than the trigger nor the Size/28 menu
-            // minimum (min-width beats DropdownMenu.Content's max-w cap).
             'p-ws-3 ws-scrollbar flex max-h-[min(18rem,var(--radix-dropdown-menu-content-available-height))] min-w-[max(var(--radix-dropdown-menu-trigger-width),var(--spacing-ws-28))] flex-col overflow-auto',
             className,
           )}
@@ -49,9 +46,6 @@ export const SelectContent = React.forwardRef<
       );
     }
 
-    // Portals to document.body by default; z-index comes from selectContentVariants (z-ws-popout),
-    // so the list clears Modal (z-ws-modal) and Sidepanel (z-ws-drawer) with no setup. Do not
-    // point portalContainer at a modal: inside it the list is clipped by the modal's overflow.
     return (
       <SelectPrimitive.Portal container={portalContainer}>
         <SelectPrimitive.Content

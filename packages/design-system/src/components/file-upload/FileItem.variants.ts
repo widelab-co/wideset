@@ -35,8 +35,6 @@ export const fileItemVariants = cva('gap-ws-7 flex flex-col', {
   ],
 });
 
-/* The row gap is state-dependent in Figma: `Gap/9` (16px) while uploading,
-   `Gap/7` (12px) once the upload has settled into success or error. */
 export const fileItemContentVariants = cva('flex items-center', {
   variants: {
     state: {

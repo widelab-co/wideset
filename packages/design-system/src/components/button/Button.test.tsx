@@ -306,7 +306,6 @@ describe('Button with Button.TruncatedText', () => {
   });
 });
 
-// Snapshot Tests
 describe('Button Snapshots', () => {
   const presets: Array<'filled' | 'border' | 'ghost'> = ['filled', 'border', 'ghost'];
   const sizes: Array<'xs' | 'sm' | 'md' | 'lg'> = ['xs', 'sm', 'md', 'lg'];

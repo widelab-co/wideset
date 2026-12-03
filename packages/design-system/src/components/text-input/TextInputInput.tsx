@@ -25,12 +25,9 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
         ref={composedRef}
         data-slot="text-input-input"
         type="text"
-        // Before the spreads, so an explicit `aria-invalid` (even `false`) wins.
         aria-invalid={variant === 'danger' || undefined}
         data-disabled={disabled}
         disabled={disabled}
-        // Root wiring first, then the root's input props, then this part's own:
-        // an explicit `value`/`onChange` here still wins (a display-only trigger, say).
         value={currentValue}
         onChange={handleChange}
         {...inputProps}

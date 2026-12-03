@@ -63,7 +63,6 @@ const findCell = (table: HTMLTableElement, id: string | null) =>
 export const useSpreadsheetCell = () => {
   const { store } = useSpreadsheetContext();
   const id = useId();
-  // 0: another cell is active, 1: this cell is the tab stop, 2: … and it is selected.
   const state = useSyncExternalStore(
     store.subscribe,
     () => {
@@ -95,7 +94,6 @@ export const useSpreadsheetLayout = (
     const table = tableRef.current;
     if (!scroller || !table) return;
 
-    // Where the active cell sits, so that the cell taking its place can be found once it is gone.
     let place: { row: number; column: number } | null = null;
     const remember = () => {
       const cell = findCell(table, store.get().id);
@@ -118,19 +116,12 @@ export const useSpreadsheetLayout = (
       if (!findCell(table, active.id)) {
         const next = successor();
         const { activeElement, body } = table.ownerDocument;
-        // The removed cell (or a control in it) had focus, which the browser dropped on the body.
         const lostFocus = focusWithin.current && (!activeElement || activeElement === body);
         store.set(next?.getAttribute(CELL_ATTRIBUTE) ?? null, active.selected);
         if (lostFocus) next?.focus();
       }
 
-      // Where each pinned column starts. Every cell over the leading columns says how far apart
-      // the column edges it spans are; edges follow from the first one (0) until every pinned
-      // column's start is known, rows read only as far as needed. An edge no cell pins down is
-      // spread evenly between the known ones around it.
       const edges: (number | undefined)[] = [0];
-      // One measured cell per distinct span: rows repeat the same few, so a long grid costs a
-      // walk over its leading cells, not a measurement or a propagation per row.
       const spans = new Map<string, { start: number; end: number; width: number }>();
       const measured: HTMLTableCellElement[] = [];
       const known = () => {
@@ -190,7 +181,6 @@ export const useSpreadsheetLayout = (
           column += cell.colSpan;
         }
       }
-      // A pinned column can change width without the table changing size (a class on its header).
       measured.forEach((cell) => resizeObserver.observe(cell));
 
       scroller.style.scrollPaddingTop = `${table.tHead?.offsetHeight ?? 0}px`;
@@ -202,7 +192,6 @@ export const useSpreadsheetLayout = (
     resizeObserver.observe(table);
     sync();
     const unsubscribe = store.subscribe(remember);
-    // Rows and cells added or removed; what changes inside a cell does not move the grid.
     const mutationObserver = new MutationObserver((records) => {
       if (
         records.some(
@@ -231,9 +220,6 @@ export const useSpreadsheetControls = (tableRef: RefObject<HTMLTableElement | nu
     const table = tableRef.current;
     if (!table) return;
 
-    // New rows and content, and a control that becomes a tab stop again (a re-render setting
-    // its tabIndex, a link gaining an href). Only control attributes are observed, so a class,
-    // style or aria-* write (aria-selected on every arrow key) does not run the reconcile.
     const observer = new MutationObserver((records) => {
       reconcileMutations(records);
       records.forEach(({ addedNodes }) =>
@@ -241,8 +227,6 @@ export const useSpreadsheetControls = (tableRef: RefObject<HTMLTableElement | nu
           if (node instanceof Element) observeSvgLinks(node);
         }),
       );
-      // Only authored mutations reach the reconcile: drop the records of the grid's own -1.
-      // Even an authored -1 replacing that identical -1 must update the remembered attribute.
       observer.takeRecords();
     });
     const observeSvgLinks = (root: Element) =>
@@ -271,8 +255,6 @@ export const useSpreadsheetKeyboard = (
   scrollerRef: RefObject<HTMLDivElement | null>,
   store: ActiveCellStore,
 ) => {
-  // Whether focus is in the grid (portals included), for the layout to hand focus on when the
-  // focused cell is removed.
   const focusWithin = useRef(false);
   const blurTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const tabTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -291,12 +273,9 @@ export const useSpreadsheetKeyboard = (
     const target = event.target as Node;
     clearTimeout(blurTimer.current);
     if (event.relatedTarget) {
-      // Focus moves on; if it stays in the grid, onFocus sets the flag again.
       focusWithin.current = false;
       return;
     }
-    // Focus that goes with its element (the row was removed) is still the grid's to hand on;
-    // focus lost to nothing (a click on the page, another window) leaves the element in place.
     blurTimer.current = setTimeout(() => {
       if (target.isConnected) focusWithin.current = false;
     });
@@ -306,7 +285,6 @@ export const useSpreadsheetKeyboard = (
     focusWithin.current = true;
     const table = event.currentTarget;
     const target = event.target as HTMLElement;
-    // Focus from a portal (an open menu) reaches the table through React; it is not in a cell.
     const cell = table.contains(target) ? target.closest<HTMLElement>(CELL_SELECTOR) : null;
     if (cell) store.set(cell.getAttribute(CELL_ATTRIBUTE), true);
   };
@@ -319,9 +297,7 @@ export const useSpreadsheetKeyboard = (
     if (!cell) return;
 
     if (event.key === 'Tab') {
-      // From the cell the browser's Tab leaves the grid: nothing else in it is a tab stop.
       if (target === cell) return;
-      // Try the rest of the cell's controls, skipping any that do not take focus.
       for (const control of controlsAfter(cell, target, event.shiftKey)) {
         control.focus();
         if (table.ownerDocument.activeElement === control) {
@@ -329,9 +305,6 @@ export const useSpreadsheetKeyboard = (
           return;
         }
       }
-      // Past the first control Shift+Tab would stop on the cell, which comes before its
-      // controls: the cell leaves the tab order until the browser has moved focus out of the grid.
-      // So does the scroll container, which Chrome makes a tab stop once nothing in it is one.
       const scroller = scrollerRef.current;
       if (event.shiftKey && scroller) {
         clearTimeout(tabTimer.current);
@@ -351,7 +324,6 @@ export const useSpreadsheetKeyboard = (
     }
 
     if (target !== cell) {
-      // Focus is on a control inside the cell.
       if (event.key === 'Escape' || event.key === 'F2') {
         event.preventDefault();
         cell.focus();
@@ -362,12 +334,11 @@ export const useSpreadsheetKeyboard = (
       if (focusFirstControl(cell)) event.preventDefault();
       return;
     } else if (event.key === ' ') {
-      // Space would scroll the grid.
       event.preventDefault();
       return;
     }
 
-    // Alt with an arrow is the browser's history shortcut on some systems.
+    // Keep: Alt with an arrow is the browser's history shortcut on some systems.
     if (event.altKey) return;
     const next = cellFor(table, cell, event, rowsPerPage(scrollerRef.current, table, cell));
     if (!next) return;
