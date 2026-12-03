@@ -15,7 +15,7 @@ export const modalContainerVariants = cva(
     // Figma draws every generic Modal frame at 600px wide.
     'max-w-[600px]',
     VIEWPORT_INSET,
-    'bg-ws-static-overlay border-ws-dynamic-secondary-default shadow-ws-high',
+    'bg-ws-static-overlay text-ws-static-base border-ws-dynamic-secondary-default shadow-ws-high',
     'outline-hidden',
   ),
 );

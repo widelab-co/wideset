@@ -27,7 +27,7 @@ exports[`Sidepanel Snapshots > matches snapshot for default sidepanel 1`] = `
   <div
     aria-describedby="radix-:id-2:"
     aria-labelledby="radix-:id-3:"
-    class="bg-ws-static-container rounded-ws-container-lg z-ws-drawer fixed flex max-h-[calc(100vh-2*var(--ws-size-5))] w-full flex-col overflow-hidden outline-hidden inset-y-ws-5 right-ws-5 max-w-[44rem] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-slow) data-[state=closed]:duration-(--ws-motion-duration-medium) data-[state=open]:slide-in-from-right-ws-8 data-[state=closed]:slide-out-to-right-ws-8"
+    class="bg-ws-static-container text-ws-static-base rounded-ws-container-lg z-ws-drawer fixed flex max-h-[calc(100vh-2*var(--ws-size-5))] w-full flex-col overflow-hidden outline-hidden inset-y-ws-5 right-ws-5 max-w-[44rem] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-slow) data-[state=closed]:duration-(--ws-motion-duration-medium) data-[state=open]:slide-in-from-right-ws-8 data-[state=closed]:slide-out-to-right-ws-8"
     data-slot="sidepanel-panel"
     data-state="open"
     id="radix-:id-1:"
@@ -146,7 +146,7 @@ exports[`Sidepanel Snapshots > matches snapshot for left sidepanel 1`] = `
   <div
     aria-describedby="radix-:id-2:"
     aria-labelledby="radix-:id-3:"
-    class="bg-ws-static-container rounded-ws-container-lg z-ws-drawer fixed flex max-h-[calc(100vh-2*var(--ws-size-5))] w-full flex-col overflow-hidden outline-hidden inset-y-ws-5 left-ws-5 max-w-[35rem] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-slow) data-[state=closed]:duration-(--ws-motion-duration-medium) data-[state=closed]:[--tw-exit-translate-x:calc(var(--ws-size-8)*-1)] data-[state=open]:[--tw-enter-translate-x:calc(var(--ws-size-8)*-1)]"
+    class="bg-ws-static-container text-ws-static-base rounded-ws-container-lg z-ws-drawer fixed flex max-h-[calc(100vh-2*var(--ws-size-5))] w-full flex-col overflow-hidden outline-hidden inset-y-ws-5 left-ws-5 max-w-[35rem] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 ease-(--ws-motion-ease-smooth-out) data-[state=open]:duration-(--ws-motion-duration-slow) data-[state=closed]:duration-(--ws-motion-duration-medium) data-[state=closed]:[--tw-exit-translate-x:calc(var(--ws-size-8)*-1)] data-[state=open]:[--tw-enter-translate-x:calc(var(--ws-size-8)*-1)]"
     data-slot="sidepanel-panel"
     data-state="open"
     id="radix-:id-1:"

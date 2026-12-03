@@ -128,7 +128,7 @@
           "target": "styles/wideset.css"
         }
       ],
-      "docs": "Import it once in your app. Vite: `import '@/styles/wideset.css'` in main.tsx. Tailwind entry file: `@import './wideset.css';` next to your other imports."
+      "docs": "Import it once at your app's entry point (main.tsx, or app/layout.tsx in Next.js): `import '@/styles/wideset.css'`. Or in a Tailwind entry file: `@import './wideset.css';` next to your other imports."
     },
     {
       "name": "skills",
@@ -173,7 +173,7 @@
           "target": "styles/wideset-preflight.css"
         }
       ],
-      "docs": "Import it before wideset.css. Vite: `import '@/styles/wideset-preflight.css'` in main.tsx."
+      "docs": "Import it before wideset.css at your app's entry point (main.tsx, or app/layout.tsx in Next.js): `import '@/styles/wideset-preflight.css'`."
     },
     {
       "name": "font",
@@ -188,7 +188,7 @@
           "target": "styles/wideset-font.css"
         }
       ],
-      "docs": "Import it once, after your other stylesheets. Vite: `import '@/styles/wideset-font.css'` in main.tsx."
+      "docs": "Import it once, after your other stylesheets, at your app's entry point (main.tsx, or app/layout.tsx in Next.js): `import '@/styles/wideset-font.css'`."
     },
     {
       "name": "theme",
@@ -357,6 +357,19 @@
           "path": "src/components/combo-box/ComboBox.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/combo-box/ComboBox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "count",
+      "type": "registry:ui",
+      "title": "Count",
+      "description": "Count shows how many items sit behind a label: a tab, a list group, a filter.",
+      "files": [
+        {
+          "path": "src/components/count/Count.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/count/Count.tsx"
         }
       ]
     },

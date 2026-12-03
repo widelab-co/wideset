@@ -97,9 +97,11 @@ beyond a one-line fix), `RELEASING.md` (changesets). On top of them, the Wideset
    So is a new test that only asserts a class or attribute the snapshot already pins (the required rest-props and
    `data-slot` checks are not that; existing tests are not removed for it).
 6. **Works where consumers run it.** Wideset supports React 18 and 19 (`peerDependencies`) and apps that render on the
-   server. So: no React-19-only APIs (`use`, `ref` as a plain prop), `document`/`window` only behind a guard or inside
+   server. So: no React-19-only APIs (`use`, `ref` as a plain prop: a component that only works inside `asChild` because React 19
+   passes `ref` through `...props` is that case), `document`/`window` only behind a guard or inside
    an effect, timers and listeners cleaned up on unmount. Tests run in jsdom on one React version and stay green when
-   this breaks, which is why it is a review question, not a CI question.
+   this breaks, which is why it is a review question, not a CI question. Also check that a component's own ref is
+   merged with the forwarded one (`useComposedRefs`, written after `{...props}`), so a caller's ref does not replace it.
 
 Avoid comments. A comment the code does not need (it restates the code, or names and structure could say it) is a
 finding, and so is one that justifies the change instead of explaining the code ("Figma: …", "now uses X"): the

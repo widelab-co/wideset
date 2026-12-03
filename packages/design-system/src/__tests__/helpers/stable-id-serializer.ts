@@ -61,7 +61,7 @@ export function normalizeSnapshotIds<T extends Element | DocumentFragment>(node:
   return clone;
 }
 
-export const stableIdSerializer = {
+export const stableIdSerializer: SnapshotSerializer = {
   test(value) {
     return (
       (value instanceof Element || value instanceof DocumentFragment) &&
@@ -74,4 +74,4 @@ export const stableIdSerializer = {
     // The clone no longer matches test(), so printer uses the normal DOM serializer.
     return printer(normalizeSnapshotIds(value), config, indentation, depth, refs);
   },
-} satisfies SnapshotSerializer;
+};
