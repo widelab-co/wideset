@@ -262,19 +262,6 @@ describe('TreeView', () => {
       expect(tree).toHaveAttribute('aria-describedby', 'hint');
     });
 
-    it('passes rest props to an item', () => {
-      render(
-        <TreeView aria-label="Files">
-          <TreeView.Item value="a" className="custom" data-testid="a">
-            <TreeView.Row>
-              <TreeView.Label>a</TreeView.Label>
-            </TreeView.Row>
-          </TreeView.Item>
-        </TreeView>,
-      );
-      expect(screen.getByTestId('a')).toHaveClass('custom');
-    });
-
     it('passes className, data-* and aria-* to every part', () => {
       const rest = (part: string) => ({
         className: `custom-${part}`,
