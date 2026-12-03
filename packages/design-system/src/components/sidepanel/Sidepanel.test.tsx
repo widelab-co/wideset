@@ -144,7 +144,7 @@ describe('Sidepanel', () => {
 
     it('layers a sidepanel surface and scrim above the modal that opens it', async () => {
       const user = userEvent.setup();
-      const layer = 'z-[calc(var(--ws-z-index-modal)+1)]';
+      const layer = 'z-ws-modal';
 
       render(
         <Modal defaultOpen>
