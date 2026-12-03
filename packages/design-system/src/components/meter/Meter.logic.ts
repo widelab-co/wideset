@@ -23,8 +23,9 @@ const hasText = (element: Element | null | undefined) => Boolean(element?.textCo
 
 export const hasAccessibleName = (meter: HTMLElement) =>
   Boolean(meter.getAttribute('aria-label')?.trim()) ||
-  Boolean(meter.getAttribute('aria-labelledby')) ||
-  hasText(meter.querySelector('[data-slot="meter-label"]'));
+  (meter.getAttribute('aria-labelledby') ?? '')
+    .split(/\s+/)
+    .some((id) => id && hasText(meter.ownerDocument.getElementById(id)));
 
 export const warnUnnamed = () => {
   console.warn(

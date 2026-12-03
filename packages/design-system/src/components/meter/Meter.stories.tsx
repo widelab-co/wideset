@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { exampleStory } from '../../stories/example';
-import { validateMax } from '../gauge/Gauge.logic';
 import GoalExample from './examples/meter/goal';
 import goalSource from './examples/meter/goal?raw';
 import OverLimitExample from './examples/meter/over-limit';
@@ -13,13 +12,12 @@ import typesSource from './examples/meter/types?raw';
 import UsageLimitsExample from './examples/meter/usage-limits';
 import usageLimitsSource from './examples/meter/usage-limits?raw';
 import { Meter } from './Meter';
-import { measuredValue } from './Meter.logic';
 import type { MeterStatus, MeterType } from './Meter.types';
 
 const statuses: MeterStatus[] = ['neutral', 'success', 'warning', 'error'];
 const storageNames: Record<MeterStatus, string> = {
   neutral: 'Storage',
-  success: 'Storage goal reached',
+  success: 'Storage, target reached',
   warning: 'Storage, close to the limit',
   error: 'Storage, over the limit',
 };
@@ -131,7 +129,7 @@ export const Default: Story = {
             <Meter.Value />
           </Meter.Header>
           <Meter.Track />
-          <Meter.Description>{`${measuredValue(value)} of ${validateMax(max)} GB used`}</Meter.Description>
+          <Meter.Description>{`${value} of ${max ?? 100} GB used`}</Meter.Description>
         </Meter>
       )}
     </div>
