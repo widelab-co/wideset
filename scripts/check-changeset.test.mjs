@@ -113,6 +113,23 @@ describe('check-changeset', () => {
     assert.equal(run(files).status, 1);
   });
 
+  it('reads flow-style front matter', () => {
+    const files = {
+      [COMPONENT]: 'x',
+      [HAND_EDITED]: 'x',
+      '.changeset/a.md': '---\n{ "@wideset/react": "patch" }\n---\n\nx\n',
+    };
+    const { status, output } = run(files);
+    assert.equal(status, 1);
+    assert.match(output, /@wideset\/skills/);
+    assert.doesNotMatch(output, /pnpm changeset --empty/);
+  });
+
+  it('ignores comments in the front matter', () => {
+    const files = { [COMPONENT]: 'x', '.changeset/a.md': '---\n# note: nothing\n---\n\nx\n' };
+    assert.equal(run(files).status, 0);
+  });
+
   it('passes an empty changeset when no changeset names a package', () => {
     assert.equal(run({ [COMPONENT]: 'x', [HAND_EDITED]: 'x', '.changeset/a.md': EMPTY }).status, 0);
   });
