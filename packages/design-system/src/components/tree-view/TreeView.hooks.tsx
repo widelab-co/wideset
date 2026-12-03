@@ -1,8 +1,18 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import type React from 'react';
-import { useContext, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { TreeViewLevelContext, useTreeViewContext } from './TreeView.context';
+import { parentItem, visibleItems } from './TreeView.logic';
 import type { TreeViewItemContextType } from './TreeView.types';
 
 type TreeViewNodeOptions = {
@@ -70,4 +80,65 @@ export const useTreeViewNode = ({
   };
 
   return { context, nodeProps, composedRef };
+};
+
+type TreeViewFocusOptions = {
+  tree: React.RefObject<HTMLUListElement | null>;
+  currentValue: string | undefined;
+  onFocus?: React.FocusEventHandler<HTMLUListElement>;
+  onBlur?: React.FocusEventHandler<HTMLUListElement>;
+};
+
+/** The tree is one tab stop: the list takes Tab and hands the focus to an item. */
+export const useTreeViewFocus = ({ tree, currentValue, onFocus, onBlur }: TreeViewFocusOptions) => {
+  const lastFocused = useRef<string | undefined>(undefined);
+  const [isTabbingOut, setIsTabbingOut] = useState(false);
+  useEffect(() => {
+    lastFocused.current = undefined;
+  }, [currentValue]);
+
+  const tabOut = () => setIsTabbingOut(true);
+
+  const handleFocus = (event: React.FocusEvent<HTMLUListElement>) => {
+    onFocus?.(event);
+    const root = tree.current;
+    const target = event.target as HTMLElement;
+    if (target.getAttribute('role') === 'treeitem') lastFocused.current = target.dataset.value;
+    if (event.defaultPrevented || !root || target !== root) return;
+    const items = visibleItems(root);
+    const byValue = (value: string | undefined) =>
+      items.find((item) => item.dataset.value === value);
+    (byValue(lastFocused.current) ?? byValue(currentValue) ?? items[0])?.focus();
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLUListElement>) => {
+    onBlur?.(event);
+    if (!tree.current?.contains(event.relatedTarget)) setIsTabbingOut(false);
+  };
+
+  const restoreFocus = useCallback(
+    (removed: HTMLElement) => {
+      const root = tree.current;
+      if (!root) return;
+      const items = visibleItems(root);
+      const index = items.indexOf(removed);
+      const ancestors: HTMLElement[] = [];
+      for (let parent = parentItem(removed); parent; parent = parentItem(parent)) {
+        ancestors.push(parent);
+      }
+      const candidates = [
+        ...ancestors,
+        ...items.slice(index + 1),
+        ...items.slice(0, index).reverse(),
+      ];
+      queueMicrotask(() => {
+        const active = root.ownerDocument.activeElement;
+        if (active && active !== root.ownerDocument.body) return;
+        candidates.find((item) => item.isConnected)?.focus();
+      });
+    },
+    [tree],
+  );
+
+  return { isTabbingOut, tabOut, handleFocus, handleBlur, restoreFocus };
 };

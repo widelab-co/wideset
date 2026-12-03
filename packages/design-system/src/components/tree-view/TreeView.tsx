@@ -1,9 +1,10 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { TreeViewContext } from './TreeView.context';
+import { useTreeViewFocus } from './TreeView.hooks';
 import { parentItem, typeAheadTarget, visibleItems } from './TreeView.logic';
 import type { TreeViewProps, TreeViewWithSubComponents } from './TreeView.types';
 import { treeViewRootClassName } from './TreeView.variants';
@@ -47,11 +48,12 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
     const isExpandedControlled = expanded !== undefined;
     const currentExpanded = isExpandedControlled ? expanded : internalExpanded;
 
-    const lastFocused = useRef<string | undefined>(undefined);
-    const [isTabbingOut, setIsTabbingOut] = useState(false);
-    useEffect(() => {
-      lastFocused.current = undefined;
-    }, [currentValue]);
+    const { isTabbingOut, tabOut, handleFocus, handleBlur, restoreFocus } = useTreeViewFocus({
+      tree,
+      currentValue,
+      onFocus,
+      onBlur,
+    });
 
     const toggle = (item: string) => {
       const next = currentExpanded.includes(item)
@@ -78,50 +80,12 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
 
     const focusElement = (item: HTMLElement | null | undefined) => item?.focus();
 
-    const handleFocus = (event: React.FocusEvent<HTMLUListElement>) => {
-      onFocus?.(event);
-      const root = tree.current;
-      const target = event.target as HTMLElement;
-      if (target.getAttribute('role') === 'treeitem') lastFocused.current = target.dataset.value;
-      if (event.defaultPrevented || !root || target !== root) return;
-      const items = visibleItems(root);
-      const byValue = (value: string | undefined) =>
-        items.find((item) => item.dataset.value === value);
-      focusElement(byValue(lastFocused.current) ?? byValue(currentValue) ?? items[0]);
-    };
-
-    const handleBlur = (event: React.FocusEvent<HTMLUListElement>) => {
-      onBlur?.(event);
-      if (!tree.current?.contains(event.relatedTarget)) setIsTabbingOut(false);
-    };
-
-    const restoreFocus = useCallback((removed: HTMLElement) => {
-      const root = tree.current;
-      if (!root) return;
-      const items = visibleItems(root);
-      const index = items.indexOf(removed);
-      const ancestors: HTMLElement[] = [];
-      for (let parent = parentItem(removed); parent; parent = parentItem(parent)) {
-        ancestors.push(parent);
-      }
-      const candidates = [
-        ...ancestors,
-        ...items.slice(index + 1),
-        ...items.slice(0, index).reverse(),
-      ];
-      queueMicrotask(() => {
-        const active = root.ownerDocument.activeElement;
-        if (active && active !== root.ownerDocument.body) return;
-        candidates.find((item) => item.isConnected)?.focus();
-      });
-    }, []);
-
     const handleKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
       onKeyDown?.(event);
       const root = tree.current;
       const item = event.target as HTMLElement;
       if (event.defaultPrevented || !root || item.getAttribute('role') !== 'treeitem') return;
-      if (event.key === 'Tab' && event.shiftKey) return setIsTabbingOut(true);
+      if (event.key === 'Tab' && event.shiftKey) return tabOut();
       // Chords belong to the browser (Alt+Left is Back), but AltGr and Option type letters.
       const isAltGraph = event.getModifierState('AltGraph');
       const isPrinted = event.key.length === 1;
