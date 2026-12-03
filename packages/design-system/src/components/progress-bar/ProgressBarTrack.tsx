@@ -3,52 +3,16 @@ import { RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useProgressBarContext } from './ProgressBar.context';
-import type { ProgressBarTrackProps } from './ProgressBar.types';
 import {
-  progressBarCircleIconVariants,
-  progressBarCircleMotionVariants,
-  progressBarIndicatorMotionVariants,
-  progressBarIndicatorVariants,
-  progressBarTrackVariants,
-} from './ProgressBar.variants';
-
-const RING_SIZE = 20;
-const RING_STROKE = 2.5;
-const RING_RADIUS = RING_SIZE / 2 - RING_STROKE / 2;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-
-const ProgressBarRing = ({ percent, motion }: { percent: number; motion: boolean }) => (
-  <svg
-    width={RING_SIZE}
-    height={RING_SIZE}
-    viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
-    aria-hidden="true"
-    focusable="false"
-  >
-    <circle
-      cx={RING_SIZE / 2}
-      cy={RING_SIZE / 2}
-      r={RING_RADIUS}
-      className="fill-none stroke-(--border-color-ws-dynamic-secondary-default)"
-      strokeWidth={RING_STROKE}
-    />
-    <circle
-      cx={RING_SIZE / 2}
-      cy={RING_SIZE / 2}
-      r={RING_RADIUS}
-      className={cn(
-        'fill-none stroke-(--background-color-ws-dynamic-primary-default)',
-        progressBarCircleMotionVariants({ enabled: motion }),
-      )}
-      strokeWidth={RING_STROKE}
-      strokeLinecap="round"
-      strokeDasharray={RING_CIRCUMFERENCE}
-      strokeDashoffset={RING_CIRCUMFERENCE * (1 - percent / 100)}
-      transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
-    />
-  </svg>
-);
+  gaugeFillMotionVariants,
+  gaugeFillVariants,
+  gaugeTrackVariants,
+} from '../gauge/Gauge.variants';
+import { GaugeRing } from '../gauge/GaugeRing';
+import { useProgressBarContext } from './ProgressBar.context';
+import { progressBarTone } from './ProgressBar.logic';
+import type { ProgressBarTrackProps } from './ProgressBar.types';
+import { progressBarCircleIconVariants } from './ProgressBar.variants';
 
 const ProgressBarTrack = React.forwardRef<HTMLDivElement, ProgressBarTrackProps>(
   ({ className, ...props }, ref) => {
@@ -58,20 +22,20 @@ const ProgressBarTrack = React.forwardRef<HTMLDivElement, ProgressBarTrackProps>
       <div
         ref={ref}
         data-slot="progress-bar-track"
-        className={cn(progressBarTrackVariants({ type }), className)}
+        className={cn(gaugeTrackVariants({ type }), className)}
         {...props}
       >
         {type === 'bar' && (
           <ProgressPrimitive.Indicator
             className={cn(
-              progressBarIndicatorVariants({ status }),
-              progressBarIndicatorMotionVariants({ enabled: motion }),
+              gaugeFillVariants({ tone: progressBarTone[status] }),
+              gaugeFillMotionVariants({ enabled: motion }),
             )}
             style={{ transform: `translateX(-${100 - percent}%)` }}
           />
         )}
         {type === 'circle' && status === 'default' && (
-          <ProgressBarRing percent={percent} motion={motion} />
+          <GaugeRing filledPercent={percent} tone="primary" motion={motion} />
         )}
         {type === 'circle' && status === 'success' && (
           <RiCheckboxCircleFill

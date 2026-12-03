@@ -1,0 +1,99 @@
+import type { VariantProps } from 'class-variance-authority';
+import type * as React from 'react';
+
+import type { MotionProps } from '../../motion/Motion.types';
+import type { gaugeRootVariants } from '../gauge/Gauge.variants';
+import type { MeterDescription } from './MeterDescription';
+import type { MeterHeader } from './MeterHeader';
+import type { MeterLabel } from './MeterLabel';
+import type { MeterTrack } from './MeterTrack';
+import type { MeterValue } from './MeterValue';
+
+export type MeterStatus = 'neutral' | 'success' | 'warning' | 'error';
+export type MeterType = NonNullable<VariantProps<typeof gaugeRootVariants>['type']>;
+
+/** Shows a measured amount against a limit or a goal, as a bar or a ring. */
+export type MeterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> &
+  MotionProps & {
+    /**
+     * The measured amount. The fill and `aria-valuenow` stop at `max`; `Meter.Value` and the
+     * default `aria-valuetext` show the real amount above it. A negative value renders `0`, a
+     * missing or `NaN` value renders `0`.
+     */
+    value?: number;
+    /** The limit or goal the value is measured against. Defaults to `100`. */
+    max?: number;
+    /**
+     * How the application judges the value, by its own thresholds: `neutral` for a normal
+     * reading, `warning` near a limit, `error` over it, `success` once a goal is reached. Sets the
+     * colour of the fill and the description, and the description's icon.
+     */
+    status?: MeterStatus;
+    /** Shape of the meter: a full-width bar or a compact ring. */
+    type?: MeterType;
+    /**
+     * The parts to render: `Meter.Header`, `.Label`, `.Value`, `.Track`, `.Description`.
+     * Without children both types render only their track: the bar, or the ring.
+     */
+    children?: React.ReactNode;
+    /**
+     * Renders the root onto its single child element, which then holds the parts, e.g.
+     * `<Meter asChild><section>…</section></Meter>`. Without one, the root stays a `<div>`.
+     */
+    asChild?: boolean;
+  };
+
+export type MeterContextValue = {
+  /** The value, at least `0`; it can be above `max`. */
+  value: number;
+  max: number;
+  /** `value / max` as a rounded percentage; it can be above `100`. */
+  percent: number;
+  status: MeterStatus;
+  type: MeterType;
+  motion: boolean;
+  /** Records the id of a mounted Label; returns the cleanup that clears it. */
+  registerLabel: (id: string) => () => void;
+  /** Records the id of a mounted Description; returns the cleanup that clears it. */
+  registerDescription: (id: string) => () => void;
+};
+
+export type MeterWithSubComponents = React.ForwardRefExoticComponent<
+  MeterProps & React.RefAttributes<HTMLDivElement>
+> & {
+  Header: typeof MeterHeader;
+  Label: typeof MeterLabel;
+  Value: typeof MeterValue;
+  Track: typeof MeterTrack;
+  Description: typeof MeterDescription;
+};
+
+/** The row above the bar holding `Meter.Label` and `Meter.Value` (bar type). */
+export type MeterHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+
+/** The visible label; it names the meter through `aria-labelledby`. */
+export type MeterLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
+  /** Label content: plain text or rich content such as formatted text. */
+  children?: React.ReactNode;
+};
+
+/** The value as text, the percentage by default ("120%" over the limit). */
+export type MeterValueProps = React.HTMLAttributes<HTMLSpanElement> & {
+  /**
+   * Builds the text from the real value, which can be above `max`, and `max`, e.g.
+   * `(value, max) => \`${value} of ${max} GB\``. Visual only: screen readers hear the percentage,
+   * or the root's `aria-valuetext` when you set it.
+   */
+  formatValue?: (value: number, max: number) => React.ReactNode;
+  /** Fixed content that replaces the computed value; wins over `formatValue`. Visual only. */
+  children?: React.ReactNode;
+};
+
+/** The bar's track and fill, or the ring for the circle type, coloured by the root `status`. */
+export type MeterTrackProps = React.HTMLAttributes<HTMLDivElement>;
+
+/**
+ * Helper text below the bar, coloured by the root `status`, with an icon on warning, success and
+ * error; it describes the meter.
+ */
+export type MeterDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;

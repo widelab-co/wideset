@@ -15,7 +15,7 @@ Every example here uses only real exports and props; copy the structure, not the
 | [Dense data](dense-data.md)                            | Spreadsheet-like screens: `Spreadsheet` vs `Table` vs `ListItem`, density, numbers.     |
 | [Detail in a side panel](detail-in-sidepanel.md)       | Open one row's detail in `Sidepanel`, act, return focus to the row.                     |
 | [Confirm a destructive action](confirm-destructive.md) | `Modal` / `StatusModal` with a `danger` button, async-safe.                             |
-| [Page feedback](page-feedback.md)                      | Choosing and placing `InlineAlert`, `SystemAlert`, `Toast`, `ProgressBar`.              |
+| [Page feedback](page-feedback.md)                      | Choosing and placing `InlineAlert`, `SystemAlert`, `Toast`, `ProgressBar`, `Meter`.     |
 | [Composition laws](composition.md)                     | Rules between components: state ownership, overlays, row actions, loading.              |
 | [Sign in and sign up](auth.md)                         | The screens before the app: the card, field rules, errors that name no half, keyboard.  |
 

@@ -61,7 +61,8 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - InlineAlert: persistent feedback attached to one section.
 - SystemAlert: a product-wide banner at the top of the page.
 - Toast: brief floating feedback through `useToast`.
-- ProgressBar: percentage progress, bar or circle.
+- ProgressBar: percentage progress of one task, bar or circle.
+- Meter: an amount against a limit or a goal, bar or circle.
 - ProgressTracker: untitled step segments; titled steps are ProgressStepper.
 - Tabs: switch between sibling sections of one page.
 - Breadcrumbs: the path to the current page.
