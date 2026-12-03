@@ -18,7 +18,6 @@ type TreeViewNode = {
   composedRef: React.Ref<HTMLLIElement>;
 };
 
-/** What a branch and a leaf share: the treeitem's ARIA, its context and its focus hand-off. */
 export const useTreeViewNode = ({
   value,
   disabled,
@@ -63,7 +62,6 @@ export const useTreeViewNode = ({
     'data-value': value,
     'aria-level': level,
     'aria-labelledby': generatedLabelId,
-    // The suffix (a count, "modified") is read after the name, not as part of it.
     'aria-describedby': suffixId,
     'aria-expanded': isBranch ? expanded : undefined,
     'aria-selected': isBranch ? undefined : selected,

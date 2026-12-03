@@ -10,7 +10,6 @@ export const useTreeViewContext = () => {
   return context;
 };
 
-/** How deep the items rendered here sit: 1 at the root, one more inside each group. */
 export const TreeViewLevelContext = createContext(1);
 
 export const TreeViewItemContext = createContext<TreeViewItemContextType | null>(null);
@@ -26,7 +25,6 @@ export const useTreeViewItemContext = () => {
 
 export const TreeViewRowContext = createContext(false);
 
-/** Throws outside a `TreeView.Row`: a label, icon or suffix belongs in a row. */
 export const useAssertInTreeViewRow = (part: string) => {
   if (!useContext(TreeViewRowContext))
     throw new Error(`${part} must be used within a <TreeView.Row>`);

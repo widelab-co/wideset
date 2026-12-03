@@ -224,7 +224,7 @@ export const Composition: Story = {
           ? RiBracesLine
           : RiCodeSSlashLine;
 
-    // Folders first, then files, each by name, as an editor's explorer lists them.
+    // Folders first, then files, each by name.
     const items = (prefix: string): ReactNode[] => {
       const inside = shown.filter((file) => file.path.startsWith(prefix));
       const folders = [

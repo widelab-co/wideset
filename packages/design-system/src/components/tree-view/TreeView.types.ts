@@ -94,7 +94,6 @@ export type TreeViewContextType = {
   currentValue: string | undefined;
   currentExpanded: string[];
   motion: boolean;
-  /** Called by an item that unmounts while it has the focus. */
   restoreFocus: (item: HTMLElement) => void;
 };
 
@@ -106,7 +105,6 @@ export type TreeViewItemContextType = {
   motion: boolean;
   generatedLabelId: string;
   generatedSuffixId: string;
-  /** A suffix gives its `id` to the item's `aria-describedby` while it is there. */
   setSuffixId: (id: string | undefined) => void;
 };
 

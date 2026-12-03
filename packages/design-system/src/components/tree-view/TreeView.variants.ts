@@ -4,10 +4,9 @@ import { cn } from 'src/lib/utils';
 import { hoverTintMotion } from '../../motion/recipes';
 
 /**
- * The item is the focus target (`role="treeitem"`), but it also holds its group, so the ring
- * is drawn on its own row only: a row inside the item, through any wrapper, unless a group of
- * the focused item holds it. Inset, as the sidebar's: rows sit flush with a scroll area.
- * Written out in full: Tailwind finds classes in the source text, not in built strings.
+ * The focused item also holds its group, so the ring goes on its own row only, through any
+ * wrapper. Inset, since rows sit flush with a scroll area. Written out in full: Tailwind reads
+ * classes from the source text.
  */
 export const treeViewItemVariants = cva(
   cn(
@@ -18,7 +17,7 @@ export const treeViewItemVariants = cva(
   ),
 );
 
-/** The list holds the focus only while it has no item to hand it to (an empty or filtered tree). */
+/** The list keeps the focus only when it has no item to hand it to (an empty or filtered tree). */
 export const treeViewRootClassName = cn(
   'flex flex-col outline-none',
   'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2 focus-visible:outline-solid',
@@ -33,12 +32,10 @@ export const treeViewRowVariants = cva(
   ),
   {
     variants: {
-      // The selected row takes the sidebar's current-page fill.
       selected: {
         true: 'bg-ws-dynamic-tertiary-alpha-strong-default text-ws-static-strong',
         false: '',
       },
-      // A row that holds others (a folder) reads one step quieter than a leaf (a file).
       branch: { true: 'text-ws-static-base', false: 'text-ws-static-strong' },
       motion: { true: hoverTintMotion, false: '' },
     },
@@ -46,7 +43,6 @@ export const treeViewRowVariants = cva(
   },
 );
 
-/** The row's quiet parts (chevron, icon, suffix) take the disabled colour with the row's text. */
 export const treeViewQuietPartClassName =
   'text-ws-static-subtle in-data-disabled:text-ws-dynamic-secondary-disabled';
 
@@ -61,10 +57,7 @@ export const treeViewChevronVariants = cva(cn('size-ws-9 shrink-0', treeViewQuie
   defaultVariants: { expanded: false, motion: true },
 });
 
-/**
- * One level in: the guide line runs under the chevron above, the rows start under its icon.
- * The padding gives back the line's 1px, so a child's chevron sits exactly under its parent's icon.
- */
+// The padding gives back the guide line's 1px, so a child's chevron sits under its parent's icon.
 export const treeViewGroupVariants = cva(
   'ml-ws-9 border-ws-static-subtle border-l pl-[calc(var(--spacing-ws-3)-1px)]',
 );

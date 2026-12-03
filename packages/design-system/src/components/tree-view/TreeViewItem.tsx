@@ -21,7 +21,6 @@ const TreeViewItem = React.forwardRef<HTMLLIElement, TreeViewItemProps>(
           {...nodeProps}
           data-slot="tree-view-item"
           className={cn(treeViewItemVariants(), className)}
-          // Clicks, keys and focus are handled once, on the tree (TreeView.tsx).
           {...props}
           ref={composedRef}
         >

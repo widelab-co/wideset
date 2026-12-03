@@ -47,8 +47,6 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
     const isExpandedControlled = expanded !== undefined;
     const currentExpanded = isExpandedControlled ? expanded : internalExpanded;
 
-    // Tab enters the tree on the list itself, which hands the focus on (as Radix's roving focus
-    // does), so no item has to hold the tab stop in state and an arrow key re-renders nothing.
     const lastFocused = useRef<string | undefined>(undefined);
     const [isTabbingOut, setIsTabbingOut] = useState(false);
     useEffect(() => {
@@ -63,7 +61,6 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       onExpandedChange?.(next);
     };
 
-    /** A branch folds open or shut; a leaf is selected. A disabled item does neither. */
     const activate = (item: HTMLElement) => {
       if (item.getAttribute('aria-disabled') === 'true') return;
       const itemValue = item.dataset.value ?? '';
@@ -72,7 +69,6 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       onValueChange?.(itemValue);
     };
 
-    /** A click on an item's row activates the item that holds the row. */
     const handleClick = (event: React.MouseEvent<HTMLUListElement>) => {
       onClick?.(event);
       const row = (event.target as HTMLElement).closest('[data-tree-view-row]');
@@ -82,7 +78,6 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
 
     const focusElement = (item: HTMLElement | null | undefined) => item?.focus();
 
-    /** The list hands the focus to the last focused item, else the selected one, else the first. */
     const handleFocus = (event: React.FocusEvent<HTMLUListElement>) => {
       onFocus?.(event);
       const root = tree.current;
@@ -100,7 +95,6 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       if (!tree.current?.contains(event.relatedTarget)) setIsTabbingOut(false);
     };
 
-    // A removed item that had the focus passes it to its parent, else the nearest item.
     const restoreFocus = useCallback((removed: HTMLElement) => {
       const root = tree.current;
       if (!root) return;
@@ -122,16 +116,13 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       });
     }, []);
 
-    /** Arrow keys, Home, End, Enter, Space and type-ahead, as the WAI-ARIA tree pattern has them. */
     const handleKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
       onKeyDown?.(event);
       const root = tree.current;
       const item = event.target as HTMLElement;
       if (event.defaultPrevented || !root || item.getAttribute('role') !== 'treeitem') return;
       if (event.key === 'Tab' && event.shiftKey) return setIsTabbingOut(true);
-      // Alt+Left is the browser's Back, Ctrl/Cmd+Home scroll the page: leave chords alone. A
-      // letter typed with a modifier still types ahead: AltGr (Ctrl+Alt on Windows) and Option
-      // on a Mac type letters such as ł or ż.
+      // Chords belong to the browser (Alt+Left is Back), but AltGr and Option type letters.
       const isAltGraph = event.getModifierState('AltGraph');
       const isPrinted = event.key.length === 1;
       if (event.metaKey || (event.ctrlKey && !isAltGraph) || (event.altKey && !isPrinted)) return;
@@ -155,7 +146,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
           focusElement(items[items.length - 1]);
           break;
         case 'ArrowRight': {
-          // Into the group's first item; an open group with nothing in it keeps the focus here.
+          // An open group with nothing in it keeps the focus here.
           const next = items[index + 1];
           if (isOpen && next && item.contains(next)) focusElement(next);
           else if (isShut) activate(item);
@@ -171,7 +162,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
           activate(item);
           break;
         default:
-          if (event.key.length !== 1) return;
+          if (!isPrinted) return;
           focusElement(typeAheadTarget(items, index, event.key));
       }
       event.preventDefault();
