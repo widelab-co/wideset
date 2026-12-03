@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { exampleStory } from '../../stories/example';
+import { validateMax } from '../gauge/Gauge.logic';
 import GoalExample from './examples/meter/goal';
 import goalSource from './examples/meter/goal?raw';
 import OverLimitExample from './examples/meter/over-limit';
@@ -12,9 +13,16 @@ import typesSource from './examples/meter/types?raw';
 import UsageLimitsExample from './examples/meter/usage-limits';
 import usageLimitsSource from './examples/meter/usage-limits?raw';
 import { Meter } from './Meter';
+import { measuredValue } from './Meter.logic';
 import type { MeterStatus, MeterType } from './Meter.types';
 
 const statuses: MeterStatus[] = ['neutral', 'success', 'warning', 'error'];
+const storageNames: Record<MeterStatus, string> = {
+  neutral: 'Storage',
+  success: 'Storage goal reached',
+  warning: 'Storage, close to the limit',
+  error: 'Storage, over the limit',
+};
 const types: MeterType[] = ['bar', 'circle'];
 
 const meta = {
@@ -102,7 +110,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: ({ type, status, value, max, defaultMotion }) => (
+  render: ({ type, status = 'neutral', value = 64, max, defaultMotion }) => (
     <div className="max-w-80">
       {type === 'circle' ? (
         <Meter
@@ -111,7 +119,7 @@ export const Default: Story = {
           value={value}
           max={max}
           defaultMotion={defaultMotion}
-          aria-label="Storage"
+          aria-label={storageNames[status]}
         >
           <Meter.Value />
           <Meter.Track />
@@ -123,7 +131,7 @@ export const Default: Story = {
             <Meter.Value />
           </Meter.Header>
           <Meter.Track />
-          <Meter.Description>64 of 100 GB used</Meter.Description>
+          <Meter.Description>{`${measuredValue(value)} of ${validateMax(max)} GB used`}</Meter.Description>
         </Meter>
       )}
     </div>
