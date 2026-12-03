@@ -60,6 +60,7 @@ One file per component: when to use it, when not, do and don't, and gotchas. Rea
 - [Sidebar](good-practices/sidebar.md): the permanent app navigation that collapses to icons.
 - [NavigationBar](good-practices/navigation-bar.md): the top bar: a handful of page links or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](good-practices/progress-stepper.md): named, ordered steps of a flow.
+- [TreeView](good-practices/tree-view.md): browse a folding hierarchy (files, categories) and pick one item.
 
 ## [Overlays](specs/components/overlays/README.md)
 

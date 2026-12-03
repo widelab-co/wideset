@@ -68,6 +68,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Sidebar: the permanent app navigation that collapses to icons.
 - NavigationBar: the top bar: a handful of page links or the path to the page, with app-wide tools at the end.
 - ProgressStepper: named, ordered steps of a flow.
+- TreeView: browse a folding hierarchy (files, categories) and pick one item.
 - Modal: a blocking dialog for a short decision or small form.
 - StatusModal: a blocking dialog whose message is a status.
 - Popup: a small anchored panel that leaves the page usable.
