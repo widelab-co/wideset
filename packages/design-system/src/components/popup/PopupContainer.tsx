@@ -51,9 +51,7 @@ const PopupContainer = React.forwardRef<
       </PopoverPrimitive.Content>
     );
 
-    // Portals to document.body by default, like Select.Content: rendered in place the popup is
-    // clipped by a Modal / Sidepanel and trapped in their stacking context, below z-ws-popout.
-    // The Portal gates mounting on its own forceMount, so Content forceMount must reach it too.
+    // Keep: rendered in place, a Modal or Sidepanel clips the popup and traps it below their layer.
     return (
       <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
         {content}

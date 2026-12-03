@@ -24,10 +24,6 @@ import { ThumbnailContext } from './ThumbnailContext';
 import { ThumbnailIcon } from './ThumbnailIcon';
 import { ThumbnailImage } from './ThumbnailImage';
 
-/**
- * Figma draws Material glyphs here (`picture_as_pdf`, `table_chart`,
- * `description`, `videocam`, `image`); these are their Remix counterparts.
- */
 const FILE_TYPE_ICONS: Record<ThumbnailFileType, RemixiconComponentType> = {
   pdf: RiFilePdf2Fill,
   spreadsheet: RiTableFill,

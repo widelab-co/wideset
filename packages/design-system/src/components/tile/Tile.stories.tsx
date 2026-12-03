@@ -103,8 +103,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // Storybook prints the raw CSF object for this one rather than generating JSX,
-  // so the snippet is pinned by hand.
+  // Keep: Storybook prints this story's raw CSF object, so the snippet is set by hand.
   parameters: {
     docs: {
       description: { story: 'Minimal example with editable controls.' },

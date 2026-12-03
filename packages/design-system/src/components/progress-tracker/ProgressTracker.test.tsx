@@ -52,7 +52,6 @@ describe('ProgressTracker', () => {
   });
 });
 
-// Snapshot Tests
 describe('ProgressTracker Snapshots', () => {
   const steps = [
     { status: 'incomplete' as const, tooltip: { children: 'Step 1' } },

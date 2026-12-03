@@ -9,10 +9,6 @@ import { buttonMotionVariants, buttonVariants } from './Button.variants';
 import { ButtonIcon } from './ButtonIcon';
 import { ButtonTruncatedText } from './ButtonTruncatedText';
 
-/**
- * Match Figma's 2px horizontal label inset while keeping icons flush.
- * Slotted buttons leave label layout to the child.
- */
 const withLabelInset = (children: React.ReactNode): React.ReactNode => {
   const content: React.ReactNode[] = [];
   let label: string | undefined;

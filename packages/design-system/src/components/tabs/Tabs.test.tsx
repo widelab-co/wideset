@@ -8,8 +8,6 @@ import type { RemixiconProps } from '../../types/icon.types';
 import { Tabs } from './Tabs';
 import type { TabsProps } from './Tabs.types';
 
-// Thin wrapper over a real Remix icon so the component under test still gets the
-// exact type it ships with, while keeping a stable test id to assert on.
 const MockIcon = (props: RemixiconProps) => (
   <RiCheckboxBlankCircleLine data-testid="mock-icon" {...props} />
 );
@@ -266,7 +264,6 @@ describe('Tabs', () => {
         </Tabs>,
       );
       const tab = screen.getByRole('tab');
-      // The generated value is internal to Radix; data-state shows the tab is wired up.
       expect(tab).toHaveAttribute('data-state');
     });
 
@@ -694,7 +691,6 @@ describe('Tabs', () => {
       );
 
       const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
-      // JSDOM has no layout; give the destination a distinct position and size.
       Object.defineProperties(tab2, {
         offsetLeft: { value: 100 },
         offsetWidth: { value: 120 },
@@ -719,7 +715,6 @@ describe('Tabs', () => {
   });
 });
 
-// Snapshot Tests
 describe('Tabs Snapshots', () => {
   const sizes: TabsProps['size'][] = ['sm', 'lg'];
 
@@ -893,7 +888,7 @@ describe('Tabs Snapshots', () => {
   });
 });
 
-// Kept after the snapshots: each render takes Radix ids, and the snapshots record them.
+// Keep: after the snapshots, as each render takes Radix ids and the snapshots record them.
 describe('Tabs.Count offset', () => {
   it.each([
     ['regular', 'sm', 'ml-ws-3'],

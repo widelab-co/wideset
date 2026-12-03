@@ -10,10 +10,6 @@ import {
   sidebarSectionHeaderVariants,
 } from './SidebarSectionHeader.variants';
 
-/**
- * A collapsible section toggle places the chevron next to the title so the title keeps the
- * left edge of a plain section header. On the collapsed rail the title names the chevron button.
- */
 const SectionHeaderToggle = ({ children }: { children: React.ReactNode }) => {
   const isCollapsed = !!React.useContext(SidebarContext)?.isCollapsed;
   const { isOpen, toggle, motion, contentId } = useSidebarGroupContext();
@@ -25,6 +21,7 @@ const SectionHeaderToggle = ({ children }: { children: React.ReactNode }) => {
       aria-expanded={isOpen}
       aria-controls={contentId}
       onClick={toggle}
+      // Keep: the scroll viewport sizes to its widest child, so the label must not set the width.
       className={cn(
         sidebarSectionHeaderToggleVariants({ collapsed: isCollapsed }),
         sidebarGroupMotionVariants({ enabled: motion }),

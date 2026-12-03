@@ -2,8 +2,6 @@ import { cn } from 'src/lib/utils';
 
 import type { AccordionIconProps } from './Accordion.types';
 
-// Figma centres a 16px glyph (`Size/9`) inside a 20px `Entity` slot (`Size/11`),
-// so the glyph sits 2px in from the slot on every side.
 const AccordionIcon = ({ className, icon: Icon, ...props }: AccordionIconProps) => (
   <span
     data-slot="accordion-icon"

@@ -11,12 +11,7 @@ import { ModalHeader } from './ModalHeader';
 import { ModalOverlay } from './ModalOverlay';
 import { ModalTitle } from './ModalTitle';
 
-// Build the compound as its OWN component object — do NOT alias and mutate
-// ModalPrimitive.Root directly. @radix-ui/react-dialog's Root is a shared
-// singleton also used by Sidepanel (and StatusModal), so attaching sub-components
-// to it would make Modal and Sidepanel the same object, with the last writer
-// winning on every shared name (Content, Header, …). Wrapping Root in a fresh
-// component keeps each namespace isolated.
+// Keep: Dialog.Root is shared with Sidepanel; parts attached to it would overwrite each other's.
 const Modal = ((props: ModalProps) => (
   <ModalPrimitive.Root {...props} />
 )) as React.FC<ModalProps> & {
