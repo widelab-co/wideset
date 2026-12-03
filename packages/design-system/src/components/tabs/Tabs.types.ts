@@ -6,6 +6,12 @@ import type { ComponentProps } from 'react';
 import type { MotionProps } from '../../motion/Motion.types';
 import type { RemixiconProps } from '../../types/icon.types';
 import type { tabsVariants } from './Tabs.variants';
+import type { TabsContent } from './TabsContent';
+import type { TabsCount } from './TabsCount';
+import type { TabsIcon } from './TabsIcon';
+import type { TabsItem } from './TabsItem';
+import type { TabsLabel } from './TabsLabel';
+import type { TabsList } from './TabsList';
 
 export type TabsSize = VariantProps<typeof tabsVariants>['size'];
 export type TabsType = VariantProps<typeof tabsVariants>['type'];
@@ -22,9 +28,9 @@ export type TabsContextValue = {
 export type TabsProps = {
   /**
    * Visual style variant of the tabs.
-   * - `regular` — underline indicator, tabs aligned to content width
+   * - `regular` — underline indicator, tabs aligned to content width; the divider spans the container
    * - `fullWidth` — underline indicator, tabs stretch to fill the container
-   * - `pills` — pill-shaped tabs with background fill on the active item
+   * - `pills` — pill-shaped tabs, no outline; the active item takes the neutral selected fill
    * - `ghost` — borderless tabs; a soft background slides to the active item
    */
   type?: TabsType;
@@ -34,7 +40,8 @@ export type TabsProps = {
    */
   size?: TabsSize;
   /**
-   * Whether to render a bottom border beneath the tab list.
+   * Whether to render a bottom border beneath the tab list. It runs the full width of the
+   * container; without it a `regular` list fits its tabs.
    * Ignored when `type` is `pills` or `ghost`.
    * @default true
    */
@@ -54,8 +61,6 @@ export type TabsListProps = ComponentProps<typeof RadixTabs.List>;
 export type TabsItemProps = ComponentProps<typeof RadixTabs.Trigger> & {
   /** The value that identifies this tab. */
   value: string;
-  /** Forces the active visual state — useful when using `asChild` with router links. */
-  active?: boolean;
   /** Disables this specific tab item. Overrides the parent `Tabs` `disabled` prop. */
   disabled?: boolean;
 };
@@ -67,8 +72,8 @@ export type TabsContentProps = ComponentProps<typeof RadixTabs.Content>;
 export type TabsLabelProps = React.HTMLAttributes<HTMLSpanElement>;
 
 /** A count displayed beside a tab label. */
-export type TabsCountProps = {
-  /** Count displayed inside the badge. */
+export type TabsCountProps = React.HTMLAttributes<HTMLSpanElement> & {
+  /** The quantity, rendered as a `Count`: a number or a short capped value such as `99+`. */
   children?: React.ReactNode;
   /** Additional CSS classes for layout overrides. */
   className?: string;
@@ -80,4 +85,15 @@ export type TabsIconProps = RemixiconProps & {
   icon: RemixiconComponentType;
   /** Renders the icon in a muted colour to signal the disabled state. */
   disabled?: boolean;
+};
+
+export type TabsWithSubComponents = React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<TabsProps> & React.RefAttributes<HTMLDivElement>
+> & {
+  Icon: typeof TabsIcon;
+  Label: typeof TabsLabel;
+  Count: typeof TabsCount;
+  List: typeof TabsList;
+  Item: typeof TabsItem;
+  Content: typeof TabsContent;
 };

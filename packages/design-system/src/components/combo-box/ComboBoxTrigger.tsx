@@ -7,6 +7,7 @@ import { IconButton } from '../button/IconButton';
 import { Popup } from '../popup/Popup';
 import {
   selectClearButtonIconVariants,
+  selectClearButtonSize,
   selectTriggerSuffixIconVariants,
   selectTriggerSuffixVariants,
   selectTriggerVariants,
@@ -186,6 +187,7 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
                 icon={RiCloseLine}
                 preset="ghost"
                 variant="secondary"
+                size={selectClearButtonSize[size ?? 'md']}
                 className={comboBoxClearButtonVariants({ size })}
                 iconClassName={selectClearButtonIconVariants({ size })}
               />
