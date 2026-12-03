@@ -6,6 +6,7 @@ import { useDefaultMotion } from '../../motion/MotionProvider';
 import { TreeViewContext } from './TreeView.context';
 import { parentItem, typeAheadTarget, visibleItems } from './TreeView.logic';
 import type { TreeViewProps, TreeViewWithSubComponents } from './TreeView.types';
+import { treeViewRootClassName } from './TreeView.variants';
 import { TreeViewBranch } from './TreeViewBranch';
 import { TreeViewGroup } from './TreeViewGroup';
 import { TreeViewIcon } from './TreeViewIcon';
@@ -193,7 +194,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
           role="tree"
           data-slot="tree-view"
           tabIndex={isTabbingOut ? -1 : 0}
-          className={cn('flex flex-col outline-none', className)}
+          className={cn(treeViewRootClassName, className)}
           onClick={handleClick}
           onFocus={handleFocus}
           onBlur={handleBlur}

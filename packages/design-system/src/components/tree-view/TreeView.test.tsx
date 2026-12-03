@@ -206,6 +206,35 @@ describe('TreeView', () => {
       expect(screen.getByTestId('a')).toHaveClass('custom');
     });
 
+    it('passes className, data-* and aria-* to every part', () => {
+      const rest = (part: string) => ({
+        className: `custom-${part}`,
+        'data-testid': part,
+        'aria-busy': true,
+      });
+      render(
+        <TreeView aria-label="Files" defaultExpanded={['src']}>
+          <TreeView.Branch value="src" {...rest('branch')}>
+            <TreeView.Row {...rest('row')}>
+              <TreeView.Icon icon={RiFolderLine} {...rest('icon')} />
+              <TreeView.Label {...rest('label')}>src</TreeView.Label>
+              <TreeView.Suffix {...rest('suffix')}>2</TreeView.Suffix>
+            </TreeView.Row>
+            <TreeView.Group {...rest('group')}>
+              <TreeView.Item value="src/app.tsx" {...rest('item')}>
+                <TreeView.Label>app.tsx</TreeView.Label>
+              </TreeView.Item>
+            </TreeView.Group>
+          </TreeView.Branch>
+        </TreeView>,
+      );
+      for (const part of ['branch', 'row', 'icon', 'label', 'suffix', 'group', 'item']) {
+        const element = screen.getByTestId(part);
+        expect(element).toHaveClass(`custom-${part}`);
+        expect(element).toHaveAttribute('aria-busy', 'true');
+      }
+    });
+
     it("forwards the icon's ref to its svg", () => {
       const ref = createRef<SVGSVGElement>();
       render(
@@ -305,6 +334,12 @@ describe('TreeView', () => {
       render(<Files />);
       await userEvent.tab();
       expect(item('src')).toHaveFocus();
+    });
+
+    it('keeps the focus on the list when the tree has no items', async () => {
+      render(<TreeView aria-label="Files" />);
+      await userEvent.tab();
+      expect(screen.getByRole('tree')).toHaveFocus();
     });
 
     it('puts no item in the Tab order, so the tree is one tab stop', () => {

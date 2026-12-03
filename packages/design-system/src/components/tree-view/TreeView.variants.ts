@@ -5,16 +5,23 @@ import { hoverTintMotion } from '../../motion/recipes';
 
 /**
  * The item is the focus target (`role="treeitem"`), but it also holds its group, so the ring
- * is drawn on its own row only. Inset, as the sidebar's: rows sit flush with a scroll area.
+ * is drawn on its own row only: a row inside the item, through any wrapper, unless a group of
+ * the focused item holds it. Inset, as the sidebar's: rows sit flush with a scroll area.
  * Written out in full: Tailwind finds classes in the source text, not in built strings.
  */
 export const treeViewItemVariants = cva(
   cn(
     'outline-none',
-    '[&:focus-visible>[data-tree-view-row]]:wds-focus-visible',
-    '[&:focus-visible>[data-tree-view-row]]:-outline-offset-2',
-    '[&:focus-visible>[data-tree-view-row]]:outline-ws-dynamic-primary-strong-default',
+    '[&:focus-visible_[data-tree-view-row]:not(:focus-visible_[role=group]_*)]:wds-focus-visible',
+    '[&:focus-visible_[data-tree-view-row]:not(:focus-visible_[role=group]_*)]:-outline-offset-2',
+    '[&:focus-visible_[data-tree-view-row]:not(:focus-visible_[role=group]_*)]:outline-ws-dynamic-primary-strong-default',
   ),
+);
+
+/** The list holds the focus only while it has no item to hand it to (an empty or filtered tree). */
+export const treeViewRootClassName = cn(
+  'flex flex-col outline-none',
+  'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2 focus-visible:outline-solid',
 );
 
 export const treeViewRowVariants = cva(
