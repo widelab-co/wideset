@@ -49,20 +49,8 @@ export function AppPanel({
   return (
     <Sidepanel open={open} onOpenChange={onOpenChange}>
       <Sidepanel.Panel size="sm">
-        <Sidepanel.Actions>
-          <Sidepanel.Close asChild>
-            <IconButton
-              variant="secondary"
-              preset="border"
-              size="sm"
-              icon={RiCloseLine}
-              aria-label="Close"
-            />
-          </Sidepanel.Close>
-        </Sidepanel.Actions>
-
         <Sidepanel.Header>
-          <div className="gap-ws-9 pr-ws-16 flex items-center">
+          <div className="gap-ws-9 flex items-center">
             <AppLogo app={app} size="lg" />
             <div className="gap-ws-3 flex min-w-0 flex-col">
               <div className="gap-ws-5 flex items-center">
@@ -76,6 +64,17 @@ export function AppPanel({
               </Sidepanel.Description>
             </div>
           </div>
+          <Sidepanel.Actions>
+            <Sidepanel.Close asChild>
+              <IconButton
+                variant="secondary"
+                preset="border"
+                size="sm"
+                icon={RiCloseLine}
+                aria-label="Close"
+              />
+            </Sidepanel.Close>
+          </Sidepanel.Actions>
         </Sidepanel.Header>
 
         <Sidepanel.Content className="gap-ws-12 flex flex-col">

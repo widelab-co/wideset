@@ -15,6 +15,8 @@
 
 ## Do / Don't
 
+- Do put `Sidepanel.Actions` inside `Sidepanel.Header` beside a wrapper for the title and description. The actions move below the title when space is tight.
+- Do compose a Sidepanel inside `Modal.Content` when it opens over that Modal.
 - Do keep the list behind the panel in place, so closing returns the user to where they were.
 - Do keep one side per kind of panel across the product.
 - Don't open a Sidepanel from a Sidepanel; replace the content instead.
@@ -24,9 +26,7 @@
 
 - There is no `persistent` prop. To block outside clicks and Escape, call
   `event.preventDefault()` in `onPointerDownOutside` and `onEscapeKeyDown` on `Sidepanel.Panel`.
-- `Sidepanel.Actions` sits over the header's top-right corner; keep the title short or it can
-  run under the actions.
 - On `Sidepanel.Content`, `className` styles the padded inner box and `wrapperClassName` the
   scroll wrapper (the opposite of `Popup.Content`).
 - The surface part is `Sidepanel.Panel`, not `Sidepanel.Content`.
-- `Sidepanel.Close` and `Sidepanel.Trigger` are unstyled (Radix pass-through): use `asChild`.
+- `Sidepanel.Trigger` is unstyled. Use `asChild` with a `Button` or `IconButton`.

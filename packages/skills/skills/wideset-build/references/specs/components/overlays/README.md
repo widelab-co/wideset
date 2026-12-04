@@ -24,7 +24,7 @@ Ask in order; the first yes wins.
 | ------------ | ------------------- | -------- | ------------------- | ------------------ | ------------ |
 | Modal        | yes                 | yes      | no (centred)        | yes                | yes          |
 | StatusModal  | yes                 | yes      | no (centred)        | yes                | yes          |
-| Sidepanel    | yes                 | yes      | no (screen edge)    | no                 | no           |
+| Sidepanel    | yes                 | yes      | no (screen edge)    | yes                | no           |
 | Popup        | no (`modal` opt-in) | no       | yes                 | no                 | yes          |
 | DropdownMenu | yes while open      | no       | yes                 | n/a                | n/a          |
 | Tooltip      | no                  | no       | yes                 | n/a                | n/a          |
@@ -38,8 +38,8 @@ Non-blocking feedback is not an overlay here: `Toast`, `InlineAlert`, `SystemAle
 work (save, then close) or when something other than the trigger opens the overlay. Otherwise
 let the `Trigger` own it.
 
-**Triggers and close controls.** `*.Trigger` and `*.Close` are unstyled Radix parts: use
-`asChild` with a `Button` or `IconButton`. Exception: `Modal.Close` used bare renders the styled X.
+**Triggers and close controls.** Use `asChild` with a `Button` or `IconButton` to supply a trigger
+or custom close control. `Modal.Close` and `Sidepanel.Close` render a styled X by default.
 
 **Focus.** Modal, StatusModal and Sidepanel trap focus, move it inside on open and return it to
 the trigger on close. Popup moves focus in but does not trap it unless `modal` is set on
@@ -51,11 +51,11 @@ focus move with `autoFocusOnOpen={false}` (Modal, StatusModal) or by preventing
 `Sidepanel.Title`); it is the accessible name. Popup links `Popup.Title` automatically, or takes
 `aria-label` on `Popup.Container`. Icon-only close buttons need `aria-label`.
 
-**Portals and stacking.** Every surface portals itself to `document.body`: `Modal.Content`,
+**Portals and stacking.** Every surface portals itself to `document.body` by default: `Modal.Content`,
 `StatusModal.Content`, `Sidepanel.Panel`, `Popup.Container`, `DropdownMenu.Content`,
 `Tooltip.Content`. So a menu, select or tooltip inside a Modal or Sidepanel stacks above it
-without `z-index` work. Do not add your own Portal or Overlay around them. Popup, DropdownMenu
-and Tooltip accept `portalContainer` when content must render elsewhere.
+without `z-index` work. Do not add your own Portal or Overlay around them. Sidepanel, Popup,
+DropdownMenu and Tooltip accept `portalContainer` when content must render elsewhere.
 
 **Dismissal.** Escape and an outside click close every overlay. `persistent` (Modal,
 StatusModal, Popup) blocks both; keep a visible Cancel or X when you use it. Passing your own
@@ -66,5 +66,6 @@ StatusModal and Popup.
 `Sidepanel.Panel`, `Popup.Container`, `DropdownMenu.Content`, `Tooltip.Content`. The scrolling
 body is `Modal.Body`, `StatusModal.Body`, `Sidepanel.Content`, `Popup.Content`.
 
-**One at a time.** Do not stack blocking overlays (a Modal over a Sidepanel over a Modal).
-Anchored ones (DropdownMenu, Tooltip, Select) inside a dialog are fine.
+**Nested overlays.** Prefer one blocking overlay at a time. A Modal can open a Sidepanel, and a
+Sidepanel can open a Modal. Anchored overlays such as DropdownMenu, Tooltip and Select can open
+inside a dialog.

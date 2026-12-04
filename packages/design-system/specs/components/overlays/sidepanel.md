@@ -48,20 +48,14 @@ storybook: components-sidepanel--default
     </Button>
   </Sidepanel.Trigger>
   <Sidepanel.Panel side="right" size="sm">
-    <Sidepanel.Actions>
-      <Sidepanel.Close asChild>
-        <IconButton
-          aria-label="Close"
-          icon={RiCloseLine}
-          preset="border"
-          variant="secondary"
-          size="sm"
-        />
-      </Sidepanel.Close>
-    </Sidepanel.Actions>
     <Sidepanel.Header>
-      <Sidepanel.Title>Order #4821</Sidepanel.Title>
-      <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      <div>
+        <Sidepanel.Title>Order #4821</Sidepanel.Title>
+        <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      </div>
+      <Sidepanel.Actions>
+        <Sidepanel.Close />
+      </Sidepanel.Actions>
     </Sidepanel.Header>
     <Sidepanel.Content>…</Sidepanel.Content>
     <Sidepanel.Footer>
@@ -81,17 +75,21 @@ scrolling body; Header and Footer stay fixed.
 
 ## Choosing props
 
-| Prop      | Value                              | Use for                                                    |
-| --------- | ---------------------------------- | ---------------------------------------------------------- |
-| `side`    | on Panel: `right` (default)        | Details and edit forms, next to the content they describe. |
-|           | `left`                             | Navigation or filters that read before the content.        |
-| `size`    | on Panel: `sm`                     | Details and short forms.                                   |
-|           | `md` (default)                     | Longer forms.                                              |
-|           | `lg`                               | Tables or side-by-side content.                            |
-| `divider` | on Header / Footer, default `true` | `false` when the content already separates itself.         |
+| Prop              | Value                              | Use for                                                                        |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| `side`            | on Panel: `right` (default)        | Details and edit forms, next to the content they describe.                     |
+|                   | `left`                             | Navigation or filters that read before the content.                            |
+| `size`            | on Panel: `sm`                     | Details and short forms.                                                       |
+|                   | `md` (default)                     | Longer forms.                                                                  |
+|                   | `lg`                               | Tables or side-by-side content.                                                |
+| `portalContainer` | on Panel: DOM container            | Mounts the panel and scrim in a custom container. Defaults to `document.body`. |
+| `divider`         | on Header / Footer, default `true` | `false` when the content already separates itself.                             |
 
 Pick the smallest `size` that fits; on narrow screens every size takes the full width.
 State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Radix Dialog).
+
+Leave `portalContainer` unset when opening a Sidepanel from a Modal if the custom host is in a
+separate DOM branch. The Modal can hide that branch from screen readers.
 
 ## States
 
@@ -108,12 +106,14 @@ State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Ra
 
 - Always render `Sidepanel.Title`; it names the dialog. Without `Sidepanel.Description`, pass
   `aria-describedby={undefined}` to `Sidepanel.Panel`.
-- There is no built-in close button: put `Sidepanel.Close asChild` around an `IconButton` with an
-  `aria-label` in `Sidepanel.Actions`, or a Close button in the footer.
+- `Sidepanel.Close` renders an icon button named “Close sidepanel”. Use `asChild` for a custom
+  control, such as a Cancel button in the footer. Give custom icon-only controls an accessible name.
 - Focus moves inside on open and returns to the trigger on close; Escape and an outside click close it.
 
 ## Do / Don't
 
+- Do put `Sidepanel.Actions` inside `Sidepanel.Header` beside a wrapper for the title and description. The actions move below the title when space is tight.
+- Do compose a Sidepanel inside `Modal.Content` when it opens over that Modal.
 - Do keep the list behind the panel in place, so closing returns the user to where they were.
 - Do keep one side per kind of panel across the product.
 - Don't open a Sidepanel from a Sidepanel; replace the content instead.
@@ -123,12 +123,10 @@ State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Ra
 
 - There is no `persistent` prop. To block outside clicks and Escape, call
   `event.preventDefault()` in `onPointerDownOutside` and `onEscapeKeyDown` on `Sidepanel.Panel`.
-- `Sidepanel.Actions` sits over the header's top-right corner; keep the title short or it can
-  run under the actions.
 - On `Sidepanel.Content`, `className` styles the padded inner box and `wrapperClassName` the
   scroll wrapper (the opposite of `Popup.Content`).
 - The surface part is `Sidepanel.Panel`, not `Sidepanel.Content`.
-- `Sidepanel.Close` and `Sidepanel.Trigger` are unstyled (Radix pass-through): use `asChild`.
+- `Sidepanel.Trigger` is unstyled. Use `asChild` with a `Button` or `IconButton`.
 
 ## API
 

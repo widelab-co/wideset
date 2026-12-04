@@ -1,4 +1,4 @@
-import { RiCloseLine, RiSearchLine } from '@remixicon/react';
+import { RiSearchLine } from '@remixicon/react';
 import type { ArgTypes, Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentPropsWithoutRef } from 'react';
 import { useArgs } from 'storybook/preview-api';
@@ -79,16 +79,20 @@ Use Modal for a focused confirmation and Popup for lightweight content anchored 
 <Sidepanel>                      — root, controls open state
   <Sidepanel.Trigger />          — opens the panel
   <Sidepanel.Panel>              — panel surface; controls side and size
-    <Sidepanel.Actions>          — top-right action bar (close, search, etc.)
-      <Sidepanel.Close />        — closes the panel when triggered
-    </Sidepanel.Actions>
-    <Sidepanel.Header divider>   — top section with title and description
-      <Sidepanel.Title />        — accessible dialog title
-      <Sidepanel.Description />  — optional supporting text
+    <Sidepanel.Header divider>   — title, description, and optional actions
+      <div>
+        <Sidepanel.Title />      — accessible dialog title
+        <Sidepanel.Description /> — optional supporting text
+      </div>
+      <Sidepanel.Actions>        — close, search, and other header controls
+        <Sidepanel.Close />      — styled close icon
+      </Sidepanel.Actions>
     </Sidepanel.Header>
     <Sidepanel.Content />        — scrollable body
     <Sidepanel.Footer divider>   — action area
-      <Sidepanel.Close />        — closes the panel when triggered
+      <Sidepanel.Close asChild>
+        <Button>Cancel</Button>
+      </Sidepanel.Close>
     </Sidepanel.Footer>
   </Sidepanel.Panel>
 </Sidepanel>
@@ -213,31 +217,23 @@ export const Composition: Story = {
           <Button size="md">Open sidepanel</Button>
         </Sidepanel.Trigger>
         <Sidepanel.Panel side={side} size={size}>
-          <Sidepanel.Actions>
-            <IconButton
-              aria-label="Search"
-              icon={RiSearchLine}
-              preset="border"
-              variant="secondary"
-              size="sm"
-              type="button"
-              className="size-ws-forms-sm p-0"
-            />
-            <Sidepanel.Close asChild>
+          <Sidepanel.Header>
+            <div>
+              <Sidepanel.Title>Sidepanel Title</Sidepanel.Title>
+              <Sidepanel.Description>Sidepanel Description</Sidepanel.Description>
+            </div>
+            <Sidepanel.Actions>
               <IconButton
-                aria-label="Close sidepanel"
-                icon={RiCloseLine}
+                aria-label="Search"
+                icon={RiSearchLine}
                 preset="border"
                 variant="secondary"
                 size="sm"
                 type="button"
                 className="size-ws-forms-sm p-0"
               />
-            </Sidepanel.Close>
-          </Sidepanel.Actions>
-          <Sidepanel.Header>
-            <Sidepanel.Title>Sidepanel Title</Sidepanel.Title>
-            <Sidepanel.Description>Sidepanel Description</Sidepanel.Description>
+              <Sidepanel.Close />
+            </Sidepanel.Actions>
           </Sidepanel.Header>
           <Sidepanel.Content>Content here</Sidepanel.Content>
           <Sidepanel.Footer>
