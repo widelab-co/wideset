@@ -121,6 +121,17 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
   `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
   fails for a public component that does not forward.
+- **Parts, not types.** A component never recognises its children by type or name
+  (`child.type === Part`, `displayName`). A part written in a Server Component, or inside a
+  component of the consumer's own, has neither, and the parent renders wrong without an error.
+  Parts read what they need from context, and layout comes from CSS (`data-slot`, `:has`,
+  `:empty`). Whatever reaches the server's HTML follows from props and context, never from an
+  effect. The only exception is `asChild`, which merges into its one child; comparing a type with
+  a string or `Fragment` is fine. `src/__tests__/child-identity.test.ts` blocks new checks
+  (exceptions in `src/__tests__/server-components/child-identity-exceptions.ts`), and
+  `src/__tests__/server-components.test.tsx` renders every example and fixture three ways and
+  hydrates the server HTML (still broken: `known-failures.ts` there). Both lists only shrink:
+  `scripts/check-exception-lists.mjs` fails a branch that adds to them.
 - **Comments.** Avoid comments: names and structure should make the code clear. Write one only
   where the code cannot say why it is not obvious, never why it changed or where a value came from
   ("Figma: …", "was X, now Y"): that belongs in the commit message, changeset or PR.

@@ -21,6 +21,7 @@ case "$branch" in
   *)
     if git rev-parse --verify --quiet origin/develop >/dev/null; then
       node scripts/check-changeset.mjs origin/develop HEAD || exit 1
+      node scripts/check-exception-lists.mjs origin/develop HEAD || exit 1
     else
       echo "⚠ origin/develop not found, skipping the changeset check (git fetch origin develop)." >&2
     fi
