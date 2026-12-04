@@ -1,4 +1,3 @@
-/** An icon-only item: the item finds the icon by its type to size itself as a square. */
 import { RiLayoutGridLine, RiListCheck } from '@remixicon/react';
 import { SegmentedControl } from '@wideset/react';
 

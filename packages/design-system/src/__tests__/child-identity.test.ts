@@ -6,15 +6,6 @@ import { describe, expect, it } from 'vitest';
 
 import { allowed, toFix } from './server-components/child-identity-exceptions';
 
-/*
-  A component does not recognise its children by type (`child.type === Part`) or by name
-  (`displayName`): a part that comes from a Server Component or from a component of the
-  consumer's own has neither, and the parent renders wrong without an error (AGENTS.md,
-  Conventions, Behaviour). Parts read what they need from context; layout comes from CSS.
-
-  This counts such reads per file and compares them with child-identity-exceptions.ts. A new
-  read fails; a fixed one fails too, until the count there is lowered, so the list only shrinks.
-*/
 const SRC = resolve(__dirname, '..');
 const COMPONENTS = join(SRC, 'components');
 const SKIP = /\.(test|stories)\.tsx?$|\/examples\/|\/__snapshots__\//;
@@ -29,7 +20,6 @@ const isLiteral = (node: ts.Node) =>
 const isTypeRead = (node: ts.Node) =>
   ts.isPropertyAccessExpression(node) && node.name.text === 'type';
 
-/** `x.type ===/!== Something` (not a string: `event.type === 'click'` is fine) and `.displayName` reads. */
 function countReads(file: string) {
   const sf = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
   let count = 0;

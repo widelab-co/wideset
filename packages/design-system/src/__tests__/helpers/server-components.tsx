@@ -5,16 +5,6 @@ import { vi } from 'vitest';
 
 import { normalizeSnapshotIds } from './stable-id-serializer';
 
-/**
- * How a consumer's file hands Wideset parts to a parent:
- * - `direct`: the parts themselves, as in a Client Component;
- * - `wrapper`: each part inside a component of the consumer's own;
- * - `lazy`: each part as `React.lazy`, which is what the browser gets for a part written in a
- *   Server Component (a client reference).
- *
- * A parent that recognises its parts by `child.type` or `displayName` renders differently in
- * the last two.
- */
 export const MODES = ['direct', 'wrapper', 'lazy'] as const;
 export type Mode = (typeof MODES)[number];
 
@@ -30,7 +20,6 @@ const isComponent = (name: string, value: unknown) => {
   return kind === FORWARD_REF || kind === MEMO;
 };
 
-/** Replaces every component the package exports, and every part attached to it, by `mode`. */
 export function wrapLibrary(actual: Record<string, unknown>, mode: Exclude<Mode, 'direct'>) {
   const wrapped = new Map<unknown, unknown>();
 
@@ -55,11 +44,6 @@ export function wrapLibrary(actual: Record<string, unknown>, mode: Exclude<Mode,
   );
 }
 
-/**
- * Loads every module once per mode. Each mode gets its own copy of the library, with
- * `@wideset/react` replaced for the files that import it by name (examples and fixtures);
- * the library's own files import each other by path, so their internals stay untouched.
- */
 export async function loadInEveryMode(loaders: Record<string, () => Promise<unknown>>) {
   const loaded = {} as Record<Mode, Record<string, ComponentType>>;
   for (const mode of MODES) {
@@ -96,7 +80,6 @@ const tidy = <T extends Element | DocumentFragment>(root: T) => {
 };
 const lines = (html: string) => html.replace(/></g, '>\n<');
 
-/** The page in the browser, after effects: portals included, generated ids numbered. */
 export async function renderToMarkup(Example: ComponentType) {
   await act(async () => {
     render(
@@ -110,7 +93,6 @@ export async function renderToMarkup(Example: ComponentType) {
   return markup;
 }
 
-/** The HTML a server sends: lazy parts resolved, no effects run. */
 export async function prerenderToMarkup(Example: ComponentType) {
   const { prelude } = await prerender(
     <Suspense fallback={null}>
