@@ -41,7 +41,6 @@ const NO_ELEMENT = new Set([
 // fixed; never add one.
 const NOT_YET_FORWARDING = new Set([
   'AccordionIcon',
-  'ActionTile',
   'AvatarAgent',
   'AvatarGroup',
   'AvatarIcon',
@@ -106,7 +105,6 @@ const NOT_YET_FORWARDING = new Set([
   'TextInputIconButton',
   'TextInputPrefix',
   'TextInputSuffix',
-  'Tile',
   'TimePicker',
   'ToastAction',
   'ToastDescription',

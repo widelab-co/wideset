@@ -3,6 +3,10 @@ import type { VariantProps } from 'class-variance-authority';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { actionTileVariants } from './ActionTile.variants';
+import type { ActionTileDescription } from './ActionTileDescription';
+import type { ActionTileEntity } from './ActionTileEntity';
+import type { ActionTileIcon } from './ActionTileIcon';
+import type { ActionTileTitle } from './ActionTileTitle';
 
 /** Shared content and behavior options. */
 type ActionTileSharedProps = {
@@ -20,8 +24,6 @@ type ActionTileSharedProps = {
   icon?: RemixiconComponentType;
   /** Disables the tile. Native `disabled` on `<button>`, `aria-disabled` otherwise. */
   disabled?: boolean;
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLElement>;
 } & MotionProps &
   Omit<VariantProps<typeof actionTileVariants>, 'isInteractive'>;
 
@@ -52,6 +54,15 @@ type ActionTileAsLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>,
 
 /** A tile that performs an action or links to a destination. */
 export type ActionTileProps = ActionTileAsButtonProps | ActionTileAsLinkProps;
+
+export type ActionTileWithSubComponents = React.ForwardRefExoticComponent<
+  ActionTileProps & React.RefAttributes<HTMLElement>
+> & {
+  Title: typeof ActionTileTitle;
+  Description: typeof ActionTileDescription;
+  Entity: typeof ActionTileEntity;
+  Icon: typeof ActionTileIcon;
+};
 
 /** The primary title text. */
 export type TitleProps = React.HTMLAttributes<HTMLParagraphElement> & {

@@ -1,6 +1,7 @@
 import { RiArrowRightSLine, RiBugLine } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ActionTile } from './ActionTile';
@@ -229,6 +230,20 @@ describe('ActionTile', () => {
         'action-tile-icon',
       ]);
     });
+  });
+});
+
+describe('ActionTile ref', () => {
+  it.each([
+    { name: 'static', props: { title: 'Settings' } },
+    { name: 'button', props: { title: 'Settings', type: 'button' as const } },
+    { name: 'link', props: { title: 'Settings', href: '/settings' } },
+    { name: 'asChild', props: { asChild: true, children: <a href="/settings">Settings</a> } },
+  ])('forwards the ref to the $name element', ({ props }) => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(<ActionTile {...props} ref={ref} />);
+
+    expect(ref.current).toBe(container.firstElementChild);
   });
 });
 

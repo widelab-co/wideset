@@ -1,6 +1,7 @@
 import { RiBugLine } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Tile } from './Tile';
@@ -168,6 +169,19 @@ describe('Tile', () => {
       await user.tab();
       expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
     });
+  });
+});
+
+describe('Tile ref', () => {
+  it.each([false, true])('forwards the ref with asChild=%s', (asChild) => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(
+      <Tile ref={ref} asChild={asChild}>
+        <div>Team</div>
+      </Tile>,
+    );
+
+    expect(ref.current).toBe(container.firstElementChild);
   });
 });
 
