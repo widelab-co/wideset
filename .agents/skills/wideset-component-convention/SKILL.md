@@ -96,6 +96,7 @@ Check each refactored component for:
 - [ ] Compound subcomponents attached as properties (e.g. `Button.Icon = ButtonIcon`)
 - [ ] Public API uses a single top-level component (e.g. `<ComboBox>`), not Radix-style `.Root`. Providers, context, and primitive wrappers are hidden inside — users write `<ComboBox><ComboBox.Trigger /></ComboBox>`, never `<ComboBox.Root>` or `<ComboBox.Provider>`. See `Accordion` for reference.
 - [ ] Parent→child data shared via Context in `Component.context.tsx` when subcomponents need parent state
+- [ ] No parent recognises its children by type or name (`child.type === Part`, `displayName`): a part from a Server Component or inside the consumer's own component has neither. Parts read state from context; layout comes from CSS (`data-slot`, `:has`, `:empty`). Only `asChild` may look at its one child. `src/__tests__/child-identity.test.ts` and `server-components.test.tsx` enforce it; see the TreeView `Branch` / `Item` split for the pattern
 - [ ] Context hook throws with convention: `use{X}Context must be used within a <{X}>`
 - [ ] Comments are avoided; one appears only where the code cannot say why it is not obvious, never why it changed or where a value came from ("Figma: …", "was X, now Y"): that goes in the commit message, changeset or PR
 

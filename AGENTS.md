@@ -115,6 +115,15 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
+- **Parts, not types.** A component never recognises its children by type or name
+  (`child.type === Part`, `displayName`). A part written in a Server Component, or inside a
+  component of the consumer's own, has neither, and the parent renders wrong without an error.
+  Parts read what they need from context, and layout comes from CSS (`data-slot`, `:has`,
+  `:empty`). Whatever reaches the server's HTML follows from props and context, never from an
+  effect. The only exception is `asChild`, which merges into its one child.
+  `src/__tests__/child-identity.test.ts` blocks new checks (exceptions in
+  `src/__tests__/server-components/child-identity-exceptions.ts`, a list that only shrinks), and
+  `src/__tests__/server-components.test.tsx` renders every example and fixture three ways.
   A component that renders an element is `forwardRef` even when it works without it: React 19
   passes `ref` as a prop, React 18 (still in the peer range) drops it, and an `asChild` parent
   (toolbar item, tooltip trigger) then cannot register or focus the element. When the component
