@@ -3,7 +3,7 @@
 exports[`Calendar > Snapshots > should match snapshot for days view 1`] = `
 <div>
   <div
-    class="rdp-root p-ws-5 w-fit"
+    class="rdp-root p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible"
     data-mode="single"
     data-slot="calendar"
     lang="en-US"
@@ -712,7 +712,7 @@ exports[`Calendar > Snapshots > should match snapshot for days view 1`] = `
 exports[`Calendar > Snapshots > should match snapshot for range mode 1`] = `
 <div>
   <div
-    class="rdp-root p-ws-5 w-fit"
+    class="rdp-root p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible"
     data-mode="range"
     data-slot="calendar"
     lang="en-US"
@@ -1433,7 +1433,7 @@ exports[`Calendar > Snapshots > should match snapshot for range mode 1`] = `
 exports[`Calendar > Snapshots > should match snapshot with footer 1`] = `
 <div>
   <div
-    class="rdp-root p-ws-5 w-fit"
+    class="rdp-root p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible"
     data-mode="single"
     data-slot="calendar"
     lang="en-US"

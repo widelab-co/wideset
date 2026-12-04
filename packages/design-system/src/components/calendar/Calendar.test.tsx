@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
 
@@ -232,6 +232,18 @@ describe('Calendar', () => {
       );
 
       expect(screen.getByRole('grid', { name: 'April 2024' })).toBeInTheDocument();
+    });
+  });
+
+  describe('Today', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('marks today in the timeZone, not the browser time zone', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-04T12:00:00Z'));
+      const { container } = render(<Calendar mode="single" timeZone="Pacific/Kiritimati" />);
+
+      expect(container.querySelector('[data-today]')).toHaveAttribute('data-day', '2026-12-05');
     });
   });
 });
