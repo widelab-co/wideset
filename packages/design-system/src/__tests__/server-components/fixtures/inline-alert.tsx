@@ -1,4 +1,3 @@
-/** InlineAlert with a title and a message: the parent sorts them into place by their type. */
 import { InlineAlert } from '@wideset/react';
 
 export default function InlineAlertComposed() {

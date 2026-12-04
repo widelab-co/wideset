@@ -1,4 +1,3 @@
-/** SystemAlert with a message and an action: the parent sorts them into place by their type. */
 import { SystemAlert } from '@wideset/react';
 
 export default function SystemAlertComposed() {

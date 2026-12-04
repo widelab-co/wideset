@@ -1,4 +1,3 @@
-/** ProgressStepper built from steps: the parent finds its steps by their type to number and link them. */
 import { ProgressStepper } from '@wideset/react';
 
 export default function ProgressStepperComposed() {

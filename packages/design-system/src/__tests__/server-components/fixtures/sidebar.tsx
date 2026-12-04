@@ -1,4 +1,3 @@
-/** A section with content only for the collapsed sidebar: the parent drops it by its parts' type. */
 import { Sidebar } from '@wideset/react';
 
 export default function SidebarCollapsedOnly() {

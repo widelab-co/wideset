@@ -1,4 +1,3 @@
-/** ComboBox with a prefix icon: the parent finds the prefix by its type to make room for it. */
 import { RiSearchLine } from '@remixicon/react';
 import { ComboBox } from '@wideset/react';
 

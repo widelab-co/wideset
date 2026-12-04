@@ -1,9 +1,3 @@
-/**
- * Files under src/components allowed to check a child by type or `displayName`, with the number
- * of checks (child-identity.test.ts). Paths are relative to src/.
- */
-
-/** Allowed for good: `asChild`, where the parent must look at the single element it merges into. */
 export const allowed: Record<string, { count: number; reason: string }> = {
   'components/progress-bar/ProgressBar.tsx': {
     count: 1,
@@ -11,7 +5,6 @@ export const allowed: Record<string, { count: number; reason: string }> = {
   },
 };
 
-/** Still to fix (parent task: components work in Server Components). Only shrinks. */
 export const toFix: Record<string, number> = {
   'components/breadcrumbs/Breadcrumbs.logic.tsx': 1,
   'components/combo-box/ComboBox.tsx': 4,

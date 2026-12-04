@@ -1,9 +1,3 @@
-/**
- * Components that still render differently when their parts come from a Server Component or
- * from a component of the consumer's own, with the examples and fixtures that show it.
- * server-components.test.tsx fails when a listed file renders the same every way, so the list
- * only shrinks. The docs' Next.js section (apps/docs installation.mdx) names the same components.
- */
 export const knownFailures: Record<string, string[]> = {
   Breadcrumbs: ['__tests__/server-components/fixtures/breadcrumbs.tsx'],
   ComboBox: ['__tests__/server-components/fixtures/combo-box.tsx'],

@@ -1,4 +1,3 @@
-/** Select with its own trigger and list: the parent picks its composed layout by the parts' type. */
 import { Select } from '@wideset/react';
 
 export default function SelectComposed() {

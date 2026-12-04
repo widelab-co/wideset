@@ -1,4 +1,3 @@
-/** A divider placed by hand: the parent finds it by its type to hide it from screen readers. */
 import { Breadcrumbs } from '@wideset/react';
 
 export default function BreadcrumbsOwnDivider() {
