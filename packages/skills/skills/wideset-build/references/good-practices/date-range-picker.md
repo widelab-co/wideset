@@ -44,8 +44,8 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
   when it equals a preset.
 - A preset closes the popup; a hand-picked range leaves it open so the user can adjust it.
 - Preset ranges are worked out from `today` (the viewer's date unless the prop is set). Week
-  presets start on the calendar grid's first day: `weekStartsOn`, else Monday with `ISOWeek`, else
-  the `locale`'s (Sunday for the default en-US).
+  presets start on the calendar grid's first day: Monday with `ISOWeek` or `broadcastCalendar`, else
+  `weekStartsOn`, else the `locale`'s (Sunday for the default en-US).
 - With `defaultDatePreset` the field shows the preset's label from the first render; its range is
   worked out from the viewer's date after hydration, since a server cannot know it. Pass `today`
   when the page knows that date on the server.
