@@ -1,12 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import {
-  loadInEveryMode,
-  type Mode,
-  MODES,
-  prerenderToMarkup,
-  renderToMarkup,
-} from './helpers/server-components';
+import { loadInEveryMode, type Mode, MODES, serverAndHydrated } from './helpers/server-components';
 import { knownFailures } from './server-components/known-failures';
 
 const loaders = {
@@ -28,11 +25,13 @@ beforeAll(async () => {
 
 const renderEveryWay = async (path: string) => {
   const markup = {} as Record<Mode, string>;
+  const recovered = {} as Record<Mode, unknown[]>;
   for (const mode of MODES) {
-    const Example = loaded[mode][path];
-    markup[mode] = `${await prerenderToMarkup(Example)}\n\n${await renderToMarkup(Example)}`;
+    const result = await serverAndHydrated(loaded[mode][path]);
+    markup[mode] = `${result.server}\n\n${result.hydrated}`;
+    recovered[mode] = result.recovered;
   }
-  return markup;
+  return { ...markup, recovered };
 };
 
 describe('server components', () => {
@@ -42,7 +41,7 @@ describe('server components', () => {
   });
 
   it.each(paths.map((path) => [fromSrc(path), path]))('%s', async (file, path) => {
-    const { direct, wrapper, lazy } = await renderEveryWay(path);
+    const { direct, wrapper, lazy, recovered } = await renderEveryWay(path);
     const component = knownPaths.get(file);
     if (component) {
       expect(
@@ -51,7 +50,26 @@ describe('server components', () => {
       ).toBe(true);
       return;
     }
+    expect(recovered, 'hydration recovered from a mismatch').toEqual({
+      direct: [],
+      wrapper: [],
+      lazy: [],
+    });
     expect(wrapper, 'parts wrapped in a component of the consumer').toBe(direct);
     expect(lazy, 'parts from a Server Component (React.lazy)').toBe(direct);
+  });
+
+  it("names every known failure in the docs' Next.js section", () => {
+    const docs = readFileSync(
+      resolve(__dirname, '../../../../apps/docs/src/content/docs/installation.mdx'),
+      'utf8',
+    );
+    const note =
+      /\{\/\* known-failures:start \*\/\}([\s\S]*?)\{\/\* known-failures:end \*\/\}/.exec(docs);
+    expect(note, 'the known-failures note in installation.mdx').not.toBeNull();
+    const named = [...(note?.[1] ?? '').matchAll(/`(\w+)`/g)].map(([, name]) => name);
+    expect(named.filter((name) => /^[A-Z]/.test(name)).sort()).toEqual(
+      Object.keys(knownFailures).sort(),
+    );
   });
 });

@@ -1,5 +1,6 @@
-import { act, cleanup, render } from '@testing-library/react';
+import { act } from '@testing-library/react';
 import React, { type ComponentType, Suspense } from 'react';
+import { hydrateRoot, type Root } from 'react-dom/client';
 import { prerender } from 'react-dom/static';
 import { vi } from 'vitest';
 
@@ -69,9 +70,9 @@ export async function loadInEveryMode(loaders: Record<string, () => Promise<unkn
 const tidy = <T extends Element | DocumentFragment>(root: T) => {
   const node = normalizeSnapshotIds(root);
   for (const element of node.querySelectorAll('*')) {
-    // React leaves style="" on content it hid while a lazy part loaded.
+    // Keep: React leaves style="" on content it hid while a lazy part loaded.
     if (element.getAttribute('style') === '') element.removeAttribute('style');
-    // An attribute set from an effect lands last; only its value matters.
+    // Keep: React DOM appends an attribute set from an effect; only its value matters.
     const attributes = [...element.attributes].sort((a, b) => a.name.localeCompare(b.name));
     for (const { name } of attributes) element.removeAttribute(name);
     for (const { name, value } of attributes) element.setAttribute(name, value);
@@ -80,28 +81,35 @@ const tidy = <T extends Element | DocumentFragment>(root: T) => {
 };
 const lines = (html: string) => html.replace(/></g, '>\n<');
 
-export async function renderToMarkup(Example: ComponentType) {
-  await act(async () => {
-    render(
-      <Suspense fallback={null}>
-        <Example />
-      </Suspense>,
-    );
-  });
-  const markup = lines(tidy(document.body).innerHTML);
-  cleanup();
-  return markup;
-}
-
-export async function prerenderToMarkup(Example: ComponentType) {
-  const { prelude } = await prerender(
+export async function serverAndHydrated(Example: ComponentType) {
+  const app = (
     <Suspense fallback={null}>
       <Example />
-    </Suspense>,
+    </Suspense>
   );
+  const { prelude } = await prerender(app);
+  const html = await new Response(prelude).text();
+
   const template = document.createElement('template');
-  template.innerHTML = (await new Response(prelude).text()).replace(/<!--[^>]*-->/g, '');
+  template.innerHTML = html.replace(/<!--[^>]*-->/g, '');
+  const server = document.createElement('div');
+  server.append(tidy(template.content));
+
   const container = document.createElement('div');
-  container.append(tidy(template.content));
-  return lines(container.innerHTML);
+  container.innerHTML = html;
+  document.body.append(container);
+  const recovered: unknown[] = [];
+  let root: Root | undefined;
+  await act(async () => {
+    root = hydrateRoot(container, app, { onRecoverableError: (error) => recovered.push(error) });
+  });
+  const hydrated = tidy(document.body.cloneNode(true) as HTMLElement);
+  act(() => root?.unmount());
+  document.body.innerHTML = '';
+
+  return {
+    server: lines(server.innerHTML),
+    hydrated: lines(hydrated.innerHTML),
+    recovered,
+  };
 }
