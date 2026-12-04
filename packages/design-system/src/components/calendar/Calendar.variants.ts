@@ -61,6 +61,7 @@ export const calendarGridCellClassName = cn(
   'typography-label-md rounded-ws-control-lg h-ws-16 flex items-center justify-center',
   'text-ws-static-subtle',
   'hover:bg-ws-dynamic-secondary-alpha-hover active:bg-ws-dynamic-secondary-alpha-pressed',
+  'disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent disabled:active:bg-transparent',
   'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default',
 );
 

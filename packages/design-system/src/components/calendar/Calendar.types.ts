@@ -1,3 +1,4 @@
+import type { Locale } from 'date-fns';
 import type * as React from 'react';
 import type { CalendarMonth, DayPickerProps } from 'react-day-picker';
 
@@ -33,7 +34,7 @@ export type CalendarProps = DayPickerProps &
       title?: string;
       /** Accessible label for the month listbox. Defaults to `'Month selection'`. */
       ariaLabel?: string;
-      /** 12-element array of month abbreviations. Defaults to `['Jan', 'Feb', …, 'Dec']`. */
+      /** 12-element array of month abbreviations. Defaults to the abbreviations of `locale`. */
       months?: string[];
     };
     /** Labels for the year grid picker. */
@@ -49,28 +50,10 @@ export type CalendarProps = DayPickerProps &
     };
   };
 
-/** The month and year caption with navigation controls. */
-export type CalendarMonthCaptionProps = MotionProps & {
+/** The month and year caption with navigation controls. Reads the rest from the calendar. */
+export type CalendarMonthCaptionProps = {
   /** The month being rendered, as provided by react-day-picker. */
   calendarMonth: CalendarMonth;
-  /** The first displayed month. Navigation is always computed relative to it so all months move together. */
-  displayMonth: Date;
-  /** Total number of months shown side by side. Defaults to 1. */
-  numberOfMonths?: number;
-  /** Fired when the displayed month changes (e.g. via month/year picker selection). */
-  onMonthChange: (date: Date) => void;
-  /** Fired when a month is picked from the month popover. Receives the month index (0–11). */
-  onMonthSelect?: (month: number) => void;
-  /** Fired when a year is picked from the year popover. Receives the four-digit year. */
-  onYearSelect?: (year: number) => void;
-  /** Number of years shown per page in the year picker popover. Defaults to 16. */
-  yearsPerPage?: number;
-  /** Accessible labels for the navigation buttons and picker triggers. */
-  ariaLabels?: CalendarProps['monthCaptionAriaLabels'];
-  /** Labels forwarded to the month grid picker. */
-  monthGridLabels?: CalendarProps['monthGridLabels'];
-  /** Labels forwarded to the year grid picker. */
-  yearGridLabels?: CalendarProps['yearGridLabels'];
 };
 
 /** A month selection grid. */
@@ -83,8 +66,12 @@ export type CalendarMonthGridProps = MotionProps & {
   title?: string;
   /** Accessible label for the month listbox. Defaults to `'Month selection'`. */
   ariaLabel?: string;
-  /** 12-element array of month abbreviations. Defaults to `['Jan', 'Feb', …, 'Dec']`. */
+  /** 12-element array of month abbreviations. Defaults to the abbreviations of `locale`. */
   months?: string[];
+  /** The locale the default month abbreviations are written in. Defaults to English. */
+  locale?: Locale;
+  /** Whether the month at an index (0–11) cannot be picked. */
+  isMonthDisabled?: (month: number) => boolean;
 };
 
 /** A year selection grid. */
@@ -95,6 +82,10 @@ export type CalendarYearGridProps = MotionProps & {
   selectedYear?: number;
   /** Number of years shown per page. Defaults to 16. */
   yearsPerPage?: number;
+  /** The earliest year that can be picked. */
+  minYear?: number;
+  /** The latest year that can be picked. */
+  maxYear?: number;
   /** Fired when a year cell is clicked. Receives the four-digit year. */
   onYearSelect?: (year: number) => void;
   /** Title shown above the year grid. Defaults to `'Select year'`. */

@@ -1,11 +1,14 @@
 import { startOfMonth, subMonths } from 'date-fns';
+import { enUS } from 'date-fns/locale/en-US';
 import * as React from 'react';
 import { DayPicker } from 'react-day-picker';
 import { DATE_PARSE_REFERENCE } from 'src/consts';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { CalendarContext, type CalendarContextValue } from './Calendar.context';
 import { useToday } from './Calendar.hooks';
+import { clampMonth, getMonthBounds } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
 import {
   calendarClassNames,
@@ -62,61 +65,92 @@ const Calendar = ({
     () => controlledMonth ?? getInitialMonth(props, defaultMonth),
   );
 
+  const bounds = React.useMemo(
+    () => getMonthBounds(props.startMonth, props.endMonth, props.numberOfMonths),
+    [props.startMonth, props.endMonth, props.numberOfMonths],
+  );
+
   const knownMonth = controlledMonth ?? internalMonth ?? (today && startOfMonth(today));
   const isPending = knownMonth === undefined;
-  const currentMonth = knownMonth ?? DATE_PARSE_REFERENCE;
+  const currentMonth = knownMonth ? clampMonth(knownMonth, bounds) : DATE_PARSE_REFERENCE;
 
   const handleMonthChange = React.useCallback(
-    (nextMonth: Date) => {
+    (requestedMonth: Date) => {
+      const nextMonth = clampMonth(requestedMonth, bounds);
       if (!isControlled) {
         setInternalMonth(nextMonth);
       }
       onMonthChange?.(nextMonth);
     },
-    [isControlled, onMonthChange],
+    [bounds, isControlled, onMonthChange],
+  );
+
+  const locale = React.useMemo(() => ({ ...enUS, ...props.locale }), [props.locale]);
+
+  const context = React.useMemo<CalendarContextValue>(
+    () => ({
+      displayMonth: currentMonth,
+      bounds,
+      locale,
+      numberOfMonths: props.numberOfMonths,
+      startMonth: props.startMonth,
+      endMonth: props.endMonth,
+      onMonthChange: handleMonthChange,
+      onMonthSelect,
+      onYearSelect,
+      yearsPerPage,
+      monthCaptionAriaLabels,
+      monthGridLabels,
+      yearGridLabels,
+      motion,
+    }),
+    [
+      currentMonth,
+      bounds,
+      locale,
+      props.numberOfMonths,
+      props.startMonth,
+      props.endMonth,
+      handleMonthChange,
+      onMonthSelect,
+      onYearSelect,
+      yearsPerPage,
+      monthCaptionAriaLabels,
+      monthGridLabels,
+      yearGridLabels,
+      motion,
+    ],
   );
 
   return (
-    <DayPicker
-      month={currentMonth}
-      onMonthChange={handleMonthChange}
-      showOutsideDays={showOutsideDays}
-      hideNavigation
-      className={cn(calendarRootClassName, className)}
-      classNames={Object.fromEntries(
-        Object.entries(calendarClassNames).map(([key, value]) => [
-          key,
-          cn(
-            value,
-            key === 'day_button' && calendarMotionVariants({ enabled: motion }),
-            classNames?.[key as keyof typeof classNames],
-          ),
-        ]),
-      )}
-      components={{
-        MonthCaption: ({ calendarMonth }) => (
-          <CalendarMonthCaption
-            calendarMonth={calendarMonth}
-            displayMonth={currentMonth}
-            numberOfMonths={props.numberOfMonths}
-            onMonthChange={handleMonthChange}
-            onMonthSelect={onMonthSelect}
-            onYearSelect={onYearSelect}
-            yearsPerPage={yearsPerPage}
-            ariaLabels={monthCaptionAriaLabels}
-            monthGridLabels={monthGridLabels}
-            yearGridLabels={yearGridLabels}
-            defaultMotion={motion}
-          />
-        ),
-        ...components,
-      }}
-      footer={footer && <CalendarFooter footer={footer} />}
-      data-slot="calendar"
-      data-pending={isPending || undefined}
-      {...props}
-      today={today ?? todayOutsideView(currentMonth)}
-    />
+    <CalendarContext.Provider value={context}>
+      <DayPicker
+        month={currentMonth}
+        onMonthChange={handleMonthChange}
+        showOutsideDays={showOutsideDays}
+        hideNavigation
+        className={cn(calendarRootClassName, className)}
+        classNames={Object.fromEntries(
+          Object.entries(calendarClassNames).map(([key, value]) => [
+            key,
+            cn(
+              value,
+              key === 'day_button' && calendarMotionVariants({ enabled: motion }),
+              classNames?.[key as keyof typeof classNames],
+            ),
+          ]),
+        )}
+        components={{
+          MonthCaption: CalendarMonthCaption,
+          ...components,
+        }}
+        footer={footer && <CalendarFooter footer={footer} />}
+        data-slot="calendar"
+        data-pending={isPending || undefined}
+        {...props}
+        today={today ?? todayOutsideView(currentMonth)}
+      />
+    </CalendarContext.Provider>
   );
 };
 Calendar.displayName = 'Calendar';

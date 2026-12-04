@@ -48,6 +48,7 @@ const [day, setDay] = useState<Date | undefined>();
 |                                            | `true`                               | ranges that often cross into the next month                             |
 | `footer`                                   | node                                 | why days are disabled, or the current selection                         |
 | `month` / `defaultMonth` / `onMonthChange` | `Date`                               | control which month is shown                                            |
+| `startMonth` / `endMonth`                  | `Date`                               | limit navigation: the arrows and the month and year grids stop there    |
 | `onMonthSelect` / `onYearSelect`           | `(month) => void` / `(year) => void` | react to the header's month and year grids                              |
 | `yearsPerPage`                             | number, default `16`                 | years per page in the year grid                                         |
 
@@ -56,13 +57,15 @@ const [day, setDay] = useState<Date | undefined>();
 - Days: default, hover, today, selected, in range, disabled, outside (when shown). Disabled days
   cannot be picked and the keyboard skips them.
 - The calendar opens on the month of the selected date (or `defaultMonth`), then follows
-  navigation.
+  navigation, within `startMonth` and `endMonth` when set.
+- Header arrows, months and years outside `startMonth`–`endMonth` are disabled.
 
 ## Content
 
 - When the reason for disabled days is not obvious, say it in `footer` ("Weekends are closed.").
-- Translate the header and grid labels with `monthCaptionAriaLabels`, `monthGridLabels`
-  (`title`, `ariaLabel`, `months`) and `yearGridLabels`; pass `locale` for day and month names.
+- Pass `locale` for day and month names; the header and the month grid follow it. Translate the
+  remaining labels with `monthCaptionAriaLabels`, `monthGridLabels` (`title`, `ariaLabel`, and
+  `months`, which replaces the locale's month names) and `yearGridLabels`.
 
 ## Accessibility
 

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { pl } from 'react-day-picker/locale';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
@@ -123,6 +124,195 @@ describe('Calendar', () => {
 
       await user.click(screen.getByLabelText('Select year'));
       expect(screen.getByRole('listbox', { name: 'Year selection' })).toBeInTheDocument();
+    });
+  });
+
+  describe('Caption', () => {
+    it('keeps the month grid open when the parent re-renders', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      rerender(<Calendar mode="single" month={new Date(2025, 0, 1)} footer="Pick a date" />);
+
+      expect(screen.getByRole('listbox', { name: 'Month selection' })).toBeInTheDocument();
+    });
+  });
+
+  describe('Locale', () => {
+    it('names the month in the header in the locale', () => {
+      render(<Calendar mode="single" month={new Date(2025, 0, 1)} locale={pl} />);
+
+      expect(screen.getByRole('button', { name: 'Select month' })).toHaveTextContent('styczeń');
+    });
+
+    it('names the months in the month grid in the locale', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" month={new Date(2025, 0, 1)} locale={pl} />);
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+        'sty',
+        'lut',
+        'mar',
+        'kwi',
+        'maj',
+        'cze',
+        'lip',
+        'sie',
+        'wrz',
+        'paź',
+        'lis',
+        'gru',
+      ]);
+    });
+
+    it('prefers months from monthGridLabels over the locale', async () => {
+      const user = userEvent.setup();
+      const months = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      render(
+        <Calendar
+          mode="single"
+          month={new Date(2025, 0, 1)}
+          locale={pl}
+          monthGridLabels={{ months }}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(months);
+    });
+  });
+
+  describe('Navigation bounds', () => {
+    it('disables the previous arrows on startMonth', () => {
+      render(
+        <Calendar mode="single" month={new Date(2025, 0, 1)} startMonth={new Date(2025, 0, 1)} />,
+      );
+
+      expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Previous year' })).toBeDisabled();
+    });
+
+    it('moves a year forward no further than endMonth', async () => {
+      const user = userEvent.setup();
+      const onMonthChange = vi.fn();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 5, 1)}
+          endMonth={new Date(2025, 8, 1)}
+          onMonthChange={onMonthChange}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Next year' }));
+
+      expect(onMonthChange).toHaveBeenCalledWith(new Date(2025, 8, 1));
+    });
+
+    it('keeps the last of several months within endMonth', () => {
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          defaultMonth={new Date(2025, 10, 1)}
+          endMonth={new Date(2025, 11, 1)}
+        />,
+      );
+
+      expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Next year' })).toBeDisabled();
+    });
+
+    it('disables months outside the bounds in the month grid', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 5, 1)}
+          startMonth={new Date(2025, 2, 1)}
+          endMonth={new Date(2025, 9, 1)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+      const disabled = screen
+        .getAllByRole('option')
+        .filter((option) => option.matches(':disabled'))
+        .map((option) => option.textContent);
+      expect(disabled).toEqual(['Jan', 'Feb', 'Nov', 'Dec']);
+    });
+
+    it('disables years outside the bounds in the year grid', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 5, 1)}
+          startMonth={new Date(2020, 0, 1)}
+          endMonth={new Date(2026, 11, 1)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+
+      const enabled = screen
+        .getAllByRole('option')
+        .filter((option) => !option.matches(':disabled'))
+        .map((option) => option.textContent);
+      expect(enabled).toEqual(['2020', '2021', '2022', '2023', '2024', '2025', '2026']);
+    });
+
+    it('disables year pages that hold no year within the bounds', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 5, 1)}
+          startMonth={new Date(2020, 0, 1)}
+          endMonth={new Date(2026, 11, 1)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+
+      expect(screen.getByRole('button', { name: 'Previous years' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Next years' })).toBeDisabled();
+    });
+
+    it('shows a controlled month outside the bounds on the nearest bound', () => {
+      render(
+        <Calendar
+          mode="single"
+          month={new Date(2024, 0, 1)}
+          startMonth={new Date(2025, 2, 1)}
+          onMonthChange={() => {}}
+        />,
+      );
+
+      expect(screen.getByRole('grid', { name: 'March 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+    });
+
+    it('moves a picked year that lands before startMonth onto startMonth', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2021, 2, 1)}
+          startMonth={new Date(2020, 5, 1)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('option', { name: '2020' }));
+
+      expect(screen.getByRole('grid', { name: 'June 2020' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Select month' })).toHaveTextContent('June');
     });
   });
 

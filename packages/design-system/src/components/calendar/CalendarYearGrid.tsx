@@ -21,6 +21,8 @@ const CalendarYearGrid = ({
   baseYear,
   selectedYear,
   yearsPerPage = 16,
+  minYear,
+  maxYear,
   onYearSelect,
   title = 'Select year',
   ariaLabel = 'Year selection',
@@ -32,6 +34,8 @@ const CalendarYearGrid = ({
   const [pageOffset, setPageOffset] = useState(0);
   const displayedYear = baseYear + pageOffset * yearsPerPage;
   const years = getYearsPage(displayedYear, yearsPerPage);
+  const isYearOutsideBounds = (year: number) =>
+    (minYear !== undefined && year < minYear) || (maxYear !== undefined && year > maxYear);
 
   return (
     <div data-slot="calendar-year-grid" className="p-ws-5" role="listbox" aria-label={ariaLabel}>
@@ -43,6 +47,7 @@ const CalendarYearGrid = ({
           size="md"
           defaultMotion={motion}
           aria-label={prevYearsAriaLabel}
+          disabled={minYear !== undefined && years[0] <= minYear}
           onClick={() => setPageOffset((prev) => prev - 1)}
           data-testid="prev-year-button"
         />
@@ -56,6 +61,7 @@ const CalendarYearGrid = ({
           size="md"
           defaultMotion={motion}
           aria-label={nextYearsAriaLabel}
+          disabled={maxYear !== undefined && years[years.length - 1] >= maxYear}
           onClick={() => setPageOffset((prev) => prev + 1)}
           data-testid="next-year-button"
         />
@@ -70,6 +76,7 @@ const CalendarYearGrid = ({
               role="option"
               type="button"
               aria-selected={isSelected}
+              disabled={isYearOutsideBounds(year)}
               onClick={() => onYearSelect?.(year)}
               className={cn(
                 calendarGridCellClassName,
