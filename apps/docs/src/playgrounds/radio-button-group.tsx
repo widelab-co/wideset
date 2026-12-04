@@ -18,7 +18,7 @@ export default playground({
   hide: ['required'],
   content: [{ key: 'description', label: 'Descriptions', type: 'switch', default: true }],
   render: (v, { props }) => (
-    <RadioButtonGroup defaultValue="standard" {...props()}>
+    <RadioButtonGroup defaultValue="standard" aria-label="Shipping method" {...props()}>
       {OPTIONS.map(({ value, label, description }) => (
         <RadioButton
           key={value}
@@ -34,6 +34,6 @@ export default playground({
       const text = v.description ? ` description="${description}"` : '';
       return `  <RadioButton value="${value}" label="${label}"${text} />`;
     });
-    return `<RadioButtonGroup defaultValue="standard"${attrs()}>\n${radios.join('\n')}\n</RadioButtonGroup>`;
+    return `<RadioButtonGroup defaultValue="standard" aria-label="Shipping method"${attrs()}>\n${radios.join('\n')}\n</RadioButtonGroup>`;
   },
 });
