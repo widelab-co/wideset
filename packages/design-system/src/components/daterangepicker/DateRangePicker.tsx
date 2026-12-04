@@ -8,7 +8,12 @@ import { Calendar } from '../calendar/Calendar';
 import { useToday } from '../calendar/Calendar.hooks';
 import { DatePickerTrigger } from '../datepicker/DatePickerTrigger';
 import { Popup } from '../popup/Popup';
-import { formatRangeDisplay, getPresetRange } from './DateRangePicker.logic';
+import {
+  formatRangeDisplay,
+  getPresetRange,
+  presetMatchesRange,
+  resolveWeekStartsOn,
+} from './DateRangePicker.logic';
 import type {
   DateRangePickerProps,
   DateRangePreset,
@@ -45,7 +50,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    const { weekStartsOn } = calendarProps;
+    const weekStartsOn = resolveWeekStartsOn(calendarProps);
     const today = useToday(calendarProps.today, calendarProps.timeZone);
     const [isOpen, setIsOpen] = useState(false);
     const [internalRange, setInternalRange] = useState<DateRangeValue | undefined>(
@@ -55,26 +60,28 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     const [internalPreset, setInternalPreset] = useState<DateRangePreset | undefined>(
       initialPreset,
     );
-    // The range after the first click, kept here until the second click reports it: in
-    // controlled mode `selected` does not change in between, so the calendar would drop it.
-    const [pendingRange, setPendingRange] = useState<DateRangeValue>();
+    const [draft, setDraft] = useState<DateRange | null>();
 
     const isRangeControlled = selected !== undefined;
     const isPresetControlled = controlledPreset !== undefined;
     const defaultPresetRange =
       initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined;
     const range = isRangeControlled ? selected : (internalRange ?? defaultPresetRange);
-    const currentPreset = isPresetControlled ? controlledPreset : internalPreset;
+    const currentPreset = isPresetControlled
+      ? controlledPreset
+      : internalPreset && presetMatchesRange(internalPreset, range, today, weekStartsOn)
+        ? internalPreset
+        : undefined;
 
     const handleOpenChange = (open: boolean) => {
       setIsOpen(open);
-      setPendingRange(undefined);
+      setDraft(undefined);
     };
 
     const handlePresetSelect = (presetKey: DateRangePreset) => {
       if (presetKey === 'custom') {
         if (!isPresetControlled) setInternalPreset('custom');
-        setPendingRange(undefined);
+        setDraft(undefined);
         return;
       }
 
@@ -86,32 +93,25 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     };
 
     const handleCalendarSelect = (dateRange: DateRange | undefined) => {
-      // A second click on the start day comes back as `undefined`. Without `min` that is a
-      // one-day range; with `min` the calendar rejected it, so the start day stays pending.
-      if (!dateRange && pendingRange && calendarProps.min) return;
-      const newRange: DateRangeValue =
-        !dateRange && pendingRange
-          ? { from: pendingRange.from, to: pendingRange.from }
-          : {
-              from: formatDateToISOString(dateRange?.from),
-              to: formatDateToISOString(dateRange?.to),
-            };
-      // Only a complete range commits; with `min` the calendar can report an open-ended one.
-      if (!pendingRange || (dateRange && !dateRange.to)) {
-        setPendingRange(newRange);
+      if (!dateRange?.from || !dateRange.to) {
+        setDraft(dateRange ?? null);
         return;
       }
 
+      const newRange: DateRangeValue = {
+        from: formatDateToISOString(dateRange.from),
+        to: formatDateToISOString(dateRange.to),
+      };
       if (!isRangeControlled) setInternalRange(newRange);
       if (!isPresetControlled) setInternalPreset('custom');
-      setPendingRange(undefined);
+      setDraft(undefined);
       onSelect?.(newRange, 'custom');
     };
 
-    const shownRange = pendingRange ?? range;
-    const calendarRange: DateRange | undefined = shownRange
-      ? { from: parseISODate(shownRange.from), to: parseISODate(shownRange.to) }
+    const committedRange: DateRange | undefined = range
+      ? { from: parseISODate(range.from), to: parseISODate(range.to) }
       : undefined;
+    const calendarRange = draft === undefined ? committedRange : (draft ?? undefined);
 
     return (
       <Popup onOpenChange={handleOpenChange} open={isOpen}>
@@ -146,9 +146,11 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
             )}
             <Calendar
               {...calendarProps}
+              weekStartsOn={weekStartsOn}
               selected={calendarRange}
               onSelect={handleCalendarSelect}
               mode="range"
+              resetOnSelect
               disabled={disabledDates}
               defaultMotion={motion}
             />
