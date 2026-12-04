@@ -72,15 +72,15 @@ export type DateRangePickerProps = DateRangePickerVariants &
     showDatePresets?: boolean;
     /** The date the calendar marks as today and the presets (Today, This Week, Last Month, …) count from. Defaults to the viewer's current date, known once the page hydrates; set it to show a fixed sample date or when the server knows the viewer's date. */
     today?: Date;
-    /** Selected range. Provide to make the component controlled. */
-    selected?: DateRangeValue;
-    /** Active preset. Provide to make the component controlled. */
+    /** Selected range. Provide to make the component controlled; `null` is an empty controlled range, `undefined` leaves the component uncontrolled. */
+    selected?: DateRangeValue | null;
+    /** Active preset. Provide to make the component controlled; it is shown as given. An uncontrolled preset stays active only while the range is still the one it gives today. */
     activeDatePreset?: DateRangePreset;
     /** Disables the trigger and prevents the popup from opening. */
     disabled?: boolean;
     /** Dates or matchers that should be unselectable inside the calendar grid. */
     disabledDates?: Matcher | Matcher[];
-    /** Fired when a range or preset is picked. Receives the new range and the matching preset (`'custom'` for arbitrary range selections). */
+    /** Fired when a range or preset is picked. Receives the new range and the preset it was picked with (`'custom'` for a range picked in the calendar, even when it equals a preset). */
     onSelect?: (range?: DateRangeValue, preset?: DateRangePreset) => void;
     /** Override labels for one or more presets, in the side panel and in the trigger while a preset other than `custom` is active (`custom` shows the picked dates there). Unspecified keys fall back to the built-in English labels. */
     presetLabels?: Partial<Record<keyof typeof dateRangePresetLabels, string>>;

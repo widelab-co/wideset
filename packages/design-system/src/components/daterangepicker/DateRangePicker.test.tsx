@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { pl } from 'date-fns/locale';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DateRangePicker } from './DateRangePicker';
@@ -250,7 +251,7 @@ describe('DateRangePicker', () => {
       expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-10' }, 'custom');
     });
 
-    it('should keep the start day pending when min rules out a one-day range', async () => {
+    it('should not commit a one-day range when min rules it out', async () => {
       const user = userEvent.setup();
       const onSelect = vi.fn();
 
@@ -286,6 +287,212 @@ describe('DateRangePicker', () => {
       await user.keyboard('{Escape}');
 
       expect(screen.getByPlaceholderText('Select date range')).toHaveValue('');
+    });
+  });
+
+  describe('Re-editing a range', () => {
+    it('should start a new uncontrolled range instead of moving an edge of the old one', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(
+        <DateRangePicker
+          defaultSelected={{ from: '2026-03-01', to: '2026-03-31' }}
+          onSelect={onSelect}
+        />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+      expect(onSelect).not.toHaveBeenCalled();
+
+      await user.click(screen.getByRole('button', { name: /March 20th, 2026/ }));
+      expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-20' }, 'custom');
+    });
+
+    it('should start a new controlled range instead of moving an edge of the old one', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(
+        <DateRangePicker selected={{ from: '2026-03-01', to: '2026-03-31' }} onSelect={onSelect} />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+      await user.click(screen.getByRole('button', { name: /March 20th, 2026/ }));
+
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-20' }, 'custom');
+    });
+
+    it('should start a new range on the day of a one-day range when that day is clicked', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(
+        <DateRangePicker
+          defaultSelected={{ from: '2026-03-10', to: '2026-03-10' }}
+          onSelect={onSelect}
+        />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+      await user.click(screen.getByRole('button', { name: /March 20th, 2026/ }));
+
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-20' }, 'custom');
+    });
+
+    it('should show only the new start day after the first click', async () => {
+      const user = userEvent.setup();
+
+      render(<DateRangePicker defaultSelected={{ from: '2026-03-01', to: '2026-03-31' }} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+
+      expect(screen.getByRole('gridcell', { name: '10' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('gridcell', { name: '31' })).not.toHaveAttribute('aria-selected');
+    });
+  });
+
+  describe('Clearing a controlled range', () => {
+    it('should show the placeholder when selected becomes null', () => {
+      const { rerender } = render(
+        <DateRangePicker selected={{ from: '2026-03-10', to: '2026-03-20' }} />,
+      );
+      rerender(<DateRangePicker selected={null} />);
+
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('');
+    });
+
+    it('should stay controlled when selected is null', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(<DateRangePicker selected={null} onSelect={onSelect} showDatePresets />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'Last Month' }));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-05-01', to: '2025-05-31' }, 'lastMonth');
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('');
+    });
+  });
+
+  describe('Week start', () => {
+    it('should count This Week from the locale week start when weekStartsOn is not set', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(<DateRangePicker showDatePresets onSelect={onSelect} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'This Week' }));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-15', to: '2025-06-21' }, 'thisWeek');
+    });
+
+    it('should count This Week from Monday for a locale whose week starts on Monday', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(<DateRangePicker showDatePresets locale={pl} onSelect={onSelect} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByText('This Week'));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-09', to: '2025-06-15' }, 'thisWeek');
+    });
+
+    it('should count This Week from Monday with ISOWeek', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(<DateRangePicker showDatePresets ISOWeek onSelect={onSelect} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'This Week' }));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-09', to: '2025-06-15' }, 'thisWeek');
+    });
+
+    it('should start the calendar grid on the same day as the presets', async () => {
+      const user = userEvent.setup();
+
+      render(<DateRangePicker showDatePresets weekStartsOn={1} />);
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getAllByRole('columnheader', { hidden: true })[0]).toHaveAccessibleName(
+        'Monday',
+      );
+    });
+  });
+
+  describe('Preset label', () => {
+    it('should show the dates once a controlled range no longer equals the picked preset', async () => {
+      const user = userEvent.setup();
+      const thisMonth = { from: '2025-06-01', to: '2025-06-30' };
+
+      const { rerender } = render(<DateRangePicker selected={thisMonth} showDatePresets />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'This Month' }));
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('This Month');
+
+      rerender(
+        <DateRangePicker selected={{ from: '2025-06-10', to: '2025-06-12' }} showDatePresets />,
+      );
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('06/10/25 – 06/12/25');
+    });
+
+    it('should highlight no preset once the range no longer equals it', async () => {
+      const user = userEvent.setup();
+      const thisMonth = { from: '2025-06-01', to: '2025-06-30' };
+
+      const { rerender } = render(<DateRangePicker selected={thisMonth} showDatePresets />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'This Month' }));
+      rerender(
+        <DateRangePicker selected={{ from: '2025-06-10', to: '2025-06-12' }} showDatePresets />,
+      );
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByRole('button', { name: 'This Month' })).not.toHaveAttribute(
+        'aria-current',
+      );
+    });
+
+    it('should show the dates once today moves past the picked preset', async () => {
+      const user = userEvent.setup();
+
+      const { rerender } = render(
+        <DateRangePicker showDatePresets today={new Date(2025, 5, 15)} />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: 'Today' }));
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('Today');
+
+      rerender(<DateRangePicker showDatePresets today={new Date(2025, 5, 16)} />);
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('06/15/25');
+    });
+
+    it('should show a controlled activeDatePreset as given even when the range differs', () => {
+      render(
+        <DateRangePicker
+          activeDatePreset="thisMonth"
+          selected={{ from: '2025-06-10', to: '2025-06-12' }}
+        />,
+      );
+
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('This Month');
+    });
+
+    it('should report and show a hand-picked range that equals a preset as custom', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(<DateRangePicker showDatePresets onSelect={onSelect} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /June 15th, 2025/ }));
+      await user.click(screen.getByRole('button', { name: /June 15th, 2025/ }));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-15', to: '2025-06-15' }, 'custom');
+      expect(screen.getByPlaceholderText('Select date range')).toHaveValue('06/15/25');
+      expect(screen.getByRole('button', { name: 'Custom' })).toHaveAttribute('aria-current');
     });
   });
 
