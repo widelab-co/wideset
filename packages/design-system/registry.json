@@ -478,6 +478,39 @@
       ]
     },
     {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "Gauge holds the track, fill, ring and value checks that ProgressBar and Meter share.",
+      "files": [
+        {
+          "path": "src/components/gauge/GaugeRing.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/gauge/GaugeRing.tsx"
+        },
+        {
+          "path": "src/components/gauge/Gauge.hooks.ts",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/gauge/Gauge.hooks.ts"
+        },
+        {
+          "path": "src/components/gauge/Gauge.logic.ts",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/gauge/Gauge.logic.ts"
+        },
+        {
+          "path": "src/components/gauge/Gauge.types.ts",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/gauge/Gauge.types.ts"
+        },
+        {
+          "path": "src/components/gauge/Gauge.variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/gauge/Gauge.variants.ts"
+        }
+      ]
+    },
+    {
       "name": "helper-text",
       "type": "registry:component",
       "title": "HelperText",
@@ -557,6 +590,19 @@
           "path": "src/components/list-item/ListItem.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/list-item/ListItem.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Meter shows a measured amount against a limit or a goal, such as storage used or money raised.",
+      "files": [
+        {
+          "path": "src/components/meter/Meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/meter/Meter.tsx"
         }
       ]
     },

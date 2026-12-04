@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { warnInvalidMax, warnInvalidValue } from './ProgressBar.logic';
+import { warnInvalidMax, warnInvalidValue } from './Gauge.logic';
 
 /** The id of the latest mounted part, so the root only points ARIA at an element that exists. */
 export const usePartId = () => {
@@ -17,7 +17,7 @@ export const usePartId = () => {
 };
 
 /** Warns once per invalid `value` or `max` instead of on every render. */
-export const useInvalidPropWarnings = (value?: number, max?: number) => {
-  useEffect(() => warnInvalidValue(value), [value]);
-  useEffect(() => warnInvalidMax(max), [max]);
+export const useInvalidPropWarnings = (component: string, value?: number, max?: number) => {
+  useEffect(() => warnInvalidValue(component, value), [component, value]);
+  useEffect(() => warnInvalidMax(component, max), [component, max]);
 };

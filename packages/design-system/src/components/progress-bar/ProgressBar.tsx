@@ -4,15 +4,16 @@ import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useInvalidPropWarnings, usePartId } from '../gauge/Gauge.hooks';
+import { toPercent, validateMax, validateValue } from '../gauge/Gauge.logic';
+import { gaugeRootVariants } from '../gauge/Gauge.variants';
 import { ProgressBarContext } from './ProgressBar.context';
-import { useInvalidPropWarnings, usePartId } from './ProgressBar.hooks';
-import { omitValueText, validateMax, validateValue } from './ProgressBar.logic';
+import { omitValueText } from './ProgressBar.logic';
 import type {
   ProgressBarContextValue,
   ProgressBarProps,
   ProgressBarWithSubComponents,
 } from './ProgressBar.types';
-import { progressBarRootVariants } from './ProgressBar.variants';
 import { ProgressBarDescription } from './ProgressBarDescription';
 import { ProgressBarHeader } from './ProgressBarHeader';
 import { ProgressBarLabel } from './ProgressBarLabel';
@@ -41,10 +42,10 @@ const ProgressBar = React.forwardRef<
     const [labelId, registerLabel] = usePartId();
     const [descriptionId, registerDescription] = usePartId();
 
-    useInvalidPropWarnings(valueProp, maxProp);
+    useInvalidPropWarnings('ProgressBar', valueProp, maxProp);
     const max = validateMax(maxProp);
     const value = validateValue(valueProp, max);
-    const percent = Math.round((value / max) * 100);
+    const percent = toPercent(value, max);
 
     const context = React.useMemo<ProgressBarContextValue>(
       () => ({ value, max, percent, status, type, motion, registerLabel, registerDescription }),
@@ -90,7 +91,7 @@ const ProgressBar = React.forwardRef<
           aria-labelledby={labelledBy}
           aria-describedby={describedBy}
           {...semantics}
-          className={cn(progressBarRootVariants({ type }), className)}
+          className={cn(gaugeRootVariants({ type }), className)}
         >
           {content}
         </ProgressPrimitive.Root>

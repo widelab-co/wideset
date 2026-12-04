@@ -85,7 +85,8 @@ Sources of truth, in order: Figma → code → specs.
 - [InlineAlert](../good-practices/inline-alert.md): persistent feedback attached to one section.
 - [SystemAlert](../good-practices/system-alert.md): a product-wide banner at the top of the page.
 - [Toast](../good-practices/toast.md): brief floating feedback through `useToast`.
-- [ProgressBar](../good-practices/progress-bar.md): percentage progress, bar or circle.
+- [ProgressBar](../good-practices/progress-bar.md): percentage progress of one task, bar or circle.
+- [Meter](../good-practices/meter.md): an amount against a limit or a goal, bar or circle.
 - [ProgressTracker](../good-practices/progress-tracker.md): untitled step segments; titled steps
   are ProgressStepper.
 

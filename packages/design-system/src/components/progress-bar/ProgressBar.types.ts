@@ -3,7 +3,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { progressBarRootVariants } from './ProgressBar.variants';
+import type { gaugeRootVariants } from '../gauge/Gauge.variants';
 import type { ProgressBarDescription } from './ProgressBarDescription';
 import type { ProgressBarHeader } from './ProgressBarHeader';
 import type { ProgressBarLabel } from './ProgressBarLabel';
@@ -11,7 +11,7 @@ import type { ProgressBarTrack } from './ProgressBarTrack';
 import type { ProgressBarValue } from './ProgressBarValue';
 
 export type ProgressBarStatus = 'default' | 'success' | 'error';
-export type ProgressBarType = NonNullable<VariantProps<typeof progressBarRootVariants>['type']>;
+export type ProgressBarType = NonNullable<VariantProps<typeof gaugeRootVariants>['type']>;
 
 /** Shows how far a task has got, as a bar or a ring. */
 export type ProgressBarProps = Omit<
