@@ -106,9 +106,14 @@
     },
     {
       // The library never imports itself by its package name: that name resolves to src/index.ts
-      // only for the examples, and from a component it would be a cycle that ships.
+      // only for the examples (and the server-components fixtures, which stand in for them), and from
+      // a component it would be a cycle that ships.
       "files": ["packages/design-system/src/**/*.{ts,tsx}"],
-      "excludedFiles": ["**/examples/**", "packages/design-system/src/blocks/**"],
+      "excludedFiles": [
+        "**/examples/**",
+        "packages/design-system/src/blocks/**",
+        "packages/design-system/src/__tests__/server-components/fixtures/**"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",
