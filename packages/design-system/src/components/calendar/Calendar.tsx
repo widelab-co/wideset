@@ -8,7 +8,7 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { CalendarContext, type CalendarContextValue } from './Calendar.context';
 import { useToday } from './Calendar.hooks';
-import { clampMonth, getMonthBounds } from './Calendar.logic';
+import { clampMonth, getMonthBounds, getNavigationRange } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
 import {
   calendarClassNames,
@@ -65,9 +65,30 @@ const Calendar = ({
     () => controlledMonth ?? getInitialMonth(props, defaultMonth),
   );
 
+  const {
+    startMonth: startMonthProp,
+    endMonth: endMonthProp,
+    fromMonth,
+    toMonth,
+    fromYear,
+    toYear,
+  } = props;
+  const { startMonth, endMonth } = React.useMemo(
+    () =>
+      getNavigationRange({
+        startMonth: startMonthProp,
+        endMonth: endMonthProp,
+        fromMonth,
+        toMonth,
+        fromYear,
+        toYear,
+      }),
+    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear],
+  );
+
   const bounds = React.useMemo(
-    () => getMonthBounds(props.startMonth, props.endMonth, props.numberOfMonths),
-    [props.startMonth, props.endMonth, props.numberOfMonths],
+    () => getMonthBounds(startMonth, endMonth, props.numberOfMonths),
+    [startMonth, endMonth, props.numberOfMonths],
   );
 
   const knownMonth = controlledMonth ?? internalMonth ?? (today && startOfMonth(today));
@@ -93,8 +114,8 @@ const Calendar = ({
       bounds,
       locale,
       numberOfMonths: props.numberOfMonths,
-      startMonth: props.startMonth,
-      endMonth: props.endMonth,
+      startMonth,
+      endMonth,
       onMonthChange: handleMonthChange,
       onMonthSelect,
       onYearSelect,
@@ -109,8 +130,8 @@ const Calendar = ({
       bounds,
       locale,
       props.numberOfMonths,
-      props.startMonth,
-      props.endMonth,
+      startMonth,
+      endMonth,
       handleMonthChange,
       onMonthSelect,
       onYearSelect,

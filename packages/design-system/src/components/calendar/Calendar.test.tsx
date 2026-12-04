@@ -298,6 +298,40 @@ describe('Calendar', () => {
       expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
     });
 
+    it('treats the deprecated fromMonth and toMonth as startMonth and endMonth', () => {
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 0, 1)}
+          fromMonth={new Date(2025, 0, 1)}
+          toMonth={new Date(2025, 0, 1)}
+        />,
+      );
+
+      expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
+    });
+
+    it('treats the deprecated fromYear and toYear as the first and last month of those years', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 5, 1)}
+          fromYear={2020}
+          toYear={2026}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+
+      const enabled = screen
+        .getAllByRole('option')
+        .filter((option) => !option.matches(':disabled'))
+        .map((option) => option.textContent);
+      expect(enabled).toEqual(['2020', '2021', '2022', '2023', '2024', '2025', '2026']);
+    });
+
     it('moves a picked year that lands before startMonth onto startMonth', async () => {
       const user = userEvent.setup();
       render(
