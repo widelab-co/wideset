@@ -195,6 +195,10 @@ export const textInputInfoVariants = cva(
   },
 );
 
+// TextInput.ClearButton: Figma's icon button for each field size (XSmall in sm, Small in md and
+// lg), IconButton at this size.
+export const textInputClearButtonSize = { sm: 'xs', md: 'sm', lg: 'sm' } as const;
+
 export const textInputClearButtonVariants = cva('shrink-0 p-0', {
   variants: {
     size: {

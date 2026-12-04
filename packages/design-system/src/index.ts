@@ -141,6 +141,8 @@ export type {
 export { ComboBoxContent } from './components/combo-box/ComboBoxContent';
 export { ComboBoxItem } from './components/combo-box/ComboBoxItem';
 export { ComboBoxTrigger } from './components/combo-box/ComboBoxTrigger';
+export { Count } from './components/count/Count';
+export type { CountProps } from './components/count/Count.types';
 export { DatePicker } from './components/datepicker/DatePicker';
 export type { DatePickerProps } from './components/datepicker/DatePicker.types';
 export { DateRangePicker } from './components/daterangepicker/DateRangePicker';
@@ -165,14 +167,19 @@ export {
   DropdownMenuSubTrigger,
 } from './components/dropdown/DropdownMenu';
 export type {
+  DropdownMenuCheckboxItemProps,
   DropdownMenuContentProps,
   DropdownMenuGroupProps,
+  DropdownMenuItemIndicatorProps,
   DropdownMenuItemProps,
   DropdownMenuLabelProps,
   DropdownMenuPortalProps,
   DropdownMenuProps,
   DropdownMenuRadioGroupProps,
+  DropdownMenuRadioItemProps,
   DropdownMenuSeparatorProps,
+  DropdownMenuSubContentProps,
+  DropdownMenuSubTriggerProps,
   DropdownMenuTriggerProps,
 } from './components/dropdown/DropdownMenu.types';
 export { DropdownMenuContent } from './components/dropdown/DropdownMenuContent';
@@ -287,6 +294,24 @@ export type {
 } from './components/multi-select/MultiSelect.types';
 export { MultiSelectOption } from './components/multi-select/MultiSelectOption';
 export { MultiSelectValue } from './components/multi-select/MultiSelectValue';
+export { NavigationBar } from './components/navigation-bar/NavigationBar';
+export type {
+  NavigationBarActionsProps,
+  NavigationBarEndProps,
+  NavigationBarIconProps,
+  NavigationBarItemProps,
+  NavigationBarLabelProps,
+  NavigationBarNavProps,
+  NavigationBarProps,
+  NavigationBarStartProps,
+} from './components/navigation-bar/NavigationBar.types';
+export { NavigationBarActions } from './components/navigation-bar/NavigationBarActions';
+export { NavigationBarEnd } from './components/navigation-bar/NavigationBarEnd';
+export { NavigationBarIcon } from './components/navigation-bar/NavigationBarIcon';
+export { NavigationBarItem } from './components/navigation-bar/NavigationBarItem';
+export { NavigationBarLabel } from './components/navigation-bar/NavigationBarLabel';
+export { NavigationBarNav } from './components/navigation-bar/NavigationBarNav';
+export { NavigationBarStart } from './components/navigation-bar/NavigationBarStart';
 export { Pagination } from './components/pagination/Pagination';
 export type {
   PaginationNumbersProps,
@@ -408,6 +433,9 @@ export type {
   SidebarCollapsedProps,
   SidebarExpandedProps,
   SidebarFooterProps,
+  SidebarGroupContentProps,
+  SidebarGroupProps,
+  SidebarGroupTriggerProps,
   SidebarHeaderProps,
   SidebarItemProps,
   SidebarProps,
@@ -418,6 +446,9 @@ export type {
 export { SidebarCollapsed } from './components/sidebar/SidebarCollapsed';
 export { SidebarExpanded } from './components/sidebar/SidebarExpanded';
 export { SidebarFooter } from './components/sidebar/SidebarFooter';
+export { SidebarGroup } from './components/sidebar/SidebarGroup';
+export { SidebarGroupContent } from './components/sidebar/SidebarGroupContent';
+export { SidebarGroupTrigger } from './components/sidebar/SidebarGroupTrigger';
 export { SidebarHeader } from './components/sidebar/SidebarHeader';
 export { SidebarItem } from './components/sidebar/SidebarItem';
 export { SidebarSection } from './components/sidebar/SidebarSection';

@@ -6,7 +6,6 @@ import { Popup } from '../popup/Popup';
 import { selectContentVariants } from '../select/Select.variants';
 import { useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxContentProps } from './ComboBox.types';
-import { comboBoxContentMotionVariants } from './ComboBox.variants';
 
 const ComboBoxContent = React.forwardRef<HTMLDivElement, ComboBoxContentProps>(
   ({ children, className, defaultMotion, ...props }, ref) => {
@@ -19,10 +18,10 @@ const ComboBoxContent = React.forwardRef<HTMLDivElement, ComboBoxContentProps>(
         data-slot="combo-box-content"
         defaultMotion={motion}
         sideOffset={4}
+        collisionPadding={10}
         // `document?.body` still throws on the server: `document` is not declared there at all.
         className={cn(
           selectContentVariants({ position: 'popper' }),
-          comboBoxContentMotionVariants({ enabled: motion }),
           'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
           className,
         )}

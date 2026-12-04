@@ -1,5 +1,5 @@
 /**
- * Medium is the default. Small fits dense tables and tab counts; large sits next to larger text,
+ * Medium is the default. Small fits dense tables; large sits next to larger text,
  * such as a card or page title. Badges in one list share a size.
  */
 import { StatusBadge } from '@wideset/react';

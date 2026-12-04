@@ -27,6 +27,9 @@
 - MultiSelect is built on `DropdownMenu`, not on a form element. `name` lands on the trigger
   button; the selected values are not submitted with a native form. Read them from state.
 - `onValueChange` receives the whole new array, not the toggled value.
+- In simple mode, `ref` goes to the trigger button, so `asChild` wrappers (a toolbar item, a
+  tooltip trigger) can register and focus it. In composed mode, put the `ref` on
+  `MultiSelect.Trigger`.
 - `preset="ghost"` shows its arrow only while the field is hovered, keyboard-focused or open
   (always on touch screens), like a ghost `Select`.
 - In composed mode the root passes only `open`, `onOpenChange` and `modal`. `value`,

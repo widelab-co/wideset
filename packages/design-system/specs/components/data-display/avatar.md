@@ -32,7 +32,7 @@ storybook: components-avatar--default
 ## When not to use
 
 - A category or label → `Tag`.
-- A status or count → `StatusBadge`.
+- A status → `StatusBadge`; a count → `Count`.
 - A file or product picture → an `img` in `Card.Media`, or `FileItem` for uploads.
 - A decorative icon in a row → the Remix icon itself in `ListItem.Prefix`.
 
@@ -122,6 +122,9 @@ yourself. Named exports (`AvatarGroup`, `AvatarMore`, …) are the same parts fo
   `src` is the fallback, not a second mode.
 - Initials colour is derived from the initials; inside `Avatar.Group` colours are spread so
   duplicates differ. Pass `color` only to pin it.
+- A `row` group rings each avatar in the container colour, so the overlap reads as a gap on a
+  container surface (a card, a panel). On any other background the ring shows as a halo. Set the grouped Avatar’s outline color to match its
+  surface, for example `className="outline-ws-static-background"` on a background surface.
 
 ## API
 

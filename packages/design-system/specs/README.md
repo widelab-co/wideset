@@ -113,6 +113,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
   data.
 - [Sidebar](components/navigation/sidebar.md): the permanent app navigation that collapses to
   icons.
+- [NavigationBar](components/navigation/navigation-bar.md): the top bar: a handful of page links
+  or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](components/navigation/progress-stepper.md): named, ordered steps of a flow.
 
 ### [Overlays](components/overlays/README.md)
@@ -137,11 +139,12 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [Avatar](components/data-display/avatar.md): a person, team or the agent orb next to a name.
 - [Tag](components/data-display/tag.md): a static category label; colour is categorical.
 - [StatusBadge](components/data-display/status-badge.md): a static state label.
+- [Count](components/data-display/count.md): how many items sit behind a label.
 
 ### [Layout](components/layout/README.md)
 
-- [AppShell](components/layout/app-shell.md): the screen's frame; one `direction` (inset by
-  default, flat, frame, canvas) sets the window, sidebar and page.
+- [AppShell](components/layout/app-shell.md): the screen's frame; one `direction` (inset, flat,
+  frame or canvas; the directions pattern says which) sets the window, sidebar and page.
 - [Card](components/layout/card.md): a bounded surface for one subject; not clickable, not a page
   wrapper.
 - [Accordion](components/layout/accordion.md): named sections opened in place.
@@ -175,7 +178,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 Wideset has no page templates; patterns are compositions of real components with `ws` layout
 classes.
 
-- [App shell](patterns/app-shell.md): `AppShell` with a Sidebar and the one scrolling main area.
+- [App shell](patterns/app-shell.md): `AppShell` with a Sidebar, or a NavigationBar on top, and
+  the one scrolling main area.
 - [Form page](patterns/form-page.md): FormFields, validation, submit and cancel.
 - [List and filters](patterns/list-and-filters.md): search, filters, table, pagination, empty and
   loading.

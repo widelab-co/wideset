@@ -1,6 +1,7 @@
 import { RiCheckboxBlankCircleLine } from '@remixicon/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { RemixiconProps } from '../../types/icon.types';
@@ -15,6 +16,35 @@ const MockIcon = (props: RemixiconProps) => (
 
 describe('Tabs', () => {
   describe('Basic rendering', () => {
+    it('forwards refs to the root, list, item, label, and content and clears them on unmount', () => {
+      const root = createRef<HTMLDivElement>();
+      const list = createRef<HTMLDivElement>();
+      const item = createRef<HTMLButtonElement>();
+      const label = createRef<HTMLSpanElement>();
+      const content = createRef<HTMLDivElement>();
+      const { container, unmount } = render(
+        <Tabs ref={root} defaultValue="account">
+          <Tabs.List ref={list}>
+            <Tabs.Item ref={item} value="account">
+              <Tabs.Label ref={label}>Account</Tabs.Label>
+            </Tabs.Item>
+          </Tabs.List>
+          <Tabs.Content ref={content} value="account">
+            Account settings
+          </Tabs.Content>
+        </Tabs>,
+      );
+
+      expect(root.current).toBe(container.firstElementChild);
+      expect(list.current).toBe(screen.getByRole('tablist'));
+      expect(item.current).toBe(screen.getByRole('tab', { name: 'Account' }));
+      expect(label.current).toBe(screen.getByText('Account'));
+      expect(content.current).toBe(screen.getByRole('tabpanel', { name: 'Account' }));
+
+      unmount();
+      for (const ref of [root, list, item, label, content]) expect(ref.current).toBeNull();
+    });
+
     it('renders tabs with proper content visibility', () => {
       render(
         <Tabs defaultValue="tab1">
@@ -108,6 +138,66 @@ describe('Tabs', () => {
       const tablist = screen.getByRole('tablist');
       expect(tablist).not.toHaveClass('border-b');
     });
+
+    it('runs the regular divider the full width of the container', () => {
+      render(
+        <Tabs defaultValue="tab1">
+          <Tabs.List>
+            <Tabs.Item value="tab1">
+              <Tabs.Label>Tab 1</Tabs.Label>
+            </Tabs.Item>
+          </Tabs.List>
+        </Tabs>,
+      );
+      const tablist = screen.getByRole('tablist');
+      expect(tablist).toHaveClass('w-full');
+      expect(tablist).not.toHaveClass('w-fit');
+    });
+
+    it('fits the regular list to its tabs without a divider', () => {
+      render(
+        <Tabs divider={false} defaultValue="tab1">
+          <Tabs.List>
+            <Tabs.Item value="tab1">
+              <Tabs.Label>Tab 1</Tabs.Label>
+            </Tabs.Item>
+          </Tabs.List>
+        </Tabs>,
+      );
+      const tablist = screen.getByRole('tablist');
+      expect(tablist).toHaveClass('w-fit');
+      expect(tablist).not.toHaveClass('border-b');
+    });
+  });
+
+  describe('Pills', () => {
+    const renderPills = () =>
+      render(
+        <Tabs type="pills" defaultValue="tab1">
+          <Tabs.List>
+            <Tabs.Item value="tab1">
+              <Tabs.Label>Tab 1</Tabs.Label>
+            </Tabs.Item>
+            <Tabs.Item value="tab2">
+              <Tabs.Label>Tab 2</Tabs.Label>
+            </Tabs.Item>
+          </Tabs.List>
+        </Tabs>,
+      );
+
+    it('selects with the neutral fill, not the brand tint', () => {
+      renderPills();
+      const selected = screen.getByRole('tab', { name: 'Tab 1' });
+      expect(selected).toHaveClass('aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover');
+      expect(selected.className).not.toMatch(/(bg|text)-ws-dynamic-primary/);
+    });
+
+    it('draws no outline on unselected pills', () => {
+      renderPills();
+      const unselected = screen.getByRole('tab', { name: 'Tab 2' });
+      expect(unselected).toHaveClass('border-transparent', 'text-ws-static-subtle');
+      expect(unselected.className).not.toMatch(/border-ws-dynamic-secondary/);
+    });
   });
 
   describe('Tabs.Item', () => {
@@ -180,22 +270,32 @@ describe('Tabs', () => {
       expect(tab).toHaveAttribute('data-state');
     });
 
-    it('applies active visual state when active prop is set', () => {
-      render(
-        <Tabs defaultValue="tab2">
-          <Tabs.List>
-            <Tabs.Item value="tab1" active>
-              <Tabs.Label>Tab 1</Tabs.Label>
-            </Tabs.Item>
-            <Tabs.Item value="tab2">
-              <Tabs.Label>Tab 2</Tabs.Label>
-            </Tabs.Item>
-          </Tabs.List>
-        </Tabs>,
+    it('keeps visual and accessible selection synchronized with the controlled value', () => {
+      const items = (
+        <Tabs.List>
+          <Tabs.Item value="tab1">
+            <Tabs.Label>Tab 1</Tabs.Label>
+          </Tabs.Item>
+          <Tabs.Item value="tab2">
+            <Tabs.Label>Tab 2</Tabs.Label>
+          </Tabs.Item>
+        </Tabs.List>
       );
+      const { rerender } = render(<Tabs value="tab2">{items}</Tabs>);
+      const first = screen.getByRole('tab', { name: 'Tab 1' });
+      const second = screen.getByRole('tab', { name: 'Tab 2' });
 
-      const forcedActiveTab = screen.getByRole('tab', { name: 'Tab 1' });
-      expect(forcedActiveTab).toHaveAttribute('data-active', '');
+      expect(first).toHaveAttribute('aria-selected', 'false');
+      expect(first).toHaveAttribute('data-state', 'inactive');
+      expect(second).toHaveAttribute('aria-selected', 'true');
+      expect(second).toHaveAttribute('data-state', 'active');
+
+      rerender(<Tabs value="tab1">{items}</Tabs>);
+
+      expect(first).toHaveAttribute('aria-selected', 'true');
+      expect(first).toHaveAttribute('data-state', 'active');
+      expect(second).toHaveAttribute('aria-selected', 'false');
+      expect(second).toHaveAttribute('data-state', 'inactive');
     });
 
     it('forwards HTML attributes to tab items', () => {
@@ -790,5 +890,75 @@ describe('Tabs Snapshots', () => {
       );
       expect(screen.getByRole('tablist')).toHaveAttribute('data-slot', 'custom');
     });
+  });
+});
+
+// Kept after the snapshots: each render takes Radix ids, and the snapshots record them.
+describe('Tabs.Count offset', () => {
+  it.each([
+    ['regular', 'sm', 'ml-ws-3'],
+    ['regular', 'lg', undefined],
+    ['fullWidth', 'sm', 'ml-ws-3'],
+    ['fullWidth', 'lg', undefined],
+    ['pills', 'sm', 'ml-ws-4'],
+    ['pills', 'lg', 'ml-ws-3'],
+    ['ghost', 'sm', 'ml-ws-2'],
+    ['ghost', 'lg', '-ml-ws-2'],
+  ] as const)('offsets the count to Gap/5 after the label (%s, %s)', (type, size, margin) => {
+    render(
+      <Tabs defaultValue="tab1" type={type} size={size}>
+        <Tabs.List>
+          <Tabs.Item value="tab1">
+            <Tabs.Label>Members</Tabs.Label>
+            <Tabs.Count>5</Tabs.Count>
+          </Tabs.Item>
+        </Tabs.List>
+      </Tabs>,
+    );
+    const count = screen.getByText('5');
+    const margins = [...count.classList].filter((c) => /^-?ml-/.test(c));
+    expect(margins).toEqual(margin ? [margin] : []);
+  });
+});
+
+describe('Tabs.Count props', () => {
+  const renderCount = (count: React.ReactNode) =>
+    render(
+      <Tabs defaultValue="tab1">
+        <Tabs.List>
+          <Tabs.Item value="tab1">
+            <Tabs.Label>Members</Tabs.Label>
+            {count}
+          </Tabs.Item>
+        </Tabs.List>
+      </Tabs>,
+    );
+
+  it('forwards ref to the count span', () => {
+    const ref = createRef<HTMLSpanElement>();
+    renderCount(<Tabs.Count ref={ref}>5</Tabs.Count>);
+
+    expect(ref.current).toBeInstanceOf(HTMLSpanElement);
+    expect(ref.current).toHaveTextContent('5');
+  });
+
+  it('passes rest props to the count', () => {
+    renderCount(
+      <Tabs.Count data-testid="members-count" id="members-count" aria-hidden>
+        5
+      </Tabs.Count>,
+    );
+
+    const count = screen.getByTestId('members-count');
+    expect(count).toHaveAttribute('id', 'members-count');
+    expect(count).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('keeps data-slot="tabs-count" and renders a Count', () => {
+    renderCount(<Tabs.Count>5</Tabs.Count>);
+
+    const count = screen.getByText('5');
+    expect(count).toHaveAttribute('data-slot', 'tabs-count');
+    expect(count).toHaveClass('typography-label-sm', 'text-ws-static-subtle', 'tabular-nums');
   });
 });

@@ -1,3 +1,4 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
@@ -21,8 +22,9 @@ import { Select } from '../select/Select';
 import { SelectContext } from '../select/Select.context';
 import {
   selectClearButtonIconVariants,
-  selectClearButtonVariants,
-  selectValueRightPaddingVariants,
+  selectClearButtonSize,
+  selectTriggerClearButtonVariants,
+  selectTriggerClearPaddingVariants,
 } from '../select/Select.variants';
 import { SelectContent } from '../select/SelectContent';
 import { SelectTrigger } from '../select/SelectTrigger';
@@ -34,45 +36,60 @@ import type {
   MultiSelectSeparatorProps,
   MultiSelectTriggerProps,
 } from './MultiSelect.types';
-import { multiSelectTriggerVariants } from './MultiSelect.variants';
+import { multiSelectTriggerVariants, multiSelectValueRowVariants } from './MultiSelect.variants';
 import { MultiSelectOption } from './MultiSelectOption';
 import { MultiSelectValue } from './MultiSelectValue';
 
 const SELECT_ALL_VALUE = 'wideset_multi_select_all' as const;
 
-export const MultiSelect = ({
-  options = [],
-  className,
-  id,
-  name,
-  placeholder,
-  hideArrow,
-  size,
-  preset,
-  variant = 'primary',
-  children,
-  value,
-  defaultValue,
-  onValueChange,
-  disabled,
-  clearable,
-  onClear,
-  maxVisibleTags,
-  multiValuesLabel,
-  portalContainer,
-  open,
-  defaultOpen,
-  onOpenChange,
-  modal,
-  hasSelectAll = false,
-  hasSearch = false,
-  noResultsLabel = 'No results found',
-  selectAllLabel = 'Select all',
-  deselectAllLabel = 'Deselect all',
-  clearSelectionAriaLabel = 'Clear selection',
-  defaultMotion,
-  ...triggerProps
-}: MultiSelectProps) => {
+type MultiSelectWithSubComponents = React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<MultiSelectProps> & React.RefAttributes<HTMLButtonElement>
+> & {
+  Trigger: typeof MultiSelectTrigger;
+  Content: typeof MultiSelectContent;
+  Value: typeof MultiSelectValue;
+  Option: typeof MultiSelectOption;
+  Group: typeof MultiSelectGroup;
+  Label: typeof MultiSelectLabel;
+  Separator: typeof MultiSelectSeparator;
+};
+
+export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(function MultiSelect(
+  {
+    options = [],
+    className,
+    id,
+    name,
+    placeholder,
+    hideArrow,
+    size,
+    preset,
+    variant = 'primary',
+    children,
+    value,
+    defaultValue,
+    onValueChange,
+    disabled,
+    clearable,
+    onClear,
+    maxVisibleTags,
+    multiValuesLabel,
+    portalContainer,
+    open,
+    defaultOpen,
+    onOpenChange,
+    modal,
+    hasSelectAll = false,
+    hasSearch = false,
+    noResultsLabel = 'No results found',
+    selectAllLabel = 'Select all',
+    deselectAllLabel = 'Deselect all',
+    clearSelectionAriaLabel = 'Clear selection',
+    defaultMotion,
+    ...triggerProps
+  },
+  forwardedRef,
+) {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = value !== undefined;
   const isOpenControlled = open !== undefined;
@@ -88,6 +105,7 @@ export const MultiSelect = ({
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const composedTriggerRef = useComposedRefs(forwardedRef, triggerRef);
 
   const searchRef = useCallback((input: HTMLInputElement | null) => {
     searchInputRef.current = input;
@@ -139,6 +157,9 @@ export const MultiSelect = ({
       return;
     }
 
+    // setSelected also reports the new list through onValueChange, so it takes a value, not a
+    // function; selectedValues is the controlled value when there is one.
+    // eslint-disable-next-line no-restricted-syntax
     setSelected([...selectedValues, optionValue]);
   };
 
@@ -275,7 +296,6 @@ export const MultiSelect = ({
           <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
             <DropdownMenu.Trigger asChild>
               <SelectTrigger
-                ref={triggerRef}
                 data-slot="multi-select-trigger"
                 id={id}
                 name={name}
@@ -288,6 +308,7 @@ export const MultiSelect = ({
                 hideArrow={hideArrow}
                 shouldUsePrimitive={false}
                 {...triggerProps}
+                ref={composedTriggerRef}
                 onKeyDown={handleTriggerKeyDown}
                 data-disabled={disabled}
               >
@@ -301,7 +322,8 @@ export const MultiSelect = ({
                         : size === 'lg'
                           ? 'min-h-ws-13'
                           : 'min-h-ws-12'),
-                    hasClearButton && selectValueRightPaddingVariants({ size }),
+                    hasClearButton && selectTriggerClearPaddingVariants({ size, hideArrow }),
+                    multiSelectValueRowVariants({ tags: areTagsVisible }),
                   )}
                 >
                   <MultiSelectValue
@@ -310,7 +332,6 @@ export const MultiSelect = ({
                     areTagsVisible={areTagsVisible}
                     selectedOptions={selectedOptions}
                     size={size}
-                    hasClearButton={hasClearButton}
                     multiValuesLabel={multiValuesLabel}
                     onRemoveValue={handleValueRemove}
                     wrap={tagsGrow}
@@ -398,10 +419,8 @@ export const MultiSelect = ({
               preset="ghost"
               variant="secondary"
               defaultMotion={motion}
-              className={selectClearButtonVariants({
-                size,
-                hideArrow,
-              })}
+              size={selectClearButtonSize[size ?? 'md']}
+              className={selectTriggerClearButtonVariants({ size, hideArrow })}
               iconClassName={selectClearButtonIconVariants({ size })}
             />
           )}
@@ -409,7 +428,7 @@ export const MultiSelect = ({
       )}
     </SelectContext.Provider>
   );
-};
+}) as MultiSelectWithSubComponents;
 
 MultiSelect.displayName = 'MultiSelect';
 
