@@ -66,6 +66,8 @@ const [day, setDay] = useState<Date | undefined>();
 - Pass `locale` for day and month names; the header and the month grid follow it. Translate the
   remaining labels with `monthCaptionAriaLabels`, `monthGridLabels` (`title`, `ariaLabel`, and
   `months`, which replaces the locale's month names) and `yearGridLabels`.
+- To write the header's month or year differently, pass `formatters.formatMonthDropdown` or
+  `formatters.formatYearDropdown`; the year grid uses `formatYearDropdown` too.
 
 ## Accessibility
 
@@ -73,6 +75,8 @@ const [day, setDay] = useState<Date | undefined>();
 - The navigation and picker buttons carry English names by default; override them with
   `monthCaptionAriaLabels` (`prevMonth`, `nextMonth`, `prevYear`, `nextYear`, `selectMonth`,
   `selectYear`) in other languages.
+- Arrows, months and years outside `startMonth`–`endMonth` are `aria-disabled`, not `disabled`:
+  they keep focus when a bound is reached and are announced as unavailable.
 
 ## Do / Don't
 

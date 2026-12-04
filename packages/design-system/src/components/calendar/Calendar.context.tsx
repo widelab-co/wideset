@@ -1,5 +1,5 @@
-import type { Locale } from 'date-fns';
 import { createContext, useContext } from 'react';
+import type { DateLib } from 'react-day-picker';
 
 import type { MonthBounds } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
@@ -18,7 +18,7 @@ export type CalendarContextValue = Pick<
 > & {
   displayMonth: Date;
   bounds: MonthBounds;
-  locale: Locale;
+  dateLib: DateLib;
   onMonthChange: (month: Date) => void;
   motion: boolean;
 };

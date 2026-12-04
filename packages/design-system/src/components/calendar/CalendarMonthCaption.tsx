@@ -4,14 +4,16 @@ import {
   RiArrowRightDoubleLine,
   RiArrowRightSLine,
 } from '@remixicon/react';
-import { addMonths, format, isAfter, isBefore, isSameMonth, startOfMonth } from 'date-fns';
+import { addMonths, isAfter, isBefore, isSameMonth, startOfMonth } from 'date-fns';
 import { useState } from 'react';
+import { useDayPicker } from 'react-day-picker';
 import { Button } from 'src/components/button/Button';
 import { IconButton } from 'src/components/button/IconButton';
 import { Popup } from 'src/components/popup/Popup';
 
 import { useCalendarContext } from './Calendar.context';
 import type { CalendarMonthCaptionProps } from './Calendar.types';
+import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { CalendarYearGrid } from './CalendarYearGrid';
 
@@ -19,7 +21,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const {
     displayMonth,
     bounds,
-    locale,
+    dateLib,
     numberOfMonths = 1,
     startMonth,
     endMonth,
@@ -32,6 +34,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
     yearGridLabels,
     motion,
   } = useCalendarContext();
+  const { formatters } = useDayPicker();
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
 
@@ -51,6 +54,17 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
       (endMonth !== undefined && isAfter(candidate, startOfMonth(endMonth)))
     );
   };
+
+  const monthLabels =
+    monthGridLabels?.months ??
+    Array.from({ length: 12 }, (_, month) =>
+      dateLib.format(dateLib.newDate(date.getFullYear(), month, 1), 'LLL'),
+    );
+
+  const formatYear = (year: number) =>
+    formatters.formatYearDropdown(dateLib.newDate(year, 0, 1), dateLib);
+
+  const goBy = (months: number) => () => onMonthChange(addMonths(firstMonth, months));
 
   const handleMonthPickerOpenChange = (open: boolean) => {
     setIsMonthPickerOpen(open);
@@ -98,9 +112,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             variant="secondary"
             size="sm"
             defaultMotion={motion}
-            disabled={isAtStart}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtStart || undefined}
             aria-label={ariaLabels?.prevYear ?? 'Previous year'}
-            onClick={() => onMonthChange(addMonths(firstMonth, -12))}
+            onClick={isAtStart ? undefined : goBy(-12)}
           />
           <IconButton
             icon={RiArrowLeftSLine}
@@ -108,9 +123,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             variant="secondary"
             size="sm"
             defaultMotion={motion}
-            disabled={isAtStart}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtStart || undefined}
             aria-label={ariaLabels?.prevMonth ?? 'Previous month'}
-            onClick={() => onMonthChange(addMonths(firstMonth, -1))}
+            onClick={isAtStart ? undefined : goBy(-1)}
           />
         </div>
       )}
@@ -125,7 +141,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               className="px-ws-2"
               aria-label={ariaLabels?.selectMonth ?? 'Select month'}
             >
-              {format(date, 'LLLL', { locale })}
+              {formatters.formatMonthDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
           <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
@@ -134,8 +150,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               onMonthSelect={handleMonthSelect}
               title={monthGridLabels?.title}
               ariaLabel={monthGridLabels?.ariaLabel}
-              months={monthGridLabels?.months}
-              locale={locale}
+              months={monthLabels}
               isMonthDisabled={isMonthOutsideBounds}
               defaultMotion={motion}
             />
@@ -152,7 +167,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               className="px-ws-2"
               aria-label={ariaLabels?.selectYear ?? 'Select year'}
             >
-              {format(date, 'yyyy', { locale })}
+              {formatters.formatYearDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
           <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
@@ -162,6 +177,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               selectedYear={date.getFullYear()}
               minYear={startMonth?.getFullYear()}
               maxYear={endMonth?.getFullYear()}
+              formatYear={formatYear}
               onYearSelect={handleYearSelect}
               title={yearGridLabels?.title}
               ariaLabel={yearGridLabels?.ariaLabel}
@@ -180,9 +196,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             variant="secondary"
             size="sm"
             defaultMotion={motion}
-            disabled={isAtEnd}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtEnd || undefined}
             aria-label={ariaLabels?.nextMonth ?? 'Next month'}
-            onClick={() => onMonthChange(addMonths(firstMonth, 1))}
+            onClick={isAtEnd ? undefined : goBy(1)}
           />
           <IconButton
             icon={RiArrowRightDoubleLine}
@@ -190,9 +207,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             variant="secondary"
             size="sm"
             defaultMotion={motion}
-            disabled={isAtEnd}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtEnd || undefined}
             aria-label={ariaLabels?.nextYear ?? 'Next year'}
-            onClick={() => onMonthChange(addMonths(firstMonth, 12))}
+            onClick={isAtEnd ? undefined : goBy(12)}
           />
         </div>
       )}

@@ -1,7 +1,7 @@
 import { startOfMonth, subMonths } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';
 import * as React from 'react';
-import { DayPicker } from 'react-day-picker';
+import { DateLib, DayPicker } from 'react-day-picker';
 import { DATE_PARSE_REFERENCE } from 'src/consts';
 import { cn } from 'src/lib/utils';
 
@@ -106,13 +106,24 @@ const Calendar = ({
     [bounds, isControlled, onMonthChange],
   );
 
-  const locale = React.useMemo(() => ({ ...enUS, ...props.locale }), [props.locale]);
+  const dateLib = React.useMemo(
+    () =>
+      new DateLib(
+        {
+          locale: { ...enUS, ...props.locale },
+          timeZone: props.timeZone,
+          numerals: props.numerals,
+        },
+        props.dateLib,
+      ),
+    [props.locale, props.timeZone, props.numerals, props.dateLib],
+  );
 
   const context = React.useMemo<CalendarContextValue>(
     () => ({
       displayMonth: currentMonth,
       bounds,
-      locale,
+      dateLib,
       numberOfMonths: props.numberOfMonths,
       startMonth,
       endMonth,
@@ -128,7 +139,7 @@ const Calendar = ({
     [
       currentMonth,
       bounds,
-      locale,
+      dateLib,
       props.numberOfMonths,
       startMonth,
       endMonth,

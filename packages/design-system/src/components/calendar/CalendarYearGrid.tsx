@@ -9,6 +9,7 @@ import {
   calendarGridCellClassName,
   calendarGridCellSelectedClassName,
   calendarMotionVariants,
+  calendarNavButtonClassName,
 } from './Calendar.variants';
 
 const getYearsPage = (displayedYear: number, yearsPerPage: number): number[] => {
@@ -23,6 +24,7 @@ const CalendarYearGrid = ({
   yearsPerPage = 16,
   minYear,
   maxYear,
+  formatYear = String,
   onYearSelect,
   title = 'Select year',
   ariaLabel = 'Year selection',
@@ -36,6 +38,8 @@ const CalendarYearGrid = ({
   const years = getYearsPage(displayedYear, yearsPerPage);
   const isYearOutsideBounds = (year: number) =>
     (minYear !== undefined && year < minYear) || (maxYear !== undefined && year > maxYear);
+  const isFirstPage = minYear !== undefined && years[0] <= minYear;
+  const isLastPage = maxYear !== undefined && years[years.length - 1] >= maxYear;
 
   return (
     <div data-slot="calendar-year-grid" className="p-ws-5" role="listbox" aria-label={ariaLabel}>
@@ -46,9 +50,10 @@ const CalendarYearGrid = ({
           variant="secondary"
           size="md"
           defaultMotion={motion}
+          className={calendarNavButtonClassName}
           aria-label={prevYearsAriaLabel}
-          disabled={minYear !== undefined && years[0] <= minYear}
-          onClick={() => setPageOffset((prev) => prev - 1)}
+          aria-disabled={isFirstPage || undefined}
+          onClick={isFirstPage ? undefined : () => setPageOffset((prev) => prev - 1)}
           data-testid="prev-year-button"
         />
         <div className="text-ws-static-strong typography-body-strong-md p-ws-3 flex grow items-center justify-center text-center">
@@ -60,15 +65,17 @@ const CalendarYearGrid = ({
           variant="secondary"
           size="md"
           defaultMotion={motion}
+          className={calendarNavButtonClassName}
           aria-label={nextYearsAriaLabel}
-          disabled={maxYear !== undefined && years[years.length - 1] >= maxYear}
-          onClick={() => setPageOffset((prev) => prev + 1)}
+          aria-disabled={isLastPage || undefined}
+          onClick={isLastPage ? undefined : () => setPageOffset((prev) => prev + 1)}
           data-testid="next-year-button"
         />
       </div>
       <div className="grid min-w-[280px] grid-cols-4">
         {years.map((year) => {
           const isSelected = selectedYear === year;
+          const isDisabled = isYearOutsideBounds(year);
 
           return (
             <button
@@ -76,15 +83,15 @@ const CalendarYearGrid = ({
               role="option"
               type="button"
               aria-selected={isSelected}
-              disabled={isYearOutsideBounds(year)}
-              onClick={() => onYearSelect?.(year)}
+              aria-disabled={isDisabled || undefined}
+              onClick={isDisabled ? undefined : () => onYearSelect?.(year)}
               className={cn(
                 calendarGridCellClassName,
                 calendarMotionVariants({ enabled: motion }),
                 isSelected && calendarGridCellSelectedClassName,
               )}
             >
-              {year}
+              {formatYear(year)}
             </button>
           );
         })}

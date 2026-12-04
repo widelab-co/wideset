@@ -1,4 +1,3 @@
-import type { Locale } from 'date-fns';
 import type * as React from 'react';
 import type { CalendarMonth, DayPickerProps } from 'react-day-picker';
 
@@ -66,10 +65,8 @@ export type CalendarMonthGridProps = MotionProps & {
   title?: string;
   /** Accessible label for the month listbox. Defaults to `'Month selection'`. */
   ariaLabel?: string;
-  /** 12-element array of month abbreviations. Defaults to the abbreviations of `locale`. */
-  months?: string[];
-  /** The locale the default month abbreviations are written in. Defaults to English. */
-  locale?: Locale;
+  /** The 12 month labels, January first. */
+  months: string[];
   /** Whether the month at an index (0–11) cannot be picked. */
   isMonthDisabled?: (month: number) => boolean;
 };
@@ -86,6 +83,8 @@ export type CalendarYearGridProps = MotionProps & {
   minYear?: number;
   /** The latest year that can be picked. */
   maxYear?: number;
+  /** Writes a year as its cell shows it. Defaults to the plain number. */
+  formatYear?: (year: number) => string;
   /** Fired when a year cell is clicked. Receives the four-digit year. */
   onYearSelect?: (year: number) => void;
   /** Title shown above the year grid. Defaults to `'Select year'`. */
