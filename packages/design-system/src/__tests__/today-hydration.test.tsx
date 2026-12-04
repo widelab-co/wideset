@@ -7,10 +7,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Calendar } from '../components/calendar/Calendar';
 import { DateRangePicker } from '../components/daterangepicker/DateRangePicker';
 
-/*
-  A server cannot know the viewer's date, so "today" stays out of the server HTML and the
-  hydration that follows it, then appears in the viewer's time zone.
-*/
 let root: Root | undefined;
 let container: HTMLDivElement | undefined;
 

@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { type ComponentType, createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -7,7 +7,6 @@ import { DatePicker } from '../components/datepicker/DatePicker';
 import { DateRangePicker } from '../components/daterangepicker/DateRangePicker';
 import { TimePicker } from '../components/timepicker/Timepicker';
 import { ToastProvider } from '../components/toast/Toast.context';
-import { exampleComponents } from './helpers/examples';
 
 /*
   A Next.js prerender with `cacheComponents` (the create-next-app default) fails on a component
@@ -40,6 +39,10 @@ const countClockReads = (element: React.ReactElement) => {
   }
   return reads;
 };
+
+const exampleComponents = Object.entries(
+  import.meta.glob<{ default: ComponentType }>('../components/*/examples/*/*.tsx', { eager: true }),
+).map(([path, module]) => [path, module.default] as const);
 
 const TODAY = new Date(2026, 10, 3);
 

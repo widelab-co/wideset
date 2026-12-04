@@ -46,7 +46,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
   ) => {
     const motion = useDefaultMotion(defaultMotion);
     const { weekStartsOn } = calendarProps;
-    const today = useToday(calendarProps.today);
+    const today = useToday(calendarProps.today, calendarProps.timeZone);
     const [isOpen, setIsOpen] = useState(false);
     const [internalRange, setInternalRange] = useState<DateRangeValue | undefined>(
       defaultDatePreset ? undefined : defaultSelected,

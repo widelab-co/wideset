@@ -57,7 +57,7 @@ const Calendar = ({
 }: CalendarProps) => {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = controlledMonth !== undefined;
-  const today = useToday(props.today);
+  const today = useToday(props.today, props.timeZone);
   const [internalMonth, setInternalMonth] = React.useState<Date | undefined>(
     () => controlledMonth ?? getInitialMonth(props, defaultMonth),
   );
