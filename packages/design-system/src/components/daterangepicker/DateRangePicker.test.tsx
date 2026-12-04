@@ -324,6 +324,24 @@ describe('DateRangePicker', () => {
       expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-20' }, 'custom');
     });
 
+    it('should start a new range on the day of a one-day range when that day is clicked', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      render(
+        <DateRangePicker
+          defaultSelected={{ from: '2026-03-10', to: '2026-03-10' }}
+          onSelect={onSelect}
+        />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+      await user.click(screen.getByRole('button', { name: /March 20th, 2026/ }));
+
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onSelect).toHaveBeenCalledWith({ from: '2026-03-10', to: '2026-03-20' }, 'custom');
+    });
+
     it('should show only the new start day after the first click', async () => {
       const user = userEvent.setup();
 

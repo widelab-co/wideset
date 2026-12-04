@@ -72,6 +72,10 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
       : internalPreset && presetMatchesRange(internalPreset, range, today, weekStartsOn)
         ? internalPreset
         : undefined;
+    const committedRange: DateRange | undefined = range
+      ? { from: parseISODate(range.from), to: parseISODate(range.to) }
+      : undefined;
+    const calendarRange = draft === undefined ? committedRange : (draft ?? undefined);
 
     const handleOpenChange = (open: boolean) => {
       setIsOpen(open);
@@ -92,7 +96,12 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
       onSelect?.(presetRange, presetKey);
     };
 
-    const handleCalendarSelect = (dateRange: DateRange | undefined) => {
+    const handleCalendarSelect = (dateRange: DateRange | undefined, clickedDay: Date) => {
+      const reclickedOneDayRange = !dateRange && calendarRange?.to !== undefined;
+      if (reclickedOneDayRange) {
+        setDraft({ from: clickedDay, to: undefined });
+        return;
+      }
       if (!dateRange?.from || !dateRange.to) {
         setDraft(dateRange ?? null);
         return;
@@ -107,11 +116,6 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
       setDraft(undefined);
       onSelect?.(newRange, 'custom');
     };
-
-    const committedRange: DateRange | undefined = range
-      ? { from: parseISODate(range.from), to: parseISODate(range.to) }
-      : undefined;
-    const calendarRange = draft === undefined ? committedRange : (draft ?? undefined);
 
     return (
       <Popup onOpenChange={handleOpenChange} open={isOpen}>
