@@ -53,7 +53,7 @@ A single component; the trigger, the calendar and the preset panel are built in.
 | `size`                                   | `md` (default) / `sm` / `lg`           | match the inputs beside it                                      |
 | `disabledDates`                          | dates or matchers                      | days that cannot be picked                                      |
 | `dateFormat`                             | date-fns format, default `'MM/dd/yy'`  | how the trigger displays each end                               |
-| `today`                                  | a `Date`, default the current date     | a fixed sample date: presets and the today marker count from it |
+| `today`                                  | a `Date`, default the viewer's date    | a fixed sample date; the viewer's date when the server knows it |
 
 Preset keys: `custom`, `today`, `yesterday`, `thisWeek`, `lastWeek`, `thisMonth`, `lastMonth`,
 `thisYear`, `lastYear`.
@@ -104,11 +104,12 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
 - `onSelect` fires once the range is complete (the second click) or when a preset is picked, not on
   the first click.
 - A preset closes the popup; a hand-picked range leaves it open so the user can adjust it.
-- Preset ranges are worked out from `today` (the current date unless the prop is set). Week
+- Preset ranges are worked out from `today` (the viewer's date unless the prop is set). Week
   presets start on Monday unless `weekStartsOn` is set, while the calendar grid follows its own
   default; pass `weekStartsOn` so both agree.
-- `defaultDatePreset` reads the current date while rendering. A Next.js prerender with
-  `cacheComponents` stops there: pass `today` or wrap the picker in `<Suspense>`.
+- With `defaultDatePreset` the field shows the preset's label from the first render; its range is
+  worked out from the viewer's date after hydration, since a server cannot know it. Pass `today`
+  when the page knows that date on the server.
 - A controlled `activeDatePreset` other than `custom` wins over `selected` in the field's text.
 - Default display format differs from `DatePicker` (`MM/dd/yy` vs `MM.dd.yyyy`); set `dateFormat`
   on both when they appear together.

@@ -1,9 +1,11 @@
+import { startOfDay } from 'date-fns';
 import { forwardRef, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
 import { formatDateToISOString, parseISODate } from 'src/logic/date';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { Calendar } from '../calendar/Calendar';
+import { useToday } from '../calendar/Calendar.hooks';
 import { DatePickerTrigger } from '../datepicker/DatePickerTrigger';
 import { Popup } from '../popup/Popup';
 import { formatRangeDisplay, getPresetRange } from './DateRangePicker.logic';
@@ -43,12 +45,12 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    const { weekStartsOn, today } = calendarProps;
+    const { weekStartsOn } = calendarProps;
+    const today = useToday(calendarProps.today);
     const [isOpen, setIsOpen] = useState(false);
-    const [internalRange, setInternalRange] = useState<DateRangeValue | undefined>(() => {
-      if (defaultDatePreset) return getPresetRange(defaultDatePreset, weekStartsOn, today);
-      return defaultSelected;
-    });
+    const [internalRange, setInternalRange] = useState<DateRangeValue | undefined>(
+      defaultDatePreset ? undefined : defaultSelected,
+    );
     const [internalPreset, setInternalPreset] = useState<DateRangePreset | undefined>(
       defaultDatePreset,
     );
@@ -58,7 +60,11 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
 
     const isRangeControlled = selected !== undefined;
     const isPresetControlled = controlledPreset !== undefined;
-    const range = isRangeControlled ? selected : internalRange;
+    const defaultPresetRange =
+      defaultDatePreset && today
+        ? getPresetRange(defaultDatePreset, today, weekStartsOn)
+        : undefined;
+    const range = isRangeControlled ? selected : (internalRange ?? defaultPresetRange);
     const currentPreset = isPresetControlled ? controlledPreset : internalPreset;
 
     const handleOpenChange = (open: boolean) => {
@@ -73,7 +79,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
         return;
       }
 
-      const presetRange = getPresetRange(presetKey, weekStartsOn, today);
+      const presetRange = getPresetRange(presetKey, today ?? startOfDay(Date.now()), weekStartsOn);
       if (!isRangeControlled) setInternalRange(presetRange);
       if (!isPresetControlled) setInternalPreset(presetKey);
       setIsOpen(false);

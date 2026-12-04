@@ -44,8 +44,8 @@ const buildPresetResolvers = (
 
 export const getPresetRange = (
   preset: DateRangePreset,
+  today: Date,
   weekStartsOn: WeekStartsOn = 1,
-  today: Date = new Date(),
 ): DateRangeValue => {
   const resolvers = buildPresetResolvers(weekStartsOn);
   const [from, to] = resolvers[preset](startOfDay(today));
