@@ -51,8 +51,9 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     const [internalRange, setInternalRange] = useState<DateRangeValue | undefined>(
       defaultDatePreset ? undefined : defaultSelected,
     );
+    const [initialPreset] = useState(defaultDatePreset);
     const [internalPreset, setInternalPreset] = useState<DateRangePreset | undefined>(
-      defaultDatePreset,
+      initialPreset,
     );
     // The range after the first click, kept here until the second click reports it: in
     // controlled mode `selected` does not change in between, so the calendar would drop it.
@@ -61,9 +62,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     const isRangeControlled = selected !== undefined;
     const isPresetControlled = controlledPreset !== undefined;
     const defaultPresetRange =
-      defaultDatePreset && today
-        ? getPresetRange(defaultDatePreset, today, weekStartsOn)
-        : undefined;
+      initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined;
     const range = isRangeControlled ? selected : (internalRange ?? defaultPresetRange);
     const currentPreset = isPresetControlled ? controlledPreset : internalPreset;
 

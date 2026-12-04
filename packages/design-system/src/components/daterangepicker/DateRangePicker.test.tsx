@@ -169,6 +169,17 @@ describe('DateRangePicker', () => {
 
       expect(screen.getByRole('grid', { name: 'January 2024' })).toBeInTheDocument();
     });
+
+    it('should keep the first defaultDatePreset when it changes after mount', async () => {
+      const user = userEvent.setup();
+      const today = new Date(2026, 10, 3);
+
+      const { rerender } = render(<DateRangePicker defaultDatePreset="yesterday" today={today} />);
+      rerender(<DateRangePicker defaultDatePreset="lastMonth" today={today} />);
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByRole('grid', { name: 'November 2026' })).toBeInTheDocument();
+    });
   });
 
   describe('Calendar selection', () => {
