@@ -140,7 +140,17 @@ export const Default: Story = {
       },
     },
   },
-  render: (args: CalendarProps) => <Calendar {...args} />,
+  render: function Single(args) {
+    const singleArgs = args as Extract<CalendarSingleProps, { required?: false }>;
+    const [selected, setSelected] = useState<Date | undefined>();
+
+    const handleSelect: OnSelectHandler<Date | undefined> = (date, ...rest) => {
+      setSelected(date);
+      singleArgs.onSelect?.(date, ...rest);
+    };
+
+    return <Calendar {...singleArgs} selected={selected} onSelect={handleSelect} />;
+  },
   args: {
     showOutsideDays: false,
     footer: 'Pick a date',
