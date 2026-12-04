@@ -8,27 +8,13 @@ import {
   calendarMotionVariants,
 } from './Calendar.variants';
 
-const DEFAULT_MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
-
 const CalendarMonthGrid = ({
   selectedMonth,
   onMonthSelect,
   title = 'Select month',
   ariaLabel = 'Month selection',
-  months = DEFAULT_MONTHS,
+  months,
+  isMonthDisabled,
   defaultMotion,
 }: CalendarMonthGridProps) => {
   const motion = useDefaultMotion(defaultMotion);
@@ -40,6 +26,7 @@ const CalendarMonthGrid = ({
       <div className="grid min-w-[280px] grid-cols-3">
         {months.map((month, index) => {
           const isSelected = selectedMonth === index;
+          const isDisabled = isMonthDisabled?.(index) ?? false;
 
           return (
             <button
@@ -47,7 +34,8 @@ const CalendarMonthGrid = ({
               role="option"
               type="button"
               aria-selected={isSelected}
-              onClick={() => onMonthSelect?.(index)}
+              aria-disabled={isDisabled || undefined}
+              onClick={isDisabled ? undefined : () => onMonthSelect?.(index)}
               className={cn(
                 calendarGridCellClassName,
                 calendarMotionVariants({ enabled: motion }),

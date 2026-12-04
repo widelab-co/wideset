@@ -4,31 +4,37 @@ import {
   RiArrowRightDoubleLine,
   RiArrowRightSLine,
 } from '@remixicon/react';
-import { addMonths, format, isSameMonth, startOfMonth } from 'date-fns';
+import { addMonths, isAfter, isBefore, isSameMonth, startOfMonth } from 'date-fns';
 import { useState } from 'react';
+import { useDayPicker } from 'react-day-picker';
 import { Button } from 'src/components/button/Button';
 import { IconButton } from 'src/components/button/IconButton';
 import { Popup } from 'src/components/popup/Popup';
 
-import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useCalendarContext } from './Calendar.context';
 import type { CalendarMonthCaptionProps } from './Calendar.types';
+import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { CalendarYearGrid } from './CalendarYearGrid';
 
-const CalendarMonthCaption = ({
-  calendarMonth,
-  displayMonth,
-  numberOfMonths = 1,
-  onMonthChange,
-  onMonthSelect,
-  onYearSelect,
-  yearsPerPage = 16,
-  ariaLabels,
-  monthGridLabels,
-  yearGridLabels,
-  defaultMotion,
-}: CalendarMonthCaptionProps) => {
-  const motion = useDefaultMotion(defaultMotion);
+const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
+  const {
+    displayMonth,
+    bounds,
+    dateLib,
+    numberOfMonths = 1,
+    startMonth,
+    endMonth,
+    onMonthChange,
+    onMonthSelect,
+    onYearSelect,
+    yearsPerPage = 16,
+    monthCaptionAriaLabels: ariaLabels,
+    monthGridLabels,
+    yearGridLabels,
+    motion,
+  } = useCalendarContext();
+  const { formatters } = useDayPicker();
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
 
@@ -38,6 +44,27 @@ const CalendarMonthCaption = ({
   const firstMonth = startOfMonth(displayMonth);
   const isFirstMonth = isSameMonth(date, firstMonth);
   const isLastMonth = isSameMonth(date, addMonths(firstMonth, numberOfMonths - 1));
+  const isAtStart = bounds.first !== undefined && !isAfter(firstMonth, bounds.first);
+  const isAtEnd = bounds.last !== undefined && !isBefore(firstMonth, bounds.last);
+
+  const isMonthOutsideBounds = (month: number) => {
+    const candidate = new Date(date.getFullYear(), month, 1);
+    return (
+      (startMonth !== undefined && isBefore(candidate, startOfMonth(startMonth))) ||
+      (endMonth !== undefined && isAfter(candidate, startOfMonth(endMonth)))
+    );
+  };
+
+  const monthLabels =
+    monthGridLabels?.months ??
+    Array.from({ length: 12 }, (_, month) =>
+      dateLib.format(dateLib.newDate(date.getFullYear(), month, 1), 'LLL'),
+    );
+
+  const formatYear = (year: number) =>
+    formatters.formatYearDropdown(dateLib.newDate(year, 0, 1), dateLib);
+
+  const goBy = (months: number) => () => onMonthChange(addMonths(firstMonth, months));
 
   const handleMonthPickerOpenChange = (open: boolean) => {
     setIsMonthPickerOpen(open);
@@ -85,8 +112,10 @@ const CalendarMonthCaption = ({
             variant="secondary"
             size="sm"
             defaultMotion={motion}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtStart || undefined}
             aria-label={ariaLabels?.prevYear ?? 'Previous year'}
-            onClick={() => onMonthChange(addMonths(firstMonth, -12))}
+            onClick={isAtStart ? undefined : goBy(-12)}
           />
           <IconButton
             icon={RiArrowLeftSLine}
@@ -94,8 +123,10 @@ const CalendarMonthCaption = ({
             variant="secondary"
             size="sm"
             defaultMotion={motion}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtStart || undefined}
             aria-label={ariaLabels?.prevMonth ?? 'Previous month'}
-            onClick={() => onMonthChange(addMonths(firstMonth, -1))}
+            onClick={isAtStart ? undefined : goBy(-1)}
           />
         </div>
       )}
@@ -110,7 +141,7 @@ const CalendarMonthCaption = ({
               className="px-ws-2"
               aria-label={ariaLabels?.selectMonth ?? 'Select month'}
             >
-              {format(date, 'MMMM')}
+              {formatters.formatMonthDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
           <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
@@ -119,7 +150,8 @@ const CalendarMonthCaption = ({
               onMonthSelect={handleMonthSelect}
               title={monthGridLabels?.title}
               ariaLabel={monthGridLabels?.ariaLabel}
-              months={monthGridLabels?.months}
+              months={monthLabels}
+              isMonthDisabled={isMonthOutsideBounds}
               defaultMotion={motion}
             />
           </Popup.Container>
@@ -135,7 +167,7 @@ const CalendarMonthCaption = ({
               className="px-ws-2"
               aria-label={ariaLabels?.selectYear ?? 'Select year'}
             >
-              {format(date, 'yyyy')}
+              {formatters.formatYearDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
           <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
@@ -143,6 +175,9 @@ const CalendarMonthCaption = ({
               baseYear={date.getFullYear()}
               yearsPerPage={yearsPerPage}
               selectedYear={date.getFullYear()}
+              minYear={startMonth?.getFullYear()}
+              maxYear={endMonth?.getFullYear()}
+              formatYear={formatYear}
               onYearSelect={handleYearSelect}
               title={yearGridLabels?.title}
               ariaLabel={yearGridLabels?.ariaLabel}
@@ -161,8 +196,10 @@ const CalendarMonthCaption = ({
             variant="secondary"
             size="sm"
             defaultMotion={motion}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtEnd || undefined}
             aria-label={ariaLabels?.nextMonth ?? 'Next month'}
-            onClick={() => onMonthChange(addMonths(firstMonth, 1))}
+            onClick={isAtEnd ? undefined : goBy(1)}
           />
           <IconButton
             icon={RiArrowRightDoubleLine}
@@ -170,8 +207,10 @@ const CalendarMonthCaption = ({
             variant="secondary"
             size="sm"
             defaultMotion={motion}
+            className={calendarNavButtonClassName}
+            aria-disabled={isAtEnd || undefined}
             aria-label={ariaLabels?.nextYear ?? 'Next year'}
-            onClick={() => onMonthChange(addMonths(firstMonth, 12))}
+            onClick={isAtEnd ? undefined : goBy(12)}
           />
         </div>
       )}
