@@ -1,4 +1,4 @@
 ---
 ---
 
-Tests and contributor rules that catch components recognising their parts by type, plus a docs note listing the affected components; nothing in the package changes.
+Tests, a CI check and contributor rules that catch components recognising their parts by type, plus a docs note listing the affected components; nothing in the package changes.
