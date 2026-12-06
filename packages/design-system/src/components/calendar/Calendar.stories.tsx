@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DateRange, OnSelectHandler } from 'react-day-picker';
 import { useArgs } from 'storybook/preview-api';
 
@@ -158,6 +158,11 @@ export const Default: Story = {
   render: function Interactive(args) {
     const selectionArgs = args as SelectionArgs;
     const [, updateArgs] = useArgs<SelectionArgs>();
+    const fitsMode = selectionFitsMode(selectionArgs);
+
+    useEffect(() => {
+      if (!fitsMode && selectionArgs.selected !== undefined) updateArgs({ selected: undefined });
+    }, [fitsMode, selectionArgs.selected, updateArgs]);
 
     const handleSelect = (selected: unknown, ...rest: unknown[]) => {
       updateArgs({ selected });
@@ -166,7 +171,7 @@ export const Default: Story = {
 
     const props = {
       ...args,
-      selected: selectionFitsMode(selectionArgs) ? selectionArgs.selected : undefined,
+      selected: fitsMode ? selectionArgs.selected : undefined,
       onSelect: handleSelect,
     } as CalendarProps;
 
