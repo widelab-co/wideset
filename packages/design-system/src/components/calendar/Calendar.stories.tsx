@@ -19,6 +19,20 @@ type CalendarRangeProps = Extract<CalendarProps, { mode: 'range' }>;
 
 type Story = StoryObj<typeof meta>;
 
+type SelectionArgs = {
+  mode?: CalendarProps['mode'];
+  selected?: unknown;
+  onSelect?: (...params: unknown[]) => void;
+};
+
+const selectionFitsMode = ({ mode, selected }: SelectionArgs) => {
+  if (mode === 'multiple') return Array.isArray(selected);
+  if (mode === 'range') {
+    return selected !== undefined && !(selected instanceof Date) && !Array.isArray(selected);
+  }
+  return selected instanceof Date;
+};
+
 const meta = {
   title: 'Components/Calendar',
   tags: ['autodocs'],
@@ -141,16 +155,22 @@ export const Default: Story = {
       },
     },
   },
-  render: function Single(args) {
-    const singleArgs = args as Extract<CalendarSingleProps, { required?: false }>;
-    const [, updateArgs] = useArgs<CalendarSingleProps>();
+  render: function Interactive(args) {
+    const selectionArgs = args as SelectionArgs;
+    const [, updateArgs] = useArgs<SelectionArgs>();
 
-    const handleSelect: OnSelectHandler<Date | undefined> = (date, ...rest) => {
-      updateArgs({ selected: date });
-      singleArgs.onSelect?.(date, ...rest);
+    const handleSelect = (selected: unknown, ...rest: unknown[]) => {
+      updateArgs({ selected });
+      selectionArgs.onSelect?.(selected, ...rest);
     };
 
-    return <Calendar {...singleArgs} onSelect={handleSelect} />;
+    const props = {
+      ...args,
+      selected: selectionFitsMode(selectionArgs) ? selectionArgs.selected : undefined,
+      onSelect: handleSelect,
+    } as CalendarProps;
+
+    return <Calendar {...props} />;
   },
   args: {
     showOutsideDays: false,
