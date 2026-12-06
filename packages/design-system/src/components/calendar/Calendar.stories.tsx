@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { DateRange, OnSelectHandler } from 'react-day-picker';
+import { useArgs } from 'storybook/preview-api';
 
 import { exampleStory } from '../../stories/example';
 import { Calendar } from './Calendar';
@@ -142,14 +143,14 @@ export const Default: Story = {
   },
   render: function Single(args) {
     const singleArgs = args as Extract<CalendarSingleProps, { required?: false }>;
-    const [selected, setSelected] = useState<Date | undefined>();
+    const [, updateArgs] = useArgs<CalendarSingleProps>();
 
     const handleSelect: OnSelectHandler<Date | undefined> = (date, ...rest) => {
-      setSelected(date);
+      updateArgs({ selected: date });
       singleArgs.onSelect?.(date, ...rest);
     };
 
-    return <Calendar {...singleArgs} selected={selected} onSelect={handleSelect} />;
+    return <Calendar {...singleArgs} onSelect={handleSelect} />;
   },
   args: {
     showOutsideDays: false,
