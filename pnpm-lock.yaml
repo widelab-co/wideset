@@ -47,6 +47,9 @@ importers:
       eslint-plugin-unused-imports:
         specifier: ^3.0.0
         version: 3.0.0(@typescript-eslint/eslint-plugin@6.7.0(@typescript-eslint/parser@6.7.0(eslint@8.49.0)(typescript@5.9.3))(eslint@8.49.0)(typescript@5.9.3))(eslint@8.49.0)
+      eslint-plugin-wideset:
+        specifier: link:./tools/eslint-plugin-wideset
+        version: link:tools/eslint-plugin-wideset
       husky:
         specifier: ^8.0.3
         version: 8.0.3

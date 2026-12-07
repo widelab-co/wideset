@@ -186,7 +186,6 @@ describe('Textarea', () => {
   });
 });
 
-// Snapshot Tests
 describe('Textarea Snapshots', () => {
   const variants: Array<'primary' | 'danger'> = ['primary', 'danger'];
   const sizes: Array<'sm' | 'md' | 'lg'> = ['sm', 'md', 'lg'];

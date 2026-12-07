@@ -37,8 +37,7 @@ export const textareaWrapperVariants = cva(
         both: 'resize',
       },
       variant: {
-        // No native `:invalid` styling: an empty `required` field is invalid before it is
-        // touched. The danger look comes only from `variant="danger"`, as in TextInput.
+        // Keep: no native :invalid, which marks an empty required field before it is touched.
         primary:
           'has-focus:not-active:border-ws-dynamic-primary-strong-default has-[:focus]:not-active:shadow-ws-forms-active',
         danger: cn(

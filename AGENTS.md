@@ -54,6 +54,7 @@ pnpm-workspace.yaml            workspaces, dependency overrides, approved instal
 turbo.json                     task pipeline (build, typecheck, lint, prettier, test, build:storybook)
 .changeset/                    Changesets config and pending changesets
 .agents/skills/                contributor agent skills (code review, conventions, Storybook docs)
+tools/eslint-plugin-wideset/   this repository's own ESLint rules (no-comments), linked as a dev dependency
 ```
 
 Inside `packages/design-system/`. Every `src/…` and `.storybook/` path in this file, in
@@ -121,9 +122,14 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
   `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
   fails for a public component that does not forward.
-- **Comments.** Avoid comments: names and structure should make the code clear. Write one only
-  where the code cannot say why it is not obvious, never why it changed or where a value came from
-  ("Figma: …", "was X, now Y"): that belongs in the commit message, changeset or PR.
+- **Comments.** No comments in code. There are two exceptions: JSDoc on public props in
+  `*.types.ts`, on exports (components, hooks, helpers) and at the top of an example file; and one
+  line `// Keep: …` directly above code that works around something outside this repository (a
+  browser, the server, a screen reader, Radix, Storybook), saying what breaks without it. Prefer a
+  name or a test whose name says it; a `Keep:` never says where a value came from. Why something
+  changed goes in the commit message, changeset or PR. ESLint (`wideset/no-comments`,
+  `tools/eslint-plugin-wideset/`) enforces it everywhere in `src/` except `src/blocks/`, which is
+  not checked yet: add no comments there either.
 - **Styling.** Design tokens only (`bg-ws-dynamic-primary-default`, `text-ws-static-strong`,
   `rounded-ws-control-lg`), never palette classes like `text-gray-900` or raw hex. A Figma value
   with no token means the Figma file needs fixing: report it (see below), do not hardcode it. Radix state via
@@ -190,6 +196,11 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   `default.tsx` is the docs playground's stage. Dev-only stories stay in the stories file.
   `src/__tests__/examples.test.tsx` checks the layout, the descriptions, that every example is a
   story and that each renders. See the `wideset-component-docs` skill.
+- Token graph: `/graph.json` and each docs page's `## Tokens` are generated from the docs
+  playgrounds (`apps/docs/src/lib/tokenUsage.ts`), never written by hand. `pnpm test` fails
+  (`apps/docs/src/lib/tokenUsage.test.ts`) when a component change leaves the graph behind: a new
+  part not drawn in `anatomy()` in `apps/docs/src/playgrounds/<id>.tsx`, or a Tailwind variant
+  the graph does not know. Fix it in the same PR; the message names the file.
 - Tests: `describe` blocks per concern, `screen.getByRole(..., { name })` over test IDs, one
   assertion topic per `it`, verify rest props (`data-*`, `aria-*`, `className`) reach the DOM,
   imports from `vitest`. A new test checks what the snapshot cannot see (interaction, state,

@@ -31,7 +31,6 @@ export const DropdownMenuContent = forwardRef<
     const motion = useDefaultMotion(defaultMotion);
     const { container, hasExplicitPortal } = useContext(DropdownMenuPortalContext);
     const panelContainer = hasExplicitPortal ? container : portalContainer;
-    // Prevent focus return to trigger after closing with mouse click, to not show the outline on the trigger
     const lastPointerTime = useRef(0);
 
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -48,7 +47,6 @@ export const DropdownMenuContent = forwardRef<
     };
 
     const content = (
-      // Descendants get the container. Each panel still gets its own portal.
       <DropdownMenuPortalContext.Provider
         value={{ container: panelContainer, hasExplicitPortal: false }}
       >
@@ -69,11 +67,6 @@ export const DropdownMenuContent = forwardRef<
       </DropdownMenuPortalContext.Provider>
     );
 
-    // Portals to document.body by default, like Select.Content: rendered in place the menu is
-    // clipped by a Modal / Sidepanel and trapped in their stacking context, below z-ws-popout.
-    // Inside DropdownMenu.Portal it renders into that one, so the wrapper's container and
-    // forceMount win. The Portal gates mounting on its own forceMount, so Content forceMount
-    // must reach it too.
     return (
       <DropdownMenuContext.Provider value={{ motion }}>
         {hasExplicitPortal ? (

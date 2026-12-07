@@ -19,7 +19,7 @@ const SidebarGroupContent = React.forwardRef<HTMLDivElement, SidebarGroupContent
         ref={ref}
         data-slot="sidebar-group-content"
         data-state={isOpen ? 'open' : 'closed'}
-        // `hidden` alone loses to `flex` where no preflight restores it; the class makes sure.
+        // Keep: `hidden` loses to `flex` in an app without Tailwind's preflight.
         className={cn(sidebarGroupContentVariants(), !isOpen && 'hidden', className)}
         {...props}
         id={contentId}

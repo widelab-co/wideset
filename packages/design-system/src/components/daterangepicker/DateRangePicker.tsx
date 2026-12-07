@@ -55,8 +55,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     const [internalPreset, setInternalPreset] = useState<DateRangePreset | undefined>(
       initialPreset,
     );
-    // The range after the first click, kept here until the second click reports it: in
-    // controlled mode `selected` does not change in between, so the calendar would drop it.
+    // Keep: in controlled mode the calendar drops the first click's range until the second.
     const [pendingRange, setPendingRange] = useState<DateRangeValue>();
 
     const isRangeControlled = selected !== undefined;
@@ -86,8 +85,7 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
     };
 
     const handleCalendarSelect = (dateRange: DateRange | undefined) => {
-      // A second click on the start day comes back as `undefined`. Without `min` that is a
-      // one-day range; with `min` the calendar rejected it, so the start day stays pending.
+      // Keep: a second click on the start day reports `undefined`, which `min` rejects.
       if (!dateRange && pendingRange && calendarProps.min) return;
       const newRange: DateRangeValue =
         !dateRange && pendingRange
@@ -96,7 +94,6 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
               from: formatDateToISOString(dateRange?.from),
               to: formatDateToISOString(dateRange?.to),
             };
-      // Only a complete range commits; with `min` the calendar can report an open-ended one.
       if (!pendingRange || (dateRange && !dateRange.to)) {
         setPendingRange(newRange);
         return;

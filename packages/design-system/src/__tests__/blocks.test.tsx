@@ -1,7 +1,7 @@
-import { act, cleanup, render, renderHook } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentType, StrictMode, useState } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
 import type { AgentTurn, Turn } from '../blocks/agent-chat/model';
@@ -9,7 +9,6 @@ import { useSession } from '../blocks/agent-chat/use-session';
 import ganttPanelSource from '../blocks/gantt/task-sidepanel.tsx?raw';
 import panelSource from '../blocks/task-sidepanel/task-sidepanel.tsx?raw';
 
-// The sign-in, sign-up and account-access screens share their card, and the two sign-in screens their form.
 const authSources = import.meta.glob<string>(
   '../blocks/{sign-in,sign-in-card,sign-up,forgot-password,check-email,two-factor,sso-sign-in,accept-invite,new-password,verify-email,signed-out,choose-workspace}/{app-icon,auth-card,sign-in-form}.tsx',
   { query: '?raw', import: 'default', eager: true },
@@ -28,8 +27,6 @@ const AUTH_BLOCKS = [
   'signed-out',
   'choose-workspace',
 ];
-// The agent interface (agent-*) is one app shown screen by screen: the transcript kit and the shell
-// live in agent-chat, and every other agent block carries copies of the files it uses.
 const agentSources = import.meta.glob<string>('../blocks/agent-*/*.{ts,tsx}', {
   query: '?raw',
   import: 'default',
@@ -83,11 +80,9 @@ const AGENT_KIT = [
   'home.tsx',
   'person-avatar.tsx',
   'people.assets.ts',
-  'keyboard-key.tsx',
   'menu-sub.tsx',
   'menu-choice.tsx',
 ];
-// Code-mode parts edited in agent-code and copied into the agent blocks that show them.
 const AGENT_CODE_KIT = ['changes-counts.tsx'];
 
 const SHARED = {
@@ -96,12 +91,6 @@ const SHARED = {
   'sign-in-form.tsx': ['sign-in', 'sign-in-card'],
 };
 
-/*
-  Blocks (src/blocks/<id>/index.tsx) are whole screens, and panels that open over them, a consumer
-  copies as a starting point, listed in reading order by src/blocks/index.ts (the docs site reads
-  those lists). Each one must be listed, and must render on its own with nothing missing from the
-  library. Dark mode is CSS only (jsdom applies none of it), so it is checked in Storybook, not here.
-*/
 const modules = import.meta.glob<{ default: ComponentType }>('../blocks/*/index.tsx', {
   eager: true,
 });
@@ -124,7 +113,6 @@ describe('Manifest', () => {
 });
 
 describe('Shared copies', () => {
-  // Blocks are copied whole, so Gantt carries its own copy of the task side panel: one source.
   it('keeps Gantt’s task side panel identical to the task-sidepanel block’s', () => {
     expect(ganttPanelSource).toBe(panelSource);
   });
@@ -158,8 +146,195 @@ describe('Rendering', () => {
   });
 });
 
+const markButtonsVisible = (container: HTMLElement) => {
+  const rect = new DOMRect(0, 0, 16, 16);
+  const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+  for (const button of container.querySelectorAll('button')) {
+    vi.spyOn(button, 'getClientRects').mockReturnValue(rects);
+  }
+};
+
+describe('Payment form keyboard navigation', () => {
+  it('skips footer hints and stops at the last control', async () => {
+    const { PaymentFormModal } = await import('../blocks/modal-form/payment-form-modal');
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<PaymentFormModal open onOpenChange={onOpenChange} />);
+
+    const dialog = screen.getByRole('dialog', { name: 'Add payment method' });
+    const addCard = screen.getByRole('button', { name: 'Add card' });
+    const close = screen.getByRole('button', { name: 'Close modal' });
+    markButtonsVisible(dialog);
+
+    addCard.focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(close).toHaveFocus();
+
+    await user.keyboard('{ArrowDown}');
+    expect(close).toHaveFocus();
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await user.keyboard('{ArrowUp}');
+    expect(addCard).toHaveFocus();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+});
+
+describe('Task modal keyboard navigation', () => {
+  it('moves on from a tab with Up and Down', async () => {
+    const { TaskModal } = await import('../blocks/modal-task/task-modal');
+    const { task } = await import('../blocks/modal-task/data');
+    const user = userEvent.setup();
+    render(<TaskModal task={task} open onOpenChange={() => {}} />);
+
+    const dialog = screen.getByRole('dialog');
+    const rect = new DOMRect(0, 0, 16, 16);
+    const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+    for (const element of dialog.querySelectorAll<HTMLElement>('*')) {
+      vi.spyOn(element, 'getClientRects').mockReturnValue(rects);
+    }
+    const tab = screen.getByRole('tab', { name: 'Activity log' });
+
+    tab.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).toHaveFocus();
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+});
+
+describe('Task side panel navigation', () => {
+  it('keeps the focus in the panel when a footer key moves to the next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setIndex(direction === 'next' ? 1 : 0)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
+
+  it('keeps the focus in the panel when the next record arrives late', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setTimeout(() => setIndex(direction === 'next' ? 1 : 0), 100)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(await screen.findByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
+
+  it('leaves the focus outside alone after a key that found no next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (other)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setIndex(1)}>
+            Open other task
+          </button>
+          <TaskSidepanel task={tasks[index]} open onOpenChange={() => {}} onNavigate={() => {}} />
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+    const outside = screen.getByRole('button', { name: 'Open other task' });
+    await user.click(outside);
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    expect(outside).toHaveFocus();
+  });
+});
+
+describe('Context menu shortcuts', () => {
+  const renderMenu = async () => {
+    const { default: ContextMenuBlock } = await import('../blocks/context-menu');
+    const user = userEvent.setup();
+    render(<ContextMenuBlock />);
+    await screen.findByRole('menu');
+    return user;
+  };
+
+  it('runs a shortcut pressed while the menu is open and gives the focus back to the row', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{Meta>}d{/Meta}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute('data-customer', 'kestrel.io');
+  });
+
+  it('leaves Enter to the highlighted item', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /Duplicate/ })).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByText('Opening Kestrel Analytics')).not.toBeInTheDocument();
+  });
+
+  it('leaves the keys in a submenu to the submenu', async () => {
+    const user = await renderMenu();
+
+    screen.getByRole('menuitem', { name: /Assign to/ }).focus();
+    await user.keyboard('{ArrowRight}');
+    await screen.findByRole('menuitemradio', { name: /Elena/ });
+    await user.keyboard('e');
+
+    expect(screen.queryByText('Archived Kestrel Analytics')).not.toBeInTheDocument();
+    expect(screen.getByRole('menuitemradio', { name: /Elena/ })).toHaveFocus();
+  });
+});
+
 describe('Agent research', () => {
-  // Stop keeps what is there: a source cut short stays in the list, unfinished and not counted.
   it('keeps a source cut short by Stop, not counted as read', async () => {
     const { SourcesPane } = await import('../blocks/agent-research/sources-pane');
     const { sources } = await import('../blocks/agent-research/research-data');
@@ -181,7 +356,6 @@ describe('Agent research', () => {
     expect(getByText('1 read')).toBeInTheDocument();
   });
 
-  // Cancel, Esc or Run again ends the edit: the cursor goes back to Edit plan, not to the page.
   it('returns the focus to Edit plan when an edit ends', async () => {
     const { PlanCard } = await import('../blocks/agent-research/research-plan-card');
     const user = userEvent.setup();
@@ -206,8 +380,6 @@ describe('Agent research', () => {
 });
 
 describe('Agent context', () => {
-  // Reconnected, the focus goes to the badge once; a later render (the popover makes the rows
-  // anew each time) does not take it back from wherever it went.
   it('moves the focus to a reconnected connector once', async () => {
     const { ConnectorList } = await import('../blocks/agent-context/connector-list');
     const { connectors } = await import('../blocks/agent-context/data');
@@ -240,7 +412,6 @@ describe('Agent context', () => {
 });
 
 describe('Agent code', () => {
-  // The pane's six tabs each control a panel, mounted or not yet opened.
   it('gives every pane tab its panel', async () => {
     const { default: AgentCode } = await import('../blocks/agent-code');
     const { getAllByRole, getByRole } = render(<AgentCode />);
@@ -254,7 +425,6 @@ describe('Agent code', () => {
     expect(getByRole('tabpanel', { name: 'Changes' })).toBeVisible();
   });
 
-  // A session started from a repository's + goes under that repository, the one Home shows.
   it('starts a new session in the repository it was started from', async () => {
     const { default: AgentCode } = await import('../blocks/agent-code');
     const user = userEvent.setup();
@@ -266,8 +436,6 @@ describe('Agent code', () => {
     expect(group).toHaveTextContent('Add a dark theme');
   });
 
-  // Closing the pane hides it: a review comment written in it is there when it opens again.
-  // It renders the whole screen, slower than the 5 s default on CI, hence its own timeout.
   it('keeps a review comment through closing and reopening the pane', async () => {
     const { default: AgentCode } = await import('../blocks/agent-code');
     const user = userEvent.setup();
@@ -284,7 +452,6 @@ describe('Agent code', () => {
 });
 
 describe('Agent copy button', () => {
-  // A copy that cannot happen says so, whether the clipboard is missing or the text throws.
   it('says the copy failed when the text cannot be worked out', async () => {
     const { CopyButton } = await import('../blocks/agent-chat/copy-button');
     const user = userEvent.setup();
@@ -321,7 +488,6 @@ describe('Agent session', () => {
     return block?.kind === 'question' ? block.answer : undefined;
   };
 
-  // Choosing the first of two questions leaves the turn stopped, so the second shows no card.
   it('does not answer a question its stopped turn hides with the next message', () => {
     const result = session(asking('first', 'second'));
     act(() => result.current.session.choose('asking', 'first', 'Chosen answer'));
@@ -336,7 +502,6 @@ describe('Agent session', () => {
     expect(answerOf(result.current.turns, 'only')).toBe('Typed answer');
   });
 
-  // A message queued while the agent worked is not what answers the question it then asked.
   it('answers a waiting question with the message sent, not one queued before it', () => {
     const result = session(asking('only'), ['Queued earlier']);
     act(() => result.current.session.send('Typed answer'));
@@ -344,7 +509,6 @@ describe('Agent session', () => {
     expect(sent(result.current.turns)[0]).toBe('Typed answer');
   });
 
-  // Two files attached in one handler both stay on the tray.
   it('keeps every file attached before the next render', () => {
     const result = session(reply('done'));
     act(() => {
@@ -354,7 +518,6 @@ describe('Agent session', () => {
     expect(result.current.session.attachments).toEqual(['a.txt', 'b.txt']);
   });
 
-  // Two turns may ask questions with the same id: a message answers the one on the page only.
   it('answers only the turn whose question is open', () => {
     const question = (id: string) => ({
       kind: 'question' as const,
@@ -383,7 +546,6 @@ describe('Agent session', () => {
     expect(answer('earlier')).toBeUndefined();
   });
 
-  // A thread kept by the app and opened again already holds turns the hook made last time.
   it('gives a new turn an id no turn in the thread has', () => {
     const kept: Turn[] = [
       { id: 'sent-1', role: 'user', text: 'Earlier message' },
@@ -412,7 +574,6 @@ describe('Agent session', () => {
     ],
   });
 
-  // Sent at rest, the first message starts a reply; the second waits for it instead of cutting it.
   it('queues a second message sent in the same handler at rest', () => {
     const { result } = renderHook(() => {
       const [turns, setTurns] = useState<Turn[]>([reply('done')]);
@@ -426,7 +587,6 @@ describe('Agent session', () => {
     expect(result.current.session.queue.map((item) => item.text)).toEqual(['Second']);
   });
 
-  // The files on the tray go with the next message only, even when two go in one handler.
   it('sends the tray with one message only', () => {
     const { result } = renderHook(() => {
       const [turns, setTurns] = useState<Turn[]>([long('long')]);
@@ -446,7 +606,6 @@ describe('Agent session', () => {
     ]);
   });
 
-  // Add files twice in one handler puts two files on the tray.
   it('attaches the next file each time', () => {
     const result = session(reply('done'));
     act(() => {
@@ -456,7 +615,6 @@ describe('Agent session', () => {
     expect(result.current.session.attachments).toEqual(['a.txt', 'b.txt']);
   });
 
-  // While the agent works, two messages sent in one handler both wait their turn.
   it('queues every message sent in one handler during a run', () => {
     const { result } = renderHook(() => {
       const [turns, setTurns] = useState<Turn[]>([long('long')]);
@@ -473,8 +631,6 @@ describe('Agent session', () => {
     expect(result.current.session.queue.map((item) => item.text)).toEqual(['First', 'Second']);
   });
 
-  // Stopped with a message waiting, a send lets it go first; a second send before the next
-  // render must not send it again, and both new messages follow it.
   it('sends a waiting message once when two sends follow a stop', () => {
     const stopped: AgentTurn = { id: 'stopped', role: 'agent', blocks: [], stoppedAt: 0 };
     const result = session(stopped, ['Queued earlier']);
@@ -482,11 +638,9 @@ describe('Agent session', () => {
       result.current.session.send('First');
       result.current.session.send('Second');
     });
-    // The replies here end at once, so the two new messages follow in order.
     expect(sent(result.current.turns)).toEqual(['Queued earlier', 'First', 'Second']);
   });
 
-  // StrictMode sets effects up twice in development: a waiting message still goes out once.
   it('sends a queued message once under StrictMode', () => {
     const done: AgentTurn = { id: 'asking', role: 'agent', blocks: [] };
     const { result } = renderHook(

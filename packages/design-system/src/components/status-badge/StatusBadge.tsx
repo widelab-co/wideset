@@ -10,15 +10,10 @@ import { StatusBadgeLabel } from './StatusBadgeLabel';
 const isText = (node: unknown): node is string | number =>
   typeof node === 'string' || typeof node === 'number';
 
-/**
- * The icon-only styles match `>svg:only-child`, and CSS does not see text nodes: an icon beside
- * bare text would collapse the badge to an icon-sized square. So each run of bare text next to an
- * element is wrapped in a Label, which counts as a child.
- */
+// Keep: CSS does not see text nodes, so bare text beside an icon would make it icon-only.
 function labelBareText(children: React.ReactNode) {
   const items = React.Children.toArray(children);
   const hasText = items.some((item) => isText(item) && String(item).trim() !== '');
-  // `items`, not `children`: keys stay the same whether or not bare text shows up.
   if (!hasText || !items.some((item) => React.isValidElement(item))) return items;
 
   const out: React.ReactNode[] = [];

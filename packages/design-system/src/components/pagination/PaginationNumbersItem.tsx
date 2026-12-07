@@ -47,9 +47,6 @@ const PaginationNumbersItem = ({
   return (
     <li data-slot="pagination-numbers-item" className="gap-ws-5 flex">
       {inBetweenPageOptions.length > 0 && (
-        // Composed rather than passed as `options`, so the overflow list can size to its own
-        // content and centre on the trigger. The shorthand form pins the list to the trigger
-        // width, which is 32px here — multi-digit page numbers get truncated.
         <Select
           value=""
           onValueChange={(value) => {
@@ -67,23 +64,16 @@ const PaginationNumbersItem = ({
               buttonVariants({ preset: 'ghost', size: 'sm', variant: 'secondary' }),
               buttonSizeClassName,
               'flex items-center justify-center border-0 shadow-none',
-              // The trigger looks like a ghost button, so the ellipsis follows the button's
-              // text colours instead of the Select placeholder colour.
               'data-[placeholder]:text-ws-dynamic-secondary-default',
               'hover:data-[placeholder]:text-ws-dynamic-secondary-hover',
               'active:data-[placeholder]:text-ws-dynamic-secondary-pressed',
-              // Figma renders the ellipsis in its pressed state while the list is open.
               'data-[state=open]:bg-ws-dynamic-secondary-alpha-pressed',
               'data-[state=open]:data-[placeholder]:text-ws-dynamic-secondary-pressed',
-              // Focus like the sibling page buttons: restore the outline ring that the
-              // Select trigger's `outline-hidden` suppresses, and drop its forms focus shadow.
               'focus-visible:outline-solid focus-visible:not-active:shadow-none',
             )}
           >
             {ellipsisPlaceholder}
           </Select.Trigger>
-          {/* Figma pins the page list at 98px — an unbound raw value, so a
-              designer can tokenise it later. */}
           <Select.Content
             align="center"
             className="w-[98px]!"

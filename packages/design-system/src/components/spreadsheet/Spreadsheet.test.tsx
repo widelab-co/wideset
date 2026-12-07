@@ -15,7 +15,6 @@ const clients = [
   ['Skyline Innovations', '15', 'Nigeria'],
 ];
 
-/** Four columns (row number, name, customers, country) and three rows under the header. */
 const Clients = (props: Partial<SpreadsheetProps>) => (
   <Spreadsheet aria-label="Clients" {...props}>
     <Spreadsheet.Head>
@@ -358,6 +357,12 @@ describe('Spreadsheet', () => {
       expect(cell('Tech Nova')).toHaveFocus();
     });
 
+    it('leaves Alt with an arrow to the browser, which uses it for history', async () => {
+      const user = await focusOn('Tech Nova');
+      await user.keyboard('{Alt>}{ArrowRight}{ArrowDown}{/Alt}');
+      expect(cell('Tech Nova')).toHaveFocus();
+    });
+
     it('selects the cell it moves to', async () => {
       const user = await focusOn('Tech Nova');
       await user.keyboard('{ArrowDown}');
@@ -422,7 +427,6 @@ describe('Spreadsheet', () => {
           </Spreadsheet.Body>
         </Spreadsheet>,
       );
-      // A 128px viewport under a 32px header holds three 32px rows.
       Object.defineProperty(screen.getByTestId('root'), 'clientHeight', { value: 128 });
       Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
         configurable: true,
@@ -503,11 +507,9 @@ describe('Spreadsheet', () => {
       expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
     });
 
-    /** Lets the grid's observer handle the mutations made so far. */
     const settle = () => act(async () => {});
     const SVG = 'http://www.w3.org/2000/svg';
     const XLINK = 'http://www.w3.org/1999/xlink';
-    /** An SVG `a` added to a cell after render, where only the observer can reach it. */
     const addSvgLink = async () => {
       render(
         <OneCell>
@@ -518,7 +520,6 @@ describe('Spreadsheet', () => {
       await act(async () => screen.getByRole('img', { name: 'Diagram' }).append(link));
       return link;
     };
-    /** Two buttons added to a cell, then moved out of the grid. */
     const moveOutOfGrid = async () => {
       render(<OneCell>Notes</OneCell>);
       const controls = document.createElement('div');
@@ -598,7 +599,7 @@ describe('Spreadsheet', () => {
         null,
       ],
       [
-        'a nested editor that becomes its own editing host',
+        'a nested editor that becomes its own editing host, which Firefox would make a tab stop',
         async () => {
           const editors = (outerEditable: boolean) => (
             <OneCell>
@@ -1006,7 +1007,6 @@ describe('Spreadsheet', () => {
       expect(input).toHaveFocus();
     });
 
-    /** Every element in the grid that takes focus from now on. */
     const recordFocus = () => {
       const focused: Element[] = [];
       screen
@@ -1080,11 +1080,30 @@ describe('Spreadsheet', () => {
       await user.tab({ shift: true });
       expect(screen.getByRole('button', { name: 'Before' })).toHaveFocus();
       expect(focused).toEqual([]);
-      // The cell is the tab stop again once focus has left, and the scroll container keeps its
-      // own tabindex.
       await act(() => new Promise((resolve) => setTimeout(resolve)));
       expect(checkbox.closest('td')).toHaveAttribute('tabindex', '0');
       expect(screen.getByRole('grid').parentElement).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('leaves the grid with Shift+Tab past a scroller that is a tab stop, as Chrome makes one', async () => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <button type="button">Before</button>
+          <Spreadsheet aria-label="Contacts" tabIndex={0}>
+            <Spreadsheet.Body>
+              <Spreadsheet.Row>
+                <Spreadsheet.Cell>
+                  <input aria-label="Notes" />
+                </Spreadsheet.Cell>
+              </Spreadsheet.Row>
+            </Spreadsheet.Body>
+          </Spreadsheet>
+        </>,
+      );
+      await user.click(screen.getByRole('textbox', { name: 'Notes' }));
+      await user.tab({ shift: true });
+      expect(screen.getByRole('button', { name: 'Before' })).toHaveFocus();
     });
 
     it.each([0, -1])(
@@ -1179,7 +1198,6 @@ describe('Spreadsheet', () => {
         </>,
       );
       await user.click(screen.getByRole('gridcell'));
-      // Enter reaches the first control that takes focus, a tab stop or not.
       await user.keyboard('{Enter}');
       expect(screen.getByRole('button', { name: 'Pin' })).toHaveFocus();
       await user.tab();
@@ -1322,7 +1340,6 @@ describe('Spreadsheet', () => {
     });
 
     it('pins by the column a cell starts in, measuring columns a spanning header covers', () => {
-      // Every column is 100px wide; a cell is as wide as the columns it spans.
       vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
         this: HTMLElement,
       ) {
@@ -1382,7 +1399,6 @@ describe('Spreadsheet', () => {
     });
 
     it('finds the pinned column edges from spans that differ from row to row', () => {
-      // Columns 75, 75, 150 and 100px wide; each cell reports the width of the columns it spans.
       vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
         this: HTMLElement,
       ) {
