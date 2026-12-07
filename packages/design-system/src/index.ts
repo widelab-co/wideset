@@ -126,7 +126,7 @@ export { ChipAction } from './components/chip/ChipAction';
 export { ChipIcon } from './components/chip/ChipIcon';
 export { ChipIconButton } from './components/chip/ChipIconButton';
 export { ChipLabel } from './components/chip/ChipLabel';
-export { ComboBox, ComboBoxIcon, ComboBoxPrefix } from './components/combo-box/ComboBox';
+export { ComboBox } from './components/combo-box/ComboBox';
 export type {
   ComboBoxContentProps,
   ComboBoxContextValue,
@@ -139,7 +139,9 @@ export type {
   ComboBoxTriggerProps,
 } from './components/combo-box/ComboBox.types';
 export { ComboBoxContent } from './components/combo-box/ComboBoxContent';
+export { ComboBoxIcon } from './components/combo-box/ComboBoxIcon';
 export { ComboBoxItem } from './components/combo-box/ComboBoxItem';
+export { ComboBoxPrefix } from './components/combo-box/ComboBoxPrefix';
 export { ComboBoxTrigger } from './components/combo-box/ComboBoxTrigger';
 export { Count } from './components/count/Count';
 export type { CountProps } from './components/count/Count.types';
@@ -252,7 +254,7 @@ export { ListItemDescription } from './components/list-item/ListItemDescription'
 export { ListItemLabel } from './components/list-item/ListItemLabel';
 export { ListItemPrefix } from './components/list-item/ListItemPrefix';
 export { ListItemSuffix } from './components/list-item/ListItemSuffix';
-export { Modal, ModalTrigger } from './components/modal/Modal';
+export { Modal } from './components/modal/Modal';
 export type {
   ModalBodyProps,
   ModalCloseProps,
@@ -273,14 +275,8 @@ export { ModalFooter } from './components/modal/ModalFooter';
 export { ModalHeader } from './components/modal/ModalHeader';
 export { ModalOverlay } from './components/modal/ModalOverlay';
 export { ModalTitle } from './components/modal/ModalTitle';
-export {
-  MultiSelect,
-  MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectLabel,
-  MultiSelectSeparator,
-  MultiSelectTrigger,
-} from './components/multi-select/MultiSelect';
+export { ModalTrigger } from './components/modal/ModalTrigger';
+export { MultiSelect } from './components/multi-select/MultiSelect';
 export type {
   MultiSelectContentProps,
   MultiSelectGroupProps,
@@ -292,7 +288,12 @@ export type {
   MultiSelectTriggerProps,
   MultiSelectValueProps,
 } from './components/multi-select/MultiSelect.types';
+export { MultiSelectContent } from './components/multi-select/MultiSelectContent';
+export { MultiSelectGroup } from './components/multi-select/MultiSelectGroup';
+export { MultiSelectLabel } from './components/multi-select/MultiSelectLabel';
 export { MultiSelectOption } from './components/multi-select/MultiSelectOption';
+export { MultiSelectSeparator } from './components/multi-select/MultiSelectSeparator';
+export { MultiSelectTrigger } from './components/multi-select/MultiSelectTrigger';
 export { MultiSelectValue } from './components/multi-select/MultiSelectValue';
 export { NavigationBar } from './components/navigation-bar/NavigationBar';
 export type {
@@ -398,13 +399,7 @@ export type {
 } from './components/segmented-control/SegmentedControl.types';
 export { SegmentedControlIcon } from './components/segmented-control/SegmentedControlIcon';
 export { SegmentedControlItem } from './components/segmented-control/SegmentedControlItem';
-export {
-  Select,
-  SelectGroup,
-  SelectItemIndicator,
-  SelectItemText,
-  SelectValue,
-} from './components/select/Select';
+export { Select } from './components/select/Select';
 export type {
   SelectContentProps,
   SelectGroupProps,
@@ -423,11 +418,15 @@ export type {
   SelectValueProps,
 } from './components/select/Select.types';
 export { SelectContent } from './components/select/SelectContent';
+export { SelectGroup } from './components/select/SelectGroup';
+export { SelectItemIndicator } from './components/select/SelectItemIndicator';
+export { SelectItemText } from './components/select/SelectItemText';
 export { SelectLabel } from './components/select/SelectLabel';
 export { SelectOption } from './components/select/SelectOption';
 export { SelectSearch } from './components/select/SelectSearch';
 export { SelectSeparator } from './components/select/SelectSeparator';
 export { SelectTrigger } from './components/select/SelectTrigger';
+export { SelectValue } from './components/select/SelectValue';
 export { Shortcut } from './components/shortcut/Shortcut';
 export type { ShortcutKeyProps, ShortcutProps } from './components/shortcut/Shortcut.types';
 export { ShortcutKey } from './components/shortcut/ShortcutKey';
@@ -511,11 +510,7 @@ export type {
 } from './components/status-badge/StatusBadge.types';
 export { StatusBadgeIcon } from './components/status-badge/StatusBadgeIcon';
 export { StatusBadgeLabel } from './components/status-badge/StatusBadgeLabel';
-export {
-  StatusModal,
-  StatusModalClose,
-  StatusModalTrigger,
-} from './components/status-modal/StatusModal';
+export { StatusModal } from './components/status-modal/StatusModal';
 export type {
   StatusModalBodyProps,
   StatusModalCloseProps,
@@ -528,10 +523,12 @@ export type {
   StatusModalTriggerProps,
 } from './components/status-modal/StatusModal.types';
 export { StatusModalBody } from './components/status-modal/StatusModalBody';
+export { StatusModalClose } from './components/status-modal/StatusModalClose';
 export { StatusModalContent } from './components/status-modal/StatusModalContent';
 export { StatusModalFooter } from './components/status-modal/StatusModalFooter';
 export { StatusModalOverlay } from './components/status-modal/StatusModalOverlay';
 export { StatusModalTitle } from './components/status-modal/StatusModalTitle';
+export { StatusModalTrigger } from './components/status-modal/StatusModalTrigger';
 export { Switch, SwitchDescription, SwitchLabel } from './components/switch/Switch';
 export type { SwitchLabelProps, SwitchProps } from './components/switch/Switch.types';
 export { SystemAlert } from './components/system-alert/SystemAlert';
@@ -644,7 +641,7 @@ export { ToastAction } from './components/toast/ToastAction';
 export { ToastDescription } from './components/toast/ToastDescription';
 export { ToastIconAction } from './components/toast/ToastIconAction';
 export { ToastMessage } from './components/toast/ToastMessage';
-export { Tooltip, TooltipPortal, TooltipTrigger } from './components/tooltip/Tooltip';
+export { Tooltip } from './components/tooltip/Tooltip';
 export type {
   TooltipArrowProps,
   TooltipContentProps,
@@ -659,6 +656,8 @@ export type {
 export { TooltipContent } from './components/tooltip/TooltipContent';
 export { TooltipDescription } from './components/tooltip/TooltipDescription';
 export { TooltipLabel } from './components/tooltip/TooltipLabel';
+export { TooltipPortal } from './components/tooltip/TooltipPortal';
+export { TooltipTrigger } from './components/tooltip/TooltipTrigger';
 
 // Utilities
 export { cn } from './lib/utils';

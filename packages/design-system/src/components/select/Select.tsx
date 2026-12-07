@@ -9,13 +9,7 @@ import { IconButton } from '../button/IconButton';
 import { ListItem } from '../list-item/ListItem';
 import { Search } from '../search/Search';
 import { SelectContext } from './Select.context';
-import type {
-  SelectGroupProps,
-  SelectItemIndicatorProps,
-  SelectItemTextProps,
-  SelectProps,
-  SelectValueProps,
-} from './Select.types';
+import type { SelectProps } from './Select.types';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
@@ -25,11 +19,15 @@ import {
   selectValuePrefixVariants,
 } from './Select.variants';
 import { SelectContent } from './SelectContent';
+import { SelectGroup } from './SelectGroup';
+import { SelectItemIndicator } from './SelectItemIndicator';
+import { SelectItemText } from './SelectItemText';
 import { SelectLabel } from './SelectLabel';
 import { SelectOption } from './SelectOption';
 import { SelectSearch } from './SelectSearch';
 import { SelectSeparator } from './SelectSeparator';
 import { SelectTrigger } from './SelectTrigger';
+import { SelectValue } from './SelectValue';
 
 type SelectWithSubComponents = React.ForwardRefExoticComponent<
   React.PropsWithoutRef<SelectProps> & React.RefAttributes<HTMLButtonElement>
@@ -309,32 +307,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
 }) as SelectWithSubComponents;
 
 Select.displayName = 'Select';
-
-export const SelectGroup = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Group>,
-  SelectGroupProps
->((props, ref) => <SelectPrimitive.Group ref={ref} data-slot="select-group" {...props} />);
-SelectGroup.displayName = 'Select.Group';
 Select.Group = SelectGroup;
-export const SelectValue = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Value>,
-  SelectValueProps
->((props, ref) => <SelectPrimitive.Value ref={ref} data-slot="select-value" {...props} />);
-SelectValue.displayName = 'Select.Value';
 Select.Value = SelectValue;
-export const SelectItemText = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.ItemText>,
-  SelectItemTextProps
->((props, ref) => <SelectPrimitive.ItemText ref={ref} data-slot="select-item-text" {...props} />);
-SelectItemText.displayName = 'Select.ItemText';
 Select.ItemText = SelectItemText;
-export const SelectItemIndicator = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.ItemIndicator>,
-  SelectItemIndicatorProps
->((props, ref) => (
-  <SelectPrimitive.ItemIndicator ref={ref} data-slot="select-item-indicator" {...props} />
-));
-SelectItemIndicator.displayName = 'Select.ItemIndicator';
 Select.ItemIndicator = SelectItemIndicator;
 Select.Content = SelectContent;
 Select.Option = SelectOption;
