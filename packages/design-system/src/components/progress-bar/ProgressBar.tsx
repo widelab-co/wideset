@@ -56,7 +56,6 @@ const ProgressBar = React.forwardRef<
     const describedBy =
       [props['aria-describedby'], descriptionId].filter(Boolean).join(' ') || undefined;
 
-    // Applied after `{...props}` and on the slotted child, so caller ARIA cannot override them.
     const semantics = {
       role: 'progressbar',
       'aria-valuenow': value,

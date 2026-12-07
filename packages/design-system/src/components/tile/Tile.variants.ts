@@ -1,16 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
-/**
- * Figma draws the tile outline *inside* the 64px frame, so a CSS `border` would
- * add 2px to the auto height and push content to 13/17px from the edge. The
- * outline is an inset ring instead, which lands the frame at exactly 64px with
- * content 12/16px from the edge.
- *
- * Ring colours go through `inset-ring-[var(--dynamic-stroke-*)]` rather than
- * `border-*` classes because the generated semantic CSS has no `--ring-color-*`
- * namespace. Adding one belongs in the token pipeline, not here.
- */
 const TILE_BASE = cn(
   'group bg-ws-static-highlight-base rounded-ws-container-md min-h-ws-20 gap-ws-5 px-ws-9 py-ws-7 flex items-center inset-ring',
 );
@@ -33,17 +23,14 @@ export const selectableTileVariants = cva(
     TILE_BASE,
     'focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible',
     'w-full cursor-pointer text-left',
-    // unselected
     'radix-state-unchecked:inset-ring-[var(--ws-dynamic-stroke-secondary-default)]',
     'radix-state-unchecked:hover:inset-ring-[var(--ws-dynamic-stroke-secondary-hover)]',
     'radix-state-unchecked:active:inset-ring-[var(--ws-dynamic-stroke-secondary-pressed)]',
-    // selected
     'radix-state-checked:bg-ws-static-highlight-strong',
     'radix-state-checked:outline-ws-dynamic-primary-default/20 radix-state-checked:outline-2',
     'radix-state-checked:inset-ring-[var(--ws-dynamic-stroke-primary-strong-default)]',
     'radix-state-checked:hover:inset-ring-[var(--ws-dynamic-stroke-primary-strong-hover)]',
     'radix-state-checked:active:inset-ring-[var(--ws-dynamic-stroke-primary-strong-pressed)]',
-    // disabled, paired with both selection states so neither can win on CSS order
     'disabled:is-disabled disabled:pointer-events-none disabled:cursor-default',
     'radix-state-unchecked:disabled:inset-ring-[var(--ws-dynamic-stroke-secondary-disabled)]',
     'radix-state-checked:disabled:bg-ws-static-highlight-base',

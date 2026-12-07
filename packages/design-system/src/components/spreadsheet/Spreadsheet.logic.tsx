@@ -14,13 +14,8 @@ const EDITABLE =
 const EDITABILITY = `${EDITABLE}, [contenteditable="false" i]`;
 const EDITABLE_CANDIDATE = '[contenteditable]:not([contenteditable="false" i])';
 
-/** What a click or `focus()` can reach: the cells, and the links and controls inside them. */
 const FOCUSABLE = `${LINK}, ${EDITABLE}, button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), summary, audio[controls], video[controls]`;
 
-/**
- * What can be a tab stop, disabled or not, so that a control enabled later is already out of the
- * tab order.
- */
 const NATIVE_TAB_STOP = `${LINK}, ${EMBEDDED_DOCUMENT}, button, input:not([type="hidden"]), select, textarea, summary, audio[controls], video[controls]`;
 const TAB_STOP = `${NATIVE_TAB_STOP}, ${EDITABLE_CANDIDATE}, [tabindex]`;
 
@@ -32,17 +27,13 @@ const isFocusableElement = (element: Element): element is FocusableElement =>
 const isInSpreadsheetCell = (element: Element) =>
   Boolean(element.parentElement?.closest(CELL_SELECTOR)?.closest('[data-slot="spreadsheet-grid"]'));
 
-/**
- * Controls that do not use the arrow keys themselves: with focus on one, the arrows still move
- * through the grid. Text fields, selects and any other widget keep their keys.
- */
 const ARROW_FREE = `${LINK}, button, input[type="checkbox"], [role="button"], [role="checkbox"], [role="link"], [role="switch"]`;
 
-/** What `root` holds that can take focus, in document order (some engines group a selector list). */
+// Keep: some engines group a selector list, so the results are sorted into document order.
 const focusables = (root: HTMLElement) =>
   Array.from(root.querySelectorAll(`${FOCUSABLE}, [tabindex]`))
     .filter(isFocusableElement)
-    // Keyboard events inside a frame never reach the grid to handle Escape or F2.
+    // Keep: keyboard events inside a frame never reach the grid, so Escape and F2 cannot work.
     .filter(
       (element) =>
         !element.matches(EMBEDDED_DOCUMENT) &&
@@ -62,7 +53,6 @@ export const focusFirstControl = (cell: HTMLElement) => {
   return null;
 };
 
-/** The authored attribute, including its absence, before the grid writes its own -1. */
 const ownTabIndex = new WeakMap<FocusableElement, string | null>();
 
 const authoredTabIndex = (element: FocusableElement) =>
@@ -73,9 +63,6 @@ const controlTabIndex = (element: FocusableElement) => {
   const explicit = attribute === null ? NaN : parseInt(attribute, 10);
   if (!Number.isNaN(explicit)) return explicit;
   if (element.matches(NATIVE_TAB_STOP)) return 0;
-  // An editable host participates in Tab even though its tabIndex getter can return -1.
-  // Nested editable elements need an explicit tabindex to participate. Firefox can also
-  // make an element with an inherited value tabbable after its parent stops being editable.
   const editableParent = element.parentElement?.closest(EDITABILITY);
   return element.matches(EDITABLE_CANDIDATE) && !editableParent?.matches(EDITABLE) ? 0 : -1;
 };
@@ -155,7 +142,6 @@ export const reconcileMutations = (records: MutationRecord[]) => {
     if (attributeName === 'contenteditable') editableParents.add(element);
   }
   changed.forEach((tabIndexChanged, element) => removeFromTabOrder(element, tabIndexChanged));
-  // Changing an ancestor can make a descendant an independent editing host.
   editableParents.forEach(removeAllFromTabOrder);
   for (const { addedNodes, removedNodes } of records) {
     addedNodes.forEach((node) => {

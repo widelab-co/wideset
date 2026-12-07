@@ -14,8 +14,6 @@ export const radioVariants = cva(
   {
     variants: {
       size: {
-        // my-ws-2 reproduces Figma's 16×20 Control Container (paddingTop/Bottom = 2)
-        // so the sm control centers against the 20px label line.
         sm: 'size-ws-control-sm my-ws-2 rounded-full',
         lg: 'size-ws-control-md rounded-full',
       },
@@ -100,7 +98,6 @@ export const radioIndicatorVariants = cva(
         ),
       },
       size: {
-        // Figma binds the sm dot to Size/5 (=8px); the lg dot is an unbound raw 10px in Figma.
         sm: 'size-ws-5',
         lg: 'h-[10px] w-[10px]',
       },

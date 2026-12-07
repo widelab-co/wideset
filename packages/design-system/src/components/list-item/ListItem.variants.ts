@@ -5,8 +5,6 @@ import { hoverTintMotion } from '../../motion/recipes';
 
 export const listItemVariants = cva(
   cn(
-    // Figma renders menu row labels at Font/Weight/Normal (480). Shared by every
-    // dropdown, select and menu in the library.
     'rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none',
     'group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none',
   ),

@@ -39,7 +39,6 @@ const argTypes = {
     control: false,
     table: { category: 'Events', type: { summary: '(open: boolean) => void' } },
   },
-  // Root props (Radix dropdown primitive)
   open: {
     description: 'Controlled open state.',
     control: 'boolean',
@@ -67,7 +66,6 @@ const argTypes = {
       category: 'Behavior',
     },
   },
-  // Content (Radix DropdownMenu.Content)
   side: {
     description: 'Preferred side of the trigger to render against when open.',
     control: 'radio',

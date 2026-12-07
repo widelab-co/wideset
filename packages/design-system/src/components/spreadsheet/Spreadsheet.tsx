@@ -49,7 +49,7 @@ export const Spreadsheet = React.forwardRef<HTMLDivElement, SpreadsheetProps>(
         <div
           ref={composedRef}
           data-slot="spreadsheet"
-          // Firefox makes an overflowing scroller a tab stop of its own; the active cell is the one.
+          // Keep: Firefox makes an overflowing scroller a tab stop of its own.
           tabIndex={-1}
           {...props}
           className={cn(SPREADSHEET_CLASS, className)}

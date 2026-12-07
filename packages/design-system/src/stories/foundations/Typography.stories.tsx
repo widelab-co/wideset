@@ -4,7 +4,6 @@ const MONO = 'ui-monospace, "SFMono-Regular", monospace';
 
 const SAMPLE = 'The quick brown fox jumps over the lazy dog';
 
-// Real utility classes generated from the type scale (src/styles/utilities/typography.css).
 const GROUPS: { title: string; description: string; sample?: string; variants: string[] }[] = [
   {
     title: 'Title',

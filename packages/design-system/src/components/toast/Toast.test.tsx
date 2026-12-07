@@ -176,7 +176,6 @@ describe('ToastContainer', () => {
   });
 });
 
-// Snapshot Tests
 describe('Toast Snapshots', () => {
   it('matches snapshot for each status (no action, no dismiss)', () => {
     (['error', 'success', 'info', 'neutral'] as const).forEach((status) => {
@@ -265,8 +264,6 @@ describe('data-slot', () => {
   });
 });
 
-// Two actions before React renders again (two calls in one handler, an effect and an event):
-// the second must work from the state the first left, not from the last render's.
 describe('useToast actions, twice in one act', () => {
   const renderWithApi = () => {
     const api: { current?: ToastContextType } = {};

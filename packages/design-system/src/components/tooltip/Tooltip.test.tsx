@@ -88,8 +88,6 @@ describe('Tooltip', () => {
       expect(arrow).not.toBeInTheDocument();
     });
 
-    // Radix may flip the content to the other side when it would overflow the viewport, so the
-    // arrow must not be placed from the requested side.
     it("the arrow's classes do not depend on the requested side", () => {
       const arrowClassFor = (side: 'top' | 'bottom') => {
         const { unmount } = render(
@@ -124,7 +122,6 @@ describe('Tooltip', () => {
       );
       const content = screen.getByTestId('tooltip-content');
       expect(content).toHaveAttribute('data-side');
-      // The selectors key on the direct parent's data-side, so the arrow must stay its child.
       expect(content.querySelector(':scope > [data-testid="tooltip-arrow"]')).toHaveClass(
         '[[data-side=top]>&]:top-full',
         '[[data-side=right]>&]:right-full',
@@ -224,7 +221,6 @@ describe('Tooltip', () => {
     });
   });
 
-  // Snapshot Tests
   describe('Tooltip Snapshots', () => {
     it('matches snapshot for default tooltip', () => {
       render(

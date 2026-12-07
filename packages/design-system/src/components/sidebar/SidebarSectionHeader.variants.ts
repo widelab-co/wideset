@@ -3,7 +3,6 @@ import { cn } from 'src/lib/utils';
 
 import { insetFocus } from './SidebarGroup.variants';
 
-// The row owns its height. The collapsible variant's button supplies its own padding.
 export const sidebarSectionHeaderVariants = cva('flex min-w-0 items-end contain-inline-size', {
   variants: {
     collapsible: { true: 'h-ws-18', false: 'h-ws-16 px-ws-5 py-ws-3' },

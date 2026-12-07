@@ -70,13 +70,6 @@ const CalendarMonthCaption = ({
       data-slot="calendar-month-caption"
       className="h-ws-18 relative flex w-full items-center justify-center"
     >
-      {/*
-       * Figma pins 32px arrow buttons at the edges and
-       * centers "Month Year" as a single tight label. Month and year stay
-       * separate triggers here (they open different pickers), so they hug with a
-       * word-space gap (px-ws-2 + gap-ws-3) — narrow enough that even the widest
-       * month name ("September") clears the arrows without box overlap.
-       */}
       {!isPickerVisible && isFirstMonth && (
         <div className="left-ws-3 gap-ws-5 absolute flex items-center">
           <IconButton

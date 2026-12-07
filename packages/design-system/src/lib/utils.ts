@@ -1,9 +1,7 @@
 import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
-// Every Wideset token class carries the `ws` prefix (`p-ws-4`, `rounded-ws-control-md`,
-// `shadow-ws-low`, `z-ws-modal`, …) — see prefix-tokens.cjs. tw-merge only knows Tailwind's
-// default scales, so without these validators it keeps both classes of a conflicting pair.
+// Keep: tw-merge knows only Tailwind's scales; without these it keeps both of a ws-* pair.
 const isWs = (value: string) => value.startsWith('ws-');
 const isWsFontSize = (value: string) => /^ws-(\d+|[a-z0-9]+-desktop)$/.test(value);
 const isWsFontWeight = (value: string) =>
@@ -15,7 +13,6 @@ const twMerge = extendTailwindMerge<string>({
     theme: {
       spacing: [isWs],
       radius: [isWs],
-      // Shadow utilities from src/styles/utilities/shadow.css.
       shadow: [isWs],
       'drop-shadow': [isWs],
       text: [isWsFontSize],
@@ -25,10 +22,8 @@ const twMerge = extendTailwindMerge<string>({
       leading: [isWs],
     },
     classGroups: {
-      // Wideset z-index scale from src/styles/utilities/z-index.css.
       z: [{ z: [isWs] }],
-      // tw-merge's max-h group lacks `none`, and `max-h-ws-*` sorts after `max-h-none` in the
-      // stylesheet, so the pair must be merged (MultiSelect tagsGrow).
+      // Keep: tw-merge's max-h group lacks `none`, so max-h-none and max-h-ws-* would both apply.
       'max-h': [{ 'max-h': ['none'] }],
     },
     orderSensitiveModifiers: [],
