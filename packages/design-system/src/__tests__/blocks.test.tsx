@@ -146,6 +146,14 @@ describe('Rendering', () => {
   });
 });
 
+const markButtonsVisible = (container: HTMLElement) => {
+  const rect = new DOMRect(0, 0, 16, 16);
+  const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+  for (const button of container.querySelectorAll('button')) {
+    vi.spyOn(button, 'getClientRects').mockReturnValue(rects);
+  }
+};
+
 describe('Payment form keyboard navigation', () => {
   it('skips footer hints and stops at the last control', async () => {
     const { PaymentFormModal } = await import('../blocks/modal-form/payment-form-modal');
@@ -156,12 +164,7 @@ describe('Payment form keyboard navigation', () => {
     const dialog = screen.getByRole('dialog', { name: 'Add payment method' });
     const addCard = screen.getByRole('button', { name: 'Add card' });
     const close = screen.getByRole('button', { name: 'Close modal' });
-    // Keep: jsdom has no layout, and the focus order skips buttons without client rects.
-    const rect = new DOMRect(0, 0, 16, 16);
-    const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
-    for (const button of dialog.querySelectorAll('button')) {
-      vi.spyOn(button, 'getClientRects').mockReturnValue(rects);
-    }
+    markButtonsVisible(dialog);
 
     addCard.focus();
     await user.keyboard('{ArrowDown}');
