@@ -1,4 +1,3 @@
-// Components
 export { Accordion } from './components/accordion/Accordion';
 export type {
   AccordionCaptionProps,
@@ -676,13 +675,9 @@ export { TreeViewItem } from './components/tree-view/TreeViewItem';
 export { TreeViewLabel } from './components/tree-view/TreeViewLabel';
 export { TreeViewRow } from './components/tree-view/TreeViewRow';
 export { TreeViewSuffix } from './components/tree-view/TreeViewSuffix';
-
-// Utilities
-export { cn } from './lib/utils';
-
-// Hooks
 export type { Modifier } from './hooks/useModifier';
 export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';
+export { cn } from './lib/utils';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';

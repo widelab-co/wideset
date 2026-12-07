@@ -12,7 +12,7 @@
     // Make sure it"s always the last config, so it gets the chance to override other configs.
     "eslint-config-prettier"
   ],
-  "plugins": ["react-hooks", "unused-imports", "simple-import-sort", "import"],
+  "plugins": ["react-hooks", "unused-imports", "simple-import-sort", "import", "wideset"],
   "globals": {
     "module": false
   },
@@ -121,6 +121,26 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "files": ["packages/design-system/src/**/*.{ts,tsx}"],
+      "excludedFiles": ["packages/design-system/src/blocks/**"],
+      "rules": {
+        "wideset/no-comments": "error"
+      }
+    },
+    {
+      "files": ["packages/design-system/src/**/*.types.ts"],
+      "rules": {
+        "wideset/no-comments": ["error", { "anyJsDoc": true }]
+      }
+    },
+    {
+      // An example's leading JSDoc is its description in Storybook and on the docs page.
+      "files": ["packages/design-system/src/components/*/examples/**/*.{ts,tsx}"],
+      "rules": {
+        "wideset/no-comments": ["error", { "fileDoc": true }]
       }
     },
     {

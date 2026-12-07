@@ -1,10 +1,5 @@
 import { cva } from 'class-variance-authority';
 
-// The root is always a row — icon | content | dismiss — in both orientations, as
-// in Figma. The orientation axis only carries vertical padding: the horizontal
-// frame is padded Gap/7 (12px) top and bottom, the vertical one Space/400 (16px).
-// Horizontal padding is Space/400 (16px) in both. What actually flips with the
-// axis is the content group, handled in InlineAlert.tsx.
 export const inlineAlertVariants = cva('rounded-ws-container-md gap-ws-7 px-ws-9 flex', {
   variants: {
     status: {

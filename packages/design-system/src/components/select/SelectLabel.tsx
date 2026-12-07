@@ -11,9 +11,6 @@ export const SelectLabel = React.forwardRef<
   <SelectPrimitive.Label
     ref={ref}
     data-slot="select-label"
-    // Label/Small + Font/Weight/Normal + Dynamic/Text/Secondary/Default to match
-    // DropdownMenu.Label, rather than the Figma Group component's
-    // Caption/Strong/Medium + Static/Text/Subtle.
     className={cn(
       'text-ws-dynamic-secondary-default typography-label-sm px-ws-5 py-ws-3',
       className,

@@ -38,9 +38,6 @@ const ProgressStepperIcon = forwardRef<
           />
         );
       if (status === 'error') {
-        // Vertical error inverts the dot: white background, red icon. The icon has
-        // to reach the edge or a white ring shows around it. Remix draws its circle
-        // at r=10 inside a 24 viewBox, so scale by 12/10 to bleed it to the edge.
         if (orientation === 'vertical')
           return (
             <RiErrorWarningFill

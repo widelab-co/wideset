@@ -53,7 +53,7 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
       children.type !== React.Fragment
     ) {
       const own = children.props;
-      // A control that already points at helperTextId keeps one copy, so the text is read once.
+      // Keep: a control that already points at the helper text keeps one copy, so it is read once.
       const describedBy = new Set(own['aria-describedby']?.split(/\s+/).filter(Boolean));
       describedBy.add(helperTextId);
       control = React.cloneElement(children, {

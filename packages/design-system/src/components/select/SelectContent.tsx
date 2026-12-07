@@ -48,9 +48,6 @@ export const SelectContent = React.forwardRef<
       );
     }
 
-    // Portals to document.body by default; z-index comes from selectContentVariants (z-ws-popout),
-    // so the list clears Modal (z-ws-modal) and Sidepanel (z-ws-drawer) with no setup. Do not
-    // point portalContainer at a modal: inside it the list is clipped by the modal's overflow.
     return (
       <SelectPrimitive.Portal container={portalContainer}>
         <SelectPrimitive.Content

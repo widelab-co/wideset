@@ -10,7 +10,6 @@ import type { SidebarFooterProps } from './Sidebar.types';
  */
 const SidebarFooter = React.forwardRef<HTMLDivElement, SidebarFooterProps>(
   ({ children, className, ...props }, ref) => {
-    // Collapsed, the account avatar sits on the rail's centre line like the items above it.
     const isCollapsed = React.useContext(SidebarContext)?.isCollapsed;
     return (
       <div

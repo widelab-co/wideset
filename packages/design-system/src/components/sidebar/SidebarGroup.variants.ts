@@ -9,10 +9,8 @@ export const insetFocus =
 
 export const sidebarGroupVariants = cva(
   cn(
-    // The head and the rows keep the spacing of the list the group sits in.
     'relative flex min-w-0 flex-col gap-[inherit]',
     '[&[data-collapsed]:has(>[data-slot=sidebar-group-trigger])>[data-slot=sidebar-group-content]]:hidden',
-    // A visible chevron shares the head row's padding and hover treatment.
     '[&:not([data-collapsed]):has(>[data-slot=sidebar-group-trigger]:not([hidden]))>[data-slot=sidebar-item]]:pr-ws-14',
     '[&:not([data-collapsed]):has(>[data-slot=sidebar-group-trigger]:not([hidden]):hover)>[data-slot=sidebar-item]:not([aria-disabled])]:bg-ws-dynamic-tertiary-alpha-strong-default',
     '[&:not([data-collapsed]):has(>[data-slot=sidebar-group-trigger]:not([hidden]):hover)>[data-slot=sidebar-item]:not([aria-disabled])]:text-ws-static-strong',

@@ -5,7 +5,6 @@ import { hoverTintMotion, menuFadeMotion } from '../../motion/recipes';
 
 export const selectTriggerVariants = cva(
   cn(
-    // A <button> centres and wraps its text by default; a field reads from its start on one line.
     'group/select-trigger text-ws-static-strong relative flex w-[16rem] cursor-pointer items-center justify-between overflow-hidden text-start whitespace-nowrap outline-hidden',
     'data-[placeholder]:text-ws-static-subtle',
     'data-[disabled=true]:text-ws-static-subtle data-[disabled=true]:cursor-default',
@@ -67,11 +66,6 @@ export const selectTriggerMotionVariants = cva('', {
   defaultVariants: { enabled: true },
 });
 
-// Figma draws the arrow as an icon button (24 / 32 / 40px, the icon 16 / 16 / 20px in its middle)
-// after the value's own inset, 4px from the edge. The side padding makes the svg as wide as that
-// button (only its width matters: a taller box would stretch MultiSelect), and the negative end
-// margin takes it into the trigger's padding, so the trigger keeps one `px` on both sides. The clear
-// button, when shown, sits right before it.
 export const selectTriggerIconVariants = cva(
   'text-ws-dynamic-secondary-default data-[disabled=true]:text-ws-dynamic-secondary-disabled box-content shrink-0',
   {
@@ -81,9 +75,6 @@ export const selectTriggerIconVariants = cva(
         md: 'px-ws-5 ms-ws-9 -me-ws-7 size-ws-9',
         lg: 'px-ws-6 ms-ws-9 -me-ws-7 size-ws-11',
       },
-      // Ghost reads as a value, not a control: its arrow shows only while the trigger is hovered,
-      // focused or open, and always on touch screens, which have no hover. It keeps its space, so
-      // the value never shifts.
       preset: {
         border: '',
         ghost: cn(
@@ -159,11 +150,7 @@ export const selectContentVariants = cva(
   {
     variants: {
       position: {
-        popper: cn(
-          // Width floor: never narrower than the trigger nor the Size/28 menu
-          // minimum; grows freely with content past that.
-          'min-w-[max(var(--radix-select-trigger-width),var(--spacing-ws-28))]',
-        ),
+        popper: cn('min-w-[max(var(--radix-select-trigger-width),var(--spacing-ws-28))]'),
         'item-aligned': '',
       },
     },
@@ -180,14 +167,8 @@ export const selectContentMotionVariants = cva('', {
   defaultVariants: { enabled: true },
 });
 
-// Select, MultiSelect and ComboBox: the clear button is Figma's icon button (24 / 32 / 40px),
-// IconButton at this size.
 export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 
-// It is a sibling of the trigger (a button cannot hold a button), drawn over it right before the
-// arrow. Its negative margin cancels its own width, so it takes no room; `end` moves it past the
-// arrow and the 4px edge inset, and the 1px shift past the trigger's border. Logical sides keep it
-// right in a right-to-left layout.
 export const selectTriggerClearButtonVariants = cva(
   '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 p-0',
   {
@@ -214,8 +195,6 @@ export const selectTriggerClearButtonVariants = cva(
   },
 );
 
-// The value's room for that clear button: its width, plus the 4px edge inset when no arrow is there
-// to absorb it. The value then ends one inset (12 / 16 / 16px) before the button, as in Figma.
 export const selectTriggerClearPaddingVariants = cva('', {
   variants: {
     size: {
@@ -274,8 +253,6 @@ export const selectValuePrefixVariants = cva(
         md: 'mr-ws-7 -ml-ws-8 px-ws-5',
         lg: 'mr-ws-7 -ml-ws-8 px-ws-7',
       },
-      // The divider separates the prefix inside a bordered field; a ghost field has no box to
-      // divide, so the prefix sits beside the value like an icon.
       preset: {
         border: '',
         ghost: 'mr-ws-0 border-r-0',

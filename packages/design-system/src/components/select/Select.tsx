@@ -90,8 +90,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
 
   const searchRef = useCallback((input: HTMLInputElement | null) => {
     searchInputRef.current = input;
-    // setTimeout defers focus past Radix's FocusScope.onMountAutoFocus, which otherwise
-    // moves focus to the first/selected option and overrides our focus call.
     if (input) setTimeout(() => input.focus(), 0);
   }, []);
 
@@ -192,8 +190,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
       {...triggerProps}
       ref={composedTriggerRef}
     >
-      {/* The value row takes the space the arrow leaves and cuts a long label with an ellipsis:
-          a field never wraps to a second line. */}
       <div className={cn('flex min-w-0 flex-1 items-center', hasPrefix && 'h-full')}>
         {hasPrefix && (
           <div className={cn(selectValuePrefixVariants({ size, preset }))} data-disabled={disabled}>

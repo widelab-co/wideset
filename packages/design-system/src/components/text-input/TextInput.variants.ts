@@ -21,13 +21,7 @@ export const textInputVariants = cva(
         ghost: cn('border border-transparent bg-transparent', ''),
       },
       variant: {
-        /*
-         * `:active` propagates from any descendant, so pressing an affix button
-         * (clear, reveal, …) would otherwise put the whole field in its pressed
-         * state and drop the focus ring for the duration of the press.
-         * `not-has-[button:active]` keeps "pressed" meaning the field itself,
-         * and the paired `has-[button:active]` rule holds the focus ring.
-         */
+        // Keep: :active bubbles from affix buttons, so a press would drop the field's focus ring.
         primary: cn(
           'hover:not-focus-within:not-data-[disabled=true]:border-ws-dynamic-secondary-hover',
           'active:not-has-[button:active]:not-data-[disabled=true]:border-ws-dynamic-secondary-pressed',
@@ -78,9 +72,6 @@ export const textInputInfoVariants = cva(
   cn(
     'text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center',
     'data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50',
-    // An affix whose only child renders nothing (a clear button on an empty
-    // field) must not keep reserving its inset — it would eat input width and
-    // leave a dead click-to-focus strip.
     'empty:hidden',
   ),
   {
@@ -98,12 +89,6 @@ export const textInputInfoVariants = cva(
         true: '',
         false: '',
       },
-      /**
-       * Figma sets the affix inset from the *kind* of content, not just the size:
-       * `Type=Text` is roomier than an icon, and an icon button — which carries its
-       * own internal padding — is tighter still. Figma's `Avatar`, `Entity` and
-       * `Icon` types all resolve to the same numbers, so they share `icon` here.
-       */
       content: {
         text: '',
         icon: '',
@@ -122,10 +107,6 @@ export const textInputInfoVariants = cva(
         className: 'border-l',
       },
 
-      // ── Contained (Figma `Contained=True`) — symmetric inset ──────────────
-      // A boxed affix is at least as wide as the control is tall, so short
-      // content ("$", an icon) sits in a 1:1 square; longer text keeps the px
-      // inset and grows past it.
       { inner: false, size: 'sm', className: 'min-w-ws-forms-sm' },
       { inner: false, size: 'md', className: 'min-w-ws-forms-md' },
       { inner: false, size: 'lg', className: 'min-w-ws-forms-lg' },
@@ -135,7 +116,6 @@ export const textInputInfoVariants = cva(
       { inner: false, content: 'iconButton', size: ['sm', 'md'], className: 'px-ws-3' },
       { inner: false, content: 'iconButton', size: 'lg', className: 'px-ws-5' },
 
-      // ── Inner prefix (Figma `Contained=False`) — leading inset only ───────
       {
         inner: true,
         position: 'prefix',
@@ -160,8 +140,6 @@ export const textInputInfoVariants = cva(
       },
       { inner: true, position: 'prefix', content: 'iconButton', size: 'lg', className: 'pl-ws-5' },
 
-      // ── Inner suffix — trailing inset only. Figma collapses every content
-      //    type to Gap/5 at Large, while the matching prefix stays Gap/7. ────
       {
         inner: true,
         position: 'suffix',
@@ -195,8 +173,6 @@ export const textInputInfoVariants = cva(
   },
 );
 
-// TextInput.ClearButton: Figma's icon button for each field size (XSmall in sm, Small in md and
-// lg), IconButton at this size.
 export const textInputClearButtonSize = { sm: 'xs', md: 'sm', lg: 'sm' } as const;
 
 export const textInputClearButtonVariants = cva('shrink-0 p-0', {
@@ -229,10 +205,7 @@ export const textInputInputVariants = cva(
   cn(
     'placeholder:text-ws-static-subtle h-full w-full appearance-none bg-transparent text-inherit outline-hidden',
     'data-[disabled=true]:opacity-75 data-[disabled=true]:placeholder-shown:opacity-50',
-    // `type="search"` is kept for semantics (screen readers announce a search
-    // field, Escape clears it), but WebKit paints its own cancel button on top
-    // of ours as soon as the input has a value. `appearance-none` on the input
-    // itself does not remove it — the pseudo-element has to be reset directly.
+    // Keep: WebKit draws its own cancel button on type="search"; only this reset hides it.
     '[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none',
   ),
   {

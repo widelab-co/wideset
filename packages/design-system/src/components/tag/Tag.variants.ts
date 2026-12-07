@@ -23,8 +23,6 @@ export const tagVariants = cva('inline-flex w-fit items-center', {
       orange: 'text-ws-non-semantic-orange-on-subtle',
       secondary: 'text-ws-dynamic-secondary-default',
     },
-    // Figma's Filled variant carries no stroke at all (strokes: []), so the
-    // border belongs to the Border preset rather than the base.
     preset: {
       filled: '',
       border: 'bg-ws-static-highlight-subtle border',
@@ -48,11 +46,6 @@ export const tagVariants = cva('inline-flex w-fit items-center', {
       size: 'sm',
       className: 'px-ws-4',
     },
-    // At md and lg Figma insets the icon side by one step (paddingLeft Gap/4 vs
-    // Gap/5 at md, Gap/5 vs Gap/6 at lg) when an icon leads. Small is symmetric.
-    // The second selector covers truncate={true}, where Tag wraps all children
-    // — the icon included — in a single span, so the icon is no longer a direct
-    // child of the root.
     {
       iconOnly: false,
       size: 'md',

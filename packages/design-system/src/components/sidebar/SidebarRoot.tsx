@@ -27,8 +27,6 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    // Inside an AppShell the sidebar takes the surface of the app's direction; its own
-    // `surface` prop wins.
     const direction = React.useContext(AppShellContext)?.direction;
     const surface = surfaceProp ?? (direction ? sidebarSurfaceByDirection[direction] : 'page');
     const [internalCollapsed, setInternalCollapsed] = React.useState(!!defaultCollapsed);
