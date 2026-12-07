@@ -10,8 +10,6 @@ const box = (left: number, width: number, top = 0) => ({
   height: 32,
 });
 
-// The list once slid sideways under the pointer each time an option was ticked, because it
-// followed a trigger whose "Design, +3" summary kept growing.
 describe('frozenAnchor', () => {
   it('holds the right edge when the trigger grows leftwards (right-aligned toolbar)', () => {
     const anchor = frozenAnchor(box(500, 80), box(440, 140));

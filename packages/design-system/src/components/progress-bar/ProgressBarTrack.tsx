@@ -38,7 +38,6 @@ const ProgressBarRing = ({ percent, motion }: { percent: number; motion: boolean
       cy={RING_SIZE / 2}
       r={RING_RADIUS}
       className={cn(
-        // `stroke-ws-*` maps to text tokens, so the bar's fill colour is read from its variable.
         'fill-none stroke-(--background-color-ws-dynamic-primary-default)',
         progressBarCircleMotionVariants({ enabled: motion }),
       )}

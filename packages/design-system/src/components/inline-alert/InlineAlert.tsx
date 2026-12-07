@@ -125,8 +125,6 @@ const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(
 
     if (!isVisible) return null;
 
-    // Figma anchors the icon to the first text line whenever the content block is
-    // taller than one line; otherwise everything centres on the tallest child.
     const alignStart = Boolean(resolvedTitle) || (orientation === 'vertical' && actions.length > 0);
 
     return (
@@ -142,12 +140,6 @@ const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(
         {...props}
       >
         {icon}
-        {/*
-         * The orientation axis is exactly this: the text block and the actions
-         * sit side by side in `horizontal` and stacked in `vertical`. Both gaps
-         * are 12px in Figma — the frame's Gap/7 in one case, the Content
-         * column's Gap/7 in the other.
-         */}
         <div
           className={cn(
             'gap-ws-7 flex flex-1',

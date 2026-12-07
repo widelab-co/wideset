@@ -226,7 +226,6 @@ describe('Pagination', () => {
           const after = screen.getByRole('button', { name: 'After pagination' });
           if (moveFocusAway) await user.click(after);
 
-          // The parent applies the requested page after the menu has already closed.
           rerender(content(page));
 
           const selectedPage = screen.getByRole('button', { name: String(page) });
@@ -310,7 +309,6 @@ describe('Pagination', () => {
 
           render(<Pagination type="overflow" pagesCount={5} defaultActivePage={startPage} />);
 
-          // Overflow buttons are named by their visible text, not the aria-label fallback.
           const navigationButton = screen.getByRole('button', {
             name: direction === 'next' ? 'Next' : 'Prev',
           });

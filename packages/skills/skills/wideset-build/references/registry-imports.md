@@ -54,9 +54,11 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ChipIcon } from '@/components/ui/wideset/chip/ChipIcon';`
 - `import { ChipIconButton } from '@/components/ui/wideset/chip/ChipIconButton';`
 - `import { ChipLabel } from '@/components/ui/wideset/chip/ChipLabel';`
-- `import { ComboBox, ComboBoxIcon, ComboBoxPrefix } from '@/components/ui/wideset/combo-box/ComboBox';`
+- `import { ComboBox } from '@/components/ui/wideset/combo-box/ComboBox';`
 - `import { ComboBoxContent } from '@/components/ui/wideset/combo-box/ComboBoxContent';`
+- `import { ComboBoxIcon } from '@/components/ui/wideset/combo-box/ComboBoxIcon';`
 - `import { ComboBoxItem } from '@/components/ui/wideset/combo-box/ComboBoxItem';`
+- `import { ComboBoxPrefix } from '@/components/ui/wideset/combo-box/ComboBoxPrefix';`
 - `import { ComboBoxTrigger } from '@/components/ui/wideset/combo-box/ComboBoxTrigger';`
 - `import { Count } from '@/components/ui/wideset/count/Count';`
 - `import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';`
@@ -92,7 +94,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ListItemLabel } from '@/components/ui/wideset/list-item/ListItemLabel';`
 - `import { ListItemPrefix } from '@/components/ui/wideset/list-item/ListItemPrefix';`
 - `import { ListItemSuffix } from '@/components/ui/wideset/list-item/ListItemSuffix';`
-- `import { Modal, ModalTrigger } from '@/components/ui/wideset/modal/Modal';`
+- `import { Modal } from '@/components/ui/wideset/modal/Modal';`
 - `import { ModalBody } from '@/components/ui/wideset/modal/ModalBody';`
 - `import { ModalClose } from '@/components/ui/wideset/modal/ModalClose';`
 - `import { ModalContent } from '@/components/ui/wideset/modal/ModalContent';`
@@ -101,8 +103,14 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ModalHeader } from '@/components/ui/wideset/modal/ModalHeader';`
 - `import { ModalOverlay } from '@/components/ui/wideset/modal/ModalOverlay';`
 - `import { ModalTitle } from '@/components/ui/wideset/modal/ModalTitle';`
-- `import { MultiSelect, MultiSelectContent, MultiSelectGroup, MultiSelectLabel, MultiSelectSeparator, MultiSelectTrigger } from '@/components/ui/wideset/multi-select/MultiSelect';`
+- `import { ModalTrigger } from '@/components/ui/wideset/modal/ModalTrigger';`
+- `import { MultiSelect } from '@/components/ui/wideset/multi-select/MultiSelect';`
+- `import { MultiSelectContent } from '@/components/ui/wideset/multi-select/MultiSelectContent';`
+- `import { MultiSelectGroup } from '@/components/ui/wideset/multi-select/MultiSelectGroup';`
+- `import { MultiSelectLabel } from '@/components/ui/wideset/multi-select/MultiSelectLabel';`
 - `import { MultiSelectOption } from '@/components/ui/wideset/multi-select/MultiSelectOption';`
+- `import { MultiSelectSeparator } from '@/components/ui/wideset/multi-select/MultiSelectSeparator';`
+- `import { MultiSelectTrigger } from '@/components/ui/wideset/multi-select/MultiSelectTrigger';`
 - `import { MultiSelectValue } from '@/components/ui/wideset/multi-select/MultiSelectValue';`
 - `import { NavigationBar } from '@/components/ui/wideset/navigation-bar/NavigationBar';`
 - `import { NavigationBarActions } from '@/components/ui/wideset/navigation-bar/NavigationBarActions';`
@@ -142,13 +150,17 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { SegmentedControl } from '@/components/ui/wideset/segmented-control/SegmentedControl';`
 - `import { SegmentedControlIcon } from '@/components/ui/wideset/segmented-control/SegmentedControlIcon';`
 - `import { SegmentedControlItem } from '@/components/ui/wideset/segmented-control/SegmentedControlItem';`
-- `import { Select, SelectGroup, SelectItemIndicator, SelectItemText, SelectValue } from '@/components/ui/wideset/select/Select';`
+- `import { Select } from '@/components/ui/wideset/select/Select';`
 - `import { SelectContent } from '@/components/ui/wideset/select/SelectContent';`
+- `import { SelectGroup } from '@/components/ui/wideset/select/SelectGroup';`
+- `import { SelectItemIndicator } from '@/components/ui/wideset/select/SelectItemIndicator';`
+- `import { SelectItemText } from '@/components/ui/wideset/select/SelectItemText';`
 - `import { SelectLabel } from '@/components/ui/wideset/select/SelectLabel';`
 - `import { SelectOption } from '@/components/ui/wideset/select/SelectOption';`
 - `import { SelectSearch } from '@/components/ui/wideset/select/SelectSearch';`
 - `import { SelectSeparator } from '@/components/ui/wideset/select/SelectSeparator';`
 - `import { SelectTrigger } from '@/components/ui/wideset/select/SelectTrigger';`
+- `import { SelectValue } from '@/components/ui/wideset/select/SelectValue';`
 - `import { Shortcut } from '@/components/ui/wideset/shortcut/Shortcut';`
 - `import { ShortcutKey } from '@/components/ui/wideset/shortcut/ShortcutKey';`
 - `import { Sidebar } from '@/components/ui/wideset/sidebar/Sidebar';`
@@ -185,12 +197,14 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { StatusBadge } from '@/components/ui/wideset/status-badge/StatusBadge';`
 - `import { StatusBadgeIcon } from '@/components/ui/wideset/status-badge/StatusBadgeIcon';`
 - `import { StatusBadgeLabel } from '@/components/ui/wideset/status-badge/StatusBadgeLabel';`
-- `import { StatusModal, StatusModalClose, StatusModalTrigger } from '@/components/ui/wideset/status-modal/StatusModal';`
+- `import { StatusModal } from '@/components/ui/wideset/status-modal/StatusModal';`
 - `import { StatusModalBody } from '@/components/ui/wideset/status-modal/StatusModalBody';`
+- `import { StatusModalClose } from '@/components/ui/wideset/status-modal/StatusModalClose';`
 - `import { StatusModalContent } from '@/components/ui/wideset/status-modal/StatusModalContent';`
 - `import { StatusModalFooter } from '@/components/ui/wideset/status-modal/StatusModalFooter';`
 - `import { StatusModalOverlay } from '@/components/ui/wideset/status-modal/StatusModalOverlay';`
 - `import { StatusModalTitle } from '@/components/ui/wideset/status-modal/StatusModalTitle';`
+- `import { StatusModalTrigger } from '@/components/ui/wideset/status-modal/StatusModalTrigger';`
 - `import { Switch, SwitchDescription, SwitchLabel } from '@/components/ui/wideset/switch/Switch';`
 - `import { SystemAlert } from '@/components/ui/wideset/system-alert/SystemAlert';`
 - `import { SystemAlertAction } from '@/components/ui/wideset/system-alert/SystemAlertAction';`
@@ -236,10 +250,12 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ToastDescription } from '@/components/ui/wideset/toast/ToastDescription';`
 - `import { ToastIconAction } from '@/components/ui/wideset/toast/ToastIconAction';`
 - `import { ToastMessage } from '@/components/ui/wideset/toast/ToastMessage';`
-- `import { Tooltip, TooltipPortal, TooltipTrigger } from '@/components/ui/wideset/tooltip/Tooltip';`
+- `import { Tooltip } from '@/components/ui/wideset/tooltip/Tooltip';`
 - `import { TooltipContent } from '@/components/ui/wideset/tooltip/TooltipContent';`
 - `import { TooltipDescription } from '@/components/ui/wideset/tooltip/TooltipDescription';`
 - `import { TooltipLabel } from '@/components/ui/wideset/tooltip/TooltipLabel';`
+- `import { TooltipPortal } from '@/components/ui/wideset/tooltip/TooltipPortal';`
+- `import { TooltipTrigger } from '@/components/ui/wideset/tooltip/TooltipTrigger';`
 - `import { useModifier } from '@/hooks/wideset/useModifier';`
 - `import { useTheme } from '@/hooks/wideset/useTheme';`
 - `import { MotionProvider, useShake } from '@/lib/wideset/motion';`

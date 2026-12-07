@@ -6,17 +6,6 @@ import type { ComponentType } from 'react';
 import ts from 'typescript';
 import { afterEach, describe, expect, it } from 'vitest';
 
-/*
-  The examples are what a consumer sees of a component: each one is a section of its docs page
-  (apps/docs) and a story in Storybook, from one file. Layout, per page:
-
-    src/components/<folder>/examples/<page>/default.tsx   the playground's stage, root takes {...props}
-    src/components/<folder>/examples/<page>/<name>.tsx    one example, leading JSDoc = description
-    src/components/<folder>/examples/<page>/index.ts      the names in reading order
-
-  A page is a stories file whose component the package exports (`Button.stories.tsx` → button,
-  `IconButton.stories.tsx` → icon-button). Internal components have stories but no page.
-*/
 const ROOT = resolve(__dirname, '..');
 const COMPONENTS = join(ROOT, 'components');
 
@@ -33,7 +22,6 @@ const publicNames = (() => {
   return names;
 })();
 
-/** `IconButton` → `icon-button` (the docs' page id, apps/docs/scripts/gen-catalog.mjs). */
 const slug = (name: string) =>
   name
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')

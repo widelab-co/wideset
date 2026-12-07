@@ -16,11 +16,6 @@ import {
   TextInputSuffix,
 } from '../index';
 
-/**
- * A part written in a Server Component reaches the client as a lazy reference to the client
- * module, not as the component itself; a part wrapped in the consumer's own component is a
- * different type too. A component must render the same for both as for the part used directly.
- */
 type PartForm = <P extends object>(part: React.ComponentType<P>) => React.ComponentType<P>;
 
 const direct: PartForm = (part) => part;
@@ -30,13 +25,13 @@ const wrapped: PartForm = <P extends object>(Part: React.ComponentType<P>) => {
   return Wrapper;
 };
 
-const fromServerComponent: PartForm = <P extends object>(part: React.ComponentType<P>) =>
+const asServerComponentLazyReference: PartForm = <P extends object>(part: React.ComponentType<P>) =>
   React.lazy(async () => ({ default: part })) as unknown as React.ComponentType<P>;
 
 const forms: [string, PartForm][] = [
   ['used directly', direct],
   ['wrapped in a consumer component', wrapped],
-  ['written in a Server Component', fromServerComponent],
+  ['written in a Server Component', asServerComponentLazyReference],
 ];
 
 const serverRender = async (node: React.ReactNode) => {
