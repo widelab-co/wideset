@@ -364,8 +364,7 @@ describe('FormField self-labelled controls', () => {
     );
 
     expect(container.querySelector('[data-slot="form-field-label-row"]')).toBeNull();
-    const controlColumn = screen.getByRole('textbox', { name: 'Billing email' }).parentElement;
-    expect(controlColumn?.previousElementSibling).toBeEmptyDOMElement();
+    expect(container.querySelector('[data-slot="form-field-label-content"]')).toBeEmptyDOMElement();
   });
 
   it('links the horizontal helper text to a self-labelled control', () => {

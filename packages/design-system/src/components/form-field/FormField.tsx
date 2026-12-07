@@ -69,7 +69,7 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
     const content = (
       <>
         {(hasLabelRow || variant === 'horizontal') && (
-          <div className={formFieldLabelVariants({ variant })}>
+          <div data-slot="form-field-label-content" className={formFieldLabelVariants({ variant })}>
             {hasLabelRow && (
               <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
                 {hasLabel && (

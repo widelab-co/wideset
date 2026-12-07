@@ -138,12 +138,13 @@ export const Composition: Story = {
       <div className="gap-ws-8 flex max-w-3xl flex-col">
         <FormField
           label="Payment method"
+          id="payment-method-label"
           WrapperComponent="fieldset"
           helperText="Select one option"
           helperTextId="payment-help"
         >
           <RadioButton.Group
-            aria-label="Payment method"
+            aria-labelledby="payment-method-label"
             aria-describedby="payment-help"
             defaultValue="card"
           >
@@ -154,10 +155,11 @@ export const Composition: Story = {
         <FormField
           variant="horizontal"
           label="Notifications"
+          id="notifications-label"
           WrapperComponent="fieldset"
           helperText="Choose where to receive account updates."
         >
-          <Checkbox.Group aria-label="Notifications">
+          <Checkbox.Group aria-labelledby="notifications-label">
             <Checkbox label="Email" defaultChecked />
             <Checkbox label="Text message" />
           </Checkbox.Group>
