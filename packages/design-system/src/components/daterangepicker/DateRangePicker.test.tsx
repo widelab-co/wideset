@@ -421,6 +421,26 @@ describe('DateRangePicker', () => {
         'Monday',
       );
     });
+
+    it.each([
+      ['ISOWeek', { ISOWeek: true }],
+      ['broadcastCalendar', { broadcastCalendar: true }],
+    ])(
+      'should count This Week from the day the calendar grid starts on with %s',
+      async (_, weekProps) => {
+        const user = userEvent.setup();
+        const onSelect = vi.fn();
+
+        render(<DateRangePicker showDatePresets onSelect={onSelect} {...weekProps} />);
+        await user.click(screen.getByRole('button'));
+        expect(screen.getAllByRole('columnheader', { hidden: true })[0]).toHaveAccessibleName(
+          'Monday',
+        );
+        await user.click(screen.getByRole('button', { name: 'This Week' }));
+
+        expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-09', to: '2025-06-15' }, 'thisWeek');
+      },
+    );
   });
 
   describe('Preset label', () => {
@@ -468,6 +488,17 @@ describe('DateRangePicker', () => {
 
       rerender(<DateRangePicker showDatePresets today={new Date(2025, 5, 16)} />);
       expect(screen.getByPlaceholderText('Select date range')).toHaveValue('06/15/25');
+    });
+
+    it('should keep Custom highlighted whatever range it holds', async () => {
+      const user = userEvent.setup();
+
+      render(<DateRangePicker showDatePresets />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /June 10th, 2025/ }));
+      await user.click(screen.getByRole('button', { name: /June 12th, 2025/ }));
+
+      expect(screen.getByRole('button', { name: 'Custom' })).toHaveAttribute('aria-current');
     });
 
     it('should show a controlled activeDatePreset as given even when the range differs', () => {

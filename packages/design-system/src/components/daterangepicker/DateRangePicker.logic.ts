@@ -22,7 +22,6 @@ import {
 
 type WeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-/** The first day of the week as the calendar grid counts it, so the presets count from the same day. */
 export const resolveWeekStartsOn = ({
   weekStartsOn,
   ISOWeek,
@@ -66,11 +65,6 @@ export const getPresetRange = (
   return { from: formatDateToISOString(from), to: formatDateToISOString(to) };
 };
 
-/**
- * Whether `range` is still the range `preset` gives today. `custom` always matches, and so does
- * any preset while today is not known yet (server render and hydration), so the server and the
- * client render the same label.
- */
 export const presetMatchesRange = (
   preset: DateRangePreset,
   range: DateRangeValue | null | undefined,
