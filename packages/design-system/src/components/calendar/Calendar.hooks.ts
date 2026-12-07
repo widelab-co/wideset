@@ -41,10 +41,8 @@ const subscribeToMidnight = (onChange: () => void, timeZone?: string) => {
 };
 
 /**
- * Today's date in `timeZone` (the viewer's time zone when omitted), or `undefined` while it is
- * not known: during a server render and the hydration that follows it. Reading the clock there
- * would fail a Next.js prerender, and the server's date is not the viewer's. A `today` the caller
- * passes wins.
+ * Today's date in `timeZone` (the viewer's time zone when omitted), or `undefined` during a server
+ * render and the hydration that follows it.
  */
 export const useToday = (today?: Date, timeZone?: string): Date | undefined => {
   const subscribe = useCallback(
