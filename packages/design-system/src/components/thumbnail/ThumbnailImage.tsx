@@ -7,7 +7,7 @@ import { thumbnailFallbackClassName } from './Thumbnail.variants';
 import { ThumbnailIcon } from './ThumbnailIcon';
 
 export const ThumbnailImage = forwardRef<HTMLImageElement, ThumbnailImageProps>(
-  ({ src, alt, size, className, onError, ...props }, ref) => {
+  ({ src, alt, size, className, onError, onLoad, ...props }, ref) => {
     const [failedSource, setFailedSource] = useState<string>();
     if (failedSource !== undefined && failedSource !== src) setFailedSource(undefined);
     const hasError = failedSource === src;
@@ -25,13 +25,17 @@ export const ThumbnailImage = forwardRef<HTMLImageElement, ThumbnailImageProps>(
             setFailedSource(src);
             onError?.(event);
           }}
+          onLoad={(event) => {
+            setFailedSource(undefined);
+            onLoad?.(event);
+          }}
         />
         {hasError && (
           <span
             data-slot="thumbnail-fallback"
             role={alt ? 'img' : undefined}
             aria-label={alt || undefined}
-            aria-hidden={alt ? undefined : true}
+            aria-hidden={alt ? props['aria-hidden'] : true}
             className={thumbnailFallbackClassName}
           >
             <ThumbnailIcon icon={RiImageFill} size={size} />
