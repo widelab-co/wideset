@@ -23,7 +23,7 @@ case "$branch" in
       node scripts/check-changeset.mjs origin/develop HEAD || exit 1
       node scripts/check-exception-lists.mjs origin/develop HEAD || exit 1
     else
-      echo "⚠ origin/develop not found, skipping the changeset check (git fetch origin develop)." >&2
+      echo "⚠ origin/develop not found, skipping the changeset and exception list checks (git fetch origin develop)." >&2
     fi
     ;;
 esac

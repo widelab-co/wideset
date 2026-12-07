@@ -50,7 +50,6 @@ const ProgressStepper = forwardRef<HTMLOListElement, ProgressStepperProps>(
 
     const mapChildSteps = (source: ReturnType<typeof Children.toArray>) =>
       source.map((child, index) => {
-        // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
         if (!isValidElement(child) || child.type !== ProgressStepperStep) return child;
         const childProps = child.props as { step?: number; onClick?: (step: number) => void };
         return cloneElement(

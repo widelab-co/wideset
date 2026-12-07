@@ -4,7 +4,7 @@ name: Changeset
 # packages/cli/package.json, minus stories, tests, snapshots, Figma specs and docs pages; or the
 # skills in packages/skills) must add a file in .changeset/. Nothing to release:
 # `pnpm changeset --empty`. Same rule as the pre-push hook: scripts/check-changeset.mjs.
-# It also fails when the Server Component exception lists grow (scripts/check-exception-lists.mjs).
+# A second job fails when the Server Component exception lists grow (scripts/check-exception-lists.mjs).
 #
 # Its own workflow, not a job in build.yaml, for two reasons:
 # - PRs into feature/** (a stack) run build.yaml too, and a job skipped by `if:` reports success.
@@ -42,5 +42,21 @@ jobs:
       - name: Check for a changeset
         run: node scripts/check-changeset.mjs origin/${{ github.base_ref }} HEAD
 
-      - name: Check the Server Component exception lists only shrink
+  exception-lists:
+    name: Server Component exceptions only shrink
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the exception lists only shrink
         run: node scripts/check-exception-lists.mjs origin/${{ github.base_ref }} HEAD

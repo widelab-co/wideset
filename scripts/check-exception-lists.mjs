@@ -1,9 +1,14 @@
 #!/usr/bin/env node
-// Fails when a branch adds to what is known to break in Server Components: an entry in
-// known-failures.ts, or an `eslint-disable` of wideset/no-child-identity. Both may only shrink.
+// Fails when a branch adds to what is known to break in Server Components: a component or an
+// example in known-failures.ts, or a file exempt from wideset/no-child-identity in .eslintrc.json.
+// Both may only shrink. Counts, not paths, are compared, so moving a file passes.
 //
 //   node scripts/check-exception-lists.mjs <base> [head]     e.g. origin/develop HEAD
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { childIdentityExceptions } = require('../tools/eslint-plugin-wideset/config.js');
 
 const [base, head = 'HEAD'] = process.argv.slice(2);
 if (!base) {
@@ -11,7 +16,8 @@ if (!base) {
   process.exit(2);
 }
 
-const DIR = 'packages/design-system/src/__tests__/server-components';
+const KNOWN_FAILURES = 'packages/design-system/src/__tests__/server-components/known-failures.ts';
+const ESLINTRC = '.eslintrc.json';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 
@@ -26,81 +32,48 @@ for (const ref of [base, head]) {
   }
 }
 
-const show = (ref, file) => {
-  const path = `${DIR}/${file}`;
-  if (!git('ls-tree', '--name-only', ref, '--', path).trim()) return null;
-  return git('show', `${ref}:${path}`);
-};
+const show = (ref, path) =>
+  git('ls-tree', '--name-only', ref, '--', path).trim() ? git('show', `${ref}:${path}`) : null;
 
-const section = (source, name) => {
-  const start = source.indexOf(`export const ${name}`);
-  if (start < 0) return '';
-  const open = source.indexOf('{', source.indexOf('=', start));
-  let depth = 0;
-  for (let i = open; i < source.length; i += 1) {
-    if (source[i] === '{') depth += 1;
-    if (source[i] === '}') depth -= 1;
-    if (depth === 0) return source.slice(open, i + 1);
+const examplesPerComponent = (source) => {
+  const body = source.slice(source.indexOf('{', source.indexOf('knownFailures')));
+  const counts = {};
+  for (const [, name, paths] of body.matchAll(/^\s*([A-Za-z]\w*)\s*:\s*\[([^\]]*)\]/gm)) {
+    counts[name] = [...paths.matchAll(/'[^']+'/g)].length;
   }
-  return '';
-};
-
-const LISTS = {
-  'known-failures.ts': (source) =>
-    Object.fromEntries(
-      [...section(source, 'knownFailures').matchAll(/'([^']+)'/g)].map(([, path]) => [
-        `knownFailures ${path}`,
-        1,
-      ]),
-    ),
+  const entries = [...body.matchAll(/'[^']+'/g)].length;
+  const parsed = Object.values(counts).reduce((sum, count) => sum + count, 0);
+  return { counts, unparsed: entries - parsed };
 };
 
 const problems = [];
-for (const [file, read] of Object.entries(LISTS)) {
-  const before = show(base, file);
-  const after = show(head, file);
-  if (before === null || after === null) continue;
-  const was = read(before);
-  for (const [entry, count] of Object.entries(read(after))) {
-    if (Number.isNaN(count)) problems.push(`${file}: ${entry} needs a plain number as its count`);
-    else if (!(entry in was)) problems.push(`${file}: added ${entry}`);
-    else if (count > was[entry]) problems.push(`${file}: ${entry} raised ${was[entry]} → ${count}`);
+
+const failuresBefore = show(base, KNOWN_FAILURES);
+const failuresAfter = show(head, KNOWN_FAILURES);
+if (failuresBefore !== null && failuresAfter !== null) {
+  const was = examplesPerComponent(failuresBefore).counts;
+  const { counts, unparsed } = examplesPerComponent(failuresAfter);
+  if (unparsed) problems.push(`known-failures.ts: ${unparsed} entries outside \`Name: ['…']\``);
+  for (const [name, count] of Object.entries(counts)) {
+    if (!(name in was)) problems.push(`known-failures.ts: added ${name}`);
+    else if (count > was[name]) problems.push(`known-failures.ts: ${name} ${was[name]} → ${count}`);
   }
 }
 
-const RULE = 'wideset/no-child-identity';
-const RULE_FILE = 'tools/eslint-plugin-wideset/rules/no-child-identity.js';
-const SRC = 'packages/design-system/src';
-
-const disables = (ref) => {
-  let output = '';
-  try {
-    output = git('grep', '-c', `eslint-disable.*${RULE}`, ref, '--', SRC);
-  } catch (error) {
-    if (error.status !== 1) throw error;
-  }
-  return Object.fromEntries(
-    output
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const [, path, count] = /^[^:]+:(.+):(\d+)$/.exec(line);
-        return [path, Number(count)];
-      }),
-  );
-};
-
-if (git('ls-tree', '--name-only', base, '--', RULE_FILE).trim()) {
-  const was = disables(base);
-  for (const [path, count] of Object.entries(disables(head))) {
-    if (count > (was[path] ?? 0)) {
-      problems.push(`${path}: ${RULE} disabled ${count} times (was ${was[path] ?? 0})`);
-    }
+const exemptBefore = show(base, ESLINTRC);
+const exemptAfter = show(head, ESLINTRC);
+if (exemptBefore?.includes('wideset/no-child-identity') && exemptAfter !== null) {
+  const was = childIdentityExceptions(exemptBefore).length;
+  const now = childIdentityExceptions(exemptAfter).length;
+  if (now > was) {
+    problems.push(
+      `.eslintrc.json: ${now} files exempt from wideset/no-child-identity (was ${was})`,
+    );
   }
 }
 
 if (problems.length) {
-  console.error('✖ The Server Component exception lists only shrink:');
+  console.error('✖ What breaks in Server Components may only shrink:');
   for (const problem of problems) console.error(`  ${problem}`);
   console.error('  Fix the component instead (AGENTS.md, Conventions, "Parts, not types").');
   process.exit(1);

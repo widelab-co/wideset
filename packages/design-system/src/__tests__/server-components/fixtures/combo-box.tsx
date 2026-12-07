@@ -1,5 +1,5 @@
 import { RiSearchLine } from '@remixicon/react';
-import { ComboBox } from '@wideset/react';
+import { ComboBox, ComboBoxIcon, ComboBoxPrefix } from '@wideset/react';
 
 const options = [
   { label: 'Poland', value: 'poland' },
@@ -9,9 +9,9 @@ const options = [
 export default function ComboBoxPrefixed() {
   return (
     <ComboBox options={options} placeholder="Select country" aria-label="Country">
-      <ComboBox.Prefix>
-        <ComboBox.Icon icon={RiSearchLine} />
-      </ComboBox.Prefix>
+      <ComboBoxPrefix>
+        <ComboBoxIcon icon={RiSearchLine} />
+      </ComboBoxPrefix>
     </ComboBox>
   );
 }

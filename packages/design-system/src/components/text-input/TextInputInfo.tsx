@@ -32,7 +32,6 @@ const inferContent = (children: React.ReactNode): 'text' | 'icon' | 'iconButton'
   const kinds = nodes.map((node) => {
     if (typeof node === 'string' || typeof node === 'number') return 'text';
     if (React.isValidElement(node)) {
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       const name = (node.type as { displayName?: string })?.displayName;
       if (name && CONTENT_BY_DISPLAY_NAME[name]) return CONTENT_BY_DISPLAY_NAME[name];
     }

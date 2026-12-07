@@ -11,7 +11,6 @@ const SidebarSection = ({ scrollable, children, className, ...props }: SidebarSe
   const { isCollapsed } = useSidebarContext();
   const childArray = React.Children.toArray(children);
   const isModeSlot = (child: React.ReactNode, type: React.ElementType) =>
-    // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
     React.isValidElement(child) && child.type === type;
   const hasOnlyModeSlots = childArray.every(
     (child) => isModeSlot(child, SidebarExpanded) || isModeSlot(child, SidebarCollapsed),

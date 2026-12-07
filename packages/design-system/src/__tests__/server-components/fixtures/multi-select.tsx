@@ -1,17 +1,22 @@
-import { MultiSelect } from '@wideset/react';
+import {
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectOption,
+  MultiSelectTrigger,
+} from '@wideset/react';
 
 export default function MultiSelectComposed() {
   return (
     <MultiSelect>
-      <MultiSelect.Trigger>Countries</MultiSelect.Trigger>
-      <MultiSelect.Content shouldUsePrimitive={false}>
-        <MultiSelect.Option
+      <MultiSelectTrigger>Countries</MultiSelectTrigger>
+      <MultiSelectContent shouldUsePrimitive={false}>
+        <MultiSelectOption
           option={{ value: 'poland', label: 'Poland' }}
           isSelected
           isDisabled={false}
           onSelect={() => undefined}
         />
-      </MultiSelect.Content>
+      </MultiSelectContent>
     </MultiSelect>
   );
 }

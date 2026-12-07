@@ -1,10 +1,10 @@
-import { InlineAlert } from '@wideset/react';
+import { InlineAlert, InlineAlertMessage, InlineAlertTitle } from '@wideset/react';
 
 export default function InlineAlertComposed() {
   return (
     <InlineAlert>
-      <InlineAlert.Title>Payment failed</InlineAlert.Title>
-      <InlineAlert.Message>Check the card details and try again.</InlineAlert.Message>
+      <InlineAlertTitle>Payment failed</InlineAlertTitle>
+      <InlineAlertMessage>Check the card details and try again.</InlineAlertMessage>
     </InlineAlert>
   );
 }

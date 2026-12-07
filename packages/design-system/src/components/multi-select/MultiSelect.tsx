@@ -275,13 +275,9 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
   const isComposable = Children.toArray(children).some(
     (child) =>
       isValidElement(child) &&
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       (child.type === MultiSelectTrigger ||
-        // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
         child.type === MultiSelectContent ||
-        // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
         child.type === DropdownMenu.Trigger ||
-        // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
         child.type === SelectContent),
   );
 

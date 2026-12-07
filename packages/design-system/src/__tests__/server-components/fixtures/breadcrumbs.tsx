@@ -1,11 +1,11 @@
-import { Breadcrumbs } from '@wideset/react';
+import { Breadcrumbs, BreadcrumbsDivider, BreadcrumbsItem } from '@wideset/react';
 
 export default function BreadcrumbsOwnDivider() {
   return (
     <Breadcrumbs>
-      <Breadcrumbs.Item>Projects</Breadcrumbs.Item>
-      <Breadcrumbs.Divider>/</Breadcrumbs.Divider>
-      <Breadcrumbs.Item>Wideset</Breadcrumbs.Item>
+      <BreadcrumbsItem>Projects</BreadcrumbsItem>
+      <BreadcrumbsDivider>/</BreadcrumbsDivider>
+      <BreadcrumbsItem>Wideset</BreadcrumbsItem>
     </Breadcrumbs>
   );
 }

@@ -24,17 +24,13 @@ const sortChildren = (children: ReactNode): Slots => {
 
   Children.toArray(children).forEach((child) => {
     if (isValidElement(child)) {
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       if (child.type === FileItemThumbnail) return slots.thumbnail.push(child);
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       if (child.type === FileItemTitle) {
         const text = (child.props as { children?: ReactNode }).children;
         if (typeof text === 'string') slots.titleText = text;
         return slots.info.push(child);
       }
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       if (child.type === FileItemDescription) return slots.info.push(child);
-      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       if (child.type === FileItemLoading) return slots.loading.push(child);
     }
     slots.rest.push(child);

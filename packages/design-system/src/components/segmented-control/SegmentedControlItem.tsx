@@ -12,7 +12,6 @@ import {
 import { SegmentedControlIcon } from './SegmentedControlIcon';
 
 const isIconChild = (child: React.ReactNode) =>
-  // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
   isValidElement(child) && child.type === SegmentedControlIcon;
 
 const flattenFragments = (children: React.ReactNode): React.ReactNode[] =>

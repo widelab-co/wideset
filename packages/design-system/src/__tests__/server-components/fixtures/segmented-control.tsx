@@ -1,15 +1,15 @@
 import { RiLayoutGridLine, RiListCheck } from '@remixicon/react';
-import { SegmentedControl } from '@wideset/react';
+import { SegmentedControl, SegmentedControlIcon, SegmentedControlItem } from '@wideset/react';
 
 export default function SegmentedControlIconOnly() {
   return (
     <SegmentedControl defaultValue="list">
-      <SegmentedControl.Item value="list" aria-label="List">
-        <SegmentedControl.Icon icon={RiListCheck} />
-      </SegmentedControl.Item>
-      <SegmentedControl.Item value="grid" aria-label="Grid">
-        <SegmentedControl.Icon icon={RiLayoutGridLine} />
-      </SegmentedControl.Item>
+      <SegmentedControlItem value="list" aria-label="List">
+        <SegmentedControlIcon icon={RiListCheck} />
+      </SegmentedControlItem>
+      <SegmentedControlItem value="grid" aria-label="Grid">
+        <SegmentedControlIcon icon={RiLayoutGridLine} />
+      </SegmentedControlItem>
     </SegmentedControl>
   );
 }

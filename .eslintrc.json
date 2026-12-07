@@ -153,8 +153,33 @@
       // neither the type nor the displayName its parent compares against.
       "files": ["packages/design-system/src/components/**/*.{ts,tsx}"],
       "excludedFiles": ["**/examples/**", "**/*.test.{ts,tsx}", "**/*.stories.{ts,tsx}"],
+      "parserOptions": {
+        "project": true
+      },
       "rules": {
         "wideset/no-child-identity": "error"
+      }
+    },
+    {
+      // Still break in Server Components (known-failures.ts). This list only shrinks:
+      // scripts/check-exception-lists.mjs fails a branch that adds to it.
+      "files": [
+        "packages/design-system/src/components/breadcrumbs/Breadcrumbs.logic.tsx",
+        "packages/design-system/src/components/combo-box/ComboBox.tsx",
+        "packages/design-system/src/components/file-upload/FileItem.tsx",
+        "packages/design-system/src/components/inline-alert/InlineAlert.tsx",
+        "packages/design-system/src/components/multi-select/MultiSelect.tsx",
+        "packages/design-system/src/components/progress-stepper/ProgressStepper.tsx",
+        "packages/design-system/src/components/segmented-control/SegmentedControlItem.tsx",
+        "packages/design-system/src/components/select/Select.tsx",
+        "packages/design-system/src/components/sidebar/SidebarSection.tsx",
+        "packages/design-system/src/components/switch/Switch.tsx",
+        "packages/design-system/src/components/system-alert/SystemAlert.tsx",
+        "packages/design-system/src/components/text-input/TextInputInfo.tsx",
+        "packages/design-system/src/components/toast/Toast.tsx"
+      ],
+      "rules": {
+        "wideset/no-child-identity": "off"
       }
     },
     {

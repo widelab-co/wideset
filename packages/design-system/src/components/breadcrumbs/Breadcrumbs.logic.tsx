@@ -10,7 +10,6 @@ export const breadcrumbsDividersByType = {
 };
 
 const isDivider = (node: React.ReactNode): boolean =>
-  // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
   React.isValidElement(node) && node.type === BreadcrumbsDivider;
 
 const wrapInListItem = (node: React.ReactNode, key: string, isCurrent = false) => (

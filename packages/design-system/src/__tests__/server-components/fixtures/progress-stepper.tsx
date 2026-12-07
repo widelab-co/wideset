@@ -1,11 +1,11 @@
-import { ProgressStepper } from '@wideset/react';
+import { ProgressStepper, ProgressStepperStep } from '@wideset/react';
 
 export default function ProgressStepperComposed() {
   return (
     <ProgressStepper>
-      <ProgressStepper.Step step={0} status="completed" orientation="horizontal" title="Account" />
-      <ProgressStepper.Step step={1} status="active" orientation="horizontal" title="Billing" />
-      <ProgressStepper.Step step={2} status="incomplete" orientation="horizontal" title="Review" />
+      <ProgressStepperStep step={0} status="completed" orientation="horizontal" title="Account" />
+      <ProgressStepperStep step={1} status="active" orientation="horizontal" title="Billing" />
+      <ProgressStepperStep step={2} status="incomplete" orientation="horizontal" title="Review" />
     </ProgressStepper>
   );
 }

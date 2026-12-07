@@ -30,7 +30,6 @@ const iconsMap: Record<InlineAlertStatus, RemixiconComponentType> = {
 };
 
 const isSlot = (child: React.ReactNode, slot: React.ElementType) =>
-  // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
   isValidElement(child) && child.type === slot;
 
 const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(
