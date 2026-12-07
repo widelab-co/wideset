@@ -102,7 +102,7 @@ export function SetupAccountModal({ open, onOpenChange }: SetupAccountModalProps
           </div>
         </div>
         <Modal.Footer variant="extension" className="items-center">
-          <KeyboardHints />
+          <KeyboardHints onBack={back} />
         </Modal.Footer>
       </Modal.Content>
     </Modal>

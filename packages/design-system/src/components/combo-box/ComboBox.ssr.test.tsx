@@ -8,11 +8,6 @@ const options = [
   { label: 'Germany', value: 'germany' },
 ];
 
-/*
-  On the server there is no `document` and no `window` at all: reading either as a bare identifier
-  throws a ReferenceError, and `document?.body` does not help because optional chaining guards a
-  null value, not an undeclared name. Removing the globals reproduces that inside jsdom.
-*/
 const withoutDom = <T,>(run: () => T): T => {
   const saved = { document: globalThis.document, window: globalThis.window };
   Reflect.deleteProperty(globalThis, 'document');

@@ -42,7 +42,6 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
       const own = thumbAriaLabels?.[index];
       if (own) return own;
       if (currentValue.length < 2) return ariaLabel;
-      // Two thumbs under one name: prefix it so each thumb is still told apart.
       const endpoint = index === 0 ? 'Minimum' : 'Maximum';
       return ariaLabel ? `${endpoint} ${ariaLabel}` : endpoint;
     };
@@ -62,8 +61,6 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
           <SliderPrimitive.Root
             className={cn(
               'h-ws-3 relative flex w-full touch-none items-center select-none',
-              // Expands the click-to-seek target to the 24px WCAG 2.5.8 minimum
-              // without adding to the layout box, which Figma pins to the track height.
               'before:-inset-y-ws-6 before:absolute before:inset-x-0 before:content-[""]',
             )}
             min={min}
