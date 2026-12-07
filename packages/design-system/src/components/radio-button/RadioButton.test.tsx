@@ -473,7 +473,6 @@ describe('RadioButtonGroup', () => {
       await user.keyboard(' ');
       expect(radio).toBeChecked();
 
-      // Stay checked
       await user.keyboard(' ');
       expect(radio).toBeChecked();
     });
@@ -507,13 +506,11 @@ describe('RadioButtonGroup', () => {
         const movements = [
           { key: nextKey, next: radio2, previous: radio1 },
           { key: prevKey, next: radio1, previous: radio2 },
-          // Wrap from the first radio to the last, then from the last to the first.
           { key: prevKey, next: radio3, previous: radio1 },
           { key: nextKey, next: radio1, previous: radio3 },
         ];
 
         for (const { key, next, previous } of movements) {
-          // Keep the arrow held until focus-triggered selection completes.
           await user.keyboard(`{${key}>}`);
           await waitFor(() => expect(next).toBeChecked());
           await user.keyboard(`{/${key}}`);
@@ -526,7 +523,6 @@ describe('RadioButtonGroup', () => {
   });
 });
 
-// Snapshot Tests
 describe('RadioButton Snapshots', () => {
   it('matches snapshot for default radio button', () => {
     const { container } = render(

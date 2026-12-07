@@ -149,8 +149,7 @@ Avatar represents a user with an image, initials, an icon, or the agent orb. Use
       },
     },
   },
-  // Storybook auto-injects an onClick into every story, and Avatar shows
-  // `cursor-pointer` whenever one is passed. Opt out; `Clickable` passes a real handler.
+  // Keep: Storybook injects an onClick into every story, which makes Avatar look clickable.
   args: {
     onClick: undefined,
   },
@@ -378,8 +377,6 @@ export const Agent: Story = {
           <Avatar {...common} agent shape="square" size="xl" status="unavailable" />
         </div>
         <p>In a group beside people</p>
-        {/* `common` carries `agent: true` from this story's args, and Avatar.Group
-            spreads unknown props onto its <div> — so it takes size/shape only. */}
         <Avatar.Group shape={common.shape} size={common.size}>
           <Avatar {...common} agent />
           <Avatar {...common} agent={undefined} initials="DS" />

@@ -26,8 +26,6 @@ const AvatarMore = ({ size, shape, className, children, onClick, ...props }: Mor
     }),
   );
 
-  // Without an action it is a label, not a control — a `button` here would be
-  // focusable and announced as pressable while doing nothing.
   if (!onClick) {
     return (
       <span data-slot="avatar-more" className={styles} {...props}>

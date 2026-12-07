@@ -35,7 +35,6 @@ export const progressStepperStepVariants = cva(
         true: 'grow',
       },
       orientation: {
-        // Figma: horizontal item has cornerRadius 0, vertical Corner Radius/Control/lg.
         horizontal: 'rounded-none',
         vertical: 'rounded-ws-control-lg cursor-pointer',
       },

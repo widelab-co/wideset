@@ -10,8 +10,6 @@ const TagIcon = forwardRef<HTMLDivElement, TagIconProps>(
     const { size, color } = useTagContext();
 
     return (
-      // Tag's leading-icon inset selector keys off `tag-icon`; a caller can still
-      // override it, like every other part marker.
       <div ref={ref} data-slot="tag-icon" {...props}>
         <Icon
           aria-hidden="true"

@@ -44,8 +44,7 @@ export const TextInputClearButton = React.forwardRef<HTMLButtonElement, TextInpu
         className={cn(textInputClearButtonVariants({ size }), className)}
         defaultMotion={defaultMotion ?? motion}
         {...props}
-        // Mouse-down moves focus to the button before the click lands, so the
-        // field visibly loses its focus ring for a frame. Keep focus where it is.
+        // Keep: mouse-down moves focus to the button before the click lands.
         onMouseDown={(event) => {
           onMouseDown?.(event);
           event.preventDefault();
@@ -57,8 +56,7 @@ export const TextInputClearButton = React.forwardRef<HTMLButtonElement, TextInpu
           event.stopPropagation();
           const input = inputRef.current;
           if (!input) return;
-          // A real `input` event, so every `onChange` on the input (and form
-          // libraries reading `event.target.name`) sees the clear as an edit.
+          // Keep: a real input event, so form libraries see the clear as an edit.
           setNativeInputValue(input, '');
           input.focus();
           onClear?.();

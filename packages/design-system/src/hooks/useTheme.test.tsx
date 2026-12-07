@@ -73,7 +73,6 @@ describe('useTheme', () => {
   describe('Server rendering', () => {
     it('should render without a document and report light', () => {
       const Probe = () => <span>{useTheme().isDarkTheme ? 'dark' : 'light'}</span>;
-      // No `document` on the server: a bare read throws a ReferenceError.
       const saved = { document: globalThis.document, window: globalThis.window };
       Reflect.deleteProperty(globalThis, 'document');
       Reflect.deleteProperty(globalThis, 'window');
