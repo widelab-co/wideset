@@ -138,6 +138,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [Avatar](components/data-display/avatar.md): a person, team or the agent orb next to a name.
 - [Tag](components/data-display/tag.md): a static category label; colour is categorical.
 - [StatusBadge](components/data-display/status-badge.md): a static state label.
+- [Shortcut](components/data-display/shortcut.md): shows the keyboard shortcut for an action,
+  such as ⌘ K in a menu row or in help text. Display only.
 - [Count](components/data-display/count.md): how many items sit behind a label.
 
 ### [Layout](components/layout/README.md)

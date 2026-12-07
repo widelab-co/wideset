@@ -12,11 +12,6 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
       className={cn('overflow-hidden', className)}
       {...props}
     >
-      {/* Radix positions the scrollbar absolutely over the viewport, so the
-        viewport reserves the bar's footprint (8px track + 2px gap) on its
-        scrolling edge — content never sits under the indicator. With `both`,
-        only the vertical edge is reserved: the horizontal bar appears over the
-        bottom edge only while wide content overflows. */}
       <RadixScrollArea.Viewport
         ref={ref}
         onScroll={onScroll}

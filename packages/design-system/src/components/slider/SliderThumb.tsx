@@ -7,10 +7,6 @@ import { Tooltip } from '../tooltip/Tooltip';
 import type { SliderThumbProps, SliderTooltipPosition } from './Slider.types';
 import { sliderThumbMotionVariants } from './Slider.variants';
 
-// Figma draws the control as a 19x12 frame with a 2px OUTSIDE stroke, so the outer
-// contour is 23x16 with radius 6 + 2 = 8. CSS radius describes the outer contour, so
-// rounded-ws-control-lg (8px) is what reproduces it — it also leaves the inner edge at
-// 8 - 2 = 6px, matching the frame's own cornerRadius.
 const thumbClassName = cn(
   'group shadow-ws-controls-control rounded-ws-control-lg h-ws-9 px-ws-4 py-ws-2 flex w-[23px] items-center justify-center',
   'border-ws-dynamic-primary-default bg-ws-static-foreground border-2',
@@ -22,10 +18,7 @@ const thumbClassName = cn(
 const focusVisibleClassName =
   'border-ws-dynamic-primary-strong-default outline-ws-dynamic-primary-strong-default select-none';
 
-// Mirrors Figma's `Lines` frame: 7x4, three 1x4 lines separated by 2px.
-// Drawn as one crispEdges SVG rather than three 1px boxes — independently rasterized
-// hairlines land on different subpixel offsets under browser zoom or a 1x display and
-// then render at visibly different thicknesses.
+// Keep: one crispEdges SVG, as separate 1px boxes render at uneven thickness under zoom.
 const ThumbDots = () => (
   <svg
     aria-hidden

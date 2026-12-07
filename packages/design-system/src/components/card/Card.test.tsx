@@ -192,8 +192,6 @@ describe('Card data-slot', () => {
 });
 
 describe('Card divider', () => {
-  // The lines and gaps live in the CVA variants (and the snapshot); these tests check that each
-  // part asks for the right variant, not which classes the variant happens to hold.
   const renderCard = (props: { variant?: 'bordered' | 'flat'; divider?: boolean } = {}) =>
     render(
       <Card {...props}>
@@ -296,8 +294,6 @@ describe('Card.Content width', () => {
       </Card>,
     );
 
-  // jsdom has no layout, so this checks the mechanism: a min-width of 0 keeps wide content from
-  // setting the card's minimum width in a grid track or flex row (the WithTable story shows it).
   it('does not let its content set the card minimum width', () => {
     const { container } = renderWideTable();
     expect(container.querySelector('[data-slot="card"]')).toHaveClass('min-w-0');

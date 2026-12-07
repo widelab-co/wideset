@@ -24,7 +24,6 @@ const TileRadioGroup = React.forwardRef<
   TileRadioGroupProps
 >(({ className, label, orientation = 'vertical', required, ...props }, ref) => {
   const labelId = React.useId();
-  // An explicit aria-label / aria-labelledby from the consumer wins over `label`.
   const isLabelled = !!props['aria-label'] || !!props['aria-labelledby'];
 
   const group = (

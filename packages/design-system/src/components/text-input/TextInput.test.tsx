@@ -275,7 +275,6 @@ describe('TextInput', () => {
   });
 
   describe('TextInput.ClearButton', () => {
-    /** The field is controlled-only, so the harness owns the value. */
     const Clearable = ({
       initialValue = '',
       disabled,
@@ -392,8 +391,6 @@ describe('TextInput', () => {
 
     it('reports the cleared value through onChange', async () => {
       const user = userEvent.setup();
-      // The value is read inside the handler: a controlled input the parent does not
-      // update is restored to its `value` right after the event.
       const seen: string[] = [];
       const handleChange = vi.fn((event: React.ChangeEvent<HTMLInputElement>) => {
         seen.push(event.target.value);
@@ -768,7 +765,6 @@ describe('TextInput', () => {
   });
 });
 
-// Snapshot Tests
 describe('TextInput Snapshots', () => {
   const variants: Array<'primary' | 'danger'> = ['primary', 'danger'];
   const presets: Array<'border' | 'ghost'> = ['border', 'ghost'];

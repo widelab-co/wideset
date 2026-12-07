@@ -10,11 +10,6 @@ import { SidepanelHeader } from './SidepanelHeader';
 import { SidepanelPanel } from './SidepanelPanel';
 import { SidepanelTitle } from './SidepanelTitle';
 
-// Build the compound as its OWN component object — do NOT alias and mutate
-// SidepanelPrimitive.Root directly. @radix-ui/react-dialog's Root is a shared
-// singleton also used by Modal (and StatusModal), so aliasing + mutating it
-// makes Sidepanel and Modal the same object and collides on every shared name.
-// Wrapping Root in a fresh component keeps each namespace isolated.
 const Sidepanel = ((props: SidepanelProps) => (
   <SidepanelPrimitive.Root {...props} />
 )) as React.FC<SidepanelProps> & {

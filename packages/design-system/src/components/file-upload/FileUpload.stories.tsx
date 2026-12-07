@@ -111,7 +111,7 @@ export const Types: Story = exampleStory(TypesExample, typesSource);
 
 export const WithReactDropzone: Story = {
   render: function Render() {
-    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
     const ACCEPTED_TYPES = {
       'image/*': [],
@@ -152,7 +152,6 @@ export const WithReactDropzone: Story = {
       name: string;
       mimeType: string;
       size: string;
-      /** Object URL for pictures — the thumbnail shows it instead of the file kind. */
       previewUrl?: string;
       uploading?: boolean;
       timeLeft?: string;
@@ -227,10 +226,8 @@ export const WithReactDropzone: Story = {
       multiple: true,
       maxSize: MAX_FILE_SIZE,
       accept: ACCEPTED_TYPES,
-      // Activation belongs to FileUpload (`onBrowse={open}`); react-dropzone only tracks the drag.
       noClick: true,
       noKeyboard: true,
-      // `open()` goes through the hidden input, not the File System Access API — reliable in every browser and inside iframes.
       useFsAccessApi: false,
     });
 
