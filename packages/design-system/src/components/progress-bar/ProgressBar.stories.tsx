@@ -113,7 +113,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // The playground controls the root; the parts are fixed here.
   render: ({ type, status, value, max }) => (
     <div className="max-w-80">
       {type === 'circle' ? (

@@ -115,8 +115,6 @@ describe('Checkbox', () => {
       expect(checkbox).toHaveAttribute('aria-describedby', 'description');
     });
 
-    // A focus background has the same specificity as the checked fill, so whichever comes later
-    // in the CSS wins: on keyboard focus the fill turned white and hid the white check.
     it.each(['primary', 'danger'] as const)(
       'sets no background on focus that could cover the %s checked fill',
       (variant) => {
@@ -471,7 +469,6 @@ describe('CheckboxGroup', () => {
   });
 });
 
-// Snapshot Tests
 describe('Checkbox Snapshots', () => {
   it('matches snapshot for default checkbox', () => {
     const { container } = render(<Checkbox id="snapshot-1" />);

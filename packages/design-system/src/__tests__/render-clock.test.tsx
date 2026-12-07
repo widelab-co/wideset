@@ -8,11 +8,7 @@ import { DateRangePicker } from '../components/daterangepicker/DateRangePicker';
 import { TimePicker } from '../components/timepicker/Timepicker';
 import { ToastProvider } from '../components/toast/Toast.context';
 
-/*
-  A Next.js prerender with `cacheComponents` (the create-next-app default) fails on a component
-  that reads the clock while it renders. A server render runs no effects and no handlers, so any
-  read counted here would happen in that prerender too.
-*/
+// Keep: a Next.js prerender with cacheComponents fails on a component that reads the clock.
 const countClockReads = (element: React.ReactElement) => {
   const RealDate = Date;
   let reads = 0;

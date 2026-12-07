@@ -26,9 +26,7 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
     const motion = useDefaultMotion(defaultMotion);
     const isGhost = preset === 'ghost';
     const valueId = React.useId();
-    // Named from outside (`aria-label`, `aria-labelledby` or a `<label htmlFor>` on `id`), the
-    // button no longer announces its content, so the selected value becomes its description.
-    // Unnamed, the value already is the name; describing it again would read it twice.
+    // Keep: a button named from outside no longer reads its content, so the value describes it.
     const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || props.id);
     const describedBy =
       [ariaDescribedBy, isNamedExternally && value ? valueId : undefined]

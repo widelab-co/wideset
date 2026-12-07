@@ -29,8 +29,6 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     },
     ref,
   ) => {
-    // The other props and the ref go to the `<input>`, composed or not; the part marker
-    // belongs to the root, and a composing component (Search, ComboBox) passes its own.
     const { 'data-slot': dataSlot = 'text-input', ...props } = rest as typeof rest & {
       'data-slot'?: string;
     };
@@ -41,7 +39,6 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     const [internalValue, setInternalValue] = useState('');
     const currentValue = isControlled ? String(value ?? '') : internalValue;
 
-    /** The single write path — keeps the mirror in sync, then reports outward. */
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (!isControlled) setInternalValue(event.target.value);
       onChange?.(event);

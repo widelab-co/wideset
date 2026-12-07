@@ -33,8 +33,7 @@ const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | unde
   return props.today && startOfMonth(props.today);
 };
 
-// react-day-picker reads the clock whenever `today` is missing. Until the viewer's date is known
-// it gets a day two months before the view, which no grid shows.
+// Keep: react-day-picker reads the clock when `today` is missing; this day is in no visible grid
 const todayOutsideView = (month: Date) => subMonths(month, 2);
 
 const Calendar = ({
