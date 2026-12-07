@@ -73,13 +73,14 @@ describe.each(forms)('a part %s', (_, form) => {
     );
 
     const description = container.querySelector('[data-slot="switch-description"]');
+    expect(description).not.toBeNull();
     expect(container.querySelector('[role="switch"]')).toHaveAttribute(
       'aria-describedby',
       description?.id,
     );
   });
 
-  it('TextInput insets a suffix holding a text button as text', async () => {
+  it('TextInput renders a text button as a direct child of its suffix, where the inset rule finds it', async () => {
     const Button = form(TextInputButton);
     const container = await serverRender(
       <TextInput size="sm">
@@ -90,6 +91,8 @@ describe.each(forms)('a part %s', (_, form) => {
       </TextInput>,
     );
 
-    expect(container.querySelector('[data-slot="text-input-suffix"]')).toHaveClass('px-ws-7');
+    expect(
+      container.querySelector('[data-slot="text-input-suffix"] > [data-slot="text-input-button"]'),
+    ).not.toBeNull();
   });
 });

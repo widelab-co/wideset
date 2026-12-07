@@ -143,7 +143,7 @@ exports[`TextInput Snapshots > Variant: danger > Preset: border > matches snapsh
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -230,7 +230,7 @@ exports[`TextInput Snapshots > Variant: danger > Preset: border > matches snapsh
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pr-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -404,7 +404,7 @@ exports[`TextInput Snapshots > Variant: danger > Preset: ghost > matches snapsho
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -491,7 +491,7 @@ exports[`TextInput Snapshots > Variant: danger > Preset: ghost > matches snapsho
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pr-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -659,7 +659,7 @@ exports[`TextInput Snapshots > Variant: primary > Preset: border > matches snaps
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -743,7 +743,7 @@ exports[`TextInput Snapshots > Variant: primary > Preset: border > matches snaps
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pr-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -911,7 +911,7 @@ exports[`TextInput Snapshots > Variant: primary > Preset: ghost > matches snapsh
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -995,7 +995,7 @@ exports[`TextInput Snapshots > Variant: primary > Preset: ghost > matches snapsh
     value="some text"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pr-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1034,7 +1034,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with butto
   data-slot="text-input"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1078,7 +1078,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with icon 
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1117,7 +1117,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with inner
   data-slot="text-input"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pl-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1165,7 +1165,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with inner
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1197,7 +1197,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with prefi
   data-slot="text-input"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1223,7 +1223,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with prefi
   data-slot="text-input"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1231,7 +1231,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with prefi
     https://
   </div>
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pl-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1271,7 +1271,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with prefi
   data-slot="text-input"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -1287,7 +1287,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with prefi
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1313,7 +1313,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with suffi
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1339,7 +1339,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with suffi
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -1361,7 +1361,7 @@ exports[`TextInput Snapshots > With sub-components > matches snapshot with suffi
     </svg>
   </div>
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-l min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"

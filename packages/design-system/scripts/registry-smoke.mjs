@@ -522,8 +522,11 @@ const SERVER_PART_CHECKS = [
     },
   ],
   [
-    'TextInput insets a suffix holding a text button as text',
-    (html) => /\bpx-ws-7\b/.test(openingTag(html, 'data-slot="text-input-suffix"') ?? ''),
+    'TextInput renders a text button as a direct child of its suffix',
+    (html) =>
+      /<div[^>]*data-slot="text-input-suffix"[^>]*>\s*<button[^>]*data-slot="text-input-button"/.test(
+        html,
+      ),
   ],
 ];
 
