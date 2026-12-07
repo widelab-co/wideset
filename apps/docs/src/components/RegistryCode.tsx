@@ -146,7 +146,7 @@ const RegistryCode = ({
 
       <Sidebar className="sticky top-ws-21 hidden max-h-[calc(100dvh-2*var(--spacing-ws-21))] w-full self-start rounded-ws-container-md border border-ws-static-subtle bg-transparent lg:flex">
         {files.length > FILTER_FROM && (
-          <Sidebar.Header>
+          <Sidebar.Header className="py-ws-0">
             <TextInput
               size="sm"
               className="w-full"
@@ -166,16 +166,16 @@ const RegistryCode = ({
             </TextInput>
           </Sidebar.Header>
         )}
-        <Sidebar.Section scrollable>
+        <Sidebar.Content>
           <nav ref={listRef} aria-label="Files" className="flex flex-col gap-ws-7">
             {groups.map((group) => (
-              <div
+              <Sidebar.Group
                 key={group.label}
                 role="group"
                 aria-label={group.label}
-                className="flex flex-col"
+                className="gap-0"
               >
-                {entry && <Sidebar.SectionHeader>{group.label}</Sidebar.SectionHeader>}
+                {entry && <Sidebar.GroupTitle>{group.label}</Sidebar.GroupTitle>}
                 {group.files.map((item) => (
                   <Sidebar.Item
                     key={item.name}
@@ -193,13 +193,13 @@ const RegistryCode = ({
                     }}
                   />
                 ))}
-              </div>
+              </Sidebar.Group>
             ))}
             {groups.length === 0 && (
               <p className="px-ws-5 typography-body-sm text-ws-static-subtle">No file matches.</p>
             )}
           </nav>
-        </Sidebar.Section>
+        </Sidebar.Content>
       </Sidebar>
 
       <Code key={file.name} code={file.content} lang={langOf(file.name)} label={file.path} />

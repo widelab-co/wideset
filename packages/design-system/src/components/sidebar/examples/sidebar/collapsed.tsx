@@ -1,4 +1,9 @@
-/** Collapsed keeps only the icons; each item's label becomes its `aria-label` and the trigger flips to Expand. The same tree serves both modes, so the trigger and the items keep focus across a toggle; `Sidebar.Expanded` wraps what exists only when expanded, here the product name. */
+/**
+ * Collapsed keeps only the icons, and the trigger flips to Expand. Nothing is unmounted: an item's
+ * label fades out and the rail clips it, so the icons stay where they were and each link keeps its
+ * name. Content of your own does the same off the root's state, here the product name, which
+ * shrinks to nothing and fades with `group-data-[state=collapsed]/sidebar:opacity-0`.
+ */
 import { RiDashboardLine, RiFolder3Line, RiUser3Line } from '@remixicon/react';
 import { Sidebar } from '@wideset/react';
 
@@ -26,16 +31,14 @@ export default function SidebarCollapsedMode() {
         >
           <Sidebar defaultCollapsed={collapsed}>
             <Sidebar.Header>
-              <div className="gap-ws-7 py-ws-3 flex items-center">
-                <Sidebar.Expanded>
-                  <span className="typography-label-strong-sm text-ws-static-strong pl-ws-5">
-                    Northwind
-                  </span>
-                </Sidebar.Expanded>
-                <Sidebar.Trigger />
+              <div className="flex items-center">
+                <span className="typography-label-strong-sm text-ws-static-strong indent-ws-5 min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+                  Northwind
+                </span>
               </div>
+              <Sidebar.Trigger />
             </Sidebar.Header>
-            <Sidebar.Section>{nav}</Sidebar.Section>
+            <Sidebar.Content>{nav}</Sidebar.Content>
           </Sidebar>
         </div>
       ))}

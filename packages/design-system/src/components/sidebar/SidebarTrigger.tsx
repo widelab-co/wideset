@@ -23,7 +23,9 @@ const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
     },
     ref,
   ) => {
-    const { toggle, isCollapsed, motion, sidebarId } = useSidebarContext();
+    const { toggle, isCollapsed, motion, sidebarId, insideSidebar } = useSidebarContext();
+    // In the header the trigger ends the row, or centres on the rail. Out on the page (under a
+    // SidebarProvider) it is a plain button: its place is the page's to decide.
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       onClick?.(e);
@@ -44,7 +46,11 @@ const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
             onClick={handleClick}
             aria-expanded={!isCollapsed}
             aria-controls={sidebarId}
-            className={cn(isCollapsed ? 'size-ws-15 mx-auto rotate-180' : 'ml-auto', className)}
+            className={cn(
+              insideSidebar && (isCollapsed ? 'mx-auto' : 'ml-auto'),
+              isCollapsed && 'rotate-180',
+              className,
+            )}
           >
             {children}
           </Slot>
@@ -69,7 +75,7 @@ const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
         aria-label={ariaLabel}
         aria-expanded={!isCollapsed}
         aria-controls={sidebarId}
-        className={cn(isCollapsed ? 'size-ws-15 mx-auto' : 'ml-auto', className)}
+        className={cn(insideSidebar && (isCollapsed ? 'mx-auto' : 'ml-auto'), className)}
       >
         {children}
       </IconButton>

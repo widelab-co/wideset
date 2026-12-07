@@ -7,22 +7,20 @@ export default function SidebarDefault(props: SidebarProps) {
     <div className="rounded-ws-control-lg border-ws-static-base bg-ws-static-foreground flex h-[16rem] w-[22rem] max-w-full overflow-hidden border">
       <Sidebar {...props}>
         <Sidebar.Header>
-          <div className="gap-ws-7 py-ws-3 flex items-center">
-            <Sidebar.Expanded>
-              <span className="typography-label-strong-sm text-ws-static-strong pl-ws-5">
-                Northwind
-              </span>
-            </Sidebar.Expanded>
-            <Sidebar.Trigger />
+          <div className="flex items-center">
+            <span className="typography-label-strong-sm text-ws-static-strong indent-ws-5 min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+              Northwind
+            </span>
           </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section>
+        <Sidebar.Content>
           <nav className="gap-ws-2 flex flex-col">
             <Sidebar.Item href="#" icon={RiDashboardLine} label="Dashboard" active />
             <Sidebar.Item href="#" icon={RiFolder3Line} label="Projects" />
             <Sidebar.Item href="#" icon={RiUser3Line} label="Customers" />
           </nav>
-        </Sidebar.Section>
+        </Sidebar.Content>
       </Sidebar>
       <div className="p-ws-9 typography-label-strong-sm text-ws-static-strong min-w-0 flex-1">
         Dashboard

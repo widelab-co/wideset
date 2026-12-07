@@ -141,13 +141,15 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { SelectSeparator } from '@/components/ui/wideset/select/SelectSeparator';`
 - `import { SelectTrigger } from '@/components/ui/wideset/select/SelectTrigger';`
 - `import { Sidebar } from '@/components/ui/wideset/sidebar/Sidebar';`
-- `import { SidebarCollapsed } from '@/components/ui/wideset/sidebar/SidebarCollapsed';`
-- `import { SidebarExpanded } from '@/components/ui/wideset/sidebar/SidebarExpanded';`
+- `import { useSidebar } from '@/components/ui/wideset/sidebar/Sidebar.context';`
+- `import { SidebarContent } from '@/components/ui/wideset/sidebar/SidebarContent';`
 - `import { SidebarFooter } from '@/components/ui/wideset/sidebar/SidebarFooter';`
+- `import { SidebarGroup } from '@/components/ui/wideset/sidebar/SidebarGroup';`
+- `import { SidebarGroupAction } from '@/components/ui/wideset/sidebar/SidebarGroupAction';`
+- `import { SidebarGroupTitle } from '@/components/ui/wideset/sidebar/SidebarGroupTitle';`
 - `import { SidebarHeader } from '@/components/ui/wideset/sidebar/SidebarHeader';`
 - `import { SidebarItem } from '@/components/ui/wideset/sidebar/SidebarItem';`
-- `import { SidebarSection } from '@/components/ui/wideset/sidebar/SidebarSection';`
-- `import { SidebarSectionHeader } from '@/components/ui/wideset/sidebar/SidebarSectionHeader';`
+- `import { SidebarProvider } from '@/components/ui/wideset/sidebar/SidebarProvider';`
 - `import { SidebarTrigger } from '@/components/ui/wideset/sidebar/SidebarTrigger';`
 - `import { Sidepanel, SidepanelClose, SidepanelTrigger } from '@/components/ui/wideset/sidepanel/Sidepanel';`
 - `import { SidepanelActions } from '@/components/ui/wideset/sidepanel/SidepanelActions';`
@@ -270,7 +272,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { SearchProps } from '@/components/ui/wideset/search/Search.types';`
 - `import type { SegmentedControlIconProps, SegmentedControlItemProps, SegmentedControlProps, SegmentedControlWithSubComponents } from '@/components/ui/wideset/segmented-control/SegmentedControl.types';`
 - `import type { SelectContentProps, SelectGroupProps, SelectItemIndicatorProps, SelectItemTextProps, SelectLabelProps, SelectOptionProps, SelectOptionType, SelectProps, SelectRootProps, SelectScrollDownButtonProps, SelectScrollUpButtonProps, SelectSearchProps, SelectSeparatorProps, SelectTriggerProps, SelectValueProps } from '@/components/ui/wideset/select/Select.types';`
-- `import type { SidebarCollapsedProps, SidebarExpandedProps, SidebarFooterProps, SidebarHeaderProps, SidebarItemProps, SidebarProps, SidebarSectionHeaderProps, SidebarSectionProps, SidebarTriggerProps } from '@/components/ui/wideset/sidebar/Sidebar.types';`
+- `import type { SidebarContentProps, SidebarFooterProps, SidebarGroupActionProps, SidebarGroupProps, SidebarGroupTitleProps, SidebarHeaderProps, SidebarItemProps, SidebarProps, SidebarProviderProps, SidebarState, SidebarTriggerProps } from '@/components/ui/wideset/sidebar/Sidebar.types';`
 - `import type { SidepanelActionsProps, SidepanelCloseProps, SidepanelContentProps, SidepanelDescriptionProps, SidepanelFooterProps, SidepanelHeaderProps, SidepanelPanelProps, SidepanelProps, SidepanelTitleProps, SidepanelTriggerProps } from '@/components/ui/wideset/sidepanel/Sidepanel.types';`
 - `import type { SliderLabelProps, SliderProps } from '@/components/ui/wideset/slider/Slider.types';`
 - `import type { SpreadsheetAlign, SpreadsheetBodyProps, SpreadsheetCellProps, SpreadsheetColumnHeaderIconProps, SpreadsheetColumnHeaderProps, SpreadsheetColumnHeaderTriggerProps, SpreadsheetHeadProps, SpreadsheetProps, SpreadsheetRowHeaderProps, SpreadsheetRowProps, SpreadsheetSize } from '@/components/ui/wideset/spreadsheet/Spreadsheet.types';`

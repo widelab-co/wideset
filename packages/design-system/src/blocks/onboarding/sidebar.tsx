@@ -7,6 +7,14 @@ import { BrandMark } from './brand-mark';
 import { account, footerLinks, mainLinks, type NavLink, workspace } from './data';
 import { PHOTOS } from './people.assets';
 
+/** Content with no place in the collapsed rail: it stays mounted, fades out and leaves the tab order. */
+const RAIL_HIDDEN =
+  'transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0';
+
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
+
 /**
  * The sidebar of a workspace opened today, on the grey frame: the switcher, search, the app's
  * pages with nothing in them yet, and the account. Get started carries the setup's progress.
@@ -29,11 +37,11 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
 
   return (
     <Sidebar>
-      <Sidebar.Header>
+      <Sidebar.Header className="pb-ws-0">
         <div className="gap-ws-9 flex flex-col">
-          <div className="gap-ws-7 pt-ws-3 pb-ws-7 flex items-center">
+          <div className="gap-ws-7 pb-ws-7 flex items-center">
             <BrandMark className="size-ws-15" />
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
               <span className="typography-label-strong-sm text-ws-static-strong truncate">
                 {workspace.name}
               </span>
@@ -49,7 +57,7 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
                   preset="ghost"
                   size="xs"
                   aria-label="Switch workspace"
-                  className="mr-ws-3"
+                  className={`mr-ws-3 ${RAIL_HIDDEN}`}
                 />
               </DropdownMenu.Trigger>
               <DropdownMenu.Content align="end">
@@ -70,7 +78,7 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
               </DropdownMenu.Content>
             </DropdownMenu>
           </div>
-          <TextInput size="sm">
+          <TextInput size="sm" className={RAIL_HIDDEN}>
             <TextInput.Prefix inner>
               <TextInput.Icon icon={RiSearchLine} />
             </TextInput.Prefix>
@@ -79,13 +87,11 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
         </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
-          <nav aria-label="Workspace" className="flex flex-col">
-            {mainLinks.map(link)}
-          </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+      <Sidebar.Content>
+        <nav aria-label="Workspace" className="flex flex-col">
+          {mainLinks.map(link)}
+        </nav>
+      </Sidebar.Content>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">
@@ -97,14 +103,14 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
-                  className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default flex w-full items-center text-left"
+                  className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default group-data-[state=collapsed]/sidebar:px-ws-2 flex w-full items-center text-left transition-[padding] duration-(--ws-motion-duration-slow)"
                 >
                   {photo ? (
                     <Avatar src={photo} alt="" initials={account.initials} status="online" />
                   ) : (
                     <Avatar initials={account.initials} color={account.color} status="online" />
                   )}
-                  <span className="flex min-w-0 flex-1 flex-col">
+                  <span className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
                     <span className="typography-label-strong-sm text-ws-static-base truncate">
                       {account.name}
                     </span>
@@ -114,7 +120,7 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
                   </span>
                   <RiArrowDownSLine
                     aria-hidden="true"
-                    className="size-ws-9 text-ws-static-strong"
+                    className={`size-ws-9 text-ws-static-strong ${RAIL_FADED}`}
                   />
                 </button>
               </DropdownMenu.Trigger>

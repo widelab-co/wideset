@@ -5,62 +5,101 @@ import type * as React from 'react';
 import type { MotionProps } from '../../motion/Motion.types';
 import type { sidebarVariants } from './Sidebar.variants';
 
-/** Props for the root Sidebar container. Supports both controlled and uncontrolled collapsed state. */
-export type SidebarProps = React.HTMLAttributes<HTMLDivElement> & {
+/** The collapsed state, controlled or uncontrolled. Shared by `Sidebar` and `SidebarProvider`. */
+type SidebarStateProps = {
   /** Whether the sidebar starts collapsed in uncontrolled mode. Has no effect when `collapsed` is provided. */
   defaultCollapsed?: boolean;
   /** Controls the collapsed state. When provided, the sidebar is in controlled mode. */
   collapsed?: boolean;
   /** Fired when the collapsed state changes. Receives the new `collapsed` value. */
   onCollapsedChange?: (collapsed: boolean) => void;
-  /**
-   * What the sidebar sits on. Inside an `AppShell` it follows the app's direction, so leave it
-   * off there; set it to override the direction, or for a sidebar outside an `AppShell`.
-   * `page`: the page's white with a subtle line on its right edge (Flat).
-   * `tinted`: a grey tint over the app's white, no line (Frame).
-   * `frame`: no fill and no line, so it shows the grey app frame behind it, its nav centred in
-   * the column beside an inset page (Inset, Canvas).
-   * @default the AppShell direction's surface, `page` outside an AppShell
-   */
-  surface?: NonNullable<VariantProps<typeof sidebarVariants>['surface']>;
-} & MotionProps;
+};
 
-/** Props for the Sidebar header — the title/branding row. Never scrolls; hidden when empty. */
+/**
+ * Props for `SidebarProvider`: the collapsed state held above the sidebar, so a `Sidebar.Trigger`
+ * or `useSidebar()` works anywhere under it.
+ */
+export type SidebarProviderProps = SidebarStateProps &
+  MotionProps & {
+    /** The sidebar and everything that reads its state: the page, its top bar. */
+    children?: React.ReactNode;
+  };
+
+/** What `useSidebar()` returns. */
+export type SidebarState = {
+  /** Whether the sidebar is collapsed to its rail. */
+  collapsed: boolean;
+  /** Sets the collapsed state. In controlled mode it only calls `onCollapsedChange`. */
+  setCollapsed: (collapsed: boolean) => void;
+  /** Flips the collapsed state. */
+  toggle: () => void;
+};
+
+/**
+ * Props for the root Sidebar container. Supports both controlled and uncontrolled collapsed
+ * state. Under a `SidebarProvider` the state props go on the provider; here they are ignored.
+ */
+export type SidebarProps = React.HTMLAttributes<HTMLDivElement> &
+  SidebarStateProps & {
+    /**
+     * What the sidebar sits on. Inside an `AppShell` it follows the app's direction, so leave it
+     * off there; set it to override the direction, or for a sidebar outside an `AppShell`.
+     * `page`: the page's white with a subtle line on its right edge (Flat).
+     * `tinted`: a grey tint over the app's white, no line (Frame).
+     * `frame`: no fill and no line, so it shows the grey app frame behind it, its nav centred in
+     * the column beside an inset page (Inset, Canvas).
+     * @default the AppShell direction's surface, `page` outside an AppShell
+     */
+    surface?: NonNullable<VariantProps<typeof sidebarVariants>['surface']>;
+  } & MotionProps;
+
+/**
+ * Props for the Sidebar header — the title/branding row: its content, then a `Sidebar.Trigger`
+ * as its last child. Never scrolls; hidden when empty. It lays the two out in a row and carries
+ * its own vertical padding, so its height is the same collapsed and expanded.
+ */
 export type SidebarHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 
 /** Props for the sidebar's bottom area (invite, account). Pinned to the bottom, never scrolls. */
 export type SidebarFooterProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** Props for a Sidebar section. Its content stays mounted in both modes; the parts inside adapt. */
-export type SidebarSectionProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Makes the section fill the remaining height and scroll its overflow inside a `ScrollArea`. */
-  scrollable?: boolean;
-};
+/**
+ * Props for the sidebar's content: everything between the header and the footer. It takes the
+ * height they leave and scrolls its overflow in a `ScrollArea`.
+ */
+export type SidebarContentProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** Props for the title of a group of items. Collapsed, it keeps its height and its text stays available to screen readers. */
-export type SidebarSectionHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+/**
+ * Props for a Sidebar group: a run of items. Its content stays mounted in both modes. With a
+ * `Sidebar.GroupTitle` inside, it is a `role="group"` named by that title.
+ */
+export type SidebarGroupProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** Props for content that exists only when the sidebar is expanded, e.g. the product name. */
-export type SidebarExpandedProps = {
-  /** Content rendered inside the component. */
-  children?: React.ReactNode;
-};
+/**
+ * Props for a group's title ("Products"), the first child of a `Sidebar.Group`. Collapsed, it
+ * keeps its height, the rail cuts it short ("P…") and hovering it shows the whole title in a
+ * tooltip on the right.
+ */
+export type SidebarGroupTitleProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** Props for content that exists only when the sidebar is collapsed. */
-export type SidebarCollapsedProps = {
-  /** Content rendered inside the component. */
-  children?: React.ReactNode;
-};
+/**
+ * Props for a group's one action, an `IconButton size="xs"` ("+"), written right after the
+ * `Sidebar.GroupTitle` whose row it ends. Hidden when the sidebar is collapsed.
+ */
+export type SidebarGroupActionProps = React.HTMLAttributes<HTMLDivElement>;
 
 /** Shared options for a navigation item. */
 type SidebarItemBaseProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & {
-  /** Leading icon. Rendered on its own when the sidebar is collapsed. */
+  /** Leading icon. The only part of the row the collapsed sidebar shows. */
   icon?: RemixiconComponentType;
-  /** Row label. Hidden when the sidebar is collapsed, where it falls back to `aria-label`. */
+  /**
+   * Row label. Collapsed, it stays in the row and fades out, so the link keeps its name and the
+   * icon never moves.
+   */
   label?: React.ReactNode;
   /**
    * Trailing content on the row's right edge: a count (`3`) or a `StatusBadge`. Not interactive,
-   * since the row is a link. Hidden when the sidebar is collapsed.
+   * since the row is a link. Fades out when the sidebar is collapsed.
    */
   suffix?: React.ReactNode;
   /**
@@ -109,8 +148,20 @@ export type SidebarTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement> 
 
 export type SidebarContextValue = {
   isCollapsed: boolean;
+  setCollapsed: (collapsed: boolean) => void;
   toggle: () => void;
   motion: boolean;
   /** The root element's `id`, referenced by the trigger's `aria-controls`. */
   sidebarId: string;
+  /** Called by the sidebar with its own `id`, so a trigger outside it points at that element. */
+  registerSidebarId: (id: string | undefined) => void;
+  /** True for the parts inside the sidebar's element, false for a trigger out on the page. */
+  insideSidebar: boolean;
+};
+
+export type SidebarGroupContextValue = {
+  /** The `id` of the title's text, referenced by the group's `aria-labelledby`. */
+  titleId: string;
+  /** Called by the title when it mounts and unmounts, so only a titled group is a `role="group"`. */
+  setTitled: (titled: boolean) => void;
 };

@@ -5,6 +5,10 @@ import { useState } from 'react';
 import { BrandMark } from './brand-mark';
 import { navigation, type ShortcutColor, shortcuts } from './data';
 
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
+
 const TILE: Record<ShortcutColor, string> = {
   purple: 'bg-ws-non-semantic-purple-strong text-ws-non-semantic-purple-on-strong',
   indigo: 'bg-ws-non-semantic-indigo-strong text-ws-non-semantic-indigo-on-strong',
@@ -57,8 +61,8 @@ export function ProcessSidebar() {
           />
         ))}
       </div>
-      <div role="group" aria-labelledby="sidebar-shortcuts" className="gap-ws-2 flex flex-col">
-        <Sidebar.SectionHeader id="sidebar-shortcuts">Shortcuts</Sidebar.SectionHeader>
+      <Sidebar.Group>
+        <Sidebar.GroupTitle>Shortcuts</Sidebar.GroupTitle>
         {shortcuts.map((shortcut) => (
           <Sidebar.Item
             key={shortcut.id}
@@ -69,30 +73,28 @@ export function ProcessSidebar() {
             onClick={() => setActive(shortcut.id)}
           />
         ))}
-      </div>
+      </Sidebar.Group>
     </nav>
   );
 
   return (
     <Sidebar>
       <Sidebar.Header>
-        <Sidebar.Expanded>
-          <div className="gap-ws-7 py-ws-3 pl-ws-5 flex items-center">
-            <BrandMark />
-            <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
-              Wideset
-            </span>
-            <Sidebar.Trigger />
+        <div className="flex items-center">
+          {/* The mark and the name give their width to the trigger as the rail narrows. */}
+          <div className={`min-w-0 flex-1 overflow-hidden ${RAIL_FADED}`}>
+            <div className="gap-ws-7 pl-ws-5 pr-ws-7 flex items-center">
+              <BrandMark />
+              <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
+                Wideset
+              </span>
+            </div>
           </div>
-        </Sidebar.Expanded>
-        <Sidebar.Collapsed>
-          <div className="py-ws-3 flex items-center">
-            <Sidebar.Trigger />
-          </div>
-        </Sidebar.Collapsed>
+        </div>
+        <Sidebar.Trigger />
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>{links}</Sidebar.Section>
+      <Sidebar.Content>{links}</Sidebar.Content>
     </Sidebar>
   );
 }

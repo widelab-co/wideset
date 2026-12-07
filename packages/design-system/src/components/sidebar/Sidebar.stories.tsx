@@ -20,21 +20,24 @@ import CollapsedExample from './examples/sidebar/collapsed';
 import collapsedSource from './examples/sidebar/collapsed?raw';
 import GroupsExample from './examples/sidebar/groups';
 import groupsSource from './examples/sidebar/groups?raw';
+import ProviderExample from './examples/sidebar/provider';
+import providerSource from './examples/sidebar/provider?raw';
 import StatesExample from './examples/sidebar/states';
 import statesSource from './examples/sidebar/states?raw';
 import SuffixesExample from './examples/sidebar/suffixes';
 import suffixesSource from './examples/sidebar/suffixes?raw';
 import { Sidebar } from './Sidebar';
+import { SidebarContent } from './SidebarContent';
+import { SidebarGroup } from './SidebarGroup';
+import { SidebarGroupAction } from './SidebarGroupAction';
+import { SidebarGroupTitle } from './SidebarGroupTitle';
 import { SidebarItem } from './SidebarItem';
-import { SidebarSection } from './SidebarSection';
-import { SidebarSectionHeader } from './SidebarSectionHeader';
 import { SidebarTrigger } from './SidebarTrigger';
 
 type NavEntry = {
   icon?: RemixiconComponentType;
   label?: string;
   active?: boolean;
-  group?: string;
 };
 
 const mainNav: NavEntry[] = [
@@ -49,19 +52,31 @@ const fullNav: NavEntry[] = [
   { icon: RiArrowLeftRightLine, label: 'Transactions' },
   { icon: RiUser3Line, label: 'Customers' },
   { icon: RiBox3Line, label: 'Products' },
-  { group: 'Products' },
+];
+
+const productsNav: NavEntry[] = [
   { icon: RiSecurePaymentLine, label: 'Payments' },
   { icon: RiFileCopyLine, label: 'Billing' },
   { icon: RiBarChartLine, label: 'Reporting' },
 ];
+
+/** Content with no place in the rail: it stays mounted, fades out and leaves the tab order. */
+const railHidden =
+  'transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0';
+
+/** Text beside something the rail keeps: it fades while the rail clips it. */
+const railFaded =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
 
 const meta = {
   title: 'Components/Sidebar',
   tags: ['autodocs'],
   component: Sidebar,
   subcomponents: {
-    'Sidebar.Section': SidebarSection,
-    'Sidebar.SectionHeader': SidebarSectionHeader,
+    'Sidebar.Content': SidebarContent,
+    'Sidebar.Group': SidebarGroup,
+    'Sidebar.GroupTitle': SidebarGroupTitle,
+    'Sidebar.GroupAction': SidebarGroupAction,
     'Sidebar.Item': SidebarItem,
     'Sidebar.Trigger': SidebarTrigger,
   },
@@ -74,17 +89,19 @@ Use Tabs to switch sections within a page and Breadcrumbs to show hierarchy.
 
 **Composition:**
 \`\`\`
-<Sidebar>                          — root container; controls collapsed state
+<SidebarProvider>                  — optional; holds the state so a trigger or useSidebar() works on the page too
+<Sidebar>                          — root container; holds the collapsed state when there is no provider
   <Sidebar.Header>                 — sidebar title/branding row; never scrolls
-    <Sidebar.Expanded>             — what exists only when expanded: logo + name
     <Sidebar.Trigger />            — default icon button that toggles collapse
   </Sidebar.Header>
-  <Sidebar.Section>                — layout wrapper for a section (root owns the 12px gap)
-  <Sidebar.Section scrollable>     — fills remaining height, scrolls overflow in a ScrollArea
-    <Sidebar.SectionHeader>        — title of a group of items; cut short ("P…") when collapsed
-    <Sidebar.Item href="/" icon={Icon} label="Label" active />
-  </Sidebar.Section>
-  <Sidebar.Collapsed>              — what exists only when collapsed
+  <Sidebar.Content>                — everything between header and footer; the one scroll area
+    <Sidebar.Group>                — a run of items
+      <Sidebar.GroupTitle>         — names the group; cut short ("P…") when collapsed
+      <Sidebar.GroupAction>        — the group's one action, on the title's row
+      <Sidebar.Item href="/" icon={Icon} label="Label" active />
+    </Sidebar.Group>
+  </Sidebar.Content>
+  <Sidebar.Footer>                 — pinned to the bottom; never scrolls
   <Sidebar.Trigger asChild>        — merge toggle behaviour onto a custom element
     <button>Custom</button>
   </Sidebar.Trigger>
@@ -127,7 +144,8 @@ Use Tabs to switch sections within a page and Breadcrumbs to show hierarchy.
       },
     },
     children: {
-      description: 'Sidebar content, composed from its header, sections, items, and trigger.',
+      description:
+        'Sidebar content, composed from its header, content, groups, items, footer and trigger.',
       control: false,
       table: { category: 'Content', type: { summary: 'React.ReactNode' } },
     },
@@ -169,25 +187,25 @@ export const Default: Story = {
     <div className="bg-ws-static-background border-ws-dynamic-secondary-default flex h-screen w-full border">
       <Sidebar {...args}>
         <Sidebar.Header>
-          <div className="gap-ws-7 py-ws-3 flex items-center">
-            <Sidebar.Expanded>
-              <div className="gap-ws-7 pl-ws-5 flex min-w-0 flex-1 items-center">
+          <div className="flex items-center">
+            <div className={`min-w-0 flex-1 overflow-hidden ${railFaded}`}>
+              <div className="gap-ws-7 pl-ws-5 flex items-center">
                 <Logo />
                 <span className="typography-label-strong-sm text-ws-dynamic-secondary-default">
                   Wideset
                 </span>
               </div>
-            </Sidebar.Expanded>
-            <Sidebar.Trigger />
+            </div>
           </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section>
+        <Sidebar.Content>
           <nav className="gap-ws-2 flex flex-col">
             {mainNav.map(({ icon, label, active }) => (
               <Sidebar.Item key={label} href="#" icon={icon} label={label} active={active} />
             ))}
           </nav>
-        </Sidebar.Section>
+        </Sidebar.Content>
       </Sidebar>
     </div>
   ),
@@ -204,12 +222,14 @@ export const States: Story = exampleStory(StatesExample, statesSource);
 
 export const Suffixes: Story = exampleStory(SuffixesExample, suffixesSource);
 
+export const Provider: Story = exampleStory(ProviderExample, providerSource);
+
 export const Composition: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          'Full application sidebar with a branded header, account switcher, primary navigation, secondary navigation, onboarding progress, and user profile section. The navigation is one tree for both modes; `Sidebar.Expanded` and `Sidebar.Collapsed` wrap only what differs between them.',
+          'Full application sidebar with a branded header, account switcher, primary navigation, secondary navigation, onboarding progress, and user profile section. Everything is one tree for both modes: nothing unmounts when the sidebar collapses. What the rail has no room for (the workspace card, the onboarding card) fades out off the state of the root with `group-data-[state=collapsed]/sidebar:invisible`.',
       },
     },
   },
@@ -217,26 +237,28 @@ export const Composition: Story = {
     <div className="bg-ws-static-background border-ws-dynamic-secondary-default flex h-screen w-full border">
       <Sidebar {...args}>
         <Sidebar.Header>
-          <div className="gap-ws-7 py-ws-3 flex items-center">
-            <Sidebar.Expanded>
-              <div className="gap-ws-7 pl-ws-5 flex min-w-0 flex-1 items-center">
+          <div className="flex items-center">
+            <div className={`min-w-0 flex-1 overflow-hidden ${railFaded}`}>
+              <div className="gap-ws-7 pl-ws-5 flex items-center">
                 <Logo />
                 <span className="typography-label-strong-sm text-ws-dynamic-secondary-default">
                   Wideset
                 </span>
               </div>
-            </Sidebar.Expanded>
-            <Sidebar.Trigger />
+            </div>
           </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section>
-          <Sidebar.Expanded>
-            <div className="rounded-ws-control-lg border-ws-dynamic-secondary-default bg-ws-static-highlight-base shadow-ws-forms-base px-ws-7 py-ws-5 flex items-center border">
-              <div className="flex flex-1 flex-col">
-                <span className="typography-label-strong-sm text-ws-dynamic-secondary-default">
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <div
+              className={`rounded-ws-control-lg border-ws-dynamic-secondary-default bg-ws-static-highlight-base shadow-ws-forms-base px-ws-7 py-ws-5 flex items-center border ${railHidden}`}
+            >
+              <div className="flex min-w-0 flex-1 flex-col">
+                <span className="typography-label-strong-sm text-ws-dynamic-secondary-default truncate">
                   Widelab
                 </span>
-                <span className="typography-label-sm text-ws-static-subtle">31 seats</span>
+                <span className="typography-label-sm text-ws-static-subtle truncate">31 seats</span>
               </div>
               <IconButton
                 icon={RiArrowDownSLine}
@@ -247,73 +269,56 @@ export const Composition: Story = {
                 aria-label="Switch workspace"
               />
             </div>
-          </Sidebar.Expanded>
-          <Sidebar.Collapsed>
-            <div className="flex justify-center">
-              <IconButton
-                icon={RiArrowDownSLine}
-                variant="secondary"
-                preset="ghost"
-                size="sm"
-                iconClassName="text-ws-static-strong size-ws-9"
-                className="border-ws-dynamic-secondary-default bg-ws-static-highlight-base shadow-ws-forms-base size-ws-15 border"
-                aria-label="Switch workspace"
-              />
-            </div>
-          </Sidebar.Collapsed>
-        </Sidebar.Section>
-        <Sidebar.Section scrollable>
+          </Sidebar.Group>
           <nav className="gap-ws-2 flex flex-col">
-            {fullNav.map(({ icon, label, active, group }) =>
-              group ? (
-                <Sidebar.SectionHeader key={`group-${group}`}>{group}</Sidebar.SectionHeader>
-              ) : (
-                <Sidebar.Item key={label} href="#" icon={icon} label={label} active={active} />
-              ),
-            )}
+            {fullNav.map(({ icon, label, active }) => (
+              <Sidebar.Item key={label} href="#" icon={icon} label={label} active={active} />
+            ))}
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+              {productsNav.map(({ icon, label }) => (
+                <Sidebar.Item key={label} href="#" icon={icon} label={label} />
+              ))}
+            </Sidebar.Group>
           </nav>
-        </Sidebar.Section>
-        <Sidebar.Section>
-          <Sidebar.Expanded>
-            <div className="rounded-ws-container-md border-ws-static-base bg-ws-static-container p-ws-9 flex items-center border">
-              <div className="gap-ws-5 flex flex-1 flex-col">
-                <div className="text-ws-dynamic-secondary-default typography-label-strong-sm flex items-center justify-between">
-                  <span>Onboarding</span>
-                  <span>3/5</span>
-                </div>
-                <ProgressBar value={60} />
-                <span className="typography-label-sm text-ws-static-subtle">
-                  Fulfill personal information
-                </span>
+          <Sidebar.Group>
+            <div
+              className={`rounded-ws-container-md border-ws-static-base bg-ws-static-container p-ws-9 gap-ws-5 flex flex-col border ${railHidden}`}
+            >
+              <div className="text-ws-dynamic-secondary-default typography-label-strong-sm flex items-center justify-between">
+                <span>Onboarding</span>
+                <span>3/5</span>
               </div>
+              <ProgressBar value={60} />
+              <span className="typography-label-sm text-ws-static-subtle truncate">
+                Fulfill personal information
+              </span>
             </div>
-          </Sidebar.Expanded>
-        </Sidebar.Section>
-        <Sidebar.Section>
-          <Sidebar.Expanded>
-            <div className="rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex items-center">
-              <Avatar initials="AS" status="online" />
-              <div className="flex flex-1 flex-col">
-                <span className="typography-label-strong-sm text-ws-static-base">Adam Smith</span>
-                <span className="typography-label-sm text-ws-static-subtle">hello@wideset.co</span>
-              </div>
-              <IconButton
-                icon={RiArrowDownSLine}
-                variant="secondary"
-                preset="ghost"
-                size="sm"
-                className="outline-current"
-                iconClassName="text-ws-static-strong size-ws-9"
-                aria-label="Open profile menu"
-              />
+          </Sidebar.Group>
+        </Sidebar.Content>
+        <Sidebar.Footer>
+          {/* The avatar comes first, so the rail keeps it; the padding closes in to centre it. */}
+          <div className="rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 group-data-[state=collapsed]/sidebar:px-ws-2 flex items-center transition-[padding] duration-(--ws-motion-duration-slow)">
+            <Avatar initials="AS" status="online" />
+            <div className={`flex min-w-0 flex-1 flex-col ${railFaded}`}>
+              <span className="typography-label-strong-sm text-ws-static-base truncate">
+                Adam Smith
+              </span>
+              <span className="typography-label-sm text-ws-static-subtle truncate">
+                hello@wideset.co
+              </span>
             </div>
-          </Sidebar.Expanded>
-          <Sidebar.Collapsed>
-            <div className="py-ws-3">
-              <Avatar initials="AS" status="online" />
-            </div>
-          </Sidebar.Collapsed>
-        </Sidebar.Section>
+            <IconButton
+              icon={RiArrowDownSLine}
+              variant="secondary"
+              preset="ghost"
+              size="sm"
+              className={`outline-current ${railHidden}`}
+              iconClassName="text-ws-static-strong size-ws-9"
+              aria-label="Open profile menu"
+            />
+          </div>
+        </Sidebar.Footer>
       </Sidebar>
     </div>
   ),

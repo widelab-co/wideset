@@ -22,6 +22,14 @@ import {
 } from './data';
 import { PersonAvatar } from './person-avatar';
 
+/** Content with no place in the collapsed rail: it stays mounted, fades out and leaves the tab order. */
+const RAIL_HIDDEN =
+  'transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0';
+
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
+
 /**
  * The workspace sidebar: switcher, the app's pages, settings (Integrations is one of them) and the
  * signed-in account. Its surface comes from the screen's `AppShell direction`. Its toggle sits in the page bar, so the screen holds `collapsed` and passes it
@@ -48,66 +56,58 @@ export function IntegrationsSidebar(
     <nav aria-label="Workspace" className="gap-ws-9 flex flex-col">
       <div className="flex flex-col">{MAIN_LINKS.map(link)}</div>
       <Divider weight="thin" />
-      <div role="group" aria-labelledby="sidebar-settings" className="gap-ws-2 flex flex-col">
-        <Sidebar.SectionHeader id="sidebar-settings">Settings</Sidebar.SectionHeader>
+      <Sidebar.Group>
+        <Sidebar.GroupTitle>Settings</Sidebar.GroupTitle>
         {SETTINGS_LINKS.map(link)}
-      </div>
+      </Sidebar.Group>
     </nav>
   );
 
   return (
     <Sidebar {...props}>
       <Sidebar.Header>
-        <Sidebar.Expanded>
-          <div className="gap-ws-7 py-ws-3 flex items-center">
-            <BrandMark className="size-ws-15" />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="typography-label-strong-sm text-ws-static-strong truncate">
-                {WORKSPACE.name}
-              </span>
-              <span className="typography-caption-md text-ws-static-subtle truncate">
-                {PRODUCT.name}
-              </span>
-            </div>
-            <DropdownMenu>
-              <DropdownMenu.Trigger asChild>
-                <IconButton
-                  icon={RiArrowDownSLine}
-                  variant="secondary"
-                  preset="ghost"
-                  size="xs"
-                  aria-label="Switch workspace"
-                  className="mr-ws-3"
-                />
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Content align="end">
-                <DropdownMenu.Item data-state="checked">
-                  <ListItem.Content>
-                    <ListItem.Label>{WORKSPACE.name}</ListItem.Label>
-                  </ListItem.Content>
-                </DropdownMenu.Item>
-                <DropdownMenu.Separator />
-                <DropdownMenu.Item>
-                  <ListItem.Prefix>
-                    <RiAddLine className="size-ws-9" />
-                  </ListItem.Prefix>
-                  <ListItem.Content>
-                    <ListItem.Label>New workspace</ListItem.Label>
-                  </ListItem.Content>
-                </DropdownMenu.Item>
-              </DropdownMenu.Content>
-            </DropdownMenu>
+        <div className="gap-ws-7 flex items-center">
+          <BrandMark className="size-ws-15" />
+          <div className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
+            <span className="typography-label-strong-sm text-ws-static-strong truncate">
+              {WORKSPACE.name}
+            </span>
+            <span className="typography-caption-md text-ws-static-subtle truncate">
+              {PRODUCT.name}
+            </span>
           </div>
-        </Sidebar.Expanded>
-        <Sidebar.Collapsed>
-          <div className="py-ws-3 flex justify-center">
-            <BrandMark className="size-ws-15" />
-          </div>
-        </Sidebar.Collapsed>
+          <DropdownMenu>
+            <DropdownMenu.Trigger asChild>
+              <IconButton
+                icon={RiArrowDownSLine}
+                variant="secondary"
+                preset="ghost"
+                size="xs"
+                aria-label="Switch workspace"
+                className={`mr-ws-3 ${RAIL_HIDDEN}`}
+              />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content align="end">
+              <DropdownMenu.Item data-state="checked">
+                <ListItem.Content>
+                  <ListItem.Label>{WORKSPACE.name}</ListItem.Label>
+                </ListItem.Content>
+              </DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item>
+                <ListItem.Prefix>
+                  <RiAddLine className="size-ws-9" />
+                </ListItem.Prefix>
+                <ListItem.Content>
+                  <ListItem.Label>New workspace</ListItem.Label>
+                </ListItem.Content>
+              </DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </div>
       </Sidebar.Header>
 
-      {/* A section draws only the slot for the state it is in, so the pages go in both. */}
-      <Sidebar.Section scrollable>{nav}</Sidebar.Section>
+      <Sidebar.Content>{nav}</Sidebar.Content>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">
@@ -115,60 +115,47 @@ export function IntegrationsSidebar(
           {/* The line keeps the nav's inset in every direction: on Inset's grey ground, run edge to
               edge, it would stop short of the page and read as broken. */}
           <div className="border-ws-static-base pt-ws-5 border-t">
-            <Sidebar.Expanded>
-              <DropdownMenu>
-                <DropdownMenu.Trigger asChild>
-                  <button
-                    type="button"
-                    className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default flex w-full items-center text-left"
-                  >
-                    <PersonAvatar name={ACCOUNT.name} initials={ACCOUNT.initials} color="orange" />
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="typography-label-strong-sm text-ws-static-base truncate">
-                        {ACCOUNT.name}
-                      </span>
-                      <span className="typography-caption-md text-ws-static-subtle truncate">
-                        {ACCOUNT.email}
-                      </span>
+            <DropdownMenu>
+              <DropdownMenu.Trigger asChild>
+                <button
+                  type="button"
+                  className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default group-data-[state=collapsed]/sidebar:px-ws-2 flex w-full items-center text-left transition-[padding] duration-(--ws-motion-duration-slow)"
+                >
+                  <PersonAvatar name={ACCOUNT.name} initials={ACCOUNT.initials} color="orange" />
+                  <span className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
+                    <span className="typography-label-strong-sm text-ws-static-base truncate">
+                      {ACCOUNT.name}
                     </span>
-                    <RiArrowDownSLine
-                      aria-hidden="true"
-                      className="size-ws-9 text-ws-static-strong"
-                    />
-                  </button>
-                </DropdownMenu.Trigger>
-                <DropdownMenu.Content side="top" align="start" className="w-[14rem]">
-                  <DropdownMenu.Item>
-                    <ListItem.Prefix>
-                      <RiSettingsLine className="size-ws-9" />
-                    </ListItem.Prefix>
-                    <ListItem.Content>
-                      <ListItem.Label>Account settings</ListItem.Label>
-                    </ListItem.Content>
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Separator />
-                  <DropdownMenu.Item variant="danger">
-                    <ListItem.Prefix>
-                      <RiLogoutBoxRLine className="size-ws-9" />
-                    </ListItem.Prefix>
-                    <ListItem.Content>
-                      <ListItem.Label>Log out</ListItem.Label>
-                    </ListItem.Content>
-                  </DropdownMenu.Item>
-                </DropdownMenu.Content>
-              </DropdownMenu>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div className="flex justify-center">
-                <PersonAvatar
-                  name={ACCOUNT.name}
-                  initials={ACCOUNT.initials}
-                  color="orange"
-                  alt={ACCOUNT.name}
-                  title={ACCOUNT.name}
-                />
-              </div>
-            </Sidebar.Collapsed>
+                    <span className="typography-caption-md text-ws-static-subtle truncate">
+                      {ACCOUNT.email}
+                    </span>
+                  </span>
+                  <RiArrowDownSLine
+                    aria-hidden="true"
+                    className={`size-ws-9 text-ws-static-strong ${RAIL_FADED}`}
+                  />
+                </button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Content side="top" align="start" className="w-[14rem]">
+                <DropdownMenu.Item>
+                  <ListItem.Prefix>
+                    <RiSettingsLine className="size-ws-9" />
+                  </ListItem.Prefix>
+                  <ListItem.Content>
+                    <ListItem.Label>Account settings</ListItem.Label>
+                  </ListItem.Content>
+                </DropdownMenu.Item>
+                <DropdownMenu.Separator />
+                <DropdownMenu.Item variant="danger">
+                  <ListItem.Prefix>
+                    <RiLogoutBoxRLine className="size-ws-9" />
+                  </ListItem.Prefix>
+                  <ListItem.Content>
+                    <ListItem.Label>Log out</ListItem.Label>
+                  </ListItem.Content>
+                </DropdownMenu.Item>
+              </DropdownMenu.Content>
+            </DropdownMenu>
           </div>
         </div>
       </Sidebar.Footer>

@@ -87,7 +87,8 @@ export function Actions() {
 - **`FormField` connects one control.** It links its single child through `aria-describedby`. For
   a group, use `WrapperComponent="fieldset"`. `errorText` replaces `helperText`, and you still set
   `variant="danger"` on the control.
-- **`Sidebar.Section` needs mode wrappers.** See [app-shell](../patterns/app-shell.md).
+- **`Sidebar` never unmounts for the collapsed mode.** Its parts adapt; your own content hides
+  off the root's state. See [app-shell](../patterns/app-shell.md).
 - **`Toast` is imperative in apps.** Call `showToast` from `useToast()` under one
   `ToastProvider`; render `Toast` directly only in documentation.
 - **Icons are component props**, always `icon` ([iconography](iconography.md)); `Avatar` alone

@@ -1,34 +1,27 @@
 import { cva } from 'class-variance-authority';
+import { cn } from 'src/lib/utils';
 
-import { sidebarCollapseMotion } from '../../motion/recipes';
+import { sidebarCollapseMotion, sidebarItemFadeMotion } from '../../motion/recipes';
 
 export const sidebarVariants = cva(
-  'gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden',
+  'group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden',
   {
     variants: {
-      // What the sidebar sits on, from the enclosing AppShell's direction. Figma Sidebar:
-      // Static/Fill/Foreground with a 1px Static/Stroke/Subtle line on its right edge (page,
-      // Flat). Figma's Communication tints it with Static/Fill/Alpha/Subtle and drops the line
-      // (tinted, Frame). Figma's Calendar drops both and shows the grey app frame around an
-      // inset page (frame, Inset and Canvas).
       surface: {
         page: 'bg-ws-static-foreground border-ws-static-subtle border-r',
         tinted: 'bg-ws-static-alpha-subtle',
         frame: 'bg-transparent',
       },
       collapsed: {
-        true: 'pr-ws-5 w-[3.25rem] items-center',
-        // The right padding holds a scrollable section's bar (8px + 2px gap), so every part, the
-        // scrolling one included, ends on the same right edge.
+        true: 'pr-ws-5 w-[3.25rem]',
+        // pr-ws-6 holds a scrollable group's bar, so every part ends on the same right edge.
         false: 'pr-ws-6 w-[16.25rem]',
       },
     },
     compoundVariants: [
-      // Beside an inset page (`ml-ws-5`) the nav sits centred in its column: the left padding
-      // equals the right padding plus the page's margin, 18px a side expanded and 16px collapsed,
-      // so items and their highlight never hug the window edge.
+      // Beside an inset page the nav is centred: left padding = right padding + the page's margin.
       { surface: 'frame', collapsed: false, class: 'pl-ws-10' },
-      { surface: 'frame', collapsed: true, class: 'pl-ws-9 w-[3.75rem]' },
+      { surface: 'frame', collapsed: true, class: 'pl-ws-10 pr-ws-6 w-[4rem]' },
     ],
     defaultVariants: { collapsed: false, surface: 'page' },
   },
@@ -41,6 +34,20 @@ export const sidebarSurfaceByDirection = {
   inset: 'frame',
   canvas: 'frame',
 } as const;
+
+/** A group's action, on its title row's right edge: in line with the item suffixes. */
+export const sidebarGroupActionVariants = cva('flex items-center self-end', {
+  variants: {
+    // The rail has room for the title's first letters only: the action leaves the row's width
+    // and the tab order, and fades like an item's label.
+    collapsed: { true: 'invisible w-0 overflow-hidden opacity-0', false: 'mr-ws-3' },
+    motion: {
+      true: cn(sidebarItemFadeMotion, 'transition-[opacity,visibility]'),
+      false: '',
+    },
+  },
+  defaultVariants: { collapsed: false, motion: true },
+});
 
 export const sidebarMotionVariants = cva('', {
   variants: {

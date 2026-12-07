@@ -111,7 +111,7 @@ Only these may be missing from the picture, each with its label in the table:
   a **portal** wrapper: "Renders no element", the default;
 - a part that **only exists in another state**: say which, in the playground file's `absent`
   map by named export: `SelectItemText: 'Only when open'`,
-  `ComboBoxHighlightedLabel: 'Only while typing'`, `SidebarCollapsed: 'Only when collapsed'`.
+  `ComboBoxHighlightedLabel: 'Only while typing'`.
 
 Anything else missing is a composition bug or a missing `data-slot`.
 

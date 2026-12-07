@@ -429,7 +429,7 @@ export const SideNav = ({
       aria-label="Navigation"
       onKeyDown={listKeys('nav a[href]')}
     >
-      <Sidebar.Header>
+      <Sidebar.Header className="py-ws-0">
         <TextInput
           size="sm"
           className="w-full"
@@ -442,7 +442,7 @@ export const SideNav = ({
           <TextInput.Input type="search" placeholder={placeholder} aria-label={placeholder} />
         </TextInput>
       </Sidebar.Header>
-      <Sidebar.Section scrollable>
+      <Sidebar.Content>
         <div className="flex flex-col gap-ws-7">
           {shown.map((group, index) => (
             <nav
@@ -450,23 +450,25 @@ export const SideNav = ({
               aria-label={group.label ?? 'Pages'}
               className="flex flex-col"
             >
-              {group.label && <Sidebar.SectionHeader>{group.label}</Sidebar.SectionHeader>}
-              {group.items.map((item) => (
-                <Sidebar.Item
-                  key={item.href}
-                  href={item.href}
-                  label={item.title}
-                  active={item.href === current}
-                  aria-current={item.href === current ? 'page' : undefined}
-                />
-              ))}
+              <Sidebar.Group className="gap-0">
+                {group.label && <Sidebar.GroupTitle>{group.label}</Sidebar.GroupTitle>}
+                {group.items.map((item) => (
+                  <Sidebar.Item
+                    key={item.href}
+                    href={item.href}
+                    label={item.title}
+                    active={item.href === current}
+                    aria-current={item.href === current ? 'page' : undefined}
+                  />
+                ))}
+              </Sidebar.Group>
             </nav>
           ))}
           {shown.length === 0 && (
             <p className="px-ws-5 typography-body-sm text-ws-static-subtle">Nothing matches.</p>
           )}
         </div>
-      </Sidebar.Section>
+      </Sidebar.Content>
     </Sidebar>
   );
 };

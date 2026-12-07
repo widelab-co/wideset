@@ -32,7 +32,7 @@ storybook: components-appshell--default
 <AppShell direction="inset">
   <Sidebar>
     <Sidebar.Header>…</Sidebar.Header>
-    <Sidebar.Section scrollable>…</Sidebar.Section>
+    <Sidebar.Content>…</Sidebar.Content>
   </Sidebar>
   <AppShell.Main>
     <div className="gap-ws-12 p-ws-12 flex flex-col">

@@ -10,7 +10,8 @@ import type { SidebarFooterProps } from './Sidebar.types';
  */
 const SidebarFooter = React.forwardRef<HTMLDivElement, SidebarFooterProps>(
   ({ children, className, ...props }, ref) => {
-    // Collapsed, the account avatar sits on the rail's centre line like the items above it.
+    // Collapsed, the footer keeps its content and clips it to the rail's column: what comes
+    // first in a row (the avatar) stays where it was, the rest is cut off.
     const isCollapsed = React.useContext(SidebarContext)?.isCollapsed;
     return (
       <div
@@ -18,7 +19,8 @@ const SidebarFooter = React.forwardRef<HTMLDivElement, SidebarFooterProps>(
         data-slot="sidebar-footer"
         className={cn(
           'mt-auto w-full min-w-0 shrink-0 empty:hidden',
-          isCollapsed && 'flex flex-col items-center',
+          // The negative inset leaves room for a focus ring around the mark or the trigger.
+          isCollapsed && '[clip-path:inset(calc(var(--spacing-ws-3)*-1))]',
           className,
         )}
         {...props}

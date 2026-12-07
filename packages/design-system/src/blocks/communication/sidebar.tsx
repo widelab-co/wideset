@@ -23,6 +23,14 @@ import {
   workspace,
 } from './data';
 
+/** Content with no place in the collapsed rail: it stays mounted, fades out and leaves the tab order. */
+const RAIL_HIDDEN =
+  'transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0';
+
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
+
 const CATEGORY: Record<CategoryColor, { swatch: string; text: string }> = {
   indigo: {
     swatch: 'bg-ws-non-semantic-indigo-strong',
@@ -56,10 +64,10 @@ function AccountMenu() {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default flex w-full items-center text-left"
+          className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default group-data-[state=collapsed]/sidebar:px-ws-2 flex w-full items-center text-left transition-[padding] duration-(--ws-motion-duration-slow)"
         >
           <Avatar initials={account.initials} color={account.color} status="online" />
-          <span className="flex min-w-0 flex-1 flex-col">
+          <span className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
             <span className="typography-label-strong-sm text-ws-static-base truncate">
               {account.name}
             </span>
@@ -67,7 +75,10 @@ function AccountMenu() {
               {account.role}
             </span>
           </span>
-          <RiArrowDownSLine aria-hidden="true" className="size-ws-9 text-ws-static-strong" />
+          <RiArrowDownSLine
+            aria-hidden="true"
+            className={`size-ws-9 text-ws-static-strong ${RAIL_FADED}`}
+          />
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content side="top" align="start" className="w-[13.875rem]">
@@ -132,7 +143,7 @@ function AccountMenu() {
 export function CommunicationSidebar() {
   const [active, setActive] = useState('chats');
 
-  const nav = (collapsed?: boolean) => (
+  const nav = (
     <nav aria-label="Main" className="gap-ws-7 flex flex-col">
       <div className="flex flex-col">
         {navigation.map(({ id, label, icon, count }) => (
@@ -153,8 +164,8 @@ export function CommunicationSidebar() {
           />
         ))}
       </div>
-      <div role="group" aria-labelledby="sidebar-spaces" className="gap-ws-2 flex flex-col">
-        <Sidebar.SectionHeader id="sidebar-spaces">Spaces</Sidebar.SectionHeader>
+      <Sidebar.Group>
+        <Sidebar.GroupTitle>Spaces</Sidebar.GroupTitle>
         {spaces.map(({ id, label, icon }) => (
           <Sidebar.Item
             key={id}
@@ -165,70 +176,53 @@ export function CommunicationSidebar() {
             onClick={() => setActive(id)}
           />
         ))}
-      </div>
+      </Sidebar.Group>
       {/* The line runs edge to edge, out of the sidebar's own inset. */}
-      {!collapsed && <Divider weight="thin" className="-mr-ws-6 -ml-ws-5 w-auto" />}
-      <div role="group" aria-labelledby="sidebar-categories" className="gap-ws-2 flex flex-col">
-        <Sidebar.SectionHeader id="sidebar-categories">Categories</Sidebar.SectionHeader>
+      <Divider weight="thin" className={`-mr-ws-6 -ml-ws-5 w-auto ${RAIL_HIDDEN}`} />
+      <Sidebar.Group>
+        <Sidebar.GroupTitle>Categories</Sidebar.GroupTitle>
         {categories.map(({ id, label, color, count }) => (
           <Sidebar.Item
             key={id}
             href={`#${id}`}
             icon={SWATCH_ICON[color]}
             label={<span className={CATEGORY[color].text}>{label}</span>}
-            aria-label={collapsed ? label : undefined}
             active={active === id}
             suffix={count}
             onClick={() => setActive(id)}
           />
         ))}
-      </div>
+      </Sidebar.Group>
     </nav>
   );
 
   return (
     <Sidebar>
-      <Sidebar.Header>
-        <Sidebar.Expanded>
-          <div className="gap-ws-9 flex flex-col">
-            <div className="gap-ws-7 py-ws-3 pl-ws-5 flex items-center">
-              <BrandMark />
-              <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
-                {workspace.name}
-              </span>
-              <Sidebar.Trigger />
+      <Sidebar.Header className="pb-ws-0">
+        <div className="gap-ws-9 flex flex-col">
+          <div className="pb-ws-3 flex items-center">
+            {/* The mark and the name give their width to the trigger as the rail narrows. */}
+            <div className={`min-w-0 flex-1 overflow-hidden ${RAIL_FADED}`}>
+              <div className="gap-ws-7 pl-ws-5 pr-ws-7 flex items-center">
+                <BrandMark />
+                <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
+                  {workspace.name}
+                </span>
+              </div>
             </div>
-            <Button variant="secondary" preset="border" size="sm" className="w-full">
-              <Button.Icon icon={RiAddLine} />
-              Add new
-            </Button>
-          </div>
-        </Sidebar.Expanded>
-        <Sidebar.Collapsed>
-          <div className="gap-ws-7 flex flex-col items-center">
-            <BrandMark label={workspace.name} />
             <Sidebar.Trigger />
           </div>
-        </Sidebar.Collapsed>
+          <Button variant="secondary" preset="border" size="sm" className={`w-full ${RAIL_HIDDEN}`}>
+            <Button.Icon icon={RiAddLine} />
+            Add new
+          </Button>
+        </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>{nav()}</Sidebar.Expanded>
-        <Sidebar.Collapsed>{nav(true)}</Sidebar.Collapsed>
-      </Sidebar.Section>
+      <Sidebar.Content>{nav}</Sidebar.Content>
 
       <Sidebar.Footer>
-        <Sidebar.Expanded>
-          <AccountMenu />
-        </Sidebar.Expanded>
-        <Sidebar.Collapsed>
-          <Avatar
-            initials={account.initials}
-            color={account.color}
-            status="online"
-            aria-label={account.name}
-          />
-        </Sidebar.Collapsed>
+        <AccountMenu />
       </Sidebar.Footer>
     </Sidebar>
   );

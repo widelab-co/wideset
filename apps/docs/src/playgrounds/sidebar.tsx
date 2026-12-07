@@ -65,17 +65,15 @@ export default playground({
       <Sidebar key={String(v.collapsed)} defaultCollapsed={Boolean(v.collapsed)}>
         {v.header && (
           <Sidebar.Header>
-            <div className="flex items-center gap-ws-7 py-ws-3">
-              <Sidebar.Expanded>
-                <span className="pl-ws-5 typography-label-strong-sm text-ws-static-strong">
-                  Northwind
-                </span>
-              </Sidebar.Expanded>
-              <Sidebar.Trigger />
+            <div className="flex items-center">
+              <span className="min-w-0 flex-1 truncate indent-ws-5 typography-label-strong-sm text-ws-static-strong transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+                Northwind
+              </span>
             </div>
+            <Sidebar.Trigger />
           </Sidebar.Header>
         )}
-        <Sidebar.Section>{nav(v)}</Sidebar.Section>
+        <Sidebar.Content>{nav(v)}</Sidebar.Content>
       </Sidebar>
       <div className="min-w-0 flex-1 p-ws-9 typography-label-strong-sm text-ws-static-strong">
         {String(v.active)}
@@ -85,46 +83,42 @@ export default playground({
   code: (v) => {
     const header = v.header
       ? `  <Sidebar.Header>
-    <div className="flex items-center gap-ws-7 py-ws-3">
-      <Sidebar.Expanded>
-        <span className="pl-ws-5 typography-label-strong-sm text-ws-static-strong">Northwind</span>
-      </Sidebar.Expanded>
-      <Sidebar.Trigger />
+    <div className="flex items-center">
+      <span className="min-w-0 flex-1 truncate indent-ws-5 typography-label-strong-sm text-ws-static-strong transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+        Northwind
+      </span>
     </div>
+    <Sidebar.Trigger />
   </Sidebar.Header>
 `
       : '';
     return `<Sidebar${v.collapsed ? ' defaultCollapsed' : ''}>
-${header}  <Sidebar.Section>
+${header}  <Sidebar.Content>
 ${navCode(v, '    ')}
-  </Sidebar.Section>
+  </Sidebar.Content>
 </Sidebar>`;
   },
-  // Parts the picture cannot draw. Each renders its children only in its own state, with no element of its own.
-  absent: {
-    SidebarExpanded: 'Only when expanded',
-    SidebarCollapsed: 'Only when collapsed',
-  },
-  // Expanded and Collapsed render no element of their own, so the picture cannot point at them.
   anatomy: () => (
     <div className="flex h-[16rem] overflow-hidden rounded-ws-control-lg border border-ws-static-base bg-ws-static-background">
       <Sidebar>
         <Sidebar.Header>
-          <div className="flex items-center gap-ws-7 py-ws-3">
-            <span className="pl-ws-5 typography-label-strong-sm text-ws-static-strong">
+          <div className="flex items-center">
+            <span className="min-w-0 flex-1 truncate indent-ws-5 typography-label-strong-sm text-ws-static-strong transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
               Northwind
             </span>
-            <Sidebar.Trigger />
           </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section>
+        <Sidebar.Content>
           <nav className="flex flex-col gap-ws-2">
             <Sidebar.Item href="#" icon={RiDashboardLine} label="Dashboard" active />
             <Sidebar.Item href="#" icon={RiFolder3Line} label="Projects" />
-            <Sidebar.SectionHeader>People</Sidebar.SectionHeader>
-            <Sidebar.Item href="#" icon={RiUser3Line} label="Customers" />
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>People</Sidebar.GroupTitle>
+              <Sidebar.Item href="#" icon={RiUser3Line} label="Customers" />
+            </Sidebar.Group>
           </nav>
-        </Sidebar.Section>
+        </Sidebar.Content>
       </Sidebar>
     </div>
   ),
@@ -134,24 +128,24 @@ ${navCode(v, '    ')}
     <div className="flex h-[27rem] overflow-hidden rounded-ws-container-lg border border-ws-static-base bg-ws-static-background shadow-ws-high">
       <div className="flex">
         <Sidebar>
-          <Sidebar.Section>
-            <div className="flex items-center rounded-ws-control-lg border border-ws-dynamic-secondary-default bg-ws-static-highlight-base px-ws-7 py-ws-5 shadow-ws-forms-base">
-              <div className="flex flex-1 flex-col">
-                <span className="typography-label-strong-sm text-ws-dynamic-secondary-default">
-                  Widelab
-                </span>
-                <span className="typography-label-sm text-ws-static-subtle">31 seats</span>
+          <Sidebar.Content>
+            <Sidebar.Group>
+              <div className="flex items-center rounded-ws-control-lg border border-ws-dynamic-secondary-default bg-ws-static-highlight-base px-ws-7 py-ws-5 shadow-ws-forms-base">
+                <div className="flex flex-1 flex-col">
+                  <span className="typography-label-strong-sm text-ws-dynamic-secondary-default">
+                    Widelab
+                  </span>
+                  <span className="typography-label-sm text-ws-static-subtle">31 seats</span>
+                </div>
+                <IconButton
+                  icon={RiArrowDownSLine}
+                  variant="secondary"
+                  preset="ghost"
+                  size="sm"
+                  aria-label="Switch workspace"
+                />
               </div>
-              <IconButton
-                icon={RiArrowDownSLine}
-                variant="secondary"
-                preset="ghost"
-                size="sm"
-                aria-label="Switch workspace"
-              />
-            </div>
-          </Sidebar.Section>
-          <Sidebar.Section scrollable>
+            </Sidebar.Group>
             <nav className="flex flex-col gap-ws-2">
               {FULL_NAV.map(({ label, Icon }) => (
                 <Sidebar.Item
@@ -163,28 +157,28 @@ ${navCode(v, '    ')}
                 />
               ))}
             </nav>
-          </Sidebar.Section>
-          <Sidebar.Section>
-            <div className="flex flex-col gap-ws-5 rounded-ws-container-md border border-ws-static-base bg-ws-static-container p-ws-9">
-              <div className="flex items-center justify-between typography-label-strong-sm text-ws-dynamic-secondary-default">
-                <span>Onboarding</span>
-                <span>3/5</span>
+            <Sidebar.Group>
+              <div className="flex flex-col gap-ws-5 rounded-ws-container-md border border-ws-static-base bg-ws-static-container p-ws-9">
+                <div className="flex items-center justify-between typography-label-strong-sm text-ws-dynamic-secondary-default">
+                  <span>Onboarding</span>
+                  <span>3/5</span>
+                </div>
+                <ProgressBar value={60} />
+                <span className="typography-label-sm text-ws-static-subtle">
+                  Fulfill personal information
+                </span>
               </div>
-              <ProgressBar value={60} />
-              <span className="typography-label-sm text-ws-static-subtle">
-                Fulfill personal information
-              </span>
-            </div>
-          </Sidebar.Section>
-          <Sidebar.Section>
+            </Sidebar.Group>
+          </Sidebar.Content>
+          <Sidebar.Footer>
             <div className="flex items-center gap-ws-5 px-ws-5 py-ws-3">
               <Avatar initials="AS" status="online" />
-              <div className="flex flex-1 flex-col">
+              <div className="flex min-w-0 flex-1 flex-col">
                 <span className="typography-label-strong-sm text-ws-static-base">Adam Smith</span>
                 <span className="typography-label-sm text-ws-static-subtle">hello@wideset.co</span>
               </div>
             </div>
-          </Sidebar.Section>
+          </Sidebar.Footer>
         </Sidebar>
       </div>
     </div>

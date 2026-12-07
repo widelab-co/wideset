@@ -7,13 +7,14 @@ parts:
   [
     Sidebar,
     SidebarHeader,
+    SidebarContent,
     SidebarFooter,
-    SidebarSection,
-    SidebarSectionHeader,
-    SidebarExpanded,
-    SidebarCollapsed,
+    SidebarGroup,
+    SidebarGroupTitle,
+    SidebarGroupAction,
     SidebarItem,
     SidebarTrigger,
+    SidebarProvider,
   ]
 related: [AppShell, Tabs, Breadcrumbs, Sidepanel]
 docs: https://wideset.co/components/sidebar
@@ -43,27 +44,50 @@ storybook: components-sidebar--default
 ```tsx
 <Sidebar>
   <Sidebar.Header>
-    <div className="gap-ws-7 py-ws-3 flex items-center">
-      <Sidebar.Expanded>
-        <span className="typography-label-strong-sm text-ws-static-strong pl-ws-5">Northwind</span>
-      </Sidebar.Expanded>
-      <Sidebar.Trigger />
+    <div className="flex items-center">
+      <span className="typography-label-strong-sm text-ws-static-strong indent-ws-5 min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+        Northwind
+      </span>
     </div>
+    <Sidebar.Trigger />
   </Sidebar.Header>
-  <Sidebar.Section scrollable>
+  <Sidebar.Content>
     <nav aria-label="Main" className="gap-ws-2 flex flex-col">
       <Sidebar.Item href="/" icon={RiDashboardLine} label="Dashboard" active />
       <Sidebar.Item href="/projects" icon={RiFolder3Line} label="Projects" />
-      <Sidebar.SectionHeader>Products</Sidebar.SectionHeader>
-      <Sidebar.Item href="/payments" icon={RiSecurePaymentLine} label="Payments" />
+      <Sidebar.Group>
+        <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+        <Sidebar.Item href="/payments" icon={RiSecurePaymentLine} label="Payments" />
+      </Sidebar.Group>
     </nav>
-  </Sidebar.Section>
+  </Sidebar.Content>
 </Sidebar>
 ```
 
-One tree serves both modes: `Sidebar.Item`, `Sidebar.SectionHeader` and `Sidebar.Trigger` adapt
-on their own. `Sidebar.Expanded` and `Sidebar.Collapsed` wrap only what exists in one mode (the
-product name, a promo card, an avatar in place of a profile row).
+One tree serves both modes and nothing unmounts on a toggle: `Sidebar.Item`, a group's title and
+`Sidebar.Trigger` adapt on their own, and the rail clips the rest. An item keeps its label and
+suffix in the row and fades them, so the icons never move while the sidebar's width travels.
+
+The sidebar is three regions: `Sidebar.Header`, `Sidebar.Content` and `Sidebar.Footer`.
+`Sidebar.Content` holds everything between the other two, takes the height they leave and is the
+one scroll area. A `Sidebar.Group` is a run of items inside it and never scrolls on its own; with
+a `Sidebar.GroupTitle` as its first child it is a named group under a heading.
+
+The sidebar holds its own collapsed state. Wrap it and the page in a `SidebarProvider` when
+something outside it needs that state: a `Sidebar.Trigger` in the page's top bar, or a page
+component reading `useSidebar()` (`collapsed`, `setCollapsed`, `toggle`). The state props then go
+on the provider.
+
+```tsx
+<SidebarProvider defaultCollapsed>
+  <AppShell>
+    <Sidebar>…</Sidebar>
+    <AppShell.Main>
+      <Sidebar.Trigger />
+    </AppShell.Main>
+  </AppShell>
+</SidebarProvider>
+```
 
 The root fills its parent's height; place it in a full-height flex row next to the page.
 
@@ -73,9 +97,9 @@ The root fills its parent's height; place it in a full-height flex row next to t
 | ------------------ | ----------------------------- | ---------------------------------------------------------------------------------------- |
 | `defaultCollapsed` | boolean                       | Start collapsed, sidebar owns the state.                                                 |
 | `collapsed`        | boolean + `onCollapsedChange` | You own the state (persisted preference, responsive rules).                              |
+| `SidebarProvider`  | around the sidebar and page   | A trigger or `useSidebar()` outside the sidebar; it takes the state props instead.       |
 | `surface`          | `page`, `tinted`, `frame`     | Only outside an `AppShell`, or to override its direction.                                |
 | `suffixOnHover`    | on `Sidebar.Item`             | A keyboard shortcut in `suffix`: shown on hover and keyboard focus only, its space kept. |
-| `scrollable`       | on `Sidebar.Section`          | The one section that takes the remaining height and scrolls.                             |
 | `icon` / `label`   | on `Sidebar.Item`             | Remix icon component and visible label; both, always.                                    |
 | `active`           | on `Sidebar.Item`             | The current page; one per sidebar.                                                       |
 | `disabled`         | on `Sidebar.Item`             | A page the user's plan or role does not include yet.                                     |
@@ -84,8 +108,13 @@ The root fills its parent's height; place it in a full-height flex row next to t
 ## States
 
 - Expanded / collapsed: the root carries `data-state="expanded" | "collapsed"`.
-- Collapsed, everything sits on the rail's centre line: the header's trigger and mark, every item
-  icon, the footer's avatar. Nothing in the rail is offset to make room for a scrollbar.
+- Collapsed, item icons sit on the rail's centre line, where they were when expanded. Nothing in
+  the rail is offset to make room for a scrollbar.
+- `Sidebar.Header` lays out its content and the trigger in a row, carries its own vertical
+  padding, and `Sidebar.Trigger` keeps one size, so the header is as tall collapsed as expanded.
+  Give the content no vertical padding of its own.
+- Collapsed, `Sidebar.Header` and `Sidebar.Footer` keep their content and clip it to the rail:
+  what comes first in a row (the mark, the avatar) stays, the rest is cut off.
 - Item active (`aria-current="page"`), hover, pressed, focus, disabled (`aria-disabled`, out of
   the tab order, click blocked).
 
@@ -93,19 +122,29 @@ The root fills its parent's height; place it in a full-height flex row next to t
 
 - Labels are page names, one or two words, sentence case.
 - Every item has an icon: collapsed mode shows nothing else.
+- Content of your own that the rail has no room for stays mounted and hides off the root's state:
+  `transition-opacity group-data-[state=collapsed]/sidebar:opacity-0` for text, plus
+  `group-data-[state=collapsed]/sidebar:invisible` when it holds a control, so it leaves the tab
+  order. Text beside a trigger takes `min-w-0 flex-1 truncate`, so it gives its width to the
+  trigger as the rail narrows.
+- A row whose first element the rail keeps (an avatar and a name) closes its padding in to centre
+  that element: `group-data-[state=collapsed]/sidebar:px-ws-2` with `transition-[padding]`.
 - A count or badge on a row is its `suffix` (`suffix={3}`): it sits on the row's right edge,
   in line with every other suffix. Never position it yourself.
 - What sits at the bottom (an invite button, the account switcher) goes in `Sidebar.Footer`, which
-  keeps the sections' inset so its edges line up with theirs.
+  keeps the groups' inset so its edges line up with theirs.
 - A child page under an item (pages inside "Pages") is `nested`: indented so its icon starts under
   the parent's label, one level deep, with its own icon. The indent is the whole cue: never draw a
   guide line or add margins to build a tree.
-- Section headers are one or two words; collapsed, the rail cuts them to their first letters
-  ("P…"), so put the distinguishing word first.
-- Everything on the right of the sidebar ends on one edge: suffixes, a section's "+", the
+- A group's heading is a `Sidebar.GroupTitle`, its first child. Its one action (a "+") is a
+  `Sidebar.GroupAction` written right after the title: the group puts the two on one row, the
+  action on the right edge, with no wrapper.
+- Group titles are one or two words; collapsed, the rail cuts them to their first letters
+  ("P…") and shows the whole title in a tooltip on hover, so put the distinguishing word first.
+- Everything on the right of the sidebar ends on one edge: suffixes, a group's "+", the
   arrows in the header and the footer. An absolutely placed button misses the edge.
 - Every icon button in the sidebar is the same `IconButton size="xs"` (secondary, ghost), on the
-  right edge above: the header's switcher arrow and a section's "+" then read as one family, with
+  right edge above: the header's switcher arrow and a group's "+" then read as one family, with
   the same hover box. A bigger arrow beside a smaller "+" looks like two different controls.
 - A keyboard shortcut (`⌘1`) is a hint: put it in `suffix` with `suffixOnHover`, so it shows on
   hover and keyboard focus and the column stays quiet. Counts and badges stay visible.
@@ -117,12 +156,14 @@ The root fills its parent's height; place it in a full-height flex row next to t
 ## Accessibility
 
 - Wrap items in a `<nav aria-label="…">`; the sidebar root is a plain `div`.
-- Collapsed items fall back to `label` as `aria-label` when it is a string; pass `aria-label`
-  when `label` is a node.
-- Write the trigger and the items once, outside `Sidebar.Expanded` / `Sidebar.Collapsed`, so they
-  keep focus when the sidebar toggles.
-- `Sidebar.SectionHeader` keeps its text in both modes; give it an `id` and point the group's
-  `aria-labelledby` at it.
+- A collapsed item keeps its label in the DOM, faded out, so the link is named by its text in
+  both modes; no `aria-label` is needed.
+- Never render the trigger or the items conditionally on `collapsed`: mounted once, they keep
+  focus when the sidebar toggles.
+- A `Sidebar.Group` holding a `Sidebar.GroupTitle` is a `role="group"` named by that title, in
+  both modes; you wire no `id` or `aria-labelledby`. A group without a title has no role.
+- Hide a control from the rail with `invisible`, not opacity alone: a faded control still takes
+  focus.
 - `Sidebar.Trigger` names itself ("Collapse sidebar" / "Expand sidebar", via `collapseLabel` /
   `expandLabel`) and sets `aria-expanded` / `aria-controls`.
 
@@ -137,11 +178,11 @@ The root fills its parent's height; place it in a full-height flex row next to t
 // Don't: children on a plain item (the type forbids it); use label
 <Sidebar.Item href="/projects">Projects</Sidebar.Item>
 
-// Do: a named group of items under a section header
-<Sidebar.SectionHeader id="core-team">Core team</Sidebar.SectionHeader>
-<div role="group" aria-labelledby="core-team" className="gap-ws-2 flex flex-col">
+// Do: a named group of items under its title
+<Sidebar.Group>
+  <Sidebar.GroupTitle>Core team</Sidebar.GroupTitle>
   <Sidebar.Item href="/issues" icon={RiStackLine} label="Issues" />
-</div>
+</Sidebar.Group>
 
 // Don't: a hand-made heading with its own icon; it falls out of line with the items
 <div className="flex items-center gap-ws-3"><RiTeamLine /> Core team</div>
@@ -158,40 +199,55 @@ The root fills its parent's height; place it in a full-height flex row next to t
 // Don't: an absolutely placed count over the row; it misses the shared right edge
 <div className="relative"><Sidebar.Item … /><span className="absolute right-ws-5">3</span></div>
 
-// Don't: the same navigation twice, once per mode (it remounts and drops focus on toggle)
-<Sidebar.Section>
-  <Sidebar.Expanded>{nav}</Sidebar.Expanded>
-  <Sidebar.Collapsed>{nav}</Sidebar.Collapsed>
-</Sidebar.Section>
+// Don't: content swapped per mode (it remounts, drops focus and jumps while the width travels)
+<Sidebar.Content>{collapsed ? <RailNav /> : <FullNav />}</Sidebar.Content>
 
 // Do: one tree
-<Sidebar.Section>{nav}</Sidebar.Section>
+<Sidebar.Content>{nav}</Sidebar.Content>
 
-// Do: a section's one "+" ends the header row, a shortcut shows on hover
-<div className="flex items-end">
-  <Sidebar.SectionHeader id="shared" className="flex-1">Shared</Sidebar.SectionHeader>
-  <IconButton size="xs" preset="ghost" variant="secondary" icon={RiAddLine} aria-label="Add a shared page" className="mr-ws-3" />
-</div>
-<div role="group" aria-labelledby="shared" className="gap-ws-2 flex flex-col">
+// Do: a search field the rail has no room for stays mounted and hides
+<TextInput size="sm" className="transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0">…</TextInput>
+
+// Do: a group's one "+" is its action, a shortcut shows on hover
+<Sidebar.Group>
+  <Sidebar.GroupTitle>Shared</Sidebar.GroupTitle>
+  <Sidebar.GroupAction>
+    <IconButton size="xs" preset="ghost" variant="secondary" icon={RiAddLine} aria-label="Add a shared page" />
+  </Sidebar.GroupAction>
   <Sidebar.Item href="/inbox" icon={RiInboxLine} label="Inbox" suffix="⌘1" suffixOnHover />
-</div>
+</Sidebar.Group>
 
-// Don't: a "+" laid over the header by hand; it lands off the suffixes' edge
+// Don't: a group that scrolls on its own; the content is the one scroll area
+<Sidebar.Group className="overflow-y-auto">…</Sidebar.Group>
+
+// Don't: a "+" laid over the title by hand; it lands off the suffixes' edge
 <div className="relative">…<IconButton className="absolute right-ws-0 top-ws-0" … /></div>
 ```
 
 ## Gotchas
 
-- A `Sidebar.Section` whose only children are `Sidebar.Expanded` / `Sidebar.Collapsed` renders
-  nothing in a mode it has no content for; any other section stays in both modes.
-- A `Sidebar.Trigger` inside `Sidebar.Expanded` or `Sidebar.Collapsed` unmounts on toggle and
-  loses focus; keep one trigger outside them.
+- Content hidden from the rail keeps its height: a search field under the mark leaves a gap in
+  the collapsed header, so nothing below it moves on a toggle.
+- `Sidebar.Header` is a row: everything else first, then `Sidebar.Trigger` as its last direct
+  child. The header makes what precedes the trigger shrink; give that content
+  `overflow-hidden` (or `truncate`) and keep fixed padding inside it, or the rail cuts the
+  trigger off. Stack several rows in one wrapper, not as siblings.
+- `Sidebar.GroupAction` must come right after `Sidebar.GroupTitle`, both as direct children of
+  the group: placed after the items, or wrapped in an element of your own, it takes a row of its
+  own.
+- `Sidebar.GroupTitle` and `Sidebar.GroupAction` throw outside a `Sidebar.Group`.
+- Native `overflow` on your own wrapper inside the sidebar gives a second, unstyled scrollbar;
+  put the content in `Sidebar.Content` instead.
 - A row action (a "…" menu) is a button and cannot sit in `suffix`: the row is a link. Lay it
   over the row's right edge as a sibling, at the suffix's inset.
 - The item's `icon` takes a component (`icon={RiFolder3Line}`), not an element.
+- Under a `SidebarProvider`, `collapsed`, `defaultCollapsed` and `onCollapsedChange` on `Sidebar`
+  are ignored: set them on the provider.
+- `useSidebar()` throws outside a `SidebarProvider` and outside a `Sidebar`.
+- A `Sidebar.Trigger` outside the sidebar is a plain icon button: place it yourself.
 - `onCollapsedChange` fires in both modes; with `collapsed` set, nothing changes until you update it.
 - `Sidebar.Trigger` with `asChild` merges the toggle onto your own button.
-- Every part except `Sidebar.Header` throws outside `<Sidebar>`.
+- Every part except `Sidebar.Header` throws when it is in neither a `<Sidebar>` nor a `<SidebarProvider>`.
 - Restyling the sidebar's fill or line through `className` fights the surface classes; set
   `AppShell direction` (or `surface`) instead.
 

@@ -66,7 +66,6 @@ export default function AccountMenuBlock() {
             collapsed={collapsed}
             onCollapsedChange={setCollapsed}
             workspace={workspace}
-            account={account}
             accountMenu={
               <AccountMenu
                 open={open}

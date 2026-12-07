@@ -11,13 +11,11 @@ const renderShell = (direction?: AppShellDirection) =>
   render(
     <AppShell direction={direction} data-testid="shell">
       <Sidebar data-testid="sidebar">
-        <Sidebar.Section>
-          <Sidebar.Expanded>
-            <nav aria-label="Main">
-              <Sidebar.Item href="#" label="Projects" active />
-            </nav>
-          </Sidebar.Expanded>
-        </Sidebar.Section>
+        <Sidebar.Content>
+          <nav aria-label="Main">
+            <Sidebar.Item href="#" label="Projects" active />
+          </nav>
+        </Sidebar.Content>
       </Sidebar>
       <AppShell.Main>
         <h1>Projects</h1>

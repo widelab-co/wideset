@@ -100,10 +100,10 @@ export function AccountMenu({
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default data-[state=open]:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default flex w-full items-center text-left"
+          className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default data-[state=open]:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default group-data-[state=collapsed]/sidebar:px-ws-2 flex w-full items-center text-left transition-[padding] duration-(--ws-motion-duration-slow)"
         >
           <PersonAvatar name={account.name} initials={account.initials} color={account.color} />
-          <span className="flex min-w-0 flex-1 flex-col">
+          <span className="flex min-w-0 flex-1 flex-col transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
             <span className="typography-label-strong-sm text-ws-static-base truncate">
               {account.name}
             </span>
@@ -111,7 +111,10 @@ export function AccountMenu({
               {account.email}
             </span>
           </span>
-          <RiArrowDownSLine aria-hidden="true" className="size-ws-9 text-ws-static-strong" />
+          <RiArrowDownSLine
+            aria-hidden="true"
+            className="size-ws-9 text-ws-static-strong transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0"
+          />
         </button>
       </DropdownMenu.Trigger>
 

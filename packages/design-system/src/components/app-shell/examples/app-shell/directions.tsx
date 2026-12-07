@@ -27,13 +27,13 @@ export default function AppShellDirections() {
                 Northwind
               </div>
             </Sidebar.Header>
-            <Sidebar.Section>
+            <Sidebar.Content>
               <nav aria-label={`Main, ${direction}`} className="gap-ws-2 flex flex-col">
                 <Sidebar.Item href="#" icon={RiInboxLine} label="Inbox" />
                 <Sidebar.Item href="#" icon={RiCalendarLine} label="Calendar" active />
                 <Sidebar.Item href="#" icon={RiTeamLine} label="Team" />
               </nav>
-            </Sidebar.Section>
+            </Sidebar.Content>
           </Sidebar>
           <AppShell.Main>
             {direction === 'canvas' ? (

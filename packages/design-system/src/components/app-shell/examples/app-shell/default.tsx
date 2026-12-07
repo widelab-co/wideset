@@ -10,22 +10,20 @@ export default function AppShellDefault(props: AppShellProps) {
     >
       <Sidebar>
         <Sidebar.Header>
-          <div className="gap-ws-7 py-ws-3 flex items-center">
-            <Sidebar.Expanded>
-              <span className="typography-label-strong-sm text-ws-static-strong pl-ws-5">
-                Northwind
-              </span>
-            </Sidebar.Expanded>
-            <Sidebar.Trigger />
+          <div className="flex items-center">
+            <span className="typography-label-strong-sm text-ws-static-strong indent-ws-5 min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+              Northwind
+            </span>
           </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section>
+        <Sidebar.Content>
           <nav aria-label="Main" className="gap-ws-2 flex flex-col">
             <Sidebar.Item href="#" icon={RiDashboardLine} label="Dashboard" />
             <Sidebar.Item href="#" icon={RiFolder3Line} label="Projects" active />
             <Sidebar.Item href="#" icon={RiSettings3Line} label="Settings" />
           </nav>
-        </Sidebar.Section>
+        </Sidebar.Content>
       </Sidebar>
       <AppShell.Main>
         <div className="gap-ws-11 p-ws-12 flex flex-col">

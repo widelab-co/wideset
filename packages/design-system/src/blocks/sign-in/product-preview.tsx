@@ -38,6 +38,10 @@ import {
   views,
 } from './data';
 
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
+
 /**
  * Figma's card beside the sign-in form: a Wideset screen (the Kanban board) at 54% over a glow on
  * near-black, its right side cut off by the card. The screen is drawn from the library, so it
@@ -76,67 +80,57 @@ function Board() {
     <div className="bg-ws-static-foreground flex h-full">
       <Sidebar>
         <Sidebar.Header>
-          <Sidebar.Expanded>
-            <div className="gap-ws-7 py-ws-3 pl-ws-5 flex items-center">
-              <AppIcon className="size-ws-14" />
-              <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
-                Wideset
-              </span>
-              <Sidebar.Trigger />
-            </div>
-          </Sidebar.Expanded>
+          <div className="gap-ws-7 pl-ws-5 flex items-center">
+            <AppIcon className="size-ws-14" />
+            <span className="typography-label-strong-sm text-ws-dynamic-secondary-default min-w-0 flex-1 truncate">
+              Wideset
+            </span>
+          </div>
+          <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section scrollable>
-          <Sidebar.Expanded>
-            <nav aria-label="Workspace" className="gap-ws-11 flex flex-col">
-              <div className="flex flex-col">
-                {navigation.map((item) => (
+        <Sidebar.Content>
+          <nav aria-label="Workspace" className="gap-ws-11 flex flex-col">
+            <div className="flex flex-col">
+              {navigation.map((item) => (
+                <Sidebar.Item
+                  key={item.id}
+                  href={`#${item.id}`}
+                  icon={item.icon}
+                  label={item.label}
+                />
+              ))}
+            </div>
+            {spaceGroups.map((group) => (
+              <Sidebar.Group key={group.id}>
+                <Sidebar.GroupTitle>{group.label}</Sidebar.GroupTitle>
+                {group.spaces.map((space) => (
                   <Sidebar.Item
-                    key={item.id}
-                    href={`#${item.id}`}
-                    icon={item.icon}
-                    label={item.label}
+                    key={space.id}
+                    href={`#${space.id}`}
+                    icon={SPACE_ICON[space.color]}
+                    label={space.label}
                   />
                 ))}
-              </div>
-              {spaceGroups.map((group) => (
-                <div
-                  key={group.id}
-                  role="group"
-                  aria-labelledby={`sidebar-${group.id}`}
-                  className="gap-ws-2 flex flex-col"
-                >
-                  <Sidebar.SectionHeader id={`sidebar-${group.id}`}>
-                    {group.label}
-                  </Sidebar.SectionHeader>
-                  {group.spaces.map((space) => (
-                    <Sidebar.Item
-                      key={space.id}
-                      href={`#${space.id}`}
-                      icon={SPACE_ICON[space.color]}
-                      label={space.label}
-                    />
-                  ))}
-                </div>
-              ))}
-            </nav>
-          </Sidebar.Expanded>
-        </Sidebar.Section>
+              </Sidebar.Group>
+            ))}
+          </nav>
+        </Sidebar.Content>
         <Sidebar.Footer>
-          <Sidebar.Expanded>
-            <div className="gap-ws-5 px-ws-5 py-ws-3 flex items-center">
-              <Avatar initials={account.initials} status="online" />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="typography-label-strong-sm text-ws-static-base truncate">
-                  {account.name}
-                </span>
-                <span className="typography-label-sm text-ws-static-subtle truncate">
-                  {account.email}
-                </span>
+          <div className="gap-ws-5 px-ws-5 py-ws-3 flex items-center">
+            <Avatar initials={account.initials} status="online" />
+            <span className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
+              <span className="typography-label-strong-sm text-ws-static-base truncate">
+                {account.name}
               </span>
-              <RiArrowDownSLine aria-hidden="true" className="size-ws-9 text-ws-static-strong" />
-            </div>
-          </Sidebar.Expanded>
+              <span className="typography-label-sm text-ws-static-subtle truncate">
+                {account.email}
+              </span>
+            </span>
+            <RiArrowDownSLine
+              aria-hidden="true"
+              className={`size-ws-9 text-ws-static-strong ${RAIL_FADED}`}
+            />
+          </div>
         </Sidebar.Footer>
       </Sidebar>
 

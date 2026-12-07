@@ -9,32 +9,58 @@ exports[`AppShell > Rendering > should match snapshot for direction="canvas" 1`]
     data-testid="shell"
   >
     <div
-      class="gap-ws-7 py-ws-7 relative flex h-full flex-col overflow-hidden bg-transparent pr-ws-6 w-[16.25rem] pl-ws-10 transition-[width] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+      class="group/sidebar gap-ws-7 py-ws-7 relative flex h-full flex-col overflow-hidden bg-transparent pr-ws-6 w-[16.25rem] pl-ws-10 transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
       data-slot="sidebar"
       data-state="expanded"
       data-testid="sidebar"
       id="_r_3_"
     >
       <div
-        class="w-full min-w-0"
-        data-slot="sidebar-section"
+        class="min-h-0 w-full min-w-0 flex-1"
+        data-slot="sidebar-content"
       >
-        <nav
-          aria-label="Main"
+        <div
+          class="overflow-hidden h-full -mr-ws-6"
+          data-slot="scroll-area"
+          dir="ltr"
+          style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"
         >
-          <a
-            aria-current="page"
-            class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default h-ws-14 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
-            data-slot="sidebar-item"
-            href="#"
+          <style>
+            [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
+          </style>
+          <div
+            class="h-full w-full max-w-full min-w-0 pr-ws-6"
+            data-radix-scroll-area-viewport=""
+            data-slot="scroll-area-viewport"
+            style="overflow-x: hidden; overflow-y: scroll;"
           >
-            <span
-              class="typography-label-strong-sm min-w-0 flex-1 truncate"
+            <div
+              style="min-width: 100%; display: table;"
             >
-              Projects
-            </span>
-          </a>
-        </nav>
+              <div
+                class="gap-ws-7 flex flex-col contain-inline-size"
+              >
+                <nav
+                  aria-label="Main"
+                >
+                  <a
+                    aria-current="page"
+                    class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 min-h-ws-14 flex w-full cursor-pointer items-center overflow-hidden text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default [transition:padding_var(--ws-motion-duration-slow)_var(--ws-motion-ease-smooth-out),background-color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out),color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out)]"
+                    data-slot="sidebar-item"
+                    href="#"
+                  >
+                    <span
+                      class="typography-label-strong-sm min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+                      data-slot="sidebar-item-label"
+                    >
+                      Projects
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <main
@@ -58,32 +84,58 @@ exports[`AppShell > Rendering > should match snapshot for direction="flat" 1`] =
     data-testid="shell"
   >
     <div
-      class="gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+      class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
       data-slot="sidebar"
       data-state="expanded"
       data-testid="sidebar"
       id="_r_1_"
     >
       <div
-        class="w-full min-w-0"
-        data-slot="sidebar-section"
+        class="min-h-0 w-full min-w-0 flex-1"
+        data-slot="sidebar-content"
       >
-        <nav
-          aria-label="Main"
+        <div
+          class="overflow-hidden h-full -mr-ws-6"
+          data-slot="scroll-area"
+          dir="ltr"
+          style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"
         >
-          <a
-            aria-current="page"
-            class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default h-ws-14 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
-            data-slot="sidebar-item"
-            href="#"
+          <style>
+            [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
+          </style>
+          <div
+            class="h-full w-full max-w-full min-w-0 pr-ws-6"
+            data-radix-scroll-area-viewport=""
+            data-slot="scroll-area-viewport"
+            style="overflow-x: hidden; overflow-y: scroll;"
           >
-            <span
-              class="typography-label-strong-sm min-w-0 flex-1 truncate"
+            <div
+              style="min-width: 100%; display: table;"
             >
-              Projects
-            </span>
-          </a>
-        </nav>
+              <div
+                class="gap-ws-7 flex flex-col contain-inline-size"
+              >
+                <nav
+                  aria-label="Main"
+                >
+                  <a
+                    aria-current="page"
+                    class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 min-h-ws-14 flex w-full cursor-pointer items-center overflow-hidden text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default [transition:padding_var(--ws-motion-duration-slow)_var(--ws-motion-ease-smooth-out),background-color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out),color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out)]"
+                    data-slot="sidebar-item"
+                    href="#"
+                  >
+                    <span
+                      class="typography-label-strong-sm min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+                      data-slot="sidebar-item-label"
+                    >
+                      Projects
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <main
@@ -107,32 +159,58 @@ exports[`AppShell > Rendering > should match snapshot for direction="frame" 1`] 
     data-testid="shell"
   >
     <div
-      class="gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-alpha-subtle pr-ws-6 w-[16.25rem] transition-[width] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+      class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-alpha-subtle pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
       data-slot="sidebar"
       data-state="expanded"
       data-testid="sidebar"
       id="_r_2_"
     >
       <div
-        class="w-full min-w-0"
-        data-slot="sidebar-section"
+        class="min-h-0 w-full min-w-0 flex-1"
+        data-slot="sidebar-content"
       >
-        <nav
-          aria-label="Main"
+        <div
+          class="overflow-hidden h-full -mr-ws-6"
+          data-slot="scroll-area"
+          dir="ltr"
+          style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"
         >
-          <a
-            aria-current="page"
-            class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default h-ws-14 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
-            data-slot="sidebar-item"
-            href="#"
+          <style>
+            [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
+          </style>
+          <div
+            class="h-full w-full max-w-full min-w-0 pr-ws-6"
+            data-radix-scroll-area-viewport=""
+            data-slot="scroll-area-viewport"
+            style="overflow-x: hidden; overflow-y: scroll;"
           >
-            <span
-              class="typography-label-strong-sm min-w-0 flex-1 truncate"
+            <div
+              style="min-width: 100%; display: table;"
             >
-              Projects
-            </span>
-          </a>
-        </nav>
+              <div
+                class="gap-ws-7 flex flex-col contain-inline-size"
+              >
+                <nav
+                  aria-label="Main"
+                >
+                  <a
+                    aria-current="page"
+                    class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 min-h-ws-14 flex w-full cursor-pointer items-center overflow-hidden text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default [transition:padding_var(--ws-motion-duration-slow)_var(--ws-motion-ease-smooth-out),background-color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out),color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out)]"
+                    data-slot="sidebar-item"
+                    href="#"
+                  >
+                    <span
+                      class="typography-label-strong-sm min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+                      data-slot="sidebar-item-label"
+                    >
+                      Projects
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <main
@@ -156,32 +234,58 @@ exports[`AppShell > Rendering > should match snapshot for direction="inset" 1`] 
     data-testid="shell"
   >
     <div
-      class="gap-ws-7 py-ws-7 relative flex h-full flex-col overflow-hidden bg-transparent pr-ws-6 w-[16.25rem] pl-ws-10 transition-[width] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+      class="group/sidebar gap-ws-7 py-ws-7 relative flex h-full flex-col overflow-hidden bg-transparent pr-ws-6 w-[16.25rem] pl-ws-10 transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
       data-slot="sidebar"
       data-state="expanded"
       data-testid="sidebar"
       id="_r_0_"
     >
       <div
-        class="w-full min-w-0"
-        data-slot="sidebar-section"
+        class="min-h-0 w-full min-w-0 flex-1"
+        data-slot="sidebar-content"
       >
-        <nav
-          aria-label="Main"
+        <div
+          class="overflow-hidden h-full -mr-ws-6"
+          data-slot="scroll-area"
+          dir="ltr"
+          style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"
         >
-          <a
-            aria-current="page"
-            class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default h-ws-14 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out)"
-            data-slot="sidebar-item"
-            href="#"
+          <style>
+            [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
+          </style>
+          <div
+            class="h-full w-full max-w-full min-w-0 pr-ws-6"
+            data-radix-scroll-area-viewport=""
+            data-slot="scroll-area-viewport"
+            style="overflow-x: hidden; overflow-y: scroll;"
           >
-            <span
-              class="typography-label-strong-sm min-w-0 flex-1 truncate"
+            <div
+              style="min-width: 100%; display: table;"
             >
-              Projects
-            </span>
-          </a>
-        </nav>
+              <div
+                class="gap-ws-7 flex flex-col contain-inline-size"
+              >
+                <nav
+                  aria-label="Main"
+                >
+                  <a
+                    aria-current="page"
+                    class="group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 min-h-ws-14 flex w-full cursor-pointer items-center overflow-hidden text-left no-underline focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong aria-disabled:text-ws-dynamic-secondary-disabled aria-disabled:pointer-events-none aria-disabled:cursor-default text-ws-static-strong bg-ws-dynamic-tertiary-alpha-strong-default [transition:padding_var(--ws-motion-duration-slow)_var(--ws-motion-ease-smooth-out),background-color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out),color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out)]"
+                    data-slot="sidebar-item"
+                    href="#"
+                  >
+                    <span
+                      class="typography-label-strong-sm min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
+                      data-slot="sidebar-item-label"
+                    >
+                      Projects
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <main

@@ -713,14 +713,6 @@ describe('eval grader', () => {
 
     it('flags mistakes that compile and then break', () => {
       expect(
-        checkCraft('<Sidebar.Expanded><div><Sidebar.Trigger /></div></Sidebar.Expanded>'),
-      ).toEqual(['Sidebar.Trigger inside Sidebar.Expanded loses focus on toggle']);
-      expect(
-        checkCraft(
-          '<Sidebar.Header><Sidebar.Expanded>x</Sidebar.Expanded><Sidebar.Trigger /></Sidebar.Header>',
-        ),
-      ).toEqual([]);
-      expect(
         checkCraft('<Modal.Trigger><Button variant="secondary">x</Button></Modal.Trigger>'),
       ).toEqual(['Modal.Trigger wraps a button without asChild']);
       expect(

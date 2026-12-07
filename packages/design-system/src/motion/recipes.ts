@@ -30,7 +30,18 @@ export const fieldShakeWithinMotion =
   'has-data-[shake=true]:animate-[ws-field-shake_calc(var(--ws-motion-duration-micro)*3.5)_linear]';
 
 export const sidebarCollapseMotion =
-  'transition-[width] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)';
+  'transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)';
+
+/**
+ * A sidebar item while the rail collapses: its padding follows the rail's width, its hover tint
+ * keeps the quick timing of hoverTintMotion.
+ */
+export const sidebarItemCollapseMotion =
+  '[transition:padding_var(--ws-motion-duration-slow)_var(--ws-motion-ease-smooth-out),background-color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out),color_var(--ws-motion-duration-quick)_var(--ws-motion-ease-out)]';
+
+/** A sidebar item's label and suffix fade with the rail instead of leaving the row. */
+export const sidebarItemFadeMotion =
+  'transition-opacity duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)';
 
 export const fillTravelMotion =
   'transition-transform duration-(--ws-motion-duration-medium) ease-(--ws-motion-ease-smooth-out)';

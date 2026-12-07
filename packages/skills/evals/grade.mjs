@@ -241,10 +241,6 @@ export function checkCraft(source) {
       }
       if (NATIVE_CONTROLS[tag])
         problems.push(`hand-built <${tag}> where Wideset has ${NATIVE_CONTROLS[tag]}`);
-      if (/^(Sidebar\.(Expanded|Collapsed)|Sidebar(Expanded|Collapsed))$/.test(tag)) {
-        if (/<(Sidebar\.Trigger|SidebarTrigger)\b/.test(node.getText()))
-          problems.push(`Sidebar.Trigger inside ${tag} loses focus on toggle`);
-      }
       if (TRIGGER.test(tag) && !attributes.has('asChild')) {
         if (children.some((child) => /(^|\.)(Icon)?Button$/.test(child.tag)))
           problems.push(`${tag} wraps a button without asChild`);

@@ -4,6 +4,8 @@ import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Sidebar } from './Sidebar';
+import { useSidebar } from './Sidebar.context';
+import { SidebarProvider } from './SidebarProvider';
 
 describe('Sidebar', () => {
   describe('Root behavior', () => {
@@ -43,9 +45,9 @@ describe('Sidebar', () => {
       const renderNav = (collapsed = false) =>
         render(
           <Sidebar collapsed={collapsed}>
-            <Sidebar.Section>
+            <Sidebar.Group>
               <Sidebar.Item href="#" label="Inbox" suffix="3" />
-            </Sidebar.Section>
+            </Sidebar.Group>
             <Sidebar.Footer data-testid="footer">Account</Sidebar.Footer>
           </Sidebar>,
         );
@@ -61,10 +63,10 @@ describe('Sidebar', () => {
       it('shows a shortcut only on hover or keyboard focus with suffixOnHover', () => {
         render(
           <Sidebar>
-            <Sidebar.Section>
+            <Sidebar.Group>
               <Sidebar.Item href="#" label="Inbox" suffix="⌘1" suffixOnHover />
               <Sidebar.Item href="#" label="Drafts" suffix="3" />
-            </Sidebar.Section>
+            </Sidebar.Group>
           </Sidebar>,
         );
         expect(screen.getByText('⌘1')).toHaveClass(
@@ -75,9 +77,64 @@ describe('Sidebar', () => {
         expect(screen.getByText('3')).not.toHaveClass('opacity-0');
       });
 
-      it('hides the suffix when collapsed', () => {
+      // Unmounting the label and the suffix resized the row mid-collapse; they fade instead.
+      it('keeps the label and the suffix mounted and faded out when collapsed', () => {
         renderNav(true);
-        expect(screen.queryByText('3')).not.toBeInTheDocument();
+        expect(screen.getByText('Inbox')).toHaveClass('opacity-0');
+        expect(screen.getByText('3')).toHaveClass('opacity-0');
+      });
+
+      it('keeps a hover-only suffix hidden when collapsed', () => {
+        render(
+          <Sidebar collapsed>
+            <Sidebar.Group>
+              <Sidebar.Item href="#" label="Inbox" suffix="⌘1" suffixOnHover />
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        expect(screen.getByText('⌘1')).toHaveClass('opacity-0');
+        expect(screen.getByText('⌘1')).not.toHaveClass('group-hover/sidebar-item:opacity-100');
+      });
+
+      // Collapsed padding once centred the icon 1px off its expanded place, so it drifted on a toggle.
+      it('keeps the icon in place: the same left padding on the item and the rail in both modes', () => {
+        const paddings = (surface: 'page' | 'frame', collapsed: boolean) => {
+          const { container, unmount } = render(
+            <Sidebar collapsed={collapsed} surface={surface}>
+              <Sidebar.Group>
+                <Sidebar.Item href="#" label="Inbox" />
+              </Sidebar.Group>
+            </Sidebar>,
+          );
+          const left = (element: Element | null) =>
+            element?.className.split(' ').filter((name) => /^(pl|px)-/.test(name));
+          const result = [
+            left(container.querySelector('[data-slot="sidebar"]')),
+            left(container.querySelector('[data-slot="sidebar-item"]')),
+          ];
+          unmount();
+          return result;
+        };
+        expect(paddings('page', true)).toEqual(paddings('page', false));
+        expect(paddings('frame', true)).toEqual(paddings('frame', false));
+      });
+
+      it('keeps the same item element and name across a toggle', async () => {
+        const user = userEvent.setup();
+        render(
+          <Sidebar>
+            <Sidebar.Group>
+              <Sidebar.Item href="#" label="Inbox" />
+            </Sidebar.Group>
+            <Sidebar.Trigger />
+          </Sidebar>,
+        );
+        const label = screen.getByText('Inbox');
+
+        await user.click(screen.getByRole('button'));
+
+        expect(screen.getByText('Inbox')).toBe(label);
+        expect(screen.getByRole('link', { name: 'Inbox' })).toBeInTheDocument();
       });
 
       it('pins the footer to the bottom with the section inset', () => {
@@ -91,9 +148,9 @@ describe('Sidebar', () => {
       const renderNested = (collapsed = false) =>
         render(
           <Sidebar collapsed={collapsed}>
-            <Sidebar.Section>
+            <Sidebar.Group>
               <Sidebar.Item href="#" label="Important" nested />
-            </Sidebar.Section>
+            </Sidebar.Group>
           </Sidebar>,
         );
 
@@ -181,14 +238,14 @@ describe('Sidebar', () => {
     });
   });
 
-  describe('Sidebar.Section', () => {
+  describe('Sidebar.Group', () => {
     // A collapsed rail once centred its items 5px left of the trigger: the scroll gutter stayed.
-    it('keeps a collapsed scrollable section on the rail centre line, with no bar gutter', () => {
+    it('keeps collapsed content on the rail centre line, with no bar gutter', () => {
       const nav = (collapsed: boolean) => (
         <Sidebar collapsed={collapsed}>
-          <Sidebar.Section scrollable>
+          <Sidebar.Content>
             <Sidebar.Item href="#" label="Inbox" />
-          </Sidebar.Section>
+          </Sidebar.Content>
         </Sidebar>
       );
       const { container, rerender } = render(nav(true));
@@ -198,86 +255,305 @@ describe('Sidebar', () => {
       expect(viewport()).toHaveClass('pr-ws-6');
     });
 
-    it('centres a collapsed header and footer on the same line', () => {
-      render(
-        <Sidebar collapsed>
+    // The header and footer keep their content in both modes; collapsed they cut it at the rail.
+    it('clips a collapsed header and footer to the rail', () => {
+      const shell = (collapsed: boolean) => (
+        <Sidebar collapsed={collapsed}>
           <Sidebar.Header data-testid="header">Mark</Sidebar.Header>
           <Sidebar.Footer data-testid="footer">Account</Sidebar.Footer>
-        </Sidebar>,
+        </Sidebar>
       );
-      expect(screen.getByTestId('header')).toHaveClass('flex', 'flex-col', 'items-center');
-      expect(screen.getByTestId('footer')).toHaveClass('flex', 'flex-col', 'items-center');
+      const { rerender } = render(shell(true));
+      const clip = '[clip-path:inset(calc(var(--spacing-ws-3)*-1))]';
+      expect(screen.getByTestId('header')).toHaveClass(clip);
+      expect(screen.getByTestId('footer')).toHaveClass(clip);
+      rerender(shell(false));
+      expect(screen.getByTestId('header')).not.toHaveClass(clip);
+      expect(screen.getByTestId('footer')).not.toHaveClass(clip);
     });
 
-    it('leaves an expanded header and footer as plain blocks', () => {
+    // A taller trigger and padding on the consumer's row once made the collapsed header taller.
+    it('gives the header one height in both modes: its own padding, one trigger size', () => {
+      const shell = (collapsed: boolean) => (
+        <Sidebar collapsed={collapsed}>
+          <Sidebar.Header data-testid="header">
+            <Sidebar.Trigger />
+          </Sidebar.Header>
+        </Sidebar>
+      );
+      const { rerender } = render(shell(false));
+      const sizes = () =>
+        screen
+          .getByRole('button')
+          .className.split(' ')
+          .filter((name) => /^(size|h|w)-/.test(name));
+      const expanded = sizes();
+      expect(screen.getByTestId('header')).toHaveClass('py-ws-3');
+      rerender(shell(true));
+      expect(screen.getByTestId('header')).toHaveClass('py-ws-3');
+      expect(sizes()).toEqual(expanded);
+    });
+
+    it('lays the header out as a row whose content, not the trigger, takes the free width', () => {
       render(
-        <Sidebar collapsed={false}>
-          <Sidebar.Header data-testid="header">Mark</Sidebar.Header>
-          <Sidebar.Footer data-testid="footer">Account</Sidebar.Footer>
+        <Sidebar>
+          <Sidebar.Header data-testid="header">
+            <div>Northwind</div>
+            <Sidebar.Trigger />
+          </Sidebar.Header>
         </Sidebar>,
       );
-      expect(screen.getByTestId('header')).not.toHaveClass('items-center');
-      expect(screen.getByTestId('footer')).not.toHaveClass('items-center');
-    });
-
-    it('should render Sidebar.Expanded content when sidebar is expanded', () => {
-      render(
-        <Sidebar collapsed={false}>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Expanded Content</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Collapsed Content</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
-        </Sidebar>,
+      expect(screen.getByTestId('header')).toHaveClass(
+        'flex',
+        'items-center',
+        '[&>:not([data-slot=sidebar-trigger])]:flex-1',
+        '[&>:not([data-slot=sidebar-trigger])]:min-w-0',
       );
-      expect(screen.getByText('Expanded Content')).toBeInTheDocument();
-      expect(screen.queryByText('Collapsed Content')).not.toBeInTheDocument();
+      expect(screen.getByRole('button').parentElement).toBe(screen.getByTestId('header'));
     });
 
-    it('should render Sidebar.Collapsed content when sidebar is collapsed', () => {
-      render(
-        <Sidebar collapsed>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Expanded Content</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Collapsed Content</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
-        </Sidebar>,
-      );
-      expect(screen.getByText('Collapsed Content')).toBeInTheDocument();
-      expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
-    });
-
-    it('should leave a section empty and hidden when its only slot is for the other mode', () => {
-      render(
-        <Sidebar collapsed>
-          <Sidebar.Section data-testid="section">
-            <Sidebar.Expanded>
-              <div>Expanded Content</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
-        </Sidebar>,
-      );
-      expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
-      expect(screen.getByTestId('section')).toBeEmptyDOMElement();
-      expect(screen.getByTestId('section')).toHaveClass('empty:hidden');
-    });
-
-    it('should keep content without a mode wrapper in both modes', async () => {
+    it('keeps its content mounted in both modes', async () => {
       const user = userEvent.setup();
       render(
         <Sidebar>
-          <Sidebar.Section>
+          <Sidebar.Group>
+            <div>Workspace</div>
+          </Sidebar.Group>
+          <Sidebar.Trigger />
+        </Sidebar>,
+      );
+      const content = screen.getByText('Workspace');
+
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByText('Workspace')).toBe(content);
+    });
+
+    describe('title', () => {
+      it('names the group and renders the heading', () => {
+        render(
+          <Sidebar>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+              <Sidebar.Item href="#" label="Payments" />
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        const group = screen.getByRole('group', { name: 'Products' });
+        expect(group).toHaveAttribute('data-slot', 'sidebar-group');
+        expect(group).toContainElement(screen.getByRole('link', { name: 'Payments' }));
+      });
+
+      it('is no group role without a title', () => {
+        render(
+          <Sidebar>
+            <Sidebar.Group data-testid="group">
+              <Sidebar.Item href="#" label="Payments" />
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        expect(screen.getByTestId('group')).not.toHaveAttribute('role');
+        expect(screen.queryByRole('group')).not.toBeInTheDocument();
+      });
+
+      // Figma's collapsed rail shows the heading cut short ("P…"), not an empty gap.
+      it('keeps the heading visible, cut short, and the name when collapsed', () => {
+        render(
+          <Sidebar collapsed>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        expect(screen.getByText('Products')).toHaveClass('truncate');
+        expect(screen.getByRole('group', { name: 'Products' })).toBeInTheDocument();
+      });
+
+      it('shows the whole title in a tooltip on the right when a collapsed title is hovered', async () => {
+        const user = userEvent.setup();
+        render(
+          <Sidebar collapsed>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        await user.hover(screen.getByText('Products'));
+
+        const tooltip = await screen.findByRole('tooltip');
+        expect(tooltip).toHaveTextContent('Products');
+        expect(tooltip.closest('[data-slot="tooltip-content"]')).toHaveAttribute(
+          'data-side',
+          'right',
+        );
+      });
+
+      it('shows no tooltip for a title that is not cut short', async () => {
+        const user = userEvent.setup();
+        render(
+          <Sidebar>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        await user.hover(screen.getByText('Products'));
+
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+      });
+
+      it('puts the action on the title row and out of the group name', () => {
+        render(
+          <Sidebar>
+            <Sidebar.Group data-testid="group">
+              <Sidebar.GroupTitle>Shared</Sidebar.GroupTitle>
+              <Sidebar.GroupAction>
+                <button type="button">Add a page</button>
+              </Sidebar.GroupAction>
+              <Sidebar.Item href="#" label="Inbox" />
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        const action = screen.getByRole('button', { name: 'Add a page' });
+        expect(action.parentElement).toHaveAttribute('data-slot', 'sidebar-group-action');
+        expect(screen.getByRole('group', { name: 'Shared' })).toContainElement(action);
+        // The group is a two-column grid; all but the title and the action span both columns.
+        expect(screen.getByTestId('group')).toHaveClass(
+          'grid',
+          'grid-cols-[minmax(0,1fr)_auto]',
+          '[&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full',
+        );
+      });
+
+      it('keeps the action mounted and hidden when collapsed', () => {
+        render(
+          <Sidebar collapsed>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle>Shared</Sidebar.GroupTitle>
+              <Sidebar.GroupAction>
+                <button type="button">Add a page</button>
+              </Sidebar.GroupAction>
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        expect(screen.getByText('Add a page').parentElement).toHaveClass('invisible', 'w-0');
+      });
+
+      it('throws when a title or an action is used outside a group', () => {
+        const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+        expect(() =>
+          render(
+            <Sidebar>
+              <Sidebar.GroupTitle>Shared</Sidebar.GroupTitle>
+            </Sidebar>,
+          ),
+        ).toThrow('useSidebarGroupContext must be used within a <Sidebar.Group>');
+        expect(() =>
+          render(
+            <Sidebar>
+              <Sidebar.GroupAction />
+            </Sidebar>,
+          ),
+        ).toThrow('useSidebarGroupContext must be used within a <Sidebar.Group>');
+        error.mockRestore();
+      });
+
+      it('forwards ref, className and rest props on the title and the action', () => {
+        const title = React.createRef<HTMLDivElement>();
+        const action = React.createRef<HTMLDivElement>();
+        render(
+          <Sidebar>
+            <Sidebar.Group>
+              <Sidebar.GroupTitle ref={title} className="custom-title" data-testid="title">
+                Shared
+              </Sidebar.GroupTitle>
+              <Sidebar.GroupAction ref={action} className="custom-action" data-testid="action" />
+            </Sidebar.Group>
+          </Sidebar>,
+        );
+        expect(title.current).toBe(screen.getByTestId('title'));
+        expect(title.current).toHaveClass('custom-title');
+        expect(title.current).toHaveAttribute('data-slot', 'sidebar-group-title');
+        expect(action.current).toBe(screen.getByTestId('action'));
+        expect(action.current).toHaveClass('custom-action');
+      });
+
+      // Mounted labels once kept the scrolled list as wide as its longest one, so a collapsed
+      // title ran past the rail ("Prod") instead of cutting short ("P…").
+      it('keeps the content as wide as the rail, so titles and labels cut short', () => {
+        render(
+          <Sidebar collapsed>
+            <Sidebar.Content>
+              <Sidebar.Group>
+                <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+                <Sidebar.Item href="#" label="Payments and billing" />
+              </Sidebar.Group>
+            </Sidebar.Content>
+          </Sidebar>,
+        );
+        const viewport = document.querySelector('[data-slot="scroll-area-viewport"]');
+        expect(viewport?.querySelector('.contain-inline-size')).toContainElement(
+          screen.getByRole('group', { name: 'Products' }),
+        );
+      });
+
+      it('holds titled groups inside the content', () => {
+        render(
+          <Sidebar>
+            <Sidebar.Content data-testid="outer">
+              <Sidebar.Group>
+                <Sidebar.GroupTitle>Products</Sidebar.GroupTitle>
+                <Sidebar.Item href="#" label="Payments" />
+              </Sidebar.Group>
+            </Sidebar.Content>
+          </Sidebar>,
+        );
+        expect(screen.getByTestId('outer')).toContainElement(
+          screen.getByRole('group', { name: 'Products' }),
+        );
+      });
+    });
+
+    it('scrolls the content in the design system ScrollArea and forwards its props', () => {
+      const ref = React.createRef<HTMLDivElement>();
+      render(
+        <Sidebar>
+          <Sidebar.Content ref={ref} className="custom-content" data-testid="content">
+            <Sidebar.Item href="#" label="Inbox" />
+          </Sidebar.Content>
+        </Sidebar>,
+      );
+      const content = screen.getByTestId('content');
+      expect(ref.current).toBe(content);
+      expect(content).toHaveAttribute('data-slot', 'sidebar-content');
+      expect(content).toHaveClass('custom-content', 'min-h-0', 'flex-1');
+      expect(content.querySelector('[data-slot="scroll-area"]')).toContainElement(
+        screen.getByRole('link', { name: 'Inbox' }),
+      );
+    });
+
+    it('should forward ref, className and rest props to the root', () => {
+      const ref = React.createRef<HTMLDivElement>();
+      render(
+        <Sidebar>
+          <Sidebar.Group ref={ref} className="custom-class" data-testid="group" aria-label="Main" />
+        </Sidebar>,
+      );
+      const group = screen.getByTestId('group');
+      expect(group).toHaveClass('custom-class');
+      expect(group).toHaveAttribute('aria-label', 'Main');
+      expect(ref.current).toBe(group);
+    });
+
+    it('should keep the same item element across a toggle', async () => {
+      const user = userEvent.setup();
+      render(
+        <Sidebar>
+          <Sidebar.Group>
             <nav aria-label="Main">
               <Sidebar.Item href="#" label="Dashboard" />
             </nav>
-          </Sidebar.Section>
+          </Sidebar.Group>
           <Sidebar.Trigger />
         </Sidebar>,
       );
@@ -288,29 +564,12 @@ describe('Sidebar', () => {
       expect(screen.getByRole('link', { name: 'Dashboard' })).toBe(item);
     });
 
-    it('should keep a section that mixes plain content with a mode wrapper', () => {
-      render(
-        <Sidebar collapsed>
-          <Sidebar.Section data-testid="section">
-            <Sidebar.Expanded>
-              <span>Northwind</span>
-            </Sidebar.Expanded>
-            <Sidebar.Trigger />
-          </Sidebar.Section>
-        </Sidebar>,
-      );
-      expect(screen.getByTestId('section')).toBeInTheDocument();
-      expect(screen.queryByText('Northwind')).not.toBeInTheDocument();
-    });
-
     it('should apply className to wrapper', () => {
       const { container } = render(
         <Sidebar>
-          <Sidebar.Section className="custom-wrapper">
-            <Sidebar.Expanded>
-              <div>Content</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group className="custom-wrapper">
+            <div>Content</div>
+          </Sidebar.Group>
         </Sidebar>,
       );
       const wrapper = container.querySelector('.custom-wrapper');
@@ -421,63 +680,13 @@ describe('Sidebar', () => {
     });
   });
 
-  describe('Sidebar.SectionHeader', () => {
-    it('should render its text when expanded', () => {
-      render(
-        <Sidebar>
-          <Sidebar.SectionHeader>Products</Sidebar.SectionHeader>
-        </Sidebar>,
-      );
-      expect(screen.getByText('Products')).not.toHaveClass('sr-only');
-    });
-
-    // Figma's collapsed rail shows the heading cut short ("P…"), not an empty gap.
-    it('should keep its text visible and cut short when collapsed', () => {
-      render(
-        <Sidebar collapsed>
-          <Sidebar.SectionHeader>Products</Sidebar.SectionHeader>
-        </Sidebar>,
-      );
-      const text = screen.getByText('Products');
-      expect(text).not.toHaveClass('sr-only');
-      expect(text).toHaveClass('truncate');
-    });
-
-    it('should name a group through aria-labelledby in both modes', () => {
-      render(
-        <Sidebar collapsed>
-          <Sidebar.SectionHeader id="products">Products</Sidebar.SectionHeader>
-          <nav aria-labelledby="products" />
-        </Sidebar>,
-      );
-      expect(screen.getByRole('navigation', { name: 'Products' })).toBeInTheDocument();
-    });
-
-    it('should forward ref, className and rest props to the root', () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Sidebar>
-          <Sidebar.SectionHeader ref={ref} className="custom-class" data-testid="section-header">
-            Products
-          </Sidebar.SectionHeader>
-        </Sidebar>,
-      );
-      const header = screen.getByTestId('section-header');
-      expect(header).toHaveClass('custom-class');
-      expect(header).toHaveAttribute('data-slot', 'sidebar-section-header');
-      expect(ref.current).toBe(header);
-    });
-  });
-
   describe('Focus', () => {
     it('should keep focus on the trigger when toggled from the keyboard', async () => {
       const user = userEvent.setup();
       render(
         <Sidebar>
           <Sidebar.Header>
-            <Sidebar.Expanded>
-              <span>Northwind</span>
-            </Sidebar.Expanded>
+            <span>Northwind</span>
             <Sidebar.Trigger />
           </Sidebar.Header>
         </Sidebar>,
@@ -492,54 +701,14 @@ describe('Sidebar', () => {
     });
   });
 
-  describe('Sidebar compound component', () => {
-    it('should update all sections when toggled', async () => {
-      const user = userEvent.setup();
-      render(
-        <Sidebar defaultCollapsed={false}>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Expanded 1</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Collapsed 1</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Expanded 2</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Collapsed 2</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
-          <Sidebar.Trigger />
-        </Sidebar>,
-      );
-
-      expect(screen.getByText('Expanded 1')).toBeInTheDocument();
-      expect(screen.getByText('Expanded 2')).toBeInTheDocument();
-
-      const trigger = screen.getByRole('button');
-      await user.click(trigger);
-
-      expect(screen.getByText('Collapsed 1')).toBeInTheDocument();
-      expect(screen.getByText('Collapsed 2')).toBeInTheDocument();
-      expect(screen.queryByText('Expanded 1')).not.toBeInTheDocument();
-      expect(screen.queryByText('Expanded 2')).not.toBeInTheDocument();
-    });
-  });
-
   // Snapshot Tests
   describe('Sidebar Snapshots', () => {
     it('matches snapshot for a navigation item', () => {
       const { container } = render(
         <Sidebar collapsed={false}>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <Sidebar.Item href="/dashboard" label="Dashboard" active />
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <Sidebar.Item href="/dashboard" label="Dashboard" active />
+          </Sidebar.Group>
         </Sidebar>,
       );
       expect(container.firstChild).toMatchSnapshot();
@@ -548,11 +717,9 @@ describe('Sidebar', () => {
     it('matches snapshot for expanded sidebar', () => {
       const { container } = render(
         <Sidebar collapsed={false}>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Section 1</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <div>Group 1</div>
+          </Sidebar.Group>
           <Sidebar.Trigger />
         </Sidebar>,
       );
@@ -562,41 +729,27 @@ describe('Sidebar', () => {
     it('matches snapshot for collapsed sidebar', () => {
       const { container } = render(
         <Sidebar collapsed>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Expanded</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Collapsed</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <div>Workspace</div>
+          </Sidebar.Group>
           <Sidebar.Trigger />
         </Sidebar>,
       );
       expect(container.firstChild).toMatchSnapshot();
     });
 
-    it('matches snapshot for sidebar with multiple sections', () => {
+    it('matches snapshot for sidebar with multiple groups', () => {
       const { container } = render(
         <Sidebar>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Section 1</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Section 2</div>
-            </Sidebar.Expanded>
-            <Sidebar.Collapsed>
-              <div>Section 2 Collapsed</div>
-            </Sidebar.Collapsed>
-          </Sidebar.Section>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <div>Section 3</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <div>Group 1</div>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <div>Group 2</div>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <div>Group 3</div>
+          </Sidebar.Group>
           <Sidebar.Trigger />
         </Sidebar>,
       );
@@ -606,11 +759,9 @@ describe('Sidebar', () => {
     it('matches snapshot for sidebar with className', () => {
       const { container } = render(
         <Sidebar>
-          <Sidebar.Section className="custom-wrapper">
-            <Sidebar.Expanded>
-              <div>Content</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group className="custom-wrapper">
+            <div>Content</div>
+          </Sidebar.Group>
         </Sidebar>,
       );
       expect(container.firstChild).toMatchSnapshot();
@@ -621,16 +772,14 @@ describe('Sidebar', () => {
     it('should render an anchor with icon and label when expanded', () => {
       render(
         <Sidebar>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <Sidebar.Item
-                href="/dashboard"
-                icon={() => <svg data-testid="icon" />}
-                label="Dashboard"
-                active
-              />
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <Sidebar.Item
+              href="/dashboard"
+              icon={() => <svg data-testid="icon" />}
+              label="Dashboard"
+              active
+            />
+          </Sidebar.Group>
         </Sidebar>,
       );
       const link = screen.getByRole('link', { name: 'Dashboard' });
@@ -655,13 +804,11 @@ describe('Sidebar', () => {
       );
       render(
         <Sidebar>
-          <Sidebar.Section>
-            <Sidebar.Expanded>
-              <Sidebar.Item asChild icon={() => <svg data-testid="icon" />} label="Balances">
-                <RouterLink to="/balances" />
-              </Sidebar.Item>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+          <Sidebar.Group>
+            <Sidebar.Item asChild icon={() => <svg data-testid="icon" />} label="Balances">
+              <RouterLink to="/balances" />
+            </Sidebar.Item>
+          </Sidebar.Group>
         </Sidebar>,
       );
       const link = screen.getByRole('link', { name: 'Balances' });
@@ -673,6 +820,119 @@ describe('Sidebar', () => {
   });
 });
 
+describe('SidebarProvider', () => {
+  const State = () => {
+    const { collapsed, setCollapsed, toggle } = useSidebar();
+    return (
+      <div>
+        <output>{collapsed ? 'collapsed' : 'expanded'}</output>
+        <button type="button" onClick={() => setCollapsed(true)}>
+          Collapse
+        </button>
+        <button type="button" onClick={toggle}>
+          Toggle
+        </button>
+      </div>
+    );
+  };
+
+  it('lets a trigger outside the sidebar toggle it and point at it', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider>
+        <Sidebar data-testid="sidebar" />
+        <Sidebar.Trigger />
+      </SidebarProvider>,
+    );
+    const sidebar = screen.getByTestId('sidebar');
+    const trigger = screen.getByRole('button', { name: 'Collapse sidebar' });
+    expect(trigger).toHaveAttribute('aria-controls', sidebar.id);
+    expect(trigger).not.toHaveClass('ml-auto');
+
+    await user.click(trigger);
+
+    expect(sidebar).toHaveAttribute('data-state', 'collapsed');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).not.toHaveClass('mx-auto');
+  });
+
+  it('points an outside trigger at a sidebar that has its own id', () => {
+    render(
+      <SidebarProvider>
+        <Sidebar id="app-nav" />
+        <Sidebar.Trigger />
+      </SidebarProvider>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute('aria-controls', 'app-nav');
+  });
+
+  it('gives useSidebar the state, setCollapsed and toggle', async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider>
+        <Sidebar data-testid="sidebar" />
+        <State />
+      </SidebarProvider>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('expanded');
+
+    await user.click(screen.getByRole('button', { name: 'Collapse' }));
+    expect(screen.getByRole('status')).toHaveTextContent('collapsed');
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'collapsed');
+
+    await user.click(screen.getByRole('button', { name: 'Toggle' }));
+    expect(screen.getByRole('status')).toHaveTextContent('expanded');
+  });
+
+  it('starts collapsed with defaultCollapsed', () => {
+    render(
+      <SidebarProvider defaultCollapsed>
+        <Sidebar data-testid="sidebar" />
+      </SidebarProvider>,
+    );
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'collapsed');
+  });
+
+  it('only calls onCollapsedChange when controlled, and only on a change', async () => {
+    const user = userEvent.setup();
+    const handleChange = vi.fn();
+    render(
+      <SidebarProvider collapsed={false} onCollapsedChange={handleChange}>
+        <Sidebar data-testid="sidebar" />
+        <State />
+      </SidebarProvider>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Collapse' }));
+
+    expect(handleChange).toHaveBeenCalledExactlyOnceWith(true);
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded');
+  });
+
+  it('leaves the state to the provider: the sidebar ignores its own state props under one', () => {
+    render(
+      <SidebarProvider>
+        <Sidebar collapsed data-testid="sidebar" />
+      </SidebarProvider>,
+    );
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded');
+  });
+
+  it('works inside a sidebar that has no provider', () => {
+    render(
+      <Sidebar defaultCollapsed>
+        <State />
+      </Sidebar>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('collapsed');
+  });
+
+  it('throws outside a provider and a sidebar', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => render(<State />)).toThrow('useSidebar must be used within a <SidebarProvider>');
+    error.mockRestore();
+  });
+});
+
 describe('data-slot', () => {
   it('marks each part with data-slot', () => {
     render(
@@ -680,16 +940,14 @@ describe('data-slot', () => {
         <Sidebar.Header data-testid="header">
           <Sidebar.Trigger />
         </Sidebar.Header>
-        <Sidebar.Section data-testid="section">
-          <Sidebar.Expanded>
-            <Sidebar.Item href="#" label="Dashboard" />
-          </Sidebar.Expanded>
-        </Sidebar.Section>
+        <Sidebar.Group data-testid="section">
+          <Sidebar.Item href="#" label="Dashboard" />
+        </Sidebar.Group>
       </Sidebar>,
     );
     expect(screen.getByTestId('sidebar')).toHaveAttribute('data-slot', 'sidebar');
     expect(screen.getByTestId('header')).toHaveAttribute('data-slot', 'sidebar-header');
-    expect(screen.getByTestId('section')).toHaveAttribute('data-slot', 'sidebar-section');
+    expect(screen.getByTestId('section')).toHaveAttribute('data-slot', 'sidebar-group');
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
       'data-slot',
       'sidebar-item',

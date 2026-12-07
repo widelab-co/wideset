@@ -6,6 +6,7 @@ import { useSidebarContext } from './Sidebar.context';
 import type { SidebarItemProps } from './Sidebar.types';
 import {
   sidebarItemIconVariants,
+  sidebarItemLabelVariants,
   sidebarItemMotionVariants,
   sidebarItemSuffixVariants,
   sidebarItemVariants,
@@ -26,7 +27,6 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
       children,
       onClick,
       defaultMotion,
-      'aria-label': ariaLabelProp,
       ...props
     },
     ref,
@@ -34,9 +34,6 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
     const { isCollapsed, motion: inheritedMotion } = useSidebarContext();
     const motion = defaultMotion ?? inheritedMotion;
     const Comp = asChild ? Slot : 'a';
-
-    const ariaLabel =
-      ariaLabelProp ?? (isCollapsed && typeof label === 'string' ? label : undefined);
 
     return (
       <Comp
@@ -47,7 +44,6 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
           sidebarItemMotionVariants({ enabled: motion }),
           className,
         )}
-        aria-label={ariaLabel}
         aria-current={active ? 'page' : undefined}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : undefined}
@@ -58,13 +54,22 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
       >
         {asChild ? <Slottable>{children}</Slottable> : null}
         {Icon ? <Icon className={sidebarItemIconVariants({ active })} /> : null}
-        {isCollapsed ? null : (
-          <span className="typography-label-strong-sm min-w-0 flex-1 truncate">{label}</span>
-        )}
-        {isCollapsed || suffix == null ? null : (
+        {/* The label and the suffix stay mounted in both modes: collapsed they fade out and the
+            row clips them, so the icon never moves and the link keeps its name from its text. */}
+        <span
+          data-slot="sidebar-item-label"
+          className={sidebarItemLabelVariants({ collapsed: isCollapsed, motion })}
+        >
+          {label}
+        </span>
+        {suffix == null ? null : (
           <span
             data-slot="sidebar-item-suffix"
-            className={sidebarItemSuffixVariants({ onHover: suffixOnHover })}
+            className={sidebarItemSuffixVariants({
+              onHover: suffixOnHover,
+              collapsed: isCollapsed,
+              motion,
+            })}
           >
             {suffix}
           </span>

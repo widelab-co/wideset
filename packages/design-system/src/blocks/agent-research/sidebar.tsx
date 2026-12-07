@@ -1,4 +1,4 @@
-// TODO(custom): the account menu is composed by hand, and the Search row turns into a TextInput in place; a thread group cannot fold (Sidebar.SectionHeader is a heading only) and Sidebar has no search part.
+// TODO(custom): the account menu is composed by hand, and the Search row turns into a TextInput in place; a thread group cannot fold (Sidebar.GroupTitle is a heading only) and Sidebar has no search part.
 import {
   RiAddLine,
   RiArrowDownSLine,
@@ -18,13 +18,21 @@ import {
   type SidebarProps,
   TextInput,
 } from '@wideset/react';
-import { type MouseEvent, useEffect, useId, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
 import { BrandMark } from './brand-mark';
 import { useModifier } from './keyboard-key';
 import type { Mode, ThreadGroup } from './model';
 import { PersonAvatar } from './person-avatar';
 import { ThreadMark } from './thread-mark';
+
+/** Content with no place in the collapsed rail: it stays mounted, fades out and leaves the tab order. */
+const RAIL_HIDDEN =
+  'transition-[opacity,visibility] duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:invisible group-data-[state=collapsed]/sidebar:opacity-0';
+
+/** Text beside something the rail keeps (the mark, the avatar): it fades while the rail clips it. */
+const RAIL_FADED =
+  'transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0';
 
 type AgentSidebarProps = Pick<SidebarProps, 'id' | 'collapsed' | 'onCollapsedChange'> & {
   product: string;
@@ -78,7 +86,6 @@ export function AgentSidebar({
   const searchRow = useRef<HTMLButtonElement>(null);
   /** Search was left from the keyboard: the cursor goes back to the Search row it came from. */
   const backToRow = useRef(false);
-  const groupId = useId();
   const thread = mode === 'chat' ? 'chat' : 'session';
   const modifier = useModifier();
   /** A shortcut as a row's hint: "⌘K" on Apple keyboards, "Ctrl K" elsewhere. */
@@ -147,44 +154,38 @@ export function AgentSidebar({
 
   return (
     <Sidebar {...props}>
-      <Sidebar.Header>
+      <Sidebar.Header className="pb-ws-0">
         <div className="gap-ws-7 flex flex-col">
-          <Sidebar.Expanded>
-            <div className="gap-ws-7 flex flex-col">
-              <div className="gap-ws-7 pt-ws-3 pb-ws-3 flex items-center">
-                <BrandMark className="size-ws-15" />
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="typography-label-strong-sm text-ws-static-strong truncate">
-                    {product}
-                  </span>
-                  <span className="typography-caption-md text-ws-static-subtle truncate">
-                    {workspace}
-                  </span>
-                </div>
+          <div className="gap-ws-7 flex flex-col">
+            <div className="gap-ws-7 pb-ws-3 flex items-center">
+              <BrandMark className="size-ws-15" />
+              <div className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
+                <span className="typography-label-strong-sm text-ws-static-strong truncate">
+                  {product}
+                </span>
+                <span className="typography-caption-md text-ws-static-subtle truncate">
+                  {workspace}
+                </span>
               </div>
-              <SegmentedControl
-                size="sm"
-                variant="fullWidth"
-                aria-label="Mode"
-                value={mode}
-                onValueChange={(value) => onModeChange(value as Mode)}
-              >
-                <SegmentedControl.Item value="chat">
-                  <SegmentedControl.Icon icon={RiChat1Line} />
-                  Chat
-                </SegmentedControl.Item>
-                <SegmentedControl.Item value="code">
-                  <SegmentedControl.Icon icon={RiCodeSSlashLine} />
-                  Code
-                </SegmentedControl.Item>
-              </SegmentedControl>
             </div>
-          </Sidebar.Expanded>
-          <Sidebar.Collapsed>
-            <div className="pt-ws-3 pb-ws-3 flex justify-center">
-              <BrandMark className="size-ws-15" label={product} />
-            </div>
-          </Sidebar.Collapsed>
+            <SegmentedControl
+              size="sm"
+              variant="fullWidth"
+              className={RAIL_HIDDEN}
+              aria-label="Mode"
+              value={mode}
+              onValueChange={(value) => onModeChange(value as Mode)}
+            >
+              <SegmentedControl.Item value="chat">
+                <SegmentedControl.Icon icon={RiChat1Line} />
+                Chat
+              </SegmentedControl.Item>
+              <SegmentedControl.Item value="code">
+                <SegmentedControl.Icon icon={RiCodeSSlashLine} />
+                Code
+              </SegmentedControl.Item>
+            </SegmentedControl>
+          </div>
 
           <nav aria-label={mode === 'chat' ? 'Chat' : 'Code'} className="gap-ws-2 flex flex-col">
             {/* New and Search act in place, so they are buttons dressed as the rows around them. */}
@@ -251,131 +252,107 @@ export function AgentSidebar({
         </div>
       </Sidebar.Header>
 
-      {/* A section draws only the slot for the state it is in. Thread rows have no icon, so the
-          collapsed rail leaves the list to the expanded sidebar. The scroll area sizes its
-          content to the longest row, so a long title would widen the whole list instead of
-          truncating: `contain-inline-size` keeps the list as wide as its column. */}
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
-          <nav
-            aria-label={mode === 'chat' ? 'Chats' : 'Sessions'}
-            className="gap-ws-9 flex flex-col contain-inline-size"
+      {/* Thread rows have no icon, so the list stays mounted and hides in the collapsed rail.
+          The scroll area sizes its content to the longest row, so a long title would widen the
+          whole list instead of truncating: `contain-inline-size` keeps the list as wide as its
+          column. */}
+      <Sidebar.Content>
+        <nav
+          aria-label={mode === 'chat' ? 'Chats' : 'Sessions'}
+          className={`gap-ws-9 flex flex-col contain-inline-size ${RAIL_HIDDEN}`}
+        >
+          {shown.map((group) => (
+            <Sidebar.Group key={group.id}>
+              <Sidebar.GroupTitle>{group.label}</Sidebar.GroupTitle>
+              {!group.fixed && (
+                <Sidebar.GroupAction>
+                  <IconButton
+                    icon={RiAddLine}
+                    variant="secondary"
+                    preset="ghost"
+                    size="xs"
+                    aria-label={`New ${thread} in ${group.label}`}
+                    onClick={() => onNew(group.id)}
+                  />
+                </Sidebar.GroupAction>
+              )}
+              {group.threads.map((item) => {
+                const working = item.id === workingId;
+                return (
+                  <Sidebar.Item
+                    key={item.id}
+                    href={`#${item.id}`}
+                    label={item.title}
+                    nested={item.child}
+                    active={item.id === openId}
+                    suffix={
+                      working || item.state || item.pullRequest ? (
+                        <ThreadMark thread={item} working={working} />
+                      ) : undefined
+                    }
+                    onClick={act(() => onOpen(item.id))}
+                  />
+                );
+              })}
+            </Sidebar.Group>
+          ))}
+          {/* Always there, so a screen reader hears when the search finds nothing. */}
+          <p
+            role="status"
+            className={
+              nothingFound ? 'typography-body-md text-ws-static-subtle px-ws-5' : 'sr-only'
+            }
           >
-            {shown.map((group) => (
-              <div
-                key={group.id}
-                role="group"
-                aria-labelledby={`${groupId}-${group.id}`}
-                className="gap-ws-2 flex flex-col"
-              >
-                {/* The header's one action ends the row 4px in, its icon on the suffixes' edge. */}
-                <div className="flex items-end">
-                  <Sidebar.SectionHeader id={`${groupId}-${group.id}`} className="flex-1">
-                    {group.label}
-                  </Sidebar.SectionHeader>
-                  {!group.fixed && (
-                    <IconButton
-                      icon={RiAddLine}
-                      variant="secondary"
-                      preset="ghost"
-                      size="xs"
-                      aria-label={`New ${thread} in ${group.label}`}
-                      className="mr-ws-3"
-                      onClick={() => onNew(group.id)}
-                    />
-                  )}
-                </div>
-                {group.threads.map((item) => {
-                  const working = item.id === workingId;
-                  return (
-                    <Sidebar.Item
-                      key={item.id}
-                      href={`#${item.id}`}
-                      label={item.title}
-                      nested={item.child}
-                      active={item.id === openId}
-                      suffix={
-                        working || item.state || item.pullRequest ? (
-                          <ThreadMark thread={item} working={working} />
-                        ) : undefined
-                      }
-                      onClick={act(() => onOpen(item.id))}
-                    />
-                  );
-                })}
-              </div>
-            ))}
-            {/* Always there, so a screen reader hears when the search finds nothing. */}
-            <p
-              role="status"
-              className={
-                nothingFound ? 'typography-body-md text-ws-static-subtle px-ws-5' : 'sr-only'
-              }
-            >
-              {nothingFound ? `No ${thread}s match “${query.trim()}”` : ''}
-            </p>
-          </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+            {nothingFound ? `No ${thread}s match “${query.trim()}”` : ''}
+          </p>
+        </nav>
+      </Sidebar.Content>
 
       <Sidebar.Footer>
         {/* On the grey ground the line keeps the nav's inset: run edge to edge, it would stop
             short of the page and read as broken. */}
         <div className="border-ws-static-base pt-ws-5 border-t">
-          <Sidebar.Expanded>
-            <DropdownMenu>
-              <DropdownMenu.Trigger asChild>
-                <button
-                  type="button"
-                  className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default flex w-full items-center text-left"
-                >
-                  <PersonAvatar name={account.name} initials={account.initials} color="teal" />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="typography-label-strong-sm text-ws-static-base truncate">
-                      {account.name}
-                    </span>
-                    <span className="typography-caption-md text-ws-static-subtle truncate">
-                      {account.email}
-                    </span>
+          <DropdownMenu>
+            <DropdownMenu.Trigger asChild>
+              <button
+                type="button"
+                className="gap-ws-5 px-ws-5 py-ws-3 rounded-ws-control-lg hover:bg-ws-dynamic-tertiary-alpha-strong-default focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default group-data-[state=collapsed]/sidebar:px-ws-2 flex w-full items-center text-left transition-[padding] duration-(--ws-motion-duration-slow)"
+              >
+                <PersonAvatar name={account.name} initials={account.initials} color="teal" />
+                <span className={`flex min-w-0 flex-1 flex-col ${RAIL_FADED}`}>
+                  <span className="typography-label-strong-sm text-ws-static-base truncate">
+                    {account.name}
                   </span>
-                  <RiArrowDownSLine
-                    aria-hidden="true"
-                    className="size-ws-9 text-ws-static-strong"
-                  />
-                </button>
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Content side="top" align="start" className="w-[14rem]">
-                <DropdownMenu.Item>
-                  <ListItem.Prefix>
-                    <RiSettingsLine className="size-ws-9" />
-                  </ListItem.Prefix>
-                  <ListItem.Content>
-                    <ListItem.Label>Account settings</ListItem.Label>
-                  </ListItem.Content>
-                </DropdownMenu.Item>
-                <DropdownMenu.Separator />
-                <DropdownMenu.Item variant="danger">
-                  <ListItem.Prefix>
-                    <RiLogoutBoxRLine className="size-ws-9" />
-                  </ListItem.Prefix>
-                  <ListItem.Content>
-                    <ListItem.Label>Log out</ListItem.Label>
-                  </ListItem.Content>
-                </DropdownMenu.Item>
-              </DropdownMenu.Content>
-            </DropdownMenu>
-          </Sidebar.Expanded>
-          <Sidebar.Collapsed>
-            <div className="flex justify-center">
-              <PersonAvatar
-                name={account.name}
-                initials={account.initials}
-                color="teal"
-                title={account.name}
-                alt={account.name}
-              />
-            </div>
-          </Sidebar.Collapsed>
+                  <span className="typography-caption-md text-ws-static-subtle truncate">
+                    {account.email}
+                  </span>
+                </span>
+                <RiArrowDownSLine
+                  aria-hidden="true"
+                  className={`size-ws-9 text-ws-static-strong ${RAIL_FADED}`}
+                />
+              </button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top" align="start" className="w-[14rem]">
+              <DropdownMenu.Item>
+                <ListItem.Prefix>
+                  <RiSettingsLine className="size-ws-9" />
+                </ListItem.Prefix>
+                <ListItem.Content>
+                  <ListItem.Label>Account settings</ListItem.Label>
+                </ListItem.Content>
+              </DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item variant="danger">
+                <ListItem.Prefix>
+                  <RiLogoutBoxRLine className="size-ws-9" />
+                </ListItem.Prefix>
+                <ListItem.Content>
+                  <ListItem.Label>Log out</ListItem.Label>
+                </ListItem.Content>
+              </DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
         </div>
       </Sidebar.Footer>
     </Sidebar>

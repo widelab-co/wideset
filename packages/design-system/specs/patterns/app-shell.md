@@ -18,7 +18,7 @@ ToastProvider                       — once, around the whole app
 └ AppShell direction="…"           — full-height row; the direction's background
   ├ Sidebar                         — navigation; owns collapsed state; surface from AppShell
   │ ├ Sidebar.Header                — product name + Sidebar.Trigger
-  │ └ Sidebar.Section scrollable    — nav > Sidebar.Item, one tree for both modes
+  │ └ Sidebar.Content               — nav > Sidebar.Item, one tree for both modes; scrolls
   └ AppShell.Main                   — <main>, the only scroll container for page content
     ├ SystemAlert                   — optional, page-level notice, first
     ├ header                        — Breadcrumbs (optional), h1, page actions
@@ -54,18 +54,16 @@ export function Shell({ current, children }: { current: string; children: ReactN
       <AppShell direction="inset">
         <Sidebar>
           <Sidebar.Header>
-            <div className="gap-ws-7 py-ws-3 flex items-center">
-              <Sidebar.Expanded>
-                <span className="typography-label-strong-sm text-ws-static-strong pl-ws-5">
-                  Northwind
-                </span>
-              </Sidebar.Expanded>
-              <Sidebar.Trigger />
+            <div className="flex items-center">
+              <span className="typography-label-strong-sm text-ws-static-strong indent-ws-5 min-w-0 flex-1 truncate transition-opacity duration-(--ws-motion-duration-slow) group-data-[state=collapsed]/sidebar:opacity-0">
+                Northwind
+              </span>
             </div>
+            <Sidebar.Trigger />
           </Sidebar.Header>
-          <Sidebar.Section scrollable>
+          <Sidebar.Content>
             <Nav current={current} />
-          </Sidebar.Section>
+          </Sidebar.Content>
         </Sidebar>
 
         <AppShell.Main>
@@ -95,6 +93,9 @@ export function Shell({ current, children }: { current: string; children: ReactN
 active={…}><Link to="/projects" /></Sidebar.Item>`. Icon and label are injected into the link.
 - **Controlled collapse.** `collapsed` + `onCollapsedChange` on `Sidebar` when the state must
   persist (user setting) or follow the viewport; `defaultCollapsed` otherwise.
+- **Toggle in the page bar.** Wrap the shell in `SidebarProvider` and put `Sidebar.Trigger` in the
+  page's top bar; `useSidebar()` gives any page component the state. The state props then go on
+  the provider, not on `Sidebar`.
 - **Nested pages.** Put `Breadcrumbs` above the `h1` in the page header.
 - **Page sections.** Inside `main`, group content in `Card`s on a `grid` (`grid
 grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-ws-11`) or stack sections with `gap-ws-12`.
@@ -103,9 +104,11 @@ grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-ws-11`) or stack sections wit
 
 ## Rules
 
-- Write the navigation and the trigger once: one tree serves both modes and keeps focus across a
-  toggle. `Sidebar.Expanded` / `Sidebar.Collapsed` wrap only what exists in one mode, as the
-  product name does in the example.
+- Write the sidebar once: one tree serves both modes and nothing unmounts on a toggle, so focus
+  and state survive it. Never render a part of it conditionally on `collapsed`. Content of your
+  own that the rail has no room for hides off the root's state
+  (`group-data-[state=collapsed]/sidebar:opacity-0`, plus `invisible` when it holds a control), as
+  the product name does in the example.
 - `AppShell.Main` is the only scroll container and already stops a wide table from pushing the
   layout out; do not add a second scrolling wrapper around the page.
 - The direction lives on `AppShell` alone. Do not pass the sidebar a fill or a border through
@@ -113,7 +116,7 @@ grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-ws-11`) or stack sections wit
 - The page is white (in `inset`, a white card) and cards on it stay `Card` bordered on that
   white. Only `canvas` leaves the page grey: its content goes in white sections with no border.
 - One active item, set by you from the current path.
-- Keep the top level to about seven items; group the rest under `Sidebar.SectionHeader`s instead of nesting deeply.
+- Keep the top level to about seven items; group the rest in `Sidebar.Group`s with a `Sidebar.GroupTitle` instead of nesting deeply.
 - Hide pages the user will never reach. `disabled` is for something they could unlock.
 - Wideset ships no router. Routing, data fetching, authentication and URL state belong to the app.
   In Next.js the shell is a client component; the layout that renders it can stay a Server

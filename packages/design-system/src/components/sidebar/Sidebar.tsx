@@ -1,26 +1,26 @@
 import type * as React from 'react';
 
 import type { SidebarProps } from './Sidebar.types';
-import { SidebarCollapsed } from './SidebarCollapsed';
-import { SidebarExpanded } from './SidebarExpanded';
+import { SidebarContent } from './SidebarContent';
 import { SidebarFooter } from './SidebarFooter';
+import { SidebarGroup } from './SidebarGroup';
+import { SidebarGroupAction } from './SidebarGroupAction';
+import { SidebarGroupTitle } from './SidebarGroupTitle';
 import { SidebarHeader } from './SidebarHeader';
 import { SidebarItem } from './SidebarItem';
 import { SidebarRoot } from './SidebarRoot';
-import { SidebarSection } from './SidebarSection';
-import { SidebarSectionHeader } from './SidebarSectionHeader';
 import { SidebarTrigger } from './SidebarTrigger';
 
 type SidebarWithSubComponents = React.ForwardRefExoticComponent<
   SidebarProps & React.RefAttributes<HTMLDivElement>
 > & {
   Header: typeof SidebarHeader;
+  Content: typeof SidebarContent;
   Footer: typeof SidebarFooter;
-  Section: typeof SidebarSection;
-  SectionHeader: typeof SidebarSectionHeader;
+  Group: typeof SidebarGroup;
+  GroupTitle: typeof SidebarGroupTitle;
+  GroupAction: typeof SidebarGroupAction;
   Item: typeof SidebarItem;
-  Expanded: typeof SidebarExpanded;
-  Collapsed: typeof SidebarCollapsed;
   Trigger: typeof SidebarTrigger;
 };
 
@@ -28,12 +28,12 @@ const Sidebar = SidebarRoot as SidebarWithSubComponents;
 
 Sidebar.displayName = 'Sidebar';
 Sidebar.Header = SidebarHeader;
+Sidebar.Content = SidebarContent;
 Sidebar.Footer = SidebarFooter;
-Sidebar.Section = SidebarSection;
-Sidebar.SectionHeader = SidebarSectionHeader;
+Sidebar.Group = SidebarGroup;
+Sidebar.GroupTitle = SidebarGroupTitle;
+Sidebar.GroupAction = SidebarGroupAction;
 Sidebar.Item = SidebarItem;
-Sidebar.Expanded = SidebarExpanded;
-Sidebar.Collapsed = SidebarCollapsed;
 Sidebar.Trigger = SidebarTrigger;
 
 export { Sidebar };
