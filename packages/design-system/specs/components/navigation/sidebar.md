@@ -221,8 +221,10 @@ The root fills its parent's height; place it in a full-height flex row next to t
 
 ## Gotchas
 
-- A `Sidebar.Section` whose only children are `Sidebar.Expanded` / `Sidebar.Collapsed` renders
-  nothing in a mode it has no content for; any other section stays in both modes.
+- A `Sidebar.Section` renders in both modes. To show a section in one mode only, wrap the whole
+  section: `<Sidebar.Expanded><Sidebar.Section>…</Sidebar.Section></Sidebar.Expanded>`. A
+  `Sidebar.Expanded` inside the section hides only its content: the empty section stays and
+  still takes a gap, and a `scrollable` one the free height.
 - A `Sidebar.Trigger` inside `Sidebar.Expanded` or `Sidebar.Collapsed` unmounts on toggle and
   loses focus; keep one trigger outside them.
 - A row action (a "…" menu) is a button and cannot sit in `suffix`: the row is a link. Lay it

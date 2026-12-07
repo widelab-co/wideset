@@ -454,11 +454,11 @@ export default function Page() {
     <main>
       <h1>${marker}</h1>
       <Sidebar collapsed>
-        <SidebarSection>
-          <SidebarExpanded>
+        <SidebarExpanded>
+          <SidebarSection>
             <SidebarItem href="#" label="Inbox" />
-          </SidebarExpanded>
-        </SidebarSection>
+          </SidebarSection>
+        </SidebarExpanded>
       </Sidebar>
       <Switch>
         <SwitchLabel>Wi-Fi</SwitchLabel>
@@ -511,7 +511,7 @@ const openingTag = (html, attribute) =>
 
 const SERVER_PART_CHECKS = [
   [
-    'Sidebar drops a section whose only content is hidden while collapsed',
+    'Sidebar drops a section wrapped in Sidebar.Expanded while collapsed',
     (html) => !html.includes('data-slot="sidebar-section"'),
   ],
   [

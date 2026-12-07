@@ -254,14 +254,14 @@ describe('Sidebar', () => {
       expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
     });
 
-    it('should not render section when collapsed and Sidebar.Collapsed is omitted', () => {
+    it('should not render a section wrapped in Sidebar.Expanded when collapsed', () => {
       const { container } = render(
         <Sidebar collapsed>
-          <Sidebar.Section className="custom-wrapper">
-            <Sidebar.Expanded>
+          <Sidebar.Expanded>
+            <Sidebar.Section className="custom-wrapper">
               <div>Expanded Content</div>
-            </Sidebar.Expanded>
-          </Sidebar.Section>
+            </Sidebar.Section>
+          </Sidebar.Expanded>
         </Sidebar>,
       );
       expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();

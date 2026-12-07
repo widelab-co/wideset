@@ -302,8 +302,8 @@ export const Composition: Story = {
             )}
           </nav>
         </Sidebar.Section>
-        <Sidebar.Section>
-          <Sidebar.Expanded>
+        <Sidebar.Expanded>
+          <Sidebar.Section>
             <div className="rounded-ws-container-md border-ws-static-base bg-ws-static-container p-ws-9 flex items-center border">
               <div className="gap-ws-5 flex flex-1 flex-col">
                 <div className="text-ws-dynamic-secondary-default typography-label-strong-sm flex items-center justify-between">
@@ -316,8 +316,8 @@ export const Composition: Story = {
                 </span>
               </div>
             </div>
-          </Sidebar.Expanded>
-        </Sidebar.Section>
+          </Sidebar.Section>
+        </Sidebar.Expanded>
         <Sidebar.Section>
           <Sidebar.Expanded>
             <div className="rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex items-center">

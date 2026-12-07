@@ -48,15 +48,15 @@ const serverRender = async (node: React.ReactNode) => {
 };
 
 describe.each(forms)('a part %s', (_, form) => {
-  it('Sidebar drops a section whose only content is hidden while collapsed', async () => {
+  it('Sidebar drops a section wrapped in Sidebar.Expanded while collapsed', async () => {
     const Expanded = form(SidebarExpanded);
     const container = await serverRender(
       <Sidebar collapsed>
-        <SidebarSection>
-          <Expanded>
+        <Expanded>
+          <SidebarSection>
             <SidebarItem href="#" label="Inbox" />
-          </Expanded>
-        </SidebarSection>
+          </SidebarSection>
+        </Expanded>
       </Sidebar>,
     );
 

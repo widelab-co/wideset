@@ -79,13 +79,13 @@ export function OnboardingSidebar({ progress }: { progress: string }) {
         </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
+      <Sidebar.Expanded>
+        <Sidebar.Section scrollable>
           <nav aria-label="Workspace" className="flex flex-col">
             {mainLinks.map(link)}
           </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+        </Sidebar.Section>
+      </Sidebar.Expanded>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">
