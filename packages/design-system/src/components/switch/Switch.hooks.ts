@@ -1,9 +1,5 @@
 import { useCallback, useLayoutEffect, useState } from 'react';
 
-/**
- * False on the server and in the first client render, true right after mount, so the switch can
- * point `aria-describedby` at its description's id before the description registers.
- */
 export const useHasMounted = () => {
   const [hasMounted, setHasMounted] = useState(false);
   useLayoutEffect(() => setHasMounted(true), []);
