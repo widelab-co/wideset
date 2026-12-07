@@ -9,22 +9,12 @@ import {
   RiSettingsLine,
   RiUserSharedLine,
 } from '@remixicon/react';
-import { Avatar, DropdownMenu, ListItem } from '@wideset/react';
-import { useSyncExternalStore } from 'react';
+import { Avatar, DropdownMenu, ListItem, useModifier } from '@wideset/react';
 
 import { type Account, type Theme, THEMES, type Workspace } from './data';
 import { MenuChoice } from './menu-choice';
 import { MenuSub } from './menu-sub';
 import { PersonAvatar } from './person-avatar';
-
-const never = () => () => {};
-const apple = () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl');
-
-/**
- * ⌘ on Apple keyboards, Ctrl elsewhere. The server, which has no keyboard, renders Ctrl
- * and the browser corrects it after hydration, so a server-rendered page does not mismatch.
- */
-const useModifier = () => useSyncExternalStore(never, apple, () => 'Ctrl');
 
 type AccountMenuProps = {
   open: boolean;

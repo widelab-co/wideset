@@ -1,7 +1,7 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
+import type * as React from 'react';
 
-import type { ModalProps, ModalTriggerProps } from './Modal.types';
+import type { ModalProps } from './Modal.types';
 import { ModalBody } from './ModalBody';
 import { ModalClose } from './ModalClose';
 import { ModalContent } from './ModalContent';
@@ -10,6 +10,7 @@ import { ModalFooter } from './ModalFooter';
 import { ModalHeader } from './ModalHeader';
 import { ModalOverlay } from './ModalOverlay';
 import { ModalTitle } from './ModalTitle';
+import { ModalTrigger } from './ModalTrigger';
 
 const Modal = ((props: ModalProps) => (
   <ModalPrimitive.Root {...props} />
@@ -34,11 +35,6 @@ Modal.Footer = ModalFooter;
 Modal.Header = ModalHeader;
 Modal.Overlay = ModalOverlay;
 Modal.Title = ModalTitle;
-export const ModalTrigger = React.forwardRef<
-  React.ComponentRef<typeof ModalPrimitive.Trigger>,
-  ModalTriggerProps
->((props, ref) => <ModalPrimitive.Trigger ref={ref} data-slot="modal-trigger" {...props} />);
-ModalTrigger.displayName = 'Modal.Trigger';
 Modal.Trigger = ModalTrigger;
 
 export { Modal };
