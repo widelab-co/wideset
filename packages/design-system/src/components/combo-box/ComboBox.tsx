@@ -41,6 +41,7 @@ const ComboBoxBody = ({
   const hasPrefix = React.Children.toArray(triggerChildren).some(
     (child) =>
       React.isValidElement(child) &&
+      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       (child.type === TextInput.Prefix || child.type === ComboBoxPrefix),
   );
 
@@ -90,6 +91,7 @@ const ComboBox = (({
   const isComposable = React.Children.toArray(children).some(
     (child) =>
       React.isValidElement(child) &&
+      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       (child.type === ComboBoxTrigger || child.type === ComboBoxContent),
   );
 

@@ -149,6 +149,15 @@
       }
     },
     {
+      // A part written in a Server Component, or inside a component of the consumer's own, has
+      // neither the type nor the displayName its parent compares against.
+      "files": ["packages/design-system/src/components/**/*.{ts,tsx}"],
+      "excludedFiles": ["**/examples/**", "**/*.test.{ts,tsx}", "**/*.stories.{ts,tsx}"],
+      "rules": {
+        "wideset/no-child-identity": "error"
+      }
+    },
+    {
       // Examples are what a consumer copies: the package by name, never a relative library file.
       "files": ["packages/design-system/src/components/*/examples/**/*.{ts,tsx}"],
       "rules": {

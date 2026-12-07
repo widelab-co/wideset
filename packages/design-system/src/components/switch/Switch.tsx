@@ -39,6 +39,7 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
     const [registeredDescriptionId, setRegisteredDescriptionId] = React.useState<string>();
     const childDescriptions = React.Children.toArray(children).filter(
       (child): child is React.ReactElement<{ id?: string }> =>
+        // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
         React.isValidElement(child) && child.type === SwitchDescription,
     );
     const childDescription = childDescriptions[0];

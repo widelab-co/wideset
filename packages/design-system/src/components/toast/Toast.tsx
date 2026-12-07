@@ -31,6 +31,7 @@ const iconsMap: Record<ToastStatus, typeof RiCheckboxCircleFill | null> = {
 };
 
 const isToastSlot = (child: React.ReactNode, slot: React.ElementType) =>
+  // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
   isValidElement(child) && child.type === slot;
 
 const containsToastSlot = (node: React.ReactNode, slot: React.ElementType): boolean => {

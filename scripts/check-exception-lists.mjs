@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Fails when a branch adds an entry to, or raises a count in, the Server Component exception
-// lists. They record what is still broken and may only shrink.
+// Fails when a branch adds to what is known to break in Server Components: an entry in
+// known-failures.ts, or an `eslint-disable` of wideset/no-child-identity. Both may only shrink.
 //
 //   node scripts/check-exception-lists.mjs <base> [head]     e.g. origin/develop HEAD
 import { execFileSync } from 'node:child_process';
@@ -53,17 +53,6 @@ const LISTS = {
         1,
       ]),
     ),
-  'child-identity-exceptions.ts': (source) =>
-    Object.fromEntries(
-      ['allowed', 'toFix'].flatMap((name) =>
-        [...section(source, name).matchAll(/'([^']+)':\s*(?:\{\s*count:\s*)?([^,}]*)/g)].map(
-          ([, path, count]) => [
-            `${name} ${path}`,
-            /^\d+$/.test(count.trim()) ? Number(count) : NaN,
-          ],
-        ),
-      ),
-    ),
 };
 
 const problems = [];
@@ -76,6 +65,37 @@ for (const [file, read] of Object.entries(LISTS)) {
     if (Number.isNaN(count)) problems.push(`${file}: ${entry} needs a plain number as its count`);
     else if (!(entry in was)) problems.push(`${file}: added ${entry}`);
     else if (count > was[entry]) problems.push(`${file}: ${entry} raised ${was[entry]} → ${count}`);
+  }
+}
+
+const RULE = 'wideset/no-child-identity';
+const RULE_FILE = 'tools/eslint-plugin-wideset/rules/no-child-identity.js';
+const SRC = 'packages/design-system/src';
+
+const disables = (ref) => {
+  let output = '';
+  try {
+    output = git('grep', '-c', `eslint-disable.*${RULE}`, ref, '--', SRC);
+  } catch (error) {
+    if (error.status !== 1) throw error;
+  }
+  return Object.fromEntries(
+    output
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => {
+        const [, path, count] = /^[^:]+:(.+):(\d+)$/.exec(line);
+        return [path, Number(count)];
+      }),
+  );
+};
+
+if (git('ls-tree', '--name-only', base, '--', RULE_FILE).trim()) {
+  const was = disables(base);
+  for (const [path, count] of Object.entries(disables(head))) {
+    if (count > (was[path] ?? 0)) {
+      problems.push(`${path}: ${RULE} disabled ${count} times (was ${was[path] ?? 0})`);
+    }
   }
 }
 

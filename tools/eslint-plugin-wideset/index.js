@@ -168,4 +168,9 @@ const noComments = {
   },
 };
 
-module.exports = { rules: { 'no-comments': noComments } };
+module.exports = {
+  rules: {
+    'no-child-identity': require('./rules/no-child-identity'),
+    'no-comments': noComments,
+  },
+};

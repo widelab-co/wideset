@@ -220,6 +220,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
 
   const isComposable = React.Children.toArray(children).some(
     (child) =>
+      // eslint-disable-next-line wideset/no-child-identity -- known Server Components failure
       React.isValidElement(child) && (child.type === SelectTrigger || child.type === SelectContent),
   );
 

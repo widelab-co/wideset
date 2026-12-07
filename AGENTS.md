@@ -128,11 +128,11 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   Parts read what they need from context, and layout comes from CSS (`data-slot`, `:has`,
   `:empty`). Whatever reaches the server's HTML follows from props and context, never from an
   effect. The only exception is `asChild`, which merges into its one child; comparing a type with
-  a string or `Fragment` is fine. `src/__tests__/child-identity.test.ts` blocks new checks
-  (exceptions in `src/__tests__/server-components/child-identity-exceptions.ts`), and
+  a string or `Fragment` is fine. The ESLint rule `wideset/no-child-identity`
+  (`tools/eslint-plugin-wideset`) blocks new checks; the existing ones carry an `eslint-disable`.
   `src/__tests__/server-components.test.tsx` renders every example and fixture three ways and
-  hydrates the server HTML (still broken: `known-failures.ts` there). Both lists only shrink:
-  `scripts/check-exception-lists.mjs` fails a branch that adds to them.
+  hydrates the server HTML (still broken: `known-failures.ts` there). Neither may grow:
+  `scripts/check-exception-lists.mjs` fails a branch that adds a disable or a known failure.
 - **Comments.** No comments in code. There are two exceptions: JSDoc on public props in
   `*.types.ts`, on exports (components, hooks, helpers) and at the top of an example file; and one
   line `// Keep: …` directly above code that works around something outside this repository (a
