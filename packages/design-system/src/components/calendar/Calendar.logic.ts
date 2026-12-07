@@ -3,10 +3,8 @@ import { isAfter, isBefore, startOfMonth, subMonths } from 'date-fns';
 import type { CalendarProps } from './Calendar.types';
 
 export type MonthBounds = {
-  /** The earliest month the first displayed month can be. */
-  first?: Date;
-  /** The latest month the first displayed month can be. */
-  last?: Date;
+  earliestFirstMonth?: Date;
+  latestFirstMonth?: Date;
 };
 
 type NavigationProps = Pick<
@@ -14,7 +12,6 @@ type NavigationProps = Pick<
   'startMonth' | 'endMonth' | 'fromMonth' | 'toMonth' | 'fromYear' | 'toYear'
 >;
 
-/** The navigation range as react-day-picker reads it, its deprecated props included. */
 export const getNavigationRange = ({
   startMonth,
   endMonth,
@@ -32,14 +29,18 @@ export const getMonthBounds = (
   endMonth: Date | undefined,
   numberOfMonths = 1,
 ): MonthBounds => ({
-  first: startMonth && startOfMonth(startMonth),
-  last: endMonth && subMonths(startOfMonth(endMonth), numberOfMonths - 1),
+  earliestFirstMonth: startMonth && startOfMonth(startMonth),
+  latestFirstMonth: endMonth && subMonths(startOfMonth(endMonth), numberOfMonths - 1),
 });
 
-/** Moves `month` into the bounds the way react-day-picker does: `startMonth` wins a conflict. */
-export const clampMonth = (month: Date, { first, last }: MonthBounds): Date => {
+export const clampMonth = (
+  month: Date,
+  { earliestFirstMonth: earliest, latestFirstMonth: latest }: MonthBounds,
+): Date => {
   const monthStart = startOfMonth(month);
-  if (first && isBefore(monthStart, first)) return first;
-  if (last && isAfter(monthStart, last)) return first && isBefore(last, first) ? first : last;
+  if (earliest && isBefore(monthStart, earliest)) return earliest;
+  if (latest && isAfter(monthStart, latest)) {
+    return earliest && isBefore(latest, earliest) ? earliest : latest;
+  }
   return month;
 };

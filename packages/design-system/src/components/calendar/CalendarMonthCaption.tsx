@@ -44,8 +44,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const firstMonth = startOfMonth(displayMonth);
   const isFirstMonth = isSameMonth(date, firstMonth);
   const isLastMonth = isSameMonth(date, addMonths(firstMonth, numberOfMonths - 1));
-  const isAtStart = bounds.first !== undefined && !isAfter(firstMonth, bounds.first);
-  const isAtEnd = bounds.last !== undefined && !isBefore(firstMonth, bounds.last);
+  const isAtStart =
+    bounds.earliestFirstMonth !== undefined && !isAfter(firstMonth, bounds.earliestFirstMonth);
+  const isAtEnd =
+    bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
   const isMonthOutsideBounds = (month: number) => {
     const candidate = new Date(date.getFullYear(), month, 1);
