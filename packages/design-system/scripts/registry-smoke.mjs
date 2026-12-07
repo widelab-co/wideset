@@ -445,11 +445,8 @@ export default function Page() {
 `,
 };
 
-// Parts written in a Server Component reach their client parent as lazy references, so a parent
-// that recognises a part by its type misses it. Each part below changes what its parent renders.
-const nextServerPartsPage = ({ imports, marker }) => `${imports}
+const nextServerComponentPartsPage = ({ imports, marker }) => `${imports}
 
-// No 'use client': this file is a Server Component.
 export default function Page() {
   return (
     <main>
@@ -477,7 +474,7 @@ export default function Page() {
 `;
 
 const NEXT_PARTS_PAGES = {
-  'app/parts/page.tsx': nextServerPartsPage({
+  'app/parts/page.tsx': nextServerComponentPartsPage({
     marker: 'Scaffolded server parts',
     imports: `import { Sidebar } from '@/components/ui/wideset/sidebar/Sidebar';
 import { SidebarExpanded } from '@/components/ui/wideset/sidebar/SidebarExpanded';
@@ -489,7 +486,7 @@ import { TextInputButton } from '@/components/ui/wideset/text-input/TextInputBut
 import { TextInputInput } from '@/components/ui/wideset/text-input/TextInputInput';
 import { TextInputSuffix } from '@/components/ui/wideset/text-input/TextInputSuffix';`,
   }),
-  'app/pkg-parts/page.tsx': nextServerPartsPage({
+  'app/pkg-parts/page.tsx': nextServerComponentPartsPage({
     marker: 'Package server parts',
     imports: `import {
   Sidebar,
@@ -744,7 +741,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
   if (partFailures.length) {
     throw new Error(
-      `parts from a Server Component render differently:\n  ${partFailures.join('\n  ')}`,
+      `parts written in a Server Component reach their parent as lazy references, and a parent ` +
+        `that recognises them by type renders differently:\n  ${partFailures.join('\n  ')}`,
     );
   }
   log(
