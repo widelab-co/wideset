@@ -21,7 +21,6 @@ export const dividerLineVariants = cva('min-w-ws-14 flex-1 shrink-0 border-solid
   },
 });
 
-// Keep: border-dashed has a browser-defined dash pitch, so the dashes are an SVG stroke.
 export const dividerDashedLineVariants = cva('min-w-ws-14 flex-1 shrink-0', {
   variants: {
     emphasis: {

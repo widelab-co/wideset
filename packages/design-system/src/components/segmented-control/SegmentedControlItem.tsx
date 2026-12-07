@@ -47,7 +47,6 @@ const hasVisibleName = (item: Element) => {
   );
 };
 
-// Keep: a referenced element names the item even when it is aria-hidden itself.
 const hasReferencedName = (item: HTMLElement, id: string) => {
   const label = item.ownerDocument.getElementById(id);
   return Boolean(label && (hasOwnName(label) || hasVisibleName(label)));

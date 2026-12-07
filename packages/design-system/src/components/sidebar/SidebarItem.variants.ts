@@ -5,7 +5,6 @@ import { hoverTintMotion } from '../../motion/recipes';
 
 export const sidebarItemVariants = cva(
   cn(
-    // Keep: with asChild on a <button> the label would centre.
     'group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline',
     'focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current',
     'hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong',

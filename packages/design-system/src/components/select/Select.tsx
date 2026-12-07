@@ -91,7 +91,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
 
   const searchRef = useCallback((input: HTMLInputElement | null) => {
     searchInputRef.current = input;
-    // Keep: Radix FocusScope moves focus on mount; the timeout runs after it.
     if (input) setTimeout(() => input.focus(), 0);
   }, []);
 

@@ -44,7 +44,6 @@ export const TooltipContent = React.forwardRef<
     </TooltipPortalContext.Provider>
   );
 
-  // Keep: rendered in place, a Modal or Sidepanel clips the tooltip and traps it below their layer.
   return insidePortal ? (
     content
   ) : (

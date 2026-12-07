@@ -11,7 +11,6 @@ import { ModalHeader } from './ModalHeader';
 import { ModalOverlay } from './ModalOverlay';
 import { ModalTitle } from './ModalTitle';
 
-// Keep: Dialog.Root is shared with Sidepanel; parts attached to it would overwrite each other's.
 const Modal = ((props: ModalProps) => (
   <ModalPrimitive.Root {...props} />
 )) as React.FC<ModalProps> & {

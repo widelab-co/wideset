@@ -13,7 +13,6 @@ import {
 
 const ZONE_ACTIVATION_PROPS = ['onClick', 'onKeyDown', 'onKeyUp', 'tabIndex', 'role'] as const;
 
-// Keep: a library's click-anywhere root props would open the picker twice or add a hidden button.
 const dropOnly = (zoneProps?: HTMLAttributes<HTMLElement>) => {
   if (!zoneProps) return undefined;
   const rest = { ...zoneProps };
@@ -85,7 +84,6 @@ export const FileUploadDropzone = ({
           y="0.5"
           strokeWidth="1"
           strokeDasharray="4 4"
-          // Keep: offset by 0.5px so the dashes land on whole pixels, not blurred into 5 / 3.
           strokeDashoffset="0.5"
           className={cn(
             'h-[calc(100%-1px)] w-[calc(100%-1px)] fill-none stroke-(--dropzone-stroke) [rx:var(--radius-ws-container-md)]',

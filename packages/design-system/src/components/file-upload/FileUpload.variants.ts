@@ -3,13 +3,11 @@ import { cn } from 'src/lib/utils';
 
 import { hoverTintMotion } from '../../motion/recipes';
 
-// Keep: border-dashed has a browser-defined dash pitch, so the frame is an SVG rect.
 export const dropzoneVariants = cva(
   cn(
     'rounded-ws-container-md gap-ws-5 p-ws-16 relative flex flex-col items-center justify-center',
     'bg-ws-dynamic-secondary-alpha-default text-ws-static-base',
     '[--dropzone-stroke:var(--border-color-ws-dynamic-secondary-default)]',
-    // Keep: with transition-colors, a ring colour set only on focus flashes black first.
     'focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default',
   ),
   {
@@ -22,7 +20,6 @@ export const dropzoneVariants = cva(
         ),
         button: 'cursor-default',
       },
-      // Keep: browsers do not apply :hover during a native drag.
       isDragActive: {
         true: 'bg-ws-dynamic-secondary-alpha-hover [--dropzone-stroke:var(--border-color-ws-dynamic-secondary-hover)]',
         false: '',

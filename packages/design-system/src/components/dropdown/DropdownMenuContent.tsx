@@ -31,7 +31,6 @@ export const DropdownMenuContent = forwardRef<
     const motion = useDefaultMotion(defaultMotion);
     const { container, hasExplicitPortal } = useContext(DropdownMenuPortalContext);
     const panelContainer = hasExplicitPortal ? container : portalContainer;
-    // Keep: Radix returns focus to the trigger on a mouse close, which shows its focus ring.
     const lastPointerTime = useRef(0);
 
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -68,7 +67,6 @@ export const DropdownMenuContent = forwardRef<
       </DropdownMenuPortalContext.Provider>
     );
 
-    // Keep: rendered in place, a Modal or Sidepanel clips the menu and traps it below their layer.
     return (
       <DropdownMenuContext.Provider value={{ motion }}>
         {hasExplicitPortal ? (

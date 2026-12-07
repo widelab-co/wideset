@@ -338,7 +338,6 @@ export const useSpreadsheetKeyboard = (
       return;
     }
 
-    // Keep: Alt with an arrow is the browser's history shortcut on some systems.
     if (event.altKey) return;
     const next = cellFor(table, cell, event, rowsPerPage(scrollerRef.current, table, cell));
     if (!next) return;

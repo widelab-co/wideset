@@ -21,7 +21,6 @@ const SectionHeaderToggle = ({ children }: { children: React.ReactNode }) => {
       aria-expanded={isOpen}
       aria-controls={contentId}
       onClick={toggle}
-      // Keep: the scroll viewport sizes to its widest child, so the label must not set the width.
       className={cn(
         sidebarSectionHeaderToggleVariants({ collapsed: isCollapsed }),
         sidebarGroupMotionVariants({ enabled: motion }),

@@ -59,7 +59,6 @@ const ModalContent = React.forwardRef<
       >
         <ModalContext.Provider value={{ showCloseButton, motion }}>
           {children}
-          {/* Keep: after the children, so the close button comes last in the tab order. */}
           {showCloseButton && (
             <ModalClose aria-label={closeAriaLabel} className="top-ws-9 right-ws-11 absolute" />
           )}

@@ -87,7 +87,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
         const { left, top, width, height } = frozenAnchor(openRect.current, live);
         return new DOMRect(left, top, width, height);
       },
-      // Keep: a getter, as Radix reads the first anchor during render, before the trigger mounts.
       get contextElement() {
         return triggerRef.current ?? undefined;
       },
@@ -95,7 +94,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
     const anchorRef = useRef(makeAnchor());
     const handleOpenChange = (open: boolean) => {
       openRect.current = open ? (triggerRef.current?.getBoundingClientRect() ?? null) : null;
-      // Keep: Radix registers a virtual anchor only when its identity changes.
       anchorRef.current = makeAnchor();
     };
 

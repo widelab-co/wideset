@@ -9,7 +9,6 @@ const CardContent = ({ className, contentClassName, ...props }: CardContentProps
   const { variant } = useCardContext();
 
   return (
-    // Keep: without min-w-0, wide content sets the card's minimum width in a grid or flex row.
     <ScrollArea data-slot="card-content" orientation="both" className={cn('grow', className)}>
       <div className={cn(cardContentVariants({ variant }), contentClassName)} {...props} />
     </ScrollArea>

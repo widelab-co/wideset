@@ -12,7 +12,6 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
       className={cn('overflow-hidden', className)}
       {...props}
     >
-      {/* Keep: Radix draws the scrollbar over the viewport, so the viewport reserves its room. */}
       <RadixScrollArea.Viewport
         ref={ref}
         onScroll={onScroll}

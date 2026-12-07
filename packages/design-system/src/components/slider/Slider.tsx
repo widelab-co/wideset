@@ -61,7 +61,6 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
           <SliderPrimitive.Root
             className={cn(
               'h-ws-3 relative flex w-full touch-none items-center select-none',
-              // Keep: the click target reaches WCAG 2.5.8's 24px without growing the layout box.
               'before:-inset-y-ws-6 before:absolute before:inset-x-0 before:content-[""]',
             )}
             min={min}

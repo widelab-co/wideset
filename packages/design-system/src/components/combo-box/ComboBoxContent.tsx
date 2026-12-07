@@ -19,7 +19,6 @@ const ComboBoxContent = React.forwardRef<HTMLDivElement, ComboBoxContentProps>(
         defaultMotion={motion}
         sideOffset={4}
         collisionPadding={10}
-        // Keep: on the server `document?.body` throws, as `document` is not declared there.
         className={cn(
           selectContentVariants({ position: 'popper' }),
           'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',

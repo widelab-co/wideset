@@ -357,6 +357,12 @@ describe('Spreadsheet', () => {
       expect(cell('Tech Nova')).toHaveFocus();
     });
 
+    it('leaves Alt with an arrow to the browser, which uses it for history', async () => {
+      const user = await focusOn('Tech Nova');
+      await user.keyboard('{Alt>}{ArrowRight}{ArrowDown}{/Alt}');
+      expect(cell('Tech Nova')).toHaveFocus();
+    });
+
     it('selects the cell it moves to', async () => {
       const user = await focusOn('Tech Nova');
       await user.keyboard('{ArrowDown}');

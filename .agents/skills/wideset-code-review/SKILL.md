@@ -103,11 +103,17 @@ beyond a one-line fix), `RELEASING.md` (changesets). On top of them, the Wideset
    this breaks, which is why it is a review question, not a CI question. Also check that a component's own ref is
    merged with the forwarded one (`useComposedRefs`, written after `{...props}`), so a caller's ref does not replace it.
 
-No comments in code (`AGENTS.md` › Comments); ESLint's `wideset/no-comments` catches them outside `src/blocks/`. A
-comment it does not see is still a finding: one in `src/blocks/`, in CSS or HTML, and JSDoc on an export that only
-restates the name or records a change ("Figma: …", "now uses X"). So is a `// Keep:` about this repository's own code
-(a test should hold that) or one a name or a test name could carry, and a new `eslint-disable` of `wideset/no-comments`
-unless a reviewer asked for that comment.
+No comments in code (`AGENTS.md` › Comments). ESLint's `wideset/no-comments` catches most of them. It does not check:
+
+- `src/blocks/`;
+- CSS and HTML files.
+
+ESLint allows these, but they are still findings:
+
+- JSDoc that only repeats the name (`/** The size. */`) or records a change (`/** Figma: 12px */`);
+- a `// Keep:` about our own code. Read the code below it without the comment: if it is already clear, or a better
+  name or a test would make it clear, flag the comment;
+- a new `eslint-disable` of `wideset/no-comments`, unless a reviewer asked for that comment.
 
 Judgement-call smells (labelled as such, repo practice wins): prop bag where siblings compose; one-off synonym (`isDisabled`,
 `kind`); duplicated class strings across hunks; leaked `.Root`/`.Provider`/context; speculative prop nothing in Figma or the

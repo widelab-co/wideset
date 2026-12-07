@@ -5,7 +5,6 @@ import { hoverTintMotion, menuFadeMotion } from '../../motion/recipes';
 
 export const selectTriggerVariants = cva(
   cn(
-    // Keep: a <button> centres and wraps its text by default.
     'group/select-trigger text-ws-static-strong relative flex w-[16rem] cursor-pointer items-center justify-between overflow-hidden text-start whitespace-nowrap outline-hidden',
     'data-[placeholder]:text-ws-static-subtle',
     'data-[disabled=true]:text-ws-static-subtle data-[disabled=true]:cursor-default',
@@ -154,7 +153,6 @@ export const selectContentMotionVariants = cva('', {
 
 export const selectClearButtonSize = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 
-// Keep: a button cannot contain a button, so the clear button sits over the trigger.
 export const selectTriggerClearButtonVariants = cva(
   '-translate-x-ws-1 rtl:translate-x-ws-1 relative shrink-0 p-0',
   {

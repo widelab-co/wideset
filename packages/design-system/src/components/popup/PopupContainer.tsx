@@ -51,7 +51,6 @@ const PopupContainer = React.forwardRef<
       </PopoverPrimitive.Content>
     );
 
-    // Keep: rendered in place, a Modal or Sidepanel clips the popup and traps it below their layer.
     return (
       <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
         {content}
