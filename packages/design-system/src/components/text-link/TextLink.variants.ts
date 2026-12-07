@@ -1,10 +1,5 @@
 import { cva } from 'class-variance-authority';
 
-/**
- * Figma draws an inline link as the paragraph's own text style in Dynamic/Text/Primary, so there
- * is no typography class: size, weight and line height come from the text around the link. Hover
- * and press follow LinkButton's primary states.
- */
 export const textLinkVariants = cva(
   [
     'text-ws-dynamic-primary-default',
