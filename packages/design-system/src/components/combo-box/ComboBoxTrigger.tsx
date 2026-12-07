@@ -69,7 +69,6 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       'aria-describedby': ariaDescribedBy,
-      // Only when given: an `undefined` here would override the danger variant's own value.
       ...(ariaInvalid !== undefined && { 'aria-invalid': ariaInvalid }),
     } as const;
 

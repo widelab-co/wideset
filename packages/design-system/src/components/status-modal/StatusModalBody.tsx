@@ -8,8 +8,6 @@ import { statusModalCloseGutter } from './StatusModal.variants';
 const StatusModalBody = ({ orientation, className, ...props }: StatusModalBodyProps) => {
   const { status, orientation: contextOrientation, showCloseButton } = useStatusModal();
   const resolvedOrientation = orientation ?? contextOrientation;
-  // Mirrors StatusModal.Title: with no badge row above it, the horizontal
-  // layout puts the description alongside the close button.
   const sharesRowWithClose =
     resolvedOrientation === 'horizontal' && status === 'neutral' && showCloseButton;
 

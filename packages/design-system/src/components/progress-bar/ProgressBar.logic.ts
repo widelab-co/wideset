@@ -1,6 +1,6 @@
 import { clamp, isFiniteNumber } from 'src/logic/helpers';
 
-// Radix's default `aria-valuetext` repeats the percentage, which screen readers then announce twice.
+// Keep: screen readers read Radix's default aria-valuetext percentage twice.
 export const omitValueText = (() => undefined) as unknown as (value: number, max: number) => string;
 
 const DEFAULT_MAX = 100;

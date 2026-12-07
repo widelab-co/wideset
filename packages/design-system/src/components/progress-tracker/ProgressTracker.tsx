@@ -56,8 +56,6 @@ const ProgressTracker = React.forwardRef<HTMLDivElement, ProgressTrackerProps>(
       >
         <div
           ref={ref}
-          // No gap: each step already carries a 2px inset on both sides, so
-          // touching boxes leave the 4px separation Figma draws between lines.
           className={cn('flex w-full items-center', className)}
           {...(interactive
             ? { role: 'group' }

@@ -1,4 +1,3 @@
-// Components
 export { Accordion } from './components/accordion/Accordion';
 export type {
   AccordionCaptionProps,
@@ -658,13 +657,9 @@ export { TooltipDescription } from './components/tooltip/TooltipDescription';
 export { TooltipLabel } from './components/tooltip/TooltipLabel';
 export { TooltipPortal } from './components/tooltip/TooltipPortal';
 export { TooltipTrigger } from './components/tooltip/TooltipTrigger';
-
-// Utilities
-export { cn } from './lib/utils';
-
-// Hooks
 export type { Modifier } from './hooks/useModifier';
 export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';
+export { cn } from './lib/utils';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';

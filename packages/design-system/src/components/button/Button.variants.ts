@@ -21,9 +21,6 @@ export const sharedButtonVariants = {
   },
 };
 
-// Height comes from the Components/Forms/* token, as in Figma, rather than
-// being derived from padding + line-height. Figma binds the frame height and
-// sets vertical padding to Gap/0, so there is no py-* here by design.
 export const buttonSizeVariants = {
   xs: 'typography-caption-strong-md h-ws-forms-xs gap-ws-2 rounded-ws-control-md px-ws-4',
   sm: 'typography-label-strong-sm h-ws-forms-sm gap-ws-2 rounded-ws-control-lg px-ws-6',

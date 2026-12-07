@@ -9,7 +9,6 @@ import { Chip } from '../components/chip/Chip';
 import { FilterButton } from '../components/filter-button/FilterButton';
 import { Select } from '../components/select/Select';
 
-// The press shrink (pressMotion) belongs to free-standing buttons only.
 const pressScale = /scale-\(--ws-motion-scale-small\)/;
 
 describe('Press scale', () => {

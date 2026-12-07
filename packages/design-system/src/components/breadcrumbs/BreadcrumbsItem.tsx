@@ -6,11 +6,6 @@ import { useDefaultMotion } from '../../motion/MotionProvider';
 import type { BreadcrumbsItemProps } from './Breadcrumbs.types';
 import { breadcrumbsItemMotionVariants } from './Breadcrumbs.variants';
 
-/**
- * Figma wraps the crumb's text in a `Page Label Container` frame with `Gap/2` (2px)
- * of horizontal padding, while the prefix/suffix icons sit flush. Text children are
- * wrapped here to reproduce that inset; elements are passed through untouched.
- */
 const withLabelInset = (children: React.ReactNode) =>
   React.Children.map(children, (child) =>
     typeof child === 'string' || typeof child === 'number' ? (

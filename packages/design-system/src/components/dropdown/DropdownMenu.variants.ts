@@ -3,7 +3,6 @@ import { cn } from 'src/lib/utils';
 
 import { menuFadeMotion } from '../../motion/recipes';
 
-// Match Radix Select's viewport inset. collisionPadding takes a number in pixels.
 export const dropdownMenuCollisionPadding = 10;
 
 export const dropdownMenuContentClassName = cn(
