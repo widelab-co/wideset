@@ -161,6 +161,8 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { SelectSeparator } from '@/components/ui/wideset/select/SelectSeparator';`
 - `import { SelectTrigger } from '@/components/ui/wideset/select/SelectTrigger';`
 - `import { SelectValue } from '@/components/ui/wideset/select/SelectValue';`
+- `import { Shortcut } from '@/components/ui/wideset/shortcut/Shortcut';`
+- `import { ShortcutKey } from '@/components/ui/wideset/shortcut/ShortcutKey';`
 - `import { Sidebar } from '@/components/ui/wideset/sidebar/Sidebar';`
 - `import { SidebarCollapsed } from '@/components/ui/wideset/sidebar/SidebarCollapsed';`
 - `import { SidebarExpanded } from '@/components/ui/wideset/sidebar/SidebarExpanded';`
@@ -254,6 +256,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { TooltipLabel } from '@/components/ui/wideset/tooltip/TooltipLabel';`
 - `import { TooltipPortal } from '@/components/ui/wideset/tooltip/TooltipPortal';`
 - `import { TooltipTrigger } from '@/components/ui/wideset/tooltip/TooltipTrigger';`
+- `import { useModifier } from '@/hooks/wideset/useModifier';`
 - `import { useTheme } from '@/hooks/wideset/useTheme';`
 - `import { MotionProvider, useShake } from '@/lib/wideset/motion';`
 - `import { cn } from '@/lib/wideset/utils';`
@@ -300,6 +303,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { SearchProps } from '@/components/ui/wideset/search/Search.types';`
 - `import type { SegmentedControlIconProps, SegmentedControlItemProps, SegmentedControlProps, SegmentedControlWithSubComponents } from '@/components/ui/wideset/segmented-control/SegmentedControl.types';`
 - `import type { SelectContentProps, SelectGroupProps, SelectItemIndicatorProps, SelectItemTextProps, SelectLabelProps, SelectOptionProps, SelectOptionType, SelectProps, SelectRootProps, SelectScrollDownButtonProps, SelectScrollUpButtonProps, SelectSearchProps, SelectSeparatorProps, SelectTriggerProps, SelectValueProps } from '@/components/ui/wideset/select/Select.types';`
+- `import type { ShortcutKeyProps, ShortcutProps } from '@/components/ui/wideset/shortcut/Shortcut.types';`
 - `import type { SidebarCollapsedProps, SidebarExpandedProps, SidebarFooterProps, SidebarGroupContentProps, SidebarGroupProps, SidebarGroupTriggerProps, SidebarHeaderProps, SidebarItemProps, SidebarProps, SidebarSectionHeaderProps, SidebarSectionProps, SidebarTriggerProps } from '@/components/ui/wideset/sidebar/Sidebar.types';`
 - `import type { SidepanelActionsProps, SidepanelCloseProps, SidepanelContentProps, SidepanelDescriptionProps, SidepanelFooterProps, SidepanelHeaderProps, SidepanelPanelProps, SidepanelProps, SidepanelTitleProps, SidepanelTriggerProps } from '@/components/ui/wideset/sidepanel/Sidepanel.types';`
 - `import type { SliderLabelProps, SliderProps } from '@/components/ui/wideset/slider/Slider.types';`
@@ -319,4 +323,5 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { TimePickerProps } from '@/components/ui/wideset/timepicker/Timepicker.types';`
 - `import type { ToastActionProps, ToastContainerProps, ToastContextType, ToastDescriptionProps, ToastIconActionProps, ToastItem, ToastMessageProps, ToastPosition, ToastProps, ToastProviderProps, ToastShowOptions, ToastStatus, ToastVariant, ToastWithSubComponents } from '@/components/ui/wideset/toast/Toast.types';`
 - `import type { TooltipArrowProps, TooltipContentProps, TooltipDescriptionProps, TooltipLabelProps, TooltipPortalProps, TooltipProps, TooltipSize, TooltipTriggerProps, TooltipVariant } from '@/components/ui/wideset/tooltip/Tooltip.types';`
+- `import type { Modifier } from '@/hooks/wideset/useModifier';`
 - `import type { MotionProps, MotionProviderProps } from '@/lib/wideset/motion';`

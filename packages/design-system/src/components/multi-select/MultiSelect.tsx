@@ -22,6 +22,7 @@ import { SelectContext } from '../select/Select.context';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
+  selectSearchVariants,
   selectTriggerClearButtonVariants,
   selectTriggerClearPaddingVariants,
 } from '../select/Select.variants';
@@ -350,7 +351,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
                 <>
                   <Search
                     ref={searchRef}
-                    className="m-ws-5 w-auto shrink-0"
+                    className={selectSearchVariants()}
                     value={searchQuery}
                     onChange={handleFilterChange}
                     onClear={handleSearchClear}

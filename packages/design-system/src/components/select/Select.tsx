@@ -13,6 +13,7 @@ import type { SelectProps } from './Select.types';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
+  selectSearchVariants,
   selectTriggerClearButtonVariants,
   selectTriggerClearPaddingVariants,
   selectValuePrefixVariants,
@@ -280,7 +281,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
                 <Search
                   ref={searchRef}
                   data-slot="select-search"
-                  className="m-ws-5 w-auto shrink-0"
+                  className={selectSearchVariants()}
                   value={searchQuery}
                   size="sm"
                   onChange={(e) => {

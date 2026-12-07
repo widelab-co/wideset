@@ -1,4 +1,5 @@
 ---
+'@wideset/react': patch
 ---
 
-Move existing subcomponent implementations into separate files while preserving public exports and behavior. This internal refactor requires no release.
+When updating an existing registry install with `--overwrite`, import `ModalTrigger`, `SelectValue`, `TooltipTrigger`, and `TooltipPortal` from their own files instead of their parent component files. Imports from `@wideset/react` still work as before.
