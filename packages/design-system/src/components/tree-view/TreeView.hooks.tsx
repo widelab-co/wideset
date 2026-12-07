@@ -45,7 +45,6 @@ export const useTreeViewNode = ({
   const expanded = isBranch && currentExpanded.includes(value);
   const selected = !isBranch && value !== '' && currentValue === value;
 
-  // Keep: React runs layout cleanups before it removes the node, so the focus is still on it
   useLayoutEffect(() => {
     const node = element.current;
     return () => {
@@ -89,7 +88,6 @@ type TreeViewFocusOptions = {
   onBlur?: React.FocusEventHandler<HTMLUListElement>;
 };
 
-/** The tree is one tab stop: the list takes Tab and hands the focus to an item. */
 export const useTreeViewFocus = ({ tree, currentValue, onFocus, onBlur }: TreeViewFocusOptions) => {
   const lastFocused = useRef<string | undefined>(undefined);
   const [isTabbingOut, setIsTabbingOut] = useState(false);

@@ -3,11 +3,6 @@ import { cn } from 'src/lib/utils';
 
 import { hoverTintMotion } from '../../motion/recipes';
 
-/**
- * The focused item also holds its group, so the ring goes on its own row only, through any
- * wrapper. Inset, since rows sit flush with a scroll area. Written out in full: Tailwind reads
- * classes from the source text.
- */
 export const treeViewItemVariants = cva(
   cn(
     'outline-none',
@@ -17,7 +12,6 @@ export const treeViewItemVariants = cva(
   ),
 );
 
-/** The list keeps the focus only when it has no item to hand it to (an empty or filtered tree). */
 export const treeViewRootClassName = cn(
   'flex flex-col outline-none',
   'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2 focus-visible:outline-solid',
@@ -57,7 +51,7 @@ export const treeViewChevronVariants = cva(cn('size-ws-9 shrink-0', treeViewQuie
   defaultVariants: { expanded: false, motion: true },
 });
 
-/** Padding gives back the guide line's 1px: a child's chevron sits under its parent's icon. */
-export const treeViewGroupVariants = cva(
-  'ml-ws-9 border-ws-static-subtle border-l pl-[calc(var(--spacing-ws-3)-1px)]',
-);
+const guideLine = 'border-ws-static-subtle border-l';
+const rowGapLessGuideLine = 'pl-[calc(var(--spacing-ws-3)-1px)]';
+
+export const treeViewGroupVariants = cva(cn('ml-ws-9', guideLine, rowGapLessGuideLine));

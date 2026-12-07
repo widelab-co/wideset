@@ -5,6 +5,7 @@ import { createRef, Profiler, type ReactNode, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+import { compileCss } from '../../__tests__/compile-css';
 import { TreeView } from './TreeView';
 import type { TreeViewProps } from './TreeView.types';
 
@@ -481,7 +482,7 @@ describe('TreeView', () => {
       expect(item('README.md')).toHaveFocus();
     });
 
-    it('moves the focus to the parent when the focused item goes', async () => {
+    it('moves the focus to the parent, not the page body, when the focused item goes', async () => {
       const { rerender } = render(<Files expanded={['src']} value="README.md" />);
       await userEvent.tab();
       await userEvent.keyboard('{Home}{ArrowDown}');
@@ -546,7 +547,7 @@ describe('TreeView', () => {
       expect(screen.getByRole('tree')).toHaveFocus();
     });
 
-    it('skips a hidden item with the arrow keys and on entry', async () => {
+    it('skips a hidden item on entry and with the arrows where checkVisibility is missing (Safari < 17.4)', async () => {
       render(
         <TreeView aria-label="Files" defaultValue="CHANGELOG.md">
           {['README.md', 'CHANGELOG.md', 'LICENSE'].map((name) => (
@@ -790,5 +791,17 @@ describe('TreeView', () => {
       expect(onValueChange).not.toHaveBeenCalled();
       expect(item('archive.md')).toHaveAttribute('aria-selected', 'false');
     });
+  });
+
+  describe('Styles', () => {
+    it('has a stylesheet rule for every class it renders, each written whole for Tailwind to find', () => {
+      const { container } = render(<Files defaultExpanded={['src']} defaultValue="src/app.tsx" />);
+      const classes = new Set(
+        Array.from(container.querySelectorAll('[class]'), (el) => [...el.classList]).flat(),
+      );
+      const css = compileCss('index.css');
+      const selector = (cls: string) => `.${cls.replace(/[^\w-]/g, (char) => `\\${char}`)}`;
+      expect([...classes].filter((cls) => !css.includes(selector(cls)))).toEqual([]);
+    }, 60_000);
   });
 });

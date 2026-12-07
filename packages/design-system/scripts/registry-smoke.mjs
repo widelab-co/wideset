@@ -667,18 +667,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     }
     log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
   }
-  // Server-rendered parts arrive as client references: a part that recognised its children by
-  // type would render the open folder as a leaf, with no group. The page's inline scripts carry
-  // the RSC payload with every label in it, so only the parsed markup counts.
-  for (const route of ['index', 'pkg']) {
-    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
-    const { document } = new JSDOM(html).window;
-    const leaf = [
-      ...document.querySelectorAll(
+  const renderedLeafInOpenBranch = (html, label) =>
+    [
+      ...new JSDOM(html).window.document.querySelectorAll(
         '[role="treeitem"][aria-expanded="true"] [role="group"] [role="treeitem"]',
       ),
-    ].find((item) => item.textContent.trim() === 'app.tsx');
-    if (!leaf) throw new Error(`${route}: TreeView rendered its open folder as a leaf`);
+    ].find((item) => item.textContent.trim() === label);
+  for (const route of ['index', 'pkg']) {
+    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
+    if (!renderedLeafInOpenBranch(html, 'app.tsx')) {
+      throw new Error(
+        `${route}: TreeView rendered its open folder as a leaf; a part that tells its children ` +
+          'apart by type sees client references when a Server Component renders them',
+      );
+    }
     log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
   }
   log(
