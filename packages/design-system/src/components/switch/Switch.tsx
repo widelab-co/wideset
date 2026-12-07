@@ -1,12 +1,13 @@
 import * as Label from '@radix-ui/react-label';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import React from 'react';
+import { usePartIds } from 'src/hooks/usePartIds';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { SwitchContext } from './Switch.context';
-import { useDescriptionIds, useHasMounted } from './Switch.hooks';
+import { useHasMounted } from './Switch.hooks';
 import type { SwitchProps, SwitchWithVariants } from './Switch.types';
 import {
   switchMotionVariants,
@@ -38,7 +39,7 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
     const motion = useDefaultMotion(defaultMotion);
     const switchId = id || fallbackId;
     const descriptionId = `${switchId}-description`;
-    const [registeredDescriptionIds, registerDescription] = useDescriptionIds();
+    const [registeredDescriptionIds, registerDescription] = usePartIds();
     const hasMounted = useHasMounted();
     const extraDescriptions = registeredDescriptionIds.length > 1;
 
