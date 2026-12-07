@@ -43,7 +43,7 @@ export const useTreeViewNode = ({
   const composedRef = useComposedRefs(ref, element);
 
   const expanded = isBranch && currentExpanded.includes(value);
-  const selected = !isBranch && currentValue === value;
+  const selected = !isBranch && value !== '' && currentValue === value;
 
   // Runs while the item is still in the document, so the tree can find where the focus goes.
   useLayoutEffect(() => {
@@ -134,7 +134,7 @@ export const useTreeViewFocus = ({ tree, currentValue, onFocus, onBlur }: TreeVi
       queueMicrotask(() => {
         const active = root.ownerDocument.activeElement;
         if (active && active !== root.ownerDocument.body) return;
-        candidates.find((item) => item.isConnected)?.focus();
+        (candidates.find((item) => item.isConnected) ?? root).focus();
       });
     },
     [tree],

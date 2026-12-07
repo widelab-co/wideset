@@ -364,6 +364,19 @@ describe('TreeView', () => {
       expect(item('package.json')).toHaveAttribute('aria-selected', 'false');
     });
 
+    it('selects nothing with value "", even next to an item whose value is ""', () => {
+      render(
+        <TreeView aria-label="Files" value="">
+          <TreeView.Item value="">
+            <TreeView.Row>
+              <TreeView.Label>Untitled</TreeView.Label>
+            </TreeView.Row>
+          </TreeView.Item>
+        </TreeView>,
+      );
+      expect(item('Untitled')).toHaveAttribute('aria-selected', 'false');
+    });
+
     it('keeps the controlled expanded and still fires onExpandedChange', async () => {
       const onExpandedChange = vi.fn();
       render(<Files expanded={[]} onExpandedChange={onExpandedChange} />);
@@ -513,6 +526,77 @@ describe('TreeView', () => {
       expect(item('CHANGELOG.md')).toHaveFocus();
       await act(async () => removeChangelog());
       expect(item('LICENSE')).toHaveFocus();
+    });
+
+    it('moves the focus to the list when the last item goes', async () => {
+      const Single = ({ shown }: { shown: boolean }) => (
+        <TreeView aria-label="Files">
+          {shown && (
+            <TreeView.Item value="README.md">
+              <TreeView.Row>
+                <TreeView.Label>README.md</TreeView.Label>
+              </TreeView.Row>
+            </TreeView.Item>
+          )}
+        </TreeView>
+      );
+      const { rerender } = render(<Single shown />);
+      await userEvent.tab();
+      expect(item('README.md')).toHaveFocus();
+      rerender(<Single shown={false} />);
+      await act(async () => {});
+      expect(screen.getByRole('tree')).toHaveFocus();
+    });
+
+    it('skips a hidden item with the arrow keys and on entry', async () => {
+      render(
+        <TreeView aria-label="Files" defaultValue="CHANGELOG.md">
+          {['README.md', 'CHANGELOG.md', 'LICENSE'].map((name) => (
+            <TreeView.Item key={name} value={name} hidden={name === 'CHANGELOG.md'}>
+              <TreeView.Row>
+                <TreeView.Label>{name}</TreeView.Label>
+              </TreeView.Row>
+            </TreeView.Item>
+          ))}
+        </TreeView>,
+      );
+      await userEvent.tab();
+      expect(item('README.md')).toHaveFocus();
+      await userEvent.keyboard('{ArrowDown}');
+      expect(item('LICENSE')).toHaveFocus();
+      await userEvent.keyboard('{ArrowUp}');
+      expect(item('README.md')).toHaveFocus();
+    });
+
+    it('skips an item a stylesheet hides, as the browser reports it', async () => {
+      Object.defineProperty(HTMLElement.prototype, 'checkVisibility', {
+        configurable: true,
+        value(this: HTMLElement) {
+          return !this.classList.contains('is-filtered-out');
+        },
+      });
+      try {
+        render(
+          <TreeView aria-label="Files">
+            {['README.md', 'CHANGELOG.md', 'LICENSE'].map((name) => (
+              <TreeView.Item
+                key={name}
+                value={name}
+                className={name === 'CHANGELOG.md' ? 'is-filtered-out' : undefined}
+              >
+                <TreeView.Row>
+                  <TreeView.Label>{name}</TreeView.Label>
+                </TreeView.Row>
+              </TreeView.Item>
+            ))}
+          </TreeView>,
+        );
+        await userEvent.tab();
+        await userEvent.keyboard('{ArrowDown}');
+        expect(item('LICENSE')).toHaveFocus();
+      } finally {
+        delete (HTMLElement.prototype as Partial<HTMLElement>).checkVisibility;
+      }
     });
 
     it('types ahead with a letter typed through Option or AltGr', async () => {

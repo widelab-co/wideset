@@ -39,7 +39,8 @@
   name only.
 - A branch is never the selected `value`: clicking it only folds it. A tree where a folder is
   also a page is not supported yet.
-- `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected".
+- `value={undefined}` makes the tree uncontrolled again; pass `""` for "nothing selected", so
+  no leaf takes `value=""`.
 - Filtering: keep the filter's open branches in their own state, so clearing the filter brings
   back the folders the user had open (Storybook: Components/TreeView → Composition).
 - Animations follow `MotionProvider`; `defaultMotion={false}` on `TreeView` turns them off.

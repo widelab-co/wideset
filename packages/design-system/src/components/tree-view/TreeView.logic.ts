@@ -1,8 +1,14 @@
 const ITEM = '[role="treeitem"]';
 
-// A shut group renders nothing, so every item in the DOM is on screen.
+// Without checkVisibility (Safari before 17.4, jsdom) only the hidden attribute is seen.
+const isShown = (item: HTMLElement) =>
+  typeof item.checkVisibility === 'function'
+    ? item.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })
+    : !item.closest('[hidden]');
+
+// A shut group renders nothing; an item the caller hides cannot take the focus, so it is skipped.
 export const visibleItems = (tree: HTMLElement) =>
-  Array.from(tree.querySelectorAll<HTMLElement>(ITEM));
+  Array.from(tree.querySelectorAll<HTMLElement>(ITEM)).filter(isShown);
 
 export const parentItem = (item: HTMLElement) =>
   item.parentElement?.closest<HTMLElement>(ITEM) ?? null;

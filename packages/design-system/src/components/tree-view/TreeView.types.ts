@@ -44,7 +44,7 @@ export type TreeViewProps = Omit<HTMLAttributes<HTMLUListElement>, 'defaultValue
  * what type-ahead matches.
  */
 export type TreeViewItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> & {
-  /** Identifies the item in `value`. Unique across the tree. */
+  /** Identifies the item in `value`. Unique across the tree and not `""`, which selects nothing. */
   value: string;
   /**
    * The item stays in the keyboard order but cannot be selected.
