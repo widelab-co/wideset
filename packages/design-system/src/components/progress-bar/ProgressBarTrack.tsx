@@ -35,7 +35,7 @@ const ProgressBarTrack = React.forwardRef<HTMLDivElement, ProgressBarTrackProps>
           />
         )}
         {type === 'circle' && status === 'default' && (
-          <GaugeRing percent={percent} tone="primary" motion={motion} />
+          <GaugeRing filledPercent={percent} tone="primary" motion={motion} />
         )}
         {type === 'circle' && status === 'success' && (
           <RiCheckboxCircleFill
