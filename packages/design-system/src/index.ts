@@ -428,6 +428,9 @@ export { SelectOption } from './components/select/SelectOption';
 export { SelectSearch } from './components/select/SelectSearch';
 export { SelectSeparator } from './components/select/SelectSeparator';
 export { SelectTrigger } from './components/select/SelectTrigger';
+export { Shortcut } from './components/shortcut/Shortcut';
+export type { ShortcutKeyProps, ShortcutProps } from './components/shortcut/Shortcut.types';
+export { ShortcutKey } from './components/shortcut/ShortcutKey';
 export { Sidebar } from './components/sidebar/Sidebar';
 export type {
   SidebarCollapsedProps,
@@ -679,6 +682,8 @@ export { TreeViewSuffix } from './components/tree-view/TreeViewSuffix';
 export { cn } from './lib/utils';
 
 // Hooks
+export type { Modifier } from './hooks/useModifier';
+export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';

@@ -1,7 +1,7 @@
-import { act, cleanup, render, renderHook } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentType, StrictMode, useState } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
 import type { AgentTurn, Turn } from '../blocks/agent-chat/model';
@@ -83,7 +83,6 @@ const AGENT_KIT = [
   'home.tsx',
   'person-avatar.tsx',
   'people.assets.ts',
-  'keyboard-key.tsx',
   'menu-sub.tsx',
   'menu-choice.tsx',
 ];
@@ -155,6 +154,191 @@ describe('Rendering', () => {
     expect(typeof Block).toBe('function');
     const { container } = render(<Block />);
     expect(container.firstElementChild).not.toBeNull();
+  });
+});
+
+describe('Payment form keyboard navigation', () => {
+  it('skips footer hints and stops at the last control', async () => {
+    const { PaymentFormModal } = await import('../blocks/modal-form/payment-form-modal');
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<PaymentFormModal open onOpenChange={onOpenChange} />);
+
+    const dialog = screen.getByRole('dialog', { name: 'Add payment method' });
+    const addCard = screen.getByRole('button', { name: 'Add card' });
+    const close = screen.getByRole('button', { name: 'Close modal' });
+    // jsdom has no layout, so provide a client rect for each visible button.
+    const rect = new DOMRect(0, 0, 16, 16);
+    const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+    for (const button of dialog.querySelectorAll('button')) {
+      vi.spyOn(button, 'getClientRects').mockReturnValue(rects);
+    }
+
+    addCard.focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(close).toHaveFocus();
+
+    await user.keyboard('{ArrowDown}');
+    expect(close).toHaveFocus();
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await user.keyboard('{ArrowUp}');
+    expect(addCard).toHaveFocus();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+});
+
+describe('Task modal keyboard navigation', () => {
+  it('moves on from a tab with Up and Down', async () => {
+    const { TaskModal } = await import('../blocks/modal-task/task-modal');
+    const { task } = await import('../blocks/modal-task/data');
+    const user = userEvent.setup();
+    render(<TaskModal task={task} open onOpenChange={() => {}} />);
+
+    const dialog = screen.getByRole('dialog');
+    const rect = new DOMRect(0, 0, 16, 16);
+    const rects = Object.assign([rect], { item: (index: number) => (index === 0 ? rect : null) });
+    for (const element of dialog.querySelectorAll<HTMLElement>('*')) {
+      vi.spyOn(element, 'getClientRects').mockReturnValue(rects);
+    }
+    const tab = screen.getByRole('tab', { name: 'Activity log' });
+
+    tab.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).toHaveFocus();
+
+    await user.keyboard('{ArrowUp}');
+    expect(tab).not.toHaveFocus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+});
+
+describe('Task side panel navigation', () => {
+  it('keeps the focus in the panel when a footer key moves to the next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setIndex(direction === 'next' ? 1 : 0)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
+
+  it('keeps the focus in the panel when the next record arrives late', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (next)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <TaskSidepanel
+          task={tasks[index]}
+          open
+          onOpenChange={() => {}}
+          onNavigate={(direction) => setTimeout(() => setIndex(direction === 'next' ? 1 : 0), 100)}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+
+    expect(await screen.findByText(tasks[1].title)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+  });
+
+  it('leaves the focus outside alone after a key that found no next record', async () => {
+    const { TaskSidepanel } = await import('../blocks/task-sidepanel/task-sidepanel');
+    const { task } = await import('../blocks/task-sidepanel/data');
+    const tasks = [task, { ...task, title: `${task.title} (other)` }];
+    function Panel() {
+      const [index, setIndex] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setIndex(1)}>
+            Open other task
+          </button>
+          <TaskSidepanel task={tasks[index]} open onOpenChange={() => {}} onNavigate={() => {}} />
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Panel />);
+
+    screen.getByRole('button', { name: 'Complete' }).focus();
+    await user.click(screen.getByRole('button', { name: 'Down arrow' }));
+    const outside = screen.getByRole('button', { name: 'Open other task' });
+    await user.click(outside);
+
+    expect(screen.getByText(tasks[1].title)).toBeInTheDocument();
+    expect(outside).toHaveFocus();
+  });
+});
+
+describe('Context menu shortcuts', () => {
+  const renderMenu = async () => {
+    const { default: ContextMenuBlock } = await import('../blocks/context-menu');
+    const user = userEvent.setup();
+    render(<ContextMenuBlock />);
+    await screen.findByRole('menu');
+    return user;
+  };
+
+  it('runs a shortcut pressed while the menu is open and gives the focus back to the row', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{Meta>}d{/Meta}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute('data-customer', 'kestrel.io');
+  });
+
+  it('leaves Enter to the highlighted item', async () => {
+    const user = await renderMenu();
+
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: /Duplicate/ })).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByText('Duplicated Kestrel Analytics')).toBeInTheDocument();
+    expect(screen.queryByText('Opening Kestrel Analytics')).not.toBeInTheDocument();
+  });
+
+  it('leaves the keys in a submenu to the submenu', async () => {
+    const user = await renderMenu();
+
+    screen.getByRole('menuitem', { name: /Assign to/ }).focus();
+    await user.keyboard('{ArrowRight}');
+    await screen.findByRole('menuitemradio', { name: /Elena/ });
+    await user.keyboard('e');
+
+    expect(screen.queryByText('Archived Kestrel Analytics')).not.toBeInTheDocument();
+    expect(screen.getByRole('menuitemradio', { name: /Elena/ })).toHaveFocus();
   });
 });
 
