@@ -7,8 +7,7 @@ export type GaugeType = NonNullable<VariantProps<typeof gaugeRootVariants>['type
 export type GaugeTone = NonNullable<VariantProps<typeof gaugeFillVariants>['tone']>;
 
 export type GaugeRingProps = {
-  /** Share of the ring to fill, `0..100`. */
-  percent: number;
+  filledPercent: number;
   tone: GaugeTone;
   motion: boolean;
 };

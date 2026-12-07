@@ -33,7 +33,7 @@ const MeterTrack = React.forwardRef<HTMLDivElement, MeterTrackProps>(
             style={{ transform: `translateX(-${100 - fill}%)` }}
           />
         ) : (
-          <GaugeRing percent={fill} tone={tone} motion={motion} />
+          <GaugeRing filledPercent={fill} tone={tone} motion={motion} />
         )}
       </div>
     );

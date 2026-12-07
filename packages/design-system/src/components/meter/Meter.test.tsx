@@ -109,6 +109,13 @@ describe('Accessible name warning', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
   });
 
+  it('does not warn again when the meter re-renders', () => {
+    const { rerender } = render(<Meter value={40} />);
+    warn.mockClear();
+    rerender(<Meter value={60} />);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['a Label part', <LabelledMeter key="label" value={40} />],
     ['aria-label', <Meter key="aria-label" value={40} aria-label="Storage" />],

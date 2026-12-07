@@ -8,7 +8,7 @@ const RING_STROKE = 2.5;
 const RING_RADIUS = RING_SIZE / 2 - RING_STROKE / 2;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-export const GaugeRing = ({ percent, tone, motion }: GaugeRingProps) => (
+export const GaugeRing = ({ filledPercent, tone, motion }: GaugeRingProps) => (
   <svg
     width={RING_SIZE}
     height={RING_SIZE}
@@ -31,7 +31,7 @@ export const GaugeRing = ({ percent, tone, motion }: GaugeRingProps) => (
       strokeWidth={RING_STROKE}
       strokeLinecap="round"
       strokeDasharray={RING_CIRCUMFERENCE}
-      strokeDashoffset={RING_CIRCUMFERENCE * (1 - percent / 100)}
+      strokeDashoffset={RING_CIRCUMFERENCE * (1 - filledPercent / 100)}
       transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
     />
   </svg>

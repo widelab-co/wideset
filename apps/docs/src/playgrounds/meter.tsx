@@ -33,9 +33,8 @@ const READINGS: Record<string, Reading> = {
 
 const reading = (v: Values) => READINGS[String(v.status)] ?? READINGS.neutral;
 
-/** The header and description only exist on the bar; the circle composes its percentage. */
-const composed = (v: Values) => v.type === 'bar' && Boolean(v.label);
-const circleValue = (v: Values) => v.type === 'circle' && Boolean(v.label);
+const isBarWithParts = (v: Values) => v.type === 'bar' && Boolean(v.label);
+const isCircleWithValue = (v: Values) => v.type === 'circle' && Boolean(v.label);
 
 /** Type and status come from `MeterProps`; this file adds a reading per status and the parts. */
 export default playground({
@@ -45,7 +44,7 @@ export default playground({
     const { label, value, description, standaloneName } = reading(v);
     return (
       <div className={v.type === 'bar' ? 'w-[20rem] max-w-full' : undefined}>
-        {composed(v) ? (
+        {isBarWithParts(v) ? (
           <Meter {...props()} value={value}>
             <Meter.Header>
               <Meter.Label>{label}</Meter.Label>
@@ -54,7 +53,7 @@ export default playground({
             <Meter.Track />
             <Meter.Description>{description}</Meter.Description>
           </Meter>
-        ) : circleValue(v) ? (
+        ) : isCircleWithValue(v) ? (
           <Meter {...props()} value={value} aria-label={standaloneName}>
             <Meter.Value />
             <Meter.Track />
@@ -69,10 +68,10 @@ export default playground({
     const { label, value, description, standaloneName } = reading(v);
     const props = [...attrs().trim().split(' '), `value={${value}}`].filter(Boolean);
     const open = `<Meter ${[...props, `aria-label="${standaloneName}"`].join(' ')}`;
-    if (circleValue(v)) {
+    if (isCircleWithValue(v)) {
       return [`${open}>`, '  <Meter.Value />', '  <Meter.Track />', '</Meter>'].join('\n');
     }
-    if (!composed(v)) return `${open} />`;
+    if (!isBarWithParts(v)) return `${open} />`;
     return [
       `<Meter ${props.join(' ')}>`,
       '  <Meter.Header>',
