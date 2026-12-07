@@ -21,7 +21,7 @@ exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:gap-ws-7"
+    class="flex flex-col gap-(--form-field-gap)"
     data-slot="form-field-content"
   >
     <div
@@ -68,7 +68,7 @@ exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
     </span>
   </div>
   <div
-    class="gap-ws-4 flex flex-col min-w-0 flex-1"
+    class="flex flex-col gap-ws-4 min-w-0 flex-1"
     data-slot="form-field-content"
   >
     <div
@@ -101,7 +101,7 @@ exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:gap-ws-7"
+    class="flex flex-col gap-(--form-field-gap)"
     data-slot="form-field-content"
   >
     <div
@@ -157,7 +157,7 @@ exports[`FormField Snapshots > matches snapshot with fieldset 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:gap-ws-7"
+    class="flex flex-col gap-(--form-field-gap)"
     data-slot="form-field-content"
   >
     <div>

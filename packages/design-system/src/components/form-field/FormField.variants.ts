@@ -29,11 +29,11 @@ export const formFieldLabelVariants = cva('', {
 
 export const formFieldLabelRowVariants = cva('gap-ws-3 flex items-start');
 
-export const formFieldContentVariants = cva('gap-ws-4 flex flex-col', {
+export const formFieldContentVariants = cva('flex flex-col', {
   variants: {
     variant: {
-      vertical: 'has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:gap-ws-7',
-      horizontal: 'min-w-0 flex-1',
+      vertical: 'gap-(--form-field-gap)',
+      horizontal: 'gap-ws-4 min-w-0 flex-1',
     },
   },
   defaultVariants: {

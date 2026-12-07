@@ -139,11 +139,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           placeholder="e.g. finance@lumenstudio.co"
         />
       </FormField>
-      {/*
-        FormField draws the consent's error under the box. The checkbox carries its own label, so
-        the field's label row is empty: `gap-0` takes back the gap it would leave above the box.
-      */}
-      <FormField label={null} errorText={errors.terms} className="gap-0">
+      <FormField label={null} errorText={errors.terms}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"
