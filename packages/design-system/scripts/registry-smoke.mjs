@@ -444,6 +444,89 @@ export default function Page() {
 `,
 };
 
+// Parts written in a Server Component reach their client parent as lazy references, so a parent
+// that recognises a part by its type misses it. Each part below changes what its parent renders.
+const nextServerPartsPage = ({ imports, marker }) => `${imports}
+
+// No 'use client': this file is a Server Component.
+export default function Page() {
+  return (
+    <main>
+      <h1>${marker}</h1>
+      <Sidebar collapsed>
+        <SidebarSection>
+          <SidebarExpanded>
+            <SidebarItem href="#" label="Inbox" />
+          </SidebarExpanded>
+        </SidebarSection>
+      </Sidebar>
+      <Switch>
+        <SwitchLabel>Wi-Fi</SwitchLabel>
+        <SwitchDescription>Joins known networks automatically</SwitchDescription>
+      </Switch>
+      <TextInput size="sm">
+        <TextInputInput aria-label="Search" />
+        <TextInputSuffix>
+          <TextInputButton>Search</TextInputButton>
+        </TextInputSuffix>
+      </TextInput>
+    </main>
+  );
+}
+`;
+
+const NEXT_PARTS_PAGES = {
+  'app/parts/page.tsx': nextServerPartsPage({
+    marker: 'Scaffolded server parts',
+    imports: `import { Sidebar } from '@/components/ui/wideset/sidebar/Sidebar';
+import { SidebarExpanded } from '@/components/ui/wideset/sidebar/SidebarExpanded';
+import { SidebarItem } from '@/components/ui/wideset/sidebar/SidebarItem';
+import { SidebarSection } from '@/components/ui/wideset/sidebar/SidebarSection';
+import { Switch, SwitchDescription, SwitchLabel } from '@/components/ui/wideset/switch/Switch';
+import { TextInput } from '@/components/ui/wideset/text-input/TextInput';
+import { TextInputButton } from '@/components/ui/wideset/text-input/TextInputButton';
+import { TextInputInput } from '@/components/ui/wideset/text-input/TextInputInput';
+import { TextInputSuffix } from '@/components/ui/wideset/text-input/TextInputSuffix';`,
+  }),
+  'app/pkg-parts/page.tsx': nextServerPartsPage({
+    marker: 'Package server parts',
+    imports: `import {
+  Sidebar,
+  SidebarExpanded,
+  SidebarItem,
+  SidebarSection,
+  Switch,
+  SwitchDescription,
+  SwitchLabel,
+  TextInput,
+  TextInputButton,
+  TextInputInput,
+  TextInputSuffix,
+} from '@wideset/react';`,
+  }),
+};
+
+const openingTag = (html, attribute) =>
+  html.match(new RegExp(`<[a-z]+[^>]*${attribute.replace(/[[\]]/g, '\\$&')}[^>]*>`))?.[0];
+
+const SERVER_PART_CHECKS = [
+  [
+    'Sidebar drops a section whose only content is hidden while collapsed',
+    (html) => !html.includes('data-slot="sidebar-section"'),
+  ],
+  [
+    'Switch is described by its description',
+    (html) => {
+      const id = openingTag(html, 'data-slot="switch-description"')?.match(/ id="([^"]+)"/)?.[1];
+      return Boolean(id) && openingTag(html, 'role="switch"')?.includes(`aria-describedby="${id}"`);
+    },
+  ],
+  [
+    'TextInput insets a suffix holding a text button as text',
+    (html) => /\bpx-ws-7\b/.test(openingTag(html, 'data-slot="text-input-suffix"') ?? ''),
+  ],
+];
+
 // create-next-app turns cacheComponents on, and a prerender then fails on any read of the clock
 // during render. These are the components that deal in time, under a provider as an app has it.
 const nextClockPage = ({ marker, imports }) => `'use client';
@@ -615,7 +698,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     if (read(path).includes('use client')) throw new Error(`${path} must stay server-safe`);
   }
 
-  for (const [path, content] of Object.entries({ ...NEXT_PAGES, ...NEXT_CLOCK_PAGES })) {
+  for (const [path, content] of Object.entries({
+    ...NEXT_PAGES,
+    ...NEXT_CLOCK_PAGES,
+    ...NEXT_PARTS_PAGES,
+  })) {
     write(path, content);
   }
   write('app/layout.tsx', `import '@/styles/wideset.css';\n${read('app/layout.tsx')}`);
@@ -629,14 +716,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ['dot', 'Dot form client card'],
     ['clock', 'Scaffolded clock page'],
     ['pkg-clock', 'Package clock page'],
+    ['parts', 'Scaffolded server parts'],
+    ['pkg-parts', 'Package server parts'],
   ];
-  for (const [route, marker] of expectations) {
+  const prerendered = (route) => {
     const file = join(app, '.next', 'server', 'app', `${route}.html`);
     if (!existsSync(file)) throw new Error(`next build did not prerender ${route} (${file})`);
-    if (!readFileSync(file, 'utf8').includes(marker)) {
+    return readFileSync(file, 'utf8');
+  };
+  for (const [route, marker] of expectations) {
+    if (!prerendered(route).includes(marker)) {
       throw new Error(`${route} was built but does not render "${marker}"`);
     }
     log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
+  }
+  const partFailures = [];
+  for (const route of ['parts', 'pkg-parts']) {
+    const html = prerendered(route);
+    for (const [name, check] of SERVER_PART_CHECKS) {
+      if (check(html)) log(`ok    next /${route}: ${name}`);
+      else partFailures.push(`/${route}: ${name}`);
+    }
+  }
+  if (partFailures.length) {
+    throw new Error(
+      `parts from a Server Component render differently:\n  ${partFailures.join('\n  ')}`,
+    );
   }
   log(
     `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,
