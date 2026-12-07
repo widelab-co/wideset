@@ -13,15 +13,23 @@ if (!base) {
 
 const DIR = 'packages/design-system/src/__tests__/server-components';
 
-const show = (ref, file) => {
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+
+for (const ref of [base, head]) {
   try {
-    return execFileSync('git', ['show', `${ref}:${DIR}/${file}`], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {
+      stdio: 'ignore',
     });
   } catch {
-    return null;
+    console.error(`✖ ${ref} is not a commit`);
+    process.exit(2);
   }
+}
+
+const show = (ref, file) => {
+  const path = `${DIR}/${file}`;
+  if (!git('ls-tree', '--name-only', ref, '--', path).trim()) return null;
+  return git('show', `${ref}:${path}`);
 };
 
 const section = (source, name) => {
@@ -48,8 +56,11 @@ const LISTS = {
   'child-identity-exceptions.ts': (source) =>
     Object.fromEntries(
       ['allowed', 'toFix'].flatMap((name) =>
-        [...section(source, name).matchAll(/'([^']+)':\s*(?:\{\s*count:\s*)?(\d+)/g)].map(
-          ([, path, count]) => [`${name} ${path}`, Number(count)],
+        [...section(source, name).matchAll(/'([^']+)':\s*(?:\{\s*count:\s*)?([^,}]*)/g)].map(
+          ([, path, count]) => [
+            `${name} ${path}`,
+            /^\d+$/.test(count.trim()) ? Number(count) : NaN,
+          ],
         ),
       ),
     ),
@@ -62,7 +73,8 @@ for (const [file, read] of Object.entries(LISTS)) {
   if (before === null || after === null) continue;
   const was = read(before);
   for (const [entry, count] of Object.entries(read(after))) {
-    if (!(entry in was)) problems.push(`${file}: added ${entry}`);
+    if (Number.isNaN(count)) problems.push(`${file}: ${entry} needs a plain number as its count`);
+    else if (!(entry in was)) problems.push(`${file}: added ${entry}`);
     else if (count > was[entry]) problems.push(`${file}: ${entry} raised ${was[entry]} → ${count}`);
   }
 }

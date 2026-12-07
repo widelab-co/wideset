@@ -37,13 +37,27 @@ const mayBeElement = (node: ts.Node) => {
   );
 };
 
-const isHarmless = (other: ts.Expression) =>
-  ts.isStringLiteralLike(other) ||
-  ts.isNumericLiteral(other) ||
-  ts.isTemplateExpression(other) ||
-  /^(React\.)?Fragment$/.test(other.getText());
+const outermost = (node: ts.Node) => {
+  let current = node;
+  while (ts.isParenthesizedExpression(current.parent)) current = current.parent;
+  return current;
+};
 
-const comparedHarmlessly = (read: ts.Node) => {
+const unwrap = (node: ts.Expression): ts.Expression =>
+  ts.isParenthesizedExpression(node) ? unwrap(node.expression) : node;
+
+const isHarmless = (operand: ts.Expression) => {
+  const other = unwrap(operand);
+  return (
+    ts.isStringLiteralLike(other) ||
+    ts.isNumericLiteral(other) ||
+    ts.isTemplateExpression(other) ||
+    /^(React\.)?Fragment$/.test(other.getText())
+  );
+};
+
+const comparedHarmlessly = (node: ts.Node) => {
+  const read = outermost(node);
   const parent = read.parent;
   if (!ts.isBinaryExpression(parent) || !EQUALITY.has(parent.operatorToken.kind)) return false;
   return isHarmless(parent.left === read ? parent.right : parent.left);
@@ -54,7 +68,17 @@ const isAssigned = (node: ts.Node) =>
   node.parent.left === node &&
   node.parent.operatorToken.kind === ts.SyntaxKind.EqualsToken;
 
-const nameOf = (node: ts.BindingElement) => (node.propertyName ?? node.name).getText();
+const nameOf = (node: ts.BindingElement) => {
+  const name = node.propertyName ?? node.name;
+  return ts.isStringLiteralLike(name) ? name.text : name.getText();
+};
+
+const boundFrom = (pattern: ts.ObjectBindingPattern) => {
+  const owner = pattern.parent;
+  if (ts.isVariableDeclaration(owner)) return owner.initializer;
+  if (ts.isParameter(owner)) return owner;
+  return undefined;
+};
 
 function countReads(file: ts.SourceFile) {
   let count = 0;
@@ -77,12 +101,11 @@ function countReads(file: ts.SourceFile) {
     if (
       ts.isBindingElement(node) &&
       ts.isObjectBindingPattern(node.parent) &&
-      nameOf(node) === 'type' &&
-      ts.isVariableDeclaration(node.parent.parent) &&
-      node.parent.parent.initializer &&
-      mayBeElement(node.parent.parent.initializer)
-    )
-      count += 1;
+      nameOf(node) === 'type'
+    ) {
+      const bound = boundFrom(node.parent);
+      if (bound && mayBeElement(bound)) count += 1;
+    }
 
     ts.forEachChild(node, visit);
   };

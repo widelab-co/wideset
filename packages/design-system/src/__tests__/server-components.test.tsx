@@ -42,6 +42,11 @@ describe('server components', () => {
 
   it.each(paths.map((path) => [fromSrc(path), path]))('%s', async (file, path) => {
     const { direct, wrapper, lazy, recovered } = await renderEveryWay(path);
+    expect(recovered, 'hydration recovered from a mismatch').toEqual({
+      direct: [],
+      wrapper: [],
+      lazy: [],
+    });
     const component = knownPaths.get(file);
     if (component) {
       expect(
@@ -50,11 +55,6 @@ describe('server components', () => {
       ).toBe(true);
       return;
     }
-    expect(recovered, 'hydration recovered from a mismatch').toEqual({
-      direct: [],
-      wrapper: [],
-      lazy: [],
-    });
     expect(wrapper, 'parts wrapped in a component of the consumer').toBe(direct);
     expect(lazy, 'parts from a Server Component (React.lazy)').toBe(direct);
   });

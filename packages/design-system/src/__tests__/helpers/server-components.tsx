@@ -100,16 +100,21 @@ export async function serverAndHydrated(Example: ComponentType) {
   document.body.append(container);
   const recovered: unknown[] = [];
   let root: Root | undefined;
-  await act(async () => {
-    root = hydrateRoot(container, app, { onRecoverableError: (error) => recovered.push(error) });
-  });
-  const hydrated = tidy(document.body.cloneNode(true) as HTMLElement);
-  act(() => root?.unmount());
-  document.body.innerHTML = '';
-
-  return {
-    server: lines(server.innerHTML),
-    hydrated: lines(hydrated.innerHTML),
-    recovered,
-  };
+  try {
+    await act(async () => {
+      root = hydrateRoot(container, app, { onRecoverableError: (error) => recovered.push(error) });
+    });
+    const hydrated = tidy(document.body.cloneNode(true) as HTMLElement);
+    return {
+      server: lines(server.innerHTML),
+      hydrated: lines(hydrated.innerHTML),
+      recovered,
+    };
+  } finally {
+    try {
+      act(() => root?.unmount());
+    } finally {
+      document.body.innerHTML = '';
+    }
+  }
 }
