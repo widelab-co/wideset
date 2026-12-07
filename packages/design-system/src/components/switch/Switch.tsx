@@ -2,9 +2,11 @@ import * as Label from '@radix-ui/react-label';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import React from 'react';
 import { cn } from 'src/lib/utils';
+import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { SwitchContext } from './Switch.context';
+import { useDescriptionIds, useHasMounted } from './Switch.hooks';
 import type { SwitchProps, SwitchWithVariants } from './Switch.types';
 import {
   switchMotionVariants,
@@ -36,13 +38,9 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
     const motion = useDefaultMotion(defaultMotion);
     const switchId = id || fallbackId;
     const descriptionId = `${switchId}-description`;
-    const [registeredDescriptionId, setRegisteredDescriptionId] = React.useState<string>();
-    const childDescriptions = React.Children.toArray(children).filter(
-      (child): child is React.ReactElement<{ id?: string }> =>
-        React.isValidElement(child) && child.type === SwitchDescription,
-    );
-    const childDescription = childDescriptions[0];
-    const extraDescriptions = childDescriptions.length > 1;
+    const [registeredDescriptionIds, registerDescription] = useDescriptionIds();
+    const hasMounted = useHasMounted();
+    const extraDescriptions = registeredDescriptionIds.length > 1;
 
     React.useEffect(() => {
       if (extraDescriptions) {
@@ -50,11 +48,13 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
         console.warn('Switch: render one `Switch.Description` per switch; only one is announced.');
       }
     }, [extraDescriptions]);
-    const renderedDescriptionId = childDescription
-      ? (childDescription.props.id ?? descriptionId)
-      : undefined;
+    const partDescriptionId = hasMounted
+      ? registeredDescriptionIds[0]
+      : !label && hasContent(children)
+        ? descriptionId
+        : undefined;
     const describedBy =
-      [ariaDescribedBy, registeredDescriptionId ?? renderedDescriptionId]
+      [...new Set([...(ariaDescribedBy?.split(/\s+/) ?? []), partDescriptionId])]
         .filter(Boolean)
         .join(' ') || undefined;
 
@@ -97,7 +97,7 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
           disabled,
           id: switchId,
           descriptionId,
-          onDescriptionIdChange: setRegisteredDescriptionId,
+          registerDescription,
         }}
       >
         {label ? (

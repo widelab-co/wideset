@@ -39,6 +39,8 @@
   `wrapperClassName`.
 - `label` and children are mutually exclusive; the types reject passing both.
 - There is no `variant` and no `description` prop. Supporting text is `Switch.Description` in the
-  composed children, one per `Switch`; it becomes the switch's `aria-describedby`.
+  composed children, one per `Switch`; it becomes the switch's `aria-describedby`, in
+  server-rendered HTML too. A description given its own `id` is linked only after hydration; to
+  link it in that HTML, pass the same id as `aria-describedby` on the switch.
 - `Switch.Label` throws outside a `Switch`; it takes `htmlFor` from it.
 - DOM hooks: `data-slot="switch"`, `"switch-label"`, `"switch-description"`.

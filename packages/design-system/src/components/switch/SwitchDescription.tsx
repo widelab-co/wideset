@@ -9,12 +9,12 @@ export const SwitchDescription = React.forwardRef<
 >(({ children, className, id: idProp, ...props }, ref) => {
   const context = React.useContext(SwitchContext);
   const id = idProp ?? context?.descriptionId;
-  const onDescriptionIdChange = context?.onDescriptionIdChange;
+  const registerDescription = context?.registerDescription;
 
-  React.useEffect(() => {
-    onDescriptionIdChange?.(() => id);
-    return () => onDescriptionIdChange?.((current) => (current === id ? undefined : current));
-  }, [id, onDescriptionIdChange]);
+  React.useLayoutEffect(
+    () => (id ? registerDescription?.(id) : undefined),
+    [id, registerDescription],
+  );
 
   return (
     <div
