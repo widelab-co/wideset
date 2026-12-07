@@ -24,7 +24,6 @@ export const AVATAR_COLORS = [
 
 export type AvatarColor = (typeof AVATAR_COLORS)[number];
 
-/** Hash with avalanche — a plain `h * 31 + c` maps stepped initials onto stepped hues. */
 const hash = (value: string): number => {
   let result = 2166136261;
 

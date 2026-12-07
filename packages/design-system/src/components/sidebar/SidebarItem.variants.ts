@@ -5,11 +5,7 @@ import { hoverTintMotion } from '../../motion/recipes';
 
 export const sidebarItemVariants = cva(
   cn(
-    // text-left: with asChild on a <button> (a collapsible group) the label would centre.
     'group/sidebar-item rounded-ws-control-lg gap-ws-5 px-ws-5 py-ws-3 flex w-full cursor-pointer items-center text-left no-underline',
-    // The ring is drawn inset: sidebar items sit flush against the ScrollArea
-    // viewport (collapsed rail) or under its scrollbar strip (expanded), so an
-    // outer ring would be clipped or covered on the right.
     'focus-visible:wds-focus-visible focus-visible:-outline-offset-2 focus-visible:outline-current',
     'hover:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-default hover:not-aria-disabled:text-ws-static-strong',
     'active:not-aria-disabled:bg-ws-dynamic-tertiary-alpha-strong-pressed active:not-aria-disabled:text-ws-static-strong',
@@ -28,8 +24,6 @@ export const sidebarItemVariants = cva(
       nested: { true: '', false: '' },
     },
     compoundVariants: [
-      // Figma Sidebar Item `Nesting=Level 1`: the child's icon starts under the parent's label
-      // (item padding + icon + gap), so the tree reads by indent alone, with no guide line.
       {
         nested: true,
         collapsed: false,
@@ -52,7 +46,6 @@ export const sidebarItemSuffixVariants = cva(
   'typography-label-sm text-ws-static-subtle flex shrink-0 items-center tabular-nums',
   {
     variants: {
-      // A shortcut hint fades in with the row's hover or keyboard focus and keeps its space.
       onHover: {
         true: cn(
           'opacity-0 transition-opacity duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) motion-reduce:transition-none',

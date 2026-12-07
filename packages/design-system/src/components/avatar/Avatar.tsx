@@ -103,19 +103,17 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
             ? (event) => {
                 if (event.key !== 'Enter' && event.key !== ' ') return;
                 event.preventDefault();
-                // Dispatch a real click so `onClick` always receives a genuine
-                // MouseEvent rather than a keyboard event wearing its type.
+                // Keep: a real click, so onClick receives a MouseEvent, not a keyboard event.
                 event.currentTarget.click();
               }
             : undefined
         }
-        // A labelled avatar is an image of that person or thing; `aria-label`
-        // on a bare span would be ignored.
+        // Keep: aria-label on a span without a role is ignored.
         role={onClick ? 'button' : named ? 'img' : undefined}
         tabIndex={onClick ? 0 : undefined}
         data-slot="avatar"
         {...rest}
-        // Children of an img or button are not read, so the status joins the name.
+        // Keep: children of an img or a button are not read, so the status joins the name.
         aria-label={label && status ? `${label}, ${status}` : label}
         aria-labelledby={labelledBy && status ? `${labelledBy} ${statusId}` : labelledBy}
       >
