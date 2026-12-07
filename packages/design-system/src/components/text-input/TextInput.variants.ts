@@ -108,6 +108,7 @@ export const textInputInfoVariants = cva(
         text: '',
         icon: '',
         iconButton: '',
+        auto: '',
       },
     },
     compoundVariants: [
@@ -181,9 +182,73 @@ export const textInputInfoVariants = cva(
       {
         inner: true,
         position: 'suffix',
-        content: ['text', 'icon', 'iconButton'],
+        content: ['text', 'icon', 'iconButton', 'auto'],
         size: 'lg',
         className: 'pr-ws-5',
+      },
+
+      // ── Inferred from the children. The parts mark themselves with `data-slot`; an affix
+      //    takes the text inset unless it holds an icon button, or anything but a text button. ──
+      {
+        inner: false,
+        content: 'auto',
+        size: 'sm',
+        className:
+          'px-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:px-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3',
+      },
+      {
+        inner: false,
+        content: 'auto',
+        size: 'md',
+        className:
+          'px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-3',
+      },
+      {
+        inner: false,
+        content: 'auto',
+        size: 'lg',
+        className:
+          'px-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:px-ws-5',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'sm',
+        className:
+          'pl-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pl-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pl-ws-3',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'md',
+        className:
+          'pl-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pl-ws-3',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'lg',
+        className:
+          'pl-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pl-ws-5',
+      },
+      {
+        inner: true,
+        position: 'suffix',
+        content: 'auto',
+        size: 'sm',
+        className:
+          'pr-ws-7 [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:pr-ws-5 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3',
+      },
+      {
+        inner: true,
+        position: 'suffix',
+        content: 'auto',
+        size: 'md',
+        className:
+          'pr-ws-7 [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:pr-ws-3',
       },
     ],
     defaultVariants: {
