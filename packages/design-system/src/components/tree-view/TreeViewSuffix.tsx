@@ -5,7 +5,6 @@ import { useAssertInTreeViewRow, useTreeViewItemContext } from './TreeView.conte
 import type { TreeViewSuffixProps } from './TreeView.types';
 import { treeViewQuietPartClassName } from './TreeView.variants';
 
-// A column at least an icon wide, so single letters and dots line up down the tree.
 const TreeViewSuffix = React.forwardRef<HTMLSpanElement, TreeViewSuffixProps>(
   ({ id, className, ...props }, ref) => {
     const { generatedSuffixId, setSuffixId } = useTreeViewItemContext();

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TreeView > Rendering > matches the snapshot 1`] = `
+exports[`TreeView > Rendering > matches the snapshot, rendered first so the ids React generates stay stable 1`] = `
 <ul
   aria-label="Files"
   class="flex flex-col outline-none focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2 focus-visible:outline-solid"

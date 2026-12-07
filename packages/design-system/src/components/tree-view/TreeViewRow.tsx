@@ -6,6 +6,8 @@ import { TreeViewRowContext, useTreeViewItemContext } from './TreeView.context';
 import type { TreeViewRowProps } from './TreeView.types';
 import { treeViewChevronVariants, treeViewRowVariants } from './TreeView.variants';
 
+const ChevronSpacer = () => <span aria-hidden="true" className="size-ws-9 shrink-0" />;
+
 const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
   ({ className, children, ...props }, ref) => {
     const { isBranch, expanded, selected, disabled, motion } = useTreeViewItemContext();
@@ -18,7 +20,6 @@ const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
           data-disabled={disabled || undefined}
           className={cn(treeViewRowVariants({ selected, branch: isBranch, motion }), className)}
           {...props}
-          // After the props: a caller may rename data-slot, but clicks and the focus ring need the row.
           data-tree-view-row=""
         >
           {isBranch ? (
@@ -28,8 +29,7 @@ const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
               className={treeViewChevronVariants({ expanded, motion })}
             />
           ) : (
-            // No chevron on a leaf: the space keeps its icon in line with a branch's.
-            <span aria-hidden="true" className="size-ws-9 shrink-0" />
+            <ChevronSpacer />
           )}
           {children}
         </div>

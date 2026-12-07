@@ -57,7 +57,7 @@ export const treeViewChevronVariants = cva(cn('size-ws-9 shrink-0', treeViewQuie
   defaultVariants: { expanded: false, motion: true },
 });
 
-// The padding gives back the guide line's 1px, so a child's chevron sits under its parent's icon.
+/** Padding gives back the guide line's 1px: a child's chevron sits under its parent's icon. */
 export const treeViewGroupVariants = cva(
   'ml-ws-9 border-ws-static-subtle border-l pl-[calc(var(--spacing-ws-3)-1px)]',
 );

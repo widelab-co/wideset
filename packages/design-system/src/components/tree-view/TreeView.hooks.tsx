@@ -45,7 +45,7 @@ export const useTreeViewNode = ({
   const expanded = isBranch && currentExpanded.includes(value);
   const selected = !isBranch && value !== '' && currentValue === value;
 
-  // Runs while the item is still in the document, so the tree can find where the focus goes.
+  // Keep: React runs layout cleanups before it removes the node, so the focus is still on it
   useLayoutEffect(() => {
     const node = element.current;
     return () => {

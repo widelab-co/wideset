@@ -21,8 +21,6 @@ const TreeViewLabel = React.forwardRef<HTMLSpanElement, TreeViewLabelProps>(
         {id === undefined ? (
           children
         ) : (
-          // The item points at the generated id, which exists before this label renders; a
-          // caller's id stays on the outer span.
           <span id={generatedLabelId} dangerouslySetInnerHTML={dangerouslySetInnerHTML}>
             {children}
           </span>

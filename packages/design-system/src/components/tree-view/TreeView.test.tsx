@@ -56,16 +56,14 @@ const Files = (props: Partial<TreeViewProps>) => (
 
 const item = (name: string) => screen.getByRole('treeitem', { name });
 
-/** Tab out of the tree and back in. */
-const reenter = async () => {
+const tabOutAndBackIn = async () => {
   act(() => (document.activeElement as HTMLElement).blur());
   await userEvent.tab();
 };
 
 describe('TreeView', () => {
   describe('Rendering', () => {
-    // First in the file, so the ids React generates in it do not depend on the tests above it.
-    it('matches the snapshot', () => {
+    it('matches the snapshot, rendered first so the ids React generates stay stable', () => {
       const { container } = render(<Files defaultExpanded={['src']} defaultValue="src/app.tsx" />);
       expect(container.firstChild).toMatchSnapshot();
     });
@@ -448,7 +446,7 @@ describe('TreeView', () => {
       render(<Files defaultValue="README.md" />);
       await userEvent.tab();
       await userEvent.keyboard('{Home}{ArrowDown}');
-      await reenter();
+      await tabOutAndBackIn();
       expect(item('package.json')).toHaveFocus();
     });
 
@@ -479,7 +477,7 @@ describe('TreeView', () => {
       expect(item('src')).toHaveFocus();
       rerender(<Files value="package.json" />);
       rerender(<Files value="README.md" />);
-      await reenter();
+      await tabOutAndBackIn();
       expect(item('README.md')).toHaveFocus();
     });
 
@@ -639,7 +637,7 @@ describe('TreeView', () => {
       await userEvent.keyboard('{ArrowDown}');
       expect(item('package.json')).toHaveFocus();
       rerender(<Files value="README.md" />);
-      await reenter();
+      await tabOutAndBackIn();
       expect(item('README.md')).toHaveFocus();
     });
 

@@ -86,10 +86,11 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       const item = event.target as HTMLElement;
       if (event.defaultPrevented || !root || item.getAttribute('role') !== 'treeitem') return;
       if (event.key === 'Tab' && event.shiftKey) return tabOut();
-      // Chords belong to the browser (Alt+Left is Back), but AltGr and Option type letters.
       const isAltGraph = event.getModifierState('AltGraph');
       const isPrinted = event.key.length === 1;
-      if (event.metaKey || (event.ctrlKey && !isAltGraph) || (event.altKey && !isPrinted)) return;
+      const isBrowserChord =
+        event.metaKey || (event.ctrlKey && !isAltGraph) || (event.altKey && !isPrinted);
+      if (isBrowserChord) return;
 
       const items = visibleItems(root);
       const index = items.indexOf(item);
@@ -110,17 +111,18 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
           focusElement(items[items.length - 1]);
           break;
         case 'ArrowRight': {
-          // An open group with nothing in it keeps the focus here.
           const next = items[index + 1];
-          if (isOpen && next && item.contains(next)) focusElement(next);
+          const firstChild = next && item.contains(next) ? next : undefined;
+          if (isOpen && firstChild) focusElement(firstChild);
           else if (isShut) activate(item);
           break;
         }
-        case 'ArrowLeft':
-          // A disabled open branch cannot shut, so Left goes on to its parent.
-          if (isOpen && item.getAttribute('aria-disabled') !== 'true') activate(item);
+        case 'ArrowLeft': {
+          const canShut = isOpen && item.getAttribute('aria-disabled') !== 'true';
+          if (canShut) activate(item);
           else focusElement(parentItem(item));
           break;
+        }
         case 'Enter':
         case ' ':
           activate(item);

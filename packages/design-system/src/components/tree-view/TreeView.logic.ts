@@ -1,12 +1,12 @@
 const ITEM = '[role="treeitem"]';
 
-// Without checkVisibility (Safari before 17.4, jsdom) only the hidden attribute is seen.
+// Keep: Safari before 17.4 and jsdom lack checkVisibility; there only `hidden` is checked
 const isShown = (item: HTMLElement) =>
   typeof item.checkVisibility === 'function'
     ? item.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })
     : !item.closest('[hidden]');
 
-// A shut group renders nothing; an item the caller hides cannot take the focus, so it is skipped.
+/** Items the keyboard can reach: a shut group renders none, and a hidden item is skipped. */
 export const visibleItems = (tree: HTMLElement) =>
   Array.from(tree.querySelectorAll<HTMLElement>(ITEM)).filter(isShown);
 

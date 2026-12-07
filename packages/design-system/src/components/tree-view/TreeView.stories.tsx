@@ -224,7 +224,6 @@ export const Composition: Story = {
           ? RiBracesLine
           : RiCodeSSlashLine;
 
-    // Folders first, then files, each by name.
     const items = (prefix: string): ReactNode[] => {
       const inside = shown.filter((file) => file.path.startsWith(prefix));
       const folders = [
@@ -285,8 +284,6 @@ export const Composition: Story = {
       ];
     };
 
-    // A filter opens every folder it found something in. Folding while filtering changes only
-    // the filter's own set, so clearing the filter brings back the folders as they were.
     const allFolders = REPOSITORY.flatMap((file) =>
       file.path
         .split('/')
@@ -346,7 +343,6 @@ export const Controlled: Story = {
   render: function Render(args) {
     const branches = ['marketing', 'marketing/campaigns', 'product'];
     const [expanded, setExpanded] = useState<string[]>(['marketing']);
-    // '' rather than undefined: the tree is controlled from the start, with nothing selected.
     const [value, setValue] = useState('');
 
     return (
