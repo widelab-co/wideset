@@ -5,6 +5,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { StatusModalContext, useStatusModal } from './StatusModal.context';
 import type { StatusModalContentProps } from './StatusModal.types';
 import {
@@ -56,52 +57,54 @@ const StatusModalContent = React.forwardRef<
   };
 
   return (
-    <ModalPrimitive.Portal>
-      <StatusModalOverlay defaultMotion={motion} />
-      <ModalPrimitive.Content
-        ref={ref}
-        data-slot="status-modal-content"
-        {...(hasAriaDescribedBy ? { 'aria-describedby': ariaDescribedBy } : {})}
-        className={cn(
-          statusModalContainerVariants({
-            status: resolvedStatus,
-            orientation: resolvedOrientation,
-          }),
-          statusModalContainerMotionVariants({ enabled: motion }),
-          className,
-        )}
-        onOpenAutoFocus={handleOpenAutoFocus}
-        onPointerDownOutside={handleClose}
-        onEscapeKeyDown={handleClose}
-        {...restProps}
-      >
-        <StatusModalContext.Provider
-          value={{
-            status: resolvedStatus,
-            orientation: resolvedOrientation,
-            showCloseButton: resolvedShowCloseButton,
-          }}
+    <FormFieldControlReset>
+      <ModalPrimitive.Portal>
+        <StatusModalOverlay defaultMotion={motion} />
+        <ModalPrimitive.Content
+          ref={ref}
+          data-slot="status-modal-content"
+          {...(hasAriaDescribedBy ? { 'aria-describedby': ariaDescribedBy } : {})}
+          className={cn(
+            statusModalContainerVariants({
+              status: resolvedStatus,
+              orientation: resolvedOrientation,
+            }),
+            statusModalContainerMotionVariants({ enabled: motion }),
+            className,
+          )}
+          onOpenAutoFocus={handleOpenAutoFocus}
+          onPointerDownOutside={handleClose}
+          onEscapeKeyDown={handleClose}
+          {...restProps}
         >
-          {children}
-        </StatusModalContext.Provider>
+          <StatusModalContext.Provider
+            value={{
+              status: resolvedStatus,
+              orientation: resolvedOrientation,
+              showCloseButton: resolvedShowCloseButton,
+            }}
+          >
+            {children}
+          </StatusModalContext.Provider>
 
-        {resolvedShowCloseButton && (
-          <ModalPrimitive.Close className="top-ws-11 right-ws-11 absolute" asChild>
-            <IconButton
-              data-slot="status-modal-close"
-              aria-label={closeAriaLabel}
-              icon={RiCloseLine}
-              preset="border"
-              variant="secondary"
-              size="sm"
-              type="button"
-              className="size-ws-forms-sm p-0"
-              defaultMotion={motion}
-            />
-          </ModalPrimitive.Close>
-        )}
-      </ModalPrimitive.Content>
-    </ModalPrimitive.Portal>
+          {resolvedShowCloseButton && (
+            <ModalPrimitive.Close className="top-ws-11 right-ws-11 absolute" asChild>
+              <IconButton
+                data-slot="status-modal-close"
+                aria-label={closeAriaLabel}
+                icon={RiCloseLine}
+                preset="border"
+                variant="secondary"
+                size="sm"
+                type="button"
+                className="size-ws-forms-sm p-0"
+                defaultMotion={motion}
+              />
+            </ModalPrimitive.Close>
+          )}
+        </ModalPrimitive.Content>
+      </ModalPrimitive.Portal>
+    </FormFieldControlReset>
   );
 });
 StatusModalContent.displayName = 'StatusModal.Content';

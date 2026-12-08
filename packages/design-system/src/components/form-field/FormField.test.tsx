@@ -6,12 +6,16 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { CheckboxGroup } from '../checkbox/CheckboxGroup';
 import { ComboBox } from '../combo-box/ComboBox';
 import { DatePicker } from '../datepicker/DatePicker';
+import { DropdownMenu } from '../dropdown/DropdownMenu';
+import { Modal } from '../modal/Modal';
 import { Popup } from '../popup/Popup';
 import { RadioButton } from '../radio-button/RadioButton';
 import { RadioButtonGroup } from '../radio-button/RadioButtonGroup';
 import { SegmentedControl } from '../segmented-control/SegmentedControl';
 import { Select } from '../select/Select';
+import { Sidepanel } from '../sidepanel/Sidepanel';
 import { Slider } from '../slider/Slider';
+import { StatusModal } from '../status-modal/StatusModal';
 import { Switch } from '../switch/Switch';
 import { TextInput } from '../text-input/TextInput';
 import { Textarea } from '../textarea/Textarea';
@@ -440,21 +444,91 @@ describe('FormField with nested controls', () => {
       expect(radio).not.toHaveAttribute('aria-describedby');
     }
   });
+});
 
-  it('does not link a control inside a popup', () => {
+const overlays: [string, (control: React.ReactElement) => React.ReactElement][] = [
+  [
+    'Popup',
+    (control) => (
+      <Popup open>
+        <Popup.Trigger>Open</Popup.Trigger>
+        <Popup.Container>{control}</Popup.Container>
+      </Popup>
+    ),
+  ],
+  [
+    'Modal',
+    (control) => (
+      <Modal open>
+        <Modal.Trigger>Open</Modal.Trigger>
+        <Modal.Content>
+          <Modal.Title>Title</Modal.Title>
+          {control}
+        </Modal.Content>
+      </Modal>
+    ),
+  ],
+  [
+    'StatusModal',
+    (control) => (
+      <StatusModal open>
+        <StatusModal.Trigger>Open</StatusModal.Trigger>
+        <StatusModal.Content>
+          <StatusModal.Title>Title</StatusModal.Title>
+          {control}
+        </StatusModal.Content>
+      </StatusModal>
+    ),
+  ],
+  [
+    'Sidepanel',
+    (control) => (
+      <Sidepanel open>
+        <Sidepanel.Trigger>Open</Sidepanel.Trigger>
+        <Sidepanel.Panel>
+          <Sidepanel.Title>Title</Sidepanel.Title>
+          {control}
+        </Sidepanel.Panel>
+      </Sidepanel>
+    ),
+  ],
+  [
+    'DropdownMenu',
+    (control) => (
+      <DropdownMenu open>
+        <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+        <DropdownMenu.Content>{control}</DropdownMenu.Content>
+      </DropdownMenu>
+    ),
+  ],
+];
+
+describe.each(overlays)('FormField with a %s opened from it', (_name, renderOverlay) => {
+  it('does not link a control inside it', () => {
     render(
       <FormField label="Owner" errorText="Pick an owner." helperTextId="owner-hint">
-        <Popup open>
-          <Popup.Trigger>Choose owner</Popup.Trigger>
-          <Popup.Container>
-            <TextInput aria-label="Search people" />
-          </Popup.Container>
-        </Popup>
+        {renderOverlay(<TextInput aria-label="Search people" />)}
       </FormField>,
     );
-    expect(screen.getByRole('textbox', { name: 'Search people' })).not.toHaveAttribute(
-      'aria-describedby',
+    const input = screen.getByRole('textbox', { name: 'Search people', hidden: true });
+    expect(input).not.toHaveAttribute('aria-describedby');
+    expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+describe('FormField with a plain element around a control', () => {
+  it('links the element, not the control inside it', () => {
+    render(
+      <FormField label="Email" errorText="Enter an email." helperTextId="email-hint">
+        <div data-testid="wrapper">
+          <TextInput aria-label="Email" />
+        </div>
+      </FormField>,
     );
+    expect(screen.getByTestId('wrapper')).toHaveAttribute('aria-describedby', 'email-hint');
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    expect(input).not.toHaveAttribute('aria-describedby');
+    expect(input).not.toHaveAttribute('aria-invalid');
   });
 });
 

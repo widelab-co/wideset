@@ -45,11 +45,11 @@
 - Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
   wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
   `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
-  Popup, Modal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
+  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
   pass it `aria-describedby={helperTextId}` yourself.
-- A plain element (`<input>`) is wired only as the single child (not a Fragment): FormField adds
-  its helper text id to the element's own `aria-describedby` and sets `aria-invalid` while an
-  error shows. Your own component that renders a plain element is wired only if it passes those
+- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
+  FormField adds its helper text id to the element's own `aria-describedby` and sets
+  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
   props on to it.
 - The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
   child. A group inside a wrapper element gets the regular field spacing.

@@ -626,7 +626,7 @@ describe('asChild', () => {
     expect(root).toHaveAttribute('aria-valuenow', '40');
   });
 
-  it('gives the slotted child the progressbar role and values', () => {
+  it('gives a child wrapped in a component the progressbar role and values', () => {
     const Section = (props: HTMLAttributes<HTMLElement>) => <section {...props} />;
     render(
       <ProgressBar asChild value={40} aria-label="Upload">
@@ -638,6 +638,20 @@ describe('asChild', () => {
 
     const root = screen.getByRole('progressbar', { name: 'Upload' });
     expect(root.tagName).toBe('SECTION');
+    expect(root).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('keeps the progressbar role and values over the child props', () => {
+    render(
+      <ProgressBar asChild value={40} aria-label="Upload">
+        <div role="meter" aria-valuenow={100} aria-valuemin={10} aria-valuemax={200}>
+          <ProgressBar.Track />
+        </div>
+      </ProgressBar>,
+    );
+
+    const root = screen.getByRole('progressbar', { name: 'Upload' });
+    expect(screen.queryByRole('meter')).not.toBeInTheDocument();
     expect(root).toHaveAttribute('aria-valuenow', '40');
     expect(root).toHaveAttribute('aria-valuemin', '0');
     expect(root).toHaveAttribute('aria-valuemax', '100');

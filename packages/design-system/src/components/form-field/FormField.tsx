@@ -3,7 +3,11 @@ import { cn } from 'src/lib/utils';
 
 import { FieldLabel } from '../field-label/FieldLabel';
 import { HelperText } from '../helper-text/HelperText';
-import { FormFieldControlProvider, mergeFormFieldAria } from './FormField.context';
+import {
+  FormFieldControlProvider,
+  FormFieldControlReset,
+  mergeFormFieldAria,
+} from './FormField.context';
 import { hasContent } from './FormField.logic';
 import type { FormFieldProps } from './FormField.types';
 import {
@@ -59,12 +63,18 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
       [hasHelperText, helperTextId, errorText],
     );
 
-    const control =
+    const linkedChild =
       hasHelperText &&
       React.isValidElement<React.AriaAttributes>(children) &&
       children.type !== React.Fragment
         ? React.cloneElement(children, mergeFormFieldAria(children.props, controlContext))
-        : children;
+        : null;
+    const control =
+      linkedChild && typeof linkedChild.type === 'string' ? (
+        <FormFieldControlReset>{linkedChild}</FormFieldControlReset>
+      ) : (
+        (linkedChild ?? children)
+      );
 
     const content = (
       <>
