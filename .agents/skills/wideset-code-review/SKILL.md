@@ -31,7 +31,7 @@ says otherwise.
 - **PR**: `gh pr view <n> --json title,body,baseRefName,files,reviews,comments`, then `gh pr checkout <n>`. Inline review
   threads (CodeRabbit, humans) are not in that output; fetch them with their resolution state, one line per thread
   (CodeRabbit bodies are mostly HTML and agent prompts, so print only their bold title; read a full body only when needed):
-  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | first) // .[0:200]) (+\(.comments.nodes | length - 1) replies)"'`
+  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line originalLine comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line // .originalLine) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | first) // (.[0:200] | gsub("\\s+"; " "))) (+\(.comments.nodes | length - 1) replies)"'`
 - **Working tree**: `git diff HEAD` (staged + unstaged) and `git ls-files --others --exclude-standard` (untracked).
 - **Audit (no diff)**: the paths the user names (a component folder, `src/styles/`, the build config) read as they are
   now. Ask for the audit question if none was given ("is Select DS-ready?", "is the styles export safe to publish?"); it
@@ -151,14 +151,16 @@ While the agents run, do not read the files they are reading: wait for their rep
 For a PR whose checks are green on its head, CI has already run lint, typecheck, build and test on the head merged with
 the base as it was at the last push; do not repeat the full suite. Run the tests that cover a claim, and run a gate
 locally only when the base gained it after that push (a new lint rule): merge the base locally and run that gate. For a
-branch or working tree with no CI run, run `pnpm typecheck && pnpm test`.
+branch, a working tree or a PR with no CI run (CI runs only for PRs into `main`, `develop` and `feature/**`, so a PR
+stacked on a `fix/…` branch has none), run `pnpm typecheck && pnpm test`.
 
 Run `pnpm build:lib` + `dist/index.d.ts` diff when exports or types changed, and `pnpm build:registry` when the diff adds
 imports between component folders (a new `registryDependencies` entry shows only in `public/r/*.json`); open the story
 in Storybook and compare with the Figma node when classes changed; find the test behind every behaviour claim.
 
 To tell a new behaviour from an existing one, run a throwaway test on the head and on the base sources
-(`git checkout origin/<base> -- <paths>`, run, then `git checkout HEAD -- <paths>`), write its results to a file in the
+(`git checkout --no-overlay origin/<base> -- <paths>`, run, then `git checkout --no-overlay HEAD -- <paths>`;
+`--no-overlay` also removes the files one side lacks, so the head comes back exactly), write its results to a file in the
 scratchpad (`console` output may not reach the `pnpm exec vitest` output), and delete it afterwards.
 
 Read snapshot diffs with `git diff --stat` and a `grep` for the changed attributes; a full snapshot diff repeats long
