@@ -75,12 +75,10 @@ export function ProjectForm({
   return (
     <form noValidate onSubmit={handleSubmit} className="gap-ws-11 flex max-w-[40rem] flex-col">
       {saveFailed && (
-        <InlineAlert
-          status="error"
-          persistent
-          title="Project not saved"
-          message="Check your connection and try again."
-        />
+        <InlineAlert status="error" persistent>
+          <InlineAlert.Title>Project not saved</InlineAlert.Title>
+          <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
+        </InlineAlert>
       )}
       <FormField label="Project name" htmlFor="name" required errorText={errors.name}>
         <TextInput id="name" name="name" required variant={errors.name ? 'danger' : 'primary'} />

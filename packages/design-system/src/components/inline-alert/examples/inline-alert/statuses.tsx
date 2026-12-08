@@ -32,7 +32,9 @@ export default function InlineAlertStatuses() {
   return (
     <div className="gap-ws-12 flex flex-col">
       {alerts.map(({ status, title, message, action }) => (
-        <InlineAlert key={status} status={status} title={title} message={message}>
+        <InlineAlert key={status} status={status}>
+          <InlineAlert.Title>{title}</InlineAlert.Title>
+          <InlineAlert.Message>{message}</InlineAlert.Message>
           <InlineAlert.Action>{action}</InlineAlert.Action>
         </InlineAlert>
       ))}

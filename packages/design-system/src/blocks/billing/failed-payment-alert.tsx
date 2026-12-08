@@ -24,12 +24,9 @@ export function FailedPaymentAlert({
   onRetry,
 }: FailedPaymentAlertProps) {
   return (
-    <InlineAlert
-      status="error"
-      persistent
-      title={`Payment of ${formatUsd(amount)} failed`}
-      message={`Your bank declined ${card.brand} ending ${card.last4} on ${formatDayMonth(failedOn)}. Pay by ${formatDayMonth(pausesOn)} to keep ${workspace.name} active.`}
-    >
+    <InlineAlert status="error" persistent>
+      <InlineAlert.Title>{`Payment of ${formatUsd(amount)} failed`}</InlineAlert.Title>
+      <InlineAlert.Message>{`Your bank declined ${card.brand} ending ${card.last4} on ${formatDayMonth(failedOn)}. Pay by ${formatDayMonth(pausesOn)} to keep ${workspace.name} active.`}</InlineAlert.Message>
       <InlineAlert.Action>Update card</InlineAlert.Action>
       <InlineAlert.Action onClick={onRetry} disabled={retrying}>
         {retrying ? 'Retrying…' : 'Retry payment'}

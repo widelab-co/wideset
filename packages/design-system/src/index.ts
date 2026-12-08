@@ -220,23 +220,17 @@ export type {
   IllustrationSize,
 } from './components/illustration/Illustration.types';
 export { InlineAlert } from './components/inline-alert/InlineAlert';
-export { useInlineAlert } from './components/inline-alert/InlineAlert.hooks';
 export type {
   InlineAlertActionProps,
-  InlineAlertItem,
   InlineAlertMessageProps,
   InlineAlertOrientation,
-  InlineAlertOutletHandle,
-  InlineAlertOutletProps,
   InlineAlertProps,
-  InlineAlertShowConfig,
   InlineAlertStatus,
   InlineAlertTitleProps,
   InlineAlertWithSubComponents,
 } from './components/inline-alert/InlineAlert.types';
 export { InlineAlertAction } from './components/inline-alert/InlineAlertAction';
 export { InlineAlertMessage } from './components/inline-alert/InlineAlertMessage';
-export { InlineAlertOutlet } from './components/inline-alert/InlineAlertOutlet';
 export { InlineAlertTitle } from './components/inline-alert/InlineAlertTitle';
 export { ListItem } from './components/list-item/ListItem';
 export type {
