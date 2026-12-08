@@ -16,7 +16,6 @@ export const ThumbnailImage = forwardRef<HTMLImageElement, ThumbnailImageProps>(
     const hasError = failedSource === src;
 
     useEffect(() => {
-      // An image from the server HTML can fail before React attaches onError.
       const image = imageRef.current;
       if (image?.complete && image.naturalWidth === 0) {
         setFailedSource(image.getAttribute('src') ?? undefined);
