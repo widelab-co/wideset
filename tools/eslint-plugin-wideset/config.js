@@ -18,7 +18,9 @@ const stripComments = (text) => {
       while (i < text.length && text[i] !== '\n') i += 1;
       output += '\n';
     } else if (char === '/' && text[i + 1] === '*') {
-      i = text.indexOf('*/', i + 2) + 1;
+      const end = text.indexOf('*/', i + 2);
+      if (end === -1) throw new Error('Unterminated block comment in .eslintrc.json');
+      i = end + 1;
     } else output += char;
   }
   return output;
@@ -26,7 +28,10 @@ const stripComments = (text) => {
 
 const childIdentityExceptions = (eslintrcText) => {
   const config = JSON.parse(stripComments(eslintrcText));
-  const off = (config.overrides ?? []).filter((override) => override.rules?.[RULE] === 'off');
+  const enforced = (value) => ['error', 2].includes([].concat(value)[0]);
+  const off = (config.overrides ?? []).filter(
+    (override) => override.rules && RULE in override.rules && !enforced(override.rules[RULE]),
+  );
   return off.flatMap((override) => [].concat(override.files));
 };
 

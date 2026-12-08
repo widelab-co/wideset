@@ -133,7 +133,8 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   listed in an `.eslintrc.json` override that turns the rule off.
   `src/__tests__/server-components.test.tsx` renders every example and fixture three ways and
   hydrates the server HTML (still broken: `known-failures.ts` there). Neither may grow:
-  `scripts/check-exception-lists.mjs` fails a branch that adds a file to that override or a known failure.
+  `scripts/check-exception-lists.mjs` fails a branch that adds a file to that override or a known
+  failure.
 - **Comments.** No comments in code. There are two exceptions: JSDoc on public props in
   `*.types.ts`, on exports (components, hooks, helpers) and at the top of an example file; and one
   line `// Keep: …` directly above code that works around something outside this repository (a

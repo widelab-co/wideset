@@ -57,6 +57,7 @@ tester.run('wideset/no-child-identity', rule, {
     invalid("if (child['type'] === Part) {}"),
     invalid('if (child?.type === Part) {}'),
     invalid('switch (child.type) { case Part: break; }'),
+    invalid('switch (child?.type) { case Part: break; }'),
     invalid('const { type } = child; if (type === Part) {}'),
     invalid("const { 'type': kind } = child; if (kind === Part) {}"),
     invalid('children.filter(({ type }) => type === Part);'),
