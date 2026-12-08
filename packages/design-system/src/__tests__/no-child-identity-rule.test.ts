@@ -1,13 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const { ESLint, RuleTester } = require('eslint');
 const rule = require('eslint-plugin-wideset').rules['no-child-identity'];
-const { childIdentityExceptions } = require('eslint-plugin-wideset/config');
 
 const ROOT = resolve(__dirname, '../../../..');
 const FIXTURE = resolve(__dirname, 'no-child-identity');
@@ -71,26 +70,49 @@ tester.run('wideset/no-child-identity', rule, {
   ],
 });
 
-describe('wideset/no-child-identity exceptions', () => {
-  it('lists only files that still break the rule', async () => {
-    const files = childIdentityExceptions(readFileSync(resolve(ROOT, '.eslintrc.json'), 'utf8'));
+const SRC = resolve(__dirname, '..');
+const NOT_SHIPPED =
+  /^(__tests__|app|stories)\/|^test-setup\.ts$|\.d\.ts$|\/examples\/|\.(test|stories)\.tsx?$/;
+const SHIPPING = (readdirSync(SRC, { recursive: true }) as string[])
+  .filter((path) => /\.tsx?$/.test(path) && !NOT_SHIPPED.test(path))
+  .sort();
+const debt: string[] = [...require('./server-components/child-identity-debt.json')].sort();
+
+const severity = (value: unknown) => ([] as unknown[]).concat(value)[0];
+
+describe('wideset/no-child-identity debt', () => {
+  it('lists exactly the shipping files that break the rule, however it is configured', async () => {
     const eslint = new ESLint({
       cwd: ROOT,
-      overrideConfig: { rules: { 'wideset/no-child-identity': 'error' } },
       useEslintrc: false,
+      allowInlineConfig: false,
+      ignore: false,
       baseConfig: {
         parser: '@typescript-eslint/parser',
         parserOptions: { ecmaVersion: 2022, sourceType: 'module', project: true },
         plugins: ['wideset'],
+        rules: { 'wideset/no-child-identity': 'error' },
       },
     });
-    const results = await eslint.lintFiles(files);
-    const clean = results
-      .filter(({ messages }: { messages: unknown[] }) => messages.length === 0)
-      .map(({ filePath }: { filePath: string }) => filePath.replace(`${ROOT}/`, ''));
+    const results = await eslint.lintFiles(SHIPPING.map((path) => resolve(SRC, path)));
+    const breaking = results
+      .filter(({ messages }: { messages: unknown[] }) => messages.length > 0)
+      .map(({ filePath }: { filePath: string }) => relative(SRC, filePath))
+      .sort();
     expect(
-      clean,
-      'Remove these from the wideset/no-child-identity override in .eslintrc.json',
-    ).toEqual([]);
+      breaking,
+      'Fix the new file, or take a fixed one off server-components/child-identity-debt.json',
+    ).toEqual(debt);
+  }, 120_000);
+
+  it('turns the rule off in .eslintrc.json for exactly those files', async () => {
+    const eslint = new ESLint({ cwd: ROOT });
+    const off: string[] = [];
+    for (const path of SHIPPING) {
+      const config = await eslint.calculateConfigForFile(resolve(SRC, path));
+      const value = severity(config.rules?.['wideset/no-child-identity']);
+      if (value !== 'error' && value !== 2) off.push(path);
+    }
+    expect(off).toEqual(debt);
   }, 60_000);
 });

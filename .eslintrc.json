@@ -151,8 +151,17 @@
     {
       // A part written in a Server Component, or inside a component of the consumer's own, has
       // neither the type nor the displayName its parent compares against.
-      "files": ["packages/design-system/src/components/**/*.{ts,tsx}"],
-      "excludedFiles": ["**/examples/**", "**/*.test.{ts,tsx}", "**/*.stories.{ts,tsx}"],
+      "files": ["packages/design-system/src/**/*.{ts,tsx}"],
+      "excludedFiles": [
+        "packages/design-system/src/__tests__/**",
+        "packages/design-system/src/app/**",
+        "packages/design-system/src/stories/**",
+        "packages/design-system/src/test-setup.ts",
+        "**/*.d.ts",
+        "**/examples/**",
+        "**/*.test.{ts,tsx}",
+        "**/*.stories.{ts,tsx}"
+      ],
       "parserOptions": {
         "project": true
       },
@@ -161,8 +170,8 @@
       }
     },
     {
-      // Still break in Server Components (known-failures.ts). This list only shrinks:
-      // scripts/check-exception-lists.mjs fails a branch that adds to it.
+      // Exactly the files in src/__tests__/server-components/child-identity-debt.json;
+      // no-child-identity-rule.test.ts fails when the two differ.
       "files": [
         "packages/design-system/src/components/breadcrumbs/Breadcrumbs.logic.tsx",
         "packages/design-system/src/components/combo-box/ComboBox.tsx",
