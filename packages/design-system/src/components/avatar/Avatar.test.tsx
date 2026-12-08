@@ -1,6 +1,7 @@
 import { RiBugLine } from '@remixicon/react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from './Avatar';
@@ -855,5 +856,66 @@ describe('Avatar data-slot', () => {
     expect(container.querySelector('[data-slot="avatar-icon"]')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="avatar-agent"]')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="avatar-more"]')).toBeInTheDocument();
+  });
+});
+
+describe('Avatar.Group with avatars wrapped in a component of the consumer', () => {
+  const people = [
+    { name: 'Dana Smith', initials: 'DS' },
+    { name: 'Dan Sully', initials: 'DS' },
+    { name: 'Ana Bell', initials: 'AB' },
+  ];
+  const UserAvatar = ({ person }: { person: (typeof people)[number] }) => (
+    <Avatar initials={person.initials} aria-label={person.name} />
+  );
+  const huesIn = (container: HTMLElement) =>
+    [...container.querySelectorAll('[data-slot="avatar-initials"]')].map(
+      (element) => element.className.match(/bg-ws-non-semantic-([a-z]+)-subtle/)?.[1],
+    );
+
+  it('gives wrapped avatars the same distinct hues as direct ones', () => {
+    const direct = render(
+      <Avatar.Group>
+        {people.map((person) => (
+          <Avatar key={person.name} initials={person.initials} aria-label={person.name} />
+        ))}
+      </Avatar.Group>,
+    ).container;
+    const wrapped = render(
+      <Avatar.Group>
+        {people.map((person) => (
+          <UserAvatar key={person.name} person={person} />
+        ))}
+      </Avatar.Group>,
+    ).container;
+
+    expect(huesIn(wrapped)).toEqual(huesIn(direct));
+    expect(new Set(huesIn(wrapped)).size).toBe(people.length);
+  });
+
+  it('keeps a hue when one avatar re-renders on its own', async () => {
+    const Toggle = () => {
+      const [selected, setSelected] = useState(false);
+      return (
+        <Avatar
+          initials="DS"
+          aria-label="Dana"
+          selected={selected}
+          onClick={() => setSelected(true)}
+        />
+      );
+    };
+    const { container } = render(
+      <Avatar.Group>
+        <Avatar initials="DS" aria-label="Dan" />
+        <Toggle />
+      </Avatar.Group>,
+    );
+    const before = huesIn(container);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Dana' }));
+
+    expect(huesIn(container)).toEqual(before);
+    expect(new Set(before).size).toBe(2);
   });
 });

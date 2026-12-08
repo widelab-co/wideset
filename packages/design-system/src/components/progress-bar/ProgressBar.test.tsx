@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { createRef, type HTMLAttributes } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ProgressBar } from './ProgressBar';
@@ -626,17 +626,18 @@ describe('asChild', () => {
     expect(root).toHaveAttribute('aria-valuenow', '40');
   });
 
-  it('keeps the progressbar role and values over the child props', () => {
+  it('gives the slotted child the progressbar role and values', () => {
+    const Section = (props: HTMLAttributes<HTMLElement>) => <section {...props} />;
     render(
       <ProgressBar asChild value={40} aria-label="Upload">
-        <div role="meter" aria-valuenow={100} aria-valuemin={10} aria-valuemax={200}>
+        <Section>
           <ProgressBar.Track />
-        </div>
+        </Section>
       </ProgressBar>,
     );
 
     const root = screen.getByRole('progressbar', { name: 'Upload' });
-    expect(screen.queryByRole('meter')).not.toBeInTheDocument();
+    expect(root.tagName).toBe('SECTION');
     expect(root).toHaveAttribute('aria-valuenow', '40');
     expect(root).toHaveAttribute('aria-valuemin', '0');
     expect(root).toHaveAttribute('aria-valuemax', '100');

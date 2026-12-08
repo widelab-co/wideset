@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
 import { SegmentedControlContext } from './SegmentedControl.context';
 import { useSelectionPill } from './SegmentedControl.hooks';
 import type {
@@ -36,6 +37,7 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
   ) => {
     const [internalValue, setInternalValue] = useState(defaultValue);
     const motion = useDefaultMotion(defaultMotion);
+    const fieldAria = useFormFieldControl(props);
     const selection = useSelectionPill(motion);
     const composedRef = useComposedRefs(ref, selection.ref);
 
@@ -65,8 +67,9 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
           disabled={disabled}
           data-slot="segmented-control"
           {...props}
+          {...fieldAria}
         >
-          {children}
+          <FormFieldControlReset>{children}</FormFieldControlReset>
           {motion && selection.pill && (
             <span
               aria-hidden

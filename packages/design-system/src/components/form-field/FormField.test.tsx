@@ -1,8 +1,20 @@
 import { render, screen } from '@testing-library/react';
+import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
+import { Checkbox } from '../checkbox/Checkbox';
+import { CheckboxGroup } from '../checkbox/CheckboxGroup';
+import { ComboBox } from '../combo-box/ComboBox';
+import { DatePicker } from '../datepicker/DatePicker';
+import { Popup } from '../popup/Popup';
 import { RadioButton } from '../radio-button/RadioButton';
+import { RadioButtonGroup } from '../radio-button/RadioButtonGroup';
+import { SegmentedControl } from '../segmented-control/SegmentedControl';
+import { Select } from '../select/Select';
+import { Slider } from '../slider/Slider';
+import { Switch } from '../switch/Switch';
 import { TextInput } from '../text-input/TextInput';
+import { Textarea } from '../textarea/Textarea';
 import { FormField } from './FormField';
 
 describe('FormField', () => {
@@ -226,7 +238,7 @@ describe('FormField helper text linking', () => {
   it('marks the control invalid while an error shows, even if it sets aria-invalid={false}', () => {
     render(
       <FormField label="Email" htmlFor="email" errorText="Enter an email.">
-        <input id="email" aria-invalid={false} />
+        <TextInput id="email" aria-invalid={false} />
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
@@ -250,7 +262,7 @@ describe('FormField helper text linking', () => {
       <>
         <span id="extra">Extra</span>
         <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
-          <input id="email" aria-describedby="extra" />
+          <TextInput id="email" aria-describedby="extra" />
         </FormField>
       </>,
     );
@@ -263,7 +275,7 @@ describe('FormField helper text linking', () => {
   it('does not repeat helperTextId the control already points at', () => {
     render(
       <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
-        <input id="email" aria-describedby="email-hint" />
+        <TextInput id="email" aria-describedby="email-hint" />
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
@@ -279,6 +291,134 @@ describe('FormField helper text linking', () => {
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute('aria-describedby');
+  });
+});
+
+const options = [
+  { value: 'pl', label: 'Poland' },
+  { value: 'de', label: 'Germany' },
+];
+
+const controls: [string, () => React.ReactElement, () => HTMLElement][] = [
+  ['TextInput', () => <TextInput id="control" />, () => screen.getByRole('textbox')],
+  ['Textarea', () => <Textarea id="control" />, () => screen.getByRole('textbox')],
+  ['Select', () => <Select id="control" options={options} />, () => screen.getByRole('combobox')],
+  [
+    'ComboBox',
+    () => <ComboBox id="control" options={options} />,
+    () => screen.getByRole('combobox'),
+  ],
+  ['DatePicker', () => <DatePicker id="control" />, () => screen.getByRole('button')],
+  ['Checkbox', () => <Checkbox id="control" />, () => screen.getByRole('checkbox')],
+  ['Switch', () => <Switch id="control" />, () => screen.getByRole('switch')],
+  ['Slider', () => <Slider aria-label="Volume" />, () => screen.getByRole('slider')],
+  [
+    'CheckboxGroup',
+    () => (
+      <CheckboxGroup aria-label="Plans">
+        <Checkbox label="Basic" />
+      </CheckboxGroup>
+    ),
+    () => screen.getByRole('group', { name: 'Plans' }),
+  ],
+  [
+    'RadioButtonGroup',
+    () => (
+      <RadioButtonGroup aria-label="Plan">
+        <RadioButton value="basic" label="Basic" />
+      </RadioButtonGroup>
+    ),
+    () => screen.getByRole('radiogroup'),
+  ],
+  [
+    'SegmentedControl',
+    () => (
+      <SegmentedControl aria-label="View" defaultValue="list">
+        <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+      </SegmentedControl>
+    ),
+    () => screen.getByRole('radiogroup'),
+  ],
+];
+
+describe.each(controls)('FormField with %s', (_name, renderControl, getControl) => {
+  const Wrapped = () => renderControl();
+
+  const linking = (control: React.ReactElement) => {
+    const { unmount } = render(
+      <FormField label="Field" htmlFor="control" errorText="Fix this." helperTextId="field-hint">
+        {control}
+      </FormField>,
+    );
+    const element = getControl();
+    const result = {
+      describedBy: element.getAttribute('aria-describedby')?.split(' '),
+      invalid: element.getAttribute('aria-invalid'),
+    };
+    unmount();
+    return result;
+  };
+
+  it('links the error text when given directly', () => {
+    const { describedBy, invalid } = linking(renderControl());
+    expect(describedBy).toContain('field-hint');
+    expect(invalid).toBe('true');
+  });
+
+  it('links the same way when wrapped in a component that does not forward props', () => {
+    expect(linking(<Wrapped />)).toEqual(linking(renderControl()));
+  });
+});
+
+describe('FormField with nested controls', () => {
+  it('links a checkbox group, not each checkbox in it', () => {
+    render(
+      <FormField label="Plans" errorText="Pick one." helperTextId="plans-hint">
+        <CheckboxGroup aria-label="Plans">
+          <Checkbox label="Basic" />
+          <Checkbox label="Pro" />
+        </CheckboxGroup>
+      </FormField>,
+    );
+    expect(screen.getByRole('group', { name: 'Plans' })).toHaveAttribute(
+      'aria-describedby',
+      'plans-hint',
+    );
+    for (const checkbox of screen.getAllByRole('checkbox')) {
+      expect(checkbox).not.toHaveAttribute('aria-describedby');
+      expect(checkbox).not.toHaveAttribute('aria-invalid');
+    }
+  });
+
+  it('links a radio group, not each radio in it', () => {
+    render(
+      <FormField label="Plan" errorText="Pick one." helperTextId="plan-hint">
+        <RadioButtonGroup aria-label="Plan">
+          <RadioButton value="basic" label="Basic" />
+          <RadioButton value="pro" label="Pro" />
+        </RadioButtonGroup>
+      </FormField>,
+    );
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-describedby', 'plan-hint');
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).not.toHaveAttribute('aria-describedby');
+    }
+  });
+
+  it('does not link a control inside a popup', () => {
+    render(
+      <FormField label="Owner" errorText="Pick an owner." helperTextId="owner-hint">
+        <Popup open>
+          <Popup.Trigger>Choose owner</Popup.Trigger>
+          <Popup.Container>
+            <TextInput aria-label="Search people" />
+          </Popup.Container>
+        </Popup>
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Search people' })).not.toHaveAttribute(
+      'aria-describedby',
+    );
   });
 });
 

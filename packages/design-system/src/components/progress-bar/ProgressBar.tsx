@@ -65,13 +65,7 @@ const ProgressBar = React.forwardRef<
 
     const isSlotted =
       Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
-    const content = isSlotted ? (
-      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
-    ) : hasContent(children) ? (
-      children
-    ) : (
-      <ProgressBarTrack />
-    );
+    const content = isSlotted || hasContent(children) ? children : <ProgressBarTrack />;
 
     return (
       <ProgressBarContext.Provider value={context}>

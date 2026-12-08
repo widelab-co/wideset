@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { PopupContainerContext } from './Popup.context';
 import type { PopupContainerProps } from './Popup.types';
 import { popupContainerClassName, popupContainerMotionVariants } from './Popup.variants';
@@ -46,7 +47,7 @@ const PopupContainer = React.forwardRef<
         {...props}
       >
         <PopupContainerContext.Provider value={contextValue}>
-          {children}
+          <FormFieldControlReset>{children}</FormFieldControlReset>
         </PopupContainerContext.Provider>
       </PopoverPrimitive.Content>
     );

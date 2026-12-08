@@ -29,7 +29,7 @@
   <TextInput variant="danger" />
 </FormField>
 
-// Don't: several children; only a single element gets aria-describedby
+// Don't: two controls under one label; the label names only one of them
 <FormField label="Name" helperText="As on your ID.">
   <TextInput id="first" />
   <TextInput id="last" />
@@ -42,10 +42,13 @@
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
   among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
   and the `ref` reach the root.
-- The control is wired only when `children` is one element (not a Fragment). Wrap several
-  controls and wire `aria-describedby` yourself with `helperTextId`.
+- Wideset controls are wired wherever they sit in `children`, wrapped in your own component
+  or not. A group (`CheckboxGroup`, `RadioButton.Group`, `SegmentedControl`) takes the link,
+  not its items; a control inside a Popup, Modal, Sidepanel or menu opened from the field is not
+  linked.
+- A plain element (`<input>`) is wired only as the single child (not a Fragment), and its own
+  `aria-describedby` or `aria-invalid` replaces FormField's. Merge them yourself with
+  `helperTextId`, or use TextInput.
 - The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
   child. A group inside a wrapper element gets the regular field spacing.
-- Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on
-  `Select.Trigger`.
 - `errorText` is a string; pass `''` or `undefined` to clear it.

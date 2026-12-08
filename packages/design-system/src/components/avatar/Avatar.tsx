@@ -6,7 +6,7 @@ import type { AvatarProps, AvatarWithSubComponents } from './Avatar.types';
 import { selectionRingVariants } from './Avatar.variants';
 import { AvatarAgent } from './AvatarAgent';
 import { AvatarGroup } from './AvatarGroup';
-import { useAvatarGroupContext } from './AvatarGroup.context';
+import { useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
 import { AvatarIcon } from './AvatarIcon';
 import { AvatarImage } from './AvatarImage';
 import { AvatarInitials } from './AvatarInitials';
@@ -39,10 +39,16 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     ref,
   ) => {
     const context = useAvatarGroupContext();
+    const hues = useAvatarGroupHues();
     const label = rest['aria-label'];
     const labelledBy = rest['aria-labelledby'];
     const named = Boolean(label || labelledBy);
     const statusId = useId();
+    if (hues && color) hues.pin(color);
+    const groupColor =
+      hues && !color && !context?.color && initials && !src
+        ? hues.pick(statusId, initials)
+        : undefined;
     const unnamedButton = Boolean(onClick) && !named && !agent && !initials && !(src && alt);
 
     useEffect(() => {
@@ -79,7 +85,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
             size={size}
             shape={shape}
             status={status}
-            color={color}
+            color={color ?? groupColor}
             className={className}
           />
         );

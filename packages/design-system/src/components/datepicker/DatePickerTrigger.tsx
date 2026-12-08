@@ -3,6 +3,7 @@ import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
 import { TextInput } from '../text-input/TextInput';
 import type { DatePickerTriggerProps } from './DatePicker.types';
 import { datePickerTriggerMotionVariants, datePickerTriggerVariants } from './DatePicker.variants';
@@ -32,6 +33,10 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
       [ariaDescribedBy, isNamedExternally && value ? valueId : undefined]
         .filter(Boolean)
         .join(' ') || undefined;
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': describedBy,
+      'aria-invalid': props['aria-invalid'],
+    });
 
     return (
       <button
@@ -45,44 +50,46 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
         type="button"
         data-slot="date-picker-trigger"
         {...props}
-        aria-describedby={describedBy}
+        {...fieldAria}
       >
-        <TextInput
-          size={size}
-          preset={preset}
-          variant={variant}
-          disabled={disabled}
-          defaultMotion={motion}
-          className={datePickerTriggerVariants({ preset, variant })}
-        >
-          {isGhost && (
-            <TextInput.Prefix inner>
-              <TextInput.Icon
-                icon={RiCalendarLine}
-                className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
-              />
-            </TextInput.Prefix>
-          )}
-          <TextInput.Input
-            placeholder={placeholder}
-            value={value}
-            readOnly
-            tabIndex={-1}
-            aria-hidden
-            className="cursor-pointer"
-          />
-          <span id={valueId} className="sr-only">
-            {value || placeholder}
-          </span>
-          {!isGhost && (
-            <TextInput.Suffix inner>
-              <TextInput.Icon
-                icon={RiCalendarLine}
-                className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
-              />
-            </TextInput.Suffix>
-          )}
-        </TextInput>
+        <FormFieldControlReset>
+          <TextInput
+            size={size}
+            preset={preset}
+            variant={variant}
+            disabled={disabled}
+            defaultMotion={motion}
+            className={datePickerTriggerVariants({ preset, variant })}
+          >
+            {isGhost && (
+              <TextInput.Prefix inner>
+                <TextInput.Icon
+                  icon={RiCalendarLine}
+                  className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
+                />
+              </TextInput.Prefix>
+            )}
+            <TextInput.Input
+              placeholder={placeholder}
+              value={value}
+              readOnly
+              tabIndex={-1}
+              aria-hidden
+              className="cursor-pointer"
+            />
+            <span id={valueId} className="sr-only">
+              {value || placeholder}
+            </span>
+            {!isGhost && (
+              <TextInput.Suffix inner>
+                <TextInput.Icon
+                  icon={RiCalendarLine}
+                  className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
+                />
+              </TextInput.Suffix>
+            )}
+          </TextInput>
+        </FormFieldControlReset>
       </button>
     );
   },

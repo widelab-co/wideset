@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import type { SidepanelPanelProps } from './Sidepanel.types';
 import { sidepanelPanelMotionVariants, sidepanelPanelVariants } from './Sidepanel.variants';
 import { SidepanelOverlay } from './SidepanelOverlay';
@@ -14,21 +15,23 @@ const SidepanelPanel = React.forwardRef<
   const motion = useDefaultMotion(defaultMotion);
 
   return (
-    <SidepanelPrimitive.Portal>
-      <SidepanelOverlay defaultMotion={motion} />
-      <SidepanelPrimitive.Content
-        ref={ref}
-        data-slot="sidepanel-panel"
-        className={cn(
-          sidepanelPanelVariants({ side, size }),
-          sidepanelPanelMotionVariants({ enabled: motion, side }),
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </SidepanelPrimitive.Content>
-    </SidepanelPrimitive.Portal>
+    <FormFieldControlReset>
+      <SidepanelPrimitive.Portal>
+        <SidepanelOverlay defaultMotion={motion} />
+        <SidepanelPrimitive.Content
+          ref={ref}
+          data-slot="sidepanel-panel"
+          className={cn(
+            sidepanelPanelVariants({ side, size }),
+            sidepanelPanelMotionVariants({ enabled: motion, side }),
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </SidepanelPrimitive.Content>
+      </SidepanelPrimitive.Portal>
+    </FormFieldControlReset>
   );
 });
 
