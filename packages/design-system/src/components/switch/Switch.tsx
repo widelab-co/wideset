@@ -1,13 +1,13 @@
 import * as Label from '@radix-ui/react-label';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import React from 'react';
+import { useHasMounted } from 'src/hooks/useHasMounted';
 import { usePartIds } from 'src/hooks/usePartIds';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { SwitchContext } from './Switch.context';
-import { useHasMounted } from './Switch.hooks';
 import type { SwitchProps, SwitchWithVariants } from './Switch.types';
 import {
   switchMotionVariants,

@@ -20,7 +20,7 @@
       "name": "logic",
       "type": "registry:lib",
       "title": "Date helpers",
-      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber) and the part-id registry (usePartIds) shared by components.",
+      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber), the part-id registry (usePartIds) and the mount flag (useHasMounted) shared by components.",
       "files": [
         {
           "path": "src/logic/date.ts",
@@ -36,6 +36,11 @@
           "path": "src/hooks/usePartIds.ts",
           "type": "registry:lib",
           "target": "lib/wideset/usePartIds.ts"
+        },
+        {
+          "path": "src/hooks/useHasMounted.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/useHasMounted.ts"
         },
         {
           "path": "src/consts.ts",
