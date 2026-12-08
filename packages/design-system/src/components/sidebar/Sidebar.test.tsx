@@ -265,6 +265,20 @@ describe('Sidebar', () => {
       expect(container.querySelector('.custom-wrapper')).not.toBeInTheDocument();
     });
 
+    it('should keep a section whose only child is Sidebar.Expanded when collapsed', () => {
+      const { container } = render(
+        <Sidebar collapsed>
+          <Sidebar.Section className="section-shell">
+            <Sidebar.Expanded>
+              <div>Expanded Content</div>
+            </Sidebar.Expanded>
+          </Sidebar.Section>
+        </Sidebar>,
+      );
+      expect(container.querySelector('.section-shell')).toBeInTheDocument();
+      expect(screen.queryByText('Expanded Content')).not.toBeInTheDocument();
+    });
+
     it('should keep content without a mode wrapper in both modes', async () => {
       const user = userEvent.setup();
       render(
