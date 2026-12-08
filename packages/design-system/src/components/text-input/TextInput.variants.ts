@@ -170,21 +170,21 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'sm',
         className:
-          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
       {
         inner: false,
         content: 'auto',
         size: 'md',
         className:
-          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
       {
         inner: false,
         content: 'auto',
         size: 'lg',
         className:
-          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
       },
       {
         inner: true,
@@ -192,7 +192,7 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'sm',
         className:
-          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
       {
         inner: true,
@@ -200,7 +200,7 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'md',
         className:
-          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
       {
         inner: true,
@@ -208,7 +208,7 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'lg',
         className:
-          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
       },
       {
         inner: true,
@@ -216,7 +216,7 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'sm',
         className:
-          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-slot=text-input-button])):not(:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
       {
         inner: true,
@@ -224,7 +224,7 @@ export const textInputInfoVariants = cva(
         content: 'auto',
         size: 'md',
         className:
-          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-slot=text-input-icon-button],>[data-slot=text-input-clear-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
     ],
     defaultVariants: {

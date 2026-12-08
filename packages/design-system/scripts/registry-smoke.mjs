@@ -522,7 +522,7 @@ const SERVER_PART_CHECKS = [
   [
     'TextInput renders a text button as a direct child of its suffix',
     (html) =>
-      /<div[^>]*data-slot="text-input-suffix"[^>]*>\s*<button[^>]*data-slot="text-input-button"/.test(
+      /<div[^>]*data-slot="text-input-suffix"[^>]*>\s*<button[^>]*data-affix-content="text"/.test(
         html,
       ),
   ],

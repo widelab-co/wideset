@@ -44,6 +44,7 @@ export const TextInputClearButton = React.forwardRef<HTMLButtonElement, TextInpu
         className={cn(textInputClearButtonVariants({ size }), className)}
         defaultMotion={defaultMotion ?? motion}
         {...props}
+        data-affix-content="icon-button"
         // Keep: mouse-down moves focus to the button before the click lands.
         onMouseDown={(event) => {
           onMouseDown?.(event);

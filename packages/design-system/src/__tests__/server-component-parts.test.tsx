@@ -87,7 +87,7 @@ describe.each(forms)('a part %s', (_, form) => {
     );
 
     expect(
-      container.querySelector('[data-slot="text-input-suffix"] > [data-slot="text-input-button"]'),
+      container.querySelector('[data-slot="text-input-suffix"] > [data-affix-content="text"]'),
     ).not.toBeNull();
   });
 });
