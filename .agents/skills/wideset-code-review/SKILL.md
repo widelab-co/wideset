@@ -29,8 +29,9 @@ says otherwise.
 
 - **Branch**: `git diff <base>...HEAD` (three-dot) + `git log <base>..HEAD --oneline`.
 - **PR**: `gh pr view <n> --json title,body,baseRefName,files,reviews,comments`, then `gh pr checkout <n>`. Inline review
-  threads (CodeRabbit, humans) are not in that output; fetch them with their resolution state:
-  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line comments(first:3){nodes{author{login} body}}}}}}}'`
+  threads (CodeRabbit, humans) are not in that output; fetch them with their resolution state, one line per thread
+  (CodeRabbit bodies are mostly HTML and agent prompts, so print only their bold title; read a full body only when needed):
+  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | first) // .[0:200]) (+\(.comments.nodes | length - 1) replies)"'`
 - **Working tree**: `git diff HEAD` (staged + unstaged) and `git ls-files --others --exclude-standard` (untracked).
 - **Audit (no diff)**: the paths the user names (a component folder, `src/styles/`, the build config) read as they are
   now. Ask for the audit question if none was given ("is Select DS-ready?", "is the styles export safe to publish?"); it
@@ -143,11 +144,25 @@ In audit mode each agent gets the target paths and the audit question instead of
 consumers today (unexported public parts, SSR or React 18 hazards, generated files edited by hand), and Intent answers the
 audit question and reports what the docs, stories or JSDoc promise that the code does not do.
 
+While the agents run, do not read the files they are reading: wait for their reports, then verify their findings in step 5.
+
 ### 5. Verify, do not trust
 
-Run `pnpm typecheck && pnpm test`; `pnpm build:lib` + `dist/index.d.ts` diff when exports or types changed; open the story
-in Storybook and compare with the Figma node when classes changed; find the test behind every
-behaviour claim. `git diff --ignore-cr-at-eol` strips Windows line-ending noise from snapshots. Report what you ran.
+For a PR whose checks are green on its head, CI has already run lint, typecheck, build and test on the head merged with
+the base as it was at the last push; do not repeat the full suite. Run the tests that cover a claim, and run a gate
+locally only when the base gained it after that push (a new lint rule): merge the base locally and run that gate. For a
+branch or working tree with no CI run, run `pnpm typecheck && pnpm test`.
+
+Run `pnpm build:lib` + `dist/index.d.ts` diff when exports or types changed, and `pnpm build:registry` when the diff adds
+imports between component folders (a new `registryDependencies` entry shows only in `public/r/*.json`); open the story
+in Storybook and compare with the Figma node when classes changed; find the test behind every behaviour claim.
+
+To tell a new behaviour from an existing one, run a throwaway test on the head and on the base sources
+(`git checkout origin/<base> -- <paths>`, run, then `git checkout HEAD -- <paths>`), write its results to a file in the
+scratchpad (`console` output may not reach the `pnpm exec vitest` output), and delete it afterwards.
+
+Read snapshot diffs with `git diff --stat` and a `grep` for the changed attributes; a full snapshot diff repeats long
+class strings. `git diff --ignore-cr-at-eol` strips Windows line-ending noise from snapshots. Report what you ran.
 
 ### 6. Aggregate
 
