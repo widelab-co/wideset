@@ -49,6 +49,7 @@ tester.run('wideset/no-child-identity', rule, {
     valid('if (child.type === Fragment) {}'),
     valid("switch (child.type) { case 'div': break; }"),
     valid("Part.displayName = 'Part';"),
+    valid("if (typeof child.type === 'string') {}"),
   ],
   invalid: [
     invalid('if (child.type === Part) {}'),
@@ -67,6 +68,7 @@ tester.run('wideset/no-child-identity', rule, {
     invalid('new Map().get(child.type);'),
     invalid("const name = (Part as unknown as Record<string, string>)['displayName'];"),
     invalid('const name = Part.displayName;'),
+    invalid('const kind = typeof child.type;'),
   ],
 });
 

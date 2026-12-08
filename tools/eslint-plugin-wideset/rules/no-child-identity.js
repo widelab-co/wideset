@@ -38,7 +38,10 @@ const isAssigned = (node) =>
   node.parent.type === 'AssignmentExpression' && node.parent.left === node;
 
 const comparedHarmlessly = (read) => {
-  const node = outermost(read);
+  let node = outermost(read);
+  if (node.parent.type === 'UnaryExpression' && node.parent.operator === 'typeof') {
+    node = node.parent;
+  }
   const { parent } = node;
   if (parent.type === 'BinaryExpression' && EQUALITY.has(parent.operator)) {
     return isHarmless(parent.left === node ? parent.right : parent.left);
