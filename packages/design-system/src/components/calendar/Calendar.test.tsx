@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { pl } from 'react-day-picker/locale';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -634,6 +634,16 @@ describe('Calendar', () => {
       const { container } = render(<Calendar mode="single" timeZone="Pacific/Kiritimati" />);
 
       expect(container.querySelector('[data-today]')).toHaveAttribute('data-day', '2026-12-05');
+    });
+
+    it('moves today at midnight on a day that started an hour late', () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2026-09-06T15:00:00-03:00'));
+      const { container } = render(<Calendar mode="single" timeZone="America/Santiago" />);
+
+      act(() => vi.advanceTimersByTime((9 * 60 + 1) * 60 * 1000));
+
+      expect(container.querySelector('[data-today]')).toHaveAttribute('data-day', '2026-09-07');
     });
   });
 });

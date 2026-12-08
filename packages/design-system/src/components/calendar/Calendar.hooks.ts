@@ -26,7 +26,7 @@ const subscribeToMidnight = (onChange: () => void, timeZone?: string) => {
         onChange();
         schedule();
       },
-      addDays(startOfDay(current), 1).getTime() - current.getTime(),
+      startOfDay(addDays(current, 1)).getTime() - current.getTime(),
     );
   };
   const onVisible = () => {
