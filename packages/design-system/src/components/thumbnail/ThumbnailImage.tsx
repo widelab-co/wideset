@@ -1,5 +1,6 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiImageFill } from '@remixicon/react';
-import { forwardRef, useState } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { ThumbnailImageProps } from './Thumbnail.types';
@@ -8,14 +9,24 @@ import { ThumbnailIcon } from './ThumbnailIcon';
 
 export const ThumbnailImage = forwardRef<HTMLImageElement, ThumbnailImageProps>(
   ({ src, alt, size, className, onError, onLoad, ...props }, ref) => {
+    const imageRef = useRef<HTMLImageElement>(null);
+    const composedRef = useComposedRefs(ref, imageRef);
     const [failedSource, setFailedSource] = useState<string>();
     if (failedSource !== undefined && failedSource !== src) setFailedSource(undefined);
     const hasError = failedSource === src;
 
+    useEffect(() => {
+      // An image from the server HTML can fail before React attaches onError.
+      const image = imageRef.current;
+      if (image?.complete && image.naturalWidth === 0) {
+        setFailedSource(image.getAttribute('src') ?? undefined);
+      }
+    }, []);
+
     return (
       <>
         <img
-          ref={ref}
+          ref={composedRef}
           data-slot="thumbnail-image"
           src={src}
           alt={alt}
