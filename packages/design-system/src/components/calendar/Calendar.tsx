@@ -76,6 +76,7 @@ const Calendar = ({
 
   return (
     <DayPicker
+      key={props.autoFocus && !today ? 'awaiting-today' : 'today'}
       month={currentMonth}
       onMonthChange={handleMonthChange}
       showOutsideDays={showOutsideDays}
