@@ -1,8 +1,8 @@
 # Iconography
 
 Wideset ships no icons: every icon is a component from Remix Icon (`@remixicon/react`), the set
-the Figma library uses, passed to Wideset as a component reference. Icons are `1em` square and
-`currentColor`, so they follow the font size and text colour around them.
+the Figma library uses, passed to Wideset as the component or as an element of it. Icons are
+`1em` square and `currentColor`, so they follow the font size and text colour around them.
 
 Docs: `https://wideset.co/docs/icons` · Sizing rule:
 `packages/design-system/src/styles/utilities/overrides.css`
@@ -20,15 +20,21 @@ npm install @remixicon/react
 
 ## Passing icons to components
 
-Pass the component itself, never an element.
-
-Every icon prop is called `icon`, on icon parts (`Button.Icon`, `Tag.Icon`, `Chip.Icon`,
-`StatusBadge.Icon`, `Tabs.Icon`, `SegmentedControl.Icon` and `.Item`, `TextInput.Icon`, `Tile.Icon`,
-`ActionTile.Icon`, `Accordion.Icon`) and on components or items that hold one icon (`IconButton`,
-`SplitButton`, `Tile`, `ActionTile`, `Sidebar.Item`, `TextInput.ClearButton`):
+Every icon prop is called `icon` (`entity` on `ActionTile`), on icon parts (`Button.Icon`,
+`Tag.Icon`, `Chip.Icon`, `StatusBadge.Icon`, `Tabs.Icon`, `SegmentedControl.Icon` and `.Item`,
+`TextInput.Icon`, `ComboBox.Icon`, `Tile.Icon`, `ActionTile.Icon` and `.Entity`, `Accordion.Icon`,
+`NavigationBar.Icon`, `Thumbnail.Icon`, `Spreadsheet.ColumnHeaderIcon`) and on components or items
+that hold one icon (`IconButton`, `SplitButton`, `Tile`, `ActionTile`, `Thumbnail`, `Sidebar.Item`,
+`TextInput.ClearButton`, `Chip.IconButton`):
 
 - `<Button.Icon icon={RiArrowRightLine} />`
 - `<IconButton icon={RiMoreLine} aria-label="More actions" />`
+
+Each `icon` takes the component (`icon={RiArrowRightLine}`) or an element of it
+(`icon={<RiArrowRightLine />}`); both render the same size, colour and `aria-hidden`. In a client
+file, use the component. In a React Server Component (a Next.js App Router file without
+`'use client'`), use the element: React cannot pass a component, which is a function, to a Client
+Component, and `next build` fails with "Functions cannot be passed directly to Client Components".
 
 ```tsx
 import { RiArrowRightLine, RiMoreLine } from '@remixicon/react';
@@ -42,8 +48,26 @@ import { Button, IconButton } from '@wideset/react';
 <IconButton icon={RiMoreLine} aria-label="More actions" />
 ```
 
+```tsx
+// app/page.tsx: a Server Component
+import { RiArrowRightLine } from '@remixicon/react';
+import { Button, ButtonIcon } from '@wideset/react';
+
+export default function Page() {
+  return (
+    <Button>
+      Continue
+      <ButtonIcon icon={<RiArrowRightLine />} />
+    </Button>
+  );
+}
+```
+
 Order in the children decides the side: an icon part before the label is leading, after it is
 trailing.
+
+Leave the element bare: no `className`, `aria-*` or `size` on it. The part sets those, and an
+attribute written on the element wins over the part's.
 
 ## Size and colour
 
@@ -99,7 +123,6 @@ use labels.
 ## Banned
 
 - Inline `<svg>` or icon files for something Remix has; other icon libraries.
-- `icon={<RiCheckLine />}` (an element) instead of `icon={RiCheckLine}`; the exception is `Avatar`, whose `icon` takes an element.
 - `width`/`height` attributes or Tailwind size classes (`w-5`, `h-5`, `text-xl`) on icons.
 
 ## Light and dark

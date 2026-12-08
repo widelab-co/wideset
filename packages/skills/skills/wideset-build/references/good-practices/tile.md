@@ -26,7 +26,6 @@
 
 ## Gotchas
 
-- `Tile` and `Tile.Icon` both take `icon` as a Remix icon component, not an element.
 - Children of a tile sit in one row after the shorthand body. Composed `Tile.Title` and
   `Tile.Description` placed directly as children end up side by side; wrap them in one element, or
   use the shorthand props.

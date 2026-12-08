@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ComponentProps,
@@ -13,6 +12,7 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { IconSource } from '../../types/icon.types';
 import type { Button } from '../button/Button';
 import type { IconButton } from '../button/IconButton';
 import type { textInputVariants } from './TextInput.variants';
@@ -85,7 +85,7 @@ export type TextInputButtonProps = ComponentProps<typeof Button>;
 /** An icon rendered within `TextInput`. */
 export type TextInputIconProps = {
   /** The icon to render inside a `TextInput.Prefix` / `TextInput.Suffix`. Sized automatically from the input's `size`. */
-  icon: RemixiconComponentType;
+  icon: IconSource;
   /** Layout/context overrides for the icon. */
   className?: string;
 };
@@ -96,7 +96,7 @@ export type TextInputClearButtonProps = Omit<
   'icon' | 'children' | 'asChild' | 'preset' | 'variant' | 'size' | 'disabled'
 > & {
   /** Icon rendered inside the clear button. Defaults to `RiCloseLine`. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** Accessible label. Defaults to `'Clear'`. */
   'aria-label'?: string;
   /**

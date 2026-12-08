@@ -156,8 +156,7 @@ are `variant="secondary" preset="ghost"`.
 
 ## Gotchas
 
-- `NavigationBar.Icon` takes a component (`icon={RiHome5Line}`), not an element, and works only
-  inside `NavigationBar.Item`.
+- `NavigationBar.Icon` works only inside `NavigationBar.Item`.
 - `NavigationBar.Nav` takes the room that is left: on a narrow screen the links shrink and their
   labels truncate. Under `md`, hide it (`className="hidden md:flex"`) and open the links in a
   `Sidepanel` from the menu button.

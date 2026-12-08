@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ButtonHTMLAttributes,
@@ -9,7 +8,7 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { IconButtonProps } from '../button/IconButton.types';
 import type { chipVariants } from './Chip.variants';
 import type { ChipAction } from './ChipAction';
@@ -48,8 +47,8 @@ export type ChipActionProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 /** A decorative leading icon. Place it before Label, inside Action when one is present. */
 export type ChipIconProps = RemixiconProps & {
-  /** Icon component rendered inside the chip and styled from the current chip context. */
-  icon: RemixiconComponentType;
+  /** Remix icon styled from the current chip context (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /** The chip's text label, inside an action or directly inside a passive chip. */
@@ -65,7 +64,7 @@ export type ChipIconButtonProps = Omit<
   'size' | 'variant' | 'preset' | 'asChild' | 'children' | 'icon' | 'defaultMotion'
 > & {
   /** Decorative icon; defaults to the close icon. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** Consumer-owned action, normally removing the item from application state. Chip does not hide itself. */
   onClick?: IconButtonProps['onClick'];
   /** Accessible action name including the value, such as `Remove Warsaw`. Use this or aria-labelledby. */

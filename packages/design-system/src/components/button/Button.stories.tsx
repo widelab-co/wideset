@@ -10,6 +10,8 @@ import IconsExample from './examples/button/icons';
 import iconsSource from './examples/button/icons?raw';
 import PresetsExample from './examples/button/presets';
 import presetsSource from './examples/button/presets?raw';
+import ServerComponentExample from './examples/button/server-component';
+import serverComponentSource from './examples/button/server-component?raw';
 import SizesExample from './examples/button/sizes';
 import sizesSource from './examples/button/sizes?raw';
 import StatesExample from './examples/button/states';
@@ -165,6 +167,8 @@ export const Presets: Story = exampleStory(PresetsExample, presetsSource);
 export const Sizes: Story = exampleStory(SizesExample, sizesSource);
 
 export const Icons: Story = exampleStory(IconsExample, iconsSource);
+
+export const ServerComponent: Story = exampleStory(ServerComponentExample, serverComponentSource);
 
 export const FullWidth: Story = {
   parameters: {

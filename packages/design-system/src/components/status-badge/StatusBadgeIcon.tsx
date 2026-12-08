@@ -1,14 +1,16 @@
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import { useStatusBadgeContext } from './StatusBadge.context';
 import type { StatusBadgeIconProps } from './StatusBadge.types';
 import { statusBadgeIconVariants } from './StatusBadge.variants';
 
-const StatusBadgeIcon = ({ icon: Icon, className, ...props }: StatusBadgeIconProps) => {
+const StatusBadgeIcon = ({ icon, className, ...props }: StatusBadgeIconProps) => {
   const { size } = useStatusBadgeContext();
 
   return (
     <Icon
+      icon={icon}
       data-slot="status-badge-icon"
       {...props}
       aria-hidden="true"

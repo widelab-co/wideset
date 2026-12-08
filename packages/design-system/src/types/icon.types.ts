@@ -1,5 +1,5 @@
 import type { RemixiconComponentType } from '@remixicon/react';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 
 /**
  * Props a Remix icon accepts. The package exports the component type but not its
@@ -14,3 +14,10 @@ import type { ComponentProps } from 'react';
 export type RemixiconProps = Omit<ComponentProps<RemixiconComponentType>, 'color' | 'size'> & {
   children?: never;
 };
+
+/**
+ * An icon from `@remixicon/react`, as the component (`RiCheckLine`) or as an element
+ * (`<RiCheckLine />`). Both render the same. In a React Server Component pass the element:
+ * a component is a function, and React cannot pass a function to a Client Component.
+ */
+export type IconSource = RemixiconComponentType | ReactElement;

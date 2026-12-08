@@ -1,7 +1,7 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { IconSource } from '../../types/icon.types';
 import type { actionTileVariants } from './ActionTile.variants';
 
 /** Shared content and behavior options. */
@@ -15,9 +15,9 @@ type ActionTileSharedProps = {
   /** The description text of the tile. */
   description?: string;
   /** Leading entity badge icon. */
-  entity?: RemixiconComponentType;
+  entity?: IconSource;
   /** Trailing arrow. Decorative: the whole tile is the control. Hidden when disabled. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** Disables the tile. Native `disabled` on `<button>`, `aria-disabled` otherwise. */
   disabled?: boolean;
   /** Ref to the rendered element. */
@@ -67,12 +67,12 @@ export type DescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
 
 /** The square icon badge rendered by `ActionTile.Entity`. */
 export type EntityProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /** An icon rendered within `ActionTile`. */
 export type IconProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };

@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ForwardRefExoticComponent,
@@ -8,7 +7,7 @@ import type {
   RefAttributes,
 } from 'react';
 
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { thumbnailVariants } from './Thumbnail.variants';
 import type { ThumbnailIcon } from './ThumbnailIcon';
 import type { ThumbnailImage } from './ThumbnailImage';
@@ -39,7 +38,7 @@ export type ThumbnailCommonProps = {
 type ThumbnailIconContent = {
   type?: 'icon';
   /** Glyph drawn on the purple tile. Defaults to a bar chart, as in Figma. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   src?: never;
   alt?: never;
   text?: never;
@@ -96,7 +95,8 @@ export type ThumbnailProps = HTMLAttributes<HTMLDivElement> &
 
 export type ThumbnailIconProps = RemixiconProps &
   ThumbnailCommonProps & {
-    icon: RemixiconComponentType;
+    /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+    icon: IconSource;
   };
 
 export type ThumbnailImageProps = ImgHTMLAttributes<HTMLImageElement> &
