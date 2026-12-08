@@ -55,34 +55,36 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
 
     return (
       <SegmentedControlContext.Provider value={{ size, variant, motion }}>
-        <RadioGroup.Root
-          ref={composedRef}
-          className={cn(
-            segmentedControlVariants({ size, variant }),
-            segmentedControlGlideVariants({ enabled: motion }),
-            className,
-          )}
-          value={currentValue}
-          onValueChange={handleValueChange}
-          disabled={disabled}
-          data-slot="segmented-control"
-          {...props}
-          {...fieldAria}
-        >
-          <FormFieldControlReset>{children}</FormFieldControlReset>
-          {motion && selection.pill && (
-            <span
-              aria-hidden
-              className={segmentedControlPillVariants({ size, animate: selection.pill.animate })}
-              style={{
-                width: selection.pill.width,
-                height: selection.pill.height,
-                transform: `translate(${selection.pill.x}px, ${selection.pill.y}px)`,
-                opacity: selection.pill.visible ? 1 : 0,
-              }}
-            />
-          )}
-        </RadioGroup.Root>
+        <FormFieldControlReset>
+          <RadioGroup.Root
+            ref={composedRef}
+            className={cn(
+              segmentedControlVariants({ size, variant }),
+              segmentedControlGlideVariants({ enabled: motion }),
+              className,
+            )}
+            value={currentValue}
+            onValueChange={handleValueChange}
+            disabled={disabled}
+            data-slot="segmented-control"
+            {...props}
+            {...fieldAria}
+          >
+            {children}
+            {motion && selection.pill && (
+              <span
+                aria-hidden
+                className={segmentedControlPillVariants({ size, animate: selection.pill.animate })}
+                style={{
+                  width: selection.pill.width,
+                  height: selection.pill.height,
+                  transform: `translate(${selection.pill.x}px, ${selection.pill.y}px)`,
+                  opacity: selection.pill.visible ? 1 : 0,
+                }}
+              />
+            )}
+          </RadioGroup.Root>
+        </FormFieldControlReset>
       </SegmentedControlContext.Provider>
     );
   },

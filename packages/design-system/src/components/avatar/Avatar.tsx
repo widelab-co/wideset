@@ -6,7 +6,7 @@ import type { AvatarProps, AvatarWithSubComponents } from './Avatar.types';
 import { selectionRingVariants } from './Avatar.variants';
 import { AvatarAgent } from './AvatarAgent';
 import { AvatarGroup } from './AvatarGroup';
-import { useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
+import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
 import { AvatarIcon } from './AvatarIcon';
 import { AvatarImage } from './AvatarImage';
 import { AvatarInitials } from './AvatarInitials';
@@ -45,6 +45,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     const named = Boolean(label || labelledBy);
     const statusId = useId();
     if (hues && color) hues.pin(color);
+    const order = hues?.order(statusId);
     const groupColor =
       hues && !color && !context?.color && initials && !src
         ? hues.pick(statusId, initials)
@@ -119,6 +120,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
         tabIndex={onClick ? 0 : undefined}
         data-slot="avatar"
         {...rest}
+        style={order === undefined ? rest.style : { ...rest.style, ...avatarOrderStyle(order) }}
         // Keep: children of an img or a button are not read, so the status joins the name.
         aria-label={label && status ? `${label}, ${status}` : label}
         aria-labelledby={labelledBy && status ? `${labelledBy} ${statusId}` : labelledBy}

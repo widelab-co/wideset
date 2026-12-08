@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-type FormFieldControlContextValue = {
+export type FormFieldControlContextValue = {
   helperTextId?: string;
   invalid: boolean;
 };
@@ -22,7 +22,13 @@ export const FormFieldControlReset = ({ children }: { children?: React.ReactNode
  * Keys that end up `undefined` are left out, so spreading the result never clears a default.
  */
 export function useFormFieldControl(own: FormFieldControlAria): FormFieldControlAria {
-  const field = React.useContext(FormFieldControlContext);
+  return mergeFormFieldAria(own, React.useContext(FormFieldControlContext));
+}
+
+export function mergeFormFieldAria(
+  own: FormFieldControlAria,
+  field: FormFieldControlContextValue | null,
+): FormFieldControlAria {
   const ids = new Set(own['aria-describedby']?.split(/\s+/).filter(Boolean));
   if (field?.helperTextId) ids.add(field.helperTextId);
   const invalid = field?.invalid ? true : own['aria-invalid'];

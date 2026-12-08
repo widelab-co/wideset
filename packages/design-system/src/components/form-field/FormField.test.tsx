@@ -244,6 +244,15 @@ describe('FormField helper text linking', () => {
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
   });
 
+  it('marks the control invalid while an error shows, even if it sets aria-invalid={false} (native input)', () => {
+    render(
+      <FormField label="Email" htmlFor="email" errorText="Enter an email.">
+        <input id="email" aria-invalid={false} />
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
+  });
+
   it('links the error text to the input of a composed TextInput', () => {
     render(
       <FormField label="Email" htmlFor="email" errorText="Enter an email.">
@@ -272,10 +281,37 @@ describe('FormField helper text linking', () => {
     );
   });
 
+  it("keeps a native input's own aria-describedby and uses helperTextId", () => {
+    render(
+      <>
+        <span id="extra">Extra</span>
+        <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
+          <input id="email" aria-describedby="extra" />
+        </FormField>
+      </>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-describedby',
+      'extra email-hint',
+    );
+  });
+
   it('does not repeat helperTextId the control already points at', () => {
     render(
       <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
         <TextInput id="email" aria-describedby="email-hint" />
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-describedby',
+      'email-hint',
+    );
+  });
+
+  it('does not repeat helperTextId the control already points at (native input)', () => {
+    render(
+      <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
+        <input id="email" aria-describedby="email-hint" />
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(

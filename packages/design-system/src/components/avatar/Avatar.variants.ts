@@ -63,7 +63,7 @@ export const groupVariants = cva('is-group group', {
     layout: {
       row: [
         'isolate flex flex-nowrap items-center whitespace-nowrap',
-        '[&>:nth-last-child(1)]:z-ws-base [&>:nth-last-child(10)]:z-[calc(var(--ws-z-index-base)+9)] [&>:nth-last-child(11)]:z-[calc(var(--ws-z-index-base)+10)] [&>:nth-last-child(12)]:z-[calc(var(--ws-z-index-base)+11)] [&>:nth-last-child(13)]:z-[calc(var(--ws-z-index-base)+12)] [&>:nth-last-child(14)]:z-[calc(var(--ws-z-index-base)+13)] [&>:nth-last-child(15)]:z-[calc(var(--ws-z-index-base)+14)] [&>:nth-last-child(16)]:z-[calc(var(--ws-z-index-base)+15)] [&>:nth-last-child(17)]:z-[calc(var(--ws-z-index-base)+16)] [&>:nth-last-child(18)]:z-[calc(var(--ws-z-index-base)+17)] [&>:nth-last-child(19)]:z-[calc(var(--ws-z-index-base)+18)] [&>:nth-last-child(2)]:z-[calc(var(--ws-z-index-base)+1)] [&>:nth-last-child(20)]:z-[calc(var(--ws-z-index-base)+19)] [&>:nth-last-child(3)]:z-[calc(var(--ws-z-index-base)+2)] [&>:nth-last-child(4)]:z-[calc(var(--ws-z-index-base)+3)] [&>:nth-last-child(5)]:z-[calc(var(--ws-z-index-base)+4)] [&>:nth-last-child(6)]:z-[calc(var(--ws-z-index-base)+5)] [&>:nth-last-child(7)]:z-[calc(var(--ws-z-index-base)+6)] [&>:nth-last-child(8)]:z-[calc(var(--ws-z-index-base)+7)] [&>:nth-last-child(9)]:z-[calc(var(--ws-z-index-base)+8)]',
+        '[&>*]:z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]',
       ],
       grid: 'gap-ws-3 flex flex-wrap space-x-0',
     },

@@ -47,15 +47,17 @@ const PopupContainer = React.forwardRef<
         {...props}
       >
         <PopupContainerContext.Provider value={contextValue}>
-          <FormFieldControlReset>{children}</FormFieldControlReset>
+          {children}
         </PopupContainerContext.Provider>
       </PopoverPrimitive.Content>
     );
 
     return (
-      <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
-        {content}
-      </PopoverPrimitive.Portal>
+      <FormFieldControlReset>
+        <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
+          {content}
+        </PopoverPrimitive.Portal>
+      </FormFieldControlReset>
     );
   },
 );

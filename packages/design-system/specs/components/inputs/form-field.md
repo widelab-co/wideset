@@ -127,13 +127,15 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
   among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
   and the `ref` reach the root.
-- Wideset controls are wired wherever they sit in `children`, wrapped in your own component
-  or not. A group (`CheckboxGroup`, `RadioButton.Group`, `SegmentedControl`) takes the link,
-  not its items; a control inside a Popup, Modal, Sidepanel or menu opened from the field is not
-  linked.
-- A plain element (`<input>`) is wired only as the single child (not a Fragment), and its own
-  `aria-describedby` or `aria-invalid` replaces FormField's. Merge them yourself with
-  `helperTextId`, or use TextInput.
+- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
+  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
+  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
+  Popup, Modal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
+  pass it `aria-describedby={helperTextId}` yourself.
+- A plain element (`<input>`) is wired only as the single child (not a Fragment): FormField adds
+  its helper text id to the element's own `aria-describedby` and sets `aria-invalid` while an
+  error shows. Your own component that renders a plain element is wired only if it passes those
+  props on to it.
 - The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
   child. A group inside a wrapper element gets the regular field spacing.
 - `errorText` is a string; pass `''` or `undefined` to clear it.

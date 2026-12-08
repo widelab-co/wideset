@@ -1,10 +1,9 @@
-import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { FieldLabel } from '../field-label/FieldLabel';
 import { HelperText } from '../helper-text/HelperText';
-import { FormFieldControlProvider } from './FormField.context';
+import { FormFieldControlProvider, mergeFormFieldAria } from './FormField.context';
 import { hasContent } from './FormField.logic';
 import type { FormFieldProps } from './FormField.types';
 import {
@@ -61,13 +60,11 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
     );
 
     const control =
-      hasHelperText && React.isValidElement(children) && children.type !== React.Fragment ? (
-        <Slot aria-describedby={helperTextId} aria-invalid={errorText ? true : undefined}>
-          {children}
-        </Slot>
-      ) : (
-        children
-      );
+      hasHelperText &&
+      React.isValidElement<React.AriaAttributes>(children) &&
+      children.type !== React.Fragment
+        ? React.cloneElement(children, mergeFormFieldAria(children.props, controlContext))
+        : children;
 
     const content = (
       <>

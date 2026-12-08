@@ -919,3 +919,20 @@ describe('Avatar.Group with avatars wrapped in a component of the consumer', () 
     expect(new Set(before).size).toBe(2);
   });
 });
+
+describe('Avatar.Group stacking', () => {
+  it('numbers every avatar and the More badge in order, past twenty', () => {
+    const { container } = render(
+      <Avatar.Group>
+        {Array.from({ length: 22 }, (_, index) => (
+          <Avatar key={index} initials={`A${index}`} />
+        ))}
+        <Avatar.More>+3</Avatar.More>
+      </Avatar.Group>,
+    );
+    const order = [
+      ...container.querySelectorAll<HTMLElement>('[data-slot="avatar-group"] > *'),
+    ].map((element) => element.style.getPropertyValue('--avatar-order'));
+    expect(order).toEqual(Array.from({ length: 23 }, (_, index) => String(index)));
+  });
+});

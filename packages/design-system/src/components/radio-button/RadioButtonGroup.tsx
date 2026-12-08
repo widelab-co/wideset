@@ -11,21 +11,23 @@ const RadioButtonGroup = React.forwardRef<
 >(({ orientation = 'vertical', className, children, ...props }, ref) => {
   const fieldAria = useFormFieldControl(props);
   return (
-    <RadioGroupPrimitive.Root
-      ref={ref}
-      aria-orientation={orientation}
-      data-orientation={orientation}
-      className={cn(
-        'flex',
-        orientation === 'vertical' ? 'gap-ws-7 flex-col' : 'gap-ws-11',
-        className,
-      )}
-      data-slot="radio-button-group"
-      {...props}
-      {...fieldAria}
-    >
-      <FormFieldControlReset>{children}</FormFieldControlReset>
-    </RadioGroupPrimitive.Root>
+    <FormFieldControlReset>
+      <RadioGroupPrimitive.Root
+        ref={ref}
+        aria-orientation={orientation}
+        data-orientation={orientation}
+        className={cn(
+          'flex',
+          orientation === 'vertical' ? 'gap-ws-7 flex-col' : 'gap-ws-11',
+          className,
+        )}
+        data-slot="radio-button-group"
+        {...props}
+        {...fieldAria}
+      >
+        {children}
+      </RadioGroupPrimitive.Root>
+    </FormFieldControlReset>
   );
 });
 

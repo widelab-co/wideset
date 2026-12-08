@@ -91,7 +91,8 @@ The root carries `role="progressbar"`, the value, `ref`, `className` and `aria-*
 
 ## Accessibility
 
-- Both types render `role="progressbar"` with the value on the root.
+- Both types render `role="progressbar"` with the value on the root. With `asChild`, a `role` or
+  `aria-value*` set on the child wins over the root's.
 - Name it: `ProgressBar.Label` on a bar; `aria-label` on a circle. Without either, the name falls
   back to "Progress". `ProgressBar.Description` describes it.
 - `ProgressBar.Value` text (`formatValue` or children) is visual only. Screen readers hear the percentage; set `aria-valuetext` on the
