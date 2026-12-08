@@ -15,8 +15,6 @@ export const actionTileVariants = cva(
       disabled: {
         true: 'is-disabled group pointer-events-none',
       },
-      // A decorative tile (no href, onClick, asChild, or type) keeps the visuals
-      // and drops the pointer affordance — it is not a control.
       isInteractive: {
         true: 'cursor-pointer',
         false: '',

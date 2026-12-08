@@ -16,8 +16,6 @@ const InlineAlertAction = ({
     preset={preset}
     variant={variant}
     size={size}
-    // Figma tints the action label with the alert's on-subtle status colour, which
-    // the root already sets — inherit it over the Button's own secondary text token.
     className={cn('text-inherit', className)}
     {...props}
   >

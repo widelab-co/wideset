@@ -76,8 +76,6 @@ export type DescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
   ref?: React.Ref<HTMLParagraphElement>;
 };
 
-// Both render a `div` wrapper around the icon, so the spread props are div
-// attributes.
 /** The square icon badge rendered by `ActionTile.Entity`. */
 export type EntityProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Icon component from `@remixicon/react`. */

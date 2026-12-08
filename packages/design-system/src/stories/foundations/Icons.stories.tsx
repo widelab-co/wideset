@@ -3,8 +3,6 @@ import { Description, Stories, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { SVGProps } from 'react';
 
-// Custom docs page: render each story once (default autodocs duplicates the
-// primary story into the "Stories" list when the meta has no `component`).
 const DocsPage = () => (
   <>
     <Title />
@@ -117,11 +115,6 @@ export const Coloring: Story = {
   ),
 };
 
-// TypeScript matches icon props structurally (RemixiconComponentType), so any
-// component accepting `className` passes — brand assets don't have to come
-// from Remix. Demonstrates the two requirements to behave like a Remix icon:
-// width/height="1em" (the `.remixicon` 1em reset only targets that class) and
-// fill="currentColor" (so it follows the surrounding text colour).
 const BrandMark = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" {...props}>
     <path d="M12 2 2 7l10 5 10-5-10-5Zm0 7.27L4.24 6 12 2.73 19.76 6 12 9.27ZM2 12l10 5 10-5v5l-10 5-10-5v-5Z" />

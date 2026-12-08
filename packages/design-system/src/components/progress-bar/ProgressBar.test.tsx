@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { ProgressBar } from './ProgressBar';
 import type { ProgressBarProps } from './ProgressBar.types';
 
-/** The full bar anatomy: header with label and value, track, optional description. */
 const LabelledBar = ({
   label = 'Upload',
   description,
@@ -174,7 +173,6 @@ describe('ProgressBar', () => {
   });
 });
 
-// Snapshot Tests
 describe('ProgressBar Snapshots', () => {
   it('matches snapshot for default progress bar', () => {
     const { container } = render(<ProgressBar value={50} />);
@@ -574,7 +572,6 @@ describe('Invalid numbers', () => {
   it('warns once per invalid value, not on every render', () => {
     const warn = warnSpy();
     const { rerender } = render(<ProgressBar value={NaN} max={0} aria-label="Upload" />);
-    // StrictMode sets the effects up twice on mount, so the mount may warn twice per value.
     const onMount = warn.mock.calls.length;
     rerender(<ProgressBar value={NaN} max={0} aria-label="Upload" className="a" />);
     rerender(<ProgressBar value={NaN} max={0} aria-label="Upload" className="b" />);

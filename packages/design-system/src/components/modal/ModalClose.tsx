@@ -7,9 +7,6 @@ import { IconButton } from '../button/IconButton';
 import { useModal } from './Modal.context';
 import type { ModalCloseProps } from './Modal.types';
 
-// One name, two jobs: `asChild` keeps the plain Radix pass-through used by
-// footer actions, while the bare form renders the styled X from Figma. The
-// styled branch sets no position, so it also drops into a header action row.
 const ModalClose = forwardRef<ComponentRef<typeof ModalPrimitive.Close>, ModalCloseProps>(
   ({ asChild, className, children, ...props }, ref) => {
     const { motion } = useModal();
