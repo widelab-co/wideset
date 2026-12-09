@@ -32,6 +32,15 @@ says otherwise.
   threads (CodeRabbit, humans) are not in that output; fetch them with their resolution state, one line per thread
   (CodeRabbit bodies are mostly HTML and agent prompts, so print only their bold title; read a full body only when needed):
   `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line originalLine comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line // .originalLine) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | first) // (.[0:200] | gsub("\\s+"; " "))) (+\(.comments.nodes | length - 1) replies)"'`
+- **Re-review** (the author pushed after an earlier review): the checklist is the earlier findings and the threads
+  opened since. Check each against the whole head, not only the new lines: a fix can move a problem instead of removing
+  it, or break a part the earlier review passed. To see what changed, find the commit that review was on
+  (`gh api repos/{owner}/{repo}/pulls/<n>/reviews --jq '[.[] | select(.user.login == "<your login>")] | last | .commit_id'`)
+  and diff the PR's own files only, so a merge of the base adds no noise:
+  `git diff <reviewed>..HEAD -- $(git diff --name-only <base>...HEAD)`. Run the three agents again, on the whole PR, when
+  those changes rewrite an approach instead of patching it, or reach a risk zone the earlier review did not cover. A new
+  finding in code the earlier review already passed is reported only if it blocks the merge, so the author does not get
+  another round for each re-read.
 - **Working tree**: `git diff HEAD` (staged + unstaged) and `git ls-files --others --exclude-standard` (untracked).
 - **Audit (no diff)**: the paths the user names (a component folder, `src/styles/`, the build config) read as they are
   now. Ask for the audit question if none was given ("is Select DS-ready?", "is the styles export safe to publish?"); it
@@ -162,6 +171,16 @@ To tell a new behaviour from an existing one, run a throwaway test on the head a
 (`git checkout --no-overlay origin/<base> -- <paths>`, run, then `git checkout --no-overlay HEAD -- <paths>`;
 `--no-overlay` also removes the files one side lacks, so the head comes back exactly), write its results to a file in the
 scratchpad (`console` output may not reach the `pnpm exec vitest` output), and delete it afterwards.
+
+For a fix that comes with a test, run that test against the old sources of the changed non-test files (the same
+`git checkout --no-overlay` round trip, with `<old>` the base or the commit a re-review starts from). Red there and green
+on the head means the test guards the fix. Reach for a browser or a server-rendering probe only when the test mocks the
+part the fix depends on.
+
+A suspicion the diff does not claim, which one or two commands cannot settle, is neither chased nor posted. It goes
+into `## Verified` for the person running the review, with the failure it would cause and what would settle it (a
+browser to install, a device to test on); they decide whether to check it before anything is published. The author is
+never asked to check an unverified suspicion.
 
 Read snapshot diffs with `git diff --stat` and a `grep` for the changed attributes; a full snapshot diff repeats long
 class strings. `git diff --ignore-cr-at-eol` strips Windows line-ending noise from snapshots. Report what you ran.
