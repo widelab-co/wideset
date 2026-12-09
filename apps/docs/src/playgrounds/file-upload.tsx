@@ -35,8 +35,10 @@ export default playground({
         {upload}
         <FileItem onRemove={browseNothing}>
           <FileItem.Thumbnail name="q3-report.pdf" />
-          <FileItem.Title>q3-report.pdf</FileItem.Title>
-          <FileItem.Description>1.2 MB</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>q3-report.pdf</FileItem.Title>
+            <FileItem.Description>1.2 MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
       </div>
     );
@@ -57,8 +59,10 @@ export default playground({
       `  ${upload}`,
       '  <FileItem onRemove={() => remove(file)}>',
       '    <FileItem.Thumbnail name="q3-report.pdf" />',
-      '    <FileItem.Title>q3-report.pdf</FileItem.Title>',
-      '    <FileItem.Description>1.2 MB</FileItem.Description>',
+      '    <FileItem.Info>',
+      '      <FileItem.Title>q3-report.pdf</FileItem.Title>',
+      '      <FileItem.Description>1.2 MB</FileItem.Description>',
+      '    </FileItem.Info>',
       '  </FileItem>',
       '</div>',
     ].join('\n');

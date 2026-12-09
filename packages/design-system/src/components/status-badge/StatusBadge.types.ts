@@ -7,7 +7,7 @@ import type { StatusBadgeLabel } from './StatusBadgeLabel';
 
 /** A compact status label with optional icon. */
 export type StatusBadgeProps = {
-  /** The content of the badge. */
+  /** Wrap text beside an icon in `StatusBadge.Label` or in a custom element. */
   children?: React.ReactNode;
   /** Additional CSS classes to apply to the badge. */
   className?: string;

@@ -282,10 +282,9 @@ export const rowsPerPage = (
 const isText = (node: ReactNode) => typeof node === 'string' || typeof node === 'number';
 
 /**
- * A cell's content, and the title that shows its full text. Plain text stays a text node, so the
- * cell truncates it itself, and becomes the title. Anything else is laid out in one centred row,
- * 4px apart, as Figma's cell is, with each run of text in a span that can truncate: `<Avatar />
- * Adam Smith` keeps the avatar and shortens the name.
+ * Keep this child traversal for literal strings and numbers. It derives the full title for text
+ * cells and groups text runs in mixed cells so they can truncate separately from icons or avatars.
+ * Elements pass through unchanged, so text returned by a component needs its own truncating wrapper.
  */
 export const cellContent = (children: ReactNode, align: SpreadsheetAlign) => {
   const nodes = Children.toArray(children);
