@@ -1,9 +1,8 @@
-import { Checkbox, FormField, Select, TextInput } from '@wideset/react';
+import { Checkbox, FormField, Select, TextInput, TextLink } from '@wideset/react';
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 
 import { CardBrand } from './card-brand';
 import { COUNTRIES, PRODUCT, ROUTES } from './data';
-import { TextLink } from './text-link';
 
 export type PaymentValues = {
   number: string;
@@ -153,7 +152,10 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           variant={errors.terms ? 'danger' : 'primary'}
         >
           <Checkbox.Label>
-            I agree to the {PRODUCT} <TextLink href={ROUTES.terms}>Terms &amp; Conditions</TextLink>
+            I agree to the {PRODUCT}{' '}
+            <TextLink underline="hover" href={ROUTES.terms}>
+              Terms &amp; Conditions
+            </TextLink>
           </Checkbox.Label>
         </Checkbox>
       </FormField>

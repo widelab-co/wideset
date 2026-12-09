@@ -110,7 +110,8 @@ Use Checkbox for independent selections and Select for a long list of options.`,
       },
     },
     description: {
-      description: 'Supporting text. Requires `label`; unavailable with composed `children`.',
+      description:
+        'Supporting text automatically linked through aria-describedby. Requires `label`; unavailable with composed `children`.',
       control: 'text',
       table: {
         category: 'Content',
@@ -193,7 +194,7 @@ export const Default: Story = {
     },
   },
   render: (args) => (
-    <RadioButton.Group defaultValue={args.value}>
+    <RadioButton.Group defaultValue={args.value} aria-label="Example options">
       <RadioButton {...args} />
     </RadioButton.Group>
   ),
@@ -220,7 +221,7 @@ export const WithLabelAndDescription: Story = {
     },
   },
   render: (args) => (
-    <RadioButton.Group defaultValue={args.value}>
+    <RadioButton.Group defaultValue={args.value} aria-label="Example options">
       <RadioButton {...args} />
     </RadioButton.Group>
   ),
@@ -238,7 +239,7 @@ export const Controlled: Story = {
         code: `
 const [value, setValue] = useState('option1');
 
-<RadioButton.Group value={value} onValueChange={setValue}>
+<RadioButton.Group value={value} onValueChange={setValue} aria-label="Example options">
   <RadioButton value="option1" label="Option 1" />
   <RadioButton value="option2" label="Option 2" />
 </RadioButton.Group>
@@ -258,7 +259,7 @@ const [value, setValue] = useState('option1');
 
     return (
       <div className="gap-ws-8 flex flex-row items-center justify-between">
-        <RadioButton.Group value={value} onValueChange={setValue}>
+        <RadioButton.Group value={value} onValueChange={setValue} aria-label="Example options">
           <RadioButton
             size={size}
             variant={variant}
@@ -301,7 +302,7 @@ export const Composition: Story = {
       },
       source: {
         code: `
-<RadioButton.Group defaultValue="team-a">
+<RadioButton.Group defaultValue="team-a" aria-label="Workspace">
   <RadioButton value="team-a" id="radio-team-a">
     <RadioButton.Label htmlFor="radio-team-a">Team A</RadioButton.Label>
     <RadioButton.Description>Default workspace for daily operations.</RadioButton.Description>
@@ -319,7 +320,7 @@ export const Composition: Story = {
     value: { table: { disable: true } },
   },
   render: ({ size, variant, disabled, required }) => (
-    <RadioButton.Group defaultValue="team-a">
+    <RadioButton.Group defaultValue="team-a" aria-label="Workspace">
       <RadioButton
         size={size}
         variant={variant}
