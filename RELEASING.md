@@ -68,9 +68,19 @@ The rule is mechanical, by file path. A branch needs a changeset when it changes
 
 `packages/cli/package.json` ships too: the CLI reads the shadcn version it runs from its `devDependencies`.
 
-The consumer skills ship too: `packages/skills/skills`, `agents`, `cursor`, `AGENTS.wideset.md` and
-`.claude-plugin` need a changeset, Markdown included. A component change that only regenerates them
-is covered by the component's own changeset.
+The consumer skills ship too: `packages/skills/skills`, `agents`, `cursor`, `templates`,
+`AGENTS.wideset.md` and `.claude-plugin` need a changeset, Markdown included.
+
+The branch's changesets must also **name every package** with shipping changes:
+`packages/design-system` → `@wideset/react`, `packages/cli` → `wideset`, `packages/skills` →
+`@wideset/skills`. Two cases do not ask for a package of their own:
+
+- **Regenerated skills files.** What `pnpm build:skills` writes from the library
+  (`references/specs/`, `good-practices`, `registry-imports.md`, `AGENTS.wideset.md`) is covered by
+  the component's changeset. Skills files not regenerated from the library (a `SKILL.md`,
+  `templates/`, `agents/`, `cursor/`, `.claude-plugin/`) need `@wideset/skills`.
+- **Empty changesets.** They pass only when no changeset on the branch names a package. An empty
+  changeset next to one that names `@wideset/react` does not cover a change to `packages/cli`.
 
 Everything else is **internal** and needs no changeset: CI, scripts, contributor skills in
 `.agents/`, tooling, root config.
@@ -79,7 +89,7 @@ A shipping change that releases nothing on purpose (a refactor with identical ou
 
 Enforced twice by the same script, `scripts/check-changeset.mjs`:
 
-- **pre-push hook**: the push fails when the branch (compared with `origin/develop`) has shipping changes and no new file in `.changeset/`. `design/<topic>` branches are exempt; the developer who merges them writes the changeset.
+- **pre-push hook**: the push fails when the branch (compared with `origin/develop`) has shipping changes and no new file in `.changeset/`, or when its changesets leave out a package it changes. `design/<topic>` branches are exempt; the developer who merges them writes the changeset.
 - **CI**: the `Changeset present` job fails a PR into `develop` the same way.
 
 ---

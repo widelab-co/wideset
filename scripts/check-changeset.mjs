@@ -15,8 +15,8 @@
 // (packages/design-system → @wideset/react, packages/cli → wideset, packages/skills →
 // @wideset/skills), so its changelog gets the line. Skills files that `pnpm build:skills`
 // regenerates from the library (references/specs, good-practices, registry-imports,
-// AGENTS.wideset.md) are covered by the component's changeset (RELEASING.md); only hand-edited
-// skills files ask for @wideset/skills. Empty changesets pass only when no changeset on the
+// AGENTS.wideset.md) are covered by the component's changeset (RELEASING.md); only skills files
+// not regenerated from the library ask for @wideset/skills. Empty changesets pass only when no changeset on the
 // branch names a package.
 //
 // A shipping change with no release on purpose (refactor with identical output, a test helper

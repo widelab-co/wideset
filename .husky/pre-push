@@ -13,7 +13,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   esac
 done
 
-# Changeset: a branch that changes shipping code needs a file in .changeset/ (scripts/check-changeset.mjs).
+# Changeset: a branch that changes shipping code needs a changeset naming every package it changes
+# (scripts/check-changeset.mjs).
 # Designers' design/<topic> branches are exempt: the developer who merges writes the changeset.
 branch=$(git rev-parse --abbrev-ref HEAD)
 case "$branch" in
