@@ -1,0 +1,34 @@
+name: Registry downloads
+
+# Weekly count of registry item downloads on wideset.co, written to the run's summary. Read from
+# Cloudflare's zone analytics (apps/docs/scripts/registry-downloads.mjs), so no Worker sits on the
+# install path. Needs: secret CF_ANALYTICS_API_TOKEN (Zone › Analytics › Read), variable CF_ZONE_ID.
+# Without them the job is skipped.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Days to count (1–30)
+        default: '7'
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    name: Count registry downloads
+    if: vars.CF_ZONE_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Count
+        env:
+          CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
+          CF_ZONE_ID: ${{ vars.CF_ZONE_ID }}
+          DAYS: ${{ inputs.days || '7' }}
+        run: node apps/docs/scripts/registry-downloads.mjs "$DAYS" >> "$GITHUB_STEP_SUMMARY"
