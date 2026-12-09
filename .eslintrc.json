@@ -106,9 +106,14 @@
     },
     {
       // The library never imports itself by its package name: that name resolves to src/index.ts
-      // only for the examples, and from a component it would be a cycle that ships.
+      // only for the examples (and the server-components fixtures, which stand in for them), and from
+      // a component it would be a cycle that ships.
       "files": ["packages/design-system/src/**/*.{ts,tsx}"],
-      "excludedFiles": ["**/examples/**", "packages/design-system/src/blocks/**"],
+      "excludedFiles": [
+        "**/examples/**",
+        "packages/design-system/src/blocks/**",
+        "packages/design-system/src/__tests__/server-components/fixtures/**"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -141,6 +146,49 @@
       "files": ["packages/design-system/src/components/*/examples/**/*.{ts,tsx}"],
       "rules": {
         "wideset/no-comments": ["error", { "fileDoc": true }]
+      }
+    },
+    {
+      // A part written in a Server Component, or inside a component of the consumer's own, has
+      // neither the type nor the displayName its parent compares against.
+      "files": ["packages/design-system/src/**/*.{ts,tsx}"],
+      "excludedFiles": [
+        "packages/design-system/src/__tests__/**",
+        "packages/design-system/src/app/**",
+        "packages/design-system/src/stories/**",
+        "packages/design-system/src/test-setup.ts",
+        "**/*.d.ts",
+        "**/examples/**",
+        "**/*.test.{ts,tsx}",
+        "**/*.stories.{ts,tsx}"
+      ],
+      "parserOptions": {
+        "project": true
+      },
+      "rules": {
+        "wideset/no-child-identity": "error"
+      }
+    },
+    {
+      // Exactly the files in src/__tests__/server-components/child-identity-debt.json;
+      // no-child-identity-rule.test.ts fails when the two differ.
+      "files": [
+        "packages/design-system/src/components/breadcrumbs/Breadcrumbs.logic.tsx",
+        "packages/design-system/src/components/combo-box/ComboBox.tsx",
+        "packages/design-system/src/components/file-upload/FileItem.tsx",
+        "packages/design-system/src/components/inline-alert/InlineAlert.tsx",
+        "packages/design-system/src/components/multi-select/MultiSelect.tsx",
+        "packages/design-system/src/components/progress-stepper/ProgressStepper.tsx",
+        "packages/design-system/src/components/segmented-control/SegmentedControlItem.tsx",
+        "packages/design-system/src/components/select/Select.tsx",
+        "packages/design-system/src/components/sidebar/SidebarSection.tsx",
+        "packages/design-system/src/components/switch/Switch.tsx",
+        "packages/design-system/src/components/system-alert/SystemAlert.tsx",
+        "packages/design-system/src/components/text-input/TextInputInfo.tsx",
+        "packages/design-system/src/components/toast/Toast.tsx"
+      ],
+      "rules": {
+        "wideset/no-child-identity": "off"
       }
     },
     {
