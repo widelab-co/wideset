@@ -375,6 +375,34 @@ describe('DateRangePicker', () => {
       expect(onSelect).toHaveBeenCalledWith({ from: '2025-05-01', to: '2025-05-31' }, 'lastMonth');
       expect(screen.getByPlaceholderText('Select date range')).toHaveValue('');
     });
+
+    it('should drop a half-picked range when selected is cleared while open', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      const { rerender } = render(
+        <DateRangePicker selected={{ from: '2026-03-01', to: '2026-03-31' }} onSelect={onSelect} />,
+      );
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }));
+      rerender(<DateRangePicker selected={null} onSelect={onSelect} />);
+      await user.click(screen.getByRole('button', { name: /March 20th, 2026/ }));
+
+      expect(onSelect).not.toHaveBeenCalled();
+    });
+
+    it('should keep a half-picked range when the parent re-renders with the same value', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+
+      const { rerender } = render(<DateRangePicker selected={null} onSelect={onSelect} />);
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /June 10th, 2025/ }));
+      rerender(<DateRangePicker selected={null} onSelect={onSelect} />);
+      await user.click(screen.getByRole('button', { name: /June 20th, 2025/ }));
+
+      expect(onSelect).toHaveBeenCalledWith({ from: '2025-06-10', to: '2025-06-20' }, 'custom');
+    });
   });
 
   describe('Week start', () => {

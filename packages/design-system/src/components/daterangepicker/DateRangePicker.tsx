@@ -61,6 +61,12 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
       initialPreset,
     );
     const [draft, setDraft] = useState<DateRange | null>();
+    const selectedKey = selected ? `${selected.from}/${selected.to}` : selected;
+    const [draftSelectedKey, setDraftSelectedKey] = useState(selectedKey);
+    if (selectedKey !== draftSelectedKey) {
+      setDraftSelectedKey(selectedKey);
+      setDraft(undefined);
+    }
 
     const isRangeControlled = selected !== undefined;
     const isPresetControlled = controlledPreset !== undefined;
