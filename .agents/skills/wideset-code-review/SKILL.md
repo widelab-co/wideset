@@ -28,19 +28,24 @@ Pick one input and use it for every step below. `<base>` is the PR's `baseRefNam
 says otherwise.
 
 - **Branch**: `git diff <base>...HEAD` (three-dot) + `git log <base>..HEAD --oneline`.
-- **PR**: `gh pr view <n> --json title,body,baseRefName,files,reviews,comments`, then `gh pr checkout <n>`. Inline review
-  threads (CodeRabbit, humans) are not in that output; fetch them with their resolution state, one line per thread
-  (CodeRabbit bodies are mostly HTML and agent prompts, so print only their bold title; read a full body only when needed):
-  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line originalLine comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line // .originalLine) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | first) // (.[0:200] | gsub("\\s+"; " "))) (+\(.comments.nodes | length - 1) replies)"'`
+- **PR**: `gh pr view <n> --json title,body,baseRefName,files`, then `gh pr checkout <n>`. CodeRabbit bodies are mostly
+  HTML and agent prompts, so print only their bold titles and read a full body only when needed. Review bodies and
+  conversation comments, people's in full on one line each (CodeRabbit's nitpicks and outside-diff findings are only
+  here):
+  `gh pr view <n> --json reviews,comments --jq '(.reviews + .comments)[] | select(.body != "") | if .author.login == "coderabbitai" then (.body | split("\n")[] | select(test("^(> )?\\*\\*[^*]+\\*\\*$|^<li><div><strong>")) | "coderabbitai: " + gsub("^(> )?\\*\\*|\\*\\*$|^<li><div><strong>|</strong>.*$"; "")) else "\(.author.login): \(.body | gsub("\\s+"; " "))" end'`
+  Inline review threads with their resolution state, one line per thread with every bold title of its first comment
+  (one CodeRabbit comment can hold two findings):
+  `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved path line originalLine comments(first:20){nodes{author{login} body}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | "\(if .isResolved then "resolved" else "open" end) \(.path):\(.line // .originalLine) \(.comments.nodes[0].author.login): \(.comments.nodes[0].body | (split("\n") | map(select(test("^\\*\\*[^*]+\\*\\*$"))) | if length > 0 then join(" / ") else null end) // (.[0:200] | gsub("\\s+"; " "))) (+\(.comments.nodes | length - 1) replies)"'`
+  Keep both outputs: the agents in step 4 get them instead of fetching their own.
 - **Re-review** (the author pushed after an earlier review): the checklist is the earlier findings and the threads
   opened since. Check each against the whole head, not only the new lines: a fix can move a problem instead of removing
   it, or break a part the earlier review passed. To see what changed, find the commit that review was on
-  (`gh api repos/{owner}/{repo}/pulls/<n>/reviews --jq '[.[] | select(.user.login == "<your login>")] | last | .commit_id'`)
-  and diff the PR's own files only, so a merge of the base adds no noise:
-  `git diff <reviewed>..HEAD -- $(git diff --name-only <base>...HEAD)`. Run the three agents again, on the whole PR, when
-  those changes rewrite an approach instead of patching it, or reach a risk zone the earlier review did not cover. A new
-  finding in code the earlier review already passed is reported only if it blocks the merge, so the author does not get
-  another round for each re-read.
+  (`gh api 'repos/{owner}/{repo}/pulls/<n>/reviews?per_page=100' --jq '[.[] | select(.user.login == "<your login>")] | last | .commit_id'`;
+  a review that was never posted has none, so take the commit its report names) and diff the PR's own files only, so a
+  merge of the base adds no noise: `git diff <reviewed>..HEAD -- $(git diff --name-only <base>...HEAD)`. Run the three
+  agents again, on the whole PR, when those changes rewrite an approach instead of patching it, or reach a risk zone the
+  earlier review did not cover. A new finding in code the earlier review already passed is posted only if it blocks the
+  merge, so the author does not get another round for each re-read; the rest go to the person running the review.
 - **Working tree**: `git diff HEAD` (staged + unstaged) and `git ls-files --others --exclude-standard` (untracked).
 - **Audit (no diff)**: the paths the user names (a component folder, `src/styles/`, the build config) read as they are
   now. Ask for the audit question if none was given ("is Select DS-ready?", "is the styles export safe to publish?"); it
@@ -72,7 +77,8 @@ The library lives in `packages/design-system/`; the `src/…` paths below are re
   No gate removed (lint → prettier → typecheck → build → test → storybook), no `permissions:` broadened, no secret,
   no `--no-verify` / `continue-on-error`.
 - **Tests** — `*.test.*`, `__snapshots__/**`.
-  No test deleted or `.skip`ped without a reason. Snapshot diffs read hunk by hunk.
+  No test deleted or `.skip`ped without a reason. Every changed token of a snapshot diff is read (step 5 has the
+  command).
 - **Docs token graph** — a new part, variant or Tailwind state variant in a component; `apps/docs/src/lib/tokenUsage*`,
   `apps/docs/src/playgrounds/**`. The token graph test in `pnpm test` passes in the same PR: a new part is drawn in the
   playground's `anatomy()`, an unknown variant is added to `tokenUsageStates.ts`. Never silenced by an `absent` entry
@@ -136,8 +142,10 @@ API change in one PR that no single changeset line can describe.
 
 ### 4. Spawn the three sub-agents in parallel
 
-Each gets the diff command, the commit list, the PR title/body, the changeset files, and its own brief only. Every
-brief asks reviewers to trace generated copies to their source and name the regeneration command.
+Each gets the diff command without snapshots (`git diff <base>...HEAD -- . ':(exclude)*/__snapshots__/*'`), the
+snapshot command from step 5, the review lines printed in step 1, the commit list, the PR title/body, the changeset files,
+and its own brief only. Every brief asks reviewers to trace generated copies to their source and name the regeneration
+command.
 Each brief ends with the same rule: a finding names its kind of problem and lists every place in the diff where that kind
 occurs, copies of shared files included, so the author fixes it once instead of one review round per place.
 
@@ -161,7 +169,8 @@ For a PR whose checks are green on its head, CI has already run lint, typecheck,
 the base as it was at the last push; do not repeat the full suite. Run the tests that cover a claim, and run a gate
 locally only when the base gained it after that push (a new lint rule): merge the base locally and run that gate. For a
 branch, a working tree or a PR with no CI run (CI runs only for PRs into `main`, `develop` and `feature/**`, so a PR
-stacked on a `fix/…` branch has none), run `pnpm typecheck && pnpm test`.
+stacked on a `fix/…` branch has none), run `pnpm typecheck && pnpm test`. Checks still running on the head are not
+green: wait for them, or run the suite locally.
 
 Run `pnpm build:lib` + `dist/index.d.ts` diff when exports or types changed, and `pnpm build:registry` when the diff adds
 imports between component folders (a new `registryDependencies` entry shows only in `public/r/*.json`); open the story
@@ -182,8 +191,11 @@ into `## Verified` for the person running the review, with the failure it would 
 browser to install, a device to test on); they decide whether to check it before anything is published. The author is
 never asked to check an unverified suspicion.
 
-Read snapshot diffs with `git diff --stat` and a `grep` for the changed attributes; a full snapshot diff repeats long
-class strings. `git diff --ignore-cr-at-eol` strips Windows line-ending noise from snapshots. Report what you ran.
+A full snapshot diff repeats long class strings. Read the files with `git diff --stat <base>...HEAD -- '*/__snapshots__/*'`
+and every changed token, counted, with
+`git diff --word-diff=porcelain -U0 <base>...HEAD -- '*/__snapshots__/*' | grep -E '^[-+]' | grep -vE '^(--- |\+\+\+ )' | sort | uniq -c`;
+each token is explained by the PR. `git diff --ignore-cr-at-eol` strips Windows line-ending noise from snapshots. Report
+what you ran.
 
 ### 6. Aggregate
 
