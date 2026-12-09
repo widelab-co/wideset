@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
@@ -529,6 +530,34 @@ describe('FormField with a plain element around a control', () => {
     const input = screen.getByRole('textbox', { name: 'Email' });
     expect(input).not.toHaveAttribute('aria-describedby');
     expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+describe('FormField keeps the control mounted', () => {
+  it.each([
+    ['a native input', <input key="input" aria-label="Email" />],
+    [
+      'a plain element around a TextInput',
+      <div key="wrapper">
+        <TextInput aria-label="Email" />
+      </div>,
+    ],
+  ])('keeps the value and focus of %s when an error appears', async (_, child) => {
+    const user = userEvent.setup();
+    const { rerender } = render(<FormField label="Email">{child}</FormField>);
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    await user.type(input, 'ann@');
+
+    rerender(
+      <FormField label="Email" errorText="Enter an email.">
+        {child}
+      </FormField>,
+    );
+
+    const after = screen.getByRole('textbox', { name: 'Email' });
+    expect(after).toBe(input);
+    expect(after).toHaveValue('ann@');
+    expect(after).toHaveFocus();
   });
 });
 

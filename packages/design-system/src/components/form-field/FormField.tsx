@@ -68,12 +68,12 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
       React.isValidElement<React.AriaAttributes>(children) &&
       children.type !== React.Fragment
         ? React.cloneElement(children, mergeFormFieldAria(children.props, controlContext))
-        : null;
+        : children;
     const control =
-      linkedChild && typeof linkedChild.type === 'string' ? (
+      React.isValidElement(children) && typeof children.type === 'string' ? (
         <FormFieldControlReset>{linkedChild}</FormFieldControlReset>
       ) : (
-        (linkedChild ?? children)
+        linkedChild
       );
 
     const content = (
