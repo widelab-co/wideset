@@ -1,4 +1,4 @@
-// TODO(custom): the repository as a tree with a filter over it (folders that fold, the open file selected, changed files marked and their folders with them); Wideset has no tree view.
+// TODO(custom): the repository as a tree with a filter over it (folders that fold, the open file selected, changed files marked and their folders with them); to move onto Wideset's TreeView.
 import {
   RiArrowDownSLine,
   RiArrowRightSLine,
