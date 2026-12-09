@@ -28,7 +28,7 @@ Use it when options are mutually exclusive and should stay visible together in t
 
 **Typical composition:**
 \`\`\`
-<RadioButton.Group defaultValue="standard">
+<RadioButton.Group defaultValue="standard" aria-label="Shipping method">
   <RadioButton value="standard" label="Standard" />
   <RadioButton value="express" label="Express" />
 </RadioButton.Group>
@@ -146,7 +146,7 @@ export const Default: Story = {
     },
   },
   render: (args) => (
-    <RadioButton.Group {...args}>
+    <RadioButton.Group aria-label="Example options" {...args}>
       <RadioButton value="option1" label="Option 1" description="Description of option 1" />
       <RadioButton value="option2" label="Option 2" description="Description of option 2" />
       <RadioButton value="option3" label="Option 3" description="Description of option 3" />
@@ -182,6 +182,7 @@ export const Orientations: Story = {
       {orientations.map((orientation) => (
         <RadioButton.Group
           key={orientation}
+          aria-label={`${orientation} example options`}
           orientation={orientation}
           defaultValue={defaultValue}
           disabled={disabled}
@@ -211,7 +212,7 @@ export const Composition: Story = {
         code: `
 const [value, setValue] = useState('option1');
 
-<RadioButton.Group value={value} onValueChange={setValue}>
+<RadioButton.Group value={value} onValueChange={setValue} aria-label="Example options">
   <RadioButton value="option1" label="Option 1" />
   <RadioButton value="option2" label="Option 2" />
 </RadioButton.Group>
@@ -230,6 +231,7 @@ const [value, setValue] = useState('option1');
     return (
       <div className="gap-ws-8 flex flex-row items-center justify-between">
         <RadioButton.Group
+          aria-label="Example options"
           orientation={orientation}
           value={value}
           onValueChange={(nextValue) => {
