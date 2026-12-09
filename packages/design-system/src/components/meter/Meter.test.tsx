@@ -34,7 +34,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  warn.mockRestore();
+  vi.restoreAllMocks();
 });
 
 describe('Meter Snapshots', () => {
@@ -102,6 +102,12 @@ describe('Accessible name warning', () => {
       </Meter>,
     );
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Meter has no accessible name'));
+  });
+
+  it('does not warn when a title names the meter', () => {
+    render(<Meter value={40} title="Storage used" />);
+    expect(screen.getByRole('meter', { name: 'Storage used' })).toBeInTheDocument();
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('warns when the meter has no name', () => {
@@ -283,7 +289,6 @@ describe('Label and description ids', () => {
     expect(recoverable).not.toHaveBeenCalled();
     act(() => root.unmount());
     container.remove();
-    error.mockRestore();
   });
 
   it("points at the parts' own ids once mounted", () => {
@@ -350,6 +355,18 @@ describe('Label and description ids', () => {
     expect(screen.getByRole('meter')).toHaveAccessibleDescription(
       'Included in your plan 40 of 100 GB used',
     );
+  });
+
+  it('lists the Description id once when aria-describedby already names it', () => {
+    render(
+      <Meter value={40} aria-label="Storage" aria-describedby="plan-note">
+        <Meter.Track />
+        <Meter.Description id="plan-note">Included in your plan</Meter.Description>
+      </Meter>,
+    );
+    const meter = screen.getByRole('meter', { name: 'Storage' });
+    expect(meter).toHaveAttribute('aria-describedby', 'plan-note');
+    expect(meter).toHaveAccessibleDescription('Included in your plan');
   });
 
   it('does not point aria-describedby at an icon-only Description', () => {

@@ -9,7 +9,7 @@ import { toPercent, validateMax } from '../gauge/Gauge.logic';
 import { gaugeRootVariants } from '../gauge/Gauge.variants';
 import { MeterContext } from './Meter.context';
 import { useHasMounted, useUnnamedWarning } from './Meter.hooks';
-import { measuredValue } from './Meter.logic';
+import { joinIdRefs, measuredValue } from './Meter.logic';
 import type { MeterContextValue, MeterProps, MeterWithSubComponents } from './Meter.types';
 import { MeterDescription } from './MeterDescription';
 import { MeterHeader } from './MeterHeader';
@@ -78,8 +78,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const partLabelId = hasMounted ? mountedLabelId : labelId;
     const partDescriptionId = hasMounted ? mountedDescriptionId : descriptionId;
     const labelledBy = props['aria-labelledby'] || partLabelId;
-    const describedBy =
-      [props['aria-describedby'], partDescriptionId].filter(Boolean).join(' ') || undefined;
+    const describedBy = joinIdRefs(props['aria-describedby'], partDescriptionId);
     const valueText = props['aria-valuetext'] ?? (isOverMax ? `${percent}%` : undefined);
 
     const semantics = {
