@@ -1,7 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
-export const sidepanelOverModalClassName = 'z-ws-modal';
 export const sidepanelCloseClassName = 'size-ws-forms-sm shrink-0 p-0';
 
 export const sidepanelHeaderVariants = cva(

@@ -33,6 +33,8 @@ Sources of truth, in order: Figma → code → specs.
 - [IconButton](../good-practices/icon-button.md): an icon-only action; `aria-label` is required.
 - [LinkButton](../good-practices/link-button.md): text-style navigation that keeps link
   semantics.
+- [TextLink](../good-practices/text-link.md): a link inside a sentence; it takes the sentence's
+  type.
 - [SplitButton](../good-practices/split-button.md): a default action plus a menu of related
   alternatives.
 - [FilterButton](../good-practices/filter-button.md): a compact multi-select toolbar filter; in a
@@ -100,6 +102,8 @@ Sources of truth, in order: Figma → code → specs.
 - [NavigationBar](../good-practices/navigation-bar.md): the top bar: a handful of page links
   or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](../good-practices/progress-stepper.md): named, ordered steps of a flow.
+- [TreeView](../good-practices/tree-view.md): browse a folding hierarchy (files,
+  categories) and pick one item.
 
 ### [Overlays](components/overlays/README.md)
 
@@ -123,6 +127,8 @@ Sources of truth, in order: Figma → code → specs.
 - [Avatar](../good-practices/avatar.md): a person, team or the agent orb next to a name.
 - [Tag](../good-practices/tag.md): a static category label; colour is categorical.
 - [StatusBadge](../good-practices/status-badge.md): a static state label.
+- [Shortcut](../good-practices/shortcut.md): shows the keyboard shortcut for an action,
+  such as ⌘ K in a menu row or in help text. Display only.
 - [Count](../good-practices/count.md): how many items sit behind a label.
 
 ### [Layout](components/layout/README.md)

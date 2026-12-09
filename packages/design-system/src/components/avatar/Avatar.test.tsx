@@ -51,7 +51,6 @@ describe('Avatar', () => {
     });
 
     it('should show one letter in an image fallback at xs and sm', () => {
-      // jsdom never loads the image, so the fallback renders.
       const { rerender } = render(<Avatar src="/photo.jpg" alt="" initials="AS" size="sm" />);
       expect(screen.getByText('A')).toBeInTheDocument();
       rerender(<Avatar src="/photo.jpg" alt="" initials="AS" size="md" />);
@@ -200,7 +199,6 @@ describe('Avatar', () => {
         </Avatar.Group>,
       );
 
-      // The whole point of placing the badge by hand: 198 people, 2 elements.
       expect(screen.getByText('+196')).toBeInTheDocument();
     });
 
@@ -305,8 +303,6 @@ describe('Avatar', () => {
   });
 
   describe('Focus ring', () => {
-    // A bare `wds-focus-visible` draws the outline all the time; the
-    // `focus-visible:` variant keeps it to keyboard focus.
     const ringClasses = (element: Element) =>
       element.className
         .split(/\s+/)
@@ -357,9 +353,6 @@ describe('Avatar', () => {
     });
 
     it('should keep the ring off the masked avatar box', () => {
-      // The avatar box is masked whenever a status dot is present, and a mask
-      // clips the element's outline too — the ring computed correctly there but
-      // never painted.
       const { container } = render(<Avatar initials="WD" selected status="online" />);
 
       expect(screen.getByText('WD').className).not.toContain('outline-2');
@@ -372,8 +365,6 @@ describe('Avatar', () => {
       const cls = ringOf(container)?.className ?? '';
 
       expect(cls).toContain('mask-[radial-gradient');
-      // Without `no-clip` the mask clips to the border box and takes the
-      // outline — which sits outside it — away entirely.
       expect(cls).toContain('[mask-clip:no-clip]');
     });
 
@@ -386,8 +377,6 @@ describe('Avatar', () => {
     it('should leave the status dot outside the ring mask', () => {
       const { container } = render(<Avatar initials="WD" selected status="online" />);
 
-      // The dot is a sibling of the ring, not a descendant, so the notch cannot
-      // erase it.
       const ring = ringOf(container) as HTMLElement;
 
       expect(ring.contains(screen.getByText('online'))).toBe(false);
@@ -415,7 +404,6 @@ describe('Avatar', () => {
   });
 
   describe('Group ring', () => {
-    // Which avatars a row group rings; the ring itself is in the snapshots.
     const grouped = () => vi.mocked(avatarVariants).mock.calls.map(([props]) => props?.grouped);
 
     beforeEach(() => {
@@ -484,8 +472,6 @@ describe('Avatar', () => {
     });
 
     it('should not reserve a hue for an avatar that renders an image', () => {
-      // An image avatar paints no hue, so reserving one for its `initials`
-      // fallback pushes a real sibling off the colour it hashed to.
       render(
         <Avatar.Group>
           <Avatar alt="" initials="AB" src="https://example.com/a.png" />
@@ -680,9 +666,6 @@ describe('Avatar', () => {
     });
 
     it('should not map stepped initials onto stepped hues', () => {
-      // Guards the hash, not the palette. `h * 31 + c` is linear once reduced
-      // mod 13, so `AA..AG` came out 0,1,2,3,4,5,6 and a row of avatars walked
-      // neighbouring colours. No palette order can fix that — only avalanche can.
       const stepped = ['AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG'];
       const indices = stepped.map((value) => AVATAR_COLORS.indexOf(getAvatarColor(value)));
       const deltas = indices.slice(1).map((value, i) => value - indices[i]);
@@ -700,8 +683,6 @@ describe('Avatar', () => {
       }
 
       expect(counts.size).toBe(AVATAR_COLORS.length);
-      // 676 initials over 13 hues; a linear hash lands exactly on 52 every time,
-      // so the bound is deliberately loose — this asks for no starved hue.
       expect(Math.min(...counts.values())).toBeGreaterThan(20);
     });
 

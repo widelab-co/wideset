@@ -14,7 +14,6 @@ export const SpreadsheetRowHeader = React.forwardRef<
 >(({ align = 'center', className, children, ...props }, ref) => {
   const { size } = useSpreadsheetContext();
   const cell = useSpreadsheetCell();
-  // No title: a row number never needs its full text spelled out.
   const { content } = cellContent(children, align);
 
   return (

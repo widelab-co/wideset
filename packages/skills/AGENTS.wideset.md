@@ -31,6 +31,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Button: an action with a visible label; `variant` is meaning, `preset` is emphasis, one `filled` per view.
 - IconButton: an icon-only action; `aria-label` is required.
 - LinkButton: text-style navigation that keeps link semantics.
+- TextLink: a link inside a sentence; it takes the sentence's type.
 - SplitButton: a default action plus a menu of related alternatives.
 - FilterButton: a compact multi-select toolbar filter; in a form use MultiSelect.
 - ActionBar: a floating bulk-action bar while items are selected.
@@ -68,6 +69,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Sidebar: the permanent app navigation that collapses to icons.
 - NavigationBar: the top bar: a handful of page links or the path to the page, with app-wide tools at the end.
 - ProgressStepper: named, ordered steps of a flow.
+- TreeView: browse a folding hierarchy (files, categories) and pick one item.
 - Modal: a blocking dialog for a short decision or small form.
 - StatusModal: a blocking dialog whose message is a status.
 - Popup: a small anchored panel that leaves the page usable.
@@ -80,6 +82,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Avatar: a person, team or the agent orb next to a name.
 - Tag: a static category label; colour is categorical.
 - StatusBadge: a static state label.
+- Shortcut: shows the keyboard shortcut for an action, such as ⌘ K in a menu row or in help text. Display only.
 - Count: how many items sit behind a label.
 - AppShell: the screen's frame; one `direction` (inset, flat, frame or canvas; the directions pattern says which) sets the window, sidebar and page.
 - Card: a bounded surface for one subject; not clickable, not a page wrapper.

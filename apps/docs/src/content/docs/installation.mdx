@@ -180,6 +180,16 @@ import them straight into a Server Component. Two rules apply there:
 - Anything that passes a function needs a Client Component. An icon prop is a function, like
   `onClick`, so put that piece in a file that starts with `'use client'`.
 
+{/* known-failures:start */}
+
+Some components still lay out their parts wrong, with no error, when a part is written in a
+Server Component or sits inside a component of your own. Until they are fixed, use `Breadcrumbs`,
+`ComboBox`, `FileItem`, `InlineAlert`, `MultiSelect`, `ProgressStepper`, `SegmentedControl`,
+`Select`, `Sidebar`, `Switch`, `SystemAlert`, `TextInput` and `Toast` in a file that starts with
+`'use client'`, and write their parts directly inside them.
+
+{/* known-failures:end */}
+
 ```tsx
 // app/page.tsx: a Server Component
 import { Card, CardContent, CardHeader, CardTitle } from '@wideset/react';

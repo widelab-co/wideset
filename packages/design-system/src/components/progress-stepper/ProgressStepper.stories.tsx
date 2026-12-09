@@ -192,7 +192,6 @@ export const Controlled: Story = {
   render: function Render(args: ProgressStepperProps) {
     const [{ activeStep = 1 }, updateArgs] = useArgs<ProgressStepperProps>();
     const step = activeStep;
-    // Storybook args hold the step, so this takes a value, not an updater.
     const goToStep = (nextStep: number) => {
       updateArgs({ activeStep: nextStep });
       args.onStepChange?.(nextStep);

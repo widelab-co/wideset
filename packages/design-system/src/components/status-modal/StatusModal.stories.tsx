@@ -116,7 +116,7 @@ export const Default: Story = {
     },
   },
   render: function Render(args) {
-    // useArgs must run in the story render context itself, not in an extracted child component or it will break Storybook's args handling
+    // Keep: useArgs breaks Storybook's args when called outside the story's own render.
     const [{ open }, updateArgs] = useArgs<StatusModalStoryArgs>();
     const { onOpenChange, status, orientation, showCloseButton } = args;
 
@@ -179,7 +179,7 @@ export const Composition: Story = {
   },
   args: { ...Default.args, status: 'error' },
   render: function Render(args) {
-    // useArgs must run in the story render context itself, not in an extracted child component or it will break Storybook's args handling
+    // Keep: useArgs breaks Storybook's args when called outside the story's own render.
     const [{ open }, updateArgs] = useArgs<StatusModalStoryArgs>();
     const { onOpenChange, status, orientation, showCloseButton } = args;
 

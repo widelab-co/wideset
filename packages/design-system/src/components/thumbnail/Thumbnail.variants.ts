@@ -1,5 +1,8 @@
 import { cva } from 'class-variance-authority';
 
+export const thumbnailFallbackClassName =
+  'absolute inset-0 flex items-center justify-center bg-ws-static-highlight-base text-ws-static-subtle';
+
 /**
  * Box per Figma `Type` x `Size`. Sizes are `Size/9..16` with the radius stepping
  * `Control/sm` -> `md` -> `lg`; the hue per file kind is the matching

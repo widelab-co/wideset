@@ -4,7 +4,7 @@ import { RadioButton, RadioButtonGroup } from '@wideset/react';
 export default function RadioButtonGroupStates() {
   return (
     <div className="gap-ws-14 flex flex-wrap items-start justify-center">
-      <RadioButtonGroup defaultValue="standard">
+      <RadioButtonGroup defaultValue="standard" aria-label="Shipping method">
         <RadioButton value="standard" label="Standard" description="3–5 business days" />
         <RadioButton
           value="express"
@@ -13,7 +13,7 @@ export default function RadioButtonGroupStates() {
           disabled
         />
       </RadioButtonGroup>
-      <RadioButtonGroup defaultValue="standard" disabled>
+      <RadioButtonGroup defaultValue="standard" disabled aria-label="Shipping method">
         <RadioButton value="standard" label="Standard" description="3–5 business days" />
         <RadioButton value="express" label="Express" description="Next business day" />
       </RadioButtonGroup>

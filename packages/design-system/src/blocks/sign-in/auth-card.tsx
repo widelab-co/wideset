@@ -5,7 +5,7 @@ import {
   RiArrowUpSLine,
 } from '@remixicon/react';
 import { cn } from '@wideset/react';
-import { type AnchorHTMLAttributes, type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import { AppIcon } from './app-icon';
 
@@ -105,24 +105,5 @@ function Key({ icon: Icon }: { icon: RemixiconComponentType }) {
     >
       <Icon className="size-ws-8" />
     </kbd>
-  );
-}
-
-/** A link inside a sentence, as Figma draws the help line's: body text in the primary colour, underlined. */
-export function TextLink({
-  className,
-  children,
-  ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return (
-    <a
-      className={cn(
-        'text-ws-dynamic-primary-default hover:text-ws-dynamic-primary-hover active:text-ws-dynamic-primary-pressed rounded-ws-control-sm focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default underline decoration-from-font',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </a>
   );
 }

@@ -56,8 +56,6 @@ const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
       <IconButton
         data-slot="sidebar-trigger"
         {...restProps}
-        // Figma: the fold arrow (pointing left) when expanded, the unfold arrow (pointing right,
-        // panel bar on the right) when collapsed. Rotating the fold icon would put the bar left.
         icon={isCollapsed ? RiSidebarUnfoldLine : RiSidebarFoldLine}
         variant="secondary"
         preset="ghost"

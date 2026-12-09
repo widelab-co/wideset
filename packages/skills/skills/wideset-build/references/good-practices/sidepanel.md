@@ -16,7 +16,6 @@
 ## Do / Don't
 
 - Do put `Sidepanel.Actions` inside `Sidepanel.Header` beside a wrapper for the title and description. The actions move below the title when space is tight.
-- Do compose a Sidepanel inside `Modal.Content` when it opens over that Modal.
 - Do keep the list behind the panel in place, so closing returns the user to where they were.
 - Do keep one side per kind of panel across the product.
 - Don't open a Sidepanel from a Sidepanel; replace the content instead.

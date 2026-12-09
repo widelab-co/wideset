@@ -1,4 +1,4 @@
-// TODO(custom): the step's files as a tree with a search over it (folders that fold, the open file selected, unsaved marked); Wideset has no tree view.
+// TODO(custom): the step's files as a tree with a search over it (folders that fold, the open file selected, unsaved marked); to move onto Wideset's TreeView.
 import {
   RiArrowDownSLine,
   RiArrowRightSLine,

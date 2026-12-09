@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { Button } from '../button/Button';
-import { Modal } from '../modal/Modal';
 import { Sidepanel } from './Sidepanel';
 import type { SidepanelCloseProps } from './Sidepanel.types';
 
@@ -140,58 +139,6 @@ describe('Sidepanel', () => {
       await waitFor(() => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       });
-    });
-
-    it('layers a sidepanel surface and scrim above the modal that opens it', async () => {
-      const user = userEvent.setup();
-      const layer = 'z-ws-modal';
-
-      render(
-        <Modal defaultOpen>
-          <Modal.Content aria-describedby={undefined}>
-            <Modal.Title>Edit order</Modal.Title>
-            <Sidepanel>
-              <Sidepanel.Trigger>Open history</Sidepanel.Trigger>
-              <Sidepanel.Panel aria-describedby={undefined}>
-                <Sidepanel.Title>Order history</Sidepanel.Title>
-              </Sidepanel.Panel>
-            </Sidepanel>
-          </Modal.Content>
-        </Modal>,
-      );
-
-      await user.click(screen.getByRole('button', { name: 'Open history' }));
-
-      const panel = screen.getByRole('dialog', { name: 'Order history' });
-      const scrim = document.querySelector('[data-slot="sidepanel-overlay"]');
-      expect(panel).toHaveClass(layer);
-      expect(panel).not.toHaveClass('z-ws-drawer');
-      expect(scrim).toHaveClass(layer);
-      expect(scrim).not.toHaveClass('z-ws-drawer');
-    });
-
-    it('keeps the drawer layer when a sidepanel opens a modal', async () => {
-      const user = userEvent.setup();
-
-      render(
-        <Sidepanel defaultOpen>
-          <Sidepanel.Panel aria-describedby={undefined}>
-            <Sidepanel.Title>Order details</Sidepanel.Title>
-            <Modal>
-              <Modal.Trigger>Confirm shipment</Modal.Trigger>
-              <Modal.Content aria-describedby={undefined}>
-                <Modal.Title>Confirm shipment</Modal.Title>
-              </Modal.Content>
-            </Modal>
-          </Sidepanel.Panel>
-        </Sidepanel>,
-      );
-
-      await user.click(screen.getByRole('button', { name: 'Confirm shipment' }));
-
-      expect(screen.getByRole('dialog', { name: 'Confirm shipment' })).toHaveClass('z-ws-modal');
-      expect(document.querySelector('[data-slot="sidepanel-panel"]')).toHaveClass('z-ws-drawer');
-      expect(document.querySelector('[data-slot="sidepanel-overlay"]')).toHaveClass('z-ws-drawer');
     });
 
     it('dismisses the panel with the default close icon button', async () => {

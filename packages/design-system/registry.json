@@ -91,15 +91,15 @@
       ]
     },
     {
-      "name": "modal-layer",
-      "type": "registry:lib",
-      "title": "Modal layer context",
-      "description": "Shares the modal layer with nested overlays.",
+      "name": "use-modifier",
+      "type": "registry:hook",
+      "title": "useModifier",
+      "description": "The shortcut modifier on the user's platform: ⌘ on Apple devices, Ctrl elsewhere.",
       "files": [
         {
-          "path": "src/overlays/ModalLayer.context.ts",
-          "type": "registry:lib",
-          "target": "lib/wideset/overlays/ModalLayer.context.ts"
+          "path": "src/hooks/useModifier.ts",
+          "type": "registry:hook",
+          "target": "hooks/wideset/useModifier.ts"
         }
       ]
     },
@@ -743,6 +743,19 @@
       ]
     },
     {
+      "name": "shortcut",
+      "type": "registry:ui",
+      "title": "Shortcut",
+      "description": "Shortcut shows the keyboard shortcut for an action: its keys, in the order they are pressed.",
+      "files": [
+        {
+          "path": "src/components/shortcut/Shortcut.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/shortcut/Shortcut.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -912,6 +925,19 @@
       ]
     },
     {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "TextLink",
+      "description": "TextLink is a link inside running text: it keeps the size and weight of the sentence around it and adds the primary colour and an underline.",
+      "files": [
+        {
+          "path": "src/components/text-link/TextLink.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/text-link/TextLink.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -991,6 +1017,19 @@
           "path": "src/components/tooltip/Tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/tooltip/Tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView",
+      "description": "TreeView shows a hierarchy whose levels fold open and shut, such as the files and folders of a repository.",
+      "files": [
+        {
+          "path": "src/components/tree-view/TreeView.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/tree-view/TreeView.tsx"
         }
       ]
     }

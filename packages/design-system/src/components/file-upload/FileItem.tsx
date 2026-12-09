@@ -15,16 +15,10 @@ type Slots = {
   thumbnail: ReactNode[];
   info: ReactNode[];
   loading: ReactNode[];
-  /** Anything else — lands under the row, in the message area. */
   rest: ReactNode[];
-  /** Plain-text title, for the remove button's default label. */
   titleText?: string;
 };
 
-/**
- * Sorts children into Figma's slots by which part they are. Wrapping a part in
- * your own component hides it from this — pass the parts directly.
- */
 const sortChildren = (children: ReactNode): Slots => {
   const slots: Slots = { thumbnail: [], info: [], loading: [], rest: [] };
 
@@ -69,7 +63,6 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
     const motion = useDefaultMotion(defaultMotion);
     const slots = sortChildren(children);
     const isError = hasError || !!error;
-    // Error wins: a failed upload is not in flight, whatever `isLoading` says.
     const loading = !isError && (isLoading || slots.loading.length > 0);
     const state = isError ? 'error' : loading ? 'uploading' : 'success';
     const showRemove = !loading && !!onRemove;
@@ -98,7 +91,6 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
                 />
               )}
               {showRemove && (
-                // Figma: an `Icon Button` instance — Variant=Secondary, Style=Ghost, Size=Small.
                 <IconButton
                   icon={RiDeleteBinLine}
                   variant="secondary"

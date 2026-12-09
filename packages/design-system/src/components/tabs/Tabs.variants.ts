@@ -40,7 +40,6 @@ export const tabsListVariants = cva('relative flex', {
     },
   },
   compoundVariants: [
-    // The divider spans the container; the tabs stay left-aligned on it.
     {
       type: ['regular', 'fullWidth'],
       divider: true,
@@ -88,12 +87,10 @@ export const tabsItemVariants = cva(
           'hover:border-ws-dynamic-secondary-hover',
         ),
         pills: cn(
-          // The border stays (transparent) so every state keeps the same box.
           'rounded-ws-control-full text-ws-static-subtle border-1 border-transparent',
           '[&_svg]:text-current',
           'not-aria-selected:hover:bg-ws-dynamic-tertiary-alpha-hover hover:text-ws-static-strong',
           'not-aria-selected:active:bg-ws-dynamic-tertiary-alpha-pressed',
-          // Neutral selected fill, stronger than a hover; brand stays with the primary button.
           'aria-selected:bg-ws-dynamic-tertiary-alpha-strong-hover aria-selected:text-ws-static-strong',
         ),
         ghost: cn(
@@ -156,9 +153,6 @@ export const tabsItemMotionVariants = cva('', {
   defaultVariants: { enabled: true },
 });
 
-// The count's digits sit Gap/5 (8px) after the label in every type and size, as in Figma.
-// The item's own gap differs per type and size (see `tabsItemVariants`), so the count adds
-// or takes back the difference with a margin.
 export const tabsCountVariants = cva('', {
   variants: {
     type: {

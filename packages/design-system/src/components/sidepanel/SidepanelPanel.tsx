@@ -3,13 +3,8 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { ModalLayerContext } from '../../overlays/ModalLayer.context';
 import type { SidepanelPanelProps } from './Sidepanel.types';
-import {
-  sidepanelOverModalClassName,
-  sidepanelPanelMotionVariants,
-  sidepanelPanelVariants,
-} from './Sidepanel.variants';
+import { sidepanelPanelMotionVariants, sidepanelPanelVariants } from './Sidepanel.variants';
 import { SidepanelOverlay } from './SidepanelOverlay';
 
 const SidepanelPanel = React.forwardRef<
@@ -26,20 +21,16 @@ const SidepanelPanel = React.forwardRef<
     ...props
   } = panelProps;
   const motion = useDefaultMotion(defaultMotion);
-  const layerClassName = React.useContext(ModalLayerContext)
-    ? sidepanelOverModalClassName
-    : undefined;
 
   return (
     <SidepanelPrimitive.Portal container={portalContainer}>
-      <SidepanelOverlay defaultMotion={motion} className={layerClassName} />
+      <SidepanelOverlay defaultMotion={motion} />
       <SidepanelPrimitive.Content
         ref={ref}
         data-slot="sidepanel-panel"
         className={cn(
           sidepanelPanelVariants({ side, size }),
           sidepanelPanelMotionVariants({ enabled: motion, side }),
-          layerClassName,
           className,
         )}
         {...props}

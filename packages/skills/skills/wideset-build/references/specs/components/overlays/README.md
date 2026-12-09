@@ -66,6 +66,6 @@ StatusModal and Popup.
 `Sidepanel.Panel`, `Popup.Container`, `DropdownMenu.Content`, `Tooltip.Content`. The scrolling
 body is `Modal.Body`, `StatusModal.Body`, `Sidepanel.Content`, `Popup.Content`.
 
-**Nested overlays.** Prefer one blocking overlay at a time. A Modal can open a Sidepanel, and a
-Sidepanel can open a Modal. Anchored overlays such as DropdownMenu, Tooltip and Select can open
-inside a dialog.
+**One blocking overlay at a time.** Close the current Modal, StatusModal or Sidepanel before
+opening another. Anchored overlays such as DropdownMenu, Tooltip and Select can open inside a
+dialog.

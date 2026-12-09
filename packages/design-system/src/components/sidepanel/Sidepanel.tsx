@@ -11,7 +11,6 @@ import { SidepanelPanel } from './SidepanelPanel';
 import { SidepanelTitle } from './SidepanelTitle';
 import { SidepanelTrigger } from './SidepanelTrigger';
 
-// Wrap the shared Radix root so Sidepanel and Modal keep separate compound APIs.
 function Sidepanel(props: SidepanelProps) {
   return <SidepanelPrimitive.Root {...props} />;
 }

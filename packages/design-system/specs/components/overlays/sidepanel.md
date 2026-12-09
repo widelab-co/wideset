@@ -88,9 +88,6 @@ scrolling body; Header and Footer stay fixed.
 Pick the smallest `size` that fits; on narrow screens every size takes the full width.
 State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Radix Dialog).
 
-Leave `portalContainer` unset when opening a Sidepanel from a Modal if the custom host is in a
-separate DOM branch. The Modal can hide that branch from screen readers.
-
 ## States
 
 - Closed / open; slides in from its side unless motion is off (`defaultMotion` on Panel or
@@ -109,11 +106,12 @@ separate DOM branch. The Modal can hide that branch from screen readers.
 - `Sidepanel.Close` renders an icon button named “Close sidepanel”. Use `asChild` for a custom
   control, such as a Cancel button in the footer. Give custom icon-only controls an accessible name.
 - Focus moves inside on open and returns to the trigger on close; Escape and an outside click close it.
+- Keep one blocking overlay open at a time. Close the Sidepanel before opening a Modal or
+  StatusModal, and close either modal before opening a Sidepanel.
 
 ## Do / Don't
 
 - Do put `Sidepanel.Actions` inside `Sidepanel.Header` beside a wrapper for the title and description. The actions move below the title when space is tight.
-- Do compose a Sidepanel inside `Modal.Content` when it opens over that Modal.
 - Do keep the list behind the panel in place, so closing returns the user to where they were.
 - Do keep one side per kind of panel across the product.
 - Don't open a Sidepanel from a Sidepanel; replace the content instead.

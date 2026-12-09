@@ -27,7 +27,6 @@ describe('Sidebar', () => {
         expect(root).toHaveClass('custom-class');
       });
 
-      // Figma's Sidebar: the page's white with a subtle line on its right edge.
       it("is Figma's default: white, with a subtle line on its right edge", () => {
         const { container } = render(
           <Sidebar>
@@ -87,7 +86,6 @@ describe('Sidebar', () => {
         expect(footer).toHaveClass('mt-auto', 'w-full', 'shrink-0');
       });
 
-      // A tree once came out with a hand-drawn guide line; Figma's Level 1 is indent only.
       const renderNested = (collapsed = false) =>
         render(
           <Sidebar collapsed={collapsed}>
@@ -182,7 +180,6 @@ describe('Sidebar', () => {
   });
 
   describe('Sidebar.Section', () => {
-    // A collapsed rail once centred its items 5px left of the trigger: the scroll gutter stayed.
     it('keeps a collapsed scrollable section on the rail centre line, with no bar gutter', () => {
       const nav = (collapsed: boolean) => (
         <Sidebar collapsed={collapsed}>
@@ -430,7 +427,6 @@ describe('Sidebar', () => {
       expect(screen.getByText('Products')).not.toHaveClass('sr-only');
     });
 
-    // Figma's collapsed rail shows the heading cut short ("P…"), not an empty gap.
     it('should keep its text visible and cut short when collapsed', () => {
       render(
         <Sidebar collapsed>
@@ -529,7 +525,6 @@ describe('Sidebar', () => {
     });
   });
 
-  // Snapshot Tests
   describe('Sidebar Snapshots', () => {
     it('matches snapshot for a navigation item', () => {
       const { container } = render(
@@ -639,7 +634,6 @@ describe('Sidebar', () => {
     });
 
     it('should inject the icon and label into the asChild element', () => {
-      // Mimics a router Link: forwards className/props onto the anchor.
       const RouterLink = ({
         to,
         children,
@@ -984,7 +978,6 @@ describe('Sidebar.SectionHeader collapsible', () => {
     expect(toggle).toHaveAttribute('aria-controls', screen.getByTestId('content').id);
   });
 
-  // Design decision: the title keeps a plain header's left edge, the chevron follows it.
   it('puts the chevron right after the title', () => {
     renderHeader();
     const toggle = screen.getByRole('button', { name: 'Spaces' });

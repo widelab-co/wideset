@@ -20,7 +20,6 @@ export const TooltipContent = React.forwardRef<
   const insidePortal = React.useContext(TooltipPortalContext);
 
   const content = (
-    // Reset for descendants: the flag only applies to the Content placed directly in a Portal.
     <TooltipPortalContext.Provider value={false}>
       <TooltipPrimitive.Content
         ref={ref}
@@ -45,10 +44,6 @@ export const TooltipContent = React.forwardRef<
     </TooltipPortalContext.Provider>
   );
 
-  // Portals to document.body by default, like Select.Content: rendered in place the tooltip is
-  // clipped by a Modal / Sidepanel and trapped in their stacking context, below z-ws-popout.
-  // Inside Tooltip.Portal it renders into that one, so the wrapper's container and forceMount win.
-  // The Portal gates mounting on its own forceMount, so Content forceMount must reach it too.
   return insidePortal ? (
     content
   ) : (

@@ -12,8 +12,6 @@ const AvatarInitials = ({ initials, size, shape, status, color, className }: Ini
   const resolvedSize = size || context?.size;
   const shown = getVisibleInitials(initials, resolvedSize);
 
-  // `Avatar.Group` resolves its own avatars together so it can keep them
-  // distinct, and passes the result down; anything else derives its hue here.
   const resolved = color ?? context?.color ?? getAvatarColor(initials);
 
   return (
