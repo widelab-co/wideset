@@ -76,8 +76,9 @@ async function query(token, variables) {
 async function main(args) {
   const { CF_ANALYTICS_API_TOKEN: token, CF_ZONE_ID: zone } = process.env;
   if (!token || !zone) throw new Error('Set CF_ANALYTICS_API_TOKEN and CF_ZONE_ID.');
-  const days = Number(args.find((arg) => /^\d+$/.test(arg)) ?? 7);
-  if (days < 1 || days > 30) throw new Error('days must be 1–30.');
+  const given = args.find((arg) => !arg.startsWith('--'));
+  const days = given === undefined ? 7 : Number(given);
+  if (!Number.isInteger(days) || days < 1 || days > 30) throw new Error('days must be 1–30.');
 
   const groups = [];
   for (const window of dayWindows(days)) groups.push(...(await query(token, { zone, ...window })));

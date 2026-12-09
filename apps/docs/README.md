@@ -8,7 +8,7 @@ pnpm docs:dev        # dev server on http://localhost:4321 (builds the library f
 pnpm docs:build      # static build into apps/docs/dist
 pnpm docs:preview    # serve the build
 pnpm turbo run test --filter=@wideset/docs   # builds the library first; the generators' output and the blocks list
-node scripts/registry-downloads.mjs 30   # registry item downloads (needs CF_ANALYTICS_API_TOKEN, CF_ZONE_ID)
+node apps/docs/scripts/registry-downloads.mjs 30   # registry item downloads (needs CF_ANALYTICS_API_TOKEN, CF_ZONE_ID)
 pnpm typecheck       # includes `astro check` for this app (run from the repo root)
 pnpm lint            # ESLint for this app too (rules shared from the root .eslintrc.json)
 pnpm prettier        # one Prettier for the workspace, this app included
