@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { MoreProps } from './Avatar.types';
-import { moreVariants } from './Avatar.variants';
+import { groupItemVariants, moreVariants } from './Avatar.variants';
 import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
 
 /**
@@ -23,6 +23,7 @@ const AvatarMore = ({ size, shape, className, children, onClick, style, ...props
           'active:bg-ws-dynamic-secondary-alpha-strong-pressed',
         ].join(' ')
       : 'cursor-default',
+    groupItemVariants({ layout: context?.layout }),
     moreVariants({
       size: size || context?.size,
       shape: shape || context?.shape,

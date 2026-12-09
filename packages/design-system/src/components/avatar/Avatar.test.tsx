@@ -935,4 +935,35 @@ describe('Avatar.Group stacking', () => {
     ].map((element) => element.style.getPropertyValue('--avatar-order'));
     expect(order).toEqual(Array.from({ length: 23 }, (_, index) => String(index)));
   });
+
+  it('stacks avatars inside wrappers by their own order, not the wrapper', () => {
+    const { container } = render(
+      <Avatar.Group>
+        <div data-testid="wrapper">
+          <Avatar initials="AB" aria-label="Ann" />
+        </div>
+        <div data-testid="wrapper">
+          <Avatar initials="CD" aria-label="Cid" />
+        </div>
+        <div data-testid="wrapper">
+          <Avatar.More>+3</Avatar.More>
+        </div>
+      </Avatar.Group>,
+    );
+    const stacked = [...container.querySelectorAll<HTMLElement>('[class*="--avatar-order"]')];
+
+    expect(stacked).toEqual([
+      screen.getByRole('img', { name: 'Ann' }),
+      screen.getByRole('img', { name: 'Cid' }),
+      screen.getByText('+3'),
+    ]);
+    expect(stacked.map((element) => element.style.getPropertyValue('--avatar-order'))).toEqual([
+      '0',
+      '1',
+      '2',
+    ]);
+    for (const wrapper of screen.getAllByTestId('wrapper')) {
+      expect(wrapper.style.getPropertyValue('--avatar-order')).toBe('');
+    }
+  });
 });

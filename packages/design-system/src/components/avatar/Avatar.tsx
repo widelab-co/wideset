@@ -3,7 +3,7 @@ import { forwardRef, useEffect, useId } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { AvatarProps, AvatarWithSubComponents } from './Avatar.types';
-import { selectionRingVariants } from './Avatar.variants';
+import { groupItemVariants, selectionRingVariants } from './Avatar.variants';
 import { AvatarAgent } from './AvatarAgent';
 import { AvatarGroup } from './AvatarGroup';
 import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
@@ -101,6 +101,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
         ref={ref}
         className={cn(
           'relative inline-flex',
+          groupItemVariants({ layout: context?.layout }),
           onClick &&
             'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default cursor-pointer',
         )}

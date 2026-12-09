@@ -61,16 +61,26 @@ export const groupVariants = cva('is-group group', {
       '2xl': '-space-x-ws-4',
     },
     layout: {
-      row: [
-        'isolate flex flex-nowrap items-center whitespace-nowrap',
-        '[&>*]:z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]',
-      ],
+      row: 'isolate flex flex-nowrap items-center whitespace-nowrap',
       grid: 'gap-ws-3 flex flex-wrap space-x-0',
     },
   },
   defaultVariants: {
     size: 'md',
     layout: 'row',
+  },
+});
+
+/**
+ * Stacking for an avatar or `Avatar.More` in a row group: earlier ones above later ones, read
+ * from the `--avatar-order` the item sets on itself, so a wrapper around it changes nothing.
+ */
+export const groupItemVariants = cva('', {
+  variants: {
+    layout: {
+      row: 'z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]',
+      grid: '',
+    },
   },
 });
 
