@@ -21,11 +21,18 @@ export const measuredValue = (value?: number) => (isFiniteNumber(value) ? Math.m
 
 const hasText = (element: Element | null | undefined) => Boolean(element?.textContent?.trim());
 
+const hasAttributeText = (element: Element, name: string) =>
+  Boolean(element.getAttribute(name)?.trim());
+
 export const hasAccessibleName = (meter: HTMLElement) =>
-  Boolean(meter.getAttribute('aria-label')?.trim()) ||
+  hasAttributeText(meter, 'aria-label') ||
   (meter.getAttribute('aria-labelledby') ?? '')
     .split(/\s+/)
-    .some((id) => id && hasText(meter.ownerDocument.getElementById(id)));
+    .some((id) => id && hasText(meter.ownerDocument.getElementById(id))) ||
+  hasAttributeText(meter, 'title');
+
+export const joinIdRefs = (...refs: Array<string | undefined>) =>
+  [...new Set(refs.join(' ').split(/\s+/).filter(Boolean))].join(' ') || undefined;
 
 export const warnUnnamed = () => {
   console.warn(
