@@ -918,6 +918,32 @@ describe('Avatar.Group with avatars wrapped in a component of the consumer', () 
     expect(huesIn(container)).toEqual(before);
     expect(new Set(before).size).toBe(2);
   });
+
+  it('frees the hue of an avatar that unmounts', async () => {
+    const Swap = () => {
+      const [round, setRound] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setRound((value) => value + 1)}>
+            Swap
+          </button>
+          <Avatar key={round} initials="DS" aria-label="Dana" />
+        </>
+      );
+    };
+    const { container } = render(
+      <Avatar.Group>
+        <Avatar initials="DS" aria-label="Dan" />
+        <Swap />
+      </Avatar.Group>,
+    );
+
+    for (let round = 0; round < AVATAR_COLORS.length; round += 1) {
+      await userEvent.click(screen.getByRole('button', { name: 'Swap' }));
+    }
+
+    expect(new Set(huesIn(container)).size).toBe(2);
+  });
 });
 
 describe('Avatar.Group stacking', () => {

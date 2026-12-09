@@ -50,6 +50,12 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
       hues && !color && !context?.color && initials && !src
         ? hues.pick(statusId, initials)
         : undefined;
+    useEffect(() => {
+      if (!hues || !groupColor) return undefined;
+      hues.claim(statusId, groupColor);
+      return () => hues.release(statusId);
+    }, [hues, statusId, groupColor]);
+
     const unnamedButton = Boolean(onClick) && !named && !agent && !initials && !(src && alt);
 
     useEffect(() => {

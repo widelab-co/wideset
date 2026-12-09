@@ -10,24 +10,31 @@ export const useAvatarGroupContext = () => useContext(AvatarGroupContext);
 export type AvatarGroupHues = {
   pin: (color: AvatarColor) => void;
   pick: (id: string, initials: string) => AvatarColor;
+  claim: (id: string, color: AvatarColor) => void;
+  release: (id: string) => void;
   order: (id: string) => number;
 };
 
 export const createAvatarGroupHues = (): AvatarGroupHues => {
-  const taken = new Set<AvatarColor>();
+  const pinned = new Set<AvatarColor>();
   const picked = new Map<string, AvatarColor>();
   const positions = new Map<string, number>();
   return {
     pin: (color) => {
-      taken.add(color);
+      pinned.add(color);
     },
     pick: (id, initials) => {
       const known = picked.get(id);
       if (known) return known;
-      const color = getAvatarColor(initials, taken);
-      taken.add(color);
+      const color = getAvatarColor(initials, [...pinned, ...picked.values()]);
       picked.set(id, color);
       return color;
+    },
+    claim: (id, color) => {
+      picked.set(id, color);
+    },
+    release: (id) => {
+      picked.delete(id);
     },
     order: (id) => {
       if (!positions.has(id)) positions.set(id, positions.size);

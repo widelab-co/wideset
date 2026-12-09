@@ -7,7 +7,7 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 0;"
     >
@@ -19,7 +19,7 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
       </span>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 1;"
     >
@@ -31,7 +31,7 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
       </span>
     </span>
     <span
-      class="cursor-default z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))] relative box-border inline-flex shrink-0 items-center justify-center text-ws-static-base transition-colors bg-ws-dynamic-secondary-alpha-strong-default typography-caption-strong-md h-ws-14 w-ws-14 [&_svg]:size-ws-9 rounded-full"
+      class="cursor-default z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))] relative box-border inline-flex shrink-0 items-center justify-center text-ws-static-base transition-colors bg-ws-dynamic-secondary-alpha-strong-default typography-caption-strong-md h-ws-14 w-ws-14 [&_svg]:size-ws-9 rounded-full"
       data-slot="avatar-more"
       style="--avatar-order: 2;"
     >
@@ -48,7 +48,7 @@ exports[`Avatar > Snapshots > should match snapshot for a large group with a sel
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 0;"
     >
@@ -74,7 +74,7 @@ exports[`Avatar > Snapshots > should match snapshot for a large group with a sel
       </div>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 1;"
     >
@@ -170,7 +170,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 0;"
     >
@@ -182,7 +182,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
       </span>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 1;"
     >
@@ -194,7 +194,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
       </span>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 2;"
     >
@@ -244,7 +244,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 0;"
     >
@@ -280,7 +280,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
       </div>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 1;"
     >
@@ -316,7 +316,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
       </div>
     </span>
     <span
-      class="relative inline-flex z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
       style="--avatar-order: 2;"
     >

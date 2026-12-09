@@ -73,12 +73,14 @@ export const groupVariants = cva('is-group group', {
 
 /**
  * Stacking for an avatar or `Avatar.More` in a row group: earlier ones above later ones, read
- * from the `--avatar-order` the item sets on itself, so a wrapper around it changes nothing.
+ * from the `--avatar-order` the item sets on itself, so a wrapper around it changes nothing. It
+ * counts down from a high band so it stays positive and never drops behind a wrapper's background;
+ * the group's `isolate` keeps it local.
  */
 export const groupItemVariants = cva('', {
   variants: {
     layout: {
-      row: 'z-[calc(var(--ws-z-index-base)-var(--avatar-order,0))]',
+      row: 'z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]',
       grid: '',
     },
   },
