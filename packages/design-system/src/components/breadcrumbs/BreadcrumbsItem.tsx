@@ -4,16 +4,10 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import type { BreadcrumbsItemProps } from './Breadcrumbs.types';
-import { breadcrumbsItemMotionVariants } from './Breadcrumbs.variants';
-
-const withLabelInset = (children: React.ReactNode) =>
-  React.Children.map(children, (child) =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <span className="px-ws-2">{child}</span>
-    ) : (
-      child
-    ),
-  );
+import {
+  breadcrumbsItemLabelInsetClassName,
+  breadcrumbsItemMotionVariants,
+} from './Breadcrumbs.variants';
 
 const BreadcrumbsItem = React.forwardRef<HTMLButtonElement, BreadcrumbsItemProps>(
   ({ children, className, asChild = false, defaultMotion, ...props }, ref) => {
@@ -23,6 +17,7 @@ const BreadcrumbsItem = React.forwardRef<HTMLButtonElement, BreadcrumbsItemProps
       props['aria-disabled'] === true
         ? 'text-ws-static-base wds-disabled'
         : 'focus-visible:wds-focus-visible hover:bg-ws-dynamic-secondary-alpha-hover focus-visible:bg-ws-dynamic-secondary-alpha-hover active:bg-ws-dynamic-secondary-alpha-pressed cursor-pointer',
+      !asChild && breadcrumbsItemLabelInsetClassName,
       breadcrumbsItemMotionVariants({ enabled: motion }),
       className,
     );
@@ -40,7 +35,7 @@ const BreadcrumbsItem = React.forwardRef<HTMLButtonElement, BreadcrumbsItemProps
       </Slot>
     ) : (
       <button ref={ref} type="button" {...compProps}>
-        {withLabelInset(children)}
+        {children}
       </button>
     );
   },

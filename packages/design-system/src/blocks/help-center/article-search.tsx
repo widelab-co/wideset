@@ -1,11 +1,10 @@
 import { RiSearchLine } from '@remixicon/react';
-import { Button, TextInput } from '@wideset/react';
+import { Button, TextInput, TextLink } from '@wideset/react';
 import { type KeyboardEvent, useId, useRef, useState } from 'react';
 
 import { type Article, articles } from './data';
 import { EmptyState } from './empty-state';
 import { SearchResultRow } from './search-result';
-import { TextLink } from './text-link';
 
 type ArticleSearchProps = {
   query: string;
@@ -99,7 +98,10 @@ export function ArticleSearch({ query, onQueryChange }: ArticleSearchProps) {
               ))}
             </ul>
             <p className="typography-body-md text-ws-static-base">
-              Not what you need? <TextLink href="#contact-support">Contact support</TextLink>
+              Not what you need?{' '}
+              <TextLink underline="hover" href="#contact-support">
+                Contact support
+              </TextLink>
             </p>
           </section>
         ) : (

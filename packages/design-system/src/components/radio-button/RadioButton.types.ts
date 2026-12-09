@@ -11,6 +11,7 @@ import type { RadioButtonLabel } from './RadioButtonLabel';
 export type RadioButtonContextType = {
   disabled?: boolean;
   id?: string;
+  registerDescription?: (id: string) => () => void;
 };
 
 type RadioButtonItemPrimitiveProps = React.ComponentPropsWithoutRef<
@@ -40,7 +41,7 @@ type RadioButtonPropsBase = Omit<
 type RadioButtonPropsWithLabel = RadioButtonPropsBase & {
   /** Shorthand label rendered next to the radio. Mutually exclusive with `children`. */
   label: string;
-  /** Supplementary text shown below the shorthand label. Requires `label`. */
+  /** Supplementary text below the shorthand label, automatically linked with `aria-describedby`. Requires `label`. */
   description?: string;
   children?: never;
 };

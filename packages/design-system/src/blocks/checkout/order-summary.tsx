@@ -1,4 +1,4 @@
-import { Button, Card, Chip, InlineAlert } from '@wideset/react';
+import { Button, Card, Chip, InlineAlert, TextLink } from '@wideset/react';
 import { useEffect, useId, useRef } from 'react';
 
 import {
@@ -16,7 +16,6 @@ import {
 import { formatDate, formatPeriod, formatUsd } from './format';
 import { PromoCode } from './promo-code';
 import { SummaryRow } from './summary-row';
-import { TextLink } from './text-link';
 
 /** Rows of one group, 12px apart. */
 const ROWS = 'gap-ws-7 flex flex-col';
@@ -162,7 +161,10 @@ export function OrderSummary({
             </Button>
             <p className="typography-caption-md text-ws-static-subtle text-center">
               Cancel any time. By paying you agree to {product.name}’s{' '}
-              <TextLink href={ROUTES.terms}>terms</TextLink>.
+              <TextLink underline="hover" href={ROUTES.terms}>
+                terms
+              </TextLink>
+              .
             </p>
           </div>
         )}
