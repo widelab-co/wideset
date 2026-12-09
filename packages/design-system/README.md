@@ -311,10 +311,19 @@ function, like `onClick`. Put that piece in a file that starts with `'use client
 `cn` works in Server Components from the main entry. `@wideset/react/utils` exports it alone,
 for code that needs the helper and nothing else.
 
+[wideset.co/docs/installation#nextjs](https://wideset.co/docs/installation#nextjs) keeps what
+changes between releases: the components that still need their parts in a Client Component, and
+what `cacheComponents` means for `Calendar` and `DateRangePicker`. It also has a complete
+`app/layout.tsx` (stylesheet, font, dark mode without a flash, providers) and the Pages Router
+setup.
+
 ### Theming
 
 Components read CSS variables, so theming is overriding them in a stylesheet loaded after
-Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper. To re-brand, replace both
+Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper; to remember a person's choice
+without a flash of the light theme, set it from an inline script in `<head>`
+([wideset.co/docs/theming#without-a-flash](https://wideset.co/docs/theming#without-a-flash)).
+To re-brand, replace both
 brand ramps, `--ws-colors-light-brand-*` and `--ws-colors-dark-brand-*` (steps 100–1100),
 or dark mode keeps the old colour; the tinted backgrounds come from `*-brand-opacity-*` tokens,
 which are fixed colours, so derive them with `color-mix()`. The full recipe, and the other ways

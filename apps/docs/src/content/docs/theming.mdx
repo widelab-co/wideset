@@ -120,30 +120,66 @@ document.documentElement.classList.toggle('dark');
 `toggleTheme`, `setDarkTheme` and `setLightTheme`.
 
 Wideset does not follow the system setting. Without the class the components are light, so your
-app chooses its theme. To follow the system, set the class before the first paint with an inline
-script in `<head>`:
-
-```html
-<script>
-  {
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => document.documentElement.classList.toggle('dark', system.matches);
-    apply();
-    system.addEventListener('change', apply);
-  }
-</script>
-```
-
-This always follows the system: when the setting changes, it replaces a theme chosen through
-`useTheme()`. To let people choose, store their choice and run this only when none is stored.
-
-In Next.js put it in the root layout with `dangerouslySetInnerHTML` and add
-`suppressHydrationWarning` to `<html>`, since the class is set before React hydrates.
+app chooses its theme.
 
 Surfaces that draw their own background (`Card`, `Modal`, `Sidepanel`, `StatusModal`, `Popup` and
 the pop-ups of `ComboBox`, `DatePicker`, `DateRangePicker` and `FilterButton`) also set their text
 color, so their content stays readable on a page whose own text color is
-different. Text you place straight on the page takes the page's color.
+different. Text you place straight on the page takes the page's color. To turn the page dark with
+them, give `body` `--background-color-ws-static-background` and `--text-color-ws-static-base`.
+
+### Without a flash
+
+The class has to be on `<html>` before the first paint, or a dark page shows light while it loads.
+Set it with an inline script at the top of `<head>`. This one uses the theme a person chose, stored
+in `localStorage`, and follows the system until they choose:
+
+```html
+<script>
+  (() => {
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const stored = localStorage.getItem('theme');
+      const dark = stored ? stored === 'dark' : system.matches;
+      document.documentElement.classList.toggle('dark', dark);
+    };
+    apply();
+    system.addEventListener('change', apply);
+  })();
+</script>
+```
+
+The toggle switches the class and stores the choice. `useTheme()` does not store anything itself:
+
+```tsx
+'use client';
+
+import { RiContrast2Line } from '@remixicon/react';
+import { IconButton, useTheme } from '@wideset/react';
+
+export function ThemeToggle() {
+  const { isDarkTheme, toggleTheme } = useTheme();
+
+  return (
+    <IconButton
+      icon={RiContrast2Line}
+      aria-label="Switch theme"
+      onClick={() => {
+        toggleTheme();
+        localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
+      }}
+    />
+  );
+}
+```
+
+`isDarkTheme` is `false` on the server and until the page hydrates. A toggle that shows a sun or
+a moon from it shows the wrong one for a moment on a dark page; switch those icons in CSS, under
+`.dark`, or keep one icon for both. To follow the system again, remove the stored value:
+`localStorage.removeItem('theme')`.
+
+In Next.js the script goes in the root layout, with `suppressHydrationWarning` on `<html>`:
+[Root layout](/docs/installation#root-layout) has the whole file.
 
 ## One component
 
