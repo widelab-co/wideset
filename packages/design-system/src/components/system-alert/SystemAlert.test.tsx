@@ -78,6 +78,16 @@ describe('SystemAlert.Message', () => {
     expect(ref.current).toBe(message);
   });
 
+  it('renders nothing for empty content', () => {
+    const { container } = render(
+      <SystemAlert>
+        <SystemAlert.Message>{[]}</SystemAlert.Message>
+      </SystemAlert>,
+    );
+
+    expect(container.querySelector('[data-slot=system-alert-message]')).toBeNull();
+  });
+
   it('renders as the message when wrapped in a custom component', () => {
     const UpdateMessage = () => <SystemAlert.Message>A new version is ready</SystemAlert.Message>;
 

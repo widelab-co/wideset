@@ -30,12 +30,13 @@
 ```tsx
 // before
 const { ref, showInlineAlert } = useInlineAlert();
-showInlineAlert({ status: 'error', message: 'Upload failed' });
+const showUploadError = () => showInlineAlert({ status: 'error', message: 'Upload failed' });
 <InlineAlert.Outlet ref={ref} />;
 
-// after
+// after: call showUploadError where the upload fails
 const [alerts, setAlerts] = useState<{ id: string; message: string }[]>([]);
-setAlerts((list) => [...list, { id: crypto.randomUUID(), message: 'Upload failed' }]);
+const showUploadError = () =>
+  setAlerts((list) => [...list, { id: crypto.randomUUID(), message: 'Upload failed' }]);
 const dismiss = (id: string) => setAlerts((list) => list.filter((item) => item.id !== id));
 return alerts.map((alert) => (
   <InlineAlert key={alert.id} status="error" onDismiss={() => dismiss(alert.id)}>

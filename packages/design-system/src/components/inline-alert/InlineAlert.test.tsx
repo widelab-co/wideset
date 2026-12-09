@@ -43,6 +43,28 @@ describe('InlineAlert', () => {
     expect(container.querySelector('[data-slot=inline-alert-message]')).toBeNull();
   });
 
+  it('renders nothing for a part with an empty list or a boolean', () => {
+    const { container } = render(
+      <InlineAlert>
+        <InlineAlert.Title>{[]}</InlineAlert.Title>
+        <InlineAlert.Message>{true}</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(container.querySelector('[data-slot=inline-alert-title]')).toBeNull();
+    expect(container.querySelector('[data-slot=inline-alert-message]')).toBeNull();
+  });
+
+  it('keeps 0 as content', () => {
+    render(
+      <InlineAlert>
+        <InlineAlert.Message>{0}</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'inline-alert-message');
+  });
+
   it('forwards HTML attributes', () => {
     render(
       <InlineAlert

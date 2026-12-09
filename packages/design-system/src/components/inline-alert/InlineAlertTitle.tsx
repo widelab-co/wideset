@@ -1,11 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
+import { hasContent } from 'src/logic/helpers';
 
 import type { InlineAlertTitleProps } from './InlineAlert.types';
 
 const InlineAlertTitle = forwardRef<HTMLSpanElement, InlineAlertTitleProps>(
   ({ className, children, ...props }, ref) => {
-    if (children == null || children === false || children === '') return null;
+    if (!hasContent(children)) return null;
 
     return (
       <span

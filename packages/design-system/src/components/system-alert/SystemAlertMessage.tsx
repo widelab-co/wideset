@@ -1,11 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
+import { hasContent } from 'src/logic/helpers';
 
 import type { SystemAlertMessageProps } from './SystemAlert.types';
 
 const SystemAlertMessage = forwardRef<HTMLSpanElement, SystemAlertMessageProps>(
   ({ className, children, ...props }, ref) => {
-    if (children == null || children === false || children === '') return null;
+    if (!hasContent(children)) return null;
 
     return (
       <span
