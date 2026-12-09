@@ -151,6 +151,13 @@ export type SidebarContextValue = {
   sidebarId: string;
 };
 
+export type SidebarHostContextValue = {
+  /** The surface the layout asks for; the Sidebar's own `surface` prop wins. */
+  surface?: SidebarProps['surface'];
+  /** Receives the first Sidebar's state as it changes, and `null` when that Sidebar unmounts. */
+  register: React.Dispatch<React.SetStateAction<SidebarContextValue | null>>;
+};
+
 export type SidebarGroupContextValue = {
   isOpen: boolean;
   toggle: () => void;

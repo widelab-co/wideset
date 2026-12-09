@@ -18,6 +18,13 @@ export const appShellVariants = cva('flex h-dvh', {
   defaultVariants: { direction: 'inset' },
 });
 
+export const appShellSidebarSurface = {
+  flat: 'page',
+  frame: 'tinted',
+  inset: 'frame',
+  canvas: 'frame',
+} as const;
+
 /**
  * The page. Flat and Frame: full-bleed, the only scroll container. Inset: a white card 12px from
  * the top, right and bottom and 8px from the sidebar, 16px radius, `shadow-ws-low`; the page
@@ -37,14 +44,6 @@ export const appShellMainVariants = cva('ws-scrollbar min-w-0 flex-1 overflow-y-
   defaultVariants: { direction: 'inset' },
 });
 
-/**
- * The bar at the top of the page, as the starting points draw it: 48px, edge to edge, 20px of
- * padding and 8px between its parts (Figma Screens › Kanban, Header Row: 48px, padding 8/20, a
- * bottom line). It sticks to the top of `AppShell.Main`, so it carries the page's fill: white, or
- * the grey itself in Canvas, where it also drops the line. The line is Static/Stroke/Base on the
- * raised Inset page and Static/Stroke/Subtle on the full-bleed white of Flat and Frame. Loose text
- * in it reads as the crumbs do (Caption/Medium, subtle).
- */
 export const appShellPageBarVariants = cva(
   'typography-caption-md text-ws-static-subtle h-ws-18 gap-ws-5 px-ws-11 z-ws-sticky sticky top-0 flex shrink-0 items-center',
   {
@@ -60,11 +59,6 @@ export const appShellPageBarVariants = cva(
   },
 );
 
-/** The page's small tools, pushed to the far end of the bar. */
 export const appShellPageBarActionsVariants = cva('gap-ws-5 ml-auto flex shrink-0 items-center');
 
-/**
- * Pulled left by its own padding so the glyph, not the 32px box, sits 20px from the bar's edge,
- * on the line the page's content starts from.
- */
 export const appShellSidebarTriggerVariants = cva('-ml-ws-5 shrink-0');

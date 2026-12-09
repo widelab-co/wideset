@@ -2,16 +2,10 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { AppShellContext } from '../app-shell/AppShell.context';
-import { useIsomorphicLayoutEffect } from '../app-shell/AppShell.hooks';
-import type { AppShellSidebarState } from '../app-shell/AppShell.types';
-import { SidebarContext } from './Sidebar.context';
-import type { SidebarProps } from './Sidebar.types';
-import {
-  sidebarMotionVariants,
-  sidebarSurfaceByDirection,
-  sidebarVariants,
-} from './Sidebar.variants';
+import { SidebarContext, SidebarHostContext } from './Sidebar.context';
+import { useIsomorphicLayoutEffect } from './Sidebar.hooks';
+import type { SidebarContextValue, SidebarProps } from './Sidebar.types';
+import { sidebarMotionVariants, sidebarVariants } from './Sidebar.variants';
 
 const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
   (
@@ -29,11 +23,8 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    // Inside an AppShell the sidebar takes the surface of the app's direction; its own
-    // `surface` prop wins.
-    const shell = React.useContext(AppShellContext);
-    const direction = shell?.direction;
-    const surface = surfaceProp ?? (direction ? sidebarSurfaceByDirection[direction] : 'page');
+    const host = React.useContext(SidebarHostContext);
+    const surface = surfaceProp ?? host?.surface ?? 'page';
     const [internalCollapsed, setInternalCollapsed] = React.useState(!!defaultCollapsed);
     const isControlled = collapsed !== undefined;
     const isCollapsed = isControlled ? !!collapsed : internalCollapsed;
@@ -50,23 +41,20 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
       onCollapsedChange?.(next);
     }, [isControlled, onCollapsedChange, isCollapsed]);
 
-    const contextValue = React.useMemo(
+    const contextValue = React.useMemo<SidebarContextValue>(
       () => ({ isCollapsed, toggle, motion, sidebarId }),
       [isCollapsed, toggle, motion, sidebarId],
     );
 
-    // Lets AppShell.SidebarTrigger toggle this sidebar.
-    const registerSidebar = shell?.registerSidebar;
+    const register = host?.register;
     useIsomorphicLayoutEffect(() => {
-      if (!registerSidebar) return;
+      if (!register) return;
 
-      const isOwn = (current: AppShellSidebarState | null) => current?.sidebarId === sidebarId;
-      registerSidebar((current) =>
-        current && !isOwn(current) ? current : { isCollapsed, toggle, sidebarId, motion },
-      );
+      const isOwn = (current: SidebarContextValue | null) => current?.sidebarId === sidebarId;
+      register((current) => (current && !isOwn(current) ? current : contextValue));
 
-      return () => registerSidebar((current) => (isOwn(current) ? null : current));
-    }, [registerSidebar, isCollapsed, toggle, sidebarId, motion]);
+      return () => register((current) => (isOwn(current) ? null : current));
+    }, [register, contextValue, sidebarId]);
 
     return (
       <SidebarContext.Provider value={contextValue}>

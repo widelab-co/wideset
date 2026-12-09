@@ -6,8 +6,8 @@ import { ButtonContext } from '../button/Button.context';
 import { ButtonIcon } from '../button/ButtonIcon';
 import { IconButton } from '../button/IconButton';
 import { iconButtonVariants } from '../button/IconButton.variants';
+import { useIsomorphicLayoutEffect } from '../sidebar/Sidebar.hooks';
 import { useAppShellContext } from './AppShell.context';
-import { useIsomorphicLayoutEffect } from './AppShell.hooks';
 import type { AppShellSidebarTriggerProps } from './AppShell.types';
 import { appShellSidebarTriggerVariants } from './AppShell.variants';
 
@@ -24,8 +24,6 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
     },
     ref,
   ) => {
-    // The Sidebar registers before paint in the browser and never on the server. Until then an
-    // inert copy holds the trigger's place, so the server HTML lays out like the hydrated page.
     const { sidebar } = useAppShellContext();
     const [isMounted, setIsMounted] = React.useState(false);
     useIsomorphicLayoutEffect(() => setIsMounted(true), []);

@@ -1,6 +1,10 @@
 import * as React from 'react';
 
-import type { SidebarContextValue, SidebarGroupContextValue } from './Sidebar.types';
+import type {
+  SidebarContextValue,
+  SidebarGroupContextValue,
+  SidebarHostContextValue,
+} from './Sidebar.types';
 
 export const SidebarContext = React.createContext<SidebarContextValue | undefined>(undefined);
 
@@ -13,6 +17,10 @@ export const useSidebarContext = () => {
 
   return context;
 };
+
+export const SidebarHostContext = React.createContext<SidebarHostContextValue | undefined>(
+  undefined,
+);
 
 export const SidebarGroupContext = React.createContext<SidebarGroupContextValue | undefined>(
   undefined,

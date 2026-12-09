@@ -2,6 +2,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { SidebarContextValue } from '../sidebar/Sidebar.types';
 import type { appShellVariants } from './AppShell.variants';
 import type { AppShellMain } from './AppShellMain';
 import type { AppShellPageBar } from './AppShellPageBar';
@@ -74,22 +75,10 @@ export type AppShellSidebarTriggerProps = Omit<
   collapseLabel?: string;
 } & MotionProps;
 
-/** What the shell's `Sidebar` reports about itself, for `AppShell.SidebarTrigger`. */
-export type AppShellSidebarState = {
-  isCollapsed: boolean;
-  toggle: () => void;
-  /** The sidebar root's `id`, for the trigger's `aria-controls`. */
-  sidebarId: string;
-  /** The sidebar's `defaultMotion`, the trigger's fallback. */
-  motion?: boolean;
-};
-
 export type AppShellContextValue = {
   direction: AppShellDirection;
-  /** The `Sidebar` inside this shell, once it has mounted. */
-  sidebar: AppShellSidebarState | null;
-  /** Called by `Sidebar` with its state, and with `null` when it unmounts. */
-  registerSidebar: React.Dispatch<React.SetStateAction<AppShellSidebarState | null>>;
+  /** The `Sidebar` inside this shell, once it has registered. */
+  sidebar: SidebarContextValue | null;
 };
 
 export type AppShellWithSubComponents = React.ForwardRefExoticComponent<
