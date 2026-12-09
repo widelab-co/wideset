@@ -5,7 +5,7 @@ import { createRef, Profiler, type ReactNode, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { compileCss } from '../../__tests__/compile-css';
+import { compileCss, hasRule } from '../../__tests__/compile-css';
 import { TreeView } from './TreeView';
 import type { TreeViewProps } from './TreeView.types';
 
@@ -527,6 +527,36 @@ describe('TreeView', () => {
       expect(item('LICENSE')).toHaveFocus();
     });
 
+    it('passes over an item hidden in the same render that removes the focused one', async () => {
+      const Rest = ({ removed }: { removed: boolean }) => (
+        <TreeView aria-label="Files">
+          {!removed && (
+            <TreeView.Item value="CHANGELOG.md">
+              <TreeView.Row>
+                <TreeView.Label>CHANGELOG.md</TreeView.Label>
+              </TreeView.Row>
+            </TreeView.Item>
+          )}
+          <TreeView.Item value="README.md" hidden={removed}>
+            <TreeView.Row>
+              <TreeView.Label>README.md</TreeView.Label>
+            </TreeView.Row>
+          </TreeView.Item>
+          <TreeView.Item value="LICENSE">
+            <TreeView.Row>
+              <TreeView.Label>LICENSE</TreeView.Label>
+            </TreeView.Row>
+          </TreeView.Item>
+        </TreeView>
+      );
+      const { rerender } = render(<Rest removed={false} />);
+      await userEvent.tab();
+      expect(item('CHANGELOG.md')).toHaveFocus();
+      rerender(<Rest removed />);
+      await act(async () => {});
+      expect(item('LICENSE')).toHaveFocus();
+    });
+
     it('moves the focus to the list when the last item goes', async () => {
       const Single = ({ shown }: { shown: boolean }) => (
         <TreeView aria-label="Files">
@@ -723,6 +753,27 @@ describe('TreeView', () => {
       expect(item('README.md')).toHaveFocus();
     });
 
+    it('types ahead to an item named by several ids in its aria-labelledby', async () => {
+      render(
+        <TreeView aria-label="Files">
+          <TreeView.Item value="LICENSE">
+            <TreeView.Row>
+              <TreeView.Label>LICENSE</TreeView.Label>
+            </TreeView.Row>
+          </TreeView.Item>
+          <TreeView.Item value="README.md" aria-labelledby="readme-name readme-kind">
+            <TreeView.Row>
+              <TreeView.Label id="readme-name">README.md</TreeView.Label>
+              <span id="readme-kind">Markdown</span>
+            </TreeView.Row>
+          </TreeView.Item>
+        </TreeView>,
+      );
+      await userEvent.tab();
+      await userEvent.keyboard('r');
+      expect(item('README.md Markdown')).toHaveFocus();
+    });
+
     it('moves the tab stop to the first item when its own item is folded away', async () => {
       const { rerender } = render(<Files expanded={['src']} defaultValue="src/app.tsx" />);
       rerender(<Files expanded={[]} defaultValue="src/app.tsx" />);
@@ -800,8 +851,7 @@ describe('TreeView', () => {
         Array.from(container.querySelectorAll('[class]'), (el) => [...el.classList]).flat(),
       );
       const css = compileCss('index.css');
-      const selector = (cls: string) => `.${cls.replace(/[^\w-]/g, (char) => `\\${char}`)}`;
-      expect([...classes].filter((cls) => !css.includes(selector(cls)))).toEqual([]);
+      expect([...classes].filter((cls) => !hasRule(css, cls))).toEqual([]);
     }, 60_000);
   });
 });

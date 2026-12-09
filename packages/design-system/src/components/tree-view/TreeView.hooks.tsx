@@ -12,7 +12,7 @@ import {
 } from 'react';
 
 import { TreeViewLevelContext, useTreeViewContext } from './TreeView.context';
-import { parentItem, visibleItems } from './TreeView.logic';
+import { isShown, parentItem, visibleItems } from './TreeView.logic';
 import type { TreeViewItemContextType } from './TreeView.types';
 
 type TreeViewNodeOptions = {
@@ -132,7 +132,7 @@ export const useTreeViewFocus = ({ tree, currentValue, onFocus, onBlur }: TreeVi
       queueMicrotask(() => {
         const active = root.ownerDocument.activeElement;
         if (active && active !== root.ownerDocument.body) return;
-        (candidates.find((item) => item.isConnected) ?? root).focus();
+        (candidates.find((item) => item.isConnected && isShown(item)) ?? root).focus();
       });
     },
     [tree],

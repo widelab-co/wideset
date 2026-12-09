@@ -1,6 +1,6 @@
 const ITEM = '[role="treeitem"]';
 
-const isShown = (item: HTMLElement) =>
+export const isShown = (item: HTMLElement) =>
   typeof item.checkVisibility === 'function'
     ? item.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })
     : !item.closest('[hidden]');
@@ -11,10 +11,13 @@ export const visibleItems = (tree: HTMLElement) =>
 export const parentItem = (item: HTMLElement) =>
   item.parentElement?.closest<HTMLElement>(ITEM) ?? null;
 
-export const labelOf = (item: HTMLElement) => {
-  const id = item.getAttribute('aria-labelledby');
-  return (id && item.ownerDocument.getElementById(id)?.textContent?.trim()) || '';
-};
+export const labelOf = (item: HTMLElement) =>
+  (item.getAttribute('aria-labelledby') ?? '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((id) => item.ownerDocument.getElementById(id)?.textContent?.trim() ?? '')
+    .filter(Boolean)
+    .join(' ');
 
 export const typeAheadTarget = (items: HTMLElement[], from: number, char: string) => {
   const needle = char.toLocaleLowerCase();
