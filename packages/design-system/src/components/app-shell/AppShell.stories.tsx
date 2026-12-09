@@ -2,18 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { exampleStory } from '../../stories/example';
 import { AppShell } from './AppShell';
-import { AppShellSidebarTrigger } from './AppShellSidebarTrigger';
+import { AppShellTrigger } from './AppShellTrigger';
 import DefaultExample from './examples/app-shell/default';
 import DirectionsExample from './examples/app-shell/directions';
 import directionsSource from './examples/app-shell/directions?raw';
-import PageBarExample from './examples/app-shell/page-bar';
-import pageBarSource from './examples/app-shell/page-bar?raw';
+import HeaderExample from './examples/app-shell/header';
+import headerSource from './examples/app-shell/header?raw';
 
 const meta = {
   title: 'Components/AppShell',
   tags: ['autodocs'],
   component: AppShell,
-  subcomponents: { 'AppShell.SidebarTrigger': AppShellSidebarTrigger },
+  subcomponents: { 'AppShell.Trigger': AppShellTrigger },
   parameters: {
     layout: 'padded',
     docs: {
@@ -27,13 +27,13 @@ Do not use it for screens without app navigation (sign in, a marketing page) or 
 <AppShell direction="inset">        — full-height row; the window background of the direction
   <Sidebar>…</Sidebar>               — navigation; its surface follows the direction
   <AppShell.Main>                    — <main>, the page; the only scroll container
-    <AppShell.PageBar>                — optional: the 48px bar that stays at the top of the page
-      <AppShell.SidebarTrigger />    — collapses and expands the Sidebar
+    <AppShell.Header>                — optional: the 48px bar that stays at the top of the page
+      <AppShell.Trigger />           — collapses and expands the Sidebar
       <Breadcrumbs>…</Breadcrumbs>   — where you are
-      <AppShell.PageBarActions>       — the page's small tools, at the far end
+      <AppShell.Actions>             — the page's small tools, at the far end
         …
-      </AppShell.PageBarActions>
-    </AppShell.PageBar>
+      </AppShell.Actions>
+    </AppShell.Header>
     …                                — page header and content
   </AppShell.Main>
 </AppShell>
@@ -80,7 +80,7 @@ export const Default: Story = {
   render: (args) => <DefaultExample {...args} />,
 };
 
-export const PageBar: Story = exampleStory(PageBarExample, pageBarSource);
+export const Header: Story = exampleStory(HeaderExample, headerSource);
 
 export const Directions: Story = exampleStory(DirectionsExample, directionsSource);
 

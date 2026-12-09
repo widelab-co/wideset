@@ -32,15 +32,15 @@ export default function AppShellDefault(props: AppShellProps) {
         </Sidebar.Section>
       </Sidebar>
       <AppShell.Main>
-        <AppShell.PageBar>
-          <AppShell.SidebarTrigger />
+        <AppShell.Header>
+          <AppShell.Trigger />
           <Breadcrumbs separator="arrow">
             <Breadcrumbs.Item asChild>
               <a href="#workspace">Workspace</a>
             </Breadcrumbs.Item>
             <Breadcrumbs.Item>Projects</Breadcrumbs.Item>
           </Breadcrumbs>
-          <AppShell.PageBarActions>
+          <AppShell.Actions>
             <Button size="sm" variant="secondary" preset="border">
               Share
             </Button>
@@ -51,8 +51,8 @@ export default function AppShellDefault(props: AppShellProps) {
               preset="ghost"
               aria-label="More actions"
             />
-          </AppShell.PageBarActions>
-        </AppShell.PageBar>
+          </AppShell.Actions>
+        </AppShell.Header>
         <div className="gap-ws-12 px-ws-14 pt-ws-14 pb-ws-16 flex w-full flex-col">
           <header className="gap-ws-2 flex flex-col">
             <h1 className="typography-title-md text-ws-static-strong">Projects</h1>

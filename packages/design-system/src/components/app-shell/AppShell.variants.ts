@@ -44,7 +44,7 @@ export const appShellMainVariants = cva('ws-scrollbar min-w-0 flex-1 overflow-y-
   defaultVariants: { direction: 'inset' },
 });
 
-export const appShellPageBarVariants = cva(
+export const appShellHeaderVariants = cva(
   'typography-caption-md text-ws-static-subtle h-ws-18 gap-ws-5 px-ws-11 z-ws-sticky sticky top-0 flex shrink-0 items-center',
   {
     variants: {
@@ -59,6 +59,6 @@ export const appShellPageBarVariants = cva(
   },
 );
 
-export const appShellPageBarActionsVariants = cva('gap-ws-5 ml-auto flex shrink-0 items-center');
+export const appShellActionsVariants = cva('gap-ws-5 ml-auto flex shrink-0 items-center');
 
-export const appShellSidebarTriggerVariants = cva('-ml-ws-5 shrink-0');
+export const appShellTriggerVariants = cva('-ml-ws-5 shrink-0');

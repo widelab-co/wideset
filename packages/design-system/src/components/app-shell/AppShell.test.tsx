@@ -12,9 +12,9 @@ import type { AppShellDirection } from './AppShell.types';
 const directions: AppShellDirection[] = ['inset', 'flat', 'frame', 'canvas'];
 
 type SidebarProps = React.ComponentProps<typeof Sidebar>;
-type TriggerProps = React.ComponentProps<typeof AppShell.SidebarTrigger>;
+type TriggerProps = React.ComponentProps<typeof AppShell.Trigger>;
 
-const renderWithPageBar = ({
+const renderWithHeader = ({
   direction,
   sidebar,
   trigger,
@@ -27,13 +27,13 @@ const renderWithPageBar = ({
         </Sidebar.Header>
       </Sidebar>
       <AppShell.Main>
-        <AppShell.PageBar>
-          <AppShell.SidebarTrigger {...trigger} />
+        <AppShell.Header>
+          <AppShell.Trigger {...trigger} />
           <span>Projects</span>
-          <AppShell.PageBarActions>
+          <AppShell.Actions>
             <button type="button">Share</button>
-          </AppShell.PageBarActions>
-        </AppShell.PageBar>
+          </AppShell.Actions>
+        </AppShell.Header>
         <h1>Projects</h1>
       </AppShell.Main>
     </AppShell>,
@@ -171,31 +171,31 @@ describe('AppShell', () => {
     });
   });
 
-  describe('Page bar', () => {
+  describe('Header', () => {
     describe('Rendering', () => {
-      it('should match snapshot with a page bar', () => {
-        const { container } = renderWithPageBar();
+      it('should match snapshot with a header', () => {
+        const { container } = renderWithHeader();
         expect(container).toMatchSnapshot();
       });
 
       it('renders the bar as a header inside the main landmark', () => {
-        renderWithPageBar();
+        renderWithHeader();
         const bar = screen.getByRole('main').querySelector('header');
-        expect(bar).toHaveAttribute('data-slot', 'app-shell-page-bar');
+        expect(bar).toHaveAttribute('data-slot', 'app-shell-header');
         expect(bar).toContainElement(barTrigger());
       });
 
       it('marks the actions and the trigger with data-slot', () => {
-        renderWithPageBar();
-        expect(barTrigger()).toHaveAttribute('data-slot', 'app-shell-sidebar-trigger');
+        renderWithHeader();
+        expect(barTrigger()).toHaveAttribute('data-slot', 'app-shell-trigger');
         expect(screen.getByRole('button', { name: 'Share' }).parentElement).toHaveAttribute(
           'data-slot',
-          'app-shell-page-bar-actions',
+          'app-shell-actions',
         );
       });
 
       it('keeps the bar at the top of the scrolling page, at the text size of the crumbs', () => {
-        renderWithPageBar();
+        renderWithHeader();
         expect(screen.getByRole('main').querySelector('header')).toHaveClass(
           'sticky',
           'top-0',
@@ -209,7 +209,7 @@ describe('AppShell', () => {
         ['flat', 'border-ws-static-subtle'],
         ['frame', 'border-ws-static-subtle'],
       ] as const)('draws the %s line under the bar on the white page', (direction, line) => {
-        renderWithPageBar({ direction });
+        renderWithHeader({ direction });
         expect(screen.getByRole('main').querySelector('header')).toHaveClass(
           'bg-ws-static-foreground',
           'border-b',
@@ -218,7 +218,7 @@ describe('AppShell', () => {
       });
 
       it('leaves the bar on the grey with no line in canvas', () => {
-        renderWithPageBar({ direction: 'canvas' });
+        renderWithHeader({ direction: 'canvas' });
         const bar = screen.getByRole('main').querySelector('header');
         expect(bar).toHaveClass('bg-ws-static-background');
         expect(bar).not.toHaveClass('border-b');
@@ -228,7 +228,7 @@ describe('AppShell', () => {
     describe('Sidebar trigger', () => {
       it('collapses and expands the sidebar', async () => {
         const user = userEvent.setup();
-        renderWithPageBar();
+        renderWithHeader();
         const sidebar = screen.getByTestId('sidebar');
         expect(sidebar).toHaveAttribute('data-state', 'expanded');
 
@@ -241,7 +241,7 @@ describe('AppShell', () => {
 
       it('names itself by what it will do and points at the sidebar', async () => {
         const user = userEvent.setup();
-        renderWithPageBar();
+        renderWithHeader();
         const trigger = barTrigger('Collapse sidebar');
         expect(trigger).toHaveAttribute('aria-expanded', 'true');
         expect(trigger).toHaveAttribute('aria-controls', 'sidebar');
@@ -253,20 +253,20 @@ describe('AppShell', () => {
 
       it('works from the keyboard', async () => {
         const user = userEvent.setup();
-        renderWithPageBar();
+        renderWithHeader();
         barTrigger().focus();
         await user.keyboard('{Enter}');
         expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'collapsed');
       });
 
       it('starts from the defaultCollapsed of the sidebar', () => {
-        renderWithPageBar({ sidebar: { defaultCollapsed: true } });
+        renderWithHeader({ sidebar: { defaultCollapsed: true } });
         expect(barTrigger('Expand sidebar')).toHaveAttribute('aria-expanded', 'false');
       });
 
       it('follows the trigger inside the sidebar', async () => {
         const user = userEvent.setup();
-        renderWithPageBar();
+        renderWithHeader();
         await user.click(screen.getByRole('button', { name: 'Fold navigation' }));
         expect(barTrigger('Expand sidebar')).toHaveAttribute('aria-expanded', 'false');
       });
@@ -274,7 +274,7 @@ describe('AppShell', () => {
       it('asks a controlled sidebar to change and leaves the state to it', async () => {
         const user = userEvent.setup();
         const onCollapsedChange = vi.fn();
-        renderWithPageBar({ sidebar: { collapsed: false, onCollapsedChange } });
+        renderWithHeader({ sidebar: { collapsed: false, onCollapsedChange } });
 
         await user.click(barTrigger());
         expect(onCollapsedChange).toHaveBeenCalledExactlyOnceWith(true);
@@ -294,9 +294,9 @@ describe('AppShell', () => {
                 onCollapsedChange={setCollapsed}
               />
               <AppShell.Main>
-                <AppShell.PageBar>
-                  <AppShell.SidebarTrigger />
-                </AppShell.PageBar>
+                <AppShell.Header>
+                  <AppShell.Trigger />
+                </AppShell.Header>
               </AppShell.Main>
             </AppShell>
           );
@@ -311,24 +311,24 @@ describe('AppShell', () => {
       it('fires onCollapsedChange in uncontrolled mode too', async () => {
         const user = userEvent.setup();
         const onCollapsedChange = vi.fn();
-        renderWithPageBar({ sidebar: { onCollapsedChange } });
+        renderWithHeader({ sidebar: { onCollapsedChange } });
         await user.click(barTrigger());
         expect(onCollapsedChange).toHaveBeenCalledExactlyOnceWith(true);
       });
 
       it('takes its own labels', () => {
-        renderWithPageBar({ trigger: { collapseLabel: 'Hide navigation' } });
+        renderWithHeader({ trigger: { collapseLabel: 'Hide navigation' } });
         expect(barTrigger('Hide navigation')).toBeInTheDocument();
       });
 
       it('prefers an explicit aria-label', () => {
-        renderWithPageBar({ trigger: { 'aria-label': 'Navigation' } });
+        renderWithHeader({ trigger: { 'aria-label': 'Navigation' } });
         expect(barTrigger('Navigation')).toHaveAttribute('aria-expanded', 'true');
       });
 
       it('does not toggle when onClick prevents the default', async () => {
         const user = userEvent.setup();
-        renderWithPageBar({ trigger: { onClick: (event) => event.preventDefault() } });
+        renderWithHeader({ trigger: { onClick: (event) => event.preventDefault() } });
         await user.click(barTrigger());
         expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded');
       });
@@ -338,15 +338,13 @@ describe('AppShell', () => {
           <AppShell>
             <Sidebar id="sidebar" defaultCollapsed />
             <AppShell.Main>
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>,
         );
         const container = document.createElement('div');
         container.innerHTML = html;
-        const placeholder = container.querySelector(
-          '[data-slot="app-shell-sidebar-trigger-placeholder"]',
-        );
+        const placeholder = container.querySelector('[data-slot="app-shell-trigger-placeholder"]');
         expect(placeholder).toHaveAttribute('aria-hidden', 'true');
         expect(placeholder?.tagName).toBe('SPAN');
         expect(container.querySelector('button')).toBeNull();
@@ -359,20 +357,20 @@ describe('AppShell', () => {
           <AppShell>
             <Sidebar id="sidebar" />
             <AppShell.Main>
-              <AppShell.SidebarTrigger style={{ marginRight: 24 }} />
+              <AppShell.Trigger style={{ marginRight: 24 }} />
             </AppShell.Main>
           </AppShell>,
         );
-        expect(
-          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
-        ).toHaveStyle({ marginRight: '24px' });
+        expect(container.querySelector('[data-slot="app-shell-trigger-placeholder"]')).toHaveStyle({
+          marginRight: '24px',
+        });
       });
 
       it('drops the inert copy after hydration in a shell with no Sidebar', async () => {
         const app = (
           <AppShell>
             <AppShell.Main>
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>
         );
@@ -385,9 +383,7 @@ describe('AppShell', () => {
           hydrateRoot(container, app, { onRecoverableError });
         });
 
-        expect(
-          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
-        ).toBeNull();
+        expect(container.querySelector('[data-slot="app-shell-trigger-placeholder"]')).toBeNull();
         expect(onRecoverableError).not.toHaveBeenCalled();
         container.remove();
       });
@@ -397,7 +393,7 @@ describe('AppShell', () => {
           <AppShell>
             <Sidebar id="sidebar" defaultCollapsed />
             <AppShell.Main>
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>
         );
@@ -413,9 +409,7 @@ describe('AppShell', () => {
         const trigger = screen.getByRole('button', { name: 'Expand sidebar' });
         expect(trigger).toHaveAttribute('aria-expanded', 'false');
         expect(trigger).toHaveAttribute('aria-controls', 'sidebar');
-        expect(
-          container.querySelector('[data-slot="app-shell-sidebar-trigger-placeholder"]'),
-        ).toBeNull();
+        expect(container.querySelector('[data-slot="app-shell-trigger-placeholder"]')).toBeNull();
         expect(onRecoverableError).not.toHaveBeenCalled();
         container.remove();
       });
@@ -424,7 +418,7 @@ describe('AppShell', () => {
         render(
           <AppShell>
             <AppShell.Main>
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>,
         );
@@ -436,7 +430,7 @@ describe('AppShell', () => {
           <AppShell>
             {withSidebar && <Sidebar id="sidebar" defaultCollapsed />}
             <AppShell.Main>
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>
         );
@@ -453,7 +447,7 @@ describe('AppShell', () => {
             <Sidebar id="sidebar" />
             <AppShell.Main>
               {withSubNav && <Sidebar id="sub-nav" />}
-              <AppShell.SidebarTrigger />
+              <AppShell.Trigger />
             </AppShell.Main>
           </AppShell>
         );
@@ -465,12 +459,12 @@ describe('AppShell', () => {
       });
 
       it('presses without motion when the sidebar turns motion off', () => {
-        renderWithPageBar({ sidebar: { defaultMotion: false } });
+        renderWithHeader({ sidebar: { defaultMotion: false } });
         expect(barTrigger().className).not.toMatch(/scale-/);
       });
 
       it('lets its own defaultMotion win over the sidebar', () => {
-        renderWithPageBar({ sidebar: { defaultMotion: false }, trigger: { defaultMotion: true } });
+        renderWithHeader({ sidebar: { defaultMotion: false }, trigger: { defaultMotion: true } });
         expect(barTrigger(/Collapse sidebar/).className).toMatch(/scale-/);
       });
     });
@@ -480,9 +474,9 @@ describe('AppShell', () => {
         render(
           <AppShell>
             <AppShell.Main>
-              <AppShell.PageBar className="px-ws-12" aria-label="Page" data-test="bar">
-                <AppShell.PageBarActions className="gap-ws-3" data-test="actions" />
-              </AppShell.PageBar>
+              <AppShell.Header className="px-ws-12" aria-label="Page" data-test="bar">
+                <AppShell.Actions className="gap-ws-3" data-test="actions" />
+              </AppShell.Header>
             </AppShell.Main>
           </AppShell>,
         );
@@ -496,7 +490,7 @@ describe('AppShell', () => {
       });
 
       it('spreads rest props and merges className on the trigger', () => {
-        renderWithPageBar({
+        renderWithHeader({
           trigger: { className: 'ml-ws-0', disabled: true, 'data-test': 'toggle' } as TriggerProps,
         });
         const trigger = barTrigger();
@@ -507,8 +501,8 @@ describe('AppShell', () => {
       });
 
       it.each([
-        ['AppShell.PageBar', <AppShell.PageBar key="bar" />],
-        ['AppShell.SidebarTrigger', <AppShell.SidebarTrigger key="trigger" />],
+        ['AppShell.Header', <AppShell.Header key="bar" />],
+        ['AppShell.Trigger', <AppShell.Trigger key="trigger" />],
       ])('throws when %s is used outside AppShell', (_, part) => {
         expect(() => render(part)).toThrow('useAppShellContext must be used within a <AppShell>');
       });

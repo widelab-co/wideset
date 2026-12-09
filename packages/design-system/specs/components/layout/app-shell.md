@@ -3,7 +3,7 @@ name: AppShell
 import: import { AppShell } from '@wideset/react'
 group: layout
 status: beta
-parts: [AppShell, AppShellMain, AppShellPageBar, AppShellPageBarActions, AppShellSidebarTrigger]
+parts: [AppShell, AppShellMain, AppShellHeader, AppShellActions, AppShellTrigger]
 related: [Sidebar, Breadcrumbs, Card, ToastProvider]
 docs: https://wideset.co/components/app-shell
 storybook: components-appshell--default
@@ -35,16 +35,16 @@ storybook: components-appshell--default
     <Sidebar.Section scrollable>…</Sidebar.Section>
   </Sidebar>
   <AppShell.Main>
-    <AppShell.PageBar>
-      <AppShell.SidebarTrigger />
+    <AppShell.Header>
+      <AppShell.Trigger />
       <Breadcrumbs separator="arrow">
         <Breadcrumbs.Item asChild>
           <a href="/workspace">Workspace</a>
         </Breadcrumbs.Item>
         <Breadcrumbs.Item>Projects</Breadcrumbs.Item>
       </Breadcrumbs>
-      <AppShell.PageBarActions>…</AppShell.PageBarActions>
-    </AppShell.PageBar>
+      <AppShell.Actions>…</AppShell.Actions>
+    </AppShell.Header>
     <div className="gap-ws-12 px-ws-14 pt-ws-14 pb-ws-16 flex w-full flex-col">
       <header className="gap-ws-2 flex flex-col">
         <h1 className="typography-title-md text-ws-static-strong">Projects</h1>
@@ -59,17 +59,17 @@ storybook: components-appshell--default
 scroll container. Put your padding on a wrapper inside it. The full composition, with
 `ToastProvider` and the nav, is in `patterns/app-shell.md`.
 
-## The page bar
+## The header bar
 
-`AppShell.PageBar` is the slim bar across the top of the page, as the starting points draw it:
+`AppShell.Header` is the slim bar across the top of the page, as the starting points draw it:
 48px, edge to edge, a line under it, and it stays put while the page scrolls under it. It is the
 first child of `AppShell.Main` and holds, in order:
 
-| Part                      | What it is                                                                             |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `AppShell.SidebarTrigger` | The button that collapses and expands the `Sidebar`; its glyph sits 20px from the edge |
-| `Breadcrumbs`             | Where you are (`separator="arrow"`); one crumb on a top-level page                     |
-| `AppShell.PageBarActions` | The page's small tools at the far end: `sm` buttons and icon buttons, an avatar group  |
+| Part               | What it is                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `AppShell.Trigger` | The button that collapses and expands the `Sidebar`; its glyph sits 20px from the edge |
+| `Breadcrumbs`      | Where you are (`separator="arrow"`); one crumb on a top-level page                     |
+| `AppShell.Actions` | The page's small tools at the far end: `sm` buttons and icon buttons, an avatar group  |
 
 - The trigger works the `Sidebar` in the same shell from outside it. The `Sidebar` still owns the
   state: `defaultCollapsed`, or `collapsed` + `onCollapsedChange`, go on `Sidebar` as before. With
@@ -110,9 +110,9 @@ below are `bg-ws-static-foreground rounded-ws-container-md`, with no border and 
 ## Accessibility
 
 - `AppShell.Main` is the page's `main` landmark: one per page, with one `h1` inside.
-- `AppShell.PageBar` is a `header` inside `main`, so it is not a second banner. `Breadcrumbs` in it
+- `AppShell.Header` is a `header` inside `main`, so it is not a second banner. `Breadcrumbs` in it
   is a `nav` landmark of its own.
-- `AppShell.SidebarTrigger` is a button named by what it will do ("Collapse sidebar" /
+- `AppShell.Trigger` is a button named by what it will do ("Collapse sidebar" /
   "Expand sidebar"; change the words with `collapseLabel` / `expandLabel`), with `aria-expanded`
   and `aria-controls` pointing at the `Sidebar`.
 - Wrap the sidebar's items in `<nav aria-label="…">`; neither `AppShell` nor `Sidebar` is a
@@ -144,13 +144,13 @@ below are `bg-ws-static-foreground rounded-ws-container-md`, with no border and 
 
 - `AppShell` fills the window (`h-dvh`). Inside a bounded preview, pass a height through
   `className` (`h-[24rem]`).
-- `AppShell.Main`, `AppShell.PageBar` and `AppShell.SidebarTrigger` throw outside an `AppShell`.
-- `AppShell.SidebarTrigger` needs a `Sidebar` in the same `AppShell`; without one it renders nothing.
+- `AppShell.Main`, `AppShell.Header` and `AppShell.Trigger` throw outside an `AppShell`.
+- `AppShell.Trigger` needs a `Sidebar` in the same `AppShell`; without one it renders nothing.
   Until hydration, an inert copy (visible, `aria-hidden`, not clickable) holds its place, so the
-  page bar does not shift when the real button replaces it. With no `Sidebar`, hydration removes
+  header bar does not shift when the real button replaces it. With no `Sidebar`, hydration removes
   the copy and the bar shifts by its width.
 - One `Sidebar` per `AppShell`: the trigger follows the first one; a second one is ignored.
-- `AppShell.PageBar` sticks to the top of `AppShell.Main`. When the content under it scrolls by
+- `AppShell.Header` sticks to the top of `AppShell.Main`. When the content under it scrolls by
   itself (`min-h-0 flex-1` with its own overflow), the bar simply stays above it.
 - On narrow screens the trigger still collapses the `Sidebar` to its rail; `Sidebar` has no drawer
   mode (see `foundations/responsive.md`).

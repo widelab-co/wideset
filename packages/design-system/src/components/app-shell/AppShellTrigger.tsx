@@ -8,10 +8,10 @@ import { IconButton } from '../button/IconButton';
 import { iconButtonVariants } from '../button/IconButton.variants';
 import { useIsomorphicLayoutEffect } from '../sidebar/Sidebar.hooks';
 import { useAppShellContext } from './AppShell.context';
-import type { AppShellSidebarTriggerProps } from './AppShell.types';
-import { appShellSidebarTriggerVariants } from './AppShell.variants';
+import type { AppShellTriggerProps } from './AppShell.types';
+import { appShellTriggerVariants } from './AppShell.variants';
 
-const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSidebarTriggerProps>(
+const AppShellTrigger = React.forwardRef<HTMLButtonElement, AppShellTriggerProps>(
   (
     {
       className,
@@ -35,11 +35,11 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
         <ButtonContext.Provider value={{ size: 'sm', preset: 'ghost' }}>
           <span
             aria-hidden
-            data-slot="app-shell-sidebar-trigger-placeholder"
+            data-slot="app-shell-trigger-placeholder"
             style={props.style}
             className={cn(
               iconButtonVariants({ variant: 'secondary', preset: 'ghost', size: 'sm' }),
-              appShellSidebarTriggerVariants(),
+              appShellTriggerVariants(),
               'pointer-events-none',
               className,
             )}
@@ -60,7 +60,7 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
 
     return (
       <IconButton
-        data-slot="app-shell-sidebar-trigger"
+        data-slot="app-shell-trigger"
         {...props}
         ref={ref}
         icon={RiSideBarLine}
@@ -73,12 +73,12 @@ const AppShellSidebarTrigger = React.forwardRef<HTMLButtonElement, AppShellSideb
         aria-label={ariaLabelProp || (isCollapsed ? expandLabel : collapseLabel)}
         aria-expanded={!isCollapsed}
         aria-controls={sidebar.sidebarId}
-        className={cn(appShellSidebarTriggerVariants(), className)}
+        className={cn(appShellTriggerVariants(), className)}
       />
     );
   },
 );
 
-AppShellSidebarTrigger.displayName = 'AppShell.SidebarTrigger';
+AppShellTrigger.displayName = 'AppShell.Trigger';
 
-export { AppShellSidebarTrigger };
+export { AppShellTrigger };

@@ -6,10 +6,10 @@ import type { SidebarContextValue } from '../sidebar/Sidebar.types';
 import { AppShellContext } from './AppShell.context';
 import type { AppShellProps, AppShellWithSubComponents } from './AppShell.types';
 import { appShellSidebarSurface, appShellVariants } from './AppShell.variants';
+import { AppShellActions } from './AppShellActions';
+import { AppShellHeader } from './AppShellHeader';
 import { AppShellMain } from './AppShellMain';
-import { AppShellPageBar } from './AppShellPageBar';
-import { AppShellPageBarActions } from './AppShellPageBarActions';
-import { AppShellSidebarTrigger } from './AppShellSidebarTrigger';
+import { AppShellTrigger } from './AppShellTrigger';
 
 const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
   ({ direction = 'inset', className, children, ...props }, ref) => {
@@ -40,8 +40,8 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
 
 AppShell.displayName = 'AppShell';
 AppShell.Main = AppShellMain;
-AppShell.PageBar = AppShellPageBar;
-AppShell.PageBarActions = AppShellPageBarActions;
-AppShell.SidebarTrigger = AppShellSidebarTrigger;
+AppShell.Header = AppShellHeader;
+AppShell.Actions = AppShellActions;
+AppShell.Trigger = AppShellTrigger;
 
 export { AppShell };
