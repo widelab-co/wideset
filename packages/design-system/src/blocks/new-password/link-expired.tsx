@@ -1,7 +1,6 @@
-import { Button } from '@wideset/react';
+import { Button, TextLink } from '@wideset/react';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { ACCOUNT_EMAIL, LINK_LIFETIME, ROUTES } from './data';
 
 /**

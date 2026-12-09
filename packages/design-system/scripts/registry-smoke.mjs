@@ -37,6 +37,8 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { JSDOM } from 'jsdom';
+
 import { buildRegistry } from './build-registry.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -365,6 +367,20 @@ export default function Page() {
         </TabsList>
         <TabsContent value="one">Tab content</TabsContent>
       </Tabs>
+      <TreeView aria-label="Files" defaultExpanded={['src']}>
+        <TreeViewBranch value="src">
+          <TreeViewRow>
+            <TreeViewLabel>src</TreeViewLabel>
+          </TreeViewRow>
+          <TreeViewGroup>
+            <TreeViewItem value="src/app.tsx">
+              <TreeViewRow>
+                <TreeViewLabel>app.tsx</TreeViewLabel>
+              </TreeViewRow>
+            </TreeViewItem>
+          </TreeViewGroup>
+        </TreeViewBranch>
+      </TreeView>
       <Modal>
         <ModalTrigger asChild>
           <Button>Open</Button>
@@ -400,6 +416,12 @@ import { TabsContent } from '@/components/ui/wideset/tabs/TabsContent';
 import { TabsItem } from '@/components/ui/wideset/tabs/TabsItem';
 import { TabsLabel } from '@/components/ui/wideset/tabs/TabsLabel';
 import { TabsList } from '@/components/ui/wideset/tabs/TabsList';
+import { TreeView } from '@/components/ui/wideset/tree-view/TreeView';
+import { TreeViewBranch } from '@/components/ui/wideset/tree-view/TreeViewBranch';
+import { TreeViewGroup } from '@/components/ui/wideset/tree-view/TreeViewGroup';
+import { TreeViewItem } from '@/components/ui/wideset/tree-view/TreeViewItem';
+import { TreeViewLabel } from '@/components/ui/wideset/tree-view/TreeViewLabel';
+import { TreeViewRow } from '@/components/ui/wideset/tree-view/TreeViewRow';
 import { cn } from '@/lib/wideset/utils';`,
   }),
   // The npm package: client bundle for components, server-safe entry for cn().
@@ -421,6 +443,12 @@ import { cn } from '@/lib/wideset/utils';`,
   TabsItem,
   TabsLabel,
   TabsList,
+  TreeView,
+  TreeViewBranch,
+  TreeViewGroup,
+  TreeViewItem,
+  TreeViewLabel,
+  TreeViewRow,
 } from '@wideset/react';
 import { cn } from '@wideset/react/utils';
 
@@ -744,6 +772,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       `parts written in a Server Component reach their parent as lazy references, and a parent ` +
         `that recognises them by type renders differently:\n  ${partFailures.join('\n  ')}`,
     );
+  }
+  const renderedLeafInOpenBranch = (html, label) =>
+    [
+      ...new JSDOM(html).window.document.querySelectorAll(
+        '[role="treeitem"][aria-expanded="true"] [role="group"] [role="treeitem"]',
+      ),
+    ].find((item) => item.textContent.trim() === label);
+  for (const route of ['index', 'pkg']) {
+    const html = prerendered(route);
+    if (!renderedLeafInOpenBranch(html, 'app.tsx')) {
+      throw new Error(
+        `${route}: TreeView rendered its open folder as a leaf; a part that tells its children ` +
+          'apart by type sees client references when a Server Component renders them',
+      );
+    }
+    log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
   }
   log(
     `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,
