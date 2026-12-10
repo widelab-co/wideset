@@ -20,7 +20,7 @@ export default function FileItemStates() {
           </FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem onRemove={remove}>
+      <FileItem onRemove={remove} removeLabel="Remove q3-report.pdf">
         <FileItem.Thumbnail name="q3-report.pdf" />
         <FileItem.Info>
           <FileItem.Title>q3-report.pdf</FileItem.Title>
@@ -31,6 +31,7 @@ export default function FileItemStates() {
         error="File exceeds the 25 MB limit"
         message="Split the archive or upload the files one by one."
         onRemove={remove}
+        removeLabel="Remove assets.zip"
       >
         <FileItem.Thumbnail name="assets.zip" />
         <FileItem.Info>

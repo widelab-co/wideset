@@ -334,7 +334,7 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
 
-        <FileItem onRemove={() => {}}>
+        <FileItem onRemove={() => {}} removeLabel="Remove photo.jpg">
           <FileItem.Thumbnail name="photo.jpg" />
           <FileItem.Info>
             <FileItem.Title>photo.jpg</FileItem.Title>
@@ -342,7 +342,12 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
 
-        <FileItem error="File too large" message="Maximum file size is 10 MB." onRemove={() => {}}>
+        <FileItem
+          error="File too large"
+          message="Maximum file size is 10 MB."
+          onRemove={() => {}}
+          removeLabel="Remove archive.zip"
+        >
           <FileItem.Thumbnail name="archive.zip" />
           <FileItem.Info>
             <FileItem.Title>archive.zip</FileItem.Title>

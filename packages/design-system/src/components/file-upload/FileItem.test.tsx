@@ -255,4 +255,10 @@ describe('FileItem', () => {
       expect(container).toMatchSnapshot();
     });
   });
+
+  it('renders numeric zero as a message', () => {
+    render(<Basic message={0} />);
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'file-item-message');
+  });
 });

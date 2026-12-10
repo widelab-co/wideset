@@ -39,6 +39,7 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
     const loading = !isError && isLoading;
     const state = isError ? 'error' : loading ? 'uploading' : 'success';
     const showRemove = !loading && !!onRemove;
+    const hasMessage = !!message || message === 0;
 
     return (
       <div
@@ -86,12 +87,12 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
           )}
         </div>
 
-        {(!!error || !!message) && (
+        {(!!error || hasMessage) && (
           <div className="gap-ws-3 flex flex-col">
             {error && (
               <span className="typography-label-strong-sm text-ws-semantic-negative">{error}</span>
             )}
-            {!!message && (
+            {hasMessage && (
               <div
                 data-slot="file-item-message"
                 className="typography-body-md text-ws-static-base gap-ws-3 flex flex-col"
