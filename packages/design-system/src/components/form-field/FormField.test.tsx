@@ -390,8 +390,8 @@ describe('FormField self-labelled controls', () => {
   });
 });
 
-describe('FormField group spacing', () => {
-  it('accepts a custom gap on a field containing a radio group', () => {
+describe('FormField custom gap', () => {
+  it('lets a gap class from the caller replace the field gap around a radio group', () => {
     const { container } = render(
       <FormField label="Payment method" className="gap-0">
         <RadioButton.Group aria-label="Payment method">
