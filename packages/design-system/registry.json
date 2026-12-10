@@ -539,11 +539,6 @@
           "path": "src/components/inline-alert/InlineAlert.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/inline-alert/InlineAlert.tsx"
-        },
-        {
-          "path": "src/components/inline-alert/InlineAlert.hooks.ts",
-          "type": "registry:ui",
-          "target": "components/ui/wideset/inline-alert/InlineAlert.hooks.ts"
         }
       ]
     },

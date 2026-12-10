@@ -164,12 +164,12 @@ function ProductFormPage({ layout, collapsed, onToggleSidebar, sidebarId }: Page
       className="gap-ws-12 flex flex-col"
     >
       {missing.length > 0 && (
-        <InlineAlert
-          status="error"
-          persistent
-          title={attempt === 'publish' ? 'Can’t publish yet' : 'Can’t save the draft yet'}
-          message={`Add ${listSentence(missing.map((field) => MISSING[field]))}.`}
-        />
+        <InlineAlert status="error" persistent>
+          <InlineAlert.Title>
+            {attempt === 'publish' ? 'Can’t publish yet' : 'Can’t save the draft yet'}
+          </InlineAlert.Title>
+          <InlineAlert.Message>{`Add ${listSentence(missing.map((field) => MISSING[field]))}.`}</InlineAlert.Message>
+        </InlineAlert>
       )}
       <DetailsSection id={id} draft={draft} errors={errors} onChange={update} />
       <MediaSection id={id} photos={draft.photos} errors={errors} onChange={update} />

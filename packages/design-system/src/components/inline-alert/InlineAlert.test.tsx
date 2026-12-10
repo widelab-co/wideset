@@ -1,9 +1,8 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { InlineAlert } from './InlineAlert';
-import type { InlineAlertOutletHandle } from './InlineAlert.types';
 
 describe('InlineAlert', () => {
   it('renders title and message via subcomponents', () => {
@@ -17,33 +16,64 @@ describe('InlineAlert', () => {
     expect(screen.getByText('Hello message')).toBeInTheDocument();
   });
 
-  it('renders title and message via props', () => {
-    render(<InlineAlert title="Props title" message="Props message" />);
-    expect(screen.getByText('Props title')).toBeInTheDocument();
-    expect(screen.getByText('Props message')).toBeInTheDocument();
-  });
+  it('renders a part wrapped in a custom component as that part', () => {
+    const BillingTitle = () => <InlineAlert.Title>New billing cycle</InlineAlert.Title>;
 
-  it('subcomponent slots override props', () => {
     render(
-      <InlineAlert title="Props title" message="Props message">
-        <InlineAlert.Title>Slot title</InlineAlert.Title>
-        <InlineAlert.Message>Slot message</InlineAlert.Message>
+      <InlineAlert>
+        <BillingTitle />
       </InlineAlert>,
     );
-    expect(screen.getByText('Slot title')).toBeInTheDocument();
-    expect(screen.getByText('Slot message')).toBeInTheDocument();
-    expect(screen.queryByText('Props title')).not.toBeInTheDocument();
-    expect(screen.queryByText('Props message')).not.toBeInTheDocument();
+
+    expect(screen.getByText('New billing cycle')).toHaveAttribute(
+      'data-slot',
+      'inline-alert-title',
+    );
+  });
+
+  it('renders nothing for an empty part', () => {
+    const { container } = render(
+      <InlineAlert>
+        <InlineAlert.Title>{undefined}</InlineAlert.Title>
+        <InlineAlert.Message>{''}</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(container.querySelector('[data-slot=inline-alert-title]')).toBeNull();
+    expect(container.querySelector('[data-slot=inline-alert-message]')).toBeNull();
+  });
+
+  it('renders nothing for a part with an empty list or a boolean', () => {
+    const { container } = render(
+      <InlineAlert>
+        <InlineAlert.Title>{[]}</InlineAlert.Title>
+        <InlineAlert.Message>{true}</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(container.querySelector('[data-slot=inline-alert-title]')).toBeNull();
+    expect(container.querySelector('[data-slot=inline-alert-message]')).toBeNull();
+  });
+
+  it('keeps 0 as content', () => {
+    render(
+      <InlineAlert>
+        <InlineAlert.Message>{0}</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'inline-alert-message');
   });
 
   it('forwards HTML attributes', () => {
     render(
       <InlineAlert
-        message="Content"
         data-testid="test-inline-alert"
         aria-describedby="alert-description"
         id="alert-id"
-      />,
+      >
+        <InlineAlert.Message>Content</InlineAlert.Message>
+      </InlineAlert>,
     );
 
     const alert = screen.getByTestId('test-inline-alert');
@@ -52,21 +82,41 @@ describe('InlineAlert', () => {
   });
 
   it('applies custom className', () => {
-    const { container } = render(<InlineAlert className="my-extra-class" message="Content" />);
+    const { container } = render(
+      <InlineAlert className="my-extra-class">
+        <InlineAlert.Message>Content</InlineAlert.Message>
+      </InlineAlert>,
+    );
     expect(container.firstChild).toHaveClass('my-extra-class');
   });
 
   it('sets role based on status', () => {
-    const { rerender } = render(<InlineAlert status="error" message="Error" />);
+    const { rerender } = render(
+      <InlineAlert status="error">
+        <InlineAlert.Message>Error</InlineAlert.Message>
+      </InlineAlert>,
+    );
     expect(screen.getByRole('alert')).toBeInTheDocument();
 
-    rerender(<InlineAlert status="success" message="Success" />);
+    rerender(
+      <InlineAlert status="success">
+        <InlineAlert.Message>Success</InlineAlert.Message>
+      </InlineAlert>,
+    );
     expect(screen.getByRole('status')).toBeInTheDocument();
 
-    rerender(<InlineAlert status="warning" message="Warning" />);
+    rerender(
+      <InlineAlert status="warning">
+        <InlineAlert.Message>Warning</InlineAlert.Message>
+      </InlineAlert>,
+    );
     expect(screen.getByRole('status')).toBeInTheDocument();
 
-    rerender(<InlineAlert status="info" message="Info" />);
+    rerender(
+      <InlineAlert status="info">
+        <InlineAlert.Message>Info</InlineAlert.Message>
+      </InlineAlert>,
+    );
     expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
@@ -109,39 +159,18 @@ describe('InlineAlert', () => {
     expect(screen.queryByLabelText('Dismiss')).not.toBeInTheDocument();
   });
 
-  it('resets dismissal when alertId changes (uncontrolled)', () => {
+  it('shows again after dismissal when mounted with a new key', () => {
     const { rerender } = render(
-      <InlineAlert alertId="msg-1" onDismiss={vi.fn()}>
+      <InlineAlert key="msg-1" onDismiss={vi.fn()}>
         <InlineAlert.Message>First message</InlineAlert.Message>
       </InlineAlert>,
     );
 
-    expect(screen.getByText('First message')).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Dismiss'));
     expect(screen.queryByText('First message')).not.toBeInTheDocument();
 
     rerender(
-      <InlineAlert alertId="msg-2" onDismiss={vi.fn()}>
-        <InlineAlert.Message>Second message</InlineAlert.Message>
-      </InlineAlert>,
-    );
-
-    expect(screen.getByText('Second message')).toBeInTheDocument();
-  });
-
-  it('resets dismissal when messageId changes (uncontrolled)', () => {
-    const { rerender } = render(
-      <InlineAlert messageId="err-a" onDismiss={vi.fn()}>
-        <InlineAlert.Message>First message</InlineAlert.Message>
-      </InlineAlert>,
-    );
-
-    expect(screen.getByText('First message')).toBeInTheDocument();
-    fireEvent.click(screen.getByLabelText('Dismiss'));
-    expect(screen.queryByText('First message')).not.toBeInTheDocument();
-
-    rerender(
-      <InlineAlert messageId="err-b" onDismiss={vi.fn()}>
+      <InlineAlert key="msg-2" onDismiss={vi.fn()}>
         <InlineAlert.Message>Second message</InlineAlert.Message>
       </InlineAlert>,
     );
@@ -172,6 +201,40 @@ describe('InlineAlert', () => {
   });
 });
 
+describe('InlineAlert.Title and InlineAlert.Message', () => {
+  it('forward className and rest props', () => {
+    render(
+      <InlineAlert>
+        <InlineAlert.Title className="title-class" id="title-id">
+          Title
+        </InlineAlert.Title>
+        <InlineAlert.Message className="message-class" data-testid="message">
+          Message
+        </InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(screen.getByText('Title')).toHaveClass('title-class');
+    expect(screen.getByText('Title')).toHaveAttribute('id', 'title-id');
+    expect(screen.getByTestId('message')).toHaveClass('message-class');
+  });
+
+  it('forward their ref to the rendered element', () => {
+    const titleRef = createRef<HTMLSpanElement>();
+    const messageRef = createRef<HTMLSpanElement>();
+
+    render(
+      <InlineAlert>
+        <InlineAlert.Title ref={titleRef}>Title</InlineAlert.Title>
+        <InlineAlert.Message ref={messageRef}>Message</InlineAlert.Message>
+      </InlineAlert>,
+    );
+
+    expect(titleRef.current).toBe(screen.getByText('Title'));
+    expect(messageRef.current).toBe(screen.getByText('Message'));
+  });
+});
+
 describe('InlineAlert.Action', () => {
   it('renders an action button and forwards props', () => {
     const onClick = vi.fn();
@@ -185,85 +248,6 @@ describe('InlineAlert.Action', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(onClick).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe('InlineAlert.Outlet', () => {
-  it('renders alerts through the imperative ref and dismisses them', () => {
-    const ref = createRef<InlineAlertOutletHandle>();
-
-    render(<InlineAlert.Outlet ref={ref} />);
-
-    let id = '';
-
-    act(() => {
-      id =
-        ref.current?.show({
-          status: 'success',
-          title: 'Success',
-          message: 'Rendered from outlet',
-          action: <InlineAlert.Action>View</InlineAlert.Action>,
-        }) ?? '';
-    });
-
-    expect(id).toMatch(/^inline-alert-/);
-    expect(screen.getByText('Success')).toBeInTheDocument();
-    expect(screen.getByText('Rendered from outlet')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'View' })).toBeInTheDocument();
-
-    act(() => {
-      ref.current?.dismiss(id);
-    });
-
-    expect(screen.queryByText('Rendered from outlet')).not.toBeInTheDocument();
-  });
-
-  it('renders multiple composed actions from outlet', () => {
-    const ref = createRef<InlineAlertOutletHandle>();
-
-    render(<InlineAlert.Outlet ref={ref} />);
-
-    act(() => {
-      ref.current?.show({
-        status: 'info',
-        message: 'Choose an action',
-        action: [
-          <InlineAlert.Action key="a">Primary</InlineAlert.Action>,
-          <InlineAlert.Action key="b" variant="secondary">
-            Secondary
-          </InlineAlert.Action>,
-        ],
-      });
-    });
-
-    expect(screen.getByText('Choose an action')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Secondary' })).toBeInTheDocument();
-  });
-
-  it('applies outlet className props', () => {
-    const ref = createRef<InlineAlertOutletHandle>();
-
-    render(
-      <InlineAlert.Outlet
-        ref={ref}
-        data-testid="inline-alert-outlet"
-        className="outlet-class"
-        inlineAlertClassName="inline-alert-class"
-        messageClassName="message-class"
-      />,
-    );
-
-    act(() => {
-      ref.current?.show({
-        status: 'info',
-        message: 'Styled message',
-      });
-    });
-
-    expect(screen.getByTestId('inline-alert-outlet')).toHaveClass('outlet-class');
-    expect(screen.getByRole('status')).toHaveClass('inline-alert-class');
-    expect(screen.getByText('Styled message')).toHaveClass('message-class');
   });
 });
 
@@ -311,16 +295,5 @@ describe('data-slot', () => {
       'data-slot',
       'inline-alert-message',
     );
-  });
-
-  it('marks the outlet with data-slot', () => {
-    const ref = createRef<InlineAlertOutletHandle>();
-    const { container } = render(<InlineAlert.Outlet ref={ref} />);
-
-    act(() => {
-      ref.current?.show({ status: 'info', message: 'Invoices are now issued on the 1st.' });
-    });
-
-    expect(container.firstChild).toHaveAttribute('data-slot', 'inline-alert-outlet');
   });
 });
