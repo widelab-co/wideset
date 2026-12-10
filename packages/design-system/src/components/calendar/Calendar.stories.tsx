@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { DateRange, OnSelectHandler } from 'react-day-picker';
+import { pl } from 'react-day-picker/locale';
 
 import { exampleStory } from '../../stories/example';
 import { Calendar } from './Calendar';
@@ -194,4 +195,59 @@ export const Composition: Story = {
       />
     );
   },
+};
+
+export const Bounds: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Navigation stays between `startMonth` and `endMonth`. The arrows stop at a bound and keep focus, and the month and year grids dim what lies outside the range.',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    defaultMonth: new Date(2025, 5, 1),
+    startMonth: new Date(2024, 2, 1),
+    endMonth: new Date(2026, 9, 1),
+  } satisfies CalendarSingleProps,
+};
+
+export const Locale: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `locale`, the header and the month grid name months in that language, in the form used on their own ("styczeń", not "stycznia").',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    locale: pl,
+    defaultMonth: new Date(2025, 0, 1),
+  } satisfies CalendarSingleProps,
+};
+
+export const Formatters: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The header and the year grid name the month and year through `formatters.formatMonthDropdown` and `formatters.formatYearDropdown`.',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    defaultMonth: new Date(2025, 5, 1),
+    formatters: {
+      formatMonthDropdown: (month) => `M${month.getMonth() + 1}`,
+      formatYearDropdown: (year) => `Y${year.getFullYear()}`,
+    },
+  } satisfies CalendarSingleProps,
 };
