@@ -83,17 +83,19 @@ export function Orders({ orders }: { orders: Order[] }) {
             opener.current?.focus();
           }}
         >
+          <Sidepanel.Header>
+            <div>
+              <Sidepanel.Title>
+                {order ? `Order ${order.number}` : 'Order unavailable'}
+              </Sidepanel.Title>
+              {order && <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>}
+            </div>
+            <Sidepanel.Actions>
+              <Sidepanel.Close />
+            </Sidepanel.Actions>
+          </Sidepanel.Header>
           {order && (
             <>
-              <Sidepanel.Header>
-                <div>
-                  <Sidepanel.Title>Order {order.number}</Sidepanel.Title>
-                  <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
-                </div>
-                <Sidepanel.Actions>
-                  <Sidepanel.Close />
-                </Sidepanel.Actions>
-              </Sidepanel.Header>
               <Sidepanel.Content>
                 <dl className="gap-x-ws-9 gap-y-ws-7 grid grid-cols-[auto_1fr] items-center">
                   <dt className="typography-label-sm text-ws-static-subtle">Status</dt>
