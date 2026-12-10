@@ -596,6 +596,8 @@ export type { TextInputPrefixProps } from './components/text-input/TextInputPref
 export { TextInputPrefix } from './components/text-input/TextInputPrefix';
 export type { TextInputSuffixProps } from './components/text-input/TextInputSuffix';
 export { TextInputSuffix } from './components/text-input/TextInputSuffix';
+export { TextLink } from './components/text-link/TextLink';
+export type { TextLinkProps } from './components/text-link/TextLink.types';
 export { Textarea } from './components/textarea/Textarea';
 export type { TextareaProps } from './components/textarea/Textarea.types';
 export { Tile } from './components/tile/Tile';
@@ -657,6 +659,24 @@ export { TooltipDescription } from './components/tooltip/TooltipDescription';
 export { TooltipLabel } from './components/tooltip/TooltipLabel';
 export { TooltipPortal } from './components/tooltip/TooltipPortal';
 export { TooltipTrigger } from './components/tooltip/TooltipTrigger';
+export { TreeView } from './components/tree-view/TreeView';
+export type {
+  TreeViewBranchProps,
+  TreeViewGroupProps,
+  TreeViewIconProps,
+  TreeViewItemProps,
+  TreeViewLabelProps,
+  TreeViewProps,
+  TreeViewRowProps,
+  TreeViewSuffixProps,
+} from './components/tree-view/TreeView.types';
+export { TreeViewBranch } from './components/tree-view/TreeViewBranch';
+export { TreeViewGroup } from './components/tree-view/TreeViewGroup';
+export { TreeViewIcon } from './components/tree-view/TreeViewIcon';
+export { TreeViewItem } from './components/tree-view/TreeViewItem';
+export { TreeViewLabel } from './components/tree-view/TreeViewLabel';
+export { TreeViewRow } from './components/tree-view/TreeViewRow';
+export { TreeViewSuffix } from './components/tree-view/TreeViewSuffix';
 export type { Modifier } from './hooks/useModifier';
 export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';

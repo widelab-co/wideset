@@ -1,8 +1,7 @@
 import { RiGoogleFill, RiMicrosoftFill } from '@remixicon/react';
-import { Button, Divider, FormField, TextInput } from '@wideset/react';
+import { Button, Divider, FormField, TextInput, TextLink } from '@wideset/react';
 import { type FormEvent, useId, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { ROUTES, SSO_DOMAINS } from './data';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

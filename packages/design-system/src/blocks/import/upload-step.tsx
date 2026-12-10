@@ -1,11 +1,10 @@
-import { FileItem, FileUpload } from '@wideset/react';
+import { FileItem, FileUpload, TextLink } from '@wideset/react';
 import { type DragEvent, useRef, useState } from 'react';
 
 import { csvHref } from './csv-href';
 import { LIMITS, sampleCsv } from './data';
 import { formatCount, formatSize } from './format';
 import { Section } from './section';
-import { TextLink } from './text-link';
 
 type UploadStepProps = {
   /** The file chosen so far, if any. */
@@ -75,7 +74,7 @@ export function UploadStep({ file, onFile, onRemove }: UploadStepProps) {
         )}
         <p className="typography-body-md text-ws-static-subtle tabular-nums">
           One file, up to {formatCount(LIMITS.rows)} rows and {LIMITS.megabytes} MB.{' '}
-          <TextLink href={csvHref(sampleCsv)} download="customers-sample.csv">
+          <TextLink underline="hover" href={csvHref(sampleCsv)} download="customers-sample.csv">
             Download a sample CSV
           </TextLink>
         </p>

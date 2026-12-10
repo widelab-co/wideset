@@ -49,8 +49,8 @@ export const Thumbnail = forwardRef<HTMLDivElement, ThumbnailProps>(
           return <ThumbnailImage src={src as string} alt={alt ?? ''} />;
         case 'logo':
           return (
-            <img
-              src={src}
+            <ThumbnailImage
+              src={src as string}
               alt={alt ?? ''}
               className={cn(thumbnailIconVariants({ size }), 'object-contain')}
             />

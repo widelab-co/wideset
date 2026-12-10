@@ -2,8 +2,9 @@
 
 Components that move the user between places or tell them where they are: across the app
 (Sidebar, NavigationBar), up a hierarchy (Breadcrumbs), between sections of one page (Tabs),
-through pages of a collection (Pagination) and through the ordered steps of a flow
-(ProgressStepper). None of them changes data; for actions use `actions`, for choosing a value use `selection` or `inputs`.
+through pages of a collection (Pagination), through the ordered steps of a flow
+(ProgressStepper) and down a folding hierarchy of content (TreeView). None of them changes data;
+for actions use `actions`, for choosing a value use `selection` or `inputs`.
 
 ## Pick the right one
 
@@ -14,6 +15,7 @@ through pages of a collection (Pagination) and through the ordered steps of a fl
 - **Switching between sibling sections of one page** → [Tabs](./tabs.md)
 - **Paging through a long list or table** → [Pagination](./pagination.md)
 - **Showing the current step of an ordered, titled flow** → [ProgressStepper](./progress-stepper.md)
+- **Browsing a folding hierarchy (files, categories) and picking one item** → [TreeView](./tree-view.md)
 
 Close calls:
 
@@ -25,5 +27,7 @@ Close calls:
 - ProgressStepper vs Tabs: steps have an order and a status; tabs can be visited in any order.
 - ProgressStepper vs ProgressTracker: the stepper names each step; the tracker is compact
   segments without titles.
+- TreeView vs Sidebar: TreeView browses content of any depth inside a page; Sidebar is the
+  app's navigation between areas.
 - Sidebar vs Sidepanel: Sidebar is the permanent app navigation; Sidepanel is a temporary
   overlay (see `overlays`).
