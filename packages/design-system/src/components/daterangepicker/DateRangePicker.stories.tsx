@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 
 import { exampleStory } from '../../stories/example';
+import { Button } from '../button/Button';
 import { FormField } from '../form-field/FormField';
 import { DateRangePicker } from './DateRangePicker';
-import type { DateRangePickerProps } from './DateRangePicker.types';
+import type { DateRangePickerProps, DateRangeValue } from './DateRangePicker.types';
 import DatePresetsExample from './examples/date-range-picker/date-presets';
 import datePresetsSource from './examples/date-range-picker/date-presets?raw';
 import PresetsExample from './examples/date-range-picker/presets';
@@ -284,4 +286,35 @@ export const Composition: Story = {
     ...Default.args,
     numberOfMonths: 2,
   },
+};
+
+const ClearControlledRangeDemo = (args: DateRangePickerProps) => {
+  const [range, setRange] = useState<DateRangeValue | null>(exampleRange);
+
+  return (
+    <div className="gap-ws-4 flex items-center">
+      <DateRangePicker
+        {...args}
+        className="w-72"
+        selected={range}
+        onSelect={(next) => setRange(next ?? null)}
+      />
+      <Button preset="border" variant="secondary" onClick={() => setRange(null)}>
+        Reset filters
+      </Button>
+    </div>
+  );
+};
+
+export const ClearControlledRange: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A controlled range is cleared with `selected={null}`; `undefined` would leave the component uncontrolled. Pick a preset or a range, then press Reset filters: the field goes back to the placeholder.',
+      },
+    },
+  },
+  render: (args: DateRangePickerProps) => <ClearControlledRangeDemo {...args} />,
+  args: Default.args,
 };
