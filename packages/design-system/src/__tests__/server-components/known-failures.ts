@@ -1,12 +1,6 @@
 export const knownFailures: Record<string, string[]> = {
   Breadcrumbs: ['__tests__/server-components/fixtures/breadcrumbs.tsx'],
   ComboBox: ['__tests__/server-components/fixtures/combo-box.tsx'],
-  FileItem: [
-    'components/file-upload/examples/file-item/default.tsx',
-    'components/file-upload/examples/file-item/states.tsx',
-    'components/file-upload/examples/file-item/thumbnails.tsx',
-    'components/file-upload/examples/file-item/variants.tsx',
-  ],
   InlineAlert: ['__tests__/server-components/fixtures/inline-alert.tsx'],
   MultiSelect: ['__tests__/server-components/fixtures/multi-select.tsx'],
   ProgressStepper: ['__tests__/server-components/fixtures/progress-stepper.tsx'],

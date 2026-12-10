@@ -1,7 +1,6 @@
 [
   "components/breadcrumbs/Breadcrumbs.logic.tsx",
   "components/combo-box/ComboBox.tsx",
-  "components/file-upload/FileItem.tsx",
   "components/inline-alert/InlineAlert.tsx",
   "components/multi-select/MultiSelect.tsx",
   "components/progress-stepper/ProgressStepper.tsx",
