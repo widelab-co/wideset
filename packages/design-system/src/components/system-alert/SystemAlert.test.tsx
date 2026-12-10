@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { SystemAlert } from './SystemAlert';
@@ -8,7 +9,8 @@ describe('SystemAlert', () => {
     const onClick = vi.fn();
 
     render(
-      <SystemAlert message="Saved">
+      <SystemAlert>
+        <SystemAlert.Message>Saved</SystemAlert.Message>
         <SystemAlert.Action onClick={onClick}>Undo</SystemAlert.Action>
       </SystemAlert>,
     );
@@ -21,7 +23,11 @@ describe('SystemAlert', () => {
   it('dismisses uncontrolled alerts and calls onDismiss', () => {
     const onDismiss = vi.fn();
 
-    render(<SystemAlert message="Dismiss me" onDismiss={onDismiss} />);
+    render(
+      <SystemAlert onDismiss={onDismiss}>
+        <SystemAlert.Message>Dismiss me</SystemAlert.Message>
+      </SystemAlert>,
+    );
 
     fireEvent.click(screen.getByLabelText('Dismiss'));
 
@@ -32,7 +38,9 @@ describe('SystemAlert', () => {
   it('respects controlled dismissed prop', () => {
     const onDismiss = vi.fn();
     const { rerender } = render(
-      <SystemAlert dismissed={false} message="Controlled" onDismiss={onDismiss} />,
+      <SystemAlert dismissed={false} onDismiss={onDismiss}>
+        <SystemAlert.Message>Controlled</SystemAlert.Message>
+      </SystemAlert>,
     );
 
     expect(screen.getByText('Controlled')).toBeInTheDocument();
@@ -42,9 +50,57 @@ describe('SystemAlert', () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Controlled')).toBeTruthy();
 
-    rerender(<SystemAlert dismissed message="Controlled" onDismiss={onDismiss} />);
+    rerender(
+      <SystemAlert dismissed onDismiss={onDismiss}>
+        <SystemAlert.Message>Controlled</SystemAlert.Message>
+      </SystemAlert>,
+    );
 
     expect(screen.queryByText('Controlled')).not.toBeInTheDocument();
+  });
+});
+
+describe('SystemAlert.Message', () => {
+  it('forwards className, rest props and ref', () => {
+    const ref = createRef<HTMLSpanElement>();
+
+    render(
+      <SystemAlert>
+        <SystemAlert.Message ref={ref} className="message-class" id="message-id">
+          Saved
+        </SystemAlert.Message>
+      </SystemAlert>,
+    );
+
+    const message = screen.getByText('Saved');
+    expect(message).toHaveClass('message-class');
+    expect(message).toHaveAttribute('id', 'message-id');
+    expect(ref.current).toBe(message);
+  });
+
+  it('renders nothing for empty content', () => {
+    const { container } = render(
+      <SystemAlert>
+        <SystemAlert.Message>{[]}</SystemAlert.Message>
+      </SystemAlert>,
+    );
+
+    expect(container.querySelector('[data-slot=system-alert-message]')).toBeNull();
+  });
+
+  it('renders as the message when wrapped in a custom component', () => {
+    const UpdateMessage = () => <SystemAlert.Message>A new version is ready</SystemAlert.Message>;
+
+    render(
+      <SystemAlert>
+        <UpdateMessage />
+      </SystemAlert>,
+    );
+
+    expect(screen.getByText('A new version is ready')).toHaveAttribute(
+      'data-slot',
+      'system-alert-message',
+    );
   });
 });
 
@@ -57,7 +113,7 @@ describe('SystemAlert.Action', () => {
 });
 
 describe('SystemAlert Snapshots', () => {
-  it('matches snapshot for message via subcomponent', () => {
+  it('matches snapshot for a message', () => {
     const { container } = render(
       <SystemAlert>
         <SystemAlert.Message>System message</SystemAlert.Message>
@@ -67,31 +123,16 @@ describe('SystemAlert Snapshots', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('matches snapshot for message via props', () => {
-    const { container } = render(<SystemAlert message="Prop message" />);
-
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
-  it('matches snapshot when slot message overrides message prop', () => {
-    const { container } = render(
-      <SystemAlert message="Prop message">
-        <SystemAlert.Message>Slot message</SystemAlert.Message>
-      </SystemAlert>,
-    );
-
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   it('matches snapshot with custom className and HTML attributes', () => {
     const { container } = render(
       <SystemAlert
-        message="Styled"
         className="custom-class"
         data-testid="system-alert"
         aria-describedby="system-alert-description"
         id="system-alert-id"
-      />,
+      >
+        <SystemAlert.Message>Styled</SystemAlert.Message>
+      </SystemAlert>,
     );
 
     expect(container.firstChild).toMatchSnapshot();
@@ -100,11 +141,9 @@ describe('SystemAlert Snapshots', () => {
   it('matches snapshot for each status', () => {
     (['negative', 'notice', 'positive', 'info', 'neutral'] as const).forEach((status) => {
       const { container } = render(
-        <SystemAlert
-          status={status}
-          message={`${status} message`}
-          dismissible={status !== 'neutral'}
-        />,
+        <SystemAlert status={status} dismissible={status !== 'neutral'}>
+          <SystemAlert.Message>{status} message</SystemAlert.Message>
+        </SystemAlert>,
       );
 
       expect(container.firstChild).toMatchSnapshot(`SystemAlert ${status}`);
@@ -114,7 +153,9 @@ describe('SystemAlert Snapshots', () => {
   it('matches snapshot for each emphasis', () => {
     (['low', 'high'] as const).forEach((emphasis) => {
       const { container } = render(
-        <SystemAlert emphasis={emphasis} status="positive" message={`${emphasis} emphasis`} />,
+        <SystemAlert emphasis={emphasis} status="positive">
+          <SystemAlert.Message>{emphasis} emphasis</SystemAlert.Message>
+        </SystemAlert>,
       );
 
       expect(container.firstChild).toMatchSnapshot(`SystemAlert ${emphasis}`);
@@ -122,14 +163,20 @@ describe('SystemAlert Snapshots', () => {
   });
 
   it('matches snapshot without dismiss button', () => {
-    const { container } = render(<SystemAlert dismissible={false} message="Persistent" />);
+    const { container } = render(
+      <SystemAlert dismissible={false}>
+        <SystemAlert.Message>Persistent</SystemAlert.Message>
+      </SystemAlert>,
+    );
 
     expect(container.firstChild).toMatchSnapshot();
   });
 
   it('matches snapshot without a status icon for neutral alerts', () => {
     const { container } = render(
-      <SystemAlert status="neutral" message="Neutral" dismissible={false} />,
+      <SystemAlert status="neutral" dismissible={false}>
+        <SystemAlert.Message>Neutral</SystemAlert.Message>
+      </SystemAlert>,
     );
 
     expect(container.firstChild).toMatchSnapshot();
@@ -137,7 +184,8 @@ describe('SystemAlert Snapshots', () => {
 
   it('matches snapshot with action and dismiss button', () => {
     const { container } = render(
-      <SystemAlert status="info" message="With action">
+      <SystemAlert status="info">
+        <SystemAlert.Message>With action</SystemAlert.Message>
         <SystemAlert.Action>Review</SystemAlert.Action>
       </SystemAlert>,
     );

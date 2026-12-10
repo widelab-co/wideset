@@ -80,13 +80,10 @@ export function AppPanel({
 
         <Sidepanel.Content className="gap-ws-12 flex flex-col">
           {expired && (
-            <InlineAlert
-              status="error"
-              orientation="vertical"
-              persistent
-              title={`Orbit can’t reach ${app.name}`}
-              message={`The access ${app.name} gave Orbit expired on ${formatDay(connection.lastSync)}, so ${connection.syncs.toLowerCase()} stopped syncing. Reconnect to pick up where it left off.`}
-            />
+            <InlineAlert status="error" orientation="vertical" persistent>
+              <InlineAlert.Title>{`Orbit can’t reach ${app.name}`}</InlineAlert.Title>
+              <InlineAlert.Message>{`The access ${app.name} gave Orbit expired on ${formatDay(connection.lastSync)}, so ${connection.syncs.toLowerCase()} stopped syncing. Reconnect to pick up where it left off.`}</InlineAlert.Message>
+            </InlineAlert>
           )}
 
           <p className="typography-body-md text-ws-static-base">{app.about}</p>

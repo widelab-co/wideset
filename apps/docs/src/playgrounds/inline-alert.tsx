@@ -35,30 +35,22 @@ export default playground({
         key={JSON.stringify(v)}
         className="w-[30rem] max-w-full"
         {...props()}
-        title={v.title ? copy.title : undefined}
-        message={copy.message}
       >
+        {v.title && <InlineAlert.Title>{copy.title}</InlineAlert.Title>}
+        <InlineAlert.Message>{copy.message}</InlineAlert.Message>
         {v.action && <InlineAlert.Action>{copy.action}</InlineAlert.Action>}
       </InlineAlert>
     );
   },
   code: (v, { attrs }) => {
     const copy = COPY[String(v.status)];
-    const props = [
-      ...attrs().split(' ').filter(Boolean),
-      v.title && `title="${copy.title}"`,
-      `message="${copy.message}"`,
+    const lines = [
+      v.title && `  <InlineAlert.Title>${copy.title}</InlineAlert.Title>`,
+      `  <InlineAlert.Message>${copy.message}</InlineAlert.Message>`,
+      v.action && `  <InlineAlert.Action>${copy.action}</InlineAlert.Action>`,
     ].filter(Boolean);
-    const open = `<InlineAlert\n${props.map((p) => `  ${p}`).join('\n')}\n`;
-    if (!v.action) return `${open}/>`;
-    return `${open}>\n  <InlineAlert.Action>${copy.action}</InlineAlert.Action>\n</InlineAlert>`;
+    return `<InlineAlert${attrs()}>\n${lines.join('\n')}\n</InlineAlert>`;
   },
-  // Parts the picture cannot draw. Renders nothing until an alert is shown.
-  absent: {
-    InlineAlertOutlet: 'Only while an alert shows',
-  },
-  // Title and Message render no element of their own: the alert marks the spans it places
-  // their text in.
   anatomy: () => (
     <InlineAlert className="w-[20rem] max-w-full" status="info">
       <InlineAlert.Title>{COPY.info.title}</InlineAlert.Title>

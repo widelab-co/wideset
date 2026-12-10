@@ -83,10 +83,8 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { FormField } from '@/components/ui/wideset/form-field/FormField';`
 - `import { Illustration } from '@/components/ui/wideset/illustration/Illustration';`
 - `import { InlineAlert } from '@/components/ui/wideset/inline-alert/InlineAlert';`
-- `import { useInlineAlert } from '@/components/ui/wideset/inline-alert/InlineAlert.hooks';`
 - `import { InlineAlertAction } from '@/components/ui/wideset/inline-alert/InlineAlertAction';`
 - `import { InlineAlertMessage } from '@/components/ui/wideset/inline-alert/InlineAlertMessage';`
-- `import { InlineAlertOutlet } from '@/components/ui/wideset/inline-alert/InlineAlertOutlet';`
 - `import { InlineAlertTitle } from '@/components/ui/wideset/inline-alert/InlineAlertTitle';`
 - `import { ListItem } from '@/components/ui/wideset/list-item/ListItem';`
 - `import { ListItemContent } from '@/components/ui/wideset/list-item/ListItemContent';`
@@ -298,7 +296,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { FilterButtonProps } from '@/components/ui/wideset/filter-button/FilterButton.types';`
 - `import type { FormFieldProps } from '@/components/ui/wideset/form-field/FormField.types';`
 - `import type { IllustrationName, IllustrationProps, IllustrationSize } from '@/components/ui/wideset/illustration/Illustration.types';`
-- `import type { InlineAlertActionProps, InlineAlertItem, InlineAlertMessageProps, InlineAlertOrientation, InlineAlertOutletHandle, InlineAlertOutletProps, InlineAlertProps, InlineAlertShowConfig, InlineAlertStatus, InlineAlertTitleProps, InlineAlertWithSubComponents } from '@/components/ui/wideset/inline-alert/InlineAlert.types';`
+- `import type { InlineAlertActionProps, InlineAlertMessageProps, InlineAlertOrientation, InlineAlertProps, InlineAlertStatus, InlineAlertTitleProps, InlineAlertWithSubComponents } from '@/components/ui/wideset/inline-alert/InlineAlert.types';`
 - `import type { ListItemContentProps, ListItemDescriptionProps, ListItemLabelProps, ListItemPrefixProps, ListItemProps, ListItemSuffixProps, ListItemWithSubComponents } from '@/components/ui/wideset/list-item/ListItem.types';`
 - `import type { ModalBodyProps, ModalCloseProps, ModalContentProps, ModalDescriptionProps, ModalFooterProps, ModalHeaderProps, ModalOverlayProps, ModalProps, ModalTitleProps, ModalTriggerProps } from '@/components/ui/wideset/modal/Modal.types';`
 - `import type { MultiSelectContentProps, MultiSelectGroupProps, MultiSelectLabelProps, MultiSelectOptionProps, MultiSelectOptionType, MultiSelectProps, MultiSelectSeparatorProps, MultiSelectTriggerProps, MultiSelectValueProps } from '@/components/ui/wideset/multi-select/MultiSelect.types';`
