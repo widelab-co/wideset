@@ -738,8 +738,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   log('next build (type-check + prerender)');
   await run('npx', ['next', 'build'], app, { quiet: true });
-  const { JSDOM } = await import('jsdom');
-
   const expectations = [
     ['index', 'Scaffolded server card'],
     ['pkg', 'Package server card'],
