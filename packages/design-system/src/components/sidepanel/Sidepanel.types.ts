@@ -11,10 +11,7 @@ export type SidepanelProps = SidepanelPrimitive.DialogProps;
 export type SidepanelPanelProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Content> &
   VariantProps<typeof sidepanelPanelVariants> &
   MotionProps & {
-    /**
-     * DOM container for the panel and its scrim. Defaults to `document.body`.
-     * Use the default when opening from a Modal that hides the custom host from screen readers.
-     */
+    /** DOM container for the panel and its scrim. Defaults to `document.body`. */
     portalContainer?: ComponentPropsWithoutRef<typeof SidepanelPrimitive.Portal>['container'];
   };
 

@@ -4,6 +4,7 @@ import { cn } from 'src/lib/utils';
 import type { SidepanelHeaderProps } from './Sidepanel.types';
 import { sidepanelHeaderVariants } from './Sidepanel.variants';
 
+/** When adding Actions, wrap the title and description in one element beside Actions. */
 const SidepanelHeader = React.forwardRef<HTMLDivElement, SidepanelHeaderProps>(
   ({ className, divider = true, ...props }, ref) => (
     <div

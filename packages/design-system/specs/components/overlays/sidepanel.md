@@ -106,15 +106,16 @@ State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Sidepanel` (Ra
 - `Sidepanel.Close` renders an icon button named “Close sidepanel”. Use `asChild` for a custom
   control, such as a Cancel button in the footer. Give custom icon-only controls an accessible name.
 - Focus moves inside on open and returns to the trigger on close; Escape and an outside click close it.
-- Keep one blocking overlay open at a time. Close the Sidepanel before opening a Modal or
-  StatusModal, and close either modal before opening a Sidepanel.
 
 ## Do / Don't
 
-- Do put `Sidepanel.Actions` inside `Sidepanel.Header` beside a wrapper for the title and description. The actions move below the title when space is tight.
+- When using `Sidepanel.Actions`, group the title and description in one wrapper inside
+  `Sidepanel.Header`, then put Actions beside that wrapper. The actions move below the title when space is tight.
+- A Sidepanel can open a Modal for confirmation.
 - Do keep the list behind the panel in place, so closing returns the user to where they were.
 - Do keep one side per kind of panel across the product.
 - Don't open a Sidepanel from a Sidepanel; replace the content instead.
+- Don't open a Sidepanel over a Modal or StatusModal. Close the modal first or keep the content in it.
 - Don't use it as the app navigation → `Sidebar`.
 
 ## Gotchas

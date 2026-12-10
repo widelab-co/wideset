@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { Button } from '../button/Button';
+import { Modal } from '../modal/Modal';
 import { Sidepanel } from './Sidepanel';
 import type { SidepanelCloseProps } from './Sidepanel.types';
 
@@ -164,6 +165,30 @@ describe('Sidepanel', () => {
       expectTypeOf<{ children: string }>().not.toMatchTypeOf<SidepanelCloseProps>();
       expectTypeOf<{ asChild: true; children: string }>().not.toMatchTypeOf<SidepanelCloseProps>();
       expectTypeOf<{ asChild: true }>().not.toMatchTypeOf<SidepanelCloseProps>();
+    });
+
+    it('keeps the drawer layer when a sidepanel opens a modal', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Sidepanel defaultOpen>
+          <Sidepanel.Panel aria-describedby={undefined}>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+            <Modal>
+              <Modal.Trigger>Confirm shipment</Modal.Trigger>
+              <Modal.Content aria-describedby={undefined}>
+                <Modal.Title>Confirm shipment</Modal.Title>
+              </Modal.Content>
+            </Modal>
+          </Sidepanel.Panel>
+        </Sidepanel>,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Confirm shipment' }));
+
+      expect(screen.getByRole('dialog', { name: 'Confirm shipment' })).toHaveClass('z-ws-modal');
+      expect(document.querySelector('[data-slot="sidepanel-panel"]')).toHaveClass('z-ws-drawer');
+      expect(document.querySelector('[data-slot="sidepanel-overlay"]')).toHaveClass('z-ws-drawer');
     });
   });
 });
