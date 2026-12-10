@@ -12,11 +12,16 @@ import {
   calendarNavButtonClassName,
 } from './Calendar.variants';
 
+const getPageStart = (year: number, yearsPerPage: number) => year - (year % yearsPerPage);
+
 const getYearsPage = (displayedYear: number, yearsPerPage: number): number[] => {
-  const startYear = displayedYear - (displayedYear % yearsPerPage);
+  const startYear = getPageStart(displayedYear, yearsPerPage);
 
   return Array.from({ length: yearsPerPage }, (_, i) => startYear + i);
 };
+
+const getOffsetOfYear = (year: number, baseYear: number, yearsPerPage: number) =>
+  (getPageStart(year, yearsPerPage) - getPageStart(baseYear, yearsPerPage)) / yearsPerPage;
 
 const CalendarYearGrid = ({
   baseYear,
@@ -34,7 +39,13 @@ const CalendarYearGrid = ({
 }: CalendarYearGridProps) => {
   const motion = useDefaultMotion(defaultMotion);
   const [pageOffset, setPageOffset] = useState(0);
-  const displayedYear = baseYear + pageOffset * yearsPerPage;
+  const firstOffset =
+    minYear === undefined ? -Infinity : getOffsetOfYear(minYear, baseYear, yearsPerPage);
+  const lastOffset =
+    maxYear === undefined ? Infinity : getOffsetOfYear(maxYear, baseYear, yearsPerPage);
+  const clampOffset = (offset: number) => Math.min(Math.max(offset, firstOffset), lastOffset);
+  const shownOffset = clampOffset(pageOffset);
+  const displayedYear = baseYear + shownOffset * yearsPerPage;
   const years = getYearsPage(displayedYear, yearsPerPage);
   const isYearOutsideBounds = (year: number) =>
     (minYear !== undefined && year < minYear) || (maxYear !== undefined && year > maxYear);
@@ -53,7 +64,9 @@ const CalendarYearGrid = ({
           className={calendarNavButtonClassName}
           aria-label={prevYearsAriaLabel}
           aria-disabled={isFirstPage || undefined}
-          onClick={isFirstPage ? undefined : () => setPageOffset((prev) => prev - 1)}
+          onClick={
+            isFirstPage ? undefined : () => setPageOffset((offset) => clampOffset(offset) - 1)
+          }
           data-testid="prev-year-button"
         />
         <div className="text-ws-static-strong typography-body-strong-md p-ws-3 flex grow items-center justify-center text-center">
@@ -68,7 +81,9 @@ const CalendarYearGrid = ({
           className={calendarNavButtonClassName}
           aria-label={nextYearsAriaLabel}
           aria-disabled={isLastPage || undefined}
-          onClick={isLastPage ? undefined : () => setPageOffset((prev) => prev + 1)}
+          onClick={
+            isLastPage ? undefined : () => setPageOffset((offset) => clampOffset(offset) + 1)
+          }
           data-testid="next-year-button"
         />
       </div>

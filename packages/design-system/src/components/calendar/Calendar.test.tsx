@@ -514,6 +514,42 @@ describe('Calendar', () => {
       expect(screen.getByRole('grid', { name: 'November 2025' })).toBeInTheDocument();
       expect(screen.getByRole('grid', { name: 'December 2025' })).toBeInTheDocument();
     });
+
+    it('moves an open year page back within the bounds when endMonth narrows', async () => {
+      const user = userEvent.setup();
+      const props = {
+        mode: 'single',
+        defaultMonth: new Date(2025, 5, 1),
+        startMonth: new Date(2000, 0, 1),
+      } as const;
+      const { rerender } = render(<Calendar {...props} endMonth={new Date(2100, 11, 1)} />);
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByTestId('next-year-button'));
+      await user.click(screen.getByTestId('next-year-button'));
+      rerender(<Calendar {...props} endMonth={new Date(2030, 11, 1)} />);
+
+      expect(screen.getByRole('option', { name: '2016' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: '2030' })).not.toHaveAttribute('aria-disabled');
+    });
+
+    it('pages back one page from a year page moved within the bounds', async () => {
+      const user = userEvent.setup();
+      const props = {
+        mode: 'single',
+        defaultMonth: new Date(2025, 5, 1),
+        startMonth: new Date(2000, 0, 1),
+      } as const;
+      const { rerender } = render(<Calendar {...props} endMonth={new Date(2100, 11, 1)} />);
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByTestId('next-year-button'));
+      await user.click(screen.getByTestId('next-year-button'));
+      rerender(<Calendar {...props} endMonth={new Date(2030, 11, 1)} />);
+      await user.click(screen.getByTestId('prev-year-button'));
+
+      expect(screen.getByRole('option', { name: '2000' })).toBeInTheDocument();
+    });
   });
 
   describe('Snapshots', () => {
