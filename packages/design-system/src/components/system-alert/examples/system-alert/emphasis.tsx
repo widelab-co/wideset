@@ -4,10 +4,12 @@ import { SystemAlert } from '@wideset/react';
 export default function SystemAlertEmphasis() {
   return (
     <div className="gap-ws-5 flex w-[30rem] max-w-full flex-col">
-      <SystemAlert status="negative" emphasis="low" message="Payment failed for your plan">
+      <SystemAlert status="negative" emphasis="low">
+        <SystemAlert.Message>Payment failed for your plan</SystemAlert.Message>
         <SystemAlert.Action>Update card</SystemAlert.Action>
       </SystemAlert>
-      <SystemAlert status="negative" emphasis="high" message="Payment failed for your plan">
+      <SystemAlert status="negative" emphasis="high">
+        <SystemAlert.Message>Payment failed for your plan</SystemAlert.Message>
         <SystemAlert.Action>Update card</SystemAlert.Action>
       </SystemAlert>
     </div>

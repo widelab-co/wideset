@@ -40,10 +40,12 @@
 
 - Props other than `className`, `variant`, `WrapperComponent`, the texts, `helperTextId`,
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
-  among them (`htmlFor`, `id`, `data-*`) land on the `<label>`. Only `className` and the `ref`
-  reach the root.
+  among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
+  and the `ref` reach the root.
 - The control is wired only when `children` is one element (not a Fragment). Wrap several
   controls and wire `aria-describedby` yourself with `helperTextId`.
+- The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
+  child. A group inside a wrapper element gets the regular field spacing.
 - Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on
   `Select.Trigger`.
 - `errorText` is a string; pass `''` or `undefined` to clear it.

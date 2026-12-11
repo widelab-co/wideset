@@ -81,11 +81,9 @@ export default function PageStates() {
 
         {/* The page-level state: it speaks for every module, so it runs edge to edge under the
             bar and stays while the condition holds. */}
-        <SystemAlert
-          status="notice"
-          dismissible={false}
-          message={`Your connection is unstable. Some data on this page is from ${formatTime(lastSynced)}.`}
-        />
+        <SystemAlert status="notice" dismissible={false}>
+          <SystemAlert.Message>{`Your connection is unstable. Some data on this page is from ${formatTime(lastSynced)}.`}</SystemAlert.Message>
+        </SystemAlert>
 
         {/* The page scrolls inside the card, so the card's corners stay put. */}
         <div className="ws-scrollbar min-h-0 flex-1 overflow-y-auto">

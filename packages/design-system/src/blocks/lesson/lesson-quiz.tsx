@@ -173,13 +173,10 @@ export function LessonQuiz({
           ))}
         </RadioButtonGroup>
         {checked && (
-          <InlineAlert
-            persistent
-            orientation="vertical"
-            status={right ? 'success' : 'error'}
-            title={right ? 'Right' : 'Not quite'}
-            message={question.explanation}
-          />
+          <InlineAlert persistent orientation="vertical" status={right ? 'success' : 'error'}>
+            <InlineAlert.Title>{right ? 'Right' : 'Not quite'}</InlineAlert.Title>
+            <InlineAlert.Message>{question.explanation}</InlineAlert.Message>
+          </InlineAlert>
         )}
         {missing && (
           <p role="alert" className="typography-label-sm text-ws-dynamic-danger-default">

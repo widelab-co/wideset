@@ -1,17 +1,42 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`SystemAlert Snapshots > matches snapshot for each emphasis > SystemAlert high 1`] = `
+exports[`SystemAlert Snapshots > matches snapshot for a message 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-inverse-positive text-ws-semantic-on-inverse-positive"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-info text-ws-semantic-on-subtle-info"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-info"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    System message
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -20,57 +45,104 @@ exports[`SystemAlert Snapshots > matches snapshot for each emphasis > SystemAler
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      high emphasis
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
+  </button>
+</div>
+`;
+
+exports[`SystemAlert Snapshots > matches snapshot for each emphasis > SystemAlert high 1`] = `
+<div
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-inverse-positive text-ws-semantic-on-inverse-positive"
+  data-slot="system-alert"
+  role="status"
+>
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
   >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-inverse-alpha-default text-ws-dynamic-inverse-default outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 hover:bg-ws-dynamic-inverse-alpha-hover hover:text-ws-dynamic-inverse-hover active:bg-ws-dynamic-inverse-alpha-pressed active:text-ws-dynamic-inverse-pressed disabled:text-ws-dynamic-inverse-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0 text-current! border-current/24! hover:border-current/40! active:border-current/56! hover:bg-current/8! active:bg-current/12! outline-current!"
-      data-slot="icon-button"
-      type="button"
+    <path
+      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    high
+     emphasis
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-inverse-alpha-default text-ws-dynamic-inverse-default outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 hover:bg-ws-dynamic-inverse-alpha-hover hover:text-ws-dynamic-inverse-hover active:bg-ws-dynamic-inverse-alpha-pressed active:text-ws-dynamic-inverse-pressed disabled:text-ws-dynamic-inverse-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0 text-current! border-current/24! hover:border-current/40! active:border-current/56! hover:bg-current/8! active:bg-current/12! outline-current!"
+    data-slot="icon-button"
+    type="button"
+  >
+    <svg
+      aria-hidden="true"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
+      fill="currentColor"
+      focusable="false"
+      height="24"
+      viewBox="0 0 24 24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+      <path
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
+      />
+    </svg>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each emphasis > SystemAlert low 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-positive"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    low
+     emphasis
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -79,57 +151,51 @@ exports[`SystemAlert Snapshots > matches snapshot for each emphasis > SystemAler
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      low emphasis
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert info 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-info text-ws-semantic-on-subtle-info"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-info text-ws-semantic-on-subtle-info"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-info"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    info
+     message
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-info"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -138,57 +204,51 @@ exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert 
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      info message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert negative 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-negative text-ws-semantic-on-subtle-negative"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-negative text-ws-semantic-on-subtle-negative"
   data-slot="system-alert"
   role="alert"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-negative"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    negative
+     message
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-negative"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -197,76 +257,67 @@ exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert 
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      negative message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert neutral 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-neutral text-ws-semantic-neutral"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-neutral text-ws-semantic-neutral"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
   >
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      neutral message
-    </span>
-  </div>
+    neutral
+     message
+  </span>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert notice 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-notice text-ws-semantic-on-subtle-notice"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-notice text-ws-semantic-on-subtle-notice"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-notice"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    notice
+     message
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-notice"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -275,57 +326,51 @@ exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert 
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      notice message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert positive 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-positive"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    positive
+     message
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -334,234 +379,57 @@ exports[`SystemAlert Snapshots > matches snapshot for each status > SystemAlert 
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      positive message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
-</div>
-`;
-
-exports[`SystemAlert Snapshots > matches snapshot for message via props 1`] = `
-<div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
-  data-slot="system-alert"
-  role="status"
->
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
-  >
-    <svg
-      aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
-      fill="currentColor"
-      focusable="false"
-      height="24"
-      viewBox="0 0 24 24"
-      width="24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
-      />
-    </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      Prop message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
-</div>
-`;
-
-exports[`SystemAlert Snapshots > matches snapshot for message via subcomponent 1`] = `
-<div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
-  data-slot="system-alert"
-  role="status"
->
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
-  >
-    <svg
-      aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
-      fill="currentColor"
-      focusable="false"
-      height="24"
-      viewBox="0 0 24 24"
-      width="24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
-      />
-    </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      System message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
-</div>
-`;
-
-exports[`SystemAlert Snapshots > matches snapshot when slot message overrides message prop 1`] = `
-<div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
-  data-slot="system-alert"
-  role="status"
->
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
-  >
-    <svg
-      aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
-      fill="currentColor"
-      focusable="false"
-      height="24"
-      viewBox="0 0 24 24"
-      width="24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
-      />
-    </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      Slot message
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot with action and dismiss button 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-info text-ws-semantic-on-subtle-info"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-info text-ws-semantic-on-subtle-info"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-info"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    With action
+  </span>
+  <button
+    class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-caption-strong-md h-ws-forms-xs rounded-ws-control-md border-ws-dynamic-secondary-default shadow-ws-controls-control bg-ws-static-highlight-subtle text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:border-ws-dynamic-secondary-hover hover:text-ws-dynamic-secondary-hover active:border-ws-dynamic-secondary-pressed active:text-ws-dynamic-secondary-pressed disabled:border-ws-dynamic-secondary-disabled disabled:text-ws-dynamic-secondary-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-5 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small)"
+    data-slot="system-alert-action"
+    type="button"
+  >
+    Review
+  </button>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-info"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -570,71 +438,53 @@ exports[`SystemAlert Snapshots > matches snapshot with action and dismiss button
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      With action
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-caption-strong-md h-ws-forms-xs gap-ws-2 rounded-ws-control-md px-ws-4 border-ws-dynamic-secondary-default shadow-ws-controls-control bg-ws-static-highlight-subtle text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:border-ws-dynamic-secondary-hover hover:text-ws-dynamic-secondary-hover active:border-ws-dynamic-secondary-pressed active:text-ws-dynamic-secondary-pressed disabled:border-ws-dynamic-secondary-disabled disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small)"
-      data-slot="system-alert-action"
-      type="button"
-    >
-      <span
-        class="px-ws-2"
-      >
-        Review
-      </span>
-    </button>
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot with custom className and HTML attributes 1`] = `
 <div
   aria-describedby="system-alert-description"
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive custom-class"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-info text-ws-semantic-on-subtle-info custom-class"
   data-slot="system-alert"
   data-testid="system-alert"
   id="system-alert-id"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-info"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    Styled
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) order-last shrink-0"
+    data-slot="icon-button"
+    type="button"
   >
     <svg
       aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
+      class="remixicon shrink-0 h-ws-9 w-ws-9"
+      data-slot="button-icon"
       fill="currentColor"
       focusable="false"
       height="24"
@@ -643,93 +493,54 @@ exports[`SystemAlert Snapshots > matches snapshot with custom className and HTML
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
+        d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
       />
     </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      Styled
-    </span>
-  </div>
-  <div
-    class="gap-ws-3 flex shrink-0 items-center"
-  >
-    <button
-      aria-label="Dismiss"
-      class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default px-0 typography-caption-strong-md gap-ws-2 rounded-ws-control-md h-ws-forms-xs w-ws-forms-xs bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0"
-      data-slot="icon-button"
-      type="button"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon shrink-0 h-ws-9 w-ws-9"
-        data-slot="button-icon"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"
-        />
-      </svg>
-    </button>
-  </div>
+  </button>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot without a status icon for neutral alerts 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-neutral text-ws-semantic-neutral"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-neutral text-ws-semantic-neutral"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
   >
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      Neutral
-    </span>
-  </div>
+    Neutral
+  </span>
 </div>
 `;
 
 exports[`SystemAlert Snapshots > matches snapshot without dismiss button 1`] = `
 <div
-  class="gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
+  class="gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center [&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0 has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4 not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7 has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7 bg-ws-semantic-info text-ws-semantic-on-subtle-info"
   data-slot="system-alert"
   role="status"
 >
-  <div
-    class="gap-ws-6 flex min-w-0 items-center py-[0.375rem]"
+  <svg
+    aria-hidden="true"
+    class="remixicon size-ws-11 my-ws-4 order-first shrink-0 text-ws-semantic-info"
+    data-slot="system-alert-icon"
+    fill="currentColor"
+    focusable="false"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
   >
-    <svg
-      aria-hidden="true"
-      class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
-      fill="currentColor"
-      focusable="false"
-      height="24"
-      viewBox="0 0 24 24"
-      width="24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z"
-      />
-    </svg>
-    <span
-      class="typography-label-strong-sm"
-      data-slot="system-alert-message"
-    >
-      Persistent
-    </span>
-  </div>
+    <path
+      d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 11V17H13V11H11ZM11 7V9H13V7H11Z"
+    />
+  </svg>
+  <span
+    class="typography-label-strong-sm py-ws-4 -order-1 min-w-0"
+    data-slot="system-alert-message"
+  >
+    Persistent
+  </span>
 </div>
 `;

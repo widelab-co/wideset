@@ -10,12 +10,12 @@ import { contextUsed } from './data';
  */
 export function ContextNotice({ onCompact }: { onCompact: () => void }) {
   return (
-    <InlineAlert
-      status="warning"
-      orientation="vertical"
-      title={`The context is ${contextUsed}% full`}
-      message="Soon Tandem will lose the beginning of this session. Compacting replaces the earlier messages with a summary and keeps the task list, the files changed and your latest exchange."
-    >
+    <InlineAlert status="warning" orientation="vertical">
+      <InlineAlert.Title>{`The context is ${contextUsed}% full`}</InlineAlert.Title>
+      <InlineAlert.Message>
+        Soon Tandem will lose the beginning of this session. Compacting replaces the earlier
+        messages with a summary and keeps the task list, the files changed and your latest exchange.
+      </InlineAlert.Message>
       <InlineAlert.Action onClick={onCompact}>Compact conversation</InlineAlert.Action>
     </InlineAlert>
   );

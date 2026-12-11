@@ -116,6 +116,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [NavigationBar](components/navigation/navigation-bar.md): the top bar: a handful of page links
   or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](components/navigation/progress-stepper.md): named, ordered steps of a flow.
+- [TreeView](components/navigation/tree-view.md): browse a folding hierarchy (files,
+  categories) and pick one item.
 
 ### [Overlays](components/overlays/README.md)
 
