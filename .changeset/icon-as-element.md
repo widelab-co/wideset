@@ -3,4 +3,13 @@
 '@wideset/skills': patch
 ---
 
-Every `icon` prop (and `ActionTile`'s `entity`) also takes an element, `icon={<RiCheckLine />}`, besides the component `icon={RiCheckLine}`. Both render the same; use the element in a React Server Component, where passing the component fails `next build` with "Functions cannot be passed directly to Client Components".
+Every `icon` prop (and `ActionTile`'s `entity`, `TreeView.Icon`'s `expandedIcon`) also takes an element, `icon={<RiCheckLine />}`, besides the component `icon={RiCheckLine}`. Both get the part's size, colour and `aria-hidden`; props written on the element win over the part's. Use the element in a React Server Component, where passing the component fails `next build` with "Functions cannot be passed directly to Client Components". The new `IconSource` type names what these props accept.
+
+**Breaking for code that reads these props:** their types widened from `RemixiconComponentType` to `IconSource`, so code that renders one as a component (`const I = props.icon; <I />`) stops compiling. Render it through a check instead:
+
+```tsx
+import { isValidElement } from 'react';
+
+const { icon: Icon } = props;
+const rendered = isValidElement(Icon) ? Icon : <Icon />;
+```

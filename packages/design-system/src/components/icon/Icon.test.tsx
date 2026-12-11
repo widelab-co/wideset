@@ -21,6 +21,7 @@ import { Tag } from '../tag/Tag';
 import { TextInput } from '../text-input/TextInput';
 import { Thumbnail } from '../thumbnail/Thumbnail';
 import { Tile } from '../tile/Tile';
+import { TreeView } from '../tree-view/TreeView';
 import { Icon } from './Icon';
 
 const cases: Record<string, (icon: IconSource) => ReactNode> = {
@@ -155,6 +156,16 @@ const cases: Record<string, (icon: IconSource) => ReactNode> = {
     </TextInput>
   ),
   'ComboBox.Icon': (icon) => <ComboBox.Icon icon={icon} />,
+  'TreeView.Icon': (icon) => (
+    <TreeView aria-label="Files" defaultExpanded={['src']}>
+      <TreeView.Branch value="src">
+        <TreeView.Row>
+          <TreeView.Icon icon={RiArrowRightSLine} expandedIcon={icon} />
+          <TreeView.Label>src</TreeView.Label>
+        </TreeView.Row>
+      </TreeView.Branch>
+    </TreeView>
+  ),
 };
 
 const html = (node: ReactNode) =>
@@ -189,6 +200,16 @@ describe('Icon', () => {
 
       expect(svg).toHaveClass('size-ws-5', 'shrink-0');
       expect(svg).not.toHaveClass('size-ws-9');
+    });
+
+    it('lets attributes on the element beat the part', () => {
+      const { container } = render(
+        <Icon icon={<RiCheckLine aria-hidden="false" />} aria-hidden="true" focusable="false" />,
+      );
+      const svg = container.querySelector('svg');
+
+      expect(svg).toHaveAttribute('aria-hidden', 'false');
+      expect(svg).toHaveAttribute('focusable', 'false');
     });
 
     it('passes rest props to the svg', () => {

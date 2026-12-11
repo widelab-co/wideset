@@ -17,7 +17,9 @@ export type RemixiconProps = Omit<ComponentProps<RemixiconComponentType>, 'color
 
 /**
  * An icon from `@remixicon/react`, as the component (`RiCheckLine`) or as an element
- * (`<RiCheckLine />`). Both render the same. In a React Server Component pass the element:
- * a component is a function, and React cannot pass a function to a Client Component.
+ * (`<RiCheckLine />`). Both get the part's size, colour and `aria-hidden`; props written on the
+ * element (`className`, `aria-hidden`, `focusable`, `data-slot`) win over the part's. In a React
+ * Server Component pass the element: a component is a function, and React cannot pass a function
+ * to a Client Component.
  */
 export type IconSource = RemixiconComponentType | ReactElement;

@@ -23,16 +23,17 @@ npm install @remixicon/react
 Every icon prop is called `icon` (`entity` on `ActionTile`), on icon parts (`Button.Icon`,
 `Tag.Icon`, `Chip.Icon`, `StatusBadge.Icon`, `Tabs.Icon`, `SegmentedControl.Icon` and `.Item`,
 `TextInput.Icon`, `ComboBox.Icon`, `Tile.Icon`, `ActionTile.Icon` and `.Entity`, `Accordion.Icon`,
-`NavigationBar.Icon`, `Thumbnail.Icon`, `Spreadsheet.ColumnHeaderIcon`) and on components or items
-that hold one icon (`IconButton`, `SplitButton`, `Tile`, `ActionTile`, `Thumbnail`, `Sidebar.Item`,
+`NavigationBar.Icon`, `Thumbnail.Icon`, `Spreadsheet.ColumnHeaderIcon`, `TreeView.Icon` and its
+`expandedIcon`) and on components or items that hold one icon (`IconButton`, `SplitButton`, `Tile`, `ActionTile`, `Thumbnail`, `Sidebar.Item`,
 `TextInput.ClearButton`, `Chip.IconButton`):
 
 - `<Button.Icon icon={RiArrowRightLine} />`
 - `<IconButton icon={RiMoreLine} aria-label="More actions" />`
 
 Each `icon` takes the component (`icon={RiArrowRightLine}`) or an element of it
-(`icon={<RiArrowRightLine />}`); both render the same size, colour and `aria-hidden`. In a client
-file, use the component. In a React Server Component (a Next.js App Router file without
+(`icon={<RiArrowRightLine />}`); both get the part's size, colour and `aria-hidden`. Props
+written on the element (`className`, `aria-hidden`, `focusable`, `data-slot`) win over the
+part's. In a client file, use the component. In a React Server Component (a Next.js App Router file without
 `'use client'`), use the element: React cannot pass a component, which is a function, to a Client
 Component, and `next build` fails with "Functions cannot be passed directly to Client Components".
 
