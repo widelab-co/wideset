@@ -1,8 +1,25 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
+import { Checkbox } from '../checkbox/Checkbox';
+import { CheckboxGroup } from '../checkbox/CheckboxGroup';
+import { ComboBox } from '../combo-box/ComboBox';
+import { DatePicker } from '../datepicker/DatePicker';
+import { DropdownMenu } from '../dropdown/DropdownMenu';
+import { Modal } from '../modal/Modal';
+import { Popup } from '../popup/Popup';
 import { RadioButton } from '../radio-button/RadioButton';
+import { RadioButtonGroup } from '../radio-button/RadioButtonGroup';
+import { SegmentedControl } from '../segmented-control/SegmentedControl';
+import { Select } from '../select/Select';
+import { Sidepanel } from '../sidepanel/Sidepanel';
+import { Slider } from '../slider/Slider';
+import { StatusModal } from '../status-modal/StatusModal';
+import { Switch } from '../switch/Switch';
 import { TextInput } from '../text-input/TextInput';
+import { Textarea } from '../textarea/Textarea';
 import { FormField } from './FormField';
 
 describe('FormField', () => {
@@ -226,6 +243,15 @@ describe('FormField helper text linking', () => {
   it('marks the control invalid while an error shows, even if it sets aria-invalid={false}', () => {
     render(
       <FormField label="Email" htmlFor="email" errorText="Enter an email.">
+        <TextInput id="email" aria-invalid={false} />
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('marks the control invalid while an error shows, even if it sets aria-invalid={false} (native input)', () => {
+    render(
+      <FormField label="Email" htmlFor="email" errorText="Enter an email.">
         <input id="email" aria-invalid={false} />
       </FormField>,
     );
@@ -250,6 +276,21 @@ describe('FormField helper text linking', () => {
       <>
         <span id="extra">Extra</span>
         <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
+          <TextInput id="email" aria-describedby="extra" />
+        </FormField>
+      </>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-describedby',
+      'extra email-hint',
+    );
+  });
+
+  it("keeps a native input's own aria-describedby and uses helperTextId", () => {
+    render(
+      <>
+        <span id="extra">Extra</span>
+        <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
           <input id="email" aria-describedby="extra" />
         </FormField>
       </>,
@@ -261,6 +302,18 @@ describe('FormField helper text linking', () => {
   });
 
   it('does not repeat helperTextId the control already points at', () => {
+    render(
+      <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
+        <TextInput id="email" aria-describedby="email-hint" />
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-describedby',
+      'email-hint',
+    );
+  });
+
+  it('does not repeat helperTextId the control already points at (native input)', () => {
     render(
       <FormField label="Email" htmlFor="email" helperText="Hint" helperTextId="email-hint">
         <input id="email" aria-describedby="email-hint" />
@@ -279,6 +332,232 @@ describe('FormField helper text linking', () => {
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute('aria-describedby');
+  });
+});
+
+const options = [
+  { value: 'pl', label: 'Poland' },
+  { value: 'de', label: 'Germany' },
+];
+
+const controls: [string, () => React.ReactElement, () => HTMLElement][] = [
+  ['TextInput', () => <TextInput id="control" />, () => screen.getByRole('textbox')],
+  ['Textarea', () => <Textarea id="control" />, () => screen.getByRole('textbox')],
+  ['Select', () => <Select id="control" options={options} />, () => screen.getByRole('combobox')],
+  [
+    'ComboBox',
+    () => <ComboBox id="control" options={options} />,
+    () => screen.getByRole('combobox'),
+  ],
+  ['DatePicker', () => <DatePicker id="control" />, () => screen.getByRole('button')],
+  ['Checkbox', () => <Checkbox id="control" />, () => screen.getByRole('checkbox')],
+  ['Switch', () => <Switch id="control" />, () => screen.getByRole('switch')],
+  ['Slider', () => <Slider aria-label="Volume" />, () => screen.getByRole('slider')],
+  [
+    'CheckboxGroup',
+    () => (
+      <CheckboxGroup aria-label="Plans">
+        <Checkbox label="Basic" />
+      </CheckboxGroup>
+    ),
+    () => screen.getByRole('group', { name: 'Plans' }),
+  ],
+  [
+    'RadioButtonGroup',
+    () => (
+      <RadioButtonGroup aria-label="Plan">
+        <RadioButton value="basic" label="Basic" />
+      </RadioButtonGroup>
+    ),
+    () => screen.getByRole('radiogroup'),
+  ],
+  [
+    'SegmentedControl',
+    () => (
+      <SegmentedControl aria-label="View" defaultValue="list">
+        <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+      </SegmentedControl>
+    ),
+    () => screen.getByRole('radiogroup'),
+  ],
+];
+
+describe.each(controls)('FormField with %s', (_name, renderControl, getControl) => {
+  const Wrapped = () => renderControl();
+
+  const linking = (control: React.ReactElement) => {
+    const { unmount } = render(
+      <FormField label="Field" htmlFor="control" errorText="Fix this." helperTextId="field-hint">
+        {control}
+      </FormField>,
+    );
+    const element = getControl();
+    const result = {
+      describedBy: element.getAttribute('aria-describedby')?.split(' '),
+      invalid: element.getAttribute('aria-invalid'),
+    };
+    unmount();
+    return result;
+  };
+
+  it('links the error text when given directly', () => {
+    const { describedBy, invalid } = linking(renderControl());
+    expect(describedBy).toContain('field-hint');
+    expect(invalid).toBe('true');
+  });
+
+  it('links the same way when wrapped in a component that does not forward props', () => {
+    expect(linking(<Wrapped />)).toEqual(linking(renderControl()));
+  });
+});
+
+describe('FormField with nested controls', () => {
+  it('links a checkbox group, not each checkbox in it', () => {
+    render(
+      <FormField label="Plans" errorText="Pick one." helperTextId="plans-hint">
+        <CheckboxGroup aria-label="Plans">
+          <Checkbox label="Basic" />
+          <Checkbox label="Pro" />
+        </CheckboxGroup>
+      </FormField>,
+    );
+    expect(screen.getByRole('group', { name: 'Plans' })).toHaveAttribute(
+      'aria-describedby',
+      'plans-hint',
+    );
+    for (const checkbox of screen.getAllByRole('checkbox')) {
+      expect(checkbox).not.toHaveAttribute('aria-describedby');
+      expect(checkbox).not.toHaveAttribute('aria-invalid');
+    }
+  });
+
+  it('links a radio group, not each radio in it', () => {
+    render(
+      <FormField label="Plan" errorText="Pick one." helperTextId="plan-hint">
+        <RadioButtonGroup aria-label="Plan">
+          <RadioButton value="basic" label="Basic" />
+          <RadioButton value="pro" label="Pro" />
+        </RadioButtonGroup>
+      </FormField>,
+    );
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-describedby', 'plan-hint');
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).not.toHaveAttribute('aria-describedby');
+    }
+  });
+});
+
+const overlays: [string, (control: React.ReactElement) => React.ReactElement][] = [
+  [
+    'Popup',
+    (control) => (
+      <Popup open>
+        <Popup.Trigger>Open</Popup.Trigger>
+        <Popup.Container>{control}</Popup.Container>
+      </Popup>
+    ),
+  ],
+  [
+    'Modal',
+    (control) => (
+      <Modal open>
+        <Modal.Trigger>Open</Modal.Trigger>
+        <Modal.Content>
+          <Modal.Title>Title</Modal.Title>
+          {control}
+        </Modal.Content>
+      </Modal>
+    ),
+  ],
+  [
+    'StatusModal',
+    (control) => (
+      <StatusModal open>
+        <StatusModal.Trigger>Open</StatusModal.Trigger>
+        <StatusModal.Content>
+          <StatusModal.Title>Title</StatusModal.Title>
+          {control}
+        </StatusModal.Content>
+      </StatusModal>
+    ),
+  ],
+  [
+    'Sidepanel',
+    (control) => (
+      <Sidepanel open>
+        <Sidepanel.Trigger>Open</Sidepanel.Trigger>
+        <Sidepanel.Panel>
+          <Sidepanel.Title>Title</Sidepanel.Title>
+          {control}
+        </Sidepanel.Panel>
+      </Sidepanel>
+    ),
+  ],
+  [
+    'DropdownMenu',
+    (control) => (
+      <DropdownMenu open>
+        <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+        <DropdownMenu.Content>{control}</DropdownMenu.Content>
+      </DropdownMenu>
+    ),
+  ],
+];
+
+describe.each(overlays)('FormField with a %s opened from it', (_name, renderOverlay) => {
+  it('does not link a control inside it', () => {
+    render(
+      <FormField label="Owner" errorText="Pick an owner." helperTextId="owner-hint">
+        {renderOverlay(<TextInput aria-label="Search people" />)}
+      </FormField>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Search people', hidden: true });
+    expect(input).not.toHaveAttribute('aria-describedby');
+    expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+describe('FormField with a plain element around a control', () => {
+  it('links the element, not the control inside it', () => {
+    render(
+      <FormField label="Email" errorText="Enter an email." helperTextId="email-hint">
+        <div data-testid="wrapper">
+          <TextInput aria-label="Email" />
+        </div>
+      </FormField>,
+    );
+    expect(screen.getByTestId('wrapper')).toHaveAttribute('aria-describedby', 'email-hint');
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    expect(input).not.toHaveAttribute('aria-describedby');
+    expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+describe('FormField keeps the control mounted', () => {
+  it.each([
+    ['a native input', <input key="input" aria-label="Email" />],
+    [
+      'a plain element around a TextInput',
+      <div key="wrapper">
+        <TextInput aria-label="Email" />
+      </div>,
+    ],
+  ])('keeps the value and focus of %s when an error appears', async (_, child) => {
+    const user = userEvent.setup();
+    const { rerender } = render(<FormField label="Email">{child}</FormField>);
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    await user.type(input, 'ann@');
+
+    rerender(
+      <FormField label="Email" errorText="Enter an email.">
+        {child}
+      </FormField>,
+    );
+
+    const after = screen.getByRole('textbox', { name: 'Email' });
+    expect(after).toBe(input);
+    expect(after).toHaveValue('ann@');
+    expect(after).toHaveFocus();
   });
 });
 

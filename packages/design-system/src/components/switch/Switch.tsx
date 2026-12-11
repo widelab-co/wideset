@@ -4,6 +4,7 @@ import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useFormFieldControl } from '../form-field/FormField.context';
 import { SwitchContext } from './Switch.context';
 import type { SwitchProps, SwitchWithVariants } from './Switch.types';
 import {
@@ -57,6 +58,10 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
       [ariaDescribedBy, registeredDescriptionId ?? renderedDescriptionId]
         .filter(Boolean)
         .join(' ') || undefined;
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': describedBy,
+      'aria-invalid': props['aria-invalid'],
+    });
 
     const containerClassName = cn(
       'gap-ws-7 flex w-fit items-center',
@@ -78,9 +83,9 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
         )}
         id={switchId}
         disabled={disabled}
-        aria-describedby={describedBy}
         data-slot="switch"
         {...props}
+        {...fieldAria}
       >
         <SwitchPrimitive.Thumb
           className={cn(

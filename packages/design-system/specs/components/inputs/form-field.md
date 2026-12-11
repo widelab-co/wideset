@@ -70,9 +70,9 @@ FormField's props.
 - Error: `errorText` shows with an icon in its place; the helper comes back once you clear it.
 - Warning: there is no warning state. Put an advisory in `helperText`.
 
-Validation is yours; FormField shows the message. For a single child element it adds the helper
-or error id to the control's `aria-describedby` (keeping ids already there) and sets
-`aria-invalid` while `errorText` is set. The error text is a `role="alert"`, so a screen reader
+Validation is yours; FormField shows the message. It adds the helper or error id to the
+control's `aria-describedby` (keeping ids already there) and sets `aria-invalid` while
+`errorText` is set, also when the control sits inside a component of your own. The error text is a `role="alert"`, so a screen reader
 announces it when it appears. The red look is not automatic: set `variant="danger"` on
 the TextInput, Textarea, Select, MultiSelect or ComboBox. Show errors after blur or submit, not on
 the first keystroke; `useShake` on the control flags a rejected submit with motion.
@@ -114,8 +114,8 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
   <TextInput variant="danger" />
 </FormField>
 
-// Don't: several children; only a single element gets aria-describedby
-<FormField label="Name" helperText="As on your ID.">
+// Don't: two controls under one label; the label names only one of them
+<FormField label="Name" htmlFor="first" helperText="As on your ID.">
   <TextInput id="first" />
   <TextInput id="last" />
 </FormField>
@@ -127,12 +127,18 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
   among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
   and the `ref` reach the root.
-- The control is wired only when `children` is one element (not a Fragment). Wrap several
-  controls and wire `aria-describedby` yourself with `helperTextId`.
+- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
+  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
+  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
+  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
+  pass it `aria-describedby={helperTextId}` yourself. A `RadioButton.Group asChild` whose child
+  sets its own `aria-describedby` or `aria-invalid` keeps the child's values, not the field's.
+- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
+  FormField adds its helper text id to the element's own `aria-describedby` and sets
+  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
+  props on to it.
 - The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
   child. A group inside a wrapper element gets the regular field spacing.
-- Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on
-  `Select.Trigger`.
 - `errorText` is a string; pass `''` or `undefined` to clear it.
 
 ## API

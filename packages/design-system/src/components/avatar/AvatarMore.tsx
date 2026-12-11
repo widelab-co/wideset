@@ -1,15 +1,19 @@
+import { useId } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { MoreProps } from './Avatar.types';
-import { moreVariants } from './Avatar.variants';
-import { useAvatarGroupContext } from './AvatarGroup.context';
+import { groupItemVariants, moreVariants } from './Avatar.variants';
+import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
 
 /**
  * Trailing slot in an `Avatar.Group` — an overflow badge, or an action. Inherits
  * `size` and `shape` from the group. Inert without an `onClick`.
  */
-const AvatarMore = ({ size, shape, className, children, onClick, ...props }: MoreProps) => {
+const AvatarMore = ({ size, shape, className, children, onClick, style, ...props }: MoreProps) => {
   const context = useAvatarGroupContext();
+  const id = useId();
+  const order = useAvatarGroupHues()?.order(id);
+  const orderedStyle = order === undefined ? style : { ...style, ...avatarOrderStyle(order) };
 
   const styles = cn(
     onClick
@@ -19,6 +23,7 @@ const AvatarMore = ({ size, shape, className, children, onClick, ...props }: Mor
           'active:bg-ws-dynamic-secondary-alpha-strong-pressed',
         ].join(' ')
       : 'cursor-default',
+    groupItemVariants({ layout: context?.layout }),
     moreVariants({
       size: size || context?.size,
       shape: shape || context?.shape,
@@ -28,14 +33,21 @@ const AvatarMore = ({ size, shape, className, children, onClick, ...props }: Mor
 
   if (!onClick) {
     return (
-      <span data-slot="avatar-more" className={styles} {...props}>
+      <span data-slot="avatar-more" className={styles} style={orderedStyle} {...props}>
         {children}
       </span>
     );
   }
 
   return (
-    <button data-slot="avatar-more" className={styles} onClick={onClick} type="button" {...props}>
+    <button
+      data-slot="avatar-more"
+      className={styles}
+      style={orderedStyle}
+      onClick={onClick}
+      type="button"
+      {...props}
+    >
       {children}
     </button>
   );

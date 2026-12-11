@@ -7,9 +7,9 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 3;"
+      style="--avatar-order: 0;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full outline-ws-static-container outline-2 outline-solid bg-ws-non-semantic-yellow-subtle text-ws-non-semantic-yellow-on-subtle"
@@ -19,9 +19,9 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
       </span>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 2;"
+      style="--avatar-order: 1;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full outline-ws-static-container outline-2 outline-solid bg-ws-non-semantic-indigo-subtle text-ws-non-semantic-indigo-on-subtle"
@@ -31,9 +31,9 @@ exports[`Avatar > Snapshots > should match snapshot for a group with an overflow
       </span>
     </span>
     <span
-      class="cursor-default relative box-border inline-flex shrink-0 items-center justify-center text-ws-static-base transition-colors bg-ws-dynamic-secondary-alpha-strong-default typography-caption-strong-md h-ws-14 w-ws-14 [&_svg]:size-ws-9 rounded-full"
+      class="cursor-default z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))] relative box-border inline-flex shrink-0 items-center justify-center text-ws-static-base transition-colors bg-ws-dynamic-secondary-alpha-strong-default typography-caption-strong-md h-ws-14 w-ws-14 [&_svg]:size-ws-9 rounded-full"
       data-slot="avatar-more"
-      style="z-index: 1;"
+      style="--avatar-order: 2;"
     >
       +1
     </span>
@@ -48,9 +48,9 @@ exports[`Avatar > Snapshots > should match snapshot for a large group with a sel
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 2;"
+      style="--avatar-order: 0;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-md h-ws-16 w-ws-16 [&_svg]:size-ws-11 [--mask-edge:0.5px] [--mask-position:7px] [--mask-radius:7px] rounded-full mask-[radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))] [mask-clip:no-clip] [mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [mask-repeat:no-repeat] [--mask-bleed:6px] [-webkit-mask-clip:no-clip] [-webkit-mask-image:radial-gradient(circle_at_calc(100%-var(--mask-position)-var(--mask-bleed))_calc(100%-var(--mask-position)-var(--mask-bleed)),transparent_var(--mask-radius),black_calc(var(--mask-radius)_+_var(--mask-edge)))] [-webkit-mask-position:calc(-1*var(--mask-bleed))_calc(-1*var(--mask-bleed))] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:calc(100%_+_2*var(--mask-bleed))_calc(100%_+_2*var(--mask-bleed))] outline-ws-static-container outline-solid outline-3 bg-ws-non-semantic-yellow-subtle text-ws-non-semantic-yellow-on-subtle"
@@ -74,9 +74,9 @@ exports[`Avatar > Snapshots > should match snapshot for a large group with a sel
       </div>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 1;"
+      style="--avatar-order: 1;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-md h-ws-16 w-ws-16 [&_svg]:size-ws-11 [--mask-edge:0.5px] [--mask-position:7px] [--mask-radius:7px] rounded-full outline-ws-static-container outline-solid outline-3 bg-ws-non-semantic-indigo-subtle text-ws-non-semantic-indigo-on-subtle"
@@ -101,6 +101,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`
       <span
         class="relative inline-flex"
         data-slot="avatar"
+        style="--avatar-order: 0;"
       >
         <span
           class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full bg-ws-non-semantic-orange-subtle text-ws-non-semantic-orange-on-subtle"
@@ -112,6 +113,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`
       <span
         class="relative inline-flex"
         data-slot="avatar"
+        style="--avatar-order: 1;"
       >
         <span
           class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full bg-ws-non-semantic-lime-subtle text-ws-non-semantic-lime-on-subtle"
@@ -123,6 +125,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`
       <span
         class="relative inline-flex"
         data-slot="avatar"
+        style="--avatar-order: 2;"
       >
         <span
           class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full bg-ws-non-semantic-teal-subtle text-ws-non-semantic-teal-on-subtle"
@@ -134,6 +137,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`
       <span
         class="relative inline-flex"
         data-slot="avatar"
+        style="--avatar-order: 3;"
       >
         <span
           class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full bg-ws-non-semantic-brand-subtle text-ws-non-semantic-brand-on-subtle"
@@ -145,6 +149,7 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in grid layout 1`
       <span
         class="relative inline-flex"
         data-slot="avatar"
+        style="--avatar-order: 4;"
       >
         <span
           class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full bg-ws-non-semantic-violet-subtle text-ws-non-semantic-violet-on-subtle"
@@ -165,9 +170,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 3;"
+      style="--avatar-order: 0;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full outline-ws-static-container outline-2 outline-solid bg-ws-non-semantic-yellow-subtle text-ws-non-semantic-yellow-on-subtle"
@@ -177,9 +182,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
       </span>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 2;"
+      style="--avatar-order: 1;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full outline-ws-static-container outline-2 outline-solid bg-ws-non-semantic-indigo-subtle text-ws-non-semantic-indigo-on-subtle"
@@ -189,9 +194,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar in group 1`] = `
       </span>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 1;"
+      style="--avatar-order: 2;"
     >
       <span
         class="relative box-border inline-flex shrink-0 items-center justify-center object-cover typography-label-strong-sm h-ws-14 w-ws-14 [&_svg]:size-ws-9 [--mask-edge:0.5px] [--mask-position:6px] [--mask-radius:6px] rounded-full outline-ws-static-container outline-2 outline-solid bg-ws-non-semantic-purple-subtle text-ws-non-semantic-purple-on-subtle"
@@ -239,9 +244,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
     data-slot="avatar-group"
   >
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 3;"
+      style="--avatar-order: 0;"
     >
       <div
         aria-hidden="true"
@@ -275,9 +280,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
       </div>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 2;"
+      style="--avatar-order: 1;"
     >
       <div
         aria-hidden="true"
@@ -311,9 +316,9 @@ exports[`Avatar > Snapshots > should match snapshot for avatar with status 1`] =
       </div>
     </span>
     <span
-      class="relative inline-flex"
+      class="relative inline-flex z-[calc(var(--ws-z-index-masked)-var(--avatar-order,0))]"
       data-slot="avatar"
-      style="z-index: 1;"
+      style="--avatar-order: 2;"
     >
       <div
         aria-hidden="true"
