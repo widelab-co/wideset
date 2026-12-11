@@ -1,5 +1,18 @@
 # @wideset/skills
 
+## 1.3.0
+
+### Patch Changes
+
+- 93689de: `InlineAlert` and `SystemAlert` have one way to write their content, the parts, and the parts now work when passed from a React Server Component, wrapped in your own component or loaded with `React.lazy`: the alert lays them out by `data-slot` instead of reading its children. `InlineAlert.Title`, `InlineAlert.Message` and `SystemAlert.Message` render their own `span`, take `className` and other props (`id`, `aria-*`, `data-*`) and forward `ref`; both `Action` parts forward `ref` too.
+- 62fe7c8: New `Count`: how many items sit behind a label (a tab, a list group, a section heading, a filter). By default it is the plain grey number read with the label before it; `contained` draws it in a 24px outlined pill, for a count beside an icon or on its own.
+- fb5a2fd: New `Shortcut` component shows the keyboard shortcut for an action, one `Shortcut.Key` per key (`⌘ ⇧ ⌥ ⌃` read by name, `↵ ↑ ↓ ← →` drawn as icons), in a `strong` cap or `weak` inline, with an `inverse` variant for dark surfaces such as Tooltip; `useModifier()` gives the shortcut modifier for the user's platform (`⌘` on Apple devices, `Ctrl` elsewhere); the skills know when to use it.
+- e21d59d: `Sidebar` gains collapsible groups: `Sidebar.Group` (`SidebarGroup`; `open` / `defaultOpen` / `onOpenChange`) folds the rows in its `Sidebar.GroupContent` (`SidebarGroupContent`) under a head, either a `Sidebar.Item` with a `Sidebar.GroupTrigger` (`SidebarGroupTrigger`) chevron beside it or a `<Sidebar.SectionHeader collapsible>`. Both toggles are buttons with `aria-expanded`; collapsed, the rail hides an item group's chevron and rows and keeps a collapsible section's chevron.
+- 8ab918d: `wideset-build` points agents at the new `## Tokens` section of each component's Markdown page and at `/graph.json`, so a surface Wideset has no component for takes the classes of the component beside it.
+- 62fe7c8: Tabs: with the divider on, a `regular` list is full width, so its bottom line runs across the container; the tabs stay left-aligned and the underline still sits under the active tab. `divider={false}` keeps the list fitted to its tabs.
+- afde814: New `TextLink` component for a link inside running text: it keeps the sentence's size and weight and adds the primary colour and an underline, always or only on hover and focus (`underline="hover"`); the skills pick it over `LinkButton` for inline links.
+- 88deae3: Add `TreeView`, a hierarchy whose levels fold open and shut (files and folders, nested categories), with parts `TreeView.Branch` (a folder: a `TreeView.Row` and a `TreeView.Group`), `TreeView.Item` (a leaf: a `TreeView.Row`), `.Icon`, `.Label` and `.Suffix`, one selected leaf (`value` / `onValueChange`), open branches as state (`expanded` / `onExpandedChange`) and the WAI-ARIA tree keyboard. Skills: `wideset-build` knows when to use it.
+
 ## 1.2.0
 
 ### Minor Changes

@@ -1,5 +1,29 @@
 # @wideset/react
 
+## 1.3.0
+
+### Minor Changes
+
+- 93689de: `InlineAlert` and `SystemAlert` have one way to write their content, the parts, and the parts now work when passed from a React Server Component, wrapped in your own component or loaded with `React.lazy`: the alert lays them out by `data-slot` instead of reading its children. `InlineAlert.Title`, `InlineAlert.Message` and `SystemAlert.Message` render their own `span`, take `className` and other props (`id`, `aria-*`, `data-*`) and forward `ref`; both `Action` parts forward `ref` too.
+- 62fe7c8: New `Count`: how many items sit behind a label (a tab, a list group, a section heading, a filter). By default it is the plain grey number read with the label before it; `contained` draws it in a 24px outlined pill, for a count beside an icon or on its own.
+- fb5a2fd: New `Shortcut` component shows the keyboard shortcut for an action, one `Shortcut.Key` per key (`⌘ ⇧ ⌥ ⌃` read by name, `↵ ↑ ↓ ← →` drawn as icons), in a `strong` cap or `weak` inline, with an `inverse` variant for dark surfaces such as Tooltip; `useModifier()` gives the shortcut modifier for the user's platform (`⌘` on Apple devices, `Ctrl` elsewhere); the skills know when to use it.
+- e21d59d: `Sidebar` gains collapsible groups: `Sidebar.Group` (`SidebarGroup`; `open` / `defaultOpen` / `onOpenChange`) folds the rows in its `Sidebar.GroupContent` (`SidebarGroupContent`) under a head, either a `Sidebar.Item` with a `Sidebar.GroupTrigger` (`SidebarGroupTrigger`) chevron beside it or a `<Sidebar.SectionHeader collapsible>`. Both toggles are buttons with `aria-expanded`; collapsed, the rail hides an item group's chevron and rows and keeps a collapsible section's chevron.
+- 62fe7c8: Tabs: with the divider on, a `regular` list is full width, so its bottom line runs across the container; the tabs stay left-aligned and the underline still sits under the active tab. `divider={false}` keeps the list fitted to its tabs.
+- afde814: New `TextLink` component for a link inside running text: it keeps the sentence's size and weight and adds the primary colour and an underline, always or only on hover and focus (`underline="hover"`); the skills pick it over `LinkButton` for inline links.
+- 88deae3: Add `TreeView`, a hierarchy whose levels fold open and shut (files and folders, nested categories), with parts `TreeView.Branch` (a folder: a `TreeView.Row` and a `TreeView.Group`), `TreeView.Item` (a leaf: a `TreeView.Row`), `.Icon`, `.Label` and `.Suffix`, one selected leaf (`value` / `onValueChange`), open branches as state (`expanded` / `onExpandedChange`) and the WAI-ARIA tree keyboard. Skills: `wideset-build` knows when to use it.
+
+### Patch Changes
+
+- 7e212b7: `Button` and `Breadcrumbs.Item` give their text the 2px inset in CSS instead of wrapping string children, so text from another component (`<Trans id="save" />`) is spaced like text written directly. The look does not change.
+- 0c2e7af: The clear button in `Select`, `MultiSelect` and `ComboBox` takes the `IconButton` radius for its size instead of a circle, as in Figma (6px in a small field, 8px in a medium or large one); in `TextInput.ClearButton` and `Search` it is 6px in a small field (was 8px).
+- fe498cc: When updating an existing registry install with `--overwrite`, update imports from parent component files to use the file named after each export: `ComboBoxIcon`, `ComboBoxPrefix`, `ModalTrigger`, `MultiSelectContent`, `MultiSelectGroup`, `MultiSelectLabel`, `MultiSelectSeparator`, `MultiSelectTrigger`, `SelectGroup`, `SelectItemIndicator`, `SelectItemText`, `SelectValue`, `StatusModalClose`, `StatusModalTrigger`, `TooltipPortal`, and `TooltipTrigger`. Imports from `@wideset/react` still work as before.
+- 6ec0008: Render breadcrumbs inside React fragments as separate list items with the expected separators and current-page state.
+- c6bbcdb: Fix FormField spacing for checkbox and radio groups and horizontal helper text, and skip the empty label row for self-labelled controls.
+- 8ab918d: DropdownMenu, Select, MultiSelect and the Toast container keep the classes of their menu surface, list, search field and screen position in their variants files instead of inline, with no change to how they look.
+- 441aa5d: Link the `RadioButton` `description` prop and `RadioButton.Description` to the radio as accessible descriptions, preserving any existing description references.
+- f86b000: `Select`, `MultiSelect` and `Pagination.Numbers` forward their `ref` (to the trigger button, and to the page numbers row). They now work inside `asChild` wrappers on React 18, and a passed ref no longer replaces the one they use internally, so focus still returns to the trigger after clearing.
+- 8946d1f: Show a neutral image fallback when images or logos in `FileItem.Thumbnail` fail to load, preserving alternative text and retrying when the source changes.
+
 ## 1.2.0
 
 ### Breaking changes
