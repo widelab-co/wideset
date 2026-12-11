@@ -1,9 +1,11 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { Button } from '../button/Button';
+import { Modal } from '../modal/Modal';
 import { Sidepanel } from './Sidepanel';
+import type { SidepanelCloseProps } from './Sidepanel.types';
 
 describe('Sidepanel', () => {
   describe('Rendering', () => {
@@ -67,6 +69,23 @@ describe('Sidepanel', () => {
         expect(document.querySelector('.custom-panel')).toBeInTheDocument();
       });
     });
+
+    it('renders the panel and scrim in the supplied portal container', async () => {
+      const { container: portalHost } = render(<div />);
+
+      render(
+        <Sidepanel defaultOpen>
+          <Sidepanel.Panel portalContainer={portalHost} aria-describedby={undefined}>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+          </Sidepanel.Panel>
+        </Sidepanel>,
+      );
+
+      expect(portalHost).toContainElement(
+        await screen.findByRole('dialog', { name: 'Order details' }),
+      );
+      expect(portalHost.querySelector('[data-slot="sidepanel-overlay"]')).toBeInTheDocument();
+    });
   });
 
   describe('Interaction', () => {
@@ -122,6 +141,55 @@ describe('Sidepanel', () => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       });
     });
+
+    it('dismisses the panel with the default close icon button', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Sidepanel defaultOpen>
+          <Sidepanel.Panel aria-describedby={undefined}>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+            <Sidepanel.Close aria-label={undefined} />
+          </Sidepanel.Panel>
+        </Sidepanel>,
+      );
+
+      const close = screen.getByRole('button', { name: 'Close sidepanel' });
+      expect(close.querySelector('svg')).toBeInTheDocument();
+      await user.click(close);
+
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('requires asChild and a single element for custom close controls', () => {
+      expectTypeOf<{ children: string }>().not.toMatchTypeOf<SidepanelCloseProps>();
+      expectTypeOf<{ asChild: true; children: string }>().not.toMatchTypeOf<SidepanelCloseProps>();
+      expectTypeOf<{ asChild: true }>().not.toMatchTypeOf<SidepanelCloseProps>();
+    });
+
+    it('keeps the drawer layer when a sidepanel opens a modal', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Sidepanel defaultOpen>
+          <Sidepanel.Panel aria-describedby={undefined}>
+            <Sidepanel.Title>Order details</Sidepanel.Title>
+            <Modal>
+              <Modal.Trigger>Confirm shipment</Modal.Trigger>
+              <Modal.Content aria-describedby={undefined}>
+                <Modal.Title>Confirm shipment</Modal.Title>
+              </Modal.Content>
+            </Modal>
+          </Sidepanel.Panel>
+        </Sidepanel>,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Confirm shipment' }));
+
+      expect(screen.getByRole('dialog', { name: 'Confirm shipment' })).toHaveClass('z-ws-modal');
+      expect(document.querySelector('[data-slot="sidepanel-panel"]')).toHaveClass('z-ws-drawer');
+      expect(document.querySelector('[data-slot="sidepanel-overlay"]')).toHaveClass('z-ws-drawer');
+    });
   });
 });
 
@@ -172,12 +240,14 @@ describe('data-slot', () => {
       <Sidepanel defaultOpen>
         <Sidepanel.Trigger>Open</Sidepanel.Trigger>
         <Sidepanel.Panel>
-          <Sidepanel.Actions>
-            <Sidepanel.Close>Close</Sidepanel.Close>
-          </Sidepanel.Actions>
           <Sidepanel.Header>
-            <Sidepanel.Title>Title</Sidepanel.Title>
-            <Sidepanel.Description>Description</Sidepanel.Description>
+            <div>
+              <Sidepanel.Title>Title</Sidepanel.Title>
+              <Sidepanel.Description>Description</Sidepanel.Description>
+            </div>
+            <Sidepanel.Actions>
+              <Sidepanel.Close aria-label="Close order details" />
+            </Sidepanel.Actions>
           </Sidepanel.Header>
           <Sidepanel.Content>Content</Sidepanel.Content>
           <Sidepanel.Footer>Footer</Sidepanel.Footer>
@@ -185,12 +255,14 @@ describe('data-slot', () => {
       </Sidepanel>,
     );
     await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
-    const slot = (name: string) => document.querySelector(`[data-slot="${name}"]`);
+    const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot="${name}"]`);
     expect(screen.getByText('Open')).toHaveAttribute('data-slot', 'sidepanel-trigger');
     expect(slot('sidepanel-overlay')).toBeInTheDocument();
     expect(screen.getByRole('dialog')).toHaveAttribute('data-slot', 'sidepanel-panel');
-    expect(slot('sidepanel-actions')).toContainElement(screen.getByText('Close'));
-    expect(screen.getByText('Close')).toHaveAttribute('data-slot', 'sidepanel-close');
+    expect(slot('sidepanel-header')).toContainElement(slot('sidepanel-actions'));
+    const close = screen.getByRole('button', { name: 'Close order details' });
+    expect(slot('sidepanel-actions')).toContainElement(close);
+    expect(close).toHaveAttribute('data-slot', 'sidepanel-close');
     expect(slot('sidepanel-header')).toContainElement(screen.getByText('Title'));
     expect(screen.getByText('Title')).toHaveAttribute('data-slot', 'sidepanel-title');
     expect(screen.getByText('Description')).toHaveAttribute('data-slot', 'sidepanel-description');

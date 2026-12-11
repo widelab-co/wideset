@@ -10,11 +10,20 @@ import { SidepanelOverlay } from './SidepanelOverlay';
 const SidepanelPanel = React.forwardRef<
   React.ComponentRef<typeof SidepanelPrimitive.Content>,
   SidepanelPanelProps
->(({ side = 'right', size, className, children, defaultMotion, ...props }, ref) => {
+>((panelProps, ref) => {
+  const {
+    side = 'right',
+    size,
+    className,
+    children,
+    portalContainer,
+    defaultMotion,
+    ...props
+  } = panelProps;
   const motion = useDefaultMotion(defaultMotion);
 
   return (
-    <SidepanelPrimitive.Portal>
+    <SidepanelPrimitive.Portal container={portalContainer}>
       <SidepanelOverlay defaultMotion={motion} />
       <SidepanelPrimitive.Content
         ref={ref}

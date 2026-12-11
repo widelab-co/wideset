@@ -75,25 +75,24 @@ export function TemplatePanel({
   return (
     <Sidepanel open={open} onOpenChange={onOpenChange}>
       <Sidepanel.Panel size="sm">
-        <Sidepanel.Actions>
-          <Sidepanel.Close asChild>
-            <IconButton
-              variant="secondary"
-              preset="border"
-              size="sm"
-              icon={RiCloseLine}
-              aria-label="Close"
-            />
-          </Sidepanel.Close>
-        </Sidepanel.Actions>
-
         <Sidepanel.Header>
-          <div className="pr-ws-16">
+          <div>
             <Sidepanel.Title>{template.name}</Sidepanel.Title>
             <Sidepanel.Description>
               {`${KIND_LABEL[template.kind]} · By ${makerName(template.by)}`}
             </Sidepanel.Description>
           </div>
+          <Sidepanel.Actions>
+            <Sidepanel.Close asChild>
+              <IconButton
+                variant="secondary"
+                preset="border"
+                size="sm"
+                icon={RiCloseLine}
+                aria-label="Close"
+              />
+            </Sidepanel.Close>
+          </Sidepanel.Actions>
         </Sidepanel.Header>
 
         <Sidepanel.Content className="gap-ws-12 flex flex-col">
