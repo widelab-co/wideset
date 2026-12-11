@@ -30,11 +30,17 @@ export { ActionTileIcon } from './components/action-tile/ActionTileIcon';
 export { ActionTileTitle } from './components/action-tile/ActionTileTitle';
 export { AppShell } from './components/app-shell/AppShell';
 export type {
+  AppShellActionsProps,
   AppShellDirection,
+  AppShellHeaderProps,
   AppShellMainProps,
   AppShellProps,
+  AppShellTriggerProps,
 } from './components/app-shell/AppShell.types';
+export { AppShellActions } from './components/app-shell/AppShellActions';
+export { AppShellHeader } from './components/app-shell/AppShellHeader';
 export { AppShellMain } from './components/app-shell/AppShellMain';
+export { AppShellTrigger } from './components/app-shell/AppShellTrigger';
 export { Avatar } from './components/avatar/Avatar';
 export type { AvatarColor } from './components/avatar/Avatar.colors';
 export type {

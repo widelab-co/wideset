@@ -2,14 +2,10 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { AppShellContext } from '../app-shell/AppShell.context';
-import { SidebarContext } from './Sidebar.context';
-import type { SidebarProps } from './Sidebar.types';
-import {
-  sidebarMotionVariants,
-  sidebarSurfaceByDirection,
-  sidebarVariants,
-} from './Sidebar.variants';
+import { SidebarContext, SidebarHostContext } from './Sidebar.context';
+import { useIsomorphicLayoutEffect } from './Sidebar.hooks';
+import type { SidebarContextValue, SidebarProps } from './Sidebar.types';
+import { sidebarMotionVariants, sidebarVariants } from './Sidebar.variants';
 
 const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
   (
@@ -27,8 +23,8 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    const direction = React.useContext(AppShellContext)?.direction;
-    const surface = surfaceProp ?? (direction ? sidebarSurfaceByDirection[direction] : 'page');
+    const host = React.useContext(SidebarHostContext);
+    const surface = surfaceProp ?? host?.surface ?? 'page';
     const [internalCollapsed, setInternalCollapsed] = React.useState(!!defaultCollapsed);
     const isControlled = collapsed !== undefined;
     const isCollapsed = isControlled ? !!collapsed : internalCollapsed;
@@ -45,10 +41,20 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
       onCollapsedChange?.(next);
     }, [isControlled, onCollapsedChange, isCollapsed]);
 
-    const contextValue = React.useMemo(
+    const contextValue = React.useMemo<SidebarContextValue>(
       () => ({ isCollapsed, toggle, motion, sidebarId }),
       [isCollapsed, toggle, motion, sidebarId],
     );
+
+    const register = host?.register;
+    useIsomorphicLayoutEffect(() => {
+      if (!register) return;
+
+      const isOwn = (current: SidebarContextValue | null) => current?.sidebarId === sidebarId;
+      register((current) => (current && !isOwn(current) ? current : contextValue));
+
+      return () => register((current) => (isOwn(current) ? null : current));
+    }, [register, contextValue, sidebarId]);
 
     return (
       <SidebarContext.Provider value={contextValue}>
