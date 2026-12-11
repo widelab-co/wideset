@@ -3,6 +3,7 @@ import * as RadioGroup from '@radix-ui/react-radio-group';
 import React, { Children, Fragment, isValidElement, useEffect, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import { useSegmentedControlContext } from './SegmentedControl.context';
 import type { SegmentedControlItemProps } from './SegmentedControl.types';
 import {
@@ -53,7 +54,7 @@ const hasReferencedName = (item: HTMLElement, id: string) => {
 };
 
 const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
-  ({ className, children, icon: Icon, ...props }, ref) => {
+  ({ className, children, icon, ...props }, ref) => {
     const { size, variant, motion } = useSegmentedControlContext();
     // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
     const childArray = flattenFragments(children);
@@ -61,7 +62,7 @@ const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedContro
     const hasLabel = childArray.some((child) =>
       typeof child === 'string' ? child.trim() !== '' : !isIconChild(child),
     );
-    const iconOnly = !hasLabel && (Boolean(Icon) || hasIconChild);
+    const iconOnly = !hasLabel && (Boolean(icon) || hasIconChild);
     const ariaLabel = props['aria-label'];
     const ariaLabelledby = props['aria-labelledby'];
     const itemRef = useRef<HTMLButtonElement>(null);
@@ -97,8 +98,9 @@ const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedContro
         data-slot="segmented-control-item"
         {...props}
       >
-        {Icon && (
+        {icon && (
           <Icon
+            icon={icon}
             data-slot="segmented-control-icon"
             aria-hidden="true"
             focusable="false"

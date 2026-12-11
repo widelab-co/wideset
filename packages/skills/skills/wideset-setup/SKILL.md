@@ -126,6 +126,8 @@ export default function Page() {
 
 The dotted form (`Card.Header`) is fine in client components. Every member has a named export: `Component` + `Member`.
 
+In a Server Component, pass icons as elements: `<ButtonIcon icon={<RiCheckLine />} />`, not `icon={RiCheckLine}`. A component is a function, and React cannot pass a function to a Client Component (`next build` fails with "Functions cannot be passed directly to Client Components"). In client components either form works and looks the same. The component form works on every version; the element form needs a release that has it. If the `icon` type rejects an element, the installed `@wideset/react` (or the registry copy) is older: update it, or keep the component in a `'use client'` file.
+
 `create-next-app` turns on `cacheComponents`, and a prerender stops at code that reads the clock while rendering. `Calendar` placed directly on a page and `DateRangePicker` with `defaultDatePreset` need today's date: pass `today` or wrap them in `<Suspense>`. Other components prerender as they are.
 
 ## The app's own global CSS

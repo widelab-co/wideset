@@ -2,6 +2,7 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import { useSidebarContext } from './Sidebar.context';
 import type { SidebarItemProps } from './Sidebar.types';
 import {
@@ -15,7 +16,7 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
   (
     {
       asChild = false,
-      icon: Icon,
+      icon,
       label,
       suffix,
       suffixOnHover = false,
@@ -57,7 +58,7 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
         {...props}
       >
         {asChild ? <Slottable>{children}</Slottable> : null}
-        {Icon ? <Icon className={sidebarItemIconVariants({ active })} /> : null}
+        {icon ? <Icon icon={icon} className={sidebarItemIconVariants({ active })} /> : null}
         {isCollapsed ? null : (
           <span className="typography-label-strong-sm min-w-0 flex-1 truncate">{label}</span>
         )}

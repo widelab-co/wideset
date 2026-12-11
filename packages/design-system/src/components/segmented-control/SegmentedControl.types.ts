@@ -1,5 +1,4 @@
 import type * as RadioGroup from '@radix-ui/react-radio-group';
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ComponentPropsWithoutRef,
@@ -11,6 +10,7 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { IconSource } from '../../types/icon.types';
 import type {
   segmentedControlItemVariants,
   segmentedControlVariants,
@@ -51,8 +51,8 @@ export type SegmentedControlProps = {
 
 /** An icon rendered within `SegmentedControl`. */
 export type SegmentedControlIconProps = {
-  /** Icon component from `@remixicon/react` to render inside the item. */
-  icon: RemixiconComponentType;
+  /** Remix icon rendered inside the item (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 } & HTMLAttributes<HTMLDivElement>;
 
 /**
@@ -70,21 +70,21 @@ type SegmentedControlItemIconProps =
       icon?: undefined;
     }
   | {
-      /** Icon component from `@remixicon/react`. */
-      icon: RemixiconComponentType;
+      /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+      icon: IconSource;
       /** Content rendered inside the component. */
       children: ReactNode;
     }
   | {
-      /** Icon component from `@remixicon/react`. */
-      icon: RemixiconComponentType;
+      /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+      icon: IconSource;
       children?: never;
       /** Accessible name for an icon-only item. */
       'aria-label': string;
     }
   | {
-      /** Icon component from `@remixicon/react`. */
-      icon: RemixiconComponentType;
+      /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+      icon: IconSource;
       children?: never;
       /** ID of the element providing the accessible name for an icon-only item. */
       'aria-labelledby': string;

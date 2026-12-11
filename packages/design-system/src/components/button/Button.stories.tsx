@@ -1,4 +1,4 @@
-import { RiBugLine } from '@remixicon/react';
+import { RiArrowRightLine, RiBugLine, RiDownloadLine } from '@remixicon/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
@@ -6,6 +6,7 @@ import { exampleStory } from '../../stories/example';
 import { Card } from '../card/Card';
 import { Button } from './Button';
 import type { ButtonProps } from './Button.types';
+import { ButtonIcon } from './ButtonIcon';
 import IconsExample from './examples/button/icons';
 import iconsSource from './examples/button/icons?raw';
 import PresetsExample from './examples/button/presets';
@@ -244,4 +245,31 @@ export const Composition: Story = {
     variant: 'success',
     preset: 'border',
   },
+};
+
+export const ServerComponent: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "In a Server Component, such as a Next.js page without `'use client'`, pass the icon as an element and use the named export `ButtonIcon`. React cannot hand an icon component to a Client Component, and the element renders the same.",
+      },
+    },
+  },
+  argTypes: {
+    children: { table: { disable: true } },
+  },
+  render: (args) => (
+    <div className="gap-ws-12 flex flex-wrap items-center">
+      <Button {...args} preset="border">
+        <ButtonIcon icon={<RiDownloadLine />} />
+        Download invoice
+      </Button>
+      <Button {...args}>
+        Continue
+        <ButtonIcon icon={<RiArrowRightLine />} />
+      </Button>
+    </div>
+  ),
+  args: Default.args,
 };

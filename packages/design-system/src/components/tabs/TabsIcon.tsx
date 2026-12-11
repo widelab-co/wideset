@@ -1,9 +1,11 @@
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import type { TabsIconProps } from './Tabs.types';
 
-const TabsIcon = ({ icon: Icon, className, disabled, ...props }: TabsIconProps) => (
+const TabsIcon = ({ icon, className, disabled, ...props }: TabsIconProps) => (
   <Icon
+    icon={icon}
     aria-hidden="true"
     focusable="false"
     className={cn(

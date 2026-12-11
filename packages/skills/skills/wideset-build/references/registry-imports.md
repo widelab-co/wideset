@@ -333,4 +333,5 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { TooltipArrowProps, TooltipContentProps, TooltipDescriptionProps, TooltipLabelProps, TooltipPortalProps, TooltipProps, TooltipSize, TooltipTriggerProps, TooltipVariant } from '@/components/ui/wideset/tooltip/Tooltip.types';`
 - `import type { TreeViewBranchProps, TreeViewGroupProps, TreeViewIconProps, TreeViewItemProps, TreeViewLabelProps, TreeViewProps, TreeViewRowProps, TreeViewSuffixProps } from '@/components/ui/wideset/tree-view/TreeView.types';`
 - `import type { Modifier } from '@/hooks/wideset/useModifier';`
+- `import type { IconSource } from '@/lib/wideset/icon.types';`
 - `import type { MotionProps, MotionProviderProps } from '@/lib/wideset/motion';`

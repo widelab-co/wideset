@@ -177,8 +177,10 @@ import them straight into a Server Component. Two rules apply there:
 
 - Use the named export of a part. `Card.Header` is `undefined` in a Server Component, and
   `CardHeader` works.
-- Anything that passes a function needs a Client Component. An icon prop is a function, like
-  `onClick`, so put that piece in a file that starts with `'use client'`.
+- Pass an icon as an element: `icon={<RiCheckLine />}`, not `icon={RiCheckLine}`. The component
+  form is a function, and React cannot pass a function to a Client Component.
+- Anything else that passes a function, like `onClick`, needs a file that starts with
+  `'use client'`.
 
 {/* known-failures:start */}
 

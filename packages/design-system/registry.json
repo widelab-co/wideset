@@ -504,6 +504,19 @@
       ]
     },
     {
+      "name": "icon",
+      "type": "registry:component",
+      "title": "Icon",
+      "description": "Icon renders the icon prop of every component, given as a Remix icon component or an element of one.",
+      "files": [
+        {
+          "path": "src/components/icon/Icon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/icon/Icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-button",
       "type": "registry:ui",
       "title": "IconButton",

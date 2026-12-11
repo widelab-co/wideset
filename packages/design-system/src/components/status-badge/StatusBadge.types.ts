@@ -1,6 +1,6 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 
+import type { IconSource } from '../../types/icon.types';
 import type { statusBadgeVariants } from './StatusBadge.variants';
 import type { StatusBadgeIcon } from './StatusBadgeIcon';
 import type { StatusBadgeLabel } from './StatusBadgeLabel';
@@ -18,8 +18,8 @@ export type StatusBadgeProps = {
 export type StatusBadgeIconProps = {
   /** Additional CSS classes to apply to the badge. */
   className?: string;
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /** Props for `StatusBadge.Label`. */
