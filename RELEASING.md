@@ -145,7 +145,11 @@ The `deploy` job in `.github/workflows/build.yaml` publishes to Cloudflare Worke
 Repository settings: secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NPM_TOKEN`; variable
 `CF_WORKERS_SUBDOMAIN`; environments `production` (branch `main`) and `develop` (branch `develop`);
 Actions allowed to create pull requests. Chromatic runs only when the variable `CHROMATIC_APP_ID`
-is set.
+is set. Analytics are optional: the variables `CF_ANALYTICS_TOKEN_DOCS` and
+`CF_ANALYTICS_TOKEN_STORYBOOK` turn on Cloudflare Web Analytics for production builds. The weekly
+`Registry downloads` workflow counts registry item downloads from Cloudflare's zone analytics; it
+runs when the variable `CF_ZONE_ID` and the secret `CF_ANALYTICS_API_TOKEN` (Zone › Analytics ›
+Read) are set.
 
 Production on `wideset.co`:
 
