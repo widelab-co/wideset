@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DateRange, OnSelectHandler } from 'react-day-picker';
+import { useArgs } from 'storybook/preview-api';
 
 import { exampleStory } from '../../stories/example';
 import { Calendar } from './Calendar';
@@ -17,6 +18,20 @@ type CalendarSingleProps = Extract<CalendarProps, { mode: 'single' }>;
 type CalendarRangeProps = Extract<CalendarProps, { mode: 'range' }>;
 
 type Story = StoryObj<typeof meta>;
+
+type SelectionArgs = {
+  mode?: CalendarProps['mode'];
+  selected?: unknown;
+  onSelect?: (...params: unknown[]) => void;
+};
+
+const selectionFitsMode = ({ mode, selected }: SelectionArgs) => {
+  if (mode === 'multiple') return Array.isArray(selected);
+  if (mode === 'range') {
+    return selected !== undefined && !(selected instanceof Date) && !Array.isArray(selected);
+  }
+  return selected instanceof Date;
+};
 
 const meta = {
   title: 'Components/Calendar',
@@ -140,7 +155,28 @@ export const Default: Story = {
       },
     },
   },
-  render: (args: CalendarProps) => <Calendar {...args} />,
+  render: function Interactive(args) {
+    const selectionArgs = args as SelectionArgs;
+    const [, updateArgs] = useArgs<SelectionArgs>();
+    const fitsMode = selectionFitsMode(selectionArgs);
+
+    useEffect(() => {
+      if (!fitsMode && selectionArgs.selected !== undefined) updateArgs({ selected: undefined });
+    }, [fitsMode, selectionArgs.selected, updateArgs]);
+
+    const handleSelect = (selected: unknown, ...rest: unknown[]) => {
+      updateArgs({ selected });
+      selectionArgs.onSelect?.(selected, ...rest);
+    };
+
+    const props = {
+      ...args,
+      selected: fitsMode ? selectionArgs.selected : undefined,
+      onSelect: handleSelect,
+    } as CalendarProps;
+
+    return <Calendar {...props} />;
+  },
   args: {
     showOutsideDays: false,
     footer: 'Pick a date',
