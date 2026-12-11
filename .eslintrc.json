@@ -176,12 +176,10 @@
         "packages/design-system/src/components/breadcrumbs/Breadcrumbs.logic.tsx",
         "packages/design-system/src/components/combo-box/ComboBox.tsx",
         "packages/design-system/src/components/file-upload/FileItem.tsx",
-        "packages/design-system/src/components/inline-alert/InlineAlert.tsx",
         "packages/design-system/src/components/multi-select/MultiSelect.tsx",
         "packages/design-system/src/components/progress-stepper/ProgressStepper.tsx",
         "packages/design-system/src/components/segmented-control/SegmentedControlItem.tsx",
         "packages/design-system/src/components/select/Select.tsx",
-        "packages/design-system/src/components/system-alert/SystemAlert.tsx",
         "packages/design-system/src/components/toast/Toast.tsx"
       ],
       "rules": {

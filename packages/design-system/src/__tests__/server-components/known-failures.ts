@@ -7,12 +7,10 @@ export const knownFailures: Record<string, string[]> = {
     'components/file-upload/examples/file-item/thumbnails.tsx',
     'components/file-upload/examples/file-item/variants.tsx',
   ],
-  InlineAlert: ['__tests__/server-components/fixtures/inline-alert.tsx'],
   MultiSelect: ['__tests__/server-components/fixtures/multi-select.tsx'],
   ProgressStepper: ['__tests__/server-components/fixtures/progress-stepper.tsx'],
   SegmentedControl: ['__tests__/server-components/fixtures/segmented-control.tsx'],
   Select: ['__tests__/server-components/fixtures/select.tsx'],
-  SystemAlert: ['__tests__/server-components/fixtures/system-alert.tsx'],
   Toast: [
     'components/toast/examples/toast/default.tsx',
     'components/toast/examples/toast/statuses.tsx',

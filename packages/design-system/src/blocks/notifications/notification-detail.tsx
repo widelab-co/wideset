@@ -137,13 +137,10 @@ export function NotificationDetail({
     );
   } else {
     story = (
-      <InlineAlert
-        status={context.status}
-        orientation="vertical"
-        persistent
-        title={context.title}
-        message={context.text}
-      />
+      <InlineAlert status={context.status} orientation="vertical" persistent>
+        <InlineAlert.Title>{context.title}</InlineAlert.Title>
+        <InlineAlert.Message>{context.text}</InlineAlert.Message>
+      </InlineAlert>
     );
   }
 
