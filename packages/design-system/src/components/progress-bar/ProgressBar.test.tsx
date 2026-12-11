@@ -677,14 +677,15 @@ describe('Part ids', () => {
     ['no children', undefined],
     ['false', false],
     ['an empty string', ''],
-  ])('does not point aria-describedby at a Description with %s', (_name, children) => {
+  ])('omits a Description with %s and no status icon', (_name, children) => {
     render(
       <ProgressBar value={40} aria-label="Upload">
         <ProgressBar.Track />
-        <ProgressBar.Description>{children}</ProgressBar.Description>
+        <ProgressBar.Description data-testid="description">{children}</ProgressBar.Description>
       </ProgressBar>,
     );
 
+    expect(screen.queryByTestId('description')).not.toBeInTheDocument();
     expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-describedby');
   });
 
@@ -757,15 +758,16 @@ describe('Part ids', () => {
     ['success', 'success'],
     ['error', 'error'],
   ] as const)(
-    'does not point aria-describedby at an icon-only Description (%s)',
+    'renders an icon-only Description without linking it through aria-describedby (%s)',
     (_name, status) => {
       render(
         <ProgressBar value={40} status={status} aria-label="Upload">
           <ProgressBar.Track />
-          <ProgressBar.Description />
+          <ProgressBar.Description data-testid="description" />
         </ProgressBar>,
       );
 
+      expect(screen.getByTestId('description').querySelector('svg')).toBeInTheDocument();
       expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-describedby');
     },
   );

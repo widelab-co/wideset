@@ -216,8 +216,7 @@ describe('gen-guidance', () => {
     assert.doesNotMatch(notes, /^#+ Accessibility/m);
   });
 
-  it('keeps a placeholder in the Accessibility notes as text, not a tag', () => {
-    // File Item's spec names the button "Remove <title>": as HTML it swallowed the page's tabs.
+  it('keeps raw HTML tags out of generated Accessibility prose', () => {
     const dir = join(generatedDir, 'guidance-a11y');
     const prose = (file) =>
       readFileSync(join(dir, file), 'utf8')
@@ -228,7 +227,6 @@ describe('gen-guidance', () => {
       readdirSync(dir).filter((file) => /<[a-z]/i.test(prose(file))),
       [],
     );
-    assert.match(prose('file-item.md'), /Remove &lt;title>/);
   });
 
   it('closes a code span only on a backtick run of its own length', () => {

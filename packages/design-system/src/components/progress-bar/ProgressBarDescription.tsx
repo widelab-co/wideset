@@ -18,6 +18,8 @@ const ProgressBarDescription = React.forwardRef<HTMLSpanElement, ProgressBarDesc
       [hasText, descriptionId, registerDescription],
     );
 
+    if (!hasText && !showIcon) return null;
+
     return (
       <HelperText
         key={status}

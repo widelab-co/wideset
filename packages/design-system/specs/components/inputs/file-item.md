@@ -3,7 +3,7 @@ name: FileItem
 import: import { FileItem } from '@wideset/react'
 group: inputs
 status: stable
-parts: [FileItem, FileItemThumbnail, FileItemTitle, FileItemDescription, FileItemLoading]
+parts: [FileItem, FileItemThumbnail, FileItemInfo, FileItemTitle, FileItemDescription]
 related: [FileUpload, FormField]
 docs: https://wideset.co/components/file-item
 storybook: form-fileupload-fileitem--default
@@ -27,22 +27,25 @@ storybook: form-fileupload-fileitem--default
 ## Anatomy
 
 ```tsx
-<FileItem error={error} onRemove={() => remove(file.id)}>
+<FileItem
+  error={error}
+  message="Split the archive and try again."
+  onRemove={() => remove(file.id)}
+  removeLabel="Remove q3-report.pdf"
+>
   <FileItem.Thumbnail name="q3-report.pdf" />
-  <FileItem.Title>q3-report.pdf</FileItem.Title>
-  <FileItem.Description>
-    1.2 MB
-    {'2 seconds left'}
-  </FileItem.Description>
-  <span className="typography-body-md text-ws-static-base">Split the archive and try again.</span>
+  <FileItem.Info>
+    <FileItem.Title>q3-report.pdf</FileItem.Title>
+    <FileItem.Description>1.2 MB</FileItem.Description>
+  </FileItem.Info>
 </FileItem>
 ```
 
 - `FileItem.Thumbnail`: the file kind, read from `name` (or `mimeType`); `src` for a real preview.
-- `FileItem.Title`: the file name. `FileItem.Description`: size and, while uploading, time left;
+- `FileItem.Info` groups `FileItem.Title` (the file name) and `FileItem.Description` (size and time left).
+  In a description,
   several children are split by a thin divider.
-- `FileItem.Loading`: the spinner; `isLoading` places it for you.
-- Any other child renders under the row, in the message area: the fix for an error.
+- Pass supporting text through `message` to show it below the row.
 - The remove button and the error icon belong to the row; set `onRemove` / `error`, don't add
   them.
 
@@ -56,7 +59,8 @@ storybook: form-fileupload-fileitem--default
 | `error`       | ReactNode             | Failed upload: headline under the row, danger tint, warning icon. |
 | `hasError`    | boolean               | Error look without a headline.                                    |
 | `onRemove`    | function              | Shows the remove button (hidden while loading).                   |
-| `removeLabel` | string                | Accessible name of the remove button; default "Remove <title>".   |
+| `message`     | ReactNode             | Supporting content below the row.                                 |
+| `removeLabel` | string                | Accessible name of the remove button. Defaults to "Remove file".  |
 
 ## States
 
@@ -69,13 +73,14 @@ storybook: form-fileupload-fileitem--default
 
 - Title is the real file name, extension included.
 - Description: size first ("1.2 MB"), then time left while uploading. No progress percentage.
-- `error` is a short headline ("File too large"); the next child says how to fix it ("Maximum
-  file size is 10 MB.").
+- Omit optional description entries at the call site. A child component that renders nothing can
+  still leave a divider.
+- Use `error` for a short headline ("File too large") and `message` to say how to fix it
+  ("Maximum file size is 10 MB.").
 
 ## Accessibility
 
-- The remove button is named "Remove <title>" when `FileItem.Title` holds plain text; pass
-  `removeLabel` otherwise, and to translate.
+- Pass `removeLabel` with the file name when users need to distinguish remove buttons in a list.
 - The spinner and the error icon are hidden from screen readers, and nothing is announced when a
   row changes state. Announce finished or failed uploads yourself.
 - Give a `src` preview an empty `alt`; the title already names the file.
@@ -83,15 +88,12 @@ storybook: form-fileupload-fileitem--default
 ## Do / Don't
 
 ```tsx
-// Do: parts as direct children
+// Do: group the title and description in Info
 <FileItem isLoading>
   <FileItem.Thumbnail name="demo.mp4" />
-  <FileItem.Title>demo.mp4</FileItem.Title>
-</FileItem>
-
-// Don't: parts wrapped in your own component; they land in the message area
-<FileItem>
-  <MyFileInfo name="demo.mp4" />
+  <FileItem.Info>
+    <FileItem.Title>demo.mp4</FileItem.Title>
+  </FileItem.Info>
 </FileItem>
 ```
 
@@ -99,8 +101,6 @@ storybook: form-fileupload-fileitem--default
 
 ## Gotchas
 
-- FileItem sorts its children by part type. A part wrapped in another component, or a
-  `<div>` around Title and Description, is no longer recognised and renders under the row.
 - `error` implies `hasError`; you don't need both.
 - `onRemove` only fires; removing the row from your state is your job.
 

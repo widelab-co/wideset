@@ -73,7 +73,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { DropdownMenuTrigger } from '@/components/ui/wideset/dropdown/DropdownMenuTrigger';`
 - `import { FileItem } from '@/components/ui/wideset/file-upload/FileItem';`
 - `import { FileItemDescription } from '@/components/ui/wideset/file-upload/FileItemDescription';`
-- `import { FileItemLoading } from '@/components/ui/wideset/file-upload/FileItemLoading';`
+- `import { FileItemInfo } from '@/components/ui/wideset/file-upload/FileItemInfo';`
 - `import { FileItemThumbnail } from '@/components/ui/wideset/file-upload/FileItemThumbnail';`
 - `import { FileItemTitle } from '@/components/ui/wideset/file-upload/FileItemTitle';`
 - `import { FileUpload } from '@/components/ui/wideset/file-upload/FileUpload';`
@@ -291,7 +291,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { DateRangePickerProps, DateRangePreset, DateRangeValue } from '@/components/ui/wideset/daterangepicker/DateRangePicker.types';`
 - `import type { DividerProps } from '@/components/ui/wideset/divider/Divider.types';`
 - `import type { DropdownMenuCheckboxItemProps, DropdownMenuContentProps, DropdownMenuGroupProps, DropdownMenuItemIndicatorProps, DropdownMenuItemProps, DropdownMenuLabelProps, DropdownMenuPortalProps, DropdownMenuProps, DropdownMenuRadioGroupProps, DropdownMenuRadioItemProps, DropdownMenuSeparatorProps, DropdownMenuSubContentProps, DropdownMenuSubTriggerProps, DropdownMenuTriggerProps } from '@/components/ui/wideset/dropdown/DropdownMenu.types';`
-- `import type { FileItemDescriptionProps, FileItemLoadingProps, FileItemProps, FileItemThumbnailProps, FileItemTitleProps } from '@/components/ui/wideset/file-upload/FileItem.types';`
+- `import type { FileItemDescriptionProps, FileItemInfoProps, FileItemProps, FileItemThumbnailProps, FileItemTitleProps } from '@/components/ui/wideset/file-upload/FileItem.types';`
 - `import type { FileUploadDropzoneProps, FileUploadLabels, FileUploadProps, FileUploadTriggerProps } from '@/components/ui/wideset/file-upload/FileUpload.types';`
 - `import type { FilterButtonProps } from '@/components/ui/wideset/filter-button/FilterButton.types';`
 - `import type { FormFieldProps } from '@/components/ui/wideset/form-field/FormField.types';`

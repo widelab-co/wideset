@@ -7,8 +7,10 @@ import { FileItem } from './FileItem';
 const Basic = (props: React.ComponentProps<typeof FileItem>) => (
   <FileItem {...props}>
     <FileItem.Thumbnail name="document.pdf" />
-    <FileItem.Title>document.pdf</FileItem.Title>
-    <FileItem.Description>1.2MB</FileItem.Description>
+    <FileItem.Info>
+      <FileItem.Title>document.pdf</FileItem.Title>
+      <FileItem.Description>1.2MB</FileItem.Description>
+    </FileItem.Info>
   </FileItem>
 );
 
@@ -24,7 +26,9 @@ describe('FileItem', () => {
     it('separates several children with a rule', () => {
       const { container } = render(
         <FileItem>
-          <FileItem.Description>1.2MB{'2 seconds left'}</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Description>1.2MB{'2 seconds left'}</FileItem.Description>
+          </FileItem.Info>
         </FileItem>,
       );
 
@@ -33,13 +37,16 @@ describe('FileItem', () => {
       expect(container.querySelectorAll('.border-l')).toHaveLength(1);
     });
 
-    it('draws no rule for a single child, and skips falsy ones', () => {
+    it('skips empty metadata entries without adding a divider', () => {
       const { container } = render(
         <FileItem>
-          <FileItem.Description>
-            1.2MB{false}
-            {null}
-          </FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Description>
+              1.2MB{false}
+              {''}
+              {null}
+            </FileItem.Description>
+          </FileItem.Info>
         </FileItem>,
       );
 
@@ -53,32 +60,6 @@ describe('FileItem', () => {
 
       expect(container.querySelector('.animate-spin')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /remove/i })).not.toBeInTheDocument();
-    });
-
-    it('treats a placed FileItem.Loading the same way', () => {
-      const { container } = render(
-        <FileItem onRemove={() => {}} data-testid="row">
-          <FileItem.Title>a.pdf</FileItem.Title>
-          <FileItem.Loading />
-        </FileItem>,
-      );
-
-      expect(container.querySelector('.animate-spin')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /remove/i })).not.toBeInTheDocument();
-      expect(screen.getByTestId('row').firstChild).toHaveClass('gap-ws-9');
-    });
-
-    it('drops a placed FileItem.Loading in the error state', () => {
-      const { container } = render(
-        <FileItem error="Upload failed" onRemove={() => {}} data-testid="row">
-          <FileItem.Title>a.pdf</FileItem.Title>
-          <FileItem.Loading />
-        </FileItem>,
-      );
-
-      expect(container.querySelector('.animate-spin')).not.toBeInTheDocument();
-      expect(container.querySelector('.text-ws-semantic-negative')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /remove/i })).toBeInTheDocument();
     });
   });
 
@@ -97,17 +78,23 @@ describe('FileItem', () => {
       expect(screen.getByTestId('row')).toHaveClass('bg-ws-dynamic-danger-alpha-strong-default');
     });
 
-    it('renders anything that is not a part under the row', () => {
-      render(
-        <FileItem error="File too large" data-testid="row">
+    it('renders the message below the row alongside the error headline', () => {
+      const ArchiveInfo = () => (
+        <FileItem.Info>
           <FileItem.Title>a.zip</FileItem.Title>
-          <span data-testid="extra">Maximum file size is 10 MB.</span>
+        </FileItem.Info>
+      );
+      render(
+        <FileItem error="File too large" message="Maximum file size is 10 MB." data-testid="row">
+          <ArchiveInfo />
         </FileItem>,
       );
 
-      const message = screen.getByText('File too large').parentElement;
-      expect(message).toContainElement(screen.getByTestId('extra'));
-      expect(message).toHaveClass('gap-ws-3');
+      const row = screen.getByTestId('row').firstElementChild;
+      const message = screen.getByText('Maximum file size is 10 MB.');
+      expect(row).toContainElement(screen.getByText('a.zip'));
+      expect(row?.nextElementSibling).toContainElement(message);
+      expect(message.previousElementSibling).toHaveTextContent('File too large');
     });
 
     it('wins over isLoading — the remove button stays', () => {
@@ -119,11 +106,11 @@ describe('FileItem', () => {
   });
 
   describe('remove', () => {
-    it('calls onRemove and labels the button from the title', () => {
+    it('calls onRemove from the default Remove file button', () => {
       const onRemove = vi.fn();
       render(<Basic onRemove={onRemove} />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Remove document.pdf' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Remove file' }));
       expect(onRemove).toHaveBeenCalledOnce();
     });
 
@@ -131,18 +118,6 @@ describe('FileItem', () => {
       render(<Basic onRemove={() => {}} removeLabel="Delete file" />);
 
       expect(screen.getByRole('button', { name: 'Delete file' })).toBeInTheDocument();
-    });
-
-    it('falls back to a generic label without a plain-text title', () => {
-      render(
-        <FileItem onRemove={() => {}}>
-          <FileItem.Title>
-            <em>styled.pdf</em>
-          </FileItem.Title>
-        </FileItem>,
-      );
-
-      expect(screen.getByRole('button', { name: 'Remove file' })).toBeInTheDocument();
     });
   });
 
@@ -224,19 +199,22 @@ describe('FileItem', () => {
   describe('data-slot', () => {
     it('marks each part with data-slot', () => {
       const { container } = render(
-        <FileItem isLoading>
+        <FileItem isLoading message="Uploading file">
           <FileItem.Thumbnail name="q3-report.pdf" />
-          <FileItem.Title>q3-report.pdf</FileItem.Title>
-          <FileItem.Description>1.2 MB</FileItem.Description>
-          <FileItem.Loading />
+          <FileItem.Info>
+            <FileItem.Title>q3-report.pdf</FileItem.Title>
+            <FileItem.Description>1.2 MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>,
       );
       const slot = (name: string) => container.querySelectorAll(`[data-slot="${name}"]`);
       expect(container.firstChild).toHaveAttribute('data-slot', 'file-item');
       expect(slot('file-item-thumbnail')).toHaveLength(1);
+      expect(slot('file-item-info')).toHaveLength(1);
       expect(screen.getByText('q3-report.pdf')).toHaveAttribute('data-slot', 'file-item-title');
       expect(slot('file-item-description')).toHaveLength(1);
       expect(slot('file-item-loading')).toHaveLength(1);
+      expect(slot('file-item-message')).toHaveLength(1);
     });
   });
 
@@ -250,8 +228,10 @@ describe('FileItem', () => {
       const { container } = render(
         <FileItem isLoading>
           <FileItem.Thumbnail name="document.pdf" />
-          <FileItem.Title>document.pdf</FileItem.Title>
-          <FileItem.Description>1.2MB{'2 seconds left'}</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>document.pdf</FileItem.Title>
+            <FileItem.Description>1.2MB{'2 seconds left'}</FileItem.Description>
+          </FileItem.Info>
         </FileItem>,
       );
       expect(container).toMatchSnapshot();
@@ -259,11 +239,12 @@ describe('FileItem', () => {
 
     it('matches snapshot with an error', () => {
       const { container } = render(
-        <FileItem error="Error" onRemove={() => {}}>
+        <FileItem error="Error" message="Description" onRemove={() => {}}>
           <FileItem.Thumbnail name="document.pdf" />
-          <FileItem.Title>document.pdf</FileItem.Title>
-          <FileItem.Description>1.2MB</FileItem.Description>
-          <span>Description</span>
+          <FileItem.Info>
+            <FileItem.Title>document.pdf</FileItem.Title>
+            <FileItem.Description>1.2MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>,
       );
       expect(container).toMatchSnapshot();
@@ -273,5 +254,11 @@ describe('FileItem', () => {
       const { container } = render(<Basic variant="uncontained" />);
       expect(container).toMatchSnapshot();
     });
+  });
+
+  it('renders numeric zero as a message', () => {
+    render(<Basic message={0} />);
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'file-item-message');
   });
 });

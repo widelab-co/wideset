@@ -22,11 +22,12 @@ const meta = {
   component: FileItem,
   subcomponents: {
     'FileItem.Thumbnail': FileItem.Thumbnail,
+    'FileItem.Info': FileItem.Info,
   },
   parameters: {
     docs: {
       description: {
-        component: `FileItem displays a file with its thumbnail, metadata, and upload state. It shows a spinner while loading, a remove button once done, or a warning icon on error. Place the parts as children; the error icon and the remove button belong to the container. Anything that is not a part renders under the row, which is where an error description goes.
+        component: `FileItem displays a file with its thumbnail, metadata, and upload state. Group the title and description in \`FileItem.Info\` and pass supporting text below the row through \`message\`.
 
 Pairs with \`FileUpload\` — the trigger sits above, the \`FileItem\` rows beneath.
 
@@ -66,6 +67,10 @@ Use a plain image when only a file preview is needed, without file metadata or a
       control: 'text',
       table: { category: 'Content', type: { summary: 'ReactNode' } },
     },
+    message: {
+      control: 'text',
+      table: { category: 'Content' },
+    },
     onRemove: {
       table: { category: 'Events', type: { summary: '() => void' } },
     },
@@ -75,7 +80,7 @@ Use a plain image when only a file preview is needed, without file metadata or a
     },
     children: {
       description:
-        '`FileItem.Thumbnail`, `FileItem.Title`, `FileItem.Description`, `FileItem.Loading`, plus anything else for the message area.',
+        '`FileItem.Thumbnail` and `FileItem.Info`, which groups the title and description.',
       control: false,
       table: { category: 'Content', type: { summary: 'ReactNode' } },
     },
@@ -106,8 +111,10 @@ export const Default: Story = {
     <div className="w-96">
       <FileItem {...args}>
         <FileItem.Thumbnail name="report.pdf" />
-        <FileItem.Title>report.pdf</FileItem.Title>
-        <FileItem.Description>1.2 MB</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>report.pdf</FileItem.Title>
+          <FileItem.Description>1.2 MB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     </div>
   ),
@@ -124,15 +131,18 @@ export const Loading: Story = {
     <div className="gap-ws-5 flex w-96 flex-col">
       <FileItem {...args} isLoading onRemove={() => {}}>
         <FileItem.Thumbnail name="clip.mp4" />
-        <FileItem.Title>clip.mp4</FileItem.Title>
-        <FileItem.Description>48 MB{'4 seconds left'}</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>clip.mp4</FileItem.Title>
+          <FileItem.Description>48 MB{'4 seconds left'}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
 
-      <FileItem {...args} onRemove={() => {}}>
+      <FileItem {...args} onRemove={() => {}} isLoading>
         <FileItem.Thumbnail name="clip.mp4" />
-        <FileItem.Title>clip.mp4</FileItem.Title>
-        <FileItem.Description>48 MB{'Calculating…'}</FileItem.Description>
-        <FileItem.Loading />
+        <FileItem.Info>
+          <FileItem.Title>clip.mp4</FileItem.Title>
+          <FileItem.Description>48 MB{'Calculating…'}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     </div>
   ),
@@ -140,7 +150,7 @@ export const Loading: Story = {
     docs: {
       description: {
         story:
-          'Two spellings of the same state: `isLoading` on the container, or `FileItem.Loading` placed as a child. Either hides the remove button and widens the row gap to Figma’s `Uploading` 16px.',
+          'Set `isLoading` while the upload is in progress. The spinner replaces the remove button.',
       },
     },
   },
@@ -156,21 +166,31 @@ export const Errors: Story = {
     <div className="gap-ws-5 flex w-96 flex-col">
       <FileItem {...args} hasError onRemove={() => {}}>
         <FileItem.Thumbnail name="archive.zip" />
-        <FileItem.Title>archive.zip</FileItem.Title>
-        <FileItem.Description>1.2 GB</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>archive.zip</FileItem.Title>
+          <FileItem.Description>1.2 GB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
 
       <FileItem {...args} error="File too large" onRemove={() => {}}>
         <FileItem.Thumbnail name="archive.zip" />
-        <FileItem.Title>archive.zip</FileItem.Title>
-        <FileItem.Description>1.2 GB</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>archive.zip</FileItem.Title>
+          <FileItem.Description>1.2 GB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
 
-      <FileItem {...args} error="File too large" onRemove={() => {}}>
+      <FileItem
+        {...args}
+        error="File too large"
+        message="Maximum file size is 10 MB."
+        onRemove={() => {}}
+      >
         <FileItem.Thumbnail name="archive.zip" />
-        <FileItem.Title>archive.zip</FileItem.Title>
-        <FileItem.Description>1.2 GB</FileItem.Description>
-        <span className="typography-body-md text-ws-static-base">Maximum file size is 10 MB.</span>
+        <FileItem.Info>
+          <FileItem.Title>archive.zip</FileItem.Title>
+          <FileItem.Description>1.2 GB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     </div>
   ),
@@ -178,7 +198,7 @@ export const Errors: Story = {
     docs: {
       description: {
         story:
-          '`hasError` alone tints the row and shows the icon; `error` adds the headline; any further child lands beneath it.',
+          '`hasError` shows the error state. Use `error` for the headline and `message` for guidance below it.',
       },
     },
   },
@@ -191,21 +211,32 @@ export const Composition: Story = {
   render: (args) => (
     <div className="gap-ws-5 flex w-96 flex-col">
       {samples.map((sample) => (
-        <FileItem key={sample.name} {...args} onRemove={() => {}}>
+        <FileItem
+          key={sample.name}
+          {...args}
+          onRemove={() => {}}
+          removeLabel={`Remove ${sample.name}`}
+        >
           <FileItem.Thumbnail name={sample.name} />
-          <FileItem.Title>{sample.name}</FileItem.Title>
-          <FileItem.Description>{sample.size}</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>{sample.name}</FileItem.Title>
+            <FileItem.Description>{sample.size}</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
       ))}
-      <FileItem {...args} onRemove={() => {}}>
+      <FileItem {...args} onRemove={() => {}} removeLabel="Remove photo-with-preview.jpg">
         <FileItem.Thumbnail src={PHOTO} alt="" />
-        <FileItem.Title>photo-with-preview.jpg</FileItem.Title>
-        <FileItem.Description>3.4 MB{'Preview via src'}</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>photo-with-preview.jpg</FileItem.Title>
+          <FileItem.Description>3.4 MB{'Preview via src'}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
-      <FileItem {...args} onRemove={() => {}}>
+      <FileItem {...args} onRemove={() => {}} removeLabel="Remove track.mp3">
         <FileItem.Thumbnail icon={RiMusic2Fill} />
-        <FileItem.Title>track.mp3</FileItem.Title>
-        <FileItem.Description>9.8 MB{'Custom Icon'}</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>track.mp3</FileItem.Title>
+          <FileItem.Description>9.8 MB{'Custom Icon'}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     </div>
   ),
