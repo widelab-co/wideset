@@ -206,9 +206,10 @@ export default function Page() {
 }
 ```
 
-`create-next-app` turns on `cacheComponents`, and a prerender then stops at anything that reads
-the clock while it renders. `Calendar` shown directly on a page and `DateRangePicker` with
-`defaultDatePreset` need today's date: pass `today`, or wrap them in `<Suspense>`.
+`Calendar` and `DateRangePicker` mark today in the viewer's time zone, which a server cannot
+know, so they fill it in after hydration and prerender as they are, `cacheComponents` included.
+When the server does know the viewer's date, for example in a dynamic route that reads the time
+zone from a cookie, pass it as `today` and it is in the HTML from the start.
 
 ## Existing global CSS
 

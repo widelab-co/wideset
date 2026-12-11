@@ -113,7 +113,7 @@ This component uses [\`react-day-picker\`](https://daypicker.dev/) and extends i
     },
     today: {
       description:
-        'The date the calendar marks as today and the presets count from. Defaults to the current date.',
+        "The date the calendar marks as today and the presets count from. Defaults to the viewer's current date, known once the page hydrates.",
       control: false,
       table: { category: 'Behavior', type: { summary: 'Date' } },
     },

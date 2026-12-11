@@ -163,7 +163,7 @@ exports[`DateRangePicker > Presets panel > should match snapshot when opened wit
           </button>
         </div>
         <div
-          class="rdp-root p-ws-5 w-fit"
+          class="rdp-root p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible"
           data-mode="range"
           data-slot="calendar"
           lang="en-US"
