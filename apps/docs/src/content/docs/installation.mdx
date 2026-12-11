@@ -210,6 +210,137 @@ export default function Page() {
 the clock while it renders. `Calendar` shown directly on a page and `DateRangePicker` with
 `defaultDatePreset` need today's date: pass `today`, or wrap them in `<Suspense>`.
 
+`cn` works in Server Components too; `@wideset/react/utils` exports it on its own.
+
+### Root layout
+
+The stylesheet, the font, the [dark mode script](/docs/theming#without-a-flash) and the toast
+provider, in one file:
+
+```tsx
+// app/layout.tsx
+import '@wideset/react/styles';
+import './globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import { Inter } from 'next/font/google';
+import type { ReactNode } from 'react';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
+
+const theme = `(() => {
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => {
+    const stored = localStorage.getItem('theme');
+    const dark = stored ? stored === 'dark' : system.matches;
+    document.documentElement.classList.toggle('dark', dark);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: theme }} />
+      </head>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The script sets the `dark` class before React hydrates, and `suppressHydrationWarning` tells React
+that the class on `<html>` differs from the server's on purpose. `ToastProvider` and
+`MotionProvider` take no function, so they sit in this layout and it stays a Server Component.
+Add `MotionProvider` around `ToastProvider` only to turn motion off for the whole app.
+
+In `globals.css`, give `body` Wideset's font and page colours, which follow the `dark` class, and
+remove the `prefers-color-scheme` block the template adds
+([Existing global CSS](#existing-global-css)):
+
+```css
+body {
+  font-family: var(--font-ws-sans);
+  background: var(--background-color-ws-static-background);
+  color: var(--text-color-ws-static-base);
+}
+```
+
+### Pages Router
+
+The Pages Router has no Server Components, so the two rules above do not apply there: the dotted
+form and icon props work in every file. The stylesheet, the font and the providers go in
+`pages/_app.tsx`, and `styles/globals.css` changes as in [Root layout](#root-layout):
+
+```tsx
+// pages/_app.tsx
+import '@wideset/react/styles';
+import '@/styles/globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import type { AppProps } from 'next/app';
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export default function App({ Component, pageProps }: AppProps) {
+  return (
+    <ToastProvider>
+      <style jsx global>{`
+        :root {
+          --font-ws-sans: ${inter.style.fontFamily};
+        }
+      `}</style>
+      <Component {...pageProps} />
+    </ToastProvider>
+  );
+}
+```
+
+The dark mode script goes in `pages/_document.tsx`. React does not hydrate that file, so `<Html>`
+needs no `suppressHydrationWarning`:
+
+```tsx
+// pages/_document.tsx
+import { Head, Html, Main, NextScript } from 'next/document';
+
+const theme = `(() => {
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => {
+    const stored = localStorage.getItem('theme');
+    const dark = stored ? stored === 'dark' : system.matches;
+    document.documentElement.classList.toggle('dark', dark);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function Document() {
+  return (
+    <Html lang="en">
+      <Head>
+        <script dangerouslySetInnerHTML={{ __html: theme }} />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  );
+}
+```
+
+## Other frameworks
+
+React Router, Astro, Parcel and webpack resolve the package's `exports` like Vite, so the steps in
+[Install the package](#install-the-package) apply. A bundler that does not know `'use client'`
+(Vite, Rollup, webpack outside Next.js) may log "Module level directives cause errors when bundled
+… was ignored". It drops a directive only Server Components need, and the warning is harmless.
+
 ## Existing global CSS
 
 Wideset's stylesheet is written in
