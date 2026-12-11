@@ -42,7 +42,7 @@ const EMPTY = '---\n---\n\nInternal refactor\n';
 
 const COMPONENT = 'packages/design-system/src/components/button/Button.tsx';
 const GENERATED = 'packages/skills/skills/wideset-build/references/good-practices/button.md';
-const HAND_EDITED = 'packages/skills/skills/wideset-build/SKILL.md';
+const NOT_REGENERATED = 'packages/skills/skills/wideset-build/SKILL.md';
 
 describe('check-changeset', () => {
   it('passes when nothing ships', () => {
@@ -80,26 +80,39 @@ describe('check-changeset', () => {
     assert.equal(run(files).status, 0);
   });
 
-  it('asks for @wideset/skills when a skills file is edited by hand', () => {
+  it('asks for @wideset/skills when only regenerated skills change and no changeset covers them', () => {
+    const { status, output } = run({ [GENERATED]: 'x', '.changeset/a.md': changeset('wideset') });
+    assert.equal(status, 1);
+    assert.match(output, /@wideset\/skills/);
+  });
+
+  it('lets regenerated skills ride on a @wideset/skills changeset', () => {
+    assert.equal(
+      run({ [GENERATED]: 'x', '.changeset/a.md': changeset('@wideset/skills') }).status,
+      0,
+    );
+  });
+
+  it('asks for @wideset/skills when a skills file not regenerated from the library changes', () => {
     const { status, output } = run({
       [COMPONENT]: 'x',
-      [HAND_EDITED]: 'x',
+      [NOT_REGENERATED]: 'x',
       '.changeset/a.md': changeset('@wideset/react'),
     });
     assert.equal(status, 1);
     assert.match(output, /@wideset\/skills/);
   });
 
-  it('counts the AGENTS.wideset.md template as hand-edited', () => {
+  it('counts the AGENTS.wideset.md template as not regenerated', () => {
     const files = { 'packages/skills/templates/AGENTS.wideset.md': 'x', '.changeset/a.md': EMPTY };
     assert.equal(run(files).status, 0);
     const named = { ...files, '.changeset/a.md': changeset('@wideset/react') };
     assert.equal(run(named).status, 1);
   });
 
-  it('passes a hand-edited skills file named in its changeset', () => {
+  it('passes a skills file not regenerated from the library when its changeset names @wideset/skills', () => {
     const files = {
-      [HAND_EDITED]: 'x',
+      [NOT_REGENERATED]: 'x',
       '.changeset/a.md': changeset('@wideset/skills'),
     };
     assert.equal(run(files).status, 0);
@@ -116,7 +129,7 @@ describe('check-changeset', () => {
   it('reads flow-style front matter', () => {
     const files = {
       [COMPONENT]: 'x',
-      [HAND_EDITED]: 'x',
+      [NOT_REGENERATED]: 'x',
       '.changeset/a.md': '---\n{ "@wideset/react": "patch" }\n---\n\nx\n',
     };
     const { status, output } = run(files);
@@ -131,13 +144,16 @@ describe('check-changeset', () => {
   });
 
   it('passes an empty changeset when no changeset names a package', () => {
-    assert.equal(run({ [COMPONENT]: 'x', [HAND_EDITED]: 'x', '.changeset/a.md': EMPTY }).status, 0);
+    assert.equal(
+      run({ [COMPONENT]: 'x', [NOT_REGENERATED]: 'x', '.changeset/a.md': EMPTY }).status,
+      0,
+    );
   });
 
   it('does not let an empty changeset cover a package another one leaves out', () => {
     const files = {
       [COMPONENT]: 'x',
-      [HAND_EDITED]: 'x',
+      [NOT_REGENERATED]: 'x',
       '.changeset/a.md': changeset('@wideset/react'),
       '.changeset/b.md': EMPTY,
     };

@@ -15,9 +15,10 @@
 // (packages/design-system → @wideset/react, packages/cli → wideset, packages/skills →
 // @wideset/skills), so its changelog gets the line. Skills files that `pnpm build:skills`
 // regenerates from the library (references/specs, good-practices, registry-imports,
-// AGENTS.wideset.md) are covered by the component's changeset (RELEASING.md); only skills files
-// not regenerated from the library ask for @wideset/skills. Empty changesets pass only when no changeset on the
-// branch names a package.
+// AGENTS.wideset.md) are covered by the component's changeset: they pass when a changeset names
+// @wideset/react or @wideset/skills, and otherwise ask for @wideset/skills (RELEASING.md). Skills
+// files not regenerated from the library always ask for @wideset/skills. Empty changesets pass
+// only when no changeset on the branch names a package.
 //
 // A shipping change with no release on purpose (refactor with identical output, a test helper
 // under src/) still needs a changeset, an empty one: `pnpm changeset --empty`, with the reason in
@@ -115,7 +116,8 @@ if (named.size === 0) process.exit(0);
 
 const missing = new Map();
 for (const f of shipping) {
-  if (GENERATED_SKILLS.test(f)) continue;
+  if (GENERATED_SKILLS.test(f) && (named.has('@wideset/react') || named.has('@wideset/skills')))
+    continue;
   const pkg = PACKAGES[f.split('/')[1]];
   if (pkg && !named.has(pkg)) missing.set(pkg, [...(missing.get(pkg) ?? []), f]);
 }
@@ -129,5 +131,5 @@ fail([
   '',
   `  Add a line such as  '${[...missing.keys()][0]}': patch  to a changeset in .changeset/.`,
   '  An empty changeset does not cover it: one passes only when no changeset on the branch names',
-  '  a package.',
+  '  a package. See RELEASING.md.',
 ]);

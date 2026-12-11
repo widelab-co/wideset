@@ -247,7 +247,8 @@ design can bind it.
   Markdown included, and their references are copied from `packages/design-system/specs`: a change
   to a spec regenerates them, so it needs a changeset as well. The branch's changesets must name
   every package it changes (`@wideset/react`, `wideset`, `@wideset/skills`); skills files that
-  `pnpm build:skills` regenerates from the library ride on the component's changeset, and an empty
+  `pnpm build:skills` regenerates from the library ride on the component's changeset (one naming `@wideset/react` or
+  `@wideset/skills`), and an empty
   changeset passes only when no changeset on the branch names a package. The pre-push hook and CI
   enforce it (`scripts/check-changeset.mjs`). Other files are internal and need none. A breaking change to one component's API is not automatically a `major` bump it could be a `minor` bump with a **Breaking** paragraph and a migration example; `major` is a team decision for the library as a whole. Never edit `CHANGELOG.md` or the version by hand; see [RELEASING.md](RELEASING.md).
 - Reviewing a PR or branch: the `wideset-code-review` skill (risk zones, three review axes,

@@ -77,7 +77,8 @@ The branch's changesets must also **name every package** with shipping changes:
 
 - **Regenerated skills files.** What `pnpm build:skills` writes from the library
   (`references/specs/`, `good-practices`, `registry-imports.md`, `AGENTS.wideset.md`) is covered by
-  the component's changeset. Skills files not regenerated from the library (a `SKILL.md`,
+  the component's changeset: a changeset naming `@wideset/react` or `@wideset/skills`. With
+  neither named (a spec-only branch with a `wideset` changeset), it asks for `@wideset/skills`. Skills files not regenerated from the library (a `SKILL.md`,
   `templates/`, `agents/`, `cursor/`, `.claude-plugin/`) need `@wideset/skills`.
 - **Empty changesets.** They pass only when no changeset on the branch names a package. An empty
   changeset next to one that names `@wideset/react` does not cover a change to `packages/cli`.
