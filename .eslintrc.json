@@ -180,9 +180,6 @@
         "packages/design-system/src/components/progress-stepper/ProgressStepper.tsx",
         "packages/design-system/src/components/segmented-control/SegmentedControlItem.tsx",
         "packages/design-system/src/components/select/Select.tsx",
-        "packages/design-system/src/components/sidebar/SidebarSection.tsx",
-        "packages/design-system/src/components/switch/Switch.tsx",
-        "packages/design-system/src/components/text-input/TextInputInfo.tsx",
         "packages/design-system/src/components/toast/Toast.tsx"
       ],
       "rules": {

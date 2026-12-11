@@ -3,6 +3,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type {
   ComponentProps,
   ForwardRefExoticComponent,
+  HTMLAttributes,
   InputHTMLAttributes,
   MouseEventHandler,
   PropsWithoutRef,
@@ -15,7 +16,7 @@ import type {
 import type { MotionProps } from '../../motion/Motion.types';
 import type { Button } from '../button/Button';
 import type { IconButton } from '../button/IconButton';
-import type { textInputVariants } from './TextInput.variants';
+import type { textInputInfoVariants, textInputVariants } from './TextInput.variants';
 import type { TextInputPrefix } from './TextInputPrefix';
 import type { TextInputSuffix } from './TextInputSuffix';
 
@@ -75,6 +76,21 @@ export type TextInputInputProps = Omit<
   /** Additional CSS classes merged with the rendered element. */
   className?: string;
 };
+
+export type TextInputInfoProps = HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof textInputInfoVariants> & {
+    position: 'prefix' | 'suffix';
+    /**
+     * What this affix holds. Figma insets an affix by the kind of content it
+     * carries, not only by `size` — text sits roomier than an icon, and an icon
+     * button (which has padding of its own) tighter than both.
+     *
+     * Inferred from the parts in `children` when omitted, so the common cases need no prop:
+     * `TextInput.Button` and plain text take the text inset, `TextInput.IconButton` and
+     * `TextInput.ClearButton` the icon-button inset, anything else the icon inset.
+     */
+    content?: 'text' | 'icon' | 'iconButton';
+  };
 
 /** An icon action within the input. */
 export type TextInputIconButtonProps = ComponentProps<typeof IconButton>;

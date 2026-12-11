@@ -93,6 +93,7 @@ export const textInputInfoVariants = cva(
         text: '',
         icon: '',
         iconButton: '',
+        auto: '',
       },
     },
     compoundVariants: [
@@ -159,9 +160,71 @@ export const textInputInfoVariants = cva(
       {
         inner: true,
         position: 'suffix',
-        content: ['text', 'icon', 'iconButton'],
+        content: ['text', 'icon', 'iconButton', 'auto'],
         size: 'lg',
         className: 'pr-ws-5',
+      },
+
+      {
+        inner: false,
+        content: 'auto',
+        size: 'sm',
+        className:
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+      },
+      {
+        inner: false,
+        content: 'auto',
+        size: 'md',
+        className:
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+      },
+      {
+        inner: false,
+        content: 'auto',
+        size: 'lg',
+        className:
+          'px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'sm',
+        className:
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'md',
+        className:
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+      },
+      {
+        inner: true,
+        position: 'prefix',
+        content: 'auto',
+        size: 'lg',
+        className:
+          'pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]',
+      },
+      {
+        inner: true,
+        position: 'suffix',
+        content: 'auto',
+        size: 'sm',
+        className:
+          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
+      },
+      {
+        inner: true,
+        position: 'suffix',
+        content: 'auto',
+        size: 'md',
+        className:
+          'pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]',
       },
     ],
     defaultVariants: {

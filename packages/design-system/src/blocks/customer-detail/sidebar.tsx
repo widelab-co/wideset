@@ -83,8 +83,8 @@ export function CustomerSidebar() {
         </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
+      <Sidebar.Expanded>
+        <Sidebar.Section scrollable>
           <nav aria-label="Workspace" className="gap-ws-9 flex flex-col">
             <div className="flex flex-col">{mainLinks.map(link)}</div>
             <div role="group" aria-labelledby="sidebar-records" className="gap-ws-2 flex flex-col">
@@ -96,8 +96,8 @@ export function CustomerSidebar() {
               {insightLinks.map(link)}
             </div>
           </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+        </Sidebar.Section>
+      </Sidebar.Expanded>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">

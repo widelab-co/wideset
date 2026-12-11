@@ -8,7 +8,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset border
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -54,7 +54,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset border
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -84,7 +84,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset border
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -100,7 +100,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset border
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-5"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -130,7 +130,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset border
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -146,7 +146,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset ghost 
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-5)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -192,7 +192,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset ghost 
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -222,7 +222,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset ghost 
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -238,7 +238,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset ghost 
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-5"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -268,7 +268,7 @@ exports[`Search Snapshots > Preset and size > matches snapshot for preset ghost 
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>:not([data-affix-content=text])):not(:has(>[data-affix-content=icon-button]))]:[--text-input-affix-inset:var(--spacing-ws-5)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -284,7 +284,7 @@ exports[`Search Snapshots > States > matches snapshot when disabled 1`] = `
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="true"
     data-slot="text-input-prefix"
     role="none"
@@ -315,7 +315,7 @@ exports[`Search Snapshots > States > matches snapshot when disabled 1`] = `
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="true"
     data-slot="text-input-suffix"
     role="none"
@@ -331,7 +331,7 @@ exports[`Search Snapshots > States > matches snapshot with custom className 1`] 
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -361,7 +361,7 @@ exports[`Search Snapshots > States > matches snapshot with custom className 1`] 
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -377,7 +377,7 @@ exports[`Search Snapshots > States > matches snapshot with value (clear button v
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -407,7 +407,7 @@ exports[`Search Snapshots > States > matches snapshot with value (clear button v
     value="query"
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -415,6 +415,7 @@ exports[`Search Snapshots > States > matches snapshot with value (clear button v
     <button
       aria-label="Clear"
       class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default typography-label-strong-sm gap-ws-2 rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) shrink-0 p-0 size-ws-13"
+      data-affix-content="icon-button"
       data-slot="text-input-clear-button"
       type="button"
     >
@@ -446,7 +447,7 @@ exports[`Search Snapshots > Variant > matches snapshot for variant danger 1`] = 
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -477,7 +478,7 @@ exports[`Search Snapshots > Variant > matches snapshot for variant danger 1`] = 
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"
@@ -493,7 +494,7 @@ exports[`Search Snapshots > Variant > matches snapshot for variant primary 1`] =
   data-slot="search"
 >
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-ws-7"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pl-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-prefix"
     role="none"
@@ -523,7 +524,7 @@ exports[`Search Snapshots > Variant > matches snapshot for variant primary 1`] =
     value=""
   />
   <div
-    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-3"
+    class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
     data-disabled="false"
     data-slot="text-input-suffix"
     role="none"

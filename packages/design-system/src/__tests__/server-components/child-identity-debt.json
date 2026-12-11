@@ -6,8 +6,5 @@
   "components/progress-stepper/ProgressStepper.tsx",
   "components/segmented-control/SegmentedControlItem.tsx",
   "components/select/Select.tsx",
-  "components/sidebar/SidebarSection.tsx",
-  "components/switch/Switch.tsx",
-  "components/text-input/TextInputInfo.tsx",
   "components/toast/Toast.tsx"
 ]

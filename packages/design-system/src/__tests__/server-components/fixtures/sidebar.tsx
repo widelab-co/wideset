@@ -3,11 +3,11 @@ import { Sidebar, SidebarCollapsed, SidebarItem, SidebarSection } from '@wideset
 export default function SidebarCollapsedOnly() {
   return (
     <Sidebar>
-      <SidebarSection>
-        <SidebarCollapsed>
+      <SidebarCollapsed>
+        <SidebarSection>
           <SidebarItem href="#" label="Inbox" />
-        </SidebarCollapsed>
-      </SidebarSection>
+        </SidebarSection>
+      </SidebarCollapsed>
       <SidebarSection>
         <SidebarItem href="#" label="Drafts" />
       </SidebarSection>

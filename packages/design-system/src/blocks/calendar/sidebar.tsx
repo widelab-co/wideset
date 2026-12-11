@@ -136,8 +136,8 @@ export function CalendarSidebar() {
         </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
+      <Sidebar.Expanded>
+        <Sidebar.Section scrollable>
           <nav aria-label="Workspace" className="gap-ws-9 flex flex-col">
             <div className="flex flex-col">{inboxLinks.map(link)}</div>
             <Divider weight="thin" />
@@ -179,8 +179,8 @@ export function CalendarSidebar() {
               </Sidebar.Item>
             </div>
           </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+        </Sidebar.Section>
+      </Sidebar.Expanded>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">

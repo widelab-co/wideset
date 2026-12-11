@@ -26,6 +26,7 @@ export const TextInputIconButton = ({
       className={cn(className)}
       defaultMotion={defaultMotion ?? motion}
       {...props}
+      data-affix-content="icon-button"
       size={ICON_BUTTON_SIZE[size ?? 'md']}
     />
   );
