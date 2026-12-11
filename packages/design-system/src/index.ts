@@ -247,6 +247,23 @@ export { ListItemDescription } from './components/list-item/ListItemDescription'
 export { ListItemLabel } from './components/list-item/ListItemLabel';
 export { ListItemPrefix } from './components/list-item/ListItemPrefix';
 export { ListItemSuffix } from './components/list-item/ListItemSuffix';
+export { Meter } from './components/meter/Meter';
+export type {
+  MeterDescriptionProps,
+  MeterHeaderProps,
+  MeterLabelProps,
+  MeterProps,
+  MeterStatus,
+  MeterTrackProps,
+  MeterType,
+  MeterValueProps,
+  MeterWithSubComponents,
+} from './components/meter/Meter.types';
+export { MeterDescription } from './components/meter/MeterDescription';
+export { MeterHeader } from './components/meter/MeterHeader';
+export { MeterLabel } from './components/meter/MeterLabel';
+export { MeterTrack } from './components/meter/MeterTrack';
+export { MeterValue } from './components/meter/MeterValue';
 export { Modal } from './components/modal/Modal';
 export type {
   ModalBodyProps,

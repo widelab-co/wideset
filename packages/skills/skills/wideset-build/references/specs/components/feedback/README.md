@@ -1,6 +1,7 @@
 # Feedback
 
-Components that tell the user what happened, what is wrong or how far a task has got, without
+Components that tell the user what happened, what is wrong, how far a task has got or how
+much of a limit is used, without
 being the task itself. Pick by scope (one section, the whole product, or a passing reaction to
 an action) and by whether the user has to act. Status names differ per component; check each
 spec before setting `status`.
@@ -16,5 +17,7 @@ spec before setting `status`.
   announcement; decorative beside its text.
 - [ProgressBar](../../../good-practices/progress-bar.md) — percentage progress of one task, as a bar or a compact
   ring.
+- [Meter](../../../good-practices/meter.md) — an amount against a limit or a goal (storage, seats, money raised),
+  as a bar or a compact ring.
 - [ProgressTracker](../../../good-practices/progress-tracker.md) — compact row of step segments for a short ordered
   flow, step names in tooltips.

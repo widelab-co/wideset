@@ -101,7 +101,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [InlineAlert](components/feedback/inline-alert.md): persistent feedback attached to one section.
 - [SystemAlert](components/feedback/system-alert.md): a product-wide banner at the top of the page.
 - [Toast](components/feedback/toast.md): brief floating feedback through `useToast`.
-- [ProgressBar](components/feedback/progress-bar.md): percentage progress, bar or circle.
+- [ProgressBar](components/feedback/progress-bar.md): percentage progress of one task, bar or circle.
+- [Meter](components/feedback/meter.md): an amount against a limit or a goal, bar or circle.
 - [ProgressTracker](components/feedback/progress-tracker.md): untitled step segments; titled steps
   are ProgressStepper.
 
