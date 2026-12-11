@@ -36,8 +36,6 @@ export type TileProps = React.HTMLAttributes<HTMLDivElement> &
      * rare case where you own the element (a `<li>`, a `<label>`, ...).
      */
     asChild?: boolean;
-    /** Ref to the rendered element. */
-    ref?: React.Ref<HTMLDivElement>;
   };
 
 /** A selectable tile allowing independent selection. */
@@ -97,8 +95,9 @@ export type IconProps = React.HTMLAttributes<HTMLDivElement> & {
 /** A decorative selected-state indicator. */
 export type IndicatorProps = React.HTMLAttributes<HTMLDivElement>;
 
-export type TileWithSubComponents = ((props: TileProps) => React.ReactElement | null) & {
-  displayName?: string;
+export type TileWithSubComponents = React.ForwardRefExoticComponent<
+  TileProps & React.RefAttributes<HTMLDivElement>
+> & {
   Checkbox: typeof TileCheckbox;
   Description: typeof TileDescription;
   Icon: typeof TileIcon;

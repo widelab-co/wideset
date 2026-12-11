@@ -1,4 +1,5 @@
 import { Slot } from '@radix-ui/react-slot';
+import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { TileProps, TileWithSubComponents } from './Tile.types';
@@ -23,30 +24,23 @@ import { TileTitle } from './TileTitle';
  * - `Tile.Radio` in `Tile.RadioGroup`: single selection (`role="radio"`)
  * - `ActionTile`: an action or a link (`<button>` / `<a>`)
  */
-const Tile = ({
-  asChild,
-  className,
-  children,
-  description,
-  icon,
-  title,
-  ref,
-  ...props
-}: TileProps) => {
-  const Comp = asChild ? Slot : 'div';
+const Tile = forwardRef<HTMLDivElement, TileProps>(
+  ({ asChild, className, children, description, icon, title, ...props }, ref) => {
+    const Comp = asChild ? Slot : 'div';
 
-  return (
-    <Comp ref={ref} data-slot="tile" className={cn(tileVariants(), className)} {...props}>
-      {asChild ? (
-        children
-      ) : (
-        <TileBody description={description} icon={icon} title={title}>
-          {children}
-        </TileBody>
-      )}
-    </Comp>
-  );
-};
+    return (
+      <Comp ref={ref} data-slot="tile" className={cn(tileVariants(), className)} {...props}>
+        {asChild ? (
+          children
+        ) : (
+          <TileBody description={description} icon={icon} title={title}>
+            {children}
+          </TileBody>
+        )}
+      </Comp>
+    );
+  },
+) as TileWithSubComponents;
 
 Tile.displayName = 'Tile';
 
