@@ -50,6 +50,17 @@ token reads whichever role the theme has set.
 | Dynamic   | A role, such as `--ws-dynamic-fill-primary-default`. It has a light value in `:root` and a dark one in `.dark`.                                                                                                          | Change one role everywhere it is used. Set it in `:root` and in `.dark`, as in [One role](#one-role). |
 | Semantic  | A role tied to one CSS property, the variable Tailwind makes a class from: `--background-color-ws-dynamic-primary-default` gives `bg-ws-dynamic-primary-default`. One role has one of these per property it is used for. | Change a single class: `outline-ws-dynamic-primary-default` reads the same role and stays as it was.  |
 
+You need the semantic layer without Tailwind too: the components are built from these classes,
+and the library's CSS ships them, so a button reads `--background-color-ws-dynamic-primary-default`
+whatever your app uses. In your own CSS, read the dynamic role, and it follows the theme the way
+the components do:
+
+```css
+.promo {
+  background: var(--ws-dynamic-fill-primary-default);
+}
+```
+
 Start as high in the table as covers what you want. [Tokens](/docs/tokens) lists every one, and
 the foundations pages ([Colors](/docs/colors), [Typography](/docs/typography),
 [Spacing](/docs/spacing), [Radius](/docs/radius), [Elevation](/docs/elevation)) show each family.
