@@ -706,10 +706,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
   for (const route of ['index', 'pkg']) {
     const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
-    if (!/<svg[^>]*data-slot="button-icon"/.test(html)) {
-      throw new Error(`${route} does not render the element icon passed from a Server Component`);
+    const buttons = [...new JSDOM(html).window.document.querySelectorAll('button')];
+    const iconButtons = {
+      ButtonIcon: buttons.find((button) => button.textContent.trim() === 'Element icon button'),
+      IconButton: buttons.find((button) => button.getAttribute('aria-label') === 'More actions'),
+    };
+    for (const [name, button] of Object.entries(iconButtons)) {
+      if (!button?.querySelector('svg[data-slot="button-icon"] path')) {
+        throw new Error(
+          `${route}: ${name} does not render the element icon passed from a Server Component`,
+        );
+      }
     }
-    log(`ok    next /${route === 'index' ? '' : route} renders an element icon from the server`);
+    log(`ok    next /${route === 'index' ? '' : route} renders element icons from the server`);
   }
   log(
     `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,

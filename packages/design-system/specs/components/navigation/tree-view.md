@@ -62,6 +62,8 @@ A `TreeView.Branch` holds others: it folds, and takes a `TreeView.Row` and a `Tr
 A `TreeView.Item` is a leaf: it is selected, and takes a `TreeView.Row`. The row is what the user
 sees and clicks; Item and Branch are the node. Choose between them from the data (does the node
 have children?). Named exports (`TreeViewBranch`, …) are the same parts for Server Components.
+There, pass both icons as elements ([iconography](../../foundations/iconography.md)):
+`<TreeViewIcon icon={<RiFolderLine />} expandedIcon={<RiFolderOpenLine />} />`.
 
 ## Choosing props
 

@@ -184,6 +184,16 @@ describe('Icon', () => {
     });
   });
 
+  describe('icons are hidden from assistive technology', () => {
+    it.each(Object.entries(cases))('%s', (_, renderCase) => {
+      const { container } = render(<>{renderCase(<RiCheckLine />)}</>);
+      const icons = [...container.querySelectorAll('svg')];
+
+      expect(icons.length).toBeGreaterThan(0);
+      expect(icons.filter((svg) => !svg.closest('[aria-hidden="true"]'))).toEqual([]);
+    });
+  });
+
   describe('element form', () => {
     it('forwards the ref to the svg', () => {
       const ref = createRef<SVGSVGElement>();

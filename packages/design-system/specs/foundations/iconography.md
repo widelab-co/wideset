@@ -37,6 +37,9 @@ part's. In a client file, use the component. In a React Server Component (a Next
 `'use client'`), use the element: React cannot pass a component, which is a function, to a Client
 Component, and `next build` fails with "Functions cannot be passed directly to Client Components".
 
+`Avatar` and `Avatar.Icon` are the exception: their `icon` takes any node, so pass the element
+(`icon={<RiRobot2Line />}`) in every file, never the component.
+
 ```tsx
 import { RiArrowRightLine, RiMoreLine } from '@remixicon/react';
 import { Button, IconButton } from '@wideset/react';

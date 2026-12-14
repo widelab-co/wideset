@@ -58,7 +58,9 @@ const SidebarItem = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
         {...props}
       >
         {asChild ? <Slottable>{children}</Slottable> : null}
-        {icon ? <Icon icon={icon} className={sidebarItemIconVariants({ active })} /> : null}
+        {icon ? (
+          <Icon icon={icon} aria-hidden="true" className={sidebarItemIconVariants({ active })} />
+        ) : null}
         {isCollapsed ? null : (
           <span className="typography-label-strong-sm min-w-0 flex-1 truncate">{label}</span>
         )}
