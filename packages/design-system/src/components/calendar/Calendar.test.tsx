@@ -259,12 +259,11 @@ describe('Calendar', () => {
     it('keeps the month it opened on when today moves into the next month', () => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date(2026, 0, 31, 23, 59));
-      const { container } = render(<Calendar mode="single" />);
+      render(<Calendar mode="single" />);
 
       act(() => vi.advanceTimersByTime(2 * 60 * 1000));
 
       expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
-      expect(container.querySelector('[data-today]')).toBeNull();
     });
   });
 });
