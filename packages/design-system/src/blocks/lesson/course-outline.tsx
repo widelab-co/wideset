@@ -1,4 +1,4 @@
-// TODO(custom): course outline (modules, lesson rows with their state and length, the open lesson selected); Wideset has no outline or tree list.
+// TODO(custom): course outline (modules, lesson rows with their state and length, the open lesson selected); Wideset's TreeView could hold it (modules as branches, lessons as leaves).
 import {
   type RemixiconComponentType,
   RiCheckboxBlankCircleLine,

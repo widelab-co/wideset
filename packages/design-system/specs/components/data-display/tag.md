@@ -85,7 +85,6 @@ See `README.md` in this folder for Tag vs StatusBadge vs Chip.
 
 ## Gotchas
 
-- `Tag.Icon` takes the component (`icon={RiCodeLine}`), not an element.
 - `Tag.Icon` throws outside `<Tag>`; it reads `size` and `color` from it.
 - Without `truncate` the label never wraps (`nowrap`) and can overflow a narrow cell.
 - `color` is omitted from the HTML attributes; it is the variant, not a CSS colour.

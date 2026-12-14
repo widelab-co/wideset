@@ -5,37 +5,9 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { ButtonContext } from './Button.context';
 import type { ButtonWithSubComponents } from './Button.types';
-import { buttonMotionVariants, buttonVariants } from './Button.variants';
+import { buttonLabelInsetVariants, buttonMotionVariants, buttonVariants } from './Button.variants';
 import { ButtonIcon } from './ButtonIcon';
 import { ButtonTruncatedText } from './ButtonTruncatedText';
-
-const withLabelInset = (children: React.ReactNode): React.ReactNode => {
-  const content: React.ReactNode[] = [];
-  let label: string | undefined;
-
-  const appendLabel = () => {
-    if (label === undefined) return;
-
-    content.push(
-      <span key={`label-${content.length}`} className="px-ws-2">
-        {label}
-      </span>,
-    );
-    label = undefined;
-  };
-
-  for (const child of React.Children.toArray(children)) {
-    if (typeof child === 'string' || typeof child === 'number') {
-      label = (label ?? '') + child;
-    } else {
-      appendLabel();
-      content.push(child);
-    }
-  }
-
-  appendLabel();
-  return content;
-};
 
 const Button = React.forwardRef(
   (
@@ -60,6 +32,7 @@ const Button = React.forwardRef(
         <Comp
           className={cn(
             buttonVariants({ preset, size, variant }),
+            !asChild && buttonLabelInsetVariants({ size }),
             buttonMotionVariants({ enabled: motion }),
             className,
           )}
@@ -68,7 +41,7 @@ const Button = React.forwardRef(
           data-slot="button"
           {...props}
         >
-          {asChild ? children : withLabelInset(children)}
+          {children}
         </Comp>
       </ButtonContext.Provider>
     );

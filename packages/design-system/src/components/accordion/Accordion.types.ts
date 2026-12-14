@@ -1,10 +1,9 @@
 import type * as RadixAccordion from '@radix-ui/react-accordion';
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type { ComponentProps, HTMLAttributes } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { accordionTriggerVariants } from './Accordion.variants';
 import type { AccordionCaption } from './AccordionCaption';
 import type { AccordionContent } from './AccordionContent';
@@ -46,10 +45,8 @@ export type AccordionCaptionProps = HTMLAttributes<HTMLDivElement>;
 
 /** An icon rendered within `Accordion`. */
 export type AccordionIconProps = RemixiconProps & {
-  /**
-   * The Icon that will be used within the accordion trigger
-   */
-  icon: RemixiconComponentType;
+  /** Remix icon shown in the accordion trigger (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /** Collapsible sections with single or multiple expanded items. */

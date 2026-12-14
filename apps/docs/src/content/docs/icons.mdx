@@ -4,8 +4,8 @@ description: Remix Icon components, sized by text and coloured by currentColor.
 section: Foundations
 ---
 
-Wideset ships no icon set of its own. Components that show an icon take an icon **component**
-from [Remix Icon](https://remixicon.com) (`@remixicon/react`), the set the Figma library uses.
+Wideset ships no icon set of its own. Components that show an icon take an icon from
+[Remix Icon](https://remixicon.com) (`@remixicon/react`), the set the Figma library uses.
 Search for an icon on remixicon.com, then import it by name: `arrow-right-line` is
 `RiArrowRightLine`.
 
@@ -25,11 +25,27 @@ import { Button, IconButton } from '@wideset/react';
 <IconButton icon={RiMoreLine} aria-label="More actions" />
 ```
 
-Pass the component itself, not an element: `icon={RiArrowRightLine}`, not
-`icon={<RiArrowRightLine />}`. The component sizes it for you.
+`icon` takes the component, `icon={RiArrowRightLine}`, or an element of it,
+`icon={<RiArrowRightLine />}`. Both look the same: the component that shows the icon sizes and
+colours it. Leave the element bare, without a `className` or `aria-*`.
 
-In Next.js, put this in a file that starts with `'use client'`. An icon is passed as a function,
-and a Server Component cannot pass one. See [Next.js](/docs/installation#nextjs).
+In a Next.js Server Component, pass the element. A component is a function, and React cannot pass
+a function to a Client Component. See [Next.js](/docs/installation#nextjs).
+
+```tsx
+// app/page.tsx: a Server Component
+import { RiArrowRightLine } from '@remixicon/react';
+import { Button, ButtonIcon } from '@wideset/react';
+
+export default function Page() {
+  return (
+    <Button>
+      Continue
+      <ButtonIcon icon={<RiArrowRightLine />} />
+    </Button>
+  );
+}
+```
 
 ## Size and colour
 

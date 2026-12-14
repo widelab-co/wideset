@@ -191,15 +191,11 @@ exports[`Toast Snapshots > matches snapshot for expanded variant > Toast expande
           class="mt-ws-9 gap-ws-7 flex flex-wrap items-center"
         >
           <button
-            class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm gap-ws-2 rounded-ws-control-lg px-ws-6 border-ws-dynamic-inverse-default shadow-ws-controls-control text-ws-dynamic-inverse-default outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover hover:text-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed active:text-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0"
+            class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg border-ws-dynamic-inverse-default shadow-ws-controls-control text-ws-dynamic-inverse-default outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover hover:text-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed active:text-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-7 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0"
             data-slot="toast-action"
             type="button"
           >
-            <span
-              class="px-ws-2"
-            >
-              View
-            </span>
+            View
           </button>
         </div>
       </div>
@@ -238,15 +234,11 @@ exports[`Toast Snapshots > matches snapshot with action + dismiss + custom class
       Something went wrong
     </div>
     <button
-      class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm gap-ws-2 rounded-ws-control-lg px-ws-6 border-ws-dynamic-inverse-default shadow-ws-controls-control outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0 text-ws-semantic-on-inverse-negative hover:text-ws-semantic-on-inverse-negative active:text-ws-semantic-on-inverse-negative"
+      class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg border-ws-dynamic-inverse-default shadow-ws-controls-control outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-7 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0 text-ws-semantic-on-inverse-negative hover:text-ws-semantic-on-inverse-negative active:text-ws-semantic-on-inverse-negative"
       data-slot="toast-action"
       type="button"
     >
-      <span
-        class="px-ws-2"
-      >
-        Retry
-      </span>
+      Retry
     </button>
   </div>
   <div
@@ -308,15 +300,11 @@ exports[`Toast Snapshots > matches snapshot with action > Toast with action 1`] 
       Saved successfully
     </div>
     <button
-      class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm gap-ws-2 rounded-ws-control-lg px-ws-6 border-ws-dynamic-inverse-default shadow-ws-controls-control outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0 text-ws-semantic-on-inverse-negative hover:text-ws-semantic-on-inverse-negative active:text-ws-semantic-on-inverse-negative"
+      class="w-fit whitespace-nowrap relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg border-ws-dynamic-inverse-default shadow-ws-controls-control outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0 focus:not-active:bg-ws-static-inverse-alpha-subtle hover:border-ws-dynamic-inverse-hover active:border-ws-dynamic-inverse-pressed disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-7 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) box-border py-0 text-ws-semantic-on-inverse-negative hover:text-ws-semantic-on-inverse-negative active:text-ws-semantic-on-inverse-negative"
       data-slot="toast-action"
       type="button"
     >
-      <span
-        class="px-ws-2"
-      >
-        Undo
-      </span>
+      Undo
     </button>
   </div>
   <div

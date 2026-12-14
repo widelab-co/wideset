@@ -111,12 +111,13 @@ export function ArticleBody() {
             </>,
           ]}
         />
-        <InlineAlert
-          status="warning"
-          persistent
-          title="Updates can’t be undone"
-          message="“Update them” replaces the values in Orbit with the ones in the file. If you may need the old values, export your customers first."
-        />
+        <InlineAlert status="warning" persistent>
+          <InlineAlert.Title>Updates can’t be undone</InlineAlert.Title>
+          <InlineAlert.Message>
+            “Update them” replaces the values in Orbit with the ones in the file. If you may need
+            the old values, export your customers first.
+          </InlineAlert.Message>
+        </InlineAlert>
       </Section>
 
       <Section id="check-the-result">

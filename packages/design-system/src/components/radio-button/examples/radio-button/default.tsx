@@ -8,7 +8,7 @@ export default function RadioButtonDefault(
   props: Pick<RadioButtonProps, 'variant' | 'size' | 'disabled'>,
 ) {
   return (
-    <RadioButton.Group defaultValue="annual">
+    <RadioButton.Group defaultValue="annual" aria-label="Billing period">
       <RadioButton value="annual" {...props}>
         <RadioButton.Label>Annual billing</RadioButton.Label>
         <RadioButton.Description>Two months free every year</RadioButton.Description>

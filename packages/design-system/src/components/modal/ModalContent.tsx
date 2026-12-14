@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { ModalContext } from './Modal.context';
 import type { ModalContentProps } from './Modal.types';
 import { modalContainerMotionVariants, modalContainerVariants } from './Modal.variants';
@@ -32,39 +33,41 @@ const ModalContent = React.forwardRef<
   const motion = useDefaultMotion(defaultMotion);
 
   return (
-    <ModalPrimitive.Portal>
-      <ModalOverlay defaultMotion={motion} />
-      <ModalPrimitive.Content
-        ref={ref}
-        data-slot="modal-content"
-        {...(hasAriaDescribedBy ? { 'aria-describedby': ariaDescribedBy } : {})}
-        className={cn(
-          modalContainerVariants(),
-          modalContainerMotionVariants({ enabled: motion }),
-          className,
-        )}
-        onOpenAutoFocus={(event) => {
-          if (!autoFocusOnOpen) event.preventDefault();
-          onOpenAutoFocus?.(event);
-        }}
-        onPointerDownOutside={(event) => {
-          if (persistent) event.preventDefault();
-          onPointerDownOutside?.(event);
-        }}
-        onEscapeKeyDown={(event) => {
-          if (persistent) event.preventDefault();
-          onEscapeKeyDown?.(event);
-        }}
-        {...restProps}
-      >
-        <ModalContext.Provider value={{ showCloseButton, motion }}>
-          {children}
-          {showCloseButton && (
-            <ModalClose aria-label={closeAriaLabel} className="top-ws-9 right-ws-11 absolute" />
+    <FormFieldControlReset>
+      <ModalPrimitive.Portal>
+        <ModalOverlay defaultMotion={motion} />
+        <ModalPrimitive.Content
+          ref={ref}
+          data-slot="modal-content"
+          {...(hasAriaDescribedBy ? { 'aria-describedby': ariaDescribedBy } : {})}
+          className={cn(
+            modalContainerVariants(),
+            modalContainerMotionVariants({ enabled: motion }),
+            className,
           )}
-        </ModalContext.Provider>
-      </ModalPrimitive.Content>
-    </ModalPrimitive.Portal>
+          onOpenAutoFocus={(event) => {
+            if (!autoFocusOnOpen) event.preventDefault();
+            onOpenAutoFocus?.(event);
+          }}
+          onPointerDownOutside={(event) => {
+            if (persistent) event.preventDefault();
+            onPointerDownOutside?.(event);
+          }}
+          onEscapeKeyDown={(event) => {
+            if (persistent) event.preventDefault();
+            onEscapeKeyDown?.(event);
+          }}
+          {...restProps}
+        >
+          <ModalContext.Provider value={{ showCloseButton, motion }}>
+            {children}
+            {showCloseButton && (
+              <ModalClose aria-label={closeAriaLabel} className="top-ws-9 right-ws-11 absolute" />
+            )}
+          </ModalContext.Provider>
+        </ModalPrimitive.Content>
+      </ModalPrimitive.Portal>
+    </FormFieldControlReset>
   );
 });
 ModalContent.displayName = 'Modal.Content';

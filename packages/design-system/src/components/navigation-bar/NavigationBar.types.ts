@@ -1,8 +1,7 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { NavigationBarActions } from './NavigationBarActions';
 import type { NavigationBarEnd } from './NavigationBarEnd';
 import type { NavigationBarIcon } from './NavigationBarIcon';
@@ -74,8 +73,8 @@ export type NavigationBarItemProps = Omit<
 
 /** The leading icon of a `NavigationBar.Item`; it follows the item's state. */
 export type NavigationBarIconProps = RemixiconProps & {
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /** The page name of a `NavigationBar.Item`; it truncates when the bar runs out of room. */

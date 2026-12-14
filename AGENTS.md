@@ -54,7 +54,7 @@ pnpm-workspace.yaml            workspaces, dependency overrides, approved instal
 turbo.json                     task pipeline (build, typecheck, lint, prettier, test, build:storybook)
 .changeset/                    Changesets config and pending changesets
 .agents/skills/                contributor agent skills (code review, conventions, Storybook docs)
-tools/eslint-plugin-wideset/   this repository's own ESLint rules (no-comments), linked as a dev dependency
+tools/eslint-plugin-wideset/   this repository's own ESLint rules (no-comments, no-child-identity), linked as a dev dependency
 ```
 
 Inside `packages/design-system/`. Every `src/…` and `.storybook/` path in this file, in
@@ -67,7 +67,7 @@ src/styles/                    theme entry points, generated tokens and hand-mai
 src/styles/tokens/README.md    Figma export, token generation and manual shadow maintenance guide
 src/lib/utils.ts               cn() + tailwind-merge config for custom size tokens
 specs/                         agent-facing usage specs: components by group, foundations, tokens, patterns (specs/README.md)
-src/__tests__/                 active gates: named exports, ref forwarding, built client boundary, examples
+src/__tests__/                 active gates: named exports, ref forwarding, built client boundary, examples, Server Components
 src/blocks/<id>/               starting points: whole screens as consumer code, listed in src/blocks/index.ts (src/blocks/README.md)
 src/app/                       local Vite demo (pnpm --filter @wideset/react dev), not the library entry
 scripts/build-registry.mjs     shadcn registry build (registry.json lists the entry files)
@@ -122,6 +122,21 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
   `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
   fails for a public component that does not forward.
+- **Parts, not types.** A parent never inspects its child elements to decide what they are: not
+  by type or name (`child.type === Part`, `displayName`), a marker prop
+  (`child.props['data-slot']`) or position (`items[0]`). A part written in a Server Component, or
+  inside a component of the consumer's own, arrives wrapped, and the parent renders wrong without
+  an error. Parts read what they need from context, and layout comes from CSS (`data-slot`, `:has`,
+  `:empty`). Whatever reaches the server's HTML follows from props and context, never from an
+  effect. The only exception is `asChild`, which merges into its one child; comparing a type with
+  a string or `Fragment` is fine. The ESLint rule `wideset/no-child-identity` (type-aware) catches
+  the common spellings of a type or name check in all shipping code in `src/`.
+  `src/__tests__/no-child-identity-rule.test.ts` lints that code with the rule forced on and fails
+  unless the files that break it are exactly those in
+  `src/__tests__/server-components/child-identity-debt.json`, which the `.eslintrc.json` override
+  that turns the rule off must match. `src/__tests__/server-components.test.tsx` renders every
+  example and fixture three ways and hydrates the server HTML (still broken: `known-failures.ts`
+  there). Both lists only shrink: code owners (`wideset-core`) approve any change to them.
 - **Comments.** No comments in code. There are two exceptions: JSDoc on public props in
   `*.types.ts`, on exports (components, hooks, helpers) and at the top of an example file; and one
   line `// Keep: …` directly above code that works around something outside this repository (a
@@ -243,9 +258,13 @@ design can bind it.
   (`*.figma-spec.json`) and `.mdx`/`.md`; plus `packages/cli/package.json`, which pins shadcn) needs a changeset (`pnpm changeset`, one consumer-facing
   line), or
   `pnpm changeset --empty` with the reason when nothing is released. The consumer skills
-  (`packages/skills/{skills,agents,cursor,AGENTS.wideset.md,.claude-plugin}`) ship too, Markdown
-  included, and their references are copied from `packages/design-system/specs`: a change to a spec
-  regenerates them, so it needs a changeset as well. The pre-push hook and CI
+  (`packages/skills/{skills,agents,cursor,templates,AGENTS.wideset.md,.claude-plugin}`) ship too,
+  Markdown included, and their references are copied from `packages/design-system/specs`: a change
+  to a spec regenerates them, so it needs a changeset as well. The branch's changesets must name
+  every package it changes (`@wideset/react`, `wideset`, `@wideset/skills`); skills files that
+  `pnpm build:skills` regenerates from the library ride on the component's changeset (one naming `@wideset/react` or
+  `@wideset/skills`), and an empty
+  changeset passes only when no changeset on the branch names a package. The pre-push hook and CI
   enforce it (`scripts/check-changeset.mjs`). Other files are internal and need none. A breaking change to one component's API is not automatically a `major` bump it could be a `minor` bump with a **Breaking** paragraph and a migration example; `major` is a team decision for the library as a whole. Never edit `CHANGELOG.md` or the version by hand; see [RELEASING.md](RELEASING.md).
 - Reviewing a PR or branch: the `wideset-code-review` skill (risk zones, three review axes,
   merge verdict).

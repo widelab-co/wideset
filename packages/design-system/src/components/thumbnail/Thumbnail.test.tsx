@@ -1,6 +1,7 @@
 import { RiImageLine, RiMusic2Fill } from '@remixicon/react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { Thumbnail } from './Thumbnail';
@@ -108,6 +109,65 @@ describe('Thumbnail', () => {
         </Thumbnail>,
       );
       expect(ref.current).toBe(screen.getByAltText('Test'));
+    });
+
+    it('shows a named fallback when the image fails', () => {
+      render(<Thumbnail src="/broken.png" alt="Acme" />);
+
+      const image = screen.getByAltText('Acme');
+      fireEvent.error(image);
+
+      expect(image).toHaveClass('hidden');
+      expect(screen.getByLabelText('Acme', { selector: 'span' })).toHaveAttribute('role', 'img');
+    });
+
+    it.each([
+      { alt: '', ariaHidden: undefined },
+      { alt: 'Acme', ariaHidden: true },
+    ])(
+      'hides the fallback from assistive technology with alt="$alt" and aria-hidden=$ariaHidden',
+      ({ alt, ariaHidden }) => {
+        const { container } = render(
+          <Thumbnail>
+            <Thumbnail.Image src="/broken.png" alt={alt} aria-hidden={ariaHidden} />
+          </Thumbnail>,
+        );
+
+        fireEvent.error(screen.getByAltText(alt));
+
+        expect(container.querySelector('[data-slot="thumbnail-fallback"]')).toHaveAttribute(
+          'aria-hidden',
+          'true',
+        );
+      },
+    );
+
+    it('clears the fallback when the source changes', () => {
+      const { rerender } = render(<Thumbnail src="/broken.png" alt="Acme" />);
+      fireEvent.error(screen.getByAltText('Acme'));
+      expect(screen.getByLabelText('Acme', { selector: 'span' })).toBeInTheDocument();
+
+      rerender(<Thumbnail src="/replacement.png" alt="Acme" />);
+
+      const image = screen.getByAltText('Acme');
+      expect(image).toHaveAttribute('src', '/replacement.png');
+      expect(image).not.toHaveClass('hidden');
+      expect(screen.queryByLabelText('Acme', { selector: 'span' })).not.toBeInTheDocument();
+    });
+
+    it('shows the fallback after hydration if the server-rendered image already failed', () => {
+      const thumbnail = <Thumbnail src="/broken.png" alt="Acme" />;
+      const container = document.createElement('div');
+      container.innerHTML = renderToString(thumbnail);
+      const image = within(container).getByAltText('Acme');
+      Object.defineProperties(image, {
+        complete: { value: true },
+        naturalWidth: { value: 0 },
+      });
+
+      const { getByLabelText } = render(thumbnail, { container, hydrate: true });
+
+      expect(getByLabelText('Acme', { selector: 'span' })).toHaveAttribute('role', 'img');
     });
   });
 

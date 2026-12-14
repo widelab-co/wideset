@@ -1,4 +1,5 @@
 import { RadioButton } from '@wideset/react';
+import { useId } from 'react';
 
 import { playground } from '../lib/playground-kit';
 
@@ -7,6 +8,21 @@ const OPTIONS = [
   { value: 'monthly', label: 'Monthly billing', description: 'Pay as you go, cancel anytime' },
   { value: 'annual', label: 'Annual billing', description: 'Two months free every year' },
 ];
+
+function RadioButtonAnatomy() {
+  const descriptionId = useId();
+
+  return (
+    <RadioButton.Group defaultValue="annual" aria-label="Billing period">
+      <RadioButton value="annual" aria-describedby={descriptionId}>
+        <RadioButton.Label>Annual billing</RadioButton.Label>
+        <RadioButton.Description id={descriptionId}>
+          Two months free every year
+        </RadioButton.Description>
+      </RadioButton>
+    </RadioButton.Group>
+  );
+}
 
 /**
  * Variant, size and disabled come from `RadioButtonProps`; this file adds the description
@@ -18,7 +34,7 @@ export default playground({
   hide: ['required'],
   content: [{ key: 'description', label: 'Description', type: 'switch', default: true }],
   render: (v, { props }) => (
-    <RadioButton.Group defaultValue="annual">
+    <RadioButton.Group defaultValue="annual" aria-label="Billing period">
       {OPTIONS.map(({ value, label, description }) => (
         <RadioButton
           key={value}
@@ -35,15 +51,7 @@ export default playground({
       const text = v.description ? ` description="${description}"` : '';
       return `  <RadioButton value="${value}" label="${label}"${text}${attrs()} />`;
     });
-    return `<RadioButton.Group defaultValue="annual">\n${radios.join('\n')}\n</RadioButton.Group>`;
+    return `<RadioButton.Group defaultValue="annual" aria-label="Billing period">\n${radios.join('\n')}\n</RadioButton.Group>`;
   },
-  // The composed form, so the label and description are parts of their own.
-  anatomy: () => (
-    <RadioButton.Group defaultValue="annual">
-      <RadioButton value="annual">
-        <RadioButton.Label>Annual billing</RadioButton.Label>
-        <RadioButton.Description>Two months free every year</RadioButton.Description>
-      </RadioButton>
-    </RadioButton.Group>
-  ),
+  anatomy: () => <RadioButtonAnatomy />,
 });

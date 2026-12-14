@@ -1,6 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
 import type {
-  ComponentType,
   ForwardRefExoticComponent,
   HTMLAttributes,
   PropsWithoutRef,
@@ -22,25 +21,25 @@ export type SystemAlertContextValue = {
 
 /** A dismissible page-level status message. */
 export type SystemAlertProps = HTMLAttributes<HTMLDivElement> & {
-  /** The semantic status of the alert. */
+  /** The semantic status of the alert. Defaults to `'info'`. */
   status?: SystemAlertStatus;
   /** Controls whether the alert uses subtle or inverse styling. */
   emphasis?: SystemAlertEmphasis;
   /** Controls whether the alert is hidden. */
   dismissed?: boolean;
-  /** Message content when not using SystemAlert.Message. */
-  message?: ReactNode;
   /** Callback fired when the dismiss button is clicked. */
   onDismiss?: () => void;
   /** When true, renders the dismiss button. */
   dismissible?: boolean;
   /** Accessible label for the dismiss button. Defaults to `'Dismiss'`. */
   dismissAriaLabel?: string;
+  /** Alert content: `SystemAlert.Message` and `SystemAlert.Action`. */
+  children?: ReactNode;
 };
 
 /** The message displayed inside the feedback surface. */
-export type SystemAlertMessageProps = {
-  /** Use SystemAlert.Message and SystemAlert.Action inside children. The message slot overrides the message prop. */
+export type SystemAlertMessageProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+  /** Main alert message content. Renders nothing when empty. */
   children: ReactNode;
 };
 
@@ -50,6 +49,10 @@ export type SystemAlertActionProps = ButtonProps;
 export type SystemAlertWithSubComponents = ForwardRefExoticComponent<
   PropsWithoutRef<SystemAlertProps> & RefAttributes<HTMLDivElement>
 > & {
-  Message: ComponentType<SystemAlertMessageProps>;
-  Action: ComponentType<SystemAlertActionProps>;
+  Message: ForwardRefExoticComponent<
+    PropsWithoutRef<SystemAlertMessageProps> & RefAttributes<HTMLSpanElement>
+  >;
+  Action: ForwardRefExoticComponent<
+    PropsWithoutRef<SystemAlertActionProps> & RefAttributes<HTMLButtonElement>
+  >;
 };

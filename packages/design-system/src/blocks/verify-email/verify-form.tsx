@@ -1,7 +1,6 @@
-import { Button, FormField, useToast } from '@wideset/react';
+import { Button, FormField, TextLink, useToast } from '@wideset/react';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { CodeInput } from './code-input';
 import { CODE_LENGTH, DEMO_CODE, RESEND_COOLDOWN, ROUTES, SENT_TO } from './data';
 import { TextButton } from './text-button';
