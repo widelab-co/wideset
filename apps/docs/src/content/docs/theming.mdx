@@ -17,13 +17,38 @@ you the CSS to copy.
 
 ## Tokens
 
-Tokens come in three layers, and each one reads the layer above it in this table.
+Tokens come in three layers. Each one reads the layer above it, so the primary fill of a button
+is a chain of three variables. Only the middle layer knows about the theme: it is set once for
+light in `:root` and once for dark in `.dark`. Both palettes are always there, and the semantic
+token reads whichever role the theme has set.
 
-| Layer     | Example                                         | Override it to                                 |
-| --------- | ----------------------------------------------- | ---------------------------------------------- |
-| Primitive | `--ws-colors-light-brand-600`                   | Re-brand: every role built on it changes.      |
-| Dynamic   | `--ws-dynamic-fill-primary-default`             | Change one role and keep its dark mode switch. |
-| Semantic  | `--background-color-ws-dynamic-primary-default` | Change what a single class reads.              |
+```css
+/* Primitive: both palettes, in every theme */
+:root {
+  --ws-colors-light-brand-600: #4e3ee0;
+  --ws-colors-dark-brand-600: #554bc0;
+}
+
+/* Dynamic: the theme picks a palette here */
+:root {
+  --ws-dynamic-fill-primary-default: var(--ws-colors-light-brand-600);
+}
+.dark {
+  --ws-dynamic-fill-primary-default: var(--ws-colors-dark-brand-600);
+}
+
+/* Semantic: the same in both themes */
+:root,
+.dark {
+  --background-color-ws-dynamic-primary-default: var(--ws-dynamic-fill-primary-default);
+}
+```
+
+| Layer     | What it is                                                                                                                                                                                                               | Override it to                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Primitive | A value from the palette, such as `--ws-colors-light-brand-600`. Light and dark have a palette each.                                                                                                                     | Re-brand: every role built on it changes. Replace the light and the dark step.                        |
+| Dynamic   | A role, such as `--ws-dynamic-fill-primary-default`. It has a light value in `:root` and a dark one in `.dark`.                                                                                                          | Change one role everywhere it is used. Set it in `:root` and in `.dark`, as in [One role](#one-role). |
+| Semantic  | A role tied to one CSS property, the variable Tailwind makes a class from: `--background-color-ws-dynamic-primary-default` gives `bg-ws-dynamic-primary-default`. One role has one of these per property it is used for. | Change a single class: `outline-ws-dynamic-primary-default` reads the same role and stays as it was.  |
 
 Start as high in the table as covers what you want. [Tokens](/docs/tokens) lists every one, and
 the foundations pages ([Colors](/docs/colors), [Typography](/docs/typography),
