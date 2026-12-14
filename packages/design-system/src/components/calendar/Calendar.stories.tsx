@@ -234,6 +234,7 @@ export const Composition: Story = {
 };
 
 export const Bounds: Story = {
+  render: Default.render,
   parameters: {
     docs: {
       description: {
@@ -252,6 +253,7 @@ export const Bounds: Story = {
 };
 
 export const Locale: Story = {
+  render: Default.render,
   parameters: {
     docs: {
       description: {
@@ -269,6 +271,7 @@ export const Locale: Story = {
 };
 
 export const Formatters: Story = {
+  render: Default.render,
   parameters: {
     docs: {
       description: {
