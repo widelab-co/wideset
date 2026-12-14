@@ -1,7 +1,9 @@
-import { useLayoutEffect, useState } from 'react';
+import { useState } from 'react';
+
+import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
 
 export const useHasMounted = () => {
   const [hasMounted, setHasMounted] = useState(false);
-  useLayoutEffect(() => setHasMounted(true), []);
+  useIsomorphicLayoutEffect(() => setHasMounted(true), []);
   return hasMounted;
 };
