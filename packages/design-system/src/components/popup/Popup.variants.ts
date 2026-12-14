@@ -13,7 +13,7 @@ export const popupContainerClassName = cn(
 
 export const popupContainerMotionVariants = cva('', {
   variants: {
-    enabled: { true: menuFadeMotion, false: '' },
+    enabled: { true: cn(menuFadeMotion, 'data-[state=closed]:fill-mode-forwards'), false: '' },
   },
   defaultVariants: { enabled: true },
 });
