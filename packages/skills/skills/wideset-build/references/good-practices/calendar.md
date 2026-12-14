@@ -34,6 +34,9 @@ const [range, setRange] = useState<Range | undefined>();
 
 - `Calendar` works with `Date` objects; `DatePicker` and `DateRangePicker` work with ISO strings.
 - Without `mode` nothing can be selected.
+- Without `today`, the calendar reads the current date while rendering, even when `selected` or
+  `month` is set. A Next.js prerender with `cacheComponents` stops there: pass `today` or wrap the
+  calendar in `<Suspense>`. Inside `DatePicker` it renders only once the popup opens.
 - Here `disabled` blocks days; on the pickers the same rule is `disabledDates`.
 - `className` goes on the calendar's root; `classNames` merges per-part overrides, which restyle
   the component and drift from Figma: avoid them.

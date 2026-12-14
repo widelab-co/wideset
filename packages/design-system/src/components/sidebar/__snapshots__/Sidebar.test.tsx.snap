@@ -5,7 +5,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for a navigation item 1`
   class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
   data-slot="sidebar"
   data-state="expanded"
-  id="_r_2o_"
+  id=":id-1:"
 >
   <div
     class="gap-y-ws-2 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] [&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full"
@@ -33,7 +33,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for collapsed sidebar 1`
   class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-5 w-[3.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
   data-slot="sidebar"
   data-state="collapsed"
-  id="_r_2s_"
+  id=":id-1:"
 >
   <div
     class="gap-y-ws-2 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] [&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full"
@@ -44,7 +44,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for collapsed sidebar 1`
     </div>
   </div>
   <button
-    aria-controls="_r_2s_"
+    aria-controls=":id-1:"
     aria-expanded="false"
     aria-label="Expand sidebar"
     class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default shrink-0 px-0 typography-label-strong-sm gap-ws-2 rounded-ws-control-lg h-ws-forms-sm w-ws-forms-sm bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) mx-auto"
@@ -75,7 +75,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for expanded sidebar 1`]
   class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
   data-slot="sidebar"
   data-state="expanded"
-  id="_r_2q_"
+  id=":id-1:"
 >
   <div
     class="gap-y-ws-2 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] [&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full"
@@ -86,7 +86,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for expanded sidebar 1`]
     </div>
   </div>
   <button
-    aria-controls="_r_2q_"
+    aria-controls=":id-1:"
     aria-expanded="true"
     aria-label="Collapse sidebar"
     class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default shrink-0 px-0 typography-label-strong-sm gap-ws-2 rounded-ws-control-lg h-ws-forms-sm w-ws-forms-sm bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) ml-auto"
@@ -117,7 +117,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for sidebar with classNa
   class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
   data-slot="sidebar"
   data-state="expanded"
-  id="_r_32_"
+  id=":id-1:"
 >
   <div
     class="gap-y-ws-2 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] [&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full custom-wrapper"
@@ -135,7 +135,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for sidebar with multipl
   class="group/sidebar gap-ws-7 pl-ws-5 py-ws-7 relative flex h-full flex-col overflow-hidden bg-ws-static-foreground border-ws-static-subtle border-r pr-ws-6 w-[16.25rem] transition-[width,padding] duration-(--ws-motion-duration-slow) ease-(--ws-motion-ease-smooth-out)"
   data-slot="sidebar"
   data-state="expanded"
-  id="_r_2u_"
+  id=":id-1:"
 >
   <div
     class="gap-y-ws-2 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] [&>:not([data-slot=sidebar-group-title],[data-slot=sidebar-group-action])]:col-span-full"
@@ -162,7 +162,7 @@ exports[`Sidebar > Sidebar Snapshots > matches snapshot for sidebar with multipl
     </div>
   </div>
   <button
-    aria-controls="_r_2u_"
+    aria-controls=":id-1:"
     aria-expanded="true"
     aria-label="Collapse sidebar"
     class="whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default shrink-0 px-0 typography-label-strong-sm gap-ws-2 rounded-ws-control-lg h-ws-forms-sm w-ws-forms-sm bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) ml-auto"

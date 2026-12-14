@@ -1,5 +1,5 @@
 import type * as ModalPrimitive from '@radix-ui/react-dialog';
-import type { ComponentPropsWithoutRef, HTMLAttributes } from 'react';
+import type { ComponentPropsWithoutRef, HTMLAttributes, ReactElement } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 
@@ -18,8 +18,12 @@ export type ModalContentProps = ComponentPropsWithoutRef<typeof ModalPrimitive.C
     autoFocusOnOpen?: boolean;
   };
 
-/** A control that closes the associated dialog. */
-export type ModalCloseProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Close>;
+/** A close icon button, or a single caller-provided control when using `asChild`. */
+export type ModalCloseProps = Omit<
+  ComponentPropsWithoutRef<typeof ModalPrimitive.Close>,
+  'asChild' | 'children'
+> &
+  ({ asChild: true; children: ReactElement } | { asChild?: false; children?: never });
 
 /** The header area for a title and supporting content. */
 export type ModalHeaderProps = HTMLAttributes<HTMLDivElement>;

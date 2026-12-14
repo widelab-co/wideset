@@ -1,4 +1,5 @@
 import { addMinutes, format, isBefore, isEqual, parse } from 'date-fns';
+import { DATE_PARSE_REFERENCE } from 'src/consts';
 
 import type { TimePickerProps } from './Timepicker.types';
 
@@ -17,8 +18,8 @@ export const generateTimePickerSteps = ({
     return [];
   }
 
-  const minTime = parse(min, 'HH:mm', new Date());
-  const maxTime = parse(max, 'HH:mm', new Date());
+  const minTime = parse(min, 'HH:mm', DATE_PARSE_REFERENCE);
+  const maxTime = parse(max, 'HH:mm', DATE_PARSE_REFERENCE);
 
   if (isNaN(minTime.getTime()) || isNaN(maxTime.getTime())) {
     console.warn(
@@ -40,6 +41,7 @@ export const generateTimePickerSteps = ({
 
 export const stepsToOptions = (steps: string[], timeFormat: TimePickerProps['format'] = '24h') =>
   steps.map((step) => ({
-    label: timeFormat === '24h' ? step : format(parse(step, 'HH:mm', new Date()), 'hh:mm a'),
+    label:
+      timeFormat === '24h' ? step : format(parse(step, 'HH:mm', DATE_PARSE_REFERENCE), 'hh:mm a'),
     value: step,
   }));

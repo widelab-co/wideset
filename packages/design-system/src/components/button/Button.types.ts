@@ -3,7 +3,6 @@ import type { VariantProps } from 'class-variance-authority';
 import type {
   ButtonHTMLAttributes,
   ForwardRefExoticComponent,
-  HTMLAttributes,
   MouseEventHandler,
   PropsWithChildren,
   PropsWithoutRef,
@@ -12,6 +11,7 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { RemixiconProps } from '../../types/icon.types';
 import type { buttonVariants } from './Button.variants';
 import type { ButtonIcon } from './ButtonIcon';
 import type { ButtonTruncatedText } from './ButtonTruncatedText';
@@ -40,10 +40,10 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
   };
 
 /** An icon rendered within `Button`. */
-export type ButtonIconProps = HTMLAttributes<HTMLDivElement> & {
+export type ButtonIconProps = RemixiconProps & {
   /** Icon component rendered inside the button. */
   icon: RemixiconComponentType;
-  /** Additional CSS classes merged with the icon wrapper. */
+  /** Additional CSS classes merged onto the SVG icon. */
   className?: string;
 };
 

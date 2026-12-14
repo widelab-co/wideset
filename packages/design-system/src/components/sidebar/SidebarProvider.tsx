@@ -38,7 +38,12 @@ const SidebarProvider = ({
     [isCollapsed, isControlled, onCollapsedChange],
   );
 
-  const toggle = React.useCallback(() => setCollapsed(!isCollapsed), [setCollapsed, isCollapsed]);
+  // The state may be the caller's (controlled), so there is no updater to flip it from: the next
+  // value comes from the one this render shows.
+  const toggle = React.useCallback(() => {
+    const next = !isCollapsed;
+    setCollapsed(next);
+  }, [setCollapsed, isCollapsed]);
 
   const contextValue = React.useMemo(
     () => ({

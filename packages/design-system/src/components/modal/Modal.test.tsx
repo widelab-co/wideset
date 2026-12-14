@@ -1,9 +1,11 @@
-import { render, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { createRef } from 'react';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { Button } from '../button/Button';
 import { Modal } from './Modal';
+import type { ModalCloseProps } from './Modal.types';
 
 describe('Modal', () => {
   it('renders trigger and content', () => {
@@ -140,6 +142,40 @@ describe('Modal', () => {
     await waitFor(() => {
       expect(queryByText('Modal Title')).not.toBeInTheDocument();
     });
+  });
+
+  it('forwards refs to the close controls, title, description, and scrollable body', () => {
+    const defaultCloseRef = createRef<HTMLButtonElement>();
+    const customCloseRef = createRef<HTMLButtonElement>();
+    const titleRef = createRef<HTMLHeadingElement>();
+    const descriptionRef = createRef<HTMLParagraphElement>();
+    const bodyRef = createRef<HTMLDivElement>();
+
+    render(
+      <Modal defaultOpen>
+        <Modal.Content showCloseButton={false}>
+          <Modal.Title ref={titleRef}>Modal Title</Modal.Title>
+          <Modal.Description ref={descriptionRef}>Modal description</Modal.Description>
+          <Modal.Body ref={bodyRef}>Body copy</Modal.Body>
+          <Modal.Close ref={defaultCloseRef} />
+          <Modal.Close asChild ref={customCloseRef}>
+            <Button>Cancel</Button>
+          </Modal.Close>
+        </Modal.Content>
+      </Modal>,
+    );
+
+    expect(defaultCloseRef.current).toBe(screen.getByRole('button', { name: 'Close modal' }));
+    expect(customCloseRef.current).toBe(screen.getByRole('button', { name: 'Cancel' }));
+    expect(titleRef.current).toBe(screen.getByRole('heading', { name: 'Modal Title' }));
+    expect(descriptionRef.current).toBe(screen.getByText('Modal description'));
+    expect(bodyRef.current).toBe(screen.getByText('Body copy'));
+  });
+
+  it('requires asChild and a single element when passing children to Modal.Close', () => {
+    expectTypeOf<{ children: string }>().not.toMatchTypeOf<ModalCloseProps>();
+    expectTypeOf<{ asChild: true; children: string }>().not.toMatchTypeOf<ModalCloseProps>();
+    expectTypeOf<{ asChild: true }>().not.toMatchTypeOf<ModalCloseProps>();
   });
 });
 

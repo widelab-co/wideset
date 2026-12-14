@@ -59,7 +59,7 @@ const ToastViewport = ({
   defaultMotion,
 }: { bus: ToastBus; position: ToastPosition } & MotionProps) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(0);
   const timeoutRefs = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const dismissToast = useCallback((id: string) => {
@@ -83,6 +83,7 @@ const ToastViewport = ({
 
   const addToast = useCallback(
     (toast: ToastItem) => {
+      setNow(Date.now());
       setToasts((prev) => [...prev, toast]);
 
       if ((toast.duration ?? 0) > 0) {

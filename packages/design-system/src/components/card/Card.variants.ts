@@ -6,7 +6,8 @@ export const cardVariants = cva(
   {
     variants: {
       variant: {
-        bordered: 'rounded-ws-container-lg bg-ws-static-container border-ws-static-base border',
+        bordered:
+          'rounded-ws-container-lg bg-ws-static-container text-ws-static-base border-ws-static-base border',
         flat: '',
       },
     },

@@ -1,5 +1,11 @@
 # wideset
 
+## 1.2.0
+
+### Patch Changes
+
+- 9c5f813: `wideset init` links to the font instructions on wideset.co when it cannot add the font, instead of the retired workers.dev address.
+
 ## 1.1.0
 
 ### Minor Changes

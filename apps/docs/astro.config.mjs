@@ -36,7 +36,12 @@ export default defineConfig({
   },
   // The docs open on the Introduction. On wideset.co `/` is the landing page's and never reaches
   // this site; the redirect serves the workers.dev origins and the previews.
-  redirects: { '/': '/docs/introduction', '/docs': '/docs/introduction' },
+  // The CLI guide is part of Installation; the published `wideset` package still links to it.
+  redirects: {
+    '/': '/docs/introduction',
+    '/docs': '/docs/introduction',
+    '/docs/cli': '/docs/installation',
+  },
   vite: {
     plugins: [tailwindcss()],
     resolve: {

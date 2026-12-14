@@ -10,24 +10,36 @@ import { ButtonIcon } from './ButtonIcon';
 import { ButtonTruncatedText } from './ButtonTruncatedText';
 
 /**
- * Figma wraps the Button's label in its own frame with a 2px horizontal inset
- * at every size, so text sits `padX + 2` from the edge and `gap + 2` from an
- * icon. Raw text children are wrapped to reproduce that; element children
- * (icons, `Button.TruncatedText`) pass through untouched so icon-to-edge
- * spacing stays exactly `padX`.
- *
- * Not applied under `asChild`: `React.Children.map` returns an array and
- * Radix's `Slot` requires exactly one element child. The consumer owns the
- * rendered element there anyway.
+ * Match Figma's 2px horizontal label inset while keeping icons flush.
+ * Slotted buttons leave label layout to the child.
  */
-const withLabelInset = (children: React.ReactNode): React.ReactNode =>
-  React.Children.map(children, (child) =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <span className="px-ws-2">{child}</span>
-    ) : (
-      child
-    ),
-  );
+const withLabelInset = (children: React.ReactNode): React.ReactNode => {
+  const content: React.ReactNode[] = [];
+  let label: string | undefined;
+
+  const appendLabel = () => {
+    if (label === undefined) return;
+
+    content.push(
+      <span key={`label-${content.length}`} className="px-ws-2">
+        {label}
+      </span>,
+    );
+    label = undefined;
+  };
+
+  for (const child of React.Children.toArray(children)) {
+    if (typeof child === 'string' || typeof child === 'number') {
+      label = (label ?? '') + child;
+    } else {
+      appendLabel();
+      content.push(child);
+    }
+  }
+
+  appendLabel();
+  return content;
+};
 
 const Button = React.forwardRef(
   (
