@@ -691,6 +691,16 @@ describe('Calendar', () => {
 
       expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
     });
+
+    it('keeps the month it showed within startMonth when startMonth is removed later', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 0, 31, 12));
+      const { rerender } = render(<Calendar mode="single" startMonth={new Date(2026, 1, 1)} />);
+
+      rerender(<Calendar mode="single" />);
+
+      expect(screen.getByRole('grid', { name: 'February 2026' })).toBeInTheDocument();
+    });
   });
 });
 

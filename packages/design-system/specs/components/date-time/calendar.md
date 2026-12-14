@@ -56,8 +56,9 @@ const [day, setDay] = useState<Date | undefined>();
 
 - Days: default, hover, today, selected, in range, disabled, outside (when shown). Disabled days
   cannot be picked and the keyboard skips them.
-- The calendar opens on the month of the selected date (or `defaultMonth`, else today's month),
-  then follows navigation, within `startMonth` and `endMonth` when set.
+- The calendar opens on `month` when set, else `defaultMonth`, else the month of the selected
+  date (the earliest one in `multiple` mode), else today's month, then follows navigation, within
+  `startMonth` and `endMonth` when set.
 - Header arrows, months and years outside `startMonth`–`endMonth` are disabled.
 
 ## Content

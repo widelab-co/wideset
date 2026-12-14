@@ -91,7 +91,7 @@ const Calendar = ({
 
   const todayMonth = today && startOfMonth(today);
   if (!isControlled && internalMonth === undefined && todayMonth) {
-    setInternalMonth(todayMonth);
+    setInternalMonth(clampMonth(todayMonth, bounds));
   }
 
   const knownMonth = controlledMonth ?? internalMonth ?? todayMonth;
