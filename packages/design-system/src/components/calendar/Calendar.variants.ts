@@ -51,6 +51,9 @@ export const calendarClassNames = {
   disabled: 'text-ws-dynamic-secondary-disabled',
 };
 
+export const calendarRootClassName =
+  'p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible';
+
 export const calendarFooterClassName =
   'text-ws-static-subtle typography-caption-md mt-ws-7 px-ws-7 pb-ws-5 w-0 min-w-full text-center break-words';
 

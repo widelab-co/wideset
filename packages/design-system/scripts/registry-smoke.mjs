@@ -486,7 +486,9 @@ export default function Page() {
         <h1>${marker}</h1>
         <DatePicker defaultSelected="2026-11-03" />
         <DateRangePicker />
+        <DateRangePicker defaultDatePreset="thisMonth" />
         <TimePicker />
+        <Calendar mode="single" />
       </main>
     </ToastProvider>
   );
@@ -496,7 +498,8 @@ export default function Page() {
 const NEXT_CLOCK_PAGES = {
   'app/clock/page.tsx': nextClockPage({
     marker: 'Scaffolded clock page',
-    imports: `import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';
+    imports: `import { Calendar } from '@/components/ui/wideset/calendar/Calendar';
+import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';
 import { DateRangePicker } from '@/components/ui/wideset/daterangepicker/DateRangePicker';
 import { TimePicker } from '@/components/ui/wideset/timepicker/Timepicker';
 import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
@@ -504,7 +507,7 @@ import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
   'app/pkg-clock/page.tsx': nextClockPage({
     marker: 'Package clock page',
     imports:
-      "import { DatePicker, DateRangePicker, TimePicker, ToastProvider } from '@wideset/react';",
+      "import { Calendar, DatePicker, DateRangePicker, TimePicker, ToastProvider } from '@wideset/react';",
   }),
 };
 
@@ -656,16 +659,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ['index', 'Scaffolded server card'],
     ['pkg', 'Package server card'],
     ['dot', 'Dot form client card'],
-    ['clock', 'Scaffolded clock page'],
-    ['pkg-clock', 'Package clock page'],
+    ['clock', 'Scaffolded clock page', 'data-slot="calendar"'],
+    ['pkg-clock', 'Package clock page', 'data-slot="calendar"'],
   ];
-  for (const [route, marker] of expectations) {
+  for (const [route, ...markers] of expectations) {
     const file = join(app, '.next', 'server', 'app', `${route}.html`);
     if (!existsSync(file)) throw new Error(`next build did not prerender ${route} (${file})`);
-    if (!readFileSync(file, 'utf8').includes(marker)) {
-      throw new Error(`${route} was built but does not render "${marker}"`);
+    const html = readFileSync(file, 'utf8');
+    for (const marker of markers) {
+      if (!html.includes(marker)) {
+        throw new Error(`${route} was built but does not render "${marker}"`);
+      }
     }
-    log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
+    log(
+      `ok    next /${route === 'index' ? '' : route} renders ${markers.map((m) => `"${m}"`).join(', ')}`,
+    );
   }
   const renderedLeafInOpenBranch = (html, label) =>
     [
