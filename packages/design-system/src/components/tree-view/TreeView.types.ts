@@ -1,8 +1,7 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { HTMLAttributes, LiHTMLAttributes } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { TreeViewBranch } from './TreeViewBranch';
 import type { TreeViewGroup } from './TreeViewGroup';
 import type { TreeViewIcon } from './TreeViewIcon';
@@ -84,10 +83,10 @@ export type TreeViewSuffixProps = HTMLAttributes<HTMLSpanElement>;
 
 /** An icon before the item's label. */
 export type TreeViewIconProps = RemixiconProps & {
-  /** The icon component, from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** A Remix icon: the component (`RiFolderLine`) or, in a Server Component, the element (`<RiFolderLine />`). */
+  icon: IconSource;
   /** Shown instead of `icon` while the branch is open, such as an open folder. */
-  expandedIcon?: RemixiconComponentType;
+  expandedIcon?: IconSource;
 };
 
 export type TreeViewContextType = {

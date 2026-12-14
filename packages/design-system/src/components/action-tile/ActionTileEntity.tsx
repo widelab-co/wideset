@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import type { EntityProps } from './ActionTile.types';
 
 const ActionTileEntity = React.forwardRef<HTMLDivElement, EntityProps>(
-  ({ className, icon: Icon, ...props }, ref) => (
+  ({ className, icon, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
@@ -15,6 +16,7 @@ const ActionTileEntity = React.forwardRef<HTMLDivElement, EntityProps>(
       {...props}
     >
       <Icon
+        icon={icon}
         aria-hidden="true"
         focusable="false"
         className="text-ws-non-semantic-purple-on-strong size-ws-11"

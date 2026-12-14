@@ -677,3 +677,4 @@ export { useTheme } from './hooks/useTheme';
 export { cn } from './lib/utils';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';
+export type { IconSource } from './types/icon.types';
