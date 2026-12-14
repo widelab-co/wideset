@@ -491,6 +491,19 @@
       ]
     },
     {
+      "name": "form-field-control",
+      "type": "registry:component",
+      "title": "FormField control context",
+      "description": "Links the controls inside a FormField to its helper and error text.",
+      "files": [
+        {
+          "path": "src/components/form-field/FormField.context.tsx",
+          "type": "registry:component",
+          "target": "components/ui/wideset/form-field/FormField.context.tsx"
+        }
+      ]
+    },
+    {
       "name": "helper-text",
       "type": "registry:component",
       "title": "HelperText",
