@@ -2,11 +2,12 @@
 
 exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
 <div
-  class="flex gap-ws-4 flex-col"
+  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
   data-slot="form-field"
 >
   <div
     class=""
+    data-slot="form-field-label-content"
   >
     <div
       class="gap-ws-3 flex items-start"
@@ -21,7 +22,8 @@ exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col"
+    class="flex flex-col gap-(--form-field-gap)"
+    data-slot="form-field-content"
   >
     <div
       aria-describedby=":id-1:"
@@ -41,11 +43,12 @@ exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
 
 exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
 <div
-  class="flex gap-ws-5 flex-row items-start"
+  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-row items-start [--form-field-gap:var(--spacing-ws-5)]"
   data-slot="form-field"
 >
   <div
-    class="gap-ws-4 flex w-full max-w-[10rem] shrink-0 flex-col"
+    class="gap-ws-3 flex w-full max-w-[10rem] shrink-0 flex-col"
+    data-slot="form-field-label-content"
   >
     <div
       class="gap-ws-3 flex items-start"
@@ -67,7 +70,8 @@ exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
     </span>
   </div>
   <div
-    class="gap-ws-4 flex flex-col min-w-0 flex-1"
+    class="flex flex-col gap-ws-4 min-w-0 flex-1"
+    data-slot="form-field-content"
   >
     <div
       aria-describedby=":id-1:"
@@ -80,11 +84,12 @@ exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
 
 exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
 <div
-  class="flex gap-ws-4 flex-col"
+  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
   data-slot="form-field"
 >
   <div
     class=""
+    data-slot="form-field-label-content"
   >
     <div
       class="gap-ws-3 flex items-start"
@@ -99,7 +104,8 @@ exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col"
+    class="flex flex-col gap-(--form-field-gap)"
+    data-slot="form-field-content"
   >
     <div
       aria-describedby=":id-1:"
@@ -135,11 +141,12 @@ exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
 
 exports[`FormField Snapshots > matches snapshot with fieldset 1`] = `
 <fieldset
-  class="flex gap-ws-4 flex-col"
+  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
   data-slot="form-field"
 >
   <div
     class=""
+    data-slot="form-field-label-content"
   >
     <div
       class="gap-ws-3 flex items-start"
@@ -154,7 +161,8 @@ exports[`FormField Snapshots > matches snapshot with fieldset 1`] = `
     </div>
   </div>
   <div
-    class="gap-ws-4 flex flex-col"
+    class="flex flex-col gap-(--form-field-gap)"
+    data-slot="form-field-content"
   >
     <div>
       Child

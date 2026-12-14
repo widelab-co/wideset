@@ -126,7 +126,7 @@ export default function Page() {
 
 The dotted form (`Card.Header`) is fine in client components. Every member has a named export: `Component` + `Member`.
 
-`create-next-app` turns on `cacheComponents`, and a prerender stops at code that reads the clock while rendering. `Calendar` placed directly on a page and `DateRangePicker` with `defaultDatePreset` need today's date: pass `today` or wrap them in `<Suspense>`. Other components prerender as they are.
+Components that need today's date (`Calendar`, `DateRangePicker` with `defaultDatePreset`) take it from the viewer's browser after hydration, so they prerender under `cacheComponents` (on in `create-next-app`) as they are. When the server knows the viewer's date, for example a dynamic route reading the time zone from a cookie, pass it as `today`.
 
 ## The app's own global CSS
 
