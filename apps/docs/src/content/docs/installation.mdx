@@ -258,10 +258,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-The script sets the `dark` class before React hydrates, and `suppressHydrationWarning` tells React
-that the class on `<html>` differs from the server's on purpose. `ToastProvider` and
-`MotionProvider` take no function, so they sit in this layout and it stays a Server Component.
-Add `MotionProvider` around `ToastProvider` only to turn motion off for the whole app.
+The script is a string because the browser runs it from the HTML, before React loads: code in a
+component runs on the server or after hydration, too late to avoid the flash. It sets the `dark`
+class before React hydrates, and `suppressHydrationWarning` tells React that the class on `<html>`
+differs from the server's on purpose. `ToastProvider` and `MotionProvider` take no function, so they
+sit in this layout and it stays a Server Component. Add `MotionProvider` around `ToastProvider` only
+to turn motion off for the whole app.
 
 In `globals.css`, give `body` Wideset's font and page colours, which follow the `dark` class, and
 remove the `prefers-color-scheme` block the template adds
