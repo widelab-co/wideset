@@ -58,7 +58,9 @@ const [day, setDay] = useState<Date | undefined>();
   cannot be picked and the keyboard skips them.
 - The calendar opens on the month of the selected date (or `defaultMonth`), then follows
   navigation, within `startMonth` and `endMonth` when set.
-- Header arrows, months and years outside `startMonth`–`endMonth` are disabled.
+- Header arrows, months and years outside `startMonth`–`endMonth` are disabled. With
+  `numberOfMonths` above 1, each header shows the month or year picked in it and disables the ones
+  it cannot show.
 
 ## Content
 

@@ -4,7 +4,15 @@ import {
   RiArrowRightDoubleLine,
   RiArrowRightSLine,
 } from '@remixicon/react';
-import { addMonths, isAfter, isBefore, isSameMonth, startOfMonth } from 'date-fns';
+import {
+  addMonths,
+  differenceInCalendarMonths,
+  isAfter,
+  isBefore,
+  isSameMonth,
+  startOfMonth,
+  subMonths,
+} from 'date-fns';
 import { useState } from 'react';
 import { useDayPicker } from 'react-day-picker';
 import { Button } from 'src/components/button/Button';
@@ -23,8 +31,6 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
     bounds,
     dateLib,
     numberOfMonths = 1,
-    startMonth,
-    endMonth,
     onMonthChange,
     onMonthSelect,
     onYearSelect,
@@ -49,11 +55,15 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
+  const offset = differenceInCalendarMonths(date, firstMonth);
+  const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
+  const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
+
   const isMonthOutsideBounds = (month: number) => {
     const candidate = new Date(date.getFullYear(), month, 1);
     return (
-      (startMonth !== undefined && isBefore(candidate, startOfMonth(startMonth))) ||
-      (endMonth !== undefined && isAfter(candidate, startOfMonth(endMonth)))
+      (earliestMonth !== undefined && isBefore(candidate, earliestMonth)) ||
+      (latestMonth !== undefined && isAfter(candidate, latestMonth))
     );
   };
 
@@ -81,7 +91,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const handleMonthSelect = (m: number) => {
     const next = new Date(date);
     next.setMonth(m);
-    onMonthChange(next);
+    onMonthChange(subMonths(next, offset));
     setIsMonthPickerOpen(false);
     onMonthSelect?.(m);
   };
@@ -89,7 +99,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const handleYearSelect = (y: number) => {
     const next = new Date(date);
     next.setFullYear(y);
-    onMonthChange(next);
+    onMonthChange(subMonths(next, offset));
     setIsYearPickerOpen(false);
     onYearSelect?.(y);
   };
@@ -170,8 +180,8 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               baseYear={date.getFullYear()}
               yearsPerPage={yearsPerPage}
               selectedYear={date.getFullYear()}
-              minYear={startMonth?.getFullYear()}
-              maxYear={endMonth?.getFullYear()}
+              minYear={earliestMonth?.getFullYear()}
+              maxYear={latestMonth?.getFullYear()}
               formatYear={formatYear}
               onYearSelect={handleYearSelect}
               title={yearGridLabels?.title}

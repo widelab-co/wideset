@@ -497,7 +497,7 @@ describe('Calendar', () => {
       expect(onMonthSelect).not.toHaveBeenCalled();
     });
 
-    it('shows the last two months when the last month is picked with two months shown', async () => {
+    it('shows the last two months when the last month is picked in the second header', async () => {
       const user = userEvent.setup();
       render(
         <Calendar
@@ -508,11 +508,58 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
       await user.click(screen.getByRole('option', { name: 'Dec' }));
 
       expect(screen.getByRole('grid', { name: 'November 2025' })).toBeInTheDocument();
       expect(screen.getByRole('grid', { name: 'December 2025' })).toBeInTheDocument();
+    });
+
+    it('shows a month picked in the second header in that header', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Sep' }));
+
+      expect(screen.getByRole('grid', { name: 'August 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
+    });
+
+    it('shows a year picked in the second header in that header', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select year' })[1]);
+      await user.click(screen.getByRole('option', { name: '2027' }));
+
+      expect(screen.getByRole('grid', { name: 'June 2027' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'July 2027' })).toBeInTheDocument();
+    });
+
+    it('disables the months each header cannot show with two months shown', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          defaultMonth={new Date(2025, 0, 1)}
+          startMonth={new Date(2025, 0, 1)}
+          endMonth={new Date(2025, 11, 1)}
+        />,
+      );
+      const disabledOptions = () =>
+        screen
+          .getAllByRole('option')
+          .filter((option) => option.getAttribute('aria-disabled') === 'true')
+          .map((option) => option.textContent);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
+      expect(disabledOptions()).toEqual(['Dec']);
+      await user.keyboard('{Escape}');
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      expect(disabledOptions()).toEqual(['Jan']);
     });
 
     it('moves an open year page back within the bounds when endMonth narrows', async () => {
