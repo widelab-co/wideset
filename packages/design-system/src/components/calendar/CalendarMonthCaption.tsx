@@ -133,7 +133,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               variant="secondary"
               size="sm"
               defaultMotion={motion}
-              className="px-ws-2"
+              className="px-ws-3"
               aria-label={ariaLabels?.selectMonth ?? 'Select month'}
             >
               {formatters.formatMonthDropdown(date, dateLib)}
@@ -159,7 +159,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               variant="secondary"
               size="sm"
               defaultMotion={motion}
-              className="px-ws-2"
+              className="px-ws-3"
               aria-label={ariaLabels?.selectYear ?? 'Select year'}
             >
               {formatters.formatYearDropdown(date, dateLib)}

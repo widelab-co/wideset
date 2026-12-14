@@ -1,7 +1,6 @@
-import { useToast } from '@wideset/react';
+import { TextLink, useToast } from '@wideset/react';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import {
   type Invitation,
   INVITATIONS,

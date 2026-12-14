@@ -39,6 +39,8 @@ const [range, setRange] = useState<Range | undefined>();
   the server HTML holds the full grid; without one it holds an empty grid until then. A page that
   knows the viewer's date on the server (a dynamic route reading the time zone from a cookie)
   passes it as `today`.
+- Without a month to show, the view follows today: a calendar the user has not moved goes to the
+  next month at midnight on a month's last day. Pass `defaultMonth` to pin it.
 - Here `disabled` blocks days; on the pickers the same rule is `disabledDates`.
 - `className` goes on the calendar's root; `classNames` merges per-part overrides, which restyle
   the component and drift from Figma: avoid them.

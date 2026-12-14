@@ -1,8 +1,7 @@
 import { RiGoogleFill, RiMicrosoftFill } from '@remixicon/react';
-import { Button, useToast } from '@wideset/react';
+import { Button, TextLink, useToast } from '@wideset/react';
 import { useEffect, useId, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { LINK_LIFETIME, RESEND_COOLDOWN, ROUTES, SENT_TO } from './data';
 import { TextButton } from './text-button';
 

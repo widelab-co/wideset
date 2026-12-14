@@ -245,20 +245,38 @@ describe('Button with Button.Icon', () => {
     expect(svg).toHaveClass('h-ws-11 w-ws-11');
   });
 
-  it('renders adjacent text and numbers in one label beside the icon', () => {
-    const count = 3;
+  it('renders text from another component the same as text written directly', () => {
+    const Trans = ({ id }: { id: string }) => (id === 'save' ? 'Save' : id);
+    const { container } = render(
+      <>
+        <Button>
+          <Button.Icon icon={RiBugLine} />
+          Save
+        </Button>
+        <Button>
+          <Button.Icon icon={RiBugLine} />
+          <Trans id="save" />
+        </Button>
+      </>,
+    );
+
+    const [written, translated] = container.querySelectorAll('button');
+    expect(translated.outerHTML).toBe(written.outerHTML);
+  });
+
+  it('leaves the label inset to the child under asChild', () => {
     render(
-      <Button>
-        <Button.Icon icon={RiBugLine} />
-        Save {count} files
+      <Button asChild>
+        <a href="/files">
+          <Button.Icon icon={RiBugLine} />
+          Files
+        </a>
       </Button>,
     );
 
-    const button = screen.getByRole('button', { name: 'Save 3 files' });
-    expect(button.children).toHaveLength(2);
-    expect(button.firstElementChild).toHaveAttribute('data-slot', 'button-icon');
-    expect(button.lastElementChild).toHaveClass('px-ws-2');
-    expect(button.lastElementChild?.textContent).toBe('Save 3 files');
+    const link = screen.getByRole('link', { name: 'Files' });
+    expect(link).toHaveClass('px-ws-7', 'gap-ws-3');
+    expect(link.className).not.toContain('-mx-ws-2');
   });
 
   it('forwards refs and DOM props to the icon SVG', () => {

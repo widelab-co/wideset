@@ -5,11 +5,10 @@ import {
   RiCheckboxCircleFill,
   RiMailLine,
 } from '@remixicon/react';
-import { Button, Card } from '@wideset/react';
+import { Button, Card, TextLink } from '@wideset/react';
 import { type ReactNode, useId } from 'react';
 
 import { support } from './data';
-import { TextLink } from './text-link';
 
 /** One way to reach the team: a quiet icon, its name, then when and how fast. */
 function Channel({
@@ -56,7 +55,11 @@ export function ContactSupport() {
             <span>{support.chat.wait}</span>
           </Channel>
           <Channel icon={RiMailLine} title="E-mail">
-            <TextLink href={`mailto:${support.email.address}`} className="self-start">
+            <TextLink
+              underline="hover"
+              href={`mailto:${support.email.address}`}
+              className="self-start"
+            >
               {support.email.address}
             </TextLink>
             <span>{support.email.reply}</span>
@@ -74,7 +77,9 @@ export function ContactSupport() {
             className="size-ws-9 text-ws-semantic-positive shrink-0"
           />
           <span className="flex-1">{support.status.label}</span>
-          <TextLink href={support.status.href}>Status page</TextLink>
+          <TextLink underline="hover" href={support.status.href}>
+            Status page
+          </TextLink>
         </p>
       </Card.Footer>
     </Card>

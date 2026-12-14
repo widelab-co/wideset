@@ -1,5 +1,4 @@
-import { startOfDay } from 'date-fns';
-import { forwardRef, useState } from 'react';
+import { forwardRef, useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
 import { formatDateToISOString, parseISODate } from 'src/logic/date';
 
@@ -60,8 +59,11 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
 
     const isRangeControlled = selected !== undefined;
     const isPresetControlled = controlledPreset !== undefined;
-    const defaultPresetRange =
-      initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined;
+    const defaultPresetRange = useMemo(
+      () =>
+        initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined,
+      [initialPreset, today, weekStartsOn],
+    );
     const range = isRangeControlled ? selected : (internalRange ?? defaultPresetRange);
     const currentPreset = isPresetControlled ? controlledPreset : internalPreset;
 
@@ -77,7 +79,8 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
         return;
       }
 
-      const presetRange = getPresetRange(presetKey, today ?? startOfDay(Date.now()), weekStartsOn);
+      if (!today) return;
+      const presetRange = getPresetRange(presetKey, today, weekStartsOn);
       if (!isRangeControlled) setInternalRange(presetRange);
       if (!isPresetControlled) setInternalPreset(presetKey);
       setIsOpen(false);

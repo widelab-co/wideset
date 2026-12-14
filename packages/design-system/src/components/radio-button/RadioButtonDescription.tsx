@@ -6,21 +6,26 @@ import { useRadioButtonContext } from './RadioButton.context';
 export const RadioButtonDescription = React.forwardRef<
   HTMLSpanElement,
   React.HTMLAttributes<HTMLSpanElement>
->(({ children, className, onClick, ...props }, ref) => {
-  const { disabled, id } = useRadioButtonContext();
+>(({ children, className, id, onClick, ...props }, ref) => {
+  const { disabled, id: radioId, registerDescription } = useRadioButtonContext();
+  const fallbackId = React.useId();
+  const descriptionId = id ?? `${fallbackId}-description`;
+
+  React.useEffect(() => registerDescription?.(descriptionId), [descriptionId, registerDescription]);
 
   const handleClick = (event: React.MouseEvent<HTMLSpanElement>) => {
     onClick?.(event);
 
-    if (event.defaultPrevented || disabled || !id) return;
+    if (event.defaultPrevented || disabled || !radioId) return;
 
-    document.getElementById(id)?.click();
+    document.getElementById(radioId)?.click();
   };
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <span
       ref={ref}
+      id={descriptionId}
       className={cn(
         'text-ws-static-subtle typography-body-sm cursor-pointer',
         disabled && 'pointer-events-none',

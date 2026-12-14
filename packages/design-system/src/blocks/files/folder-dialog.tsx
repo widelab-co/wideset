@@ -1,4 +1,4 @@
-// TODO(custom): a folder tree to pick from, as indented radio buttons; Wideset has no tree or tree picker.
+// TODO(custom): a folder tree to pick from, as indented radio buttons; Wideset's TreeView selects files only, so it is no folder picker.
 import { Button, cn, Modal, RadioButton, RadioButtonGroup } from '@wideset/react';
 import { useState } from 'react';
 
