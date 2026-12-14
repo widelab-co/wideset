@@ -1,7 +1,13 @@
 import { cva } from 'class-variance-authority';
 
 export const systemAlertVariants = cva(
-  'gap-ws-9 px-ws-9 py-ws-3 flex w-full items-center justify-center',
+  [
+    'gap-ws-3 px-ws-9 py-ws-3 flex w-full items-center justify-center',
+    '[&>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:shrink-0',
+    'has-[>[data-slot=system-alert-message]]:[&>[data-slot=system-alert-icon]]:me-ws-4',
+    'not-has-[>[data-slot=system-alert-message]]:has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-icon]]:me-ws-7',
+    'has-[>:not([data-slot=system-alert-icon],[data-slot=system-alert-message])]:[&>[data-slot=system-alert-message]]:me-ws-7',
+  ],
   {
     variants: {
       status: {
@@ -17,7 +23,7 @@ export const systemAlertVariants = cva(
       },
     },
     defaultVariants: {
-      status: 'positive',
+      status: 'info',
       emphasis: 'low',
     },
     compoundVariants: [
@@ -78,7 +84,7 @@ export const systemAlertVariants = cva(
 export const systemAlertOnColorActionClassName =
   'text-current! border-current/24! hover:border-current/40! active:border-current/56! hover:bg-current/8! active:bg-current/12! outline-current!';
 
-export const systemAlertIconVariants = cva('size-ws-11 shrink-0', {
+export const systemAlertIconVariants = cva('size-ws-11 my-ws-4 order-first shrink-0', {
   variants: {
     status: {
       negative: '',
@@ -93,7 +99,7 @@ export const systemAlertIconVariants = cva('size-ws-11 shrink-0', {
     },
   },
   defaultVariants: {
-    status: 'positive',
+    status: 'info',
     emphasis: 'low',
   },
   compoundVariants: [

@@ -100,7 +100,7 @@ const CalendarMonthCaption = ({
               variant="secondary"
               size="sm"
               defaultMotion={motion}
-              className="px-ws-2"
+              className="px-ws-3"
               aria-label={ariaLabels?.selectMonth ?? 'Select month'}
             >
               {format(date, 'MMMM')}
@@ -125,7 +125,7 @@ const CalendarMonthCaption = ({
               variant="secondary"
               size="sm"
               defaultMotion={motion}
-              className="px-ws-2"
+              className="px-ws-3"
               aria-label={ariaLabels?.selectYear ?? 'Select year'}
             >
               {format(date, 'yyyy')}

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { RadioButton } from '../radio-button/RadioButton';
 import { TextInput } from '../text-input/TextInput';
 import { FormField } from './FormField';
 
@@ -340,5 +341,66 @@ describe('FormField error announcement', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('Enter an email.');
     expect(helper).not.toBeInTheDocument();
+  });
+});
+
+describe('FormField self-labelled controls', () => {
+  it.each([null, undefined, false, ''])('omits an empty vertical label row for %s', (label) => {
+    const { container } = render(
+      <FormField label={label}>
+        <input aria-label="Billing email" />
+      </FormField>,
+    );
+
+    expect(container.querySelector('[data-slot="form-field-label-row"]')).toBeNull();
+    expect(container.firstChild?.firstChild).toHaveAttribute('data-slot', 'form-field-content');
+  });
+
+  it('preserves the horizontal label column for alignment', () => {
+    const { container } = render(
+      <FormField variant="horizontal" label={null}>
+        <input aria-label="Billing email" />
+      </FormField>,
+    );
+
+    expect(container.querySelector('[data-slot="form-field-label-row"]')).toBeNull();
+    expect(container.querySelector('[data-slot="form-field-label-content"]')).toBeEmptyDOMElement();
+  });
+
+  it('links the horizontal helper text to a self-labelled control', () => {
+    render(
+      <FormField variant="horizontal" label={null} helperText="We send receipts here.">
+        <input aria-label="Billing email" />
+      </FormField>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Billing email' })).toHaveAccessibleDescription(
+      'We send receipts here.',
+    );
+  });
+
+  it('keeps the aside when the label is absent', () => {
+    render(
+      <FormField label={null} aside={0}>
+        <input aria-label="Billing email" />
+      </FormField>,
+    );
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'field-label-aside');
+  });
+});
+
+describe('FormField custom gap', () => {
+  it('lets a gap class from the caller replace the field gap around a radio group', () => {
+    const { container } = render(
+      <FormField label="Payment method" className="gap-0">
+        <RadioButton.Group aria-label="Payment method">
+          <RadioButton value="card" label="Card" />
+        </RadioButton.Group>
+      </FormField>,
+    );
+
+    expect(container.firstChild).toHaveClass('gap-0');
+    expect(container.firstChild).not.toHaveClass('gap-(--form-field-gap)');
   });
 });

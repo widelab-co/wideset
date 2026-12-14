@@ -1,5 +1,5 @@
 import { RiSideBarLine } from '@remixicon/react';
-import { AppShell, Breadcrumbs, cn, IconButton } from '@wideset/react';
+import { AppShell, Breadcrumbs, cn, IconButton, TextLink } from '@wideset/react';
 import { useId, useRef, useState } from 'react';
 
 import { ArticleBody } from './article-body';
@@ -9,7 +9,6 @@ import { ArticleLinks } from './article-links';
 import { article, related, sections } from './data';
 import { OnThisPage } from './on-this-page';
 import { ArticleSidebar } from './sidebar';
-import { TextLink } from './text-link';
 
 /** One column of the page: the header and the body share its edges. */
 const COLUMN = 'px-ws-14 mx-auto w-full max-w-[80rem]';
@@ -74,7 +73,10 @@ export default function Article() {
                   <ArticleFeedback />
                   <ArticleLinks title="Related articles" articles={related} />
                   <p className="typography-body-md text-ws-static-base">
-                    Still need help? <TextLink href="#contact-support">Contact support</TextLink>
+                    Still need help?{' '}
+                    <TextLink underline="hover" href="#contact-support">
+                      Contact support
+                    </TextLink>
                   </p>
                 </div>
               </article>

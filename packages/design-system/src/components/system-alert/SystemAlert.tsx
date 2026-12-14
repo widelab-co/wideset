@@ -5,13 +5,12 @@ import {
   RiErrorWarningFill,
   RiInformationFill,
 } from '@remixicon/react';
-import React, { forwardRef, isValidElement, useState } from 'react';
+import { forwardRef, useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
 import { SystemAlertContext } from './SystemAlert.context';
 import type {
-  SystemAlertMessageProps,
   SystemAlertProps,
   SystemAlertStatus,
   SystemAlertWithSubComponents,
@@ -32,17 +31,13 @@ const iconsMap: Record<SystemAlertStatus, RemixiconComponentType | null> = {
   neutral: null,
 };
 
-const isSlot = (child: React.ReactNode, slot: React.ElementType) =>
-  isValidElement(child) && child.type === slot;
-
 const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
   (
     {
       className,
-      status = 'positive',
+      status = 'info',
       emphasis = 'low',
       dismissed,
-      message,
       onDismiss,
       dismissible = true,
       dismissAriaLabel = 'Dismiss',
@@ -56,15 +51,8 @@ const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
     const isControlled = dismissed !== undefined;
     const isVisible = isControlled ? !dismissed : !isDismissed;
 
-    const childrenArray = React.Children.toArray(children);
-    const messageSlot = childrenArray.find((child) => isSlot(child, SystemAlertMessage)) as
-      React.ReactElement<SystemAlertMessageProps> | undefined;
-    const actions = childrenArray.filter((child) => !isSlot(child, SystemAlertMessage));
-
-    const content = messageSlot?.props.children ?? message;
     const IconComponent = iconsMap[status];
     const actionVariant = emphasis === 'high' && status !== 'notice' ? 'inverse' : 'secondary';
-    const hasActionsBlock = actions.length > 0 || dismissible;
 
     const dismiss = () => {
       if (!isControlled) {
@@ -85,40 +73,28 @@ const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
           role={status === 'negative' ? 'alert' : 'status'}
           {...props}
         >
-          <div className="gap-ws-6 flex min-w-0 items-center py-[0.375rem]">
-            {IconComponent && (
-              <IconComponent
-                aria-hidden="true"
-                focusable="false"
-                className={systemAlertIconVariants({ status, emphasis })}
-              />
-            )}
-            {content && (
-              <span data-slot="system-alert-message" className="typography-label-strong-sm">
-                {content}
-              </span>
-            )}
-          </div>
-
-          {hasActionsBlock && (
-            <div className="gap-ws-3 flex shrink-0 items-center">
-              {actions.length > 0 && actions}
-
-              {dismissible && (
-                <IconButton
-                  icon={RiCloseLine}
-                  preset="ghost"
-                  variant={actionVariant}
-                  size="xs"
-                  aria-label={dismissAriaLabel}
-                  onClick={dismiss}
-                  className={cn(
-                    'shrink-0',
-                    emphasis === 'high' && systemAlertOnColorActionClassName,
-                  )}
-                />
+          {IconComponent && (
+            <IconComponent
+              data-slot="system-alert-icon"
+              aria-hidden="true"
+              focusable="false"
+              className={systemAlertIconVariants({ status, emphasis })}
+            />
+          )}
+          {children}
+          {dismissible && (
+            <IconButton
+              icon={RiCloseLine}
+              preset="ghost"
+              variant={actionVariant}
+              size="xs"
+              aria-label={dismissAriaLabel}
+              onClick={dismiss}
+              className={cn(
+                'order-last shrink-0',
+                emphasis === 'high' && systemAlertOnColorActionClassName,
               )}
-            </div>
+            />
           )}
         </div>
       </SystemAlertContext.Provider>

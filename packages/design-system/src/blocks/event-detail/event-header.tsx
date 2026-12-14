@@ -6,12 +6,12 @@ import {
   RiUser3Line,
   RiUserLocationLine,
 } from '@remixicon/react';
+import { TextLink } from '@wideset/react';
 import type { ReactNode } from 'react';
 
 import { event, hosts } from './data';
 import { DateLeaf } from './date-leaf';
 import { formatLongDate, formatTimeRange } from './format';
-import { TextLink } from './text-link';
 
 /** One fact in the row: a quiet icon that names what it is, then the fact. */
 function Fact({ icon: Icon, children }: { icon: RemixiconComponentType; children: ReactNode }) {
@@ -53,7 +53,7 @@ export function EventHeader({ actions }: { actions: ReactNode }) {
         </Fact>
         <Fact icon={RiMapPin2Line}>
           {event.venue.address} ·{' '}
-          <TextLink href={event.venue.map} target="_blank" rel="noreferrer">
+          <TextLink underline="hover" href={event.venue.map} target="_blank" rel="noreferrer">
             Map
           </TextLink>
         </Fact>

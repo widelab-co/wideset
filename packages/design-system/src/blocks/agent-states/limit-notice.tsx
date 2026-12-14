@@ -27,13 +27,12 @@ export function LimitNotice({ waiting, onWait, onCancel, onSwitch }: LimitNotice
 
   if (waiting) {
     return (
-      <InlineAlert
-        status="info"
-        orientation="vertical"
-        persistent
-        title={`Tandem continues at ${limit.resetsAt}`}
-        message="It picks up at the typecheck, then pushes. You can close this session meanwhile: the edits are saved."
-      >
+      <InlineAlert status="info" orientation="vertical" persistent>
+        <InlineAlert.Title>{`Tandem continues at ${limit.resetsAt}`}</InlineAlert.Title>
+        <InlineAlert.Message>
+          It picks up at the typecheck, then pushes. You can close this session meanwhile: the edits
+          are saved.
+        </InlineAlert.Message>
         <InlineAlert.Action onClick={onSwitch}>{now}</InlineAlert.Action>
         <InlineAlert.Action preset="ghost" onClick={onCancel}>
           Cancel
@@ -43,13 +42,9 @@ export function LimitNotice({ waiting, onWait, onCancel, onSwitch }: LimitNotice
   }
 
   return (
-    <InlineAlert
-      status="warning"
-      orientation="vertical"
-      persistent
-      title="You have reached your usage limit"
-      message={`Tandem stopped after the unit tests, before the typecheck and the push. The limit resets in ${limit.resetsIn}, at ${limit.resetsAt}. The edits to 3 files are saved.`}
-    >
+    <InlineAlert status="warning" orientation="vertical" persistent>
+      <InlineAlert.Title>You have reached your usage limit</InlineAlert.Title>
+      <InlineAlert.Message>{`Tandem stopped after the unit tests, before the typecheck and the push. The limit resets in ${limit.resetsIn}, at ${limit.resetsAt}. The edits to 3 files are saved.`}</InlineAlert.Message>
       <InlineAlert.Action onClick={onSwitch}>{now}</InlineAlert.Action>
       <InlineAlert.Action
         preset="ghost"
