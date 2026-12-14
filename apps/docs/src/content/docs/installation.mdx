@@ -173,7 +173,7 @@ export function Example() {
 ## Next.js
 
 Wideset components are Client Components and each module starts with `'use client'`, so you can
-import them straight into a Server Component. Two rules apply there:
+import them straight into a Server Component. Three rules apply there:
 
 - Use the named export of a part. `Card.Header` is `undefined` in a Server Component, and
   `CardHeader` works.
@@ -275,8 +275,8 @@ body {
 
 ### Pages Router
 
-The Pages Router has no Server Components, so the two rules above do not apply there: the dotted
-form and icon props work in every file. The stylesheet, the font and the providers go in
+The Pages Router has no Server Components, so the rules above do not apply there: the dotted form
+and both forms of `icon` work in every file. The stylesheet, the font and the providers go in
 `pages/_app.tsx`, and `styles/globals.css` changes as in [Root layout](#root-layout):
 
 ```tsx
