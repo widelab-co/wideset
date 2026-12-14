@@ -251,8 +251,8 @@ Each as its own commit on the range's branch, the designer's commits untouched:
   nothing ships), because a stacked child moved onto `develop` gets no new changeset check
   without a new push; the export in `src/index.ts` and an entry in `registry.json` for a new
   public component; the spec in `specs/` when the API, variants or parts change, then
-  `pnpm build:skills` and commit its output (the consumer skills ship too, so the changeset
-  also names `@wideset/skills`); examples and the docs page through
+  `pnpm build:skills` and commit its output (the regenerated skills files ride on the
+  component's changeset; name `@wideset/skills` when a skills file not regenerated from the library changes); examples and the docs page through
   `wideset-component-docs` (stories switch to `exampleStory`); snapshots only for intended
   render changes.
 

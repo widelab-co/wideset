@@ -2,7 +2,8 @@ name: Changeset
 
 # A PR into develop that changes shipping code (packages/design-system/src or packages/cli/src, or
 # packages/cli/package.json, minus stories, tests, snapshots, Figma specs and docs pages; or the
-# skills in packages/skills) must add a file in .changeset/. Nothing to release:
+# skills in packages/skills) must add a changeset that names every package it changes (skills files
+# regenerated from the library ride on the component's changeset). Nothing to release:
 # `pnpm changeset --empty`. Same rule as the pre-push hook: scripts/check-changeset.mjs.
 #
 # Its own workflow, not a job in build.yaml, for two reasons:

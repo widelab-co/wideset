@@ -472,6 +472,20 @@ describe('RadioButton', () => {
 });
 
 describe('RadioButtonGroup', () => {
+  it('passes its role, name and ref to the asChild element', () => {
+    const ref = { current: null as HTMLElement | null };
+    render(
+      <RadioButton.Group asChild aria-label="Plan" ref={ref as never}>
+        <div data-testid="own">
+          <RadioButton value="basic" label="Basic" />
+        </div>
+      </RadioButton.Group>,
+    );
+    const group = screen.getByRole('radiogroup', { name: 'Plan' });
+    expect(group).toBe(screen.getByTestId('own'));
+    expect(ref.current).toBe(group);
+  });
+
   it('renders with children', () => {
     render(
       <RadioButton.Group>

@@ -29,8 +29,8 @@
   <TextInput variant="danger" />
 </FormField>
 
-// Don't: several children; only a single element gets aria-describedby
-<FormField label="Name" helperText="As on your ID.">
+// Don't: two controls under one label; the label names only one of them
+<FormField label="Name" htmlFor="first" helperText="As on your ID.">
   <TextInput id="first" />
   <TextInput id="last" />
 </FormField>
@@ -42,10 +42,16 @@
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
   among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
   and the `ref` reach the root.
-- The control is wired only when `children` is one element (not a Fragment). Wrap several
-  controls and wire `aria-describedby` yourself with `helperTextId`.
+- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
+  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
+  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
+  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
+  pass it `aria-describedby={helperTextId}` yourself. A `RadioButton.Group asChild` whose child
+  sets its own `aria-describedby` or `aria-invalid` keeps the child's values, not the field's.
+- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
+  FormField adds its helper text id to the element's own `aria-describedby` and sets
+  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
+  props on to it.
 - The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
   child. A group inside a wrapper element gets the regular field spacing.
-- Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on
-  `Select.Trigger`.
 - `errorText` is a string; pass `''` or `undefined` to clear it.
