@@ -176,14 +176,17 @@ export function ThemeToggle() {
       aria-label="Switch theme"
       onClick={() => {
         toggleTheme();
-        localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
+        try {
+          localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
+        } catch {
+          // Storage is blocked: the choice lasts until the page reloads.
+        }
       }}
     />
   );
 }
 ```
 
-The class switches first, so the toggle still works where storing the choice throws.
 `isDarkTheme` is `false` on the server and until the page hydrates. A toggle that shows a sun or
 a moon from it shows the wrong one for a moment on a dark page; switch those icons in CSS, under
 `.dark`, or keep one icon for both.
