@@ -13,7 +13,10 @@ export type ShowTooltipValue = boolean | SliderTooltipPosition;
 
 /** A draggable thumb with an optional value tooltip. */
 export type SliderThumbProps = MotionProps &
-  Pick<React.AriaAttributes, 'aria-label' | 'aria-labelledby'> & {
+  Pick<
+    React.AriaAttributes,
+    'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'
+  > & {
     /** Numeric value displayed in this thumb tooltip. */
     value?: number;
     /** Show tooltip with current value */

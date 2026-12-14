@@ -2,6 +2,7 @@ import * as SliderPrimitive from '@radix-ui/react-slider';
 import React, { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
+import { useFormFieldControl } from '../form-field/FormField.context';
 import type { SliderProps, SliderWithVariants } from './Slider.types';
 import { SliderLabel } from './SliderLabel';
 import { SliderThumb } from './SliderThumb';
@@ -24,10 +25,16 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
       thumbAriaLabels,
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledby,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref,
   ) => {
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
+    });
     const computedDefaultValue = defaultValue ?? (type === 'range' ? [min, max] : [min]);
     const [internalValue, setInternalValue] = useState<number[]>(value ?? computedDefaultValue);
 
@@ -88,6 +95,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 showTooltipValue={showTooltipValue}
                 aria-label={getThumbLabel(index)}
                 aria-labelledby={ariaLabelledby}
+                {...fieldAria}
                 defaultMotion={defaultMotion}
               />
             ))}

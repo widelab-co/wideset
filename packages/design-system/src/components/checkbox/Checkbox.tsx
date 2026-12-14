@@ -5,6 +5,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useFormFieldControl } from '../form-field/FormField.context';
 import { CheckboxContext } from './Checkbox.context';
 import type { CheckboxProps, CheckboxWithVariants } from './Checkbox.types';
 import {
@@ -44,6 +45,10 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
       [ariaDescribedBy, label && description ? descriptionId : composedDescriptionId]
         .filter(Boolean)
         .join(' ') || undefined;
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': describedBy,
+      'aria-invalid': props['aria-invalid'],
+    });
 
     const checkboxElement = (
       <CheckboxPrimitive.Root
@@ -55,9 +60,9 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
           className,
         )}
         disabled={disabled}
-        aria-describedby={describedBy}
         data-slot="checkbox"
         {...props}
+        {...fieldAria}
       >
         <CheckboxPrimitive.Indicator
           className={cn(

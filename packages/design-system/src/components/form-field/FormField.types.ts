@@ -6,7 +6,7 @@ import type { formFieldVariants } from './FormField.variants';
 
 /** A labeled field wrapper with helper and validation text. */
 export type FormFieldProps = VariantProps<typeof formFieldVariants> & {
-  /** The control. A single element is linked to the helper or error text with `aria-describedby`. */
+  /** The control. Wideset controls in it, and a single plain element, are linked to the helper or error text. */
   children: ReactNode;
   /** Additional classes added to the root element. */
   className?: string;

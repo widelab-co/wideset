@@ -344,8 +344,9 @@ async function installAndCheck(app, base, names, { build = false } = {}) {
 //
 // A Server Component only ever sees a client module's named exports, so this proves three things
 // the Vite runs cannot: every scaffolded component file carries 'use client', compound members are
-// importable by name (<CardHeader>, not <Card.Header>), and cn() / *Variants stay callable on the
-// server. The same is checked for the npm package, packed from this checkout.
+// importable by name (<CardHeader>, not <Card.Header>), an icon given as an element
+// (icon={<RiCheckLine />}) crosses into a Client Component, and cn() / *Variants stay callable on
+// the server. The same is checked for the npm package, packed from this checkout.
 
 const nextServerPage = ({ imports, marker }) => `${imports}
 
@@ -381,6 +382,11 @@ export default function Page() {
           </TreeViewGroup>
         </TreeViewBranch>
       </TreeView>
+      <Button>
+        <ButtonIcon icon={<RiCheckLine />} />
+        Element icon button
+      </Button>
+      <IconButton icon={<RiMoreLine />} aria-label="More actions" />
       <Modal>
         <ModalTrigger asChild>
           <Button>Open</Button>
@@ -400,11 +406,15 @@ const NEXT_PAGES = {
   // Scaffolded files, imported by name.
   'app/page.tsx': nextServerPage({
     marker: 'Scaffolded server card',
-    imports: `import { Button } from '@/components/ui/wideset/button/Button';
+    imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
+
+import { Button } from '@/components/ui/wideset/button/Button';
 import { buttonVariants } from '@/components/ui/wideset/button/Button.variants';
 import { Card } from '@/components/ui/wideset/card/Card';
 import { CardContent } from '@/components/ui/wideset/card/CardContent';
 import { CardHeader } from '@/components/ui/wideset/card/CardHeader';
+import { ButtonIcon } from '@/components/ui/wideset/button/ButtonIcon';
+import { IconButton } from '@/components/ui/wideset/button/IconButton';
 import { CardTitle } from '@/components/ui/wideset/card/CardTitle';
 import { Modal } from '@/components/ui/wideset/modal/Modal';
 import { ModalTrigger } from '@/components/ui/wideset/modal/ModalTrigger';
@@ -427,12 +437,15 @@ import { cn } from '@/lib/wideset/utils';`,
   // The npm package: client bundle for components, server-safe entry for cn().
   'app/pkg/page.tsx': nextServerPage({
     marker: 'Package server card',
-    imports: `import {
+    imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
+import {
   Button,
+  ButtonIcon,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
+  IconButton,
   Modal,
   ModalContent,
   ModalHeader,
@@ -690,6 +703,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       );
     }
     log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
+  }
+  for (const route of ['index', 'pkg']) {
+    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
+    const buttons = [...new JSDOM(html).window.document.querySelectorAll('button')];
+    const iconButtons = {
+      ButtonIcon: buttons.find((button) => button.textContent.trim() === 'Element icon button'),
+      IconButton: buttons.find((button) => button.getAttribute('aria-label') === 'More actions'),
+    };
+    for (const [name, button] of Object.entries(iconButtons)) {
+      if (!button?.querySelector('svg[data-slot="button-icon"] path')) {
+        throw new Error(
+          `${route}: ${name} does not render the element icon passed from a Server Component`,
+        );
+      }
+    }
+    log(`ok    next /${route === 'index' ? '' : route} renders element icons from the server`);
   }
   log(
     `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,

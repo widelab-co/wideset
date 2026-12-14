@@ -3,6 +3,7 @@ import { type ComponentRef, forwardRef, type PointerEvent, useContext, useRef } 
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { DropdownMenuContext, DropdownMenuPortalContext } from './DropdownMenu.context';
 import type { DropdownMenuContentProps } from './DropdownMenu.types';
 import {
@@ -69,16 +70,18 @@ export const DropdownMenuContent = forwardRef<
 
     return (
       <DropdownMenuContext.Provider value={{ motion }}>
-        {hasExplicitPortal ? (
-          content
-        ) : (
-          <DropdownMenuPrimitive.Portal
-            container={panelContainer ?? undefined}
-            forceMount={props.forceMount}
-          >
-            {content}
-          </DropdownMenuPrimitive.Portal>
-        )}
+        <FormFieldControlReset>
+          {hasExplicitPortal ? (
+            content
+          ) : (
+            <DropdownMenuPrimitive.Portal
+              container={panelContainer ?? undefined}
+              forceMount={props.forceMount}
+            >
+              {content}
+            </DropdownMenuPrimitive.Portal>
+          )}
+        </FormFieldControlReset>
       </DropdownMenuContext.Provider>
     );
   },

@@ -1,10 +1,9 @@
 import type * as RadixTabs from '@radix-ui/react-tabs';
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { tabsVariants } from './Tabs.variants';
 import type { TabsContent } from './TabsContent';
 import type { TabsCount } from './TabsCount';
@@ -81,8 +80,8 @@ export type TabsCountProps = React.HTMLAttributes<HTMLSpanElement> & {
 
 /** An icon rendered within `Tabs`. */
 export type TabsIconProps = RemixiconProps & {
-  /** Icon component to render. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
   /** Renders the icon in a muted colour to signal the disabled state. */
   disabled?: boolean;
 };
