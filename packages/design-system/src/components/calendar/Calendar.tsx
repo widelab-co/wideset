@@ -60,7 +60,12 @@ const Calendar = ({
     () => controlledMonth ?? getInitialMonth(props, defaultMonth),
   );
 
-  const knownMonth = controlledMonth ?? internalMonth ?? (today && startOfMonth(today));
+  const todayMonth = today && startOfMonth(today);
+  if (!isControlled && internalMonth === undefined && todayMonth) {
+    setInternalMonth(todayMonth);
+  }
+
+  const knownMonth = controlledMonth ?? internalMonth ?? todayMonth;
   const isPending = knownMonth === undefined;
   const currentMonth = knownMonth ?? DATE_PARSE_REFERENCE;
 
