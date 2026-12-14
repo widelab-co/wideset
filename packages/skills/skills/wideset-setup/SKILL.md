@@ -128,6 +128,8 @@ The dotted form (`Card.Header`) is fine in client components. Every member has a
 
 In a Server Component, pass icons as elements: `<ButtonIcon icon={<RiCheckLine />} />`, not `icon={RiCheckLine}`. A component is a function, and React cannot pass a function to a Client Component (`next build` fails with "Functions cannot be passed directly to Client Components"). In client components either form works and looks the same. The component form works on every version; the element form needs a release that has it. If the `icon` type rejects an element, the installed `@wideset/react` (or the registry copy) is older: update it, or keep the component in a `'use client'` file.
 
+Anything else that passes a function, such as `onClick`, goes in a file that starts with `'use client'`. A few components still lay out their parts wrong, with no error, when a part is written in a Server Component; the current list is under Next.js in `https://wideset.co/docs/installation.md`.
+
 Components that need today's date (`Calendar`, `DateRangePicker` with `defaultDatePreset`) take it from the viewer's browser after hydration, so they prerender under `cacheComponents` (on in `create-next-app`) as they are. When the server knows the viewer's date, for example a dynamic route reading the time zone from a cookie, pass it as `today`.
 
 ## The app's own global CSS
@@ -144,7 +146,9 @@ Mount these once, high in the tree, only when needed:
 - `ToastProvider`: required before anything calls `useToast()`
 - `MotionProvider`: only to turn built-in motion off or on for a subtree
 
-There is no theme provider. Dark mode is the `dark` class on `<html>` or on any wrapper; `useTheme()` reads and sets it.
+Neither takes a function, so in Next.js both go in `app/layout.tsx`, which stays a Server Component. The whole file (stylesheet, font, providers, the dark mode script) is under Root layout in `https://wideset.co/docs/installation.md`; for the Pages Router, `pages/_app.tsx` and `pages/_document.tsx` are on the same page.
+
+There is no theme provider. Dark mode is the `dark` class on `<html>` or on any wrapper; `useTheme()` reads and sets it but stores nothing. To remember a person's choice without a flash of the light theme, set the class from an inline script in `<head>` and store the choice from the toggle: `https://wideset.co/docs/theming.md` (Without a flash).
 
 ## Rebranding
 
