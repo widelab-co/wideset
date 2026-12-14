@@ -116,11 +116,12 @@ one part of the page:
 document.documentElement.classList.toggle('dark');
 ```
 
-`useTheme()` from `@wideset/react` reads and sets the class for you: `isDarkTheme`,
+`useTheme()` from `@wideset/react` reads and sets the class on `<html>` for you: `isDarkTheme`,
 `toggleTheme`, `setDarkTheme` and `setLightTheme`.
 
-Wideset does not follow the system setting. Without the class the components are light, so your
-app chooses its theme.
+Wideset's stylesheet does not read the system setting: without the class the components are light.
+Following the system, or remembering what a person chose, is up to your app, and the script in
+[Without a flash](#without-a-flash) does both.
 
 Surfaces that draw their own background (`Card`, `Modal`, `Sidepanel`, `StatusModal`, `Popup` and
 the pop-ups of `ComboBox`, `DatePicker`, `DateRangePicker` and `FilterButton`) also set their text
@@ -132,22 +133,24 @@ them, give `body` `--background-color-ws-static-background` and `--text-color-ws
 
 The class has to be on `<html>` before the first paint, or a dark page shows light while it loads.
 Set it with an inline script at the top of `<head>`. This one uses the theme a person chose, stored
-in `localStorage`, and follows the system until they choose:
+in `localStorage`, and follows the system, also when it changes, until they choose:
 
 ```html
 <script>
-  (() => {
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => {
-      const stored = localStorage.getItem('theme');
-      const dark = stored ? stored === 'dark' : system.matches;
-      document.documentElement.classList.toggle('dark', dark);
-    };
-    apply();
-    system.addEventListener('change', apply);
-  })();
+  document.documentElement.classList.toggle(
+    'dark',
+    localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
+  );
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.classList.toggle('dark', event.matches);
+    }
+  });
 </script>
 ```
+
+It declares no variables: a `const` at the top of an inline script is global to the whole page.
 
 The toggle switches the class and stores the choice. `useTheme()` does not store anything itself:
 
@@ -165,8 +168,8 @@ export function ThemeToggle() {
       icon={RiContrast2Line}
       aria-label="Switch theme"
       onClick={() => {
-        toggleTheme();
         localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
+        toggleTheme();
       }}
     />
   );

@@ -231,22 +231,24 @@ import type { ReactNode } from 'react';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
 
-const theme = `(() => {
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  const apply = () => {
-    const stored = localStorage.getItem('theme');
-    const dark = stored ? stored === 'dark' : system.matches;
-    document.documentElement.classList.toggle('dark', dark);
-  };
-  apply();
-  system.addEventListener('change', apply);
-})();`;
+const themeScript = `
+  document.documentElement.classList.toggle(
+    'dark',
+    localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
+  );
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.classList.toggle('dark', event.matches);
+    }
+  });
+`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: theme }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <ToastProvider>{children}</ToastProvider>
@@ -311,22 +313,24 @@ needs no `suppressHydrationWarning`:
 // pages/_document.tsx
 import { Head, Html, Main, NextScript } from 'next/document';
 
-const theme = `(() => {
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  const apply = () => {
-    const stored = localStorage.getItem('theme');
-    const dark = stored ? stored === 'dark' : system.matches;
-    document.documentElement.classList.toggle('dark', dark);
-  };
-  apply();
-  system.addEventListener('change', apply);
-})();`;
+const themeScript = `
+  document.documentElement.classList.toggle(
+    'dark',
+    localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
+  );
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.classList.toggle('dark', event.matches);
+    }
+  });
+`;
 
 export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <script dangerouslySetInnerHTML={{ __html: theme }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </Head>
       <body>
         <Main />
