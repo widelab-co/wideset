@@ -231,18 +231,22 @@ import type { ReactNode } from 'react';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
 
-const themeScript = `
-  document.documentElement.classList.toggle(
-    'dark',
-    localStorage.getItem('theme') === 'dark' ||
-      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
-  );
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.classList.toggle('dark', event.matches);
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
     }
-  });
-`;
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -315,18 +319,22 @@ needs no `suppressHydrationWarning`:
 // pages/_document.tsx
 import { Head, Html, Main, NextScript } from 'next/document';
 
-const themeScript = `
-  document.documentElement.classList.toggle(
-    'dark',
-    localStorage.getItem('theme') === 'dark' ||
-      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
-  );
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.classList.toggle('dark', event.matches);
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
     }
-  });
-`;
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
 
 export default function Document() {
   return (

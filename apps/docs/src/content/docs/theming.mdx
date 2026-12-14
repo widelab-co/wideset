@@ -137,20 +137,27 @@ in `localStorage`, and follows the system, also when it changes, until they choo
 
 ```html
 <script>
-  document.documentElement.classList.toggle(
-    'dark',
-    localStorage.getItem('theme') === 'dark' ||
-      (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches),
-  );
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.classList.toggle('dark', event.matches);
-    }
-  });
+  (() => {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const stored = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+    const apply = () => {
+      const theme = stored();
+      document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+    };
+    apply();
+    system.addEventListener('change', apply);
+  })();
 </script>
 ```
 
-It declares no variables: a `const` at the top of an inline script is global to the whole page.
+It runs inside a function, because a `const` at the top of an inline script is global to the whole
+page. Where the browser blocks storage, reading it throws; the script then follows the system.
 
 The toggle switches the class and stores the choice. `useTheme()` does not store anything itself:
 
@@ -168,18 +175,29 @@ export function ThemeToggle() {
       icon={RiContrast2Line}
       aria-label="Switch theme"
       onClick={() => {
-        localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
         toggleTheme();
+        localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
       }}
     />
   );
 }
 ```
 
+The class switches first, so the toggle still works where storing the choice throws.
 `isDarkTheme` is `false` on the server and until the page hydrates. A toggle that shows a sun or
 a moon from it shows the wrong one for a moment on a dark page; switch those icons in CSS, under
-`.dark`, or keep one icon for both. To follow the system again, remove the stored value:
-`localStorage.removeItem('theme')`.
+`.dark`, or keep one icon for both.
+
+To follow the system again, remove the stored value and apply the system theme. The script keeps
+following it from then on:
+
+```ts
+localStorage.removeItem('theme');
+document.documentElement.classList.toggle(
+  'dark',
+  matchMedia('(prefers-color-scheme: dark)').matches,
+);
+```
 
 In Next.js the script goes in the root layout, with `suppressHydrationWarning` on `<html>`:
 [Root layout](/docs/installation#root-layout) has the whole file.
