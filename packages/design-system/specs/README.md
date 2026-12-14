@@ -17,7 +17,8 @@ Sources of truth, in order: Figma → code → specs. Writing or changing a spec
 - Style only with `ws` token classes (`bg-ws-static-container`, `p-ws-4`, `gap-ws-5`,
   `rounded-ws-control-md`). Plain Tailwind scale classes (`p-4`, `text-sm`, `rounded-lg`) and
   palette classes (`text-gray-900`) are wrong: see [tokens.md](tokens.md).
-- Icons are Remix components passed by reference through the `icon` prop: `icon={RiCheckLine}`
+- Icons are Remix components passed through the `icon` prop: `icon={RiCheckLine}`, or the element
+  `icon={<RiCheckLine />}` in a React Server Component
   ([iconography](foundations/iconography.md)).
 - An element of your own that scrolls (`overflow-auto`, `overflow-y-auto`) takes `ws-scrollbar`,
   so its bar matches Wideset's; a whole app takes `ws-scrollbars` on `<html>`. Wideset's own scroll
@@ -47,6 +48,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [IconButton](components/actions/icon-button.md): an icon-only action; `aria-label` is required.
 - [LinkButton](components/actions/link-button.md): text-style navigation that keeps link
   semantics.
+- [TextLink](components/actions/text-link.md): a link inside a sentence; it takes the sentence's
+  type.
 - [SplitButton](components/actions/split-button.md): a default action plus a menu of related
   alternatives.
 - [FilterButton](components/actions/filter-button.md): a compact multi-select toolbar filter; in a
@@ -114,6 +117,8 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [NavigationBar](components/navigation/navigation-bar.md): the top bar: a handful of page links
   or the path to the page, with app-wide tools at the end.
 - [ProgressStepper](components/navigation/progress-stepper.md): named, ordered steps of a flow.
+- [TreeView](components/navigation/tree-view.md): browse a folding hierarchy (files,
+  categories) and pick one item.
 
 ### [Overlays](components/overlays/README.md)
 

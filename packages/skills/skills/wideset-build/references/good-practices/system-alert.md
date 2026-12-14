@@ -15,7 +15,8 @@
 
 ```tsx
 // Do: let the action pick its colour from the alert
-<SystemAlert status="negative" emphasis="high" message="Payment failed for your plan">
+<SystemAlert status="negative" emphasis="high">
+  <SystemAlert.Message>Payment failed for your plan</SystemAlert.Message>
   <SystemAlert.Action>Update card</SystemAlert.Action>
 </SystemAlert>
 
@@ -29,8 +30,9 @@
 ## Gotchas
 
 - Status names differ from InlineAlert and Toast: `negative / notice / positive / info / neutral`.
-- The default status is `positive`; always set `status` explicitly.
-- Any child that is not `SystemAlert.Message` is rendered as an action.
-- `SystemAlert.Message` takes only `children`; it overrides the `message` prop.
+- The default status is `info`, as on InlineAlert; set `status` whenever the tone matters.
+- Any child element that is not `SystemAlert.Message` is laid out as an action; the message always
+  shows before the actions. Screen readers follow the order they are written in, so write the
+  message first.
 - `SystemAlert.Action` throws outside a `SystemAlert`.
 - Dismissal is `dismissible={false}` here, `persistent` on InlineAlert.

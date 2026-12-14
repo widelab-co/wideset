@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ButtonHTMLAttributes,
@@ -11,7 +10,7 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { buttonVariants } from './Button.variants';
 import type { ButtonIcon } from './ButtonIcon';
 import type { ButtonTruncatedText } from './ButtonTruncatedText';
@@ -41,8 +40,8 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
 
 /** An icon rendered within `Button`. */
 export type ButtonIconProps = RemixiconProps & {
-  /** Icon component rendered inside the button. */
-  icon: RemixiconComponentType;
+  /** Remix icon rendered inside the button (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
   /** Additional CSS classes merged onto the SVG icon. */
   className?: string;
 };

@@ -39,7 +39,7 @@ const meta = {
       table: {
         category: 'Appearance',
         type: { summary: 'negative | notice | positive | info | neutral' },
-        defaultValue: { summary: 'positive' },
+        defaultValue: { summary: 'info' },
       },
     },
     emphasis: {
@@ -50,10 +50,6 @@ const meta = {
         type: { summary: 'low | high' },
         defaultValue: { summary: 'low' },
       },
-    },
-    message: {
-      control: 'text',
-      table: { category: 'Content', type: { summary: 'ReactNode' } },
     },
     dismissible: {
       control: 'boolean',
@@ -67,8 +63,7 @@ const meta = {
       table: { category: 'Events', type: { summary: '() => void' } },
     },
     children: {
-      description:
-        'Use SystemAlert.Message and SystemAlert.Action inside children. The message slot overrides the message prop.',
+      description: 'Alert content: SystemAlert.Message and SystemAlert.Action.',
       table: { category: 'Content', type: { summary: 'ReactNode' } },
     },
   },
@@ -82,12 +77,10 @@ export const Default: Story = {
   parameters: { docs: { description: { story: 'Minimal example with editable controls.' } } },
   render: (args) => (
     <SystemAlert {...args}>
+      <SystemAlert.Message>System alert message</SystemAlert.Message>
       <SystemAlert.Action>Action</SystemAlert.Action>
     </SystemAlert>
   ),
-  args: {
-    message: 'System alert message',
-  },
 };
 
 export const Statuses: Story = exampleStory(StatusesExample, statusesSource);
@@ -105,14 +98,20 @@ export const LongMessage: Story = {
   },
   render: (args) => (
     <SystemAlert {...args}>
+      <SystemAlert.Message>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum quis odio in tellus
+        mattis consequat. Proin efficitur tempor diam, id ullamcorper lacus lobortis pulvinar. Sed
+        tincidunt enim congue neque congue, ut pellentesque ante finibus. Phasellus non nisi et
+        augue pretium luctus vel id ipsum. Curabitur luctus congue sollicitudin. Suspendisse
+        bibendum finibus luctus. Quisque eros turpis, tristique sit amet risus fermentum, tincidunt
+        tincidunt arcu.
+      </SystemAlert.Message>
       <SystemAlert.Action>Action</SystemAlert.Action>
     </SystemAlert>
   ),
   args: {
     status: 'notice',
     emphasis: 'low',
-    message:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum quis odio in tellus mattis consequat. Proin efficitur tempor diam, id ullamcorper lacus lobortis pulvinar. Sed tincidunt enim congue neque congue, ut pellentesque ante finibus. Phasellus non nisi et augue pretium luctus vel id ipsum. Curabitur luctus congue sollicitudin. Suspendisse bibendum finibus luctus. Quisque eros turpis, tristique sit amet risus fermentum, tincidunt tincidunt arcu.',
   },
 };
 
@@ -121,7 +120,7 @@ export const Composition: Story = {
     docs: {
       description: {
         story:
-          'Compose SystemAlert.Message with SystemAlert.Action when the message needs custom markup and an adjacent action.',
+          'Compose SystemAlert.Message with SystemAlert.Action. The message can hold custom markup, such as a link.',
       },
     },
   },

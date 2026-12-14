@@ -252,6 +252,7 @@ exports[`Thumbnail Snapshots > matches snapshot with logo 1`] = `
   <img
     alt="Acme"
     class="shrink-0 size-ws-9 object-contain"
+    data-slot="thumbnail-image"
     src="https://example.com/logo.svg"
   />
 </div>

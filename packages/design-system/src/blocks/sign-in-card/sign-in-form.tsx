@@ -1,7 +1,6 @@
-import { Button, Checkbox, FormField, TextInput } from '@wideset/react';
+import { Button, Checkbox, FormField, TextInput, TextLink } from '@wideset/react';
 import { type FormEvent, useId, useState } from 'react';
 
-import { TextLink } from './auth-card';
 import { ROUTES } from './data';
 
 /*

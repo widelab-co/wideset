@@ -37,6 +37,8 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { JSDOM } from 'jsdom';
+
 import { buildRegistry } from './build-registry.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -342,8 +344,9 @@ async function installAndCheck(app, base, names, { build = false } = {}) {
 //
 // A Server Component only ever sees a client module's named exports, so this proves three things
 // the Vite runs cannot: every scaffolded component file carries 'use client', compound members are
-// importable by name (<CardHeader>, not <Card.Header>), and cn() / *Variants stay callable on the
-// server. The same is checked for the npm package, packed from this checkout.
+// importable by name (<CardHeader>, not <Card.Header>), an icon given as an element
+// (icon={<RiCheckLine />}) crosses into a Client Component, and cn() / *Variants stay callable on
+// the server. The same is checked for the npm package, packed from this checkout.
 
 const nextServerPage = ({ imports, marker }) => `${imports}
 
@@ -365,6 +368,25 @@ export default function Page() {
         </TabsList>
         <TabsContent value="one">Tab content</TabsContent>
       </Tabs>
+      <TreeView aria-label="Files" defaultExpanded={['src']}>
+        <TreeViewBranch value="src">
+          <TreeViewRow>
+            <TreeViewLabel>src</TreeViewLabel>
+          </TreeViewRow>
+          <TreeViewGroup>
+            <TreeViewItem value="src/app.tsx">
+              <TreeViewRow>
+                <TreeViewLabel>app.tsx</TreeViewLabel>
+              </TreeViewRow>
+            </TreeViewItem>
+          </TreeViewGroup>
+        </TreeViewBranch>
+      </TreeView>
+      <Button>
+        <ButtonIcon icon={<RiCheckLine />} />
+        Element icon button
+      </Button>
+      <IconButton icon={<RiMoreLine />} aria-label="More actions" />
       <Modal>
         <ModalTrigger asChild>
           <Button>Open</Button>
@@ -384,11 +406,15 @@ const NEXT_PAGES = {
   // Scaffolded files, imported by name.
   'app/page.tsx': nextServerPage({
     marker: 'Scaffolded server card',
-    imports: `import { Button } from '@/components/ui/wideset/button/Button';
+    imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
+
+import { Button } from '@/components/ui/wideset/button/Button';
 import { buttonVariants } from '@/components/ui/wideset/button/Button.variants';
 import { Card } from '@/components/ui/wideset/card/Card';
 import { CardContent } from '@/components/ui/wideset/card/CardContent';
 import { CardHeader } from '@/components/ui/wideset/card/CardHeader';
+import { ButtonIcon } from '@/components/ui/wideset/button/ButtonIcon';
+import { IconButton } from '@/components/ui/wideset/button/IconButton';
 import { CardTitle } from '@/components/ui/wideset/card/CardTitle';
 import { Modal } from '@/components/ui/wideset/modal/Modal';
 import { ModalTrigger } from '@/components/ui/wideset/modal/ModalTrigger';
@@ -400,17 +426,26 @@ import { TabsContent } from '@/components/ui/wideset/tabs/TabsContent';
 import { TabsItem } from '@/components/ui/wideset/tabs/TabsItem';
 import { TabsLabel } from '@/components/ui/wideset/tabs/TabsLabel';
 import { TabsList } from '@/components/ui/wideset/tabs/TabsList';
+import { TreeView } from '@/components/ui/wideset/tree-view/TreeView';
+import { TreeViewBranch } from '@/components/ui/wideset/tree-view/TreeViewBranch';
+import { TreeViewGroup } from '@/components/ui/wideset/tree-view/TreeViewGroup';
+import { TreeViewItem } from '@/components/ui/wideset/tree-view/TreeViewItem';
+import { TreeViewLabel } from '@/components/ui/wideset/tree-view/TreeViewLabel';
+import { TreeViewRow } from '@/components/ui/wideset/tree-view/TreeViewRow';
 import { cn } from '@/lib/wideset/utils';`,
   }),
   // The npm package: client bundle for components, server-safe entry for cn().
   'app/pkg/page.tsx': nextServerPage({
     marker: 'Package server card',
-    imports: `import {
+    imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
+import {
   Button,
+  ButtonIcon,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
+  IconButton,
   Modal,
   ModalContent,
   ModalHeader,
@@ -421,6 +456,12 @@ import { cn } from '@/lib/wideset/utils';`,
   TabsItem,
   TabsLabel,
   TabsList,
+  TreeView,
+  TreeViewBranch,
+  TreeViewGroup,
+  TreeViewItem,
+  TreeViewLabel,
+  TreeViewRow,
 } from '@wideset/react';
 import { cn } from '@wideset/react/utils';
 
@@ -458,7 +499,9 @@ export default function Page() {
         <h1>${marker}</h1>
         <DatePicker defaultSelected="2026-11-03" />
         <DateRangePicker />
+        <DateRangePicker defaultDatePreset="thisMonth" />
         <TimePicker />
+        <Calendar mode="single" />
       </main>
     </ToastProvider>
   );
@@ -468,7 +511,8 @@ export default function Page() {
 const NEXT_CLOCK_PAGES = {
   'app/clock/page.tsx': nextClockPage({
     marker: 'Scaffolded clock page',
-    imports: `import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';
+    imports: `import { Calendar } from '@/components/ui/wideset/calendar/Calendar';
+import { DatePicker } from '@/components/ui/wideset/datepicker/DatePicker';
 import { DateRangePicker } from '@/components/ui/wideset/daterangepicker/DateRangePicker';
 import { TimePicker } from '@/components/ui/wideset/timepicker/Timepicker';
 import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
@@ -476,7 +520,7 @@ import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
   'app/pkg-clock/page.tsx': nextClockPage({
     marker: 'Package clock page',
     imports:
-      "import { DatePicker, DateRangePicker, TimePicker, ToastProvider } from '@wideset/react';",
+      "import { Calendar, DatePicker, DateRangePicker, TimePicker, ToastProvider } from '@wideset/react';",
   }),
 };
 
@@ -628,16 +672,53 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ['index', 'Scaffolded server card'],
     ['pkg', 'Package server card'],
     ['dot', 'Dot form client card'],
-    ['clock', 'Scaffolded clock page'],
-    ['pkg-clock', 'Package clock page'],
+    ['clock', 'Scaffolded clock page', 'data-slot="calendar"'],
+    ['pkg-clock', 'Package clock page', 'data-slot="calendar"'],
   ];
-  for (const [route, marker] of expectations) {
+  for (const [route, ...markers] of expectations) {
     const file = join(app, '.next', 'server', 'app', `${route}.html`);
     if (!existsSync(file)) throw new Error(`next build did not prerender ${route} (${file})`);
-    if (!readFileSync(file, 'utf8').includes(marker)) {
-      throw new Error(`${route} was built but does not render "${marker}"`);
+    const html = readFileSync(file, 'utf8');
+    for (const marker of markers) {
+      if (!html.includes(marker)) {
+        throw new Error(`${route} was built but does not render "${marker}"`);
+      }
     }
-    log(`ok    next /${route === 'index' ? '' : route} renders "${marker}"`);
+    log(
+      `ok    next /${route === 'index' ? '' : route} renders ${markers.map((m) => `"${m}"`).join(', ')}`,
+    );
+  }
+  const renderedLeafInOpenBranch = (html, label) =>
+    [
+      ...new JSDOM(html).window.document.querySelectorAll(
+        '[role="treeitem"][aria-expanded="true"] [role="group"] [role="treeitem"]',
+      ),
+    ].find((item) => item.textContent.trim() === label);
+  for (const route of ['index', 'pkg']) {
+    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
+    if (!renderedLeafInOpenBranch(html, 'app.tsx')) {
+      throw new Error(
+        `${route}: TreeView rendered its open folder as a leaf; a part that tells its children ` +
+          'apart by type sees client references when a Server Component renders them',
+      );
+    }
+    log(`ok    next /${route === 'index' ? '' : route} renders an open TreeView.Branch`);
+  }
+  for (const route of ['index', 'pkg']) {
+    const html = readFileSync(join(app, '.next', 'server', 'app', `${route}.html`), 'utf8');
+    const buttons = [...new JSDOM(html).window.document.querySelectorAll('button')];
+    const iconButtons = {
+      ButtonIcon: buttons.find((button) => button.textContent.trim() === 'Element icon button'),
+      IconButton: buttons.find((button) => button.getAttribute('aria-label') === 'More actions'),
+    };
+    for (const [name, button] of Object.entries(iconButtons)) {
+      if (!button?.querySelector('svg[data-slot="button-icon"] path')) {
+        throw new Error(
+          `${route}: ${name} does not render the element icon passed from a Server Component`,
+        );
+      }
+    }
+    log(`ok    next /${route === 'index' ? '' : route} renders element icons from the server`);
   }
   log(
     `ok    Next.js App Router: ${all.length} items installed, ${expectations.length} pages built`,

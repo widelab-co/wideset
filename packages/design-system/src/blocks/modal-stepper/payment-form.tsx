@@ -1,9 +1,8 @@
-import { Checkbox, FormField, Select, TextInput } from '@wideset/react';
+import { Checkbox, FormField, Select, TextInput, TextLink } from '@wideset/react';
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 
 import { CardBrand } from './card-brand';
 import { COUNTRIES, PRODUCT, ROUTES } from './data';
-import { TextLink } from './text-link';
 
 export type PaymentValues = {
   number: string;
@@ -139,11 +138,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           placeholder="e.g. finance@lumenstudio.co"
         />
       </FormField>
-      {/*
-        FormField draws the consent's error under the box. The checkbox carries its own label, so
-        the field's label row is empty: `gap-0` takes back the gap it would leave above the box.
-      */}
-      <FormField label={null} errorText={errors.terms} className="gap-0">
+      <FormField label={null} errorText={errors.terms}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"
@@ -153,7 +148,10 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           variant={errors.terms ? 'danger' : 'primary'}
         >
           <Checkbox.Label>
-            I agree to the {PRODUCT} <TextLink href={ROUTES.terms}>Terms &amp; Conditions</TextLink>
+            I agree to the {PRODUCT}{' '}
+            <TextLink underline="hover" href={ROUTES.terms}>
+              Terms &amp; Conditions
+            </TextLink>
           </Checkbox.Label>
         </Checkbox>
       </FormField>

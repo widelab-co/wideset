@@ -4,6 +4,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
+import { useFormFieldControl } from '../form-field/FormField.context';
 import { Popup } from '../popup/Popup';
 import {
   selectClearButtonIconVariants,
@@ -56,6 +57,10 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
     const motion = useDefaultMotion(defaultMotion ?? context.motion);
     const internalInputRef = useRef<HTMLInputElement>(null);
     const isOpen = open ?? context.open;
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
+    });
 
     const resolvedInputRef = inputRef ?? context.inputRef ?? internalInputRef;
     const resolvedInputValue = inputValue ?? context.inputValue;
@@ -68,8 +73,7 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
       'aria-haspopup': 'listbox',
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
-      'aria-describedby': ariaDescribedBy,
-      ...(ariaInvalid !== undefined && { 'aria-invalid': ariaInvalid }),
+      ...fieldAria,
     } as const;
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {

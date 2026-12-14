@@ -11,12 +11,9 @@ import { connector } from './data';
  */
 export function ConnectorStep({ onReconnect }: { onReconnect: () => void }) {
   return (
-    <InlineAlert
-      status="warning"
-      persistent
-      title={`${connector.name} needs reconnecting`}
-      message={`Its access expired on ${connector.expired}, so ${connector.issue} could not be read. Reconnect and Tandem goes on from this step.`}
-    >
+    <InlineAlert status="warning" persistent>
+      <InlineAlert.Title>{`${connector.name} needs reconnecting`}</InlineAlert.Title>
+      <InlineAlert.Message>{`Its access expired on ${connector.expired}, so ${connector.issue} could not be read. Reconnect and Tandem goes on from this step.`}</InlineAlert.Message>
       <InlineAlert.Action onClick={onReconnect}>Reconnect</InlineAlert.Action>
     </InlineAlert>
   );

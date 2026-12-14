@@ -48,6 +48,7 @@ const [day, setDay] = useState<Date | undefined>();
 |                                            | `true`                               | ranges that often cross into the next month                             |
 | `footer`                                   | node                                 | why days are disabled, or the current selection                         |
 | `month` / `defaultMonth` / `onMonthChange` | `Date`                               | control which month is shown                                            |
+| `startMonth` / `endMonth`                  | `Date`                               | limit navigation: the arrows and the month and year grids stop there    |
 | `onMonthSelect` / `onYearSelect`           | `(month) => void` / `(year) => void` | react to the header's month and year grids                              |
 | `yearsPerPage`                             | number, default `16`                 | years per page in the year grid                                         |
 
@@ -56,13 +57,17 @@ const [day, setDay] = useState<Date | undefined>();
 - Days: default, hover, today, selected, in range, disabled, outside (when shown). Disabled days
   cannot be picked and the keyboard skips them.
 - The calendar opens on the month of the selected date (or `defaultMonth`), then follows
-  navigation.
+  navigation, within `startMonth` and `endMonth` when set.
+- Header arrows, months and years outside `startMonth`–`endMonth` are disabled.
 
 ## Content
 
 - When the reason for disabled days is not obvious, say it in `footer` ("Weekends are closed.").
-- Translate the header and grid labels with `monthCaptionAriaLabels`, `monthGridLabels`
-  (`title`, `ariaLabel`, `months`) and `yearGridLabels`; pass `locale` for day and month names.
+- Pass `locale` for day and month names; the header and the month grid follow it. Translate the
+  remaining labels with `monthCaptionAriaLabels`, `monthGridLabels` (`title`, `ariaLabel`, and
+  `months`, which replaces the locale's month names) and `yearGridLabels`.
+- To write the header's month or year differently, pass `formatters.formatMonthDropdown` or
+  `formatters.formatYearDropdown`; the year grid uses `formatYearDropdown` too.
 
 ## Accessibility
 
@@ -70,6 +75,8 @@ const [day, setDay] = useState<Date | undefined>();
 - The navigation and picker buttons carry English names by default; override them with
   `monthCaptionAriaLabels` (`prevMonth`, `nextMonth`, `prevYear`, `nextYear`, `selectMonth`,
   `selectYear`) in other languages.
+- Arrows, months and years outside `startMonth`–`endMonth` are `aria-disabled`, not `disabled`:
+  they keep focus when a bound is reached and are announced as unavailable.
 
 ## Do / Don't
 
@@ -94,9 +101,13 @@ const [range, setRange] = useState<Range | undefined>();
 
 - `Calendar` works with `Date` objects; `DatePicker` and `DateRangePicker` work with ISO strings.
 - Without `mode` nothing can be selected.
-- Without `today`, the calendar reads the current date while rendering, even when `selected` or
-  `month` is set. A Next.js prerender with `cacheComponents` stops there: pass `today` or wrap the
-  calendar in `<Suspense>`. Inside `DatePicker` it renders only once the popup opens.
+- A server cannot know the viewer's date, so without `today` the today marker appears after
+  hydration, in the viewer's time zone. With a month to show (`selected`, `month`, `defaultMonth`)
+  the server HTML holds the full grid; without one it holds an empty grid until then. A page that
+  knows the viewer's date on the server (a dynamic route reading the time zone from a cookie)
+  passes it as `today`.
+- Without a month to show, the view follows today: a calendar the user has not moved goes to the
+  next month at midnight on a month's last day. Pass `defaultMonth` to pin it.
 - Here `disabled` blocks days; on the pickers the same rule is `disabledDates`.
 - `className` goes on the calendar's root; `classNames` merges per-part overrides, which restyle
   the component and drift from Figma: avoid them.

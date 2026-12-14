@@ -27,7 +27,8 @@ storybook: components-systemalert--default
 ## Anatomy
 
 ```tsx
-<SystemAlert status="negative" emphasis="high" message="Payment failed for your plan">
+<SystemAlert status="negative" emphasis="high">
+  <SystemAlert.Message>Payment failed for your plan</SystemAlert.Message>
   <SystemAlert.Action onClick={openBilling}>Update card</SystemAlert.Action>
 </SystemAlert>
 
@@ -45,17 +46,17 @@ storybook: components-systemalert--default
 
 ## Choosing props
 
-| Prop                      | Value                | Use for                                             |
-| ------------------------- | -------------------- | --------------------------------------------------- |
-| `status`                  | `positive` (default) | Something recovered or completed.                   |
-|                           | `negative`           | Something failed and needs action.                  |
-|                           | `notice`             | Something to plan around (maintenance).             |
-|                           | `info`               | News (a new version).                               |
-|                           | `neutral`            | Context with no tone (shared copy); no icon.        |
-| `emphasis`                | `low` (default)      | News the user can read later.                       |
-|                           | `high`               | A problem that blocks work. Keep it rare.           |
-| `dismissible`             | `true` (default)     | Shows the dismiss button; `false` removes it.       |
-| `dismissed` + `onDismiss` | controlled           | Keep dismissal in your state (e.g. across reloads). |
+| Prop                      | Value            | Use for                                             |
+| ------------------------- | ---------------- | --------------------------------------------------- |
+| `status`                  | `info` (default) | News (a new version).                               |
+|                           | `positive`       | Something recovered or completed.                   |
+|                           | `negative`       | Something failed and needs action.                  |
+|                           | `notice`         | Something to plan around (maintenance).             |
+|                           | `neutral`        | Context with no tone (shared copy); no icon.        |
+| `emphasis`                | `low` (default)  | News the user can read later.                       |
+|                           | `high`           | A problem that blocks work. Keep it rare.           |
+| `dismissible`             | `true` (default) | Shows the dismiss button; `false` removes it.       |
+| `dismissed` + `onDismiss` | controlled       | Keep dismissal in your state (e.g. across reloads). |
 
 ## States
 
@@ -79,7 +80,8 @@ storybook: components-systemalert--default
 
 ```tsx
 // Do: let the action pick its colour from the alert
-<SystemAlert status="negative" emphasis="high" message="Payment failed for your plan">
+<SystemAlert status="negative" emphasis="high">
+  <SystemAlert.Message>Payment failed for your plan</SystemAlert.Message>
   <SystemAlert.Action>Update card</SystemAlert.Action>
 </SystemAlert>
 
@@ -93,9 +95,10 @@ storybook: components-systemalert--default
 ## Gotchas
 
 - Status names differ from InlineAlert and Toast: `negative / notice / positive / info / neutral`.
-- The default status is `positive`; always set `status` explicitly.
-- Any child that is not `SystemAlert.Message` is rendered as an action.
-- `SystemAlert.Message` takes only `children`; it overrides the `message` prop.
+- The default status is `info`, as on InlineAlert; set `status` whenever the tone matters.
+- Any child element that is not `SystemAlert.Message` is laid out as an action; the message always
+  shows before the actions. Screen readers follow the order they are written in, so write the
+  message first.
 - `SystemAlert.Action` throws outside a `SystemAlert`.
 - Dismissal is `dismissible={false}` here, `persistent` on InlineAlert.
 

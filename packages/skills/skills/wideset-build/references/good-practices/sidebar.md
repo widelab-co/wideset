@@ -90,7 +90,6 @@
   the head item and its trigger are direct siblings of the content. A custom component can return
   the trigger directly, and a React fragment can hold the head item and trigger.
 - `Sidebar.GroupTrigger` and a `collapsible` header throw outside a `Sidebar.Group`.
-- The item's `icon` takes a component (`icon={RiFolder3Line}`), not an element.
 - `onCollapsedChange` fires in both modes; with `collapsed` set, nothing changes until you update it.
 - `Sidebar.Trigger` with `asChild` merges the toggle onto your own button.
 - Every part except `Sidebar.Header` throws outside `<Sidebar>`.

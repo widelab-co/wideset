@@ -3,7 +3,7 @@ import { RadioButton, RadioButtonGroup, type RadioButtonGroupProps } from '@wide
 
 export default function RadioButtonGroupDefault(props: RadioButtonGroupProps) {
   return (
-    <RadioButtonGroup defaultValue="standard" {...props}>
+    <RadioButtonGroup defaultValue="standard" aria-label="Shipping method" {...props}>
       <RadioButton value="standard" label="Standard" description="3–5 business days" />
       <RadioButton value="express" label="Express" description="Next business day" />
       <RadioButton value="pickup" label="Pickup" description="Ready in 2 hours" />

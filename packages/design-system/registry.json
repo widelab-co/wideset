@@ -491,6 +491,19 @@
       ]
     },
     {
+      "name": "form-field-control",
+      "type": "registry:component",
+      "title": "FormField control context",
+      "description": "Links the controls inside a FormField to its helper and error text.",
+      "files": [
+        {
+          "path": "src/components/form-field/FormField.context.tsx",
+          "type": "registry:component",
+          "target": "components/ui/wideset/form-field/FormField.context.tsx"
+        }
+      ]
+    },
+    {
       "name": "helper-text",
       "type": "registry:component",
       "title": "HelperText",
@@ -500,6 +513,19 @@
           "path": "src/components/helper-text/HelperText.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/helper-text/HelperText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:component",
+      "title": "Icon",
+      "description": "Icon renders the icon prop of every component, given as a Remix icon component or an element of one.",
+      "files": [
+        {
+          "path": "src/components/icon/Icon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/icon/Icon.tsx"
         }
       ]
     },
@@ -539,11 +565,6 @@
           "path": "src/components/inline-alert/InlineAlert.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/inline-alert/InlineAlert.tsx"
-        },
-        {
-          "path": "src/components/inline-alert/InlineAlert.hooks.ts",
-          "type": "registry:ui",
-          "target": "components/ui/wideset/inline-alert/InlineAlert.hooks.ts"
         }
       ]
     },
@@ -925,6 +946,19 @@
       ]
     },
     {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "TextLink",
+      "description": "TextLink is a link inside running text: it keeps the size and weight of the sentence around it and adds the primary colour and an underline.",
+      "files": [
+        {
+          "path": "src/components/text-link/TextLink.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/text-link/TextLink.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -1004,6 +1038,19 @@
           "path": "src/components/tooltip/Tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/tooltip/Tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView",
+      "description": "TreeView shows a hierarchy whose levels fold open and shut, such as the files and folders of a repository.",
+      "files": [
+        {
+          "path": "src/components/tree-view/TreeView.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/tree-view/TreeView.tsx"
         }
       ]
     }

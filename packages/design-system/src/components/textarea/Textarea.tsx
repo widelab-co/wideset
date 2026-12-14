@@ -2,6 +2,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useFormFieldControl } from '../form-field/FormField.context';
 import type { TextareaProps } from './Textarea.types';
 import {
   textareaMotionVariants,
@@ -24,6 +25,10 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': props['aria-describedby'],
+      'aria-invalid': props['aria-invalid'] ?? (variant === 'danger' || undefined),
+    });
     const canResizeHorizontally = resize === 'horizontal' || resize === 'both';
     const widthClass = props.cols
       ? `w-auto`
@@ -47,6 +52,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           disabled={disabled}
           ref={ref}
           {...props}
+          {...fieldAria}
           className={cn(textareaVariants({ size }), widthClass, contentClassName)}
         />
       </div>

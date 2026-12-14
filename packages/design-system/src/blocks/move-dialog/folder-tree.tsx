@@ -1,4 +1,4 @@
-// TODO(custom): a folder tree (rows that expand and collapse, one chosen, the current folder marked, an inline field naming a new folder); Wideset has no Tree or TreeView.
+// TODO(custom): a folder tree (rows that expand and collapse, one chosen, the current folder marked, an inline field naming a new folder); Wideset's TreeView selects files only (a branch folds, it is never chosen) and has no field in a row.
 import { RiArrowRightSLine, RiCheckLine, RiFolder3Line } from '@remixicon/react';
 import { cn, TextInput } from '@wideset/react';
 import { type KeyboardEvent, type RefObject, useId, useRef, useState } from 'react';
