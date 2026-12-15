@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -297,6 +298,37 @@ describe('Switch', () => {
       );
       expect(html).toContain('aria-describedby="notify-description"');
       expect(html).toContain('id="notify-description"');
+    });
+
+    it('hydrates the server render and then links a description with its own id', async () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const tree = (
+        <Switch id="notify">
+          <Switch.Label>Email notifications</Switch.Label>
+          <Switch.Description id="digest">Sent once a day</Switch.Description>
+        </Switch>
+      );
+      const container = document.createElement('div');
+      container.innerHTML = renderToString(tree);
+      document.body.appendChild(container);
+
+      const root = await act(async () => hydrateRoot(container, tree));
+
+      expect(error).not.toHaveBeenCalled();
+      expect(screen.getByRole('switch')).toHaveAttribute('aria-describedby', 'digest');
+      act(() => root.unmount());
+      container.remove();
+      error.mockRestore();
+    });
+
+    it('lists an id passed in aria-describedby once', () => {
+      render(
+        <Switch aria-describedby="digest">
+          <Switch.Label>Email notifications</Switch.Label>
+          <Switch.Description id="digest">Sent once a day</Switch.Description>
+        </Switch>,
+      );
+      expect(screen.getByRole('switch')).toHaveAttribute('aria-describedby', 'digest');
     });
 
     it('warns when given more than one description', () => {

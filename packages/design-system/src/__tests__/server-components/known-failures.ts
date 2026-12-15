@@ -11,13 +11,6 @@ export const knownFailures: Record<string, string[]> = {
   ProgressStepper: ['__tests__/server-components/fixtures/progress-stepper.tsx'],
   SegmentedControl: ['__tests__/server-components/fixtures/segmented-control.tsx'],
   Select: ['__tests__/server-components/fixtures/select.tsx'],
-  Sidebar: ['__tests__/server-components/fixtures/sidebar.tsx'],
-  Switch: ['__tests__/server-components/fixtures/switch.tsx'],
-  TextInput: [
-    'components/text-input/examples/text-input/affixes.tsx',
-    'components/text-input/examples/text-input/search.tsx',
-    'components/text-input/examples/text-input/states.tsx',
-  ],
   Toast: [
     'components/toast/examples/toast/default.tsx',
     'components/toast/examples/toast/statuses.tsx',
