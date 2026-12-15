@@ -40,7 +40,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
     yearGridLabels,
     motion,
   } = useCalendarContext();
-  const { formatters } = useDayPicker();
+  const { formatters, months } = useDayPicker();
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
 
@@ -55,7 +55,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
-  const offset = differenceInCalendarMonths(date, firstMonth);
+  const offset = differenceInCalendarMonths(date, months[0]?.date ?? date);
   const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
   const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
 

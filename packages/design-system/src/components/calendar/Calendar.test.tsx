@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { pl } from 'react-day-picker/locale';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
 
@@ -535,6 +535,23 @@ describe('Calendar', () => {
 
       expect(screen.getByRole('grid', { name: 'June 2027' })).toBeInTheDocument();
       expect(screen.getByRole('grid', { name: 'July 2027' })).toBeInTheDocument();
+    });
+
+    it('keeps the month when years are picked in a timeZone west of the browser', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+      vi.setSystemTime(new Date('2026-12-15T12:00:00Z'));
+      const user = userEvent.setup();
+      render(<Calendar mode="single" timeZone="Pacific/Pago_Pago" />);
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('option', { name: '2027' }));
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('option', { name: '2028' }));
+
+      expect(screen.getByRole('grid', { name: 'December 2028' })).toBeInTheDocument();
     });
 
     it('disables the months each header cannot show with two months shown', async () => {
