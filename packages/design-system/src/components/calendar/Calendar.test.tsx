@@ -681,6 +681,40 @@ describe('Calendar', () => {
 
       expect(container.querySelector('[data-today]')).toHaveAttribute('data-day', '2026-09-07');
     });
+
+    it('keeps the month it opened on when today moves into the next month', () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(2026, 0, 31, 23, 59));
+      render(<Calendar mode="single" />);
+
+      act(() => vi.advanceTimersByTime(2 * 60 * 1000));
+
+      expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
+    });
+
+    it('keeps the month it showed within startMonth when startMonth is removed later', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 0, 31, 12));
+      const { rerender } = render(<Calendar mode="single" startMonth={new Date(2026, 1, 1)} />);
+
+      rerender(<Calendar mode="single" />);
+
+      expect(screen.getByRole('grid', { name: 'February 2026' })).toBeInTheDocument();
+    });
+
+    it('keeps the month it showed within startMonth when it opened on defaultMonth', () => {
+      const { rerender } = render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2026, 1, 1)}
+          startMonth={new Date(2026, 2, 1)}
+        />,
+      );
+
+      rerender(<Calendar mode="single" defaultMonth={new Date(2026, 1, 1)} />);
+
+      expect(screen.getByRole('grid', { name: 'March 2026' })).toBeInTheDocument();
+    });
   });
 });
 
