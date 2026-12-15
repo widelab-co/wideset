@@ -116,8 +116,8 @@ yourself. Named exports (`AvatarGroup`, `AvatarMore`, …) are the same parts fo
 
 ## Gotchas
 
-- The `icon` prop takes only an element (`icon={<RiRobot2Line />}`), unlike `Tag.Icon`, which also
-  takes the component.
+- The `icon` prop takes any node: pass an element (`icon={<RiRobot2Line />}`). Unlike `Tag.Icon`,
+  it does not take the component (`icon={RiRobot2Line}`).
 - `src`, `initials` (alone), `icon` and `agent` are a discriminated union; `initials` next to
   `src` is the fallback, not a second mode.
 - Initials colour is derived from the initials; inside `Avatar.Group` colours are spread so
