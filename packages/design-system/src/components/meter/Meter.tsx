@@ -1,14 +1,16 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as React from 'react';
+import { useHasMounted } from 'src/hooks/useHasMounted';
+import { usePartIds } from 'src/hooks/usePartIds';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useInvalidPropWarnings, usePartId } from '../gauge/Gauge.hooks';
+import { useInvalidPropWarnings } from '../gauge/Gauge.hooks';
 import { toPercent, validateMax } from '../gauge/Gauge.logic';
 import { gaugeRootVariants } from '../gauge/Gauge.variants';
 import { MeterContext } from './Meter.context';
-import { useHasMounted, useUnnamedWarning } from './Meter.hooks';
+import { useUnnamedWarning } from './Meter.hooks';
 import { joinIdRefs, measuredValue } from './Meter.logic';
 import type { MeterContextValue, MeterProps, MeterWithSubComponents } from './Meter.types';
 import { MeterDescription } from './MeterDescription';
@@ -37,8 +39,10 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const meterId = React.useId();
     const labelId = `${meterId}-label`;
     const descriptionId = `${meterId}-description`;
-    const [mountedLabelId, registerLabel] = usePartId();
-    const [mountedDescriptionId, registerDescription] = usePartId();
+    const [labelIds, registerLabel] = usePartIds();
+    const [descriptionIds, registerDescription] = usePartIds();
+    const mountedLabelId = labelIds[labelIds.length - 1];
+    const mountedDescriptionId = descriptionIds[descriptionIds.length - 1];
     const hasMounted = useHasMounted();
 
     useInvalidPropWarnings('Meter', valueProp, maxProp);
