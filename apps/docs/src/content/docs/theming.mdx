@@ -52,8 +52,10 @@ token reads whichever role the theme has set.
 
 You need the semantic layer without Tailwind too: the components are built from these classes,
 and the library's CSS ships them, so a button reads `--background-color-ws-dynamic-primary-default`
-whatever your app uses. In your own CSS, read the dynamic role, and it follows the theme the way
-the components do:
+whatever your app uses. Some parts read a dynamic role directly, such as the accent of an
+`Illustration` or the thumb of a `Slider`, so a semantic override does not reach them: to change a
+role everywhere, override the dynamic layer. In your own CSS, read the dynamic role, and it follows
+the theme the way the components do:
 
 ```css
 .promo {
