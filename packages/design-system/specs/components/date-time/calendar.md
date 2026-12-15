@@ -56,8 +56,9 @@ const [day, setDay] = useState<Date | undefined>();
 
 - Days: default, hover, today, selected, in range, disabled, outside (when shown). Disabled days
   cannot be picked and the keyboard skips them.
-- The calendar opens on the month of the selected date (or `defaultMonth`), then follows
-  navigation, within `startMonth` and `endMonth` when set.
+- The calendar opens on `month` when set, else `defaultMonth`, else the month of the selected
+  date (the earliest one in `multiple` mode), else today's month, then follows navigation, within
+  `startMonth` and `endMonth` when set.
 - Header arrows, months and years outside `startMonth`–`endMonth` are disabled. With
   `numberOfMonths` above 1, each header shows the month or year picked in it and disables the ones
   it cannot show.
@@ -108,8 +109,6 @@ const [range, setRange] = useState<Range | undefined>();
   the server HTML holds the full grid; without one it holds an empty grid until then. A page that
   knows the viewer's date on the server (a dynamic route reading the time zone from a cookie)
   passes it as `today`.
-- Without a month to show, the view follows today: a calendar the user has not moved goes to the
-  next month at midnight on a month's last day. Pass `defaultMonth` to pin it.
 - Here `disabled` blocks days; on the pickers the same rule is `disabledDates`.
 - `className` goes on the calendar's root; `classNames` merges per-part overrides, which restyle
   the component and drift from Figma: avoid them.

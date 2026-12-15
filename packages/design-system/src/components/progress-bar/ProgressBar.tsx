@@ -1,11 +1,12 @@
 import * as ProgressPrimitive from '@radix-ui/react-progress';
 import * as React from 'react';
+import { usePartIds } from 'src/hooks/usePartIds';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { ProgressBarContext } from './ProgressBar.context';
-import { useInvalidPropWarnings, usePartId } from './ProgressBar.hooks';
+import { useInvalidPropWarnings } from './ProgressBar.hooks';
 import { omitValueText, validateMax, validateValue } from './ProgressBar.logic';
 import type {
   ProgressBarContextValue,
@@ -38,8 +39,10 @@ const ProgressBar = React.forwardRef<
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    const [labelId, registerLabel] = usePartId();
-    const [descriptionId, registerDescription] = usePartId();
+    const [labelIds, registerLabel] = usePartIds();
+    const [descriptionIds, registerDescription] = usePartIds();
+    const labelId = labelIds[labelIds.length - 1];
+    const descriptionId = descriptionIds[descriptionIds.length - 1];
 
     useInvalidPropWarnings(valueProp, maxProp);
     const max = validateMax(maxProp);
