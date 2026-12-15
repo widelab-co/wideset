@@ -55,7 +55,11 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
-  const offset = differenceInCalendarMonths(date, months[0]?.date ?? date);
+  const earliestShownMonth = months.reduce(
+    (earliest, month) => (isBefore(month.date, earliest) ? month.date : earliest),
+    date,
+  );
+  const offset = differenceInCalendarMonths(date, earliestShownMonth);
   const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
   const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
 

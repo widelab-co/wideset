@@ -526,6 +526,24 @@ describe('Calendar', () => {
       expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
     });
 
+    it('shows a month picked in the earlier header in that header with reverseMonths', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          reverseMonths
+          defaultMonth={new Date(2025, 5, 1)}
+        />,
+      );
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Sep' }));
+
+      expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'October 2025' })).toBeInTheDocument();
+    });
+
     it('shows a year picked in the second header in that header', async () => {
       const user = userEvent.setup();
       render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
