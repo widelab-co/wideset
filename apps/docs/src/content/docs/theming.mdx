@@ -195,7 +195,11 @@ To follow the system again, remove the stored value and apply the system theme. 
 following it from then on:
 
 ```ts
-localStorage.removeItem('theme');
+try {
+  localStorage.removeItem('theme');
+} catch {
+  // Storage is blocked: nothing was stored.
+}
 document.documentElement.classList.toggle(
   'dark',
   matchMedia('(prefers-color-scheme: dark)').matches,
