@@ -49,6 +49,24 @@ describe('TextInput', () => {
       expect(container.firstChild).toHaveAttribute('data-slot', 'search');
       expect(screen.getByRole('textbox')).toHaveAttribute('data-slot', 'text-input-input');
     });
+
+    it('keeps the affix content marker when a caller overrides a part slot', () => {
+      render(
+        <TextInput>
+          <TextInput.Input aria-label="Search" />
+          <TextInput.Suffix inner>
+            <TextInput.IconButton
+              data-slot="search-trigger"
+              icon={RiSearchLine}
+              aria-label="Search now"
+            />
+          </TextInput.Suffix>
+        </TextInput>,
+      );
+      const button = screen.getByRole('button', { name: 'Search now' });
+      expect(button).toHaveAttribute('data-slot', 'search-trigger');
+      expect(button).toHaveAttribute('data-affix-content', 'icon-button');
+    });
   });
 
   describe('Basic rendering', () => {
