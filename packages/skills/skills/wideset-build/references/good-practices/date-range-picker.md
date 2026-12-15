@@ -39,11 +39,12 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
 - `onSelect` fires once the range is complete (the second click) or when a preset is picked, not on
   the first click.
 - A preset closes the popup; a hand-picked range leaves it open so the user can adjust it.
-- Preset ranges are worked out from `today` (the current date unless the prop is set). Week
+- Preset ranges are worked out from `today` (the viewer's date unless the prop is set). Week
   presets start on Monday unless `weekStartsOn` is set, while the calendar grid follows its own
   default; pass `weekStartsOn` so both agree.
-- `defaultDatePreset` reads the current date while rendering. A Next.js prerender with
-  `cacheComponents` stops there: pass `today` or wrap the picker in `<Suspense>`.
+- With `defaultDatePreset` the field shows the preset's label from the first render; its range is
+  worked out from the viewer's date after hydration, since a server cannot know it. Pass `today`
+  when the page knows that date on the server.
 - A controlled `activeDatePreset` other than `custom` wins over `selected` in the field's text.
 - Default display format differs from `DatePicker` (`MM/dd/yy` vs `MM.dd.yyyy`); set `dateFormat`
   on both when they appear together.

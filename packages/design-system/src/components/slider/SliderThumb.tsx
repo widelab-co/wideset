@@ -44,6 +44,8 @@ export const SliderThumb = ({
   defaultMotion,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
 }: SliderThumbProps) => {
   const motion = useDefaultMotion(defaultMotion);
   const thumbId = useId();
@@ -83,6 +85,8 @@ export const SliderThumb = ({
       data-slot="slider-thumb"
       aria-label={ariaLabel}
       aria-labelledby={labelledBy}
+      aria-describedby={ariaDescribedBy}
+      aria-invalid={ariaInvalid}
       onPointerDown={
         showTooltipValue ? handlePointerDown : () => (isPointerFocusRef.current = true)
       }

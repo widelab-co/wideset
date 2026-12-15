@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ForwardRefExoticComponent,
@@ -7,6 +6,7 @@ import type {
   RefAttributes,
 } from 'react';
 
+import type { IconSource } from '../../types/icon.types';
 import type { tagVariants } from './Tag.variants';
 import type { TagIcon } from './TagIcon';
 
@@ -32,6 +32,6 @@ export type TagWithSubComponents = ForwardRefExoticComponent<
 
 /** An icon rendered within `Tag`. */
 export type TagIconProps = HTMLAttributes<HTMLDivElement> & {
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };

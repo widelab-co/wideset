@@ -4,6 +4,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { DropdownMenu } from '../dropdown/DropdownMenu';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { useSelectContext } from './Select.context';
 import type { SelectContentProps } from './Select.types';
 import {
@@ -64,7 +65,7 @@ export const SelectContent = React.forwardRef<
           {...props}
         >
           <SelectPrimitive.Viewport className={selectViewportVariants()}>
-            {children}
+            <FormFieldControlReset>{children}</FormFieldControlReset>
           </SelectPrimitive.Viewport>
         </SelectPrimitive.Content>
       </SelectPrimitive.Portal>
