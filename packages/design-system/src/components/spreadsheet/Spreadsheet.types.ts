@@ -1,4 +1,3 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ButtonHTMLAttributes,
@@ -9,7 +8,7 @@ import type {
   ThHTMLAttributes,
 } from 'react';
 
-import type { RemixiconProps } from '../../types/icon.types';
+import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { spreadsheetCellVariants } from './Spreadsheet.variants';
 import type { SpreadsheetBody } from './SpreadsheetBody';
 import type { SpreadsheetCell } from './SpreadsheetCell';
@@ -68,8 +67,8 @@ export type SpreadsheetColumnHeaderProps = ThHTMLAttributes<HTMLTableCellElement
 
 /** The type icon before a column header's label. */
 export type SpreadsheetColumnHeaderIconProps = RemixiconProps & {
-  /** Icon component from `@remixicon/react` that names the column's data type. */
-  icon: RemixiconComponentType;
+  /** Remix icon that names the column's data type (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
 };
 
 /**

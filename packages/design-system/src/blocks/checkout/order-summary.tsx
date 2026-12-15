@@ -144,13 +144,9 @@ export function OrderSummary({
       </Card.Content>
       <Card.Footer>
         {payment === 'paid' ? (
-          <InlineAlert
-            status="success"
-            orientation="vertical"
-            persistent
-            title="Payment received"
-            message={`${workspace.name} is on ${plan.name} now. The receipt is on its way to ${receiptEmail}.`}
-          >
+          <InlineAlert status="success" orientation="vertical" persistent>
+            <InlineAlert.Title>Payment received</InlineAlert.Title>
+            <InlineAlert.Message>{`${workspace.name} is on ${plan.name} now. The receipt is on its way to ${receiptEmail}.`}</InlineAlert.Message>
             <InlineAlert.Action asChild>
               <a ref={receiptLink} href={ROUTES.receipt}>
                 View receipt

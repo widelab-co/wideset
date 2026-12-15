@@ -17,7 +17,8 @@
 
 ```tsx
 // Do: persistent while the problem exists
-<InlineAlert status="error" persistent message="Your card was declined.">
+<InlineAlert status="error" persistent>
+  <InlineAlert.Message>Your card was declined.</InlineAlert.Message>
   <InlineAlert.Action>Update card</InlineAlert.Action>
 </InlineAlert>
 
@@ -27,13 +28,10 @@
 
 ## Gotchas
 
-- Any child that is not `InlineAlert.Title` or `InlineAlert.Message` is rendered as an action.
-  Plain text children land in the action area, not the message.
-- `InlineAlert.Title` and `InlineAlert.Message` take only `children` (no `className`); a slot
-  overrides the matching `title` / `message` prop.
-- `InlineAlert.Outlet` renders nothing until an alert is shown. Alerts shown through it are always
-  dismissible.
-- The outlet's `ref` comes from `useInlineAlert()`; the show functions do nothing before the
-  outlet mounts.
+- Any child element that is not `InlineAlert.Title` or `InlineAlert.Message` is laid out as an
+  action. Plain text children get no layout of their own: wrap text in `InlineAlert.Message`.
+- The title, message and actions are placed by layout, so they look the same in any order; screen
+  readers follow the order they are written in, so write title, message, then actions.
+- In `vertical`, actions wrap onto a new row when the alert is too narrow for them.
 - Status names are `error / warning / success / info`, not SystemAlert's
   `negative / notice / positive`.

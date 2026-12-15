@@ -92,19 +92,20 @@ export function StateSession({ scene, view, onMarkChange }: StateSessionProps) {
     <>
       {/* The connection is the whole app's, so it is said once, edge to edge under the bar. */}
       {offline && (
-        <SystemAlert
-          status="notice"
-          dismissible={false}
-          message="Connection lost. Reconnecting… Your draft is kept and can be sent once you are back online."
-        >
+        <SystemAlert status="notice" dismissible={false}>
+          <SystemAlert.Message>
+            Connection lost. Reconnecting… Your draft is kept and can be sent once you are back
+            online.
+          </SystemAlert.Message>
           <SystemAlert.Action onClick={() => setSettled(true)}>Retry now</SystemAlert.Action>
         </SystemAlert>
       )}
       {scene.id === 'offline' && settled && (
-        <SystemAlert
-          status="positive"
-          message="You are back online. Your draft is ready to send."
-        />
+        <SystemAlert status="positive">
+          <SystemAlert.Message>
+            You are back online. Your draft is ready to send.
+          </SystemAlert.Message>
+        </SystemAlert>
       )}
 
       <Session

@@ -73,11 +73,11 @@ export function DeleteProject({ name, onDelete }: { name: string; onDelete: () =
         </Modal.Header>
         <Modal.Body>
           {failed ? (
-            <InlineAlert
-              status="error"
-              persistent
-              message="The project was not deleted. Check your connection and try again."
-            />
+            <InlineAlert status="error" persistent>
+              <InlineAlert.Message>
+                The project was not deleted. Check your connection and try again.
+              </InlineAlert.Message>
+            </InlineAlert>
           ) : (
             'This cannot be undone.'
           )}

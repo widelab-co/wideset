@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { createRef, type HTMLAttributes } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ProgressBar } from './ProgressBar';
@@ -623,6 +623,21 @@ describe('asChild', () => {
 
     const root = screen.getByRole('progressbar', { name: 'Upload' });
     expect(root.tagName).toBe('DIV');
+    expect(root).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('gives a child wrapped in a component the progressbar role and values', () => {
+    const Section = (props: HTMLAttributes<HTMLElement>) => <section {...props} />;
+    render(
+      <ProgressBar asChild value={40} aria-label="Upload">
+        <Section>
+          <ProgressBar.Track />
+        </Section>
+      </ProgressBar>,
+    );
+
+    const root = screen.getByRole('progressbar', { name: 'Upload' });
+    expect(root.tagName).toBe('SECTION');
     expect(root).toHaveAttribute('aria-valuenow', '40');
   });
 

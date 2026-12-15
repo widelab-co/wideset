@@ -24,7 +24,8 @@ export default playground({
     return (
       <div className="w-[26rem] max-w-full">
         {/* Remount on every change, so a dismissed alert comes back when a knob turns. */}
-        <SystemAlert key={JSON.stringify(v)} {...props()} message={copy.message}>
+        <SystemAlert key={JSON.stringify(v)} {...props()}>
+          <SystemAlert.Message>{copy.message}</SystemAlert.Message>
           {v.action && <SystemAlert.Action>{copy.action}</SystemAlert.Action>}
         </SystemAlert>
       </div>
@@ -32,14 +33,11 @@ export default playground({
   },
   code: (v, { attrs }) => {
     const copy = COPY[String(v.status)];
-    const props = `${attrs()} message="${copy.message}"`;
-    if (!v.action) return `<SystemAlert${props} />`;
-    return `<SystemAlert${props}>
-  <SystemAlert.Action>${copy.action}</SystemAlert.Action>
+    const action = v.action ? `\n  <SystemAlert.Action>${copy.action}</SystemAlert.Action>` : '';
+    return `<SystemAlert${attrs()}>
+  <SystemAlert.Message>${copy.message}</SystemAlert.Message>${action}
 </SystemAlert>`;
   },
-  // `SystemAlert.Message` renders no element of its own: the alert marks the span it places
-  // the text in.
   anatomy: () => (
     <div className="w-[20rem] max-w-full">
       <SystemAlert status="info">

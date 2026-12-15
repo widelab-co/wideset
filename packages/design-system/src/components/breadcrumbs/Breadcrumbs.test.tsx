@@ -55,6 +55,27 @@ describe('Breadcrumbs', () => {
       expect(screen.getByTestId('calendar-icon')).toBeInTheDocument();
     });
 
+    it('renders text from another component the same as text written directly', () => {
+      const Trans = ({ id }: { id: string }) => (id === 'home' ? 'Home' : id);
+      render(
+        <Breadcrumbs>
+          <Breadcrumbs.Item data-testid="written">
+            <RiAlertFill />
+            Home
+          </Breadcrumbs.Item>
+          <Breadcrumbs.Item data-testid="translated">
+            <RiAlertFill />
+            <Trans id="home" />
+          </Breadcrumbs.Item>
+          <Breadcrumbs.Item>Current</Breadcrumbs.Item>
+        </Breadcrumbs>,
+      );
+
+      const written = screen.getByTestId('written');
+      const translated = screen.getByTestId('translated');
+      expect(translated.outerHTML).toBe(written.outerHTML.replace('"written"', '"translated"'));
+    });
+
     it('should render a link when asChild is used', () => {
       render(
         <Breadcrumbs>

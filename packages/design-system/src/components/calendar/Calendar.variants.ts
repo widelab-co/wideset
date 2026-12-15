@@ -51,6 +51,9 @@ export const calendarClassNames = {
   disabled: 'text-ws-dynamic-secondary-disabled',
 };
 
+export const calendarRootClassName =
+  'p-ws-5 w-fit data-pending:[&_[data-slot=calendar-month-caption]]:invisible data-pending:[&_tbody]:invisible';
+
 export const calendarFooterClassName =
   'text-ws-static-subtle typography-caption-md mt-ws-7 px-ws-7 pb-ws-5 w-0 min-w-full text-center break-words';
 
@@ -58,8 +61,12 @@ export const calendarGridCellClassName = cn(
   'typography-label-md rounded-ws-control-lg h-ws-16 flex items-center justify-center',
   'text-ws-static-subtle',
   'hover:bg-ws-dynamic-secondary-alpha-hover active:bg-ws-dynamic-secondary-alpha-pressed',
+  'aria-disabled:pointer-events-none aria-disabled:opacity-50',
   'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default',
 );
+
+export const calendarNavButtonClassName =
+  'aria-disabled:pointer-events-none aria-disabled:bg-none aria-disabled:text-ws-dynamic-secondary-disabled';
 
 export const calendarGridCellSelectedClassName = cn(
   'border-ws-dynamic-primary-strong-default text-ws-dynamic-primary-default border',

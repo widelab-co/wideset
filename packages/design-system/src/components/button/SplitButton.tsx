@@ -25,7 +25,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
     variant,
     size,
     children,
-    icon: Icon,
+    icon,
     disabled,
     menuContent,
     open,
@@ -86,7 +86,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
               type="button"
               disabled={iconDisabled}
             >
-              <Button.Icon icon={Icon} className={splitButtonIconVariants({ size })} />
+              <Button.Icon icon={icon} className={splitButtonIconVariants({ size })} />
             </button>
           </DropdownMenu.Trigger>
         </div>
