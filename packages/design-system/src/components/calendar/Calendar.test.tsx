@@ -701,6 +701,20 @@ describe('Calendar', () => {
 
       expect(screen.getByRole('grid', { name: 'February 2026' })).toBeInTheDocument();
     });
+
+    it('keeps the month it showed within startMonth when it opened on defaultMonth', () => {
+      const { rerender } = render(
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2026, 1, 1)}
+          startMonth={new Date(2026, 2, 1)}
+        />,
+      );
+
+      rerender(<Calendar mode="single" defaultMonth={new Date(2026, 1, 1)} />);
+
+      expect(screen.getByRole('grid', { name: 'March 2026' })).toBeInTheDocument();
+    });
   });
 });
 
