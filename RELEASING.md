@@ -158,6 +158,13 @@ Repository settings: secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `N
 Actions allowed to create pull requests. Chromatic runs only when the variable `CHROMATIC_APP_ID`
 is set.
 
+`.github/workflows/github-traffic.yaml` saves the repository's visits, clones, traffic sources,
+stars, forks and watchers, and the packages' npm downloads, to a Google Sheet every day. It needs
+three more secrets: `TRAFFIC_APP_PRIVATE_KEY` (a key of the organization's GitHub App
+`wideset-traffic`, **Administration: Read-only**, installed on this repository),
+`GOOGLE_SERVICE_ACCOUNT_KEY` (the JSON key of a Google service account with the Sheets API enabled)
+and `TRAFFIC_SHEET_ID` (a sheet shared with that account as Editor).
+
 Production on `wideset.co`:
 
 - The `production` environment sets `DOCS_URL=https://wideset.co` and
