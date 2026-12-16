@@ -740,9 +740,11 @@ describe('data-slot', () => {
           <DropdownMenu.Label>Label</DropdownMenu.Label>
           <DropdownMenu.Group>
             <DropdownMenu.Item>Item</DropdownMenu.Item>
-            <DropdownMenu.CheckboxItem checked>
-              Checkbox
-              <DropdownMenu.ItemIndicator>✓</DropdownMenu.ItemIndicator>
+            <DropdownMenu.CheckboxItem asChild checked>
+              <div>
+                Checkbox
+                <DropdownMenu.ItemIndicator>✓</DropdownMenu.ItemIndicator>
+              </div>
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Group>
           <DropdownMenu.Separator />
@@ -787,5 +789,52 @@ describe('data-slot', () => {
       'data-slot',
       'dropdown-menu-sub-content',
     );
+  });
+});
+
+describe('Checkbox rows', () => {
+  it.each([
+    { checked: false, state: 'unchecked', ariaChecked: 'false' },
+    { checked: true, state: 'checked', ariaChecked: 'true' },
+    { checked: 'indeterminate', state: 'indeterminate', ariaChecked: 'mixed' },
+  ] as const)(
+    'shows a styled checkbox for the $state state',
+    async ({ checked, state, ariaChecked }) => {
+      render(
+        <DropdownMenu defaultOpen>
+          <DropdownMenu.Content>
+            <DropdownMenu.CheckboxItem checked={checked}>
+              Show archived files
+            </DropdownMenu.CheckboxItem>
+          </DropdownMenu.Content>
+        </DropdownMenu>,
+      );
+
+      const item = await screen.findByRole('menuitemcheckbox', { name: 'Show archived files' });
+      expect(item).toHaveClass('cursor-pointer', 'min-h-ws-14', 'justify-start', 'select-none');
+      expect(item).not.toHaveClass(
+        'data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default',
+      );
+      expect(item).toHaveAttribute('aria-checked', ariaChecked);
+      expect(item.querySelector('[data-slot="checkbox"]')).toHaveAttribute('data-state', state);
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    },
+  );
+
+  it('leaves the indicator and styling to the caller with asChild', async () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem asChild checked>
+            <div className="custom-row">Show archived files</div>
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Show archived files' });
+    expect(item).toHaveClass('custom-row');
+    expect(item).not.toHaveClass('min-h-ws-14', 'select-none');
+    expect(item.querySelector('[data-slot="checkbox"]')).not.toBeInTheDocument();
   });
 });

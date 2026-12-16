@@ -14,7 +14,6 @@ import { DropdownMenu, ListItem, Shortcut, useModifier } from '@wideset/react';
 import { type KeyboardEvent, useRef } from 'react';
 
 import { type Customer, PEOPLE, type PersonId, type TagId, TAGS } from './data';
-import { MenuCheck } from './menu-check';
 import { MenuChoice } from './menu-choice';
 import { MenuSub } from './menu-sub';
 import { PersonAvatar } from './person-avatar';
@@ -188,15 +187,16 @@ export function CustomerMenu({
         </MenuSub>
         <MenuSub icon={RiPriceTag3Line} label="Add tag">
           {TAGS.map((tag) => (
-            <MenuCheck
+            <DropdownMenu.CheckboxItem
               key={tag.id}
               checked={customer.tags.includes(tag.id)}
               onCheckedChange={(on) => onTagChange(tag.id, on)}
+              onSelect={(event) => event.preventDefault()}
             >
               <ListItem.Content>
                 <ListItem.Label>{tag.label}</ListItem.Label>
               </ListItem.Content>
-            </MenuCheck>
+            </DropdownMenu.CheckboxItem>
           ))}
         </MenuSub>
         <DropdownMenu.Separator />

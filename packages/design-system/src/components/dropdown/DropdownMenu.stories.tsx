@@ -121,6 +121,7 @@ const meta = {
   tags: ['autodocs'],
   component: DropdownMenu,
   subcomponents: {
+    'DropdownMenu.CheckboxItem': DropdownMenu.CheckboxItem,
     'DropdownMenu.Content': DropdownMenu.Content,
     'DropdownMenu.Item': DropdownMenu.Item,
     'DropdownMenu.Label': DropdownMenu.Label,
