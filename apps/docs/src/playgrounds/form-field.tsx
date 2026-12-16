@@ -12,6 +12,20 @@ export default playground({
     { key: 'helper', label: 'Helper text', type: 'switch', default: true },
     { key: 'error', label: 'Error', type: 'switch', default: false, group: 'State' },
   ],
+  anatomy: () => (
+    <FormField className="w-[20rem] max-w-full">
+      <FormField.Label>
+        Billing email <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+      </FormField.Label>
+      <FormField.Tooltip aria-label="About billing email">
+        Use the address that should receive receipts.
+      </FormField.Tooltip>
+      <FormField.Aside>80 characters max</FormField.Aside>
+      <TextInput type="email" placeholder="name@company.com" maxLength={80} />
+      <FormField.Description>{HELPER}</FormField.Description>
+    </FormField>
+  ),
+  absent: { FormFieldError: 'Only when invalid' },
   render: (v, { props }) => (
     <FormField
       className={v.variant === 'horizontal' ? 'w-[26rem] max-w-full' : 'w-[20rem] max-w-full'}
