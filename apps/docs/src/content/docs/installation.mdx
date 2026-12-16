@@ -353,10 +353,22 @@ export default function Document() {
 
 ## Other frameworks
 
-React Router, Astro, Parcel and webpack resolve the package's `exports` like Vite, so the steps in
-[Install the package](#install-the-package) apply. A bundler that does not know `'use client'`
-(Vite, Rollup, webpack outside Next.js) may log "Module level directives cause errors when bundled
-… was ignored". It drops a directive only Server Components need, and the warning is harmless.
+React Router, Astro and webpack 5 resolve the package's `exports` like Vite, so the steps in
+[Install the package](#install-the-package) apply. Parcel 2 reads `exports` only when you turn it
+on; without it, `import '@wideset/react/styles'` fails with "Cannot load file './styles'". Add this
+to your `package.json`:
+
+```json
+{
+  "@parcel/resolver-default": {
+    "packageExports": true
+  }
+}
+```
+
+A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors
+when bundled … was ignored" once for every Wideset module it bundles. Rollup drops `'use client'`,
+a directive only Server Components need, so the warning is harmless.
 
 ## Existing global CSS
 
