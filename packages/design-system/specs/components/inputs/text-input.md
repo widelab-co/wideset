@@ -84,7 +84,7 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 - Disabled: not focusable, skipped by Tab. Keep it only when the user can tell why.
 - Danger: switch to it after the user leaves the field or submits, never while typing the first
-  characters. Put the reason in `FormField`'s `errorText`.
+  characters. Put the reason in `FormField.Error`.
 - `TextInput.ClearButton` shows only while the field holds a value; it hides when the field is
   empty, disabled or `readOnly`. After clearing, focus returns to the input.
 - To flag a rejected submit, `useShake` gives a `ref` for the field and a `shake()` to call.
@@ -97,7 +97,7 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 ## Accessibility
 
-- Every field needs a name: `FormField` with `htmlFor` matching the input `id`, or `aria-label`.
+- Every field needs a name: `FormField.Label` with `htmlFor` matching the input `id`, or `aria-label`.
 - `TextInput.IconButton` needs `aria-label` or `aria-labelledby`.
   `TextInput.ClearButton` defaults to "Clear"; translate it with `aria-label`.
 - `TextInput.Icon` is hidden from screen readers.
@@ -108,8 +108,10 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 ```tsx
 // Do: a labelled field with an error
-<FormField label="Email" htmlFor="email" errorText={error}>
+<FormField>
+  <FormField.Label htmlFor="email">Email</FormField.Label>
   <TextInput id="email" variant={error ? 'danger' : 'primary'} />
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 
 // Don't: danger without a reason, or a placeholder used as the label

@@ -84,9 +84,10 @@ export function Actions() {
   `TextInput.Input`). Props you put on the root other than `className`, `size`, `variant`,
   `preset` and `disabled` (`type`, `placeholder`, `aria-label`, `data-*`) are forwarded to the
   input either way.
-- **`FormField` connects one control.** It links its single child through `aria-describedby`. For
-  a group, use `WrapperComponent="fieldset"`. `errorText` replaces `helperText`, and you still set
-  `variant="danger"` on the control.
+- **`FormField` connects one control.** Wideset controls that support FormField receive
+  `aria-describedby` from the field. For a group, use `WrapperComponent="fieldset"`.
+  `FormField.Error` replaces `FormField.Description`. Set `variant="danger"` on the control
+  for error styling.
 - **`Sidebar.Section` needs mode wrappers.** See [app-shell](../patterns/app-shell.md).
 - **`Toast` is imperative in apps.** Call `showToast` from `useToast()` under one
   `ToastProvider`; render `Toast` directly only in documentation.

@@ -32,6 +32,6 @@ lives (a field in a form, or a calendar that stays on the page).
 - Display formats are separate from values: `dateFormat` (pickers) and `format` (TimePicker)
   change only what the user sees. Set `dateFormat` explicitly when `DatePicker` and
   `DateRangePicker` appear together; their defaults differ.
-- Name every picker (`id` + `FormField` `htmlFor`, or `aria-label`) and pair `variant="danger"`
-  with `FormField` `errorText`.
+- Name every picker (`id` + `FormField.Label htmlFor`, or `aria-label`) and pair `variant="danger"`
+  with `FormField.Error`.
 - A typed date the user already knows (birth date) is a `TextInput`, not a picker.

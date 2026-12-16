@@ -51,7 +51,8 @@ export function ResetForm({ email, onEmailChange, onSent }: ResetFormProps) {
           Enter the e-mail you use for Orbit and we’ll send you a reset link.
         </p>
       </div>
-      <FormField label="E-mail" htmlFor={`${id}-email`} errorText={error}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-email`}>E-mail</FormField.Label>
         <TextInput
           id={`${id}-email`}
           name="email"
@@ -70,6 +71,7 @@ export function ResetForm({ email, onEmailChange, onSent }: ResetFormProps) {
           // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
       <Button type="submit" size="lg" className="w-full">
         Send reset link

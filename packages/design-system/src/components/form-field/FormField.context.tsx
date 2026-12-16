@@ -3,6 +3,8 @@ import * as React from 'react';
 export type FormFieldControlContextValue = {
   helperTextId?: string;
   invalid: boolean;
+  controlId?: string;
+  registerControlId?: (id: string) => () => void;
 };
 
 type FormFieldControlAria = Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'>;
@@ -23,6 +25,19 @@ export const FormFieldControlReset = ({ children }: { children?: React.ReactNode
  */
 export function useFormFieldControl(own: FormFieldControlAria): FormFieldControlAria {
   return mergeFormFieldAria(own, React.useContext(FormFieldControlContext));
+}
+
+export function useFormFieldControlId(ownId?: string): string | undefined {
+  const generatedId = React.useId();
+  const field = React.useContext(FormFieldControlContext);
+  const register = field?.registerControlId;
+  const id = ownId ?? field?.controlId ?? (register ? generatedId : undefined);
+
+  React.useEffect(() => {
+    if (id) return register?.(id);
+  }, [id, register]);
+
+  return id;
 }
 
 export function mergeFormFieldAria(

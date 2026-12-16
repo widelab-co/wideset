@@ -732,9 +732,11 @@ describe('eval grader', () => {
       expect(checkCraft('<IconButton icon={RiAddLine} />')).toEqual([
         'IconButton without aria-label',
       ]);
-      expect(checkCraft('<FormField label="a" errorText={e}><TextInput /></FormField>')).toEqual([
-        'FormField errorText without variant on its control',
-      ]);
+      expect(
+        checkCraft(
+          '<FormField><FormField.Label>A</FormField.Label><TextInput /><FormField.Error>{e}</FormField.Error></FormField>',
+        ),
+      ).toEqual(['FormField.Error without variant on its control']);
     });
 
     it('flags placeholder content, filler and decoration, but not class names', () => {

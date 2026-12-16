@@ -30,7 +30,8 @@ A single component: a `Select` whose options are generated from `min`, `max` and
 `intervalInMinutes`.
 
 ```tsx
-<FormField label="Start time" htmlFor="start-time">
+<FormField>
+  <FormField.Label htmlFor="start-time">Start time</FormField.Label>
   <TimePicker id="start-time" placeholder="Start time" defaultValue="09:00" />
 </FormField>
 ```
@@ -63,10 +64,10 @@ A single component: a `Select` whose options are generated from `min`, `max` and
 
 ## Accessibility
 
-- Name it with `id` plus a label (`FormField` `htmlFor`) or `aria-label`; don't rely on the
+- Name it with `id` plus a label (`FormField.Label htmlFor`) or `aria-label`; don't rely on the
   placeholder.
 - The clear button is a separate control; `clearSelectionAriaLabel` sets its name.
-- For an invalid time, use `variant="danger"` with `FormField` `errorText`, which links the message.
+- For an invalid time, use `variant="danger"` with `FormField.Error`, which links the message.
 
 ## Do / Don't
 

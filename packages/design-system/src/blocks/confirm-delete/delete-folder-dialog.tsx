@@ -71,7 +71,8 @@ function DeleteFolderForm({
         </Modal.Description>
       </Modal.Header>
       <Modal.Body>
-        <FormField label={`Type “${folder.name}” to confirm`} htmlFor={fieldId}>
+        <FormField>
+          <FormField.Label htmlFor={fieldId}>{`Type “${folder.name}” to confirm`}</FormField.Label>
           <TextInput
             id={fieldId}
             autoComplete="off"

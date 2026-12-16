@@ -28,8 +28,10 @@ storybook: form-textarea--default
 ## Anatomy
 
 ```tsx
-<FormField label="Comment" htmlFor="comment" helperText="Up to 500 characters.">
+<FormField>
+  <FormField.Label htmlFor="comment">Comment</FormField.Label>
   <Textarea id="comment" rows={4} maxLength={500} />
+  <FormField.Description>Up to 500 characters.</FormField.Description>
 </FormField>
 ```
 
@@ -56,18 +58,18 @@ State: native, so both modes work: `value` + `onChange`, or `defaultValue`.
 
 - Disabled: not focusable, skipped by Tab. Keep it only when the user can tell why.
 - Danger: only from `variant="danger"`. An empty `required` field is not styled as an error on
-  its own; switch to danger after blur or submit and put the reason in `errorText`.
+  its own; switch to danger after blur or submit and put the reason in `FormField.Error`.
 - Text longer than `rows` scrolls inside the field.
 - To flag a rejected submit, `useShake` gives a `ref` for the textarea and a `shake()` to call.
 
 ## Content
 
-- Say the limit in `helperText` ("Up to 500 characters."); there is no built-in counter.
+- Say the limit in `FormField.Description` ("Up to 500 characters."); there is no built-in counter.
 - Placeholder is a hint, never the label.
 
 ## Accessibility
 
-- Name the field: `FormField` with `htmlFor` matching the textarea `id`, or `aria-label`.
+- Name the field: `FormField.Label` with `htmlFor` matching the textarea `id`, or `aria-label`.
 - `danger` sets `aria-invalid`; screen reader users still need the reason, which `FormField`
   links with `aria-describedby`.
 
@@ -75,8 +77,10 @@ State: native, so both modes work: `value` + `onChange`, or `defaultValue`.
 
 ```tsx
 // Do
-<FormField label="Reason" htmlFor="reason" errorText="Tell us why you are leaving.">
+<FormField>
+  <FormField.Label htmlFor="reason">Reason</FormField.Label>
   <Textarea id="reason" variant="danger" required />
+  <FormField.Error>Tell us why you are leaving.</FormField.Error>
 </FormField>
 
 // Don't: a one-line value in a textarea

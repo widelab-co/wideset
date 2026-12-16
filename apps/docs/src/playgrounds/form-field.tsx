@@ -16,29 +16,37 @@ export default playground({
     <FormField
       className={v.variant === 'horizontal' ? 'w-[26rem] max-w-full' : 'w-[20rem] max-w-full'}
       {...props()}
-      label="Billing email"
-      htmlFor="billing-email"
-      helperText={v.helper ? HELPER : undefined}
-      errorText={v.error ? ERROR : undefined}
     >
+      <FormField.Label>Billing email</FormField.Label>
       <TextInput
-        id="billing-email"
+        type="email"
         placeholder="name@company.com"
         variant={v.error ? 'danger' : undefined}
       />
+      {v.error ? (
+        <FormField.Error>{ERROR}</FormField.Error>
+      ) : (
+        v.helper && <FormField.Description>{HELPER}</FormField.Description>
+      )}
     </FormField>
   ),
   code: (v, { attrs }) => {
-    const props = [
-      ...attrs().split(' ').filter(Boolean),
-      'label="Billing email"',
-      'htmlFor="billing-email"',
-      v.helper && `helperText="${HELPER}"`,
-      v.error && `errorText="${ERROR}"`,
-    ].filter(Boolean);
-    const input = `<TextInput id="billing-email" placeholder="name@company.com"${
-      v.error ? ' variant="danger"' : ''
-    } />`;
-    return `<FormField\n${props.map((p) => `  ${p}`).join('\n')}\n>\n  ${input}\n</FormField>`;
+    const attributes = attrs();
+    const input =
+      '<TextInput type="email" placeholder="name@company.com"' +
+      (v.error ? ' variant="danger"' : '') +
+      ' />';
+    const message = v.error
+      ? '<FormField.Error>' + ERROR + '</FormField.Error>'
+      : v.helper && '<FormField.Description>' + HELPER + '</FormField.Description>';
+    return [
+      '<FormField' + (attributes ? ' ' + attributes : '') + '>',
+      '  <FormField.Label>Billing email</FormField.Label>',
+      '  ' + input,
+      message && '  ' + message,
+      '</FormField>',
+    ]
+      .filter(Boolean)
+      .join('\n');
   },
 });

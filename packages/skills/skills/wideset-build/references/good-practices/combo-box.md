@@ -18,12 +18,15 @@
 
 ```tsx
 // Do: inside FormField, labelled by the label's id
-<FormField id="city-label" label="City" errorText={error}>
+<FormField>
+  <FormField.Label id="city-label">City</FormField.Label>
   <ComboBox aria-labelledby="city-label" options={cities} variant={error ? 'danger' : 'primary'} />
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 
 // Don't: rely on htmlFor, the combobox stays unnamed
-<FormField label="City" htmlFor="city">
+<FormField>
+  <FormField.Label htmlFor="city">City</FormField.Label>
   <ComboBox id="city" options={cities} />
 </FormField>
 ```

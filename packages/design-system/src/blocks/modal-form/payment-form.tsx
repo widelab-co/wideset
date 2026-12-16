@@ -80,7 +80,8 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField label="Card number" htmlFor={`${id}-number`} errorText={errors.number}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-number`}>Card number</FormField.Label>
         <TextInput
           {...text('number')}
           inputMode="numeric"
@@ -92,27 +93,31 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
             <CardBrand />
           </TextInput.Suffix>
         </TextInput>
+        <FormField.Error>{errors.number}</FormField.Error>
       </FormField>
       <div className="gap-ws-9 grid grid-cols-2">
-        <FormField label="Expiration date" htmlFor={`${id}-expiry`} errorText={errors.expiry}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-expiry`}>Expiration date</FormField.Label>
           <TextInput
             {...text('expiry')}
             inputMode="numeric"
             autoComplete="cc-exp"
             placeholder="MM / YY"
           />
+          <FormField.Error>{errors.expiry}</FormField.Error>
         </FormField>
-        <FormField label="Security code" htmlFor={`${id}-cvc`} errorText={errors.cvc}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-cvc`}>Security code</FormField.Label>
           <TextInput {...text('cvc')} inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" />
+          <FormField.Error>{errors.cvc}</FormField.Error>
         </FormField>
       </div>
       <div className="gap-ws-9 grid grid-cols-2">
-        <FormField
-          label="Country"
-          htmlFor={`${id}-country`}
-          tooltip="Where the card is billed. It sets the tax on your invoices."
-          errorText={errors.country}
-        >
+        <FormField>
+          <FormField.Label htmlFor={`${id}-country`}>Country</FormField.Label>
+          <FormField.Tooltip>
+            Where the card is billed. It sets the tax on your invoices.
+          </FormField.Tooltip>
           <Select
             id={`${id}-country`}
             name="country"
@@ -125,20 +130,25 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
             onValueChange={(value) => set('country', value)}
             variant={errors.country ? 'danger' : 'primary'}
           />
+          <FormField.Error>{errors.country}</FormField.Error>
         </FormField>
-        <FormField label="ZIP code" htmlFor={`${id}-zip`} errorText={errors.zip}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-zip`}>ZIP code</FormField.Label>
           <TextInput {...text('zip')} autoComplete="postal-code" placeholder="12345" />
+          <FormField.Error>{errors.zip}</FormField.Error>
         </FormField>
       </div>
-      <FormField label="Billing email" htmlFor={`${id}-email`} errorText={errors.email}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-email`}>Billing email</FormField.Label>
         <TextInput
           {...text('email')}
           type="email"
           autoComplete="email"
           placeholder="e.g. finance@lumenstudio.co"
         />
+        <FormField.Error>{errors.email}</FormField.Error>
       </FormField>
-      <FormField label={null} errorText={errors.terms}>
+      <FormField>
         <Checkbox
           id={`${id}-terms`}
           name="terms"
@@ -154,6 +164,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
             </TextLink>
           </Checkbox.Label>
         </Checkbox>
+        <FormField.Error>{errors.terms}</FormField.Error>
       </FormField>
     </form>
   );

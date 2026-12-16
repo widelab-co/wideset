@@ -211,8 +211,24 @@ export { FileUploadDropzone } from './components/file-upload/FileUploadDropzone'
 export { FileUploadTrigger } from './components/file-upload/FileUploadTrigger';
 export { FilterButton } from './components/filter-button/FilterButton';
 export type { FilterButtonProps } from './components/filter-button/FilterButton.types';
-export { FormField } from './components/form-field/FormField';
-export type { FormFieldProps } from './components/form-field/FormField.types';
+export {
+  FormField,
+  FormFieldAside,
+  FormFieldDescription,
+  FormFieldError,
+  FormFieldLabel,
+  FormFieldLabelSuffix,
+  FormFieldTooltip,
+} from './components/form-field/FormField';
+export type {
+  FormFieldAsideProps,
+  FormFieldDescriptionProps,
+  FormFieldErrorProps,
+  FormFieldLabelProps,
+  FormFieldLabelSuffixProps,
+  FormFieldProps,
+  FormFieldTooltipProps,
+} from './components/form-field/FormField.types';
 export { Illustration } from './components/illustration/Illustration';
 export type {
   IllustrationName,

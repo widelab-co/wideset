@@ -73,12 +73,10 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
         </p>
       </div>
       {app ? (
-        <FormField
-          id={`${id}-app-label`}
-          label="Authentication code"
-          htmlFor={`${id}-app`}
-          errorText={error}
-        >
+        <FormField>
+          <FormField.Label id={`${id}-app-label`} htmlFor={`${id}-app`}>
+            Authentication code
+          </FormField.Label>
           <CodeInput
             id={`${id}-app`}
             labelId={`${id}-app-label`}
@@ -89,9 +87,11 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
             // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
             autoFocus
           />
+          <FormField.Error>{error}</FormField.Error>
         </FormField>
       ) : (
-        <FormField label="Backup code" htmlFor={`${id}-backup`} errorText={error}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-backup`}>Backup code</FormField.Label>
           <TextInput
             id={`${id}-backup`}
             name="backup"
@@ -105,6 +105,7 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
             // eslint-disable-next-line jsx-a11y/no-autofocus -- the person asked for this field
             autoFocus
           />
+          <FormField.Error>{error}</FormField.Error>
         </FormField>
       )}
       <Checkbox name="trust" label={`Trust this device for ${TRUST_DAYS} days`} />

@@ -48,7 +48,8 @@ export function ApprovePopup({
           <Popup.Title>{title}</Popup.Title>
         </Popup.Header>
         <Popup.Content contentClassName="gap-ws-9 flex flex-col">
-          <FormField label="Role" htmlFor={roleId} helperText={hint}>
+          <FormField>
+            <FormField.Label htmlFor={roleId}>Role</FormField.Label>
             <Select
               id={roleId}
               size="sm"
@@ -57,6 +58,7 @@ export function ApprovePopup({
               value={role}
               onValueChange={(value) => setRole(value as Role)}
             />
+            <FormField.Description>{hint}</FormField.Description>
           </FormField>
           <Popup.Description className="tabular-nums">
             {count === 1 ? 'Takes a seat' : `Takes ${count} seats`}: {after} of {workspace.seats} in

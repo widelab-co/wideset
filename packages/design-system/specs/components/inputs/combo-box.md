@@ -83,7 +83,7 @@ only). `onChange` gets the next string in both modes.
 - No match: the list closes; there is no "no results" row.
 - Disabled: cannot be opened, typed into or cleared; skipped by Tab.
 - Danger: set it after blur or submit (for example free text that matches no city when one is
-  required); the reason goes in `FormField`'s `errorText`.
+  required); the reason goes in `FormField.Error`.
 
 ## Content
 
@@ -93,7 +93,7 @@ only). `onChange` gets the next string in both modes.
 ## Accessibility
 
 - A `<label htmlFor>` does not reach the combobox. Name it with `aria-label`, or give
-  `FormField` an `id` (it lands on the label) and pass that id as `aria-labelledby`.
+  `FormField.Label` an `id` and pass that id as `aria-labelledby`.
 - Arrow keys move the highlight, Enter picks, Escape closes and drops the typed filter.
 - The clear button is labelled "Clear selection"; translate with `clearSelectionAriaLabel`.
 
@@ -101,12 +101,15 @@ only). `onChange` gets the next string in both modes.
 
 ```tsx
 // Do: inside FormField, labelled by the label's id
-<FormField id="city-label" label="City" errorText={error}>
+<FormField>
+  <FormField.Label id="city-label">City</FormField.Label>
   <ComboBox aria-labelledby="city-label" options={cities} variant={error ? 'danger' : 'primary'} />
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 
 // Don't: rely on htmlFor, the combobox stays unnamed
-<FormField label="City" htmlFor="city">
+<FormField>
+  <FormField.Label htmlFor="city">City</FormField.Label>
   <ComboBox id="city" options={cities} />
 </FormField>
 ```

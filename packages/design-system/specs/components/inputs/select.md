@@ -104,7 +104,7 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 - With `clearable`, a clear button appears once a value is set; it empties the value (to `''`)
   without opening the list and calls `onClear`.
 - Disabled: skipped by Tab, no clear button.
-- Danger: set it after submit or blur; the reason goes in `FormField`'s `errorText`.
+- Danger: set it after submit or blur; the reason goes in `FormField.Error`.
 
 ## Content
 
@@ -115,7 +115,7 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 
 ## Accessibility
 
-- Name it: `FormField` `htmlFor` + `id` on Select (it lands on the trigger), or `aria-label`.
+- Name it: `FormField.Label htmlFor` + `id` on Select (it lands on the trigger), or `aria-label`.
 - Radix gives the listbox roles, typeahead and arrow keys.
 - The clear button is labelled "Clear selection"; translate with `clearSelectionAriaLabel`.
 
@@ -123,8 +123,10 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 
 ```tsx
 // Do: a labelled select in a form, filling its column
-<FormField label="Country" htmlFor="country" errorText={error}>
+<FormField>
+  <FormField.Label htmlFor="country">Country</FormField.Label>
   <Select id="country" className="w-full" options={countries} variant={error ? 'danger' : 'primary'} />
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 
 // Don't: an option with an empty value
@@ -140,15 +142,14 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
   tooltip trigger) can register and focus it. In composed mode, put the `ref` on `Select.Trigger`.
 - In composed mode, the root only holds state (`value`, `defaultValue`, `onValueChange`, `open`,
   `disabled`, `required`, `name`). `id`, `size`, `preset`, `variant`, `className` and `aria-*` go on
-  `Select.Trigger`; `options`, `clearable` and `hasSearch` do nothing. `FormField`'s
-  `aria-describedby` does not reach the trigger either: pass `helperTextId` to FormField and set
-  `aria-describedby` on `Select.Trigger` yourself.
+  `Select.Trigger`; `options`, `clearable` and `hasSearch` do nothing. Inside a `FormField`,
+  the trigger links to its description or error automatically.
 - An option `value` cannot be `''`: the empty string is how Select means "no value".
 - The trigger has a fixed default width; `className="w-full"` fills a form column.
 - `preset="ghost"` shows its arrow only while the field is hovered, keyboard-focused or open
   (always on touch screens), and a prefix sits beside the value with no divider. Don't add your
   own arrow or `hideArrow` to get a quiet field; the ghost preset already is one.
-- `danger` does not set `aria-invalid` by itself; `FormField` sets it while `errorText` shows.
+- `danger` does not set `aria-invalid` by itself; `FormField` sets it while `FormField.Error` shows.
 - The list portals to `document.body` and clears modals and side panels. Don't point
   `portalContainer` at a modal: the list gets clipped.
 - `shouldUsePrimitive` on Trigger, Content and Option is internal (used by `DropdownMenu`); leave

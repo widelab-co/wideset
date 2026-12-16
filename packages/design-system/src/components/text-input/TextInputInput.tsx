@@ -2,7 +2,7 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import React from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlId } from '../form-field/FormField.context';
 import { useTextInputContext } from './TextInput.context';
 import type { TextInputInputProps } from './TextInput.types';
 import { textInputInputVariants } from './TextInput.variants';
@@ -20,6 +20,7 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
       handleChange,
     } = useTextInputContext();
     const composedRef = useComposedRefs(inputRef, forwardedInputRef, ref);
+    const id = useFormFieldControlId('id' in ownProps ? ownProps.id : inputProps?.id);
     const fieldAria = useFormFieldControl({
       'aria-describedby': ownProps['aria-describedby'] ?? inputProps?.['aria-describedby'],
       'aria-invalid':
@@ -41,6 +42,7 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
         {...inputProps}
         {...ownProps}
         {...fieldAria}
+        id={id}
         className={cn(textInputInputVariants({ size }), className)}
       />
     );

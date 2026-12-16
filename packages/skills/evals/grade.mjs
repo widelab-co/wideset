@@ -113,6 +113,7 @@ function elementOf(node) {
 const isElement = (node) => ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node);
 const childElements = (node) =>
   ts.isJsxElement(node) ? node.children.filter(isElement).map((child) => elementOf(child)) : [];
+const formFieldPart = /^FormField\.?(Label|LabelSuffix|Tooltip|Aside|Description|Error)$/;
 
 /** A filled primary Button: no preset or `filled`, and no variant or `primary`. */
 const isFilledPrimary = ({ tag, attributes }) => {
@@ -251,10 +252,10 @@ export function checkCraft(source) {
       }
       if (tag === 'IconButton' && !spreads && !attributes.has('aria-label'))
         problems.push('IconButton without aria-label');
-      if (tag === 'FormField' && attributes.has('errorText') && !spreads) {
-        const invalid = children.some((child) => child.attributes.has('variant'));
-        if (children.length === 1 && !invalid)
-          problems.push('FormField errorText without variant on its control');
+      if (tag === 'FormField' && children.some((child) => /^FormField\.?Error$/.test(child.tag))) {
+        const controls = children.filter((child) => !formFieldPart.test(child.tag));
+        if (controls.length === 1 && !controls[0].attributes.has('variant'))
+          problems.push('FormField.Error without variant on its control');
       }
     }
     if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) {
@@ -435,9 +436,9 @@ export const TRAPS = {
     check: ({ els }) => {
       const problems = [];
       for (const field of has(els, /^FormField$/)) {
-        if (field.kids.length >= 2)
-          problems.push('FormField around several controls: only a single child is wired');
-        for (const kid of field.kids.map(tagOf))
+        const controls = field.kids.map(tagOf).filter((tag) => !formFieldPart.test(tag));
+        if (controls.length >= 2) problems.push('FormField around several controls');
+        for (const kid of controls)
           if (/^(Checkbox|Switch|RadioButton)$/.test(kid))
             problems.push(`FormField around a single <${kid}>, which has its own label`);
       }
@@ -477,18 +478,21 @@ export const TRAPS = {
           if (select.attributes.has(name))
             problems.push(`${name} on a composed Select root is dropped; put it on Select.Trigger`);
       for (const field of has(els, /^FormField$/)) {
+        const label = field.kids
+          .map(elementOf)
+          .find((child) => /^FormField\.?Label$/.test(child.tag));
         for (const select of composed.filter((s) => within(s, field))) {
           const trigger = els.find((e) => e.norm === 'SelectTrigger' && within(e, select));
-          if (!trigger || trigger.spreads || field.spreads) continue;
-          const hasText = field.attributes.has('helperText') || field.attributes.has('errorText');
-          if (hasText && !trigger.attributes.has('aria-describedby'))
-            problems.push('FormField text not linked: aria-describedby missing on Select.Trigger');
-          if (trigger.attributes.has('aria-describedby') && !field.attributes.has('helperTextId'))
-            problems.push('Select.Trigger aria-describedby without helperTextId on FormField');
-          if (field.attributes.has('htmlFor') && !trigger.attributes.has('id'))
-            problems.push('FormField htmlFor without a matching id on Select.Trigger');
+          if (!trigger || trigger.spreads || label?.spreads) continue;
+          const htmlFor = label?.attributes.get('htmlFor');
+          const id = trigger.attributes.get('id');
           if (
-            !field.attributes.has('htmlFor') &&
+            htmlFor &&
+            (!id || (typeof htmlFor === 'string' && typeof id === 'string' && htmlFor !== id))
+          )
+            problems.push('FormField.Label htmlFor without a matching id on Select.Trigger');
+          if (
+            !htmlFor &&
             !trigger.attributes.has('aria-label') &&
             !trigger.attributes.has('aria-labelledby')
           )

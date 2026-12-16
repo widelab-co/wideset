@@ -2,171 +2,111 @@
 
 exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
 <div
-  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
+  class="grid items-start [&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1 [&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1 has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3 [&>[data-form-field-part=aside]]:col-start-3 [&>[data-form-field-part=aside]]:row-start-1 [&>[data-form-field-part=aside]]:justify-self-end rtl:[&>[data-form-field-part=aside]]:ml-[0] has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-ws-3 has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] grid-cols-[auto_auto_minmax(0,1fr)] gap-(--form-field-gap) gap-x-[0] [--form-field-gap:var(--spacing-ws-4)] [&>:not([data-form-field-part])]:col-span-full [&>[data-form-field-part=message]]:col-span-full"
   data-slot="form-field"
 >
-  <div
-    class=""
-    data-slot="form-field-label-content"
+  <label
+    class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
+    data-form-field-part="label"
+    data-slot="form-field-label"
   >
-    <div
-      class="gap-ws-3 flex items-start"
-      data-slot="form-field-label-row"
-    >
-      <label
-        class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
-        data-slot="field-label"
-      >
-        Label
-      </label>
-    </div>
+    Label
+  </label>
+  <div>
+    Child
   </div>
-  <div
-    class="flex flex-col gap-(--form-field-gap)"
-    data-slot="form-field-content"
+  <span
+    class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
+    data-form-field-part="message"
+    data-slot="form-field-description"
+    id=":id-1:"
   >
-    <div
-      aria-describedby=":id-1:"
-    >
-      Child
-    </div>
-    <span
-      class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
-      data-slot="helper-text"
-      id=":id-1:"
-    >
-      Help
-    </span>
-  </div>
+    Help
+  </span>
 </div>
 `;
 
 exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
 <div
-  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-row items-start [--form-field-gap:var(--spacing-ws-5)]"
+  class="grid items-start [&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1 [&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1 has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3 [&>[data-form-field-part=aside]]:col-start-3 [&>[data-form-field-part=aside]]:row-start-1 [&>[data-form-field-part=aside]]:justify-self-end rtl:[&>[data-form-field-part=aside]]:ml-[0] has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-ws-3 has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] [--form-field-gap:var(--spacing-ws-5)] grid-cols-[auto_auto_minmax(0,1fr)_var(--form-field-gap)_minmax(0,calc(100%_-_min(100%,10rem)_-_var(--form-field-gap)))] grid-rows-[auto_minmax(0,1fr)] [&>:not([data-form-field-part])]:col-start-5 [&>:not([data-form-field-part])]:row-span-2 [&>:not([data-form-field-part])]:row-start-1 [&>[data-form-field-part=message]]:col-span-3 [&>[data-form-field-part=message]]:col-start-1 [&>[data-form-field-part=message]]:row-start-2 has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip],[data-form-field-part=aside])]:[&>[data-form-field-part=message]]:mt-ws-3"
   data-slot="form-field"
 >
-  <div
-    class="gap-ws-3 flex w-full max-w-[10rem] shrink-0 flex-col"
-    data-slot="form-field-label-content"
+  <label
+    class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
+    data-form-field-part="label"
+    data-slot="form-field-label"
   >
-    <div
-      class="gap-ws-3 flex items-start"
-      data-slot="form-field-label-row"
-    >
-      <label
-        class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
-        data-slot="field-label"
-      >
-        Label
-      </label>
-    </div>
-    <span
-      class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
-      data-slot="helper-text"
-      id=":id-1:"
-    >
-      Description
-    </span>
+    Label
+  </label>
+  <div>
+    Child
   </div>
-  <div
-    class="flex flex-col gap-ws-4 min-w-0 flex-1"
-    data-slot="form-field-content"
+  <span
+    class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
+    data-form-field-part="message"
+    data-slot="form-field-description"
+    id=":id-1:"
   >
-    <div
-      aria-describedby=":id-1:"
-    >
-      Child
-    </div>
-  </div>
+    Description
+  </span>
 </div>
 `;
 
 exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
 <div
-  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
+  class="grid items-start [&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1 [&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1 has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3 [&>[data-form-field-part=aside]]:col-start-3 [&>[data-form-field-part=aside]]:row-start-1 [&>[data-form-field-part=aside]]:justify-self-end rtl:[&>[data-form-field-part=aside]]:ml-[0] has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-ws-3 has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] grid-cols-[auto_auto_minmax(0,1fr)] gap-(--form-field-gap) gap-x-[0] [--form-field-gap:var(--spacing-ws-4)] [&>:not([data-form-field-part])]:col-span-full [&>[data-form-field-part=message]]:col-span-full"
   data-slot="form-field"
 >
-  <div
-    class=""
-    data-slot="form-field-label-content"
+  <label
+    class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
+    data-form-field-part="label"
+    data-slot="form-field-label"
   >
-    <div
-      class="gap-ws-3 flex items-start"
-      data-slot="form-field-label-row"
-    >
-      <label
-        class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
-        data-slot="field-label"
-      >
-        Email
-      </label>
-    </div>
+    Email
+  </label>
+  <div>
+    Child
   </div>
-  <div
-    class="flex flex-col gap-(--form-field-gap)"
-    data-slot="form-field-content"
+  <span
+    class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-semantic-negative"
+    data-form-field-part="message"
+    data-slot="form-field-error"
+    id=":id-1:"
+    role="alert"
   >
-    <div
-      aria-describedby=":id-1:"
-      aria-invalid="true"
+    <svg
+      aria-hidden="true"
+      class="remixicon h-ws-control-sm w-ws-control-sm text-ws-semantic-negative"
+      fill="currentColor"
+      focusable="false"
+      height="24"
+      viewBox="0 0 24 24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      Child
-    </div>
-    <span
-      class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-semantic-negative"
-      data-slot="helper-text"
-      id=":id-1:"
-      role="alert"
-    >
-      <svg
-        aria-hidden="true"
-        class="remixicon h-ws-control-sm w-ws-control-sm text-ws-semantic-negative"
-        fill="currentColor"
-        focusable="false"
-        height="24"
-        viewBox="0 0 24 24"
-        width="24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
-        />
-      </svg>
-      Invalid email
-    </span>
-  </div>
+      <path
+        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11 15V17H13V15H11ZM11 7V13H13V7H11Z"
+      />
+    </svg>
+    Invalid email
+  </span>
 </div>
 `;
 
 exports[`FormField Snapshots > matches snapshot with fieldset 1`] = `
 <fieldset
-  class="flex gap-(--form-field-gap) has-[>[data-slot=form-field-content]>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] flex-col [--form-field-gap:var(--spacing-ws-4)]"
+  class="grid items-start [&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1 [&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1 has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3 [&>[data-form-field-part=aside]]:col-start-3 [&>[data-form-field-part=aside]]:row-start-1 [&>[data-form-field-part=aside]]:justify-self-end rtl:[&>[data-form-field-part=aside]]:ml-[0] has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-ws-3 has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)] grid-cols-[auto_auto_minmax(0,1fr)] gap-(--form-field-gap) gap-x-[0] [--form-field-gap:var(--spacing-ws-4)] [&>:not([data-form-field-part])]:col-span-full [&>[data-form-field-part=message]]:col-span-full"
   data-slot="form-field"
 >
-  <div
-    class=""
-    data-slot="form-field-label-content"
+  <label
+    class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
+    data-form-field-part="label"
+    data-slot="form-field-label"
   >
-    <div
-      class="gap-ws-3 flex items-start"
-      data-slot="form-field-label-row"
-    >
-      <label
-        class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
-        data-slot="field-label"
-      >
-        Label
-      </label>
-    </div>
-  </div>
-  <div
-    class="flex flex-col gap-(--form-field-gap)"
-    data-slot="form-field-content"
-  >
-    <div>
-      Child
-    </div>
+    Label
+  </label>
+  <div>
+    Child
   </div>
 </fieldset>
 `;

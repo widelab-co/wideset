@@ -40,12 +40,8 @@ export function InviteByEmail({ taken, onInvite, className }: InviteByEmailProps
 
   return (
     <form noValidate onSubmit={send} className={className}>
-      <FormField
-        label="Invite by e-mail"
-        htmlFor={id}
-        helperText="We send your link with a short note in your name."
-        errorText={error}
-      >
+      <FormField>
+        <FormField.Label htmlFor={id}>Invite by e-mail</FormField.Label>
         <FieldWithAction
           id={id}
           name="email"
@@ -70,6 +66,10 @@ export function InviteByEmail({ taken, onInvite, className }: InviteByEmailProps
             </Button>
           }
         />
+        <FormField.Description>
+          We send your link with a short note in your name.
+        </FormField.Description>
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
     </form>
   );

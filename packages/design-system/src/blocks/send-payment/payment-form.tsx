@@ -50,11 +50,8 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
         {/* Card.Content keeps 10px free on its right for a scrollbar: the padding gives it back. */}
         <Card.Content contentClassName="pr-ws-6">
           <div className="gap-ws-11 flex flex-col">
-            <FormField
-              label="Recipient"
-              htmlFor={`${id}-recipientId`}
-              errorText={errors.recipientId}
-            >
+            <FormField>
+              <FormField.Label htmlFor={`${id}-recipientId`}>Recipient</FormField.Label>
               <Select
                 id={`${id}-recipientId`}
                 name="recipient"
@@ -68,14 +65,11 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                 onValueChange={(recipientId) => onChange({ recipientId })}
                 variant={errors.recipientId ? 'danger' : 'primary'}
               />
+              <FormField.Error>{errors.recipientId}</FormField.Error>
             </FormField>
 
-            <FormField
-              label="Amount"
-              htmlFor={`${id}-amount`}
-              helperText={`${formatUsd(samplePayment.balance)} example balance. ${formatUsd(samplePayment.fee)} sample fee.`}
-              errorText={errors.amount}
-            >
+            <FormField>
+              <FormField.Label htmlFor={`${id}-amount`}>Amount</FormField.Label>
               <TextInput
                 id={`${id}-amount`}
                 name="amount"
@@ -95,10 +89,13 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                 <TextInput.Prefix>$</TextInput.Prefix>
                 <TextInput.Input className="tabular-nums" />
               </TextInput>
+              <FormField.Description>{`${formatUsd(samplePayment.balance)} example balance. ${formatUsd(samplePayment.fee)} sample fee.`}</FormField.Description>
+              <FormField.Error>{errors.amount}</FormField.Error>
             </FormField>
 
             <div className="gap-ws-9 grid grid-cols-2 items-start">
-              <FormField label="Send" id={`${id}-when`} WrapperComponent="fieldset">
+              <FormField WrapperComponent="fieldset">
+                <FormField.Label id={`${id}-when`}>Send</FormField.Label>
                 {/* As tall as the date field beside it, so the two rows share a centre line. */}
                 <RadioButtonGroup
                   orientation="horizontal"
@@ -112,7 +109,8 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                 </RadioButtonGroup>
               </FormField>
               {values.when === 'date' && (
-                <FormField label="Date" htmlFor={`${id}-date`} errorText={errors.date}>
+                <FormField>
+                  <FormField.Label htmlFor={`${id}-date`}>Date</FormField.Label>
                   <DatePicker
                     id={`${id}-date`}
                     size="sm"
@@ -127,16 +125,15 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                     onSelect={(date) => onChange({ date })}
                     variant={errors.date ? 'danger' : 'primary'}
                   />
+                  <FormField.Error>{errors.date}</FormField.Error>
                 </FormField>
               )}
             </div>
 
-            <FormField
-              label="Reference"
-              suffix="(optional)"
-              htmlFor={`${id}-reference`}
-              helperText="The recipient sees it on their statement."
-            >
+            <FormField>
+              <FormField.Label htmlFor={`${id}-reference`}>
+                Reference <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+              </FormField.Label>
               <TextInput
                 id={`${id}-reference`}
                 name="reference"
@@ -146,6 +143,9 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                 value={values.reference}
                 onChange={(event) => onChange({ reference: event.target.value })}
               />
+              <FormField.Description>
+                The recipient sees it on their statement.
+              </FormField.Description>
             </FormField>
           </div>
         </Card.Content>

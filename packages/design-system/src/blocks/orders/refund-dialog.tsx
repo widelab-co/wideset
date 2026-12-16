@@ -70,12 +70,8 @@ function RefundForm({ id, order, pending, onRefund }: RefundFormProps) {
       </Modal.Header>
       <Modal.Body className="gap-ws-11 flex flex-col">
         <div className="gap-ws-9 grid grid-cols-2 items-start">
-          <FormField
-            label="Amount"
-            htmlFor={`${id}-amount`}
-            helperText={`Up to ${max}.`}
-            errorText={tried ? amountError : undefined}
-          >
+          <FormField>
+            <FormField.Label htmlFor={`${id}-amount`}>Amount</FormField.Label>
             <TextInput
               id={`${id}-amount`}
               name="amount"
@@ -92,12 +88,11 @@ function RefundForm({ id, order, pending, onRefund }: RefundFormProps) {
               <TextInput.Prefix>$</TextInput.Prefix>
               <TextInput.Input className="tabular-nums" />
             </TextInput>
+            <FormField.Description>{`Up to ${max}.`}</FormField.Description>
+            <FormField.Error>{tried ? amountError : undefined}</FormField.Error>
           </FormField>
-          <FormField
-            label="Reason"
-            htmlFor={`${id}-reason`}
-            errorText={tried ? reasonError : undefined}
-          >
+          <FormField>
+            <FormField.Label htmlFor={`${id}-reason`}>Reason</FormField.Label>
             <Select
               id={`${id}-reason`}
               name="reason"
@@ -109,6 +104,7 @@ function RefundForm({ id, order, pending, onRefund }: RefundFormProps) {
               value={reason}
               onValueChange={setReason}
             />
+            <FormField.Error>{tried ? reasonError : undefined}</FormField.Error>
           </FormField>
         </div>
         {/* What confirming does, in words, following the amount as it is typed. */}
