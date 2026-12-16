@@ -89,7 +89,6 @@ async function withoutBrowserGlobals<T>(run: () => Promise<T>) {
   const saved = BROWSER_GLOBALS.map(
     (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
   );
-  // Keep: jsdom defines browser globals, so the server render would take browser branches.
   for (const name of BROWSER_GLOBALS)
     Object.defineProperty(globalThis, name, { value: undefined, configurable: true });
   try {
@@ -109,17 +108,12 @@ function captureConsole() {
   const spies = (['error', 'warn'] as const).map((level) =>
     vi.spyOn(console, level).mockImplementation((...args: unknown[]) => {
       const message = format(...args);
-      // Keep: React prints it on every hydration here, as the server rendered in the same process.
       if (!SAME_PROCESS_WARNING.test(message)) logged.push(`${level}: ${message}`);
     }),
   );
   return { logged, restore: () => spies.forEach((spy) => spy.mockRestore()) };
 }
 
-/**
- * Renders an example to HTML with no browser globals, as a server would, hydrates that HTML in
- * jsdom and returns both markups with every recoverable error, console error and warning on the way.
- */
 export async function serverAndHydrated(Example: ComponentType) {
   const app = (
     <Suspense fallback={null}>
@@ -140,7 +134,6 @@ async function renderThenHydrate(app: React.ReactElement) {
       const { prelude } = await prerender(app);
       return await new Response(prelude).text();
     } finally {
-      // Keep: React DOM server leaves the last provider's value set, and hydration would read it.
       await resetServerContexts();
     }
   });
