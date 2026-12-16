@@ -10,6 +10,7 @@ import {
   isAfter,
   isBefore,
   isSameMonth,
+  min,
   startOfMonth,
   subMonths,
 } from 'date-fns';
@@ -55,11 +56,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
-  const earliestShownMonth = months.reduce(
-    (earliest, month) => (isBefore(month.date, earliest) ? month.date : earliest),
-    date,
-  );
-  const offset = differenceInCalendarMonths(date, earliestShownMonth);
+  const offset = differenceInCalendarMonths(date, min(months.map((month) => month.date)));
   const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
   const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
 
