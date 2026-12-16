@@ -1,14 +1,16 @@
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import type { SpreadsheetColumnHeaderIconProps } from './Spreadsheet.types';
 
 /** Figma: 14px (Size/8) in Static/Text/Subtle. */
 export const SpreadsheetColumnHeaderIcon = React.forwardRef<
   SVGSVGElement,
   SpreadsheetColumnHeaderIconProps
->(({ icon: Icon, className, ...props }, ref) => (
+>(({ icon, className, ...props }, ref) => (
   <Icon
+    icon={icon}
     ref={ref}
     aria-hidden="true"
     focusable="false"

@@ -1,10 +1,5 @@
 import * as React from 'react';
 
-export const generateId = () =>
-  `inline-alert-${
-    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
-  }`;
-
 export const isBrowser = () => typeof window !== 'undefined';
 
 /** A number that is not `NaN`, `Infinity` or `-Infinity`. */

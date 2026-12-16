@@ -80,8 +80,10 @@
 
 ## Gotchas
 
-- A `Sidebar.Section` whose only children are `Sidebar.Expanded` / `Sidebar.Collapsed` renders
-  nothing in a mode it has no content for; any other section stays in both modes.
+- A `Sidebar.Section` renders in both modes. To show a section in one mode only, wrap the whole
+  section: `<Sidebar.Expanded><Sidebar.Section>…</Sidebar.Section></Sidebar.Expanded>`. A
+  `Sidebar.Expanded` inside the section hides only its content: the empty section stays and
+  still takes a gap, and a `scrollable` one the free height.
 - A `Sidebar.Trigger` inside `Sidebar.Expanded` or `Sidebar.Collapsed` unmounts on toggle and
   loses focus; keep one trigger outside them.
 - A row action (a "…" menu) is a button and cannot sit in `suffix`: the row is a link. Lay it
@@ -90,7 +92,6 @@
   the head item and its trigger are direct siblings of the content. A custom component can return
   the trigger directly, and a React fragment can hold the head item and trigger.
 - `Sidebar.GroupTrigger` and a `collapsible` header throw outside a `Sidebar.Group`.
-- The item's `icon` takes a component (`icon={RiFolder3Line}`), not an element.
 - `onCollapsedChange` fires in both modes; with `collapsed` set, nothing changes until you update it.
 - `Sidebar.Trigger` with `asChild` merges the toggle onto your own button.
 - Every part except `Sidebar.Header` throws outside `<Sidebar>`.

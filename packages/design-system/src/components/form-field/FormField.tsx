@@ -3,6 +3,11 @@ import { cn } from 'src/lib/utils';
 
 import { FieldLabel } from '../field-label/FieldLabel';
 import { HelperText } from '../helper-text/HelperText';
+import {
+  FormFieldControlProvider,
+  FormFieldControlReset,
+  mergeFormFieldAria,
+} from './FormField.context';
 import { hasContent } from './FormField.logic';
 import type { FormFieldProps } from './FormField.types';
 import {
@@ -31,6 +36,10 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
     },
     ref,
   ) => {
+    const hasLabel = hasContent(label);
+    const hasTooltip = hasContent(tooltip);
+    const hasAside = hasContent(aside);
+    const hasLabelRow = hasLabel || hasTooltip || hasAside;
     const generatedHelperTextId = React.useId();
     const helperTextId = helperTextIdProp || generatedHelperTextId;
     const hasHelperText = Boolean(errorText || helperText);
@@ -46,45 +55,56 @@ export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, 
       </HelperText>
     ) : null;
 
-    let control = children;
-    if (
+    const controlContext = React.useMemo(
+      () => ({
+        helperTextId: hasHelperText ? helperTextId : undefined,
+        invalid: Boolean(errorText),
+      }),
+      [hasHelperText, helperTextId, errorText],
+    );
+
+    const linkedChild =
       hasHelperText &&
       React.isValidElement<React.AriaAttributes>(children) &&
       children.type !== React.Fragment
-    ) {
-      const own = children.props;
-      // Keep: a control that already points at the helper text keeps one copy, so it is read once.
-      const describedBy = new Set(own['aria-describedby']?.split(/\s+/).filter(Boolean));
-      describedBy.add(helperTextId);
-      control = React.cloneElement(children, {
-        'aria-describedby': [...describedBy].join(' '),
-        'aria-invalid': errorText ? true : own['aria-invalid'],
-      });
-    }
+        ? React.cloneElement(children, mergeFormFieldAria(children.props, controlContext))
+        : children;
+    const control =
+      React.isValidElement(children) && typeof children.type === 'string' ? (
+        <FormFieldControlReset>{linkedChild}</FormFieldControlReset>
+      ) : (
+        linkedChild
+      );
 
     const content = (
       <>
-        <div className={formFieldLabelVariants({ variant })}>
-          <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
-            <FieldLabel {...props}>
-              {label}
-              <FieldLabel.RequiredIndicator />
-              {hasContent(suffix) && (
-                <>
-                  {' '}
-                  <FieldLabel.Suffix>{suffix}</FieldLabel.Suffix>
-                </>
-              )}
-            </FieldLabel>
-            {hasContent(tooltip) && (
-              <FieldLabel.Tooltip aria-label={tooltipAriaLabel}>{tooltip}</FieldLabel.Tooltip>
+        {(hasLabelRow || variant === 'horizontal') && (
+          <div data-slot="form-field-label-content" className={formFieldLabelVariants({ variant })}>
+            {hasLabelRow && (
+              <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
+                {hasLabel && (
+                  <FieldLabel {...props}>
+                    {label}
+                    <FieldLabel.RequiredIndicator />
+                    {hasContent(suffix) && (
+                      <>
+                        {' '}
+                        <FieldLabel.Suffix>{suffix}</FieldLabel.Suffix>
+                      </>
+                    )}
+                  </FieldLabel>
+                )}
+                {hasTooltip && (
+                  <FieldLabel.Tooltip aria-label={tooltipAriaLabel}>{tooltip}</FieldLabel.Tooltip>
+                )}
+                {hasAside && <FieldLabel.Aside>{aside}</FieldLabel.Aside>}
+              </div>
             )}
-            {hasContent(aside) && <FieldLabel.Aside>{aside}</FieldLabel.Aside>}
+            {variant === 'horizontal' && helperTextComponent}
           </div>
-          {variant === 'horizontal' && helperTextComponent}
-        </div>
-        <div className={formFieldContentVariants({ variant })}>
-          {control}
+        )}
+        <div data-slot="form-field-content" className={formFieldContentVariants({ variant })}>
+          <FormFieldControlProvider value={controlContext}>{control}</FormFieldControlProvider>
           {variant === 'vertical' && helperTextComponent}
         </div>
       </>

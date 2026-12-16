@@ -2,13 +2,14 @@
 
 exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert error 1`] = `
 <div
-  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex bg-ws-semantic-negative text-ws-semantic-on-subtle-negative py-ws-7 items-center"
+  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex items-center has-[>[data-slot=inline-alert-content]>[data-slot=inline-alert-title]]:items-start bg-ws-semantic-negative text-ws-semantic-on-subtle-negative py-ws-7"
   data-slot="inline-alert"
   role="alert"
 >
   <svg
     aria-hidden="true"
     class="remixicon size-ws-11 shrink-0 text-ws-semantic-negative"
+    data-slot="inline-alert-icon"
     fill="currentColor"
     focusable="false"
     height="24"
@@ -21,19 +22,16 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
     />
   </svg>
   <div
-    class="gap-ws-7 flex flex-1 items-center"
+    class="flex-1 gap-x-ws-5 gap-y-ws-2 grid items-center justify-end has-[>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:grid-cols-[1fr] [&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:col-start-1 [&>:nth-child(1_of_[data-slot=inline-alert-title])]:row-start-1 not-has-[>[data-slot=inline-alert-title]]:[&>:nth-child(1_of_[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-title]]:self-end has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-message]]:self-start has-[>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:me-ws-3 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-[1/span_2]"
+    data-slot="inline-alert-content"
   >
-    <div
-      class="gap-ws-2 flex flex-1 flex-col"
+    <span
+      class="typography-body-md"
+      data-slot="inline-alert-message"
     >
-      <span
-        class="typography-body-md"
-        data-slot="inline-alert-message"
-      >
-        error
-         message
-      </span>
-    </div>
+      error
+       message
+    </span>
   </div>
   <button
     aria-label="Dismiss"
@@ -62,13 +60,14 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
 
 exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert info 1`] = `
 <div
-  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex bg-ws-semantic-info text-ws-semantic-on-subtle-info py-ws-7 items-center"
+  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex items-center has-[>[data-slot=inline-alert-content]>[data-slot=inline-alert-title]]:items-start bg-ws-semantic-info text-ws-semantic-on-subtle-info py-ws-7"
   data-slot="inline-alert"
   role="status"
 >
   <svg
     aria-hidden="true"
     class="remixicon size-ws-11 shrink-0 text-ws-semantic-info"
+    data-slot="inline-alert-icon"
     fill="currentColor"
     focusable="false"
     height="24"
@@ -81,19 +80,16 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
     />
   </svg>
   <div
-    class="gap-ws-7 flex flex-1 items-center"
+    class="flex-1 gap-x-ws-5 gap-y-ws-2 grid items-center justify-end has-[>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:grid-cols-[1fr] [&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:col-start-1 [&>:nth-child(1_of_[data-slot=inline-alert-title])]:row-start-1 not-has-[>[data-slot=inline-alert-title]]:[&>:nth-child(1_of_[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-title]]:self-end has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-message]]:self-start has-[>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:me-ws-3 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-[1/span_2]"
+    data-slot="inline-alert-content"
   >
-    <div
-      class="gap-ws-2 flex flex-1 flex-col"
+    <span
+      class="typography-body-md"
+      data-slot="inline-alert-message"
     >
-      <span
-        class="typography-body-md"
-        data-slot="inline-alert-message"
-      >
-        info
-         message
-      </span>
-    </div>
+      info
+       message
+    </span>
   </div>
   <button
     aria-label="Dismiss"
@@ -122,13 +118,14 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
 
 exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert success 1`] = `
 <div
-  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex bg-ws-semantic-positive text-ws-semantic-on-subtle-positive py-ws-7 items-center"
+  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex items-center has-[>[data-slot=inline-alert-content]>[data-slot=inline-alert-title]]:items-start bg-ws-semantic-positive text-ws-semantic-on-subtle-positive py-ws-7"
   data-slot="inline-alert"
   role="status"
 >
   <svg
     aria-hidden="true"
     class="remixicon size-ws-11 shrink-0 text-ws-semantic-positive"
+    data-slot="inline-alert-icon"
     fill="currentColor"
     focusable="false"
     height="24"
@@ -141,19 +138,16 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
     />
   </svg>
   <div
-    class="gap-ws-7 flex flex-1 items-center"
+    class="flex-1 gap-x-ws-5 gap-y-ws-2 grid items-center justify-end has-[>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:grid-cols-[1fr] [&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:col-start-1 [&>:nth-child(1_of_[data-slot=inline-alert-title])]:row-start-1 not-has-[>[data-slot=inline-alert-title]]:[&>:nth-child(1_of_[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-title]]:self-end has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-message]]:self-start has-[>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:me-ws-3 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-[1/span_2]"
+    data-slot="inline-alert-content"
   >
-    <div
-      class="gap-ws-2 flex flex-1 flex-col"
+    <span
+      class="typography-body-md"
+      data-slot="inline-alert-message"
     >
-      <span
-        class="typography-body-md"
-        data-slot="inline-alert-message"
-      >
-        success
-         message
-      </span>
-    </div>
+      success
+       message
+    </span>
   </div>
   <button
     aria-label="Dismiss"
@@ -182,13 +176,14 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
 
 exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert warning 1`] = `
 <div
-  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex bg-ws-semantic-notice text-ws-semantic-on-subtle-notice py-ws-7 items-center"
+  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex items-center has-[>[data-slot=inline-alert-content]>[data-slot=inline-alert-title]]:items-start bg-ws-semantic-notice text-ws-semantic-on-subtle-notice py-ws-7"
   data-slot="inline-alert"
   role="status"
 >
   <svg
     aria-hidden="true"
     class="remixicon size-ws-11 shrink-0 text-ws-semantic-notice"
+    data-slot="inline-alert-icon"
     fill="currentColor"
     focusable="false"
     height="24"
@@ -201,19 +196,16 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
     />
   </svg>
   <div
-    class="gap-ws-7 flex flex-1 items-center"
+    class="flex-1 gap-x-ws-5 gap-y-ws-2 grid items-center justify-end has-[>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:grid-cols-[1fr] [&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:col-start-1 [&>:nth-child(1_of_[data-slot=inline-alert-title])]:row-start-1 not-has-[>[data-slot=inline-alert-title]]:[&>:nth-child(1_of_[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-title]]:self-end has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>[data-slot=inline-alert-message]]:self-start has-[>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:me-ws-3 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-start-1 has-[>:nth-child(2_of_[data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:row-[1/span_2]"
+    data-slot="inline-alert-content"
   >
-    <div
-      class="gap-ws-2 flex flex-1 flex-col"
+    <span
+      class="typography-body-md"
+      data-slot="inline-alert-message"
     >
-      <span
-        class="typography-body-md"
-        data-slot="inline-alert-message"
-      >
-        warning
-         message
-      </span>
-    </div>
+      warning
+       message
+    </span>
   </div>
   <button
     aria-label="Dismiss"
@@ -242,13 +234,14 @@ exports[`InlineAlert Snapshots > matches snapshot for each variant > InlineAlert
 
 exports[`InlineAlert Snapshots > matches snapshot for vertical alert with title and action > InlineAlert vertical full 1`] = `
 <div
-  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex bg-ws-semantic-notice text-ws-semantic-on-subtle-notice py-ws-9 items-start extra"
+  class="rounded-ws-container-md gap-ws-7 px-ws-9 flex items-center has-[>[data-slot=inline-alert-content]>[data-slot=inline-alert-title]]:items-start bg-ws-semantic-notice text-ws-semantic-on-subtle-notice py-ws-9 has-[>[data-slot=inline-alert-content]>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:items-start extra"
   data-slot="inline-alert"
   role="status"
 >
   <svg
     aria-hidden="true"
     class="remixicon size-ws-11 shrink-0 text-ws-semantic-notice"
+    data-slot="inline-alert-icon"
     fill="currentColor"
     focusable="false"
     height="24"
@@ -261,35 +254,28 @@ exports[`InlineAlert Snapshots > matches snapshot for vertical alert with title 
     />
   </svg>
   <div
-    class="gap-ws-7 flex flex-1 flex-col"
+    class="flex-1 gap-x-ws-5 gap-y-ws-2 flex flex-wrap items-center [&>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:basis-full [&>[data-slot=inline-alert-title]]:-order-1 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:mt-ws-7 [&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:order-1 has-[>:is([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:[&>:not([data-slot=inline-alert-title],[data-slot=inline-alert-message])]:mt-ws-6"
+    data-slot="inline-alert-content"
   >
-    <div
-      class="gap-ws-2 flex flex-1 flex-col"
+    <span
+      class="typography-label-strong-sm"
+      data-slot="inline-alert-title"
     >
-      <span
-        class="typography-label-strong-sm"
-        data-slot="inline-alert-title"
-      >
-        Title
-      </span>
-      <span
-        class="typography-body-md"
-        data-slot="inline-alert-message"
-      >
-        Vertical content
-      </span>
-    </div>
-    <div
-      class="gap-ws-5 flex shrink-0 items-center"
+      Title
+    </span>
+    <span
+      class="typography-body-md"
+      data-slot="inline-alert-message"
     >
-      <button
-        class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg border-ws-dynamic-secondary-default shadow-ws-controls-control bg-ws-static-highlight-subtle outline-ws-dynamic-primary-strong-default hover:border-ws-dynamic-secondary-hover hover:text-ws-dynamic-secondary-hover active:border-ws-dynamic-secondary-pressed active:text-ws-dynamic-secondary-pressed disabled:border-ws-dynamic-secondary-disabled disabled:text-ws-dynamic-secondary-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-7 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) text-inherit"
-        data-slot="inline-alert-action"
-        type="button"
-      >
-        Retry
-      </button>
-    </div>
+      Vertical content
+    </span>
+    <button
+      class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default border typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg border-ws-dynamic-secondary-default shadow-ws-controls-control bg-ws-static-highlight-subtle outline-ws-dynamic-primary-strong-default hover:border-ws-dynamic-secondary-hover hover:text-ws-dynamic-secondary-hover active:border-ws-dynamic-secondary-pressed active:text-ws-dynamic-secondary-pressed disabled:border-ws-dynamic-secondary-disabled disabled:text-ws-dynamic-secondary-disabled [:where(&>*)]:-mx-ws-2 gap-ws-4 px-ws-7 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) text-inherit"
+      data-slot="inline-alert-action"
+      type="button"
+    >
+      Retry
+    </button>
   </div>
   <button
     aria-label="Dismiss"

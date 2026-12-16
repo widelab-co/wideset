@@ -1,15 +1,24 @@
-import { startOfMonth } from 'date-fns';
+import { startOfMonth, subMonths } from 'date-fns';
+import { enUS } from 'date-fns/locale/en-US';
 import * as React from 'react';
-import { DayPicker } from 'react-day-picker';
+import { DateLib, DayPicker } from 'react-day-picker';
+import { DATE_PARSE_REFERENCE } from 'src/consts';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { CalendarContext, type CalendarContextValue } from './Calendar.context';
+import { useToday } from './Calendar.hooks';
+import { clampMonth, getMonthBounds, getNavigationRange } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
-import { calendarClassNames, calendarMotionVariants } from './Calendar.variants';
+import {
+  calendarClassNames,
+  calendarMotionVariants,
+  calendarRootClassName,
+} from './Calendar.variants';
 import { CalendarFooter } from './CalendarFooter';
 import { CalendarMonthCaption } from './CalendarMonthCaption';
 
-const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date => {
+const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
   if (defaultMonth) return startOfMonth(defaultMonth);
 
   if (props.mode === 'range' && props.selected?.from instanceof Date) {
@@ -24,8 +33,10 @@ const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date => {
     return startOfMonth(new Date(Math.min(...props.selected.map((date) => date.getTime()))));
   }
 
-  return startOfMonth(props.today ?? new Date());
+  return props.today && startOfMonth(props.today);
 };
+
+const todayOutsideView = (month: Date) => subMonths(month, 2);
 
 const Calendar = ({
   className,
@@ -47,61 +58,137 @@ const Calendar = ({
 }: CalendarProps) => {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = controlledMonth !== undefined;
-  const [internalMonth, setInternalMonth] = React.useState<Date>(
-    () => controlledMonth ?? getInitialMonth(props, defaultMonth),
+  const today = useToday(props.today, props.timeZone);
+
+  const {
+    startMonth: startMonthProp,
+    endMonth: endMonthProp,
+    fromMonth,
+    toMonth,
+    fromYear,
+    toYear,
+  } = props;
+  const { startMonth, endMonth } = React.useMemo(
+    () =>
+      getNavigationRange({
+        startMonth: startMonthProp,
+        endMonth: endMonthProp,
+        fromMonth,
+        toMonth,
+        fromYear,
+        toYear,
+      }),
+    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear],
   );
 
-  const currentMonth = controlledMonth ?? internalMonth;
+  const bounds = React.useMemo(
+    () => getMonthBounds(startMonth, endMonth, props.numberOfMonths),
+    [startMonth, endMonth, props.numberOfMonths],
+  );
+
+  const [internalMonth, setInternalMonth] = React.useState<Date | undefined>(() => {
+    const initialMonth = getInitialMonth(props, defaultMonth);
+    return controlledMonth ?? (initialMonth && clampMonth(initialMonth, bounds));
+  });
+
+  const todayMonth = today && startOfMonth(today);
+  if (!isControlled && internalMonth === undefined && todayMonth) {
+    setInternalMonth(clampMonth(todayMonth, bounds));
+  }
+
+  const knownMonth = controlledMonth ?? internalMonth ?? todayMonth;
+  const isPending = knownMonth === undefined;
+  const currentMonth = knownMonth ? clampMonth(knownMonth, bounds) : DATE_PARSE_REFERENCE;
 
   const handleMonthChange = React.useCallback(
-    (nextMonth: Date) => {
+    (requestedMonth: Date) => {
+      const nextMonth = clampMonth(requestedMonth, bounds);
       if (!isControlled) {
         setInternalMonth(nextMonth);
       }
       onMonthChange?.(nextMonth);
     },
-    [isControlled, onMonthChange],
+    [bounds, isControlled, onMonthChange],
+  );
+
+  const dateLib = React.useMemo(
+    () =>
+      new DateLib(
+        {
+          locale: { ...enUS, ...props.locale },
+          timeZone: props.timeZone,
+          numerals: props.numerals,
+        },
+        props.dateLib,
+      ),
+    [props.locale, props.timeZone, props.numerals, props.dateLib],
+  );
+
+  const context = React.useMemo<CalendarContextValue>(
+    () => ({
+      displayMonth: currentMonth,
+      bounds,
+      dateLib,
+      numberOfMonths: props.numberOfMonths,
+      startMonth,
+      endMonth,
+      onMonthChange: handleMonthChange,
+      onMonthSelect,
+      onYearSelect,
+      yearsPerPage,
+      monthCaptionAriaLabels,
+      monthGridLabels,
+      yearGridLabels,
+      motion,
+    }),
+    [
+      currentMonth,
+      bounds,
+      dateLib,
+      props.numberOfMonths,
+      startMonth,
+      endMonth,
+      handleMonthChange,
+      onMonthSelect,
+      onYearSelect,
+      yearsPerPage,
+      monthCaptionAriaLabels,
+      monthGridLabels,
+      yearGridLabels,
+      motion,
+    ],
   );
 
   return (
-    <DayPicker
-      month={currentMonth}
-      onMonthChange={handleMonthChange}
-      showOutsideDays={showOutsideDays}
-      hideNavigation
-      className={cn('p-ws-5 w-fit', className)}
-      classNames={Object.fromEntries(
-        Object.entries(calendarClassNames).map(([key, value]) => [
-          key,
-          cn(
-            value,
-            key === 'day_button' && calendarMotionVariants({ enabled: motion }),
-            classNames?.[key as keyof typeof classNames],
-          ),
-        ]),
-      )}
-      components={{
-        MonthCaption: ({ calendarMonth }) => (
-          <CalendarMonthCaption
-            calendarMonth={calendarMonth}
-            displayMonth={currentMonth}
-            numberOfMonths={props.numberOfMonths}
-            onMonthChange={handleMonthChange}
-            onMonthSelect={onMonthSelect}
-            onYearSelect={onYearSelect}
-            yearsPerPage={yearsPerPage}
-            ariaLabels={monthCaptionAriaLabels}
-            monthGridLabels={monthGridLabels}
-            yearGridLabels={yearGridLabels}
-            defaultMotion={motion}
-          />
-        ),
-        ...components,
-      }}
-      footer={footer && <CalendarFooter footer={footer} />}
-      data-slot="calendar"
-      {...props}
-    />
+    <CalendarContext.Provider value={context}>
+      <DayPicker
+        key={props.autoFocus && !today ? 'awaiting-today' : 'today'}
+        month={currentMonth}
+        onMonthChange={handleMonthChange}
+        showOutsideDays={showOutsideDays}
+        hideNavigation
+        className={cn(calendarRootClassName, className)}
+        classNames={Object.fromEntries(
+          Object.entries(calendarClassNames).map(([key, value]) => [
+            key,
+            cn(
+              value,
+              key === 'day_button' && calendarMotionVariants({ enabled: motion }),
+              classNames?.[key as keyof typeof classNames],
+            ),
+          ]),
+        )}
+        components={{
+          MonthCaption: CalendarMonthCaption,
+          ...components,
+        }}
+        footer={footer && <CalendarFooter footer={footer} />}
+        data-slot="calendar"
+        data-pending={isPending || undefined}
+        {...props}
+        today={today ?? todayOutsideView(currentMonth)}
+      />
+    </CalendarContext.Provider>
   );
 };
 Calendar.displayName = 'Calendar';

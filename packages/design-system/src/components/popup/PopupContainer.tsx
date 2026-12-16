@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset } from '../form-field/FormField.context';
 import { PopupContainerContext } from './Popup.context';
 import type { PopupContainerProps } from './Popup.types';
 import { popupContainerClassName, popupContainerMotionVariants } from './Popup.variants';
@@ -52,9 +53,11 @@ const PopupContainer = React.forwardRef<
     );
 
     return (
-      <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
-        {content}
-      </PopoverPrimitive.Portal>
+      <FormFieldControlReset>
+        <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
+          {content}
+        </PopoverPrimitive.Portal>
+      </FormFieldControlReset>
     );
   },
 );

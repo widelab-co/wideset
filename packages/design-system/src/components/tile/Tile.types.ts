@@ -1,7 +1,7 @@
 import type * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import type * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
-import type { RemixiconComponentType } from '@remixicon/react';
 
+import type { IconSource } from '../../types/icon.types';
 import type { TileCheckbox } from './TileCheckbox';
 import type { TileDescription } from './TileDescription';
 import type { TileIcon } from './TileIcon';
@@ -13,7 +13,7 @@ import type { TileTitle } from './TileTitle';
 /** The icon/title/description content shared by every tile flavour. */
 export type TileBodyProps = {
   /** Leading icon rendered beside the text column. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** The title text of the tile. */
   title?: string;
   /** The description text of the tile. */
@@ -88,8 +88,8 @@ export type DescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
 
 /** An icon rendered within `Tile`. */
 export type IconProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Icon component from `@remixicon/react`. */
-  icon: RemixiconComponentType;
+  /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
+  icon: IconSource;
   /** Ref to the rendered element. */
   ref?: React.Ref<HTMLDivElement>;
 };

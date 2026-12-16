@@ -41,6 +41,7 @@ storybook: components-button-button--default
 ```
 
 Named exports `ButtonIcon` and `ButtonTruncatedText` are the same parts for Server Components.
+There, pass the icon as an element: `<ButtonIcon icon={<RiCheckLine />} />`.
 
 ## Choosing props
 

@@ -41,16 +41,17 @@ storybook: form-formfield--default
 </FormField>
 ```
 
-FormField renders the label row (the label, its info button, the aside), then the control you
-pass, then the helper or error text. The label and the text are internal parts (`FieldLabel` with
-its `RequiredIndicator`, `Suffix`, `Tooltip` and `Aside`, `HelperText`); they are not exported, so reach them only
-through FormField's props.
+The label row holds the label, its info button and the aside. With `label={null}`, FormField
+omits the label and renders the row only if an info button or aside is present. A horizontal
+field keeps its label column to align the control with labelled fields. The label and the
+helper or error text use the internal parts `FieldLabel` and `HelperText`, accessed through
+FormField's props.
 
 ## Choosing props
 
 | Prop               | Value                        | Use for                                                                                         |
 | ------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `label`            | ReactNode                    | Always. Short noun phrase.                                                                      |
+| `label`            | ReactNode                    | Short noun phrase. Use `null` for a self-labelled control that needs a hint or error.           |
 | `htmlFor`          | the control's `id`           | Links the label to the control. Not generated: match it yourself.                               |
 | `helperText`       | string                       | A hint the user needs before typing (format, limits, why).                                      |
 | `errorText`        | string                       | The validation message. Replaces `helperText` while set.                                        |
@@ -69,9 +70,9 @@ through FormField's props.
 - Error: `errorText` shows with an icon in its place; the helper comes back once you clear it.
 - Warning: there is no warning state. Put an advisory in `helperText`.
 
-Validation is yours; FormField shows the message. For a single child element it adds the helper
-or error id to the control's `aria-describedby` (keeping ids already there) and sets
-`aria-invalid` while `errorText` is set. The error text is a `role="alert"`, so a screen reader
+Validation is yours; FormField shows the message. It adds the helper or error id to the
+control's `aria-describedby` (keeping ids already there) and sets `aria-invalid` while
+`errorText` is set, also when the control sits inside a component of your own. The error text is a `role="alert"`, so a screen reader
 announces it when it appears. The red look is not automatic: set `variant="danger"` on
 the TextInput, Textarea, Select, MultiSelect or ComboBox. Show errors after blur or submit, not on
 the first keystroke; `useShake` on the control flags a rejected submit with motion.
@@ -81,6 +82,8 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
 - Labels: sentence case, no colon, no "Enter…". Helper text: one sentence, a period at the end.
 - Error text says how to fix it: "Enter an email address like name@company.com.", not "Invalid".
 - One `variant` per form.
+- Pass `label={null}` to add a hint or validation to a control with its own label, such as a
+  terms checkbox.
 
 ## Accessibility
 
@@ -111,8 +114,8 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
   <TextInput variant="danger" />
 </FormField>
 
-// Don't: several children; only a single element gets aria-describedby
-<FormField label="Name" helperText="As on your ID.">
+// Don't: two controls under one label; the label names only one of them
+<FormField label="Name" htmlFor="first" helperText="As on your ID.">
   <TextInput id="first" />
   <TextInput id="last" />
 </FormField>
@@ -122,12 +125,20 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
 
 - Props other than `className`, `variant`, `WrapperComponent`, the texts, `helperTextId`,
   `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
-  among them (`htmlFor`, `id`, `data-*`) land on the `<label>`. Only `className` and the `ref`
-  reach the root.
-- The control is wired only when `children` is one element (not a Fragment). Wrap several
-  controls and wire `aria-describedby` yourself with `helperTextId`.
-- Composed `Select` (with `Select.Trigger`) drops the cloned `aria-describedby`; set it on
-  `Select.Trigger`.
+  among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
+  and the `ref` reach the root.
+- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
+  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
+  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
+  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
+  pass it `aria-describedby={helperTextId}` yourself. A `RadioButton.Group asChild` whose child
+  sets its own `aria-describedby` or `aria-invalid` keeps the child's values, not the field's.
+- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
+  FormField adds its helper text id to the element's own `aria-describedby` and sets
+  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
+  props on to it.
+- The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
+  child. A group inside a wrapper element gets the regular field spacing.
 - `errorText` is a string; pass `''` or `undefined` to clear it.
 
 ## API

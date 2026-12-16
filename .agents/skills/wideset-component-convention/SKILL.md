@@ -189,6 +189,7 @@ Check each refactored component for:
 - [ ] Correct **`role`** when not native (`role="alert"` for urgent errors, `role="status"` for non-critical feedback, dialog patterns for modals)
 - [ ] **Keyboard support**: focusable, operable with Enter/Space; Escape closes overlays; arrow keys for menus/lists/tabs where applicable
 - [ ] **Focus management** for overlays: focus trap in modal, restore focus on close, portal does not break tab order
+- [ ] An overlay (modal, panel, popup, menu) wraps its portal in `FormFieldControlReset`, so a FormField it opens from does not link the controls inside it; add it to the overlay cases in `FormField.test.tsx`
 - [ ] **Visible focus** — focus ring/token styles present; not removed without an accessible alternative
 - [ ] **Accessible names**: icon-only controls have `aria-label`; inputs have associated labels (`FieldLabel`, `aria-labelledby`, or visible label)
 - [ ] **`disabled` vs `aria-disabled`** used intentionally — `disabled` removes from tab order; `aria-disabled` only when focus must stay

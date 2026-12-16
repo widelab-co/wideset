@@ -1,9 +1,9 @@
 ---
 name: InlineAlert
-import: import { InlineAlert, useInlineAlert } from '@wideset/react'
+import: import { InlineAlert } from '@wideset/react'
 group: feedback
 status: stable
-parts: [InlineAlert, InlineAlertTitle, InlineAlertMessage, InlineAlertAction, InlineAlertOutlet]
+parts: [InlineAlert, InlineAlertTitle, InlineAlertMessage, InlineAlertAction]
 related: [SystemAlert, Toast, StatusModal]
 docs: https://wideset.co/components/inline-alert
 storybook: components-inlinealert--default
@@ -30,26 +30,25 @@ storybook: components-inlinealert--default
 
 ```tsx
 <InlineAlert status="warning" orientation="horizontal">
-  <InlineAlert.Title>Review before publishing</InlineAlert.Title>     {/* optional */}
+  <InlineAlert.Title>Review before publishing</InlineAlert.Title> {/* optional */}
   <InlineAlert.Message>This update affects 12 records.</InlineAlert.Message>
-  <InlineAlert.Action onClick={review}>Review</InlineAlert.Action>    {/* optional, repeatable */}
-</InlineAlert>
-
-// Same, with props
-<InlineAlert status="warning" title="Review before publishing" message="This update affects 12 records.">
-  <InlineAlert.Action onClick={review}>Review</InlineAlert.Action>
+  <InlineAlert.Action onClick={review}>Review</InlineAlert.Action> {/* optional, repeatable */}
 </InlineAlert>
 ```
 
-Imperative, when a feature raises alerts without rendering them:
+Alerts raised from code (a failed request, a background job) live in your state; render one
+alert per item and remove it in `onDismiss`:
 
 ```tsx fragment
-const { ref, showInlineAlert, dismissInlineAlert, dismissAllInlineAlerts } = useInlineAlert();
+const [alerts, setAlerts] = useState<{ id: string; title: string; message: string }[]>([]);
+const dismiss = (id: string) => setAlerts((list) => list.filter((item) => item.id !== id));
 
-<InlineAlert.Outlet ref={ref} />   {/* where the alerts appear */}
-
-showInlineAlert({ status: 'error', title: 'Publishing failed', message: '…',
-  action: <InlineAlert.Action>Retry</InlineAlert.Action> });   // returns the id
+return alerts.map((alert) => (
+  <InlineAlert key={alert.id} status="error" onDismiss={() => dismiss(alert.id)}>
+    <InlineAlert.Title>{alert.title}</InlineAlert.Title>
+    <InlineAlert.Message>{alert.message}</InlineAlert.Message>
+  </InlineAlert>
+));
 ```
 
 ## Choosing props
@@ -64,15 +63,14 @@ showInlineAlert({ status: 'error', title: 'Publishing failed', message: '…',
 |                           | `vertical`             | Long copy, several actions, or a narrow column (side panel).   |
 | `persistent`              | `true`                 | No dismiss button; the condition still holds (failed payment). |
 | `dismissed` + `onDismiss` | controlled             | Dismissal must survive a reload or live in your state.         |
-| `alertId` / `messageId`   | string                 | Uncontrolled: a new id brings a dismissed alert back.          |
 
 `InlineAlert.Action` is a `Button` that defaults to `preset="border"`, `variant="secondary"`,
 `size="sm"` and takes the alert's text colour; override any Button prop.
 
 ## States
 
-- Dismissible by default. Uncontrolled, it hides itself and stays hidden until `alertId` or
-  `messageId` changes. Controlled, it hides when `dismissed` is `true`.
+- Dismissible by default. Uncontrolled, it hides itself and stays hidden until it mounts again;
+  a new `key` brings it back. Controlled, it hides when `dismissed` is `true`.
 
 ## Content
 
@@ -92,7 +90,8 @@ showInlineAlert({ status: 'error', title: 'Publishing failed', message: '…',
 
 ```tsx
 // Do: persistent while the problem exists
-<InlineAlert status="error" persistent message="Your card was declined.">
+<InlineAlert status="error" persistent>
+  <InlineAlert.Message>Your card was declined.</InlineAlert.Message>
   <InlineAlert.Action>Update card</InlineAlert.Action>
 </InlineAlert>
 
@@ -102,14 +101,11 @@ showInlineAlert({ status: 'error', title: 'Publishing failed', message: '…',
 
 ## Gotchas
 
-- Any child that is not `InlineAlert.Title` or `InlineAlert.Message` is rendered as an action.
-  Plain text children land in the action area, not the message.
-- `InlineAlert.Title` and `InlineAlert.Message` take only `children` (no `className`); a slot
-  overrides the matching `title` / `message` prop.
-- `InlineAlert.Outlet` renders nothing until an alert is shown. Alerts shown through it are always
-  dismissible.
-- The outlet's `ref` comes from `useInlineAlert()`; the show functions do nothing before the
-  outlet mounts.
+- Any child element that is not `InlineAlert.Title` or `InlineAlert.Message` is laid out as an
+  action. Plain text children get no layout of their own: wrap text in `InlineAlert.Message`.
+- The title, message and actions are placed by layout, so they look the same in any order; screen
+  readers follow the order they are written in, so write title, message, then actions.
+- In `vertical`, actions wrap onto a new row when the alert is too narrow for them.
 - Status names are `error / warning / success / info`, not SystemAlert's
   `negative / notice / positive`.
 

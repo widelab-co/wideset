@@ -1,8 +1,8 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type {
   ComponentProps,
   ForwardRefExoticComponent,
+  HTMLAttributes,
   InputHTMLAttributes,
   MouseEventHandler,
   PropsWithoutRef,
@@ -13,9 +13,10 @@ import type {
 } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { IconSource } from '../../types/icon.types';
 import type { Button } from '../button/Button';
 import type { IconButton } from '../button/IconButton';
-import type { textInputVariants } from './TextInput.variants';
+import type { textInputInfoVariants, textInputVariants } from './TextInput.variants';
 import type { TextInputPrefix } from './TextInputPrefix';
 import type { TextInputSuffix } from './TextInputSuffix';
 
@@ -76,6 +77,21 @@ export type TextInputInputProps = Omit<
   className?: string;
 };
 
+export type TextInputInfoProps = HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof textInputInfoVariants> & {
+    position: 'prefix' | 'suffix';
+    /**
+     * What this affix holds. Figma insets an affix by the kind of content it
+     * carries, not only by `size` — text sits roomier than an icon, and an icon
+     * button (which has padding of its own) tighter than both.
+     *
+     * Inferred from the parts in `children` when omitted, so the common cases need no prop:
+     * `TextInput.Button` and plain text take the text inset, `TextInput.IconButton` and
+     * `TextInput.ClearButton` the icon-button inset, anything else the icon inset.
+     */
+    content?: 'text' | 'icon' | 'iconButton';
+  };
+
 /** An icon action within the input. */
 export type TextInputIconButtonProps = ComponentProps<typeof IconButton>;
 
@@ -85,7 +101,7 @@ export type TextInputButtonProps = ComponentProps<typeof Button>;
 /** An icon rendered within `TextInput`. */
 export type TextInputIconProps = {
   /** The icon to render inside a `TextInput.Prefix` / `TextInput.Suffix`. Sized automatically from the input's `size`. */
-  icon: RemixiconComponentType;
+  icon: IconSource;
   /** Layout/context overrides for the icon. */
   className?: string;
 };
@@ -96,7 +112,7 @@ export type TextInputClearButtonProps = Omit<
   'icon' | 'children' | 'asChild' | 'preset' | 'variant' | 'size' | 'disabled'
 > & {
   /** Icon rendered inside the clear button. Defaults to `RiCloseLine`. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** Accessible label. Defaults to `'Clear'`. */
   'aria-label'?: string;
   /**

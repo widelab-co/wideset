@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { cn } from 'src/lib/utils';
 
 import { SwitchContext } from './Switch.context';
@@ -9,12 +10,12 @@ export const SwitchDescription = React.forwardRef<
 >(({ children, className, id: idProp, ...props }, ref) => {
   const context = React.useContext(SwitchContext);
   const id = idProp ?? context?.descriptionId;
-  const onDescriptionIdChange = context?.onDescriptionIdChange;
+  const registerDescription = context?.registerDescription;
 
-  React.useEffect(() => {
-    onDescriptionIdChange?.(() => id);
-    return () => onDescriptionIdChange?.((current) => (current === id ? undefined : current));
-  }, [id, onDescriptionIdChange]);
+  useIsomorphicLayoutEffect(
+    () => (id ? registerDescription?.(id) : undefined),
+    [id, registerDescription],
+  );
 
   return (
     <div

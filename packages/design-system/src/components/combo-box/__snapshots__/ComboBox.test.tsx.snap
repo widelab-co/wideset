@@ -677,7 +677,7 @@ exports[`ComboBox > snapshots > should match snapshot with prefix icon 1`] = `
     type="button"
   >
     <div
-      class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-ws-7"
+      class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden border-r min-w-ws-forms-md px-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
       data-slot="combo-box-prefix"
       role="none"
     >
