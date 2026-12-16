@@ -1,12 +1,12 @@
 import { RiSideBarLine } from '@remixicon/react';
 import * as React from 'react';
+import { useHasMounted } from 'src/hooks/useHasMounted';
 import { cn } from 'src/lib/utils';
 
 import { ButtonContext } from '../button/Button.context';
 import { ButtonIcon } from '../button/ButtonIcon';
 import { IconButton } from '../button/IconButton';
 import { iconButtonVariants } from '../button/IconButton.variants';
-import { useIsomorphicLayoutEffect } from '../sidebar/Sidebar.hooks';
 import { useAppShellContext } from './AppShell.context';
 import type { AppShellTriggerProps } from './AppShell.types';
 import { appShellTriggerVariants } from './AppShell.variants';
@@ -25,11 +25,10 @@ const AppShellTrigger = React.forwardRef<HTMLButtonElement, AppShellTriggerProps
     ref,
   ) => {
     const { sidebar } = useAppShellContext();
-    const [isMounted, setIsMounted] = React.useState(false);
-    useIsomorphicLayoutEffect(() => setIsMounted(true), []);
+    const hasMounted = useHasMounted();
 
     if (!sidebar) {
-      if (isMounted) return null;
+      if (hasMounted) return null;
 
       return (
         <ButtonContext.Provider value={{ size: 'sm', preset: 'ghost' }}>

@@ -1,9 +1,9 @@
 import * as React from 'react';
+import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { SidebarContext, SidebarHostContext } from './Sidebar.context';
-import { useIsomorphicLayoutEffect } from './Sidebar.hooks';
 import type { SidebarContextValue, SidebarProps } from './Sidebar.types';
 import { sidebarMotionVariants, sidebarVariants } from './Sidebar.variants';
 
