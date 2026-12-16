@@ -3,4 +3,4 @@
 '@wideset/skills': patch
 ---
 
-`AppShell` draws the header bar: `AppShell.Header` (`AppShellHeader`) is the 48px bar that stays at the top of `AppShell.Main`, with `AppShell.Trigger` (`AppShellTrigger`) to collapse and expand the `Sidebar` from the page, your `Breadcrumbs`, and `AppShell.Actions` (`AppShellActions`) for the page's small tools. The bar's line follows the `direction`, and loose text in it takes the crumbs' 12px style. The `Sidebar` keeps its collapsed state (`defaultCollapsed`, `collapsed`, `onCollapsedChange`), so existing shells work unchanged. The app-shell specs describe the bar and where the page title goes.
+`AppShell`: add `AppShell.Header`, a sticky page bar for `AppShell.Trigger` (the sidebar's toggle), breadcrumbs and `AppShell.Actions`.

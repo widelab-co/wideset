@@ -35,9 +35,7 @@ export default function AppShellDefault(props: AppShellProps) {
         <AppShell.Header>
           <AppShell.Trigger />
           <Breadcrumbs separator="arrow">
-            <Breadcrumbs.Item asChild>
-              <a href="#workspace">Workspace</a>
-            </Breadcrumbs.Item>
+            <Breadcrumbs.Item>Workspace</Breadcrumbs.Item>
             <Breadcrumbs.Item>Projects</Breadcrumbs.Item>
           </Breadcrumbs>
           <AppShell.Actions>

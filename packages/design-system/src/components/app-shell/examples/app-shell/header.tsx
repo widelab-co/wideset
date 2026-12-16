@@ -32,9 +32,7 @@ export default function AppShellHeader() {
         <AppShell.Header>
           <AppShell.Trigger />
           <Breadcrumbs separator="arrow">
-            <Breadcrumbs.Item asChild>
-              <a href="#customers">Customers</a>
-            </Breadcrumbs.Item>
+            <Breadcrumbs.Item>Customers</Breadcrumbs.Item>
             <Breadcrumbs.Item>Acme Robotics</Breadcrumbs.Item>
           </Breadcrumbs>
           <span>Edited 2 hours ago</span>

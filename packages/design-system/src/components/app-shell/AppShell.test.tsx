@@ -366,6 +366,21 @@ describe('AppShell', () => {
         });
       });
 
+      it('hides the inert copy when the trigger is hidden', () => {
+        const container = document.createElement('div');
+        container.innerHTML = renderToString(
+          <AppShell>
+            <Sidebar id="sidebar" />
+            <AppShell.Main>
+              <AppShell.Trigger hidden />
+            </AppShell.Main>
+          </AppShell>,
+        );
+        expect(
+          container.querySelector('[data-slot="app-shell-trigger-placeholder"]'),
+        ).toHaveAttribute('hidden');
+      });
+
       it('drops the inert copy after hydration in a shell with no Sidebar', async () => {
         const app = (
           <AppShell>

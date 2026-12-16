@@ -36,6 +36,7 @@ const AppShellTrigger = React.forwardRef<HTMLButtonElement, AppShellTriggerProps
           <span
             aria-hidden
             data-slot="app-shell-trigger-placeholder"
+            hidden={props.hidden}
             style={props.style}
             className={cn(
               iconButtonVariants({ variant: 'secondary', preset: 'ghost', size: 'sm' }),
