@@ -51,11 +51,13 @@ export function checkoutsByDay(jobs) {
   return days;
 }
 
+/** `ciClones` is null when it is not known: its cells are then null, see `mergeRows`. */
 export function dailyRows(views, clones, ciClones) {
   const days = new Map();
   const day = (timestamp) => {
     const date = timestamp.slice(0, 10);
-    if (!days.has(date)) days.set(date, [date, 0, 0, 0, 0, ciClones.get(date) ?? 0]);
+    const ci = ciClones && (ciClones.get(date) ?? 0);
+    if (!days.has(date)) days.set(date, [date, 0, 0, 0, 0, ci]);
     return days.get(date);
   };
   for (const { timestamp, count, uniques } of views) day(timestamp).splice(1, 2, count, uniques);
@@ -80,10 +82,20 @@ export function npmRows(name, downloads) {
   return days.map(({ day, downloads: count }) => [day, name, count]);
 }
 
-/** Adds `fresh` to the `stored` rows; a fresh row replaces the stored row with the same key. */
+/**
+ * Adds `fresh` to the `stored` rows; a fresh row replaces the stored row with the same key. A null
+ * cell keeps the stored value, or stays empty when there is none.
+ */
 export function mergeRows(stored, fresh, keyColumns) {
   const key = (row) => JSON.stringify(row.slice(0, keyColumns));
-  const rows = new Map([...stored, ...fresh].map((row) => [key(row), row]));
+  const rows = new Map(stored.map((row) => [key(row), row]));
+  for (const row of fresh) {
+    const old = rows.get(key(row)) ?? [];
+    rows.set(
+      key(row),
+      row.map((cell, i) => cell ?? old[i] ?? ''),
+    );
+  }
   return [...rows.values()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 }
 
@@ -121,6 +133,15 @@ export async function request(label, url, options = {}, retryDelay = 2_000) {
   }
 }
 
+/** JSON.parse quotes its input in the error, which would put a part of the key in the public log. */
+export function parseServiceAccount(key) {
+  try {
+    return JSON.parse(key);
+  } catch {
+    throw new Error('GOOGLE_SERVICE_ACCOUNT_KEY is not valid JSON');
+  }
+}
+
 async function googleToken({ client_email, private_key }) {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const audience = 'https://oauth2.googleapis.com/token';
@@ -151,7 +172,7 @@ async function main() {
   const repository = env('GITHUB_REPOSITORY');
   const githubToken = env('GITHUB_TOKEN');
   const sheetId = env('TRAFFIC_SHEET_ID');
-  const serviceAccount = JSON.parse(env('GOOGLE_SERVICE_ACCOUNT_KEY'));
+  const serviceAccount = parseServiceAccount(env('GOOGLE_SERVICE_ACCOUNT_KEY'));
 
   const github = (path) =>
     request(`GitHub ${path || 'repository'}`, `https://api.github.com/repos/${repository}${path}`, {
@@ -239,14 +260,20 @@ async function main() {
   await save([
     [REFERRERS, referrerRows(today, referrers)],
     [REPOSITORY, [[today, totals.stargazers_count, totals.forks_count, totals.subscribers_count]]],
+    [DAILY, dailyRows(views, clones, null)],
   ]);
-  console.log('Referrers and repository totals saved to the sheet.');
+  console.log('Visits, clones, referrers and repository totals saved to the sheet.');
 
-  // Last, because the next run can still save them: the numbers above exist only today.
+  // After the save: this takes hundreds of requests, and its failure must not lose the numbers above.
   const dates = new Set([...views, ...clones].map(({ timestamp }) => timestamp.slice(0, 10)));
-  const ciClones = checkoutsByDay(await ciJobs(dates));
-  await save([[DAILY, dailyRows(views, clones, ciClones)]]);
-  console.log('Daily visits and clones saved to the sheet.');
+  const jobs = await ciJobs(dates).catch((error) => {
+    console.log(`::warning::ci_clones not updated: ${error.message}`);
+    return null;
+  });
+  if (jobs) {
+    await save([[DAILY, dailyRows(views, clones, checkoutsByDay(jobs))]]);
+    console.log('CI clones saved to the sheet.');
+  }
 
   const npm = await Promise.all(
     NPM_PACKAGES.map(async (name) => {

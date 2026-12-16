@@ -9,6 +9,7 @@ import {
   dailyRows,
   mergeRows,
   npmRows,
+  parseServiceAccount,
   referrerRows,
   request,
   storedRows,
@@ -33,6 +34,14 @@ describe('dailyRows', () => {
       ['2026-12-01', 10, 3, 0, 0, 0],
       ['2026-12-02', 0, 0, 50, 7, 0],
     ]);
+  });
+});
+
+describe('parseServiceAccount', () => {
+  it('does not repeat the key in the error', () => {
+    assert.throws(() => parseServiceAccount('{"private_key":MIIEvQIBAD"}'), {
+      message: 'GOOGLE_SERVICE_ACCOUNT_KEY is not valid JSON',
+    });
   });
 });
 
@@ -82,6 +91,19 @@ describe('mergeRows', () => {
       ['2026-11-01', 1, 1, 1, 1],
       ['2026-12-01', 3, 3, 3, 3],
       ['2026-12-02', 4, 4, 4, 4],
+    ]);
+  });
+
+  it('keeps the stored CI clones when the lookup failed, and leaves a new day empty', () => {
+    const stored = [['2026-12-01', 10, 3, 50, 7, 20]];
+    const fresh = dailyRows(
+      [at('2026-12-01', 11, 4), at('2026-12-02', 5, 2)],
+      [at('2026-12-01', 60, 8), at('2026-12-02', 9, 1)],
+      null,
+    );
+    assert.deepEqual(mergeRows(stored, fresh, 1), [
+      ['2026-12-01', 11, 4, 60, 8, 20],
+      ['2026-12-02', 5, 2, 9, 1, ''],
     ]);
   });
 
