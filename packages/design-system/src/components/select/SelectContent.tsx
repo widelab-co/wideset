@@ -14,6 +14,42 @@ import {
   selectViewportVariants,
 } from './Select.variants';
 
+const isTypingKey = (event: React.KeyboardEvent) =>
+  !event.ctrlKey &&
+  !event.metaKey &&
+  !event.altKey &&
+  (event.key.length === 1 || event.key === 'Backspace');
+
+const focusSearch = (input: HTMLInputElement) => {
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+};
+
+const keepKeysWithSearch = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const search = event.currentTarget.querySelector('[data-slot="select-search"]');
+  const input = search?.querySelector('input');
+  if (!search || !input || search.contains(event.target as Node)) return;
+
+  const firstOption = event.currentTarget.querySelector(
+    '[role="option"]:not([aria-disabled="true"])',
+  );
+  const returnsToSearch =
+    (event.key === 'Tab' && event.shiftKey) ||
+    (event.key === 'ArrowUp' && event.target === firstOption);
+
+  if (returnsToSearch) {
+    event.preventDefault();
+    event.stopPropagation();
+    focusSearch(input);
+    return;
+  }
+
+  if (isTypingKey(event)) {
+    event.stopPropagation();
+    focusSearch(input);
+  }
+};
+
 export const SelectContent = React.forwardRef<
   React.ComponentRef<typeof SelectPrimitive.Content>,
   SelectContentProps
@@ -26,6 +62,7 @@ export const SelectContent = React.forwardRef<
       shouldUsePrimitive = true,
       portalContainer,
       defaultMotion,
+      onKeyDownCapture,
       ...props
     },
     ref,
@@ -42,6 +79,7 @@ export const SelectContent = React.forwardRef<
           defaultMotion={motion}
           collisionPadding={10}
           className={cn(selectMenuContentVariants(), className)}
+          onKeyDownCapture={onKeyDownCapture}
           {...props}
         >
           {children}
@@ -62,6 +100,10 @@ export const SelectContent = React.forwardRef<
           )}
           sideOffset={4}
           position={position}
+          onKeyDownCapture={(event) => {
+            onKeyDownCapture?.(event);
+            if (!event.defaultPrevented) keepKeysWithSearch(event);
+          }}
           {...props}
         >
           <SelectPrimitive.Viewport className={selectViewportVariants()}>

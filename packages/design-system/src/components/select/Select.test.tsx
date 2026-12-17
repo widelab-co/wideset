@@ -1,7 +1,7 @@
 import { RiCalendarLine, RiFolderLine } from '@remixicon/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from '../avatar/Avatar';
@@ -480,7 +480,7 @@ describe('Select', () => {
       expect(handleValueChange).toHaveBeenCalledWith('');
       expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
       expect(screen.getByRole('combobox')).toHaveFocus();
-      expect(screen.getByRole('combobox')).toHaveTextContent('Select country');
+      expect(screen.getByRole('combobox', { hidden: true })).toHaveTextContent('Select country');
     });
 
     it('clears on Space', async () => {
@@ -971,28 +971,16 @@ describe('Select Keyboard navigation', () => {
       await waitFor(() => expect(search).toHaveFocus());
     });
 
-    it('ArrowDown moves focus from a composed Select.Search to the first option', async () => {
+    it('typing on an option goes into the search', async () => {
       const user = userEvent.setup();
-      render(
-        <Select defaultOpen>
-          <Select.Trigger aria-label="Country">
-            <Select.Value placeholder="Select country" />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.Search value="" onChange={() => {}} />
-            <Select.Option value="poland">Poland</Select.Option>
-            <Select.Option value="usa">USA</Select.Option>
-            <Select.Option value="germany">Germany</Select.Option>
-          </Select.Content>
-        </Select>,
-      );
-      await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
-
+      const search = await openAndWaitForSearch(user);
       await user.keyboard('{ArrowDown}');
+      await waitFor(() => expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus());
 
-      await waitFor(() => {
-        expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
-      });
+      await user.keyboard('g');
+
+      await waitFor(() => expect(search).toHaveFocus());
+      expect(search).toHaveValue('g');
     });
 
     it('maintains search focus while typing when Select has a pre-selected value', async () => {
@@ -1013,6 +1001,109 @@ describe('Select Keyboard navigation', () => {
 
       await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
     });
+  });
+});
+
+describe('Select with a composed Select.Search', () => {
+  const ComposedSearchSelect = ({ defaultValue }: { defaultValue?: string }) => {
+    const [query, setQuery] = useState('');
+    const visible = baseOptions.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()));
+    return (
+      <Select defaultOpen defaultValue={defaultValue}>
+        <Select.Trigger aria-label="Country">
+          <Select.Value placeholder="Select country" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Search
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery('')}
+          />
+          {visible.map((o) => (
+            <Select.Option key={o.value} value={o.value} disabled={o.disabled}>
+              {o.label}
+            </Select.Option>
+          ))}
+        </Select.Content>
+      </Select>
+    );
+  };
+
+  const renderAndWaitForSearch = async (defaultValue?: string) => {
+    render(<ComposedSearchSelect defaultValue={defaultValue} />);
+    await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+    return screen.getByRole('searchbox');
+  };
+
+  const moveToFirstOption = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus());
+  };
+
+  it('ArrowDown moves focus from search to the first option', async () => {
+    const user = userEvent.setup();
+    await renderAndWaitForSearch();
+
+    await user.keyboard('{ArrowDown}');
+
+    await waitFor(() => {
+      expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
+    });
+  });
+
+  it('ArrowUp on the first option returns focus to search', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('{ArrowUp}');
+
+    await waitFor(() => expect(search).toHaveFocus());
+  });
+
+  it('Shift+Tab from an option returns focus to search', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('{Shift>}{Tab}{/Shift}');
+
+    await waitFor(() => expect(search).toHaveFocus());
+  });
+
+  it('typing on an option goes into the search and filters', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('ger');
+
+    await waitFor(() => expect(search).toHaveFocus());
+    expect(search).toHaveValue('ger');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Germany']);
+  });
+
+  it('Space on an option types into the search instead of selecting', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard(' ');
+
+    await waitFor(() => expect(search).toHaveFocus());
+    expect(search).toHaveValue(' ');
+    expect(screen.getByRole('combobox', { hidden: true })).toHaveTextContent('Select country');
+  });
+
+  it('keeps search focus while typing when a value is selected', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch('usa');
+
+    await user.keyboard('x{Backspace}');
+
+    await waitFor(() => expect(screen.getByRole('option', { name: 'USA' })).toBeInTheDocument());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(search).toHaveFocus();
   });
 });
 

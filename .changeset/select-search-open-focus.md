@@ -2,4 +2,4 @@
 '@wideset/react': patch
 ---
 
-`Select.Search` keeps focus when the `Select` opens, so ArrowDown moves to the first option. Before, the first option took focus on open and ArrowDown skipped to the second.
+`Select` with a search field (`hasSearch` or `Select.Search`) keeps the field usable from the keyboard: the field has focus when the list opens, so ArrowDown goes to the first option (with `Select.Search` it skipped to the second); typing on an option goes into the field instead of jumping by typeahead; ArrowUp on the first option and Shift+Tab return to the field; and `Select.Search` keeps focus while typing when a value is selected.
