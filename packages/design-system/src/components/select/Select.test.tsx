@@ -1,5 +1,5 @@
 import { RiCalendarLine, RiFolderLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -1088,9 +1088,15 @@ describe('Select with a composed Select.Search', () => {
     const search = await renderAndWaitForSearch();
     await moveToFirstOption(user);
 
-    await user.keyboard('{AltGraph>}{Control>}{Alt>}ł{/Alt}{/Control}{/AltGraph}');
+    const typed = fireEvent.keyDown(screen.getByRole('option', { name: 'Poland' }), {
+      key: 'ł',
+      ctrlKey: true,
+      altKey: true,
+      modifierAltGraph: true,
+    });
 
-    await waitFor(() => expect(search).toHaveFocus());
+    expect(typed).toBe(true);
+    expect(search).toHaveFocus();
   });
 
   it('a character typed with Option on an option goes into the search', async () => {
@@ -1098,9 +1104,13 @@ describe('Select with a composed Select.Search', () => {
     const search = await renderAndWaitForSearch();
     await moveToFirstOption(user);
 
-    await user.keyboard('{Alt>}ł{/Alt}');
+    const typed = fireEvent.keyDown(screen.getByRole('option', { name: 'Poland' }), {
+      key: 'ł',
+      altKey: true,
+    });
 
-    await waitFor(() => expect(search).toHaveFocus());
+    expect(typed).toBe(true);
+    expect(search).toHaveFocus();
   });
 
   it('a Ctrl shortcut on an option stays on the option', async () => {
