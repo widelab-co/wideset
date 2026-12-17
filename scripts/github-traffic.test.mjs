@@ -10,9 +10,10 @@ import {
   mergeRows,
   npmRows,
   pageRows,
+  PAGES,
   parseServiceAccount,
-  referrerRows,
   request,
+  runDates,
   storedRows,
 } from './github-traffic.mjs';
 
@@ -88,7 +89,7 @@ describe('mergeRows', () => {
       ['2026-12-02', 4, 4, 4, 4],
       ['2026-12-01', 3, 3, 3, 3],
     ];
-    assert.deepEqual(mergeRows(stored, fresh, 1), [
+    assert.deepEqual(mergeRows(stored, fresh, DAILY), [
       ['2026-11-01', 1, 1, 1, 1],
       ['2026-12-01', 3, 3, 3, 3],
       ['2026-12-02', 4, 4, 4, 4],
@@ -102,39 +103,50 @@ describe('mergeRows', () => {
       [at('2026-12-01', 60, 8), at('2026-12-02', 9, 1)],
       null,
     );
-    assert.deepEqual(mergeRows(stored, fresh, 1), [
+    assert.deepEqual(mergeRows(stored, fresh, DAILY), [
       ['2026-12-01', 11, 4, 60, 8, 20],
       ['2026-12-02', 5, 2, 9, 1, ''],
     ]);
   });
 
-  it('keeps one referrer row per source and run date', () => {
-    const referrers = [
-      { referrer: 'Google', count: 1, uniques: 1 },
-      { referrer: 'github.com', count: 5, uniques: 2 },
+  it('never lowers a stored CI count, and raises it', () => {
+    const stored = [
+      ['2026-12-01', 10, 3, 50, 7, 20],
+      ['2026-12-02', 10, 3, 50, 7, ''],
+      ['2026-12-03', 10, 3, 50, 7, 4],
     ];
-    const first = mergeRows([], referrerRows('2026-12-01', referrers), 2);
-    const sameDay = mergeRows(first, referrerRows('2026-12-01', referrers), 2);
-    const nextDay = mergeRows(sameDay, referrerRows('2026-12-02', referrers), 2);
-    assert.equal(sameDay.length, 2);
-    assert.equal(nextDay.length, 4);
+    const fresh = [
+      ['2026-12-01', 10, 3, 50, 7, 0],
+      ['2026-12-02', 10, 3, 50, 7, 6],
+      ['2026-12-03', 10, 3, 50, 7, 9],
+    ];
+    assert.deepEqual(
+      mergeRows(stored, fresh, DAILY).map((row) => row[5]),
+      [20, 6, 9],
+    );
+  });
+
+  it('replaces the whole day in a snapshot tab and keeps the other days', () => {
+    const page = (path, count) => ({ path, title: path, count, uniques: 1 });
+    const yesterday = pageRows('2026-12-01', [page('/a', 9)]);
+    const morning = pageRows('2026-12-02', [page('/a', 8), page('/b', 5)]);
+    const evening = pageRows('2026-12-02', [page('/a', 7), page('/c', 6)]);
+    const stored = mergeRows(yesterday, morning, PAGES);
+    assert.deepEqual(mergeRows(stored, evening, PAGES), [
+      ['2026-12-01', '/a', 9, 1],
+      ['2026-12-02', '/a', 7, 1],
+      ['2026-12-02', '/c', 6, 1],
+    ]);
   });
 });
 
-describe('pageRows', () => {
-  it('keeps one row per page and run date', () => {
-    const paths = [
-      { path: '/widelab-co/wideset', title: 'Wideset', count: 9, uniques: 4 },
-      { path: '/widelab-co/wideset/pulls', title: 'Pull requests', count: 5, uniques: 2 },
-    ];
-    const first = mergeRows([], pageRows('2026-12-01', paths), 2);
-    const sameDay = mergeRows(first, pageRows('2026-12-01', paths), 2);
-    const nextDay = mergeRows(sameDay, pageRows('2026-12-02', paths), 2);
-    assert.deepEqual(sameDay, [
-      ['2026-12-01', '/widelab-co/wideset', 9, 4],
-      ['2026-12-01', '/widelab-co/wideset/pulls', 5, 2],
+describe('runDates', () => {
+  it('adds the day before the earliest date', () => {
+    assert.deepEqual(runDates(new Set(['2026-12-02', '2026-12-01'])), [
+      '2026-11-30',
+      '2026-12-02',
+      '2026-12-01',
     ]);
-    assert.equal(nextDay.length, 4);
   });
 });
 

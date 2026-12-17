@@ -5,10 +5,11 @@
 //
 // Tab `daily`: one row per day. Each run writes the whole 14-day window again, so a missed run
 // leaves no gap. GitHub does not say who cloned: `ci_clones` estimates our own CI's part of `clones`
-// by counting the checkout steps of every workflow run, and the rest is not only people.
+// by counting the checkout steps of every workflow run, and the rest is not only people. A stored
+// estimate only goes up: a later run can miss jobs that started long after their run was created.
 // Tabs `referrers` and `pages`: one row per source, or per visited page, and run date. GitHub gives
 // its top ten of each as 14-day totals, so those numbers overlap from day to day and must not be
-// added up.
+// added up. A second run on the same day replaces that day's rows.
 // Tab `repository`: the totals on each run date. Tab `npm`: downloads per package and day, for the
 // last year on every run.
 //
@@ -20,16 +21,17 @@ export const DAILY = {
   title: 'daily',
   header: ['date', 'views', 'unique_visitors', 'clones', 'unique_cloners', 'ci_clones'],
   keyColumns: 1,
+  highestColumn: 5,
 };
 export const REFERRERS = {
   title: 'referrers',
   header: ['date', 'referrer', 'views_last_14_days', 'unique_visitors_last_14_days'],
-  keyColumns: 2,
+  snapshot: true,
 };
 export const PAGES = {
   title: 'pages',
   header: ['date', 'path', 'views_last_14_days', 'unique_visitors_last_14_days'],
-  keyColumns: 2,
+  snapshot: true,
 };
 export const REPOSITORY = {
   title: 'repository',
@@ -92,21 +94,37 @@ export function npmRows(name, downloads) {
   return days.map(({ day, downloads: count }) => [day, name, count]);
 }
 
+const byDate = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+
 /**
- * Adds `fresh` to the `stored` rows; a fresh row replaces the stored row with the same key. A null
- * cell keeps the stored value, or stays empty when there is none.
+ * Adds `fresh` to the `stored` rows of a tab. In a `snapshot` tab the fresh rows replace every stored
+ * row of their dates. Elsewhere a fresh row replaces the stored row with the same key; a null cell
+ * keeps the stored value, or stays empty when there is none, and `highestColumn` never goes down.
  */
-export function mergeRows(stored, fresh, keyColumns) {
+export function mergeRows(stored, fresh, { keyColumns, highestColumn, snapshot }) {
+  if (snapshot) {
+    const dates = new Set(fresh.map(([date]) => date));
+    return [...stored.filter(([date]) => !dates.has(date)), ...fresh].sort(byDate);
+  }
   const key = (row) => JSON.stringify(row.slice(0, keyColumns));
   const rows = new Map(stored.map((row) => [key(row), row]));
   for (const row of fresh) {
     const old = rows.get(key(row)) ?? [];
-    rows.set(
-      key(row),
-      row.map((cell, i) => cell ?? old[i] ?? ''),
-    );
+    const merged = row.map((cell, i) => {
+      if (cell === null) return old[i] ?? '';
+      return i === highestColumn ? Math.max(cell, Number(old[i]) || 0) : cell;
+    });
+    rows.set(key(row), merged);
   }
-  return [...rows.values()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  return [...rows.values()].sort(byDate);
+}
+
+/** The dates to look CI runs up for: the day before too, whose runs can start jobs after midnight. */
+export function runDates(dates) {
+  const [first] = [...dates].sort();
+  if (!first) return [];
+  const before = new Date(Date.parse(first) - 86_400_000).toISOString().slice(0, 10);
+  return [before, ...dates];
 }
 
 /** The rows under the header. Throws when the tab holds something this script did not write. */
@@ -192,14 +210,6 @@ async function main() {
         'X-GitHub-Api-Version': '2022-11-28',
       },
     });
-  const [{ views }, { clones }, referrers, paths, totals] = await Promise.all([
-    github('/traffic/views'),
-    github('/traffic/clones'),
-    github('/traffic/popular/referrers'),
-    github('/traffic/popular/paths'),
-    github(''),
-  ]);
-
   const pages = async (path, key) => {
     const items = [];
     for (let page = 1; ; page++) {
@@ -237,64 +247,84 @@ async function main() {
 
   const { sheets: tabs } = await sheets('tabs', '?fields=sheets.properties.title');
   const titles = tabs.map(({ properties }) => properties.title);
-  const missing = [DAILY, REFERRERS, PAGES, REPOSITORY, NPM].filter(
-    ({ title }) => !titles.includes(title),
-  );
-  if (missing.length > 0) {
-    await sheets('add tabs', ':batchUpdate', {
+
+  const save = async (tab, fresh) => {
+    if (!titles.includes(tab.title)) {
+      await sheets(`add ${tab.title}`, ':batchUpdate', {
+        method: 'POST',
+        body: JSON.stringify({ requests: [{ addSheet: { properties: { title: tab.title } } }] }),
+      });
+      titles.push(tab.title);
+    }
+    const range = `${tab.title}!A:${String.fromCharCode(64 + tab.header.length)}`;
+    const { values = [] } = await sheets(
+      `read ${tab.title}`,
+      `/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE`,
+    );
+    const rows = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab)];
+    // Blank rows clear what is left at the end when a snapshot has fewer rows than before.
+    while (rows.length < values.length) rows.push(tab.header.map(() => ''));
+    // RAW: a referrer's name is outside text and must never run as a formula.
+    await sheets(`write ${tab.title}`, '/values:batchUpdate', {
       method: 'POST',
       body: JSON.stringify({
-        requests: missing.map(({ title }) => ({ addSheet: { properties: { title } } })),
+        valueInputOption: 'RAW',
+        data: [{ range: `${tab.title}!A1`, values: rows }],
       }),
-    });
-  }
-
-  const save = async (updates) => {
-    const data = [];
-    for (const [tab, fresh] of updates) {
-      const range = `${tab.title}!A:${String.fromCharCode(64 + tab.header.length)}`;
-      const { values = [] } = await sheets(
-        `read ${tab.title}`,
-        `/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE`,
-      );
-      const rows = mergeRows(storedRows(values, tab), fresh, tab.keyColumns);
-      data.push({ range: `${tab.title}!A1`, values: [tab.header, ...rows] });
-    }
-    // RAW: a referrer's name is outside text and must never run as a formula.
-    await sheets('write', '/values:batchUpdate', {
-      method: 'POST',
-      body: JSON.stringify({ valueInputOption: 'RAW', data }),
     });
   };
 
-  const today = new Date().toISOString().slice(0, 10);
-  await save([
-    [REFERRERS, referrerRows(today, referrers)],
-    [PAGES, pageRows(today, paths)],
-    [REPOSITORY, [[today, totals.stargazers_count, totals.forks_count, totals.subscribers_count]]],
-    [DAILY, dailyRows(views, clones, null)],
-  ]);
-  console.log('Visits, clones, referrers, pages and repository totals saved to the sheet.');
+  /** Each part runs on its own: one that fails turns the run red and does not stop the others. */
+  const part = async (label, run) => {
+    try {
+      await run();
+      console.log(`${label}: saved.`);
+    } catch (error) {
+      console.error(`::error::${label}: not saved. ${error.message}`);
+      process.exitCode = 1;
+    }
+  };
 
-  // After the save: this takes hundreds of requests, and its failure must not lose the numbers above.
+  const today = new Date().toISOString().slice(0, 10);
+  let traffic;
+  await part('Visits and clones', async () => {
+    const [{ views }, { clones }] = await Promise.all([
+      github('/traffic/views'),
+      github('/traffic/clones'),
+    ]);
+    traffic = { views, clones };
+    await save(DAILY, dailyRows(views, clones, null));
+  });
+  await part('Referrers', async () => {
+    await save(REFERRERS, referrerRows(today, await github('/traffic/popular/referrers')));
+  });
+  await part('Pages', async () => {
+    await save(PAGES, pageRows(today, await github('/traffic/popular/paths')));
+  });
+  await part('Repository totals', async () => {
+    const { stargazers_count, forks_count, subscribers_count } = await github('');
+    await save(REPOSITORY, [[today, stargazers_count, forks_count, subscribers_count]]);
+  });
+  await part('npm downloads', async () => {
+    const rows = await Promise.all(
+      NPM_PACKAGES.map(async (name) => {
+        const url = `https://api.npmjs.org/downloads/range/last-year/${name}`;
+        return npmRows(name, (await request(`npm ${name}`, url)).downloads);
+      }),
+    );
+    await save(NPM, rows.flat());
+  });
+
+  // Last: this takes hundreds of requests and can run into the job's time limit.
+  if (!traffic) return;
+  const { views, clones } = traffic;
   const dates = new Set([...views, ...clones].map(({ timestamp }) => timestamp.slice(0, 10)));
-  const jobs = await ciJobs(dates).catch((error) => {
+  const jobs = await ciJobs(runDates(dates)).catch((error) => {
     console.log(`::warning::ci_clones not updated: ${error.message}`);
     return null;
   });
-  if (jobs) {
-    await save([[DAILY, dailyRows(views, clones, checkoutsByDay(jobs))]]);
-    console.log('CI clones saved to the sheet.');
-  }
-
-  const npm = await Promise.all(
-    NPM_PACKAGES.map(async (name) => {
-      const url = `https://api.npmjs.org/downloads/range/last-year/${name}`;
-      return npmRows(name, (await request(`npm ${name}`, url)).downloads);
-    }),
-  );
-  await save([[NPM, npm.flat()]]);
-  console.log('npm downloads saved to the sheet.');
+  if (!jobs) return;
+  await part('CI clones', () => save(DAILY, dailyRows(views, clones, checkoutsByDay(jobs))));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
