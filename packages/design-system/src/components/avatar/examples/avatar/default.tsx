@@ -1,7 +1,7 @@
 /** The playground's stage: a group of four avatars with an overflow count, the group's props set from the rail. */
 import { Avatar, type AvatarProps } from '@wideset/react';
 
-export default function AvatarDefault(props: AvatarProps) {
+export default function AvatarDefault(props: Omit<AvatarProps, 'ref'>) {
   return (
     <Avatar.Group {...props}>
       <Avatar initials="AK" />

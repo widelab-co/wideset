@@ -1,5 +1,5 @@
 import * as SelectPrimitive from '@radix-ui/react-select';
-import * as React from 'react';
+import type * as React from 'react';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { useSelectContext } from './Select.context';
@@ -11,10 +11,7 @@ import type {
 import { SelectOptionBody } from './SelectOptionBody';
 import { SelectOptionContent } from './SelectOptionContent';
 
-export const SelectOption = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Item>,
-  SelectOptionProps
->((optionProps, ref) => {
+export const SelectOption = ({ ref, ...optionProps }: SelectOptionProps) => {
   const {
     className,
     children,
@@ -38,7 +35,7 @@ export const SelectOption = React.forwardRef<
     <SelectPrimitive.Item
       ref={ref}
       data-slot="select-option"
-      value={value as React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>['value']}
+      value={value as React.ComponentProps<typeof SelectPrimitive.Item>['value']}
       textValue={textValue}
       disabled={disabled}
       {...primitiveProps}
@@ -70,6 +67,6 @@ export const SelectOption = React.forwardRef<
       <SelectOptionContent>{children}</SelectOptionContent>
     </SelectOptionBody>
   );
-});
+};
 
 SelectOption.displayName = 'Select.Option';

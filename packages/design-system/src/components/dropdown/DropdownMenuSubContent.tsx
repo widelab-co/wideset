@@ -1,5 +1,5 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { type ComponentRef, forwardRef, useContext } from 'react';
+import { useContext } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { DropdownMenuPortalContext, useDropdownMenuContext } from './DropdownMenu.context';
@@ -10,10 +10,12 @@ import {
   dropdownMenuContentMotionVariants,
 } from './DropdownMenu.variants';
 
-export const DropdownMenuSubContent = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.SubContent>,
-  DropdownMenuSubContentProps
->(({ className, collisionPadding = dropdownMenuCollisionPadding, ...props }, ref) => {
+export const DropdownMenuSubContent = ({
+  ref,
+  className,
+  collisionPadding = dropdownMenuCollisionPadding,
+  ...props
+}: DropdownMenuSubContentProps) => {
   const { motion } = useDropdownMenuContext();
   const { container, hasExplicitPortal } = useContext(DropdownMenuPortalContext);
 
@@ -40,6 +42,6 @@ export const DropdownMenuSubContent = forwardRef<
       {content}
     </DropdownMenuPrimitive.Portal>
   );
-});
+};
 
 DropdownMenuSubContent.displayName = 'DropdownMenu.SubContent';

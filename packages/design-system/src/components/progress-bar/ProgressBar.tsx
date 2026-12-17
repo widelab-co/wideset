@@ -20,86 +20,79 @@ import { ProgressBarLabel } from './ProgressBarLabel';
 import { ProgressBarTrack } from './ProgressBarTrack';
 import { ProgressBarValue } from './ProgressBarValue';
 
-const ProgressBar = React.forwardRef<
-  React.ComponentRef<typeof ProgressPrimitive.Root>,
-  ProgressBarProps
->(
-  (
-    {
-      className,
-      value: valueProp,
-      max: maxProp,
-      status = 'default',
-      type = 'bar',
-      defaultMotion,
-      asChild,
-      children,
-      ...props
-    },
-    ref,
-  ) => {
-    const motion = useDefaultMotion(defaultMotion);
-    const [labelIds, registerLabel] = usePartIds();
-    const [descriptionIds, registerDescription] = usePartIds();
-    const labelId = labelIds[labelIds.length - 1];
-    const descriptionId = descriptionIds[descriptionIds.length - 1];
+const ProgressBar = (({
+  ref,
+  className,
+  value: valueProp,
+  max: maxProp,
+  status = 'default',
+  type = 'bar',
+  defaultMotion,
+  asChild,
+  children,
+  ...props
+}: ProgressBarProps) => {
+  const motion = useDefaultMotion(defaultMotion);
+  const [labelIds, registerLabel] = usePartIds();
+  const [descriptionIds, registerDescription] = usePartIds();
+  const labelId = labelIds[labelIds.length - 1];
+  const descriptionId = descriptionIds[descriptionIds.length - 1];
 
-    useInvalidPropWarnings(valueProp, maxProp);
-    const max = validateMax(maxProp);
-    const value = validateValue(valueProp, max);
-    const percent = Math.round((value / max) * 100);
+  useInvalidPropWarnings(valueProp, maxProp);
+  const max = validateMax(maxProp);
+  const value = validateValue(valueProp, max);
+  const percent = Math.round((value / max) * 100);
 
-    const context = React.useMemo<ProgressBarContextValue>(
-      () => ({ value, max, percent, status, type, motion, registerLabel, registerDescription }),
-      [value, max, percent, status, type, motion, registerLabel, registerDescription],
-    );
+  const context = React.useMemo<ProgressBarContextValue>(
+    () => ({ value, max, percent, status, type, motion, registerLabel, registerDescription }),
+    [value, max, percent, status, type, motion, registerLabel, registerDescription],
+  );
 
-    const labelledBy = props['aria-labelledby'] || labelId;
-    const label = props['aria-label'] || (labelledBy ? undefined : 'Progress');
-    const describedBy =
-      [props['aria-describedby'], descriptionId].filter(Boolean).join(' ') || undefined;
+  const labelledBy = props['aria-labelledby'] || labelId;
+  const label = props['aria-label'] || (labelledBy ? undefined : 'Progress');
+  const describedBy =
+    [props['aria-describedby'], descriptionId].filter(Boolean).join(' ') || undefined;
 
-    const semantics = {
-      role: 'progressbar',
-      'aria-valuenow': value,
-      'aria-valuemin': 0,
-      'aria-valuemax': max,
-    } as const;
+  const semantics = {
+    role: 'progressbar',
+    'aria-valuenow': value,
+    'aria-valuemin': 0,
+    'aria-valuemax': max,
+  } as const;
 
-    const isSlotted =
-      Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
-    const content = isSlotted ? (
-      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
-    ) : hasContent(children) ? (
-      children
-    ) : (
-      <ProgressBarTrack />
-    );
+  const isSlotted =
+    Boolean(asChild) && React.isValidElement(children) && children.type !== React.Fragment;
+  const content = isSlotted ? (
+    React.cloneElement(children as React.ReactElement<Record<string, unknown>>, semantics)
+  ) : hasContent(children) ? (
+    children
+  ) : (
+    <ProgressBarTrack />
+  );
 
-    return (
-      <ProgressBarContext value={context}>
-        <ProgressPrimitive.Root
-          ref={ref}
-          value={value}
-          max={max}
-          asChild={isSlotted}
-          getValueLabel={omitValueText}
-          data-slot="progress-bar"
-          data-type={type}
-          data-status={status}
-          {...props}
-          aria-label={label}
-          aria-labelledby={labelledBy}
-          aria-describedby={describedBy}
-          {...semantics}
-          className={cn(progressBarRootVariants({ type }), className)}
-        >
-          {content}
-        </ProgressPrimitive.Root>
-      </ProgressBarContext>
-    );
-  },
-) as ProgressBarWithSubComponents;
+  return (
+    <ProgressBarContext value={context}>
+      <ProgressPrimitive.Root
+        ref={ref}
+        value={value}
+        max={max}
+        asChild={isSlotted}
+        getValueLabel={omitValueText}
+        data-slot="progress-bar"
+        data-type={type}
+        data-status={status}
+        {...props}
+        aria-label={label}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
+        {...semantics}
+        className={cn(progressBarRootVariants({ type }), className)}
+      >
+        {content}
+      </ProgressPrimitive.Root>
+    </ProgressBarContext>
+  );
+}) as ProgressBarWithSubComponents;
 ProgressBar.displayName = 'ProgressBar';
 
 ProgressBar.Header = ProgressBarHeader;

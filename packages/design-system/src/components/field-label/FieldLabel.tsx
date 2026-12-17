@@ -8,27 +8,31 @@ import { FieldLabelRequiredIndicator } from './FieldLabelRequiredIndicator';
 import { FieldLabelSuffix } from './FieldLabelSuffix';
 import { FieldLabelTooltip } from './FieldLabelTooltip';
 
-export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(
-  ({ children, required = false, className, ...props }, ref) => {
-    const context = React.useMemo(() => ({ required }), [required]);
+export const FieldLabel = (({
+  ref,
+  children,
+  required = false,
+  className,
+  ...props
+}: FieldLabelProps) => {
+  const context = React.useMemo(() => ({ required }), [required]);
 
-    return (
-      <FieldLabelContext value={context}>
-        <label
-          ref={ref}
-          data-slot="field-label"
-          className={cn(
-            'text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere',
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </label>
-      </FieldLabelContext>
-    );
-  },
-) as FieldLabelWithSubComponents;
+  return (
+    <FieldLabelContext value={context}>
+      <label
+        ref={ref}
+        data-slot="field-label"
+        className={cn(
+          'text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </label>
+    </FieldLabelContext>
+  );
+}) as FieldLabelWithSubComponents;
 
 FieldLabel.displayName = 'FieldLabel';
 

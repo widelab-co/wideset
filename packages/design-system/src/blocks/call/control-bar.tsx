@@ -11,7 +11,7 @@ import {
   RiVideoOnLine,
 } from '@remixicon/react';
 import { Button, IconButton, type IconButtonProps, Popup, Tooltip } from '@wideset/react';
-import { forwardRef, type ReactNode, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 /** The side panel's tabs, in the order the bar and the panel list them. */
 export type PanelTab = 'notes' | 'chat' | 'people';
@@ -26,10 +26,7 @@ type ToggleProps = Omit<IconButtonProps, 'aria-label' | 'aria-pressed'> & {
  * A toggle on the bar: quiet when off, a neutral fill when on (Wideset's secondary fill), never a
  * colour, so the bar's only red stays Leave. It forwards its ref so a popup can anchor to it.
  */
-const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
-  { label, pressed, ...props },
-  ref,
-) {
+const Toggle = function Toggle({ ref, label, pressed, ...props }: ToggleProps) {
   return (
     <IconButton
       ref={ref}
@@ -40,7 +37,7 @@ const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
       {...props}
     />
   );
-});
+};
 
 /** Names a control on hover and focus, above it; the control keeps its own `aria-label`. */
 function Hint({ label, children }: { label: string; children: ReactNode }) {

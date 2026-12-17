@@ -1,9 +1,9 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { helperTextVariants } from './HelperText.variants';
 
-export type HelperTextProps = HTMLAttributes<HTMLSpanElement> &
+export type HelperTextProps = ComponentProps<'span'> &
   VariantProps<typeof helperTextVariants> & {
     showIcon?: boolean;
   };

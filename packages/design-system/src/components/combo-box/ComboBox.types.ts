@@ -13,7 +13,7 @@ import type { ComboBoxTrigger } from './ComboBoxTrigger';
 
 /** A searchable selection control that can accept custom values. Name it with `aria-label` or `aria-labelledby`; a `<label htmlFor>` does not reach it. */
 export type ComboBoxProps = Omit<
-  React.ComponentPropsWithoutRef<'div'>,
+  React.ComponentProps<'div'>,
   'children' | 'className' | 'onChange' | 'defaultValue'
 > &
   MotionProps & {
@@ -60,7 +60,7 @@ export type ComboBoxWithSubComponents = React.FC<ComboBoxProps> & {
 export type ComboBoxOption = SelectOptionType;
 
 /** The content surface rendered within `ComboBox`. */
-export type ComboBoxContentProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'children'> &
+export type ComboBoxContentProps = Omit<React.ComponentProps<'div'>, 'children'> &
   MotionProps & {
     /** Composed content, or a render function called for each filtered option. */
     children?: React.ReactNode | ((option: ComboBoxOption) => React.ReactNode);
@@ -96,7 +96,7 @@ export type ComboBoxRootProps = React.ComponentProps<typeof Popup> &
   };
 
 /** An individual item within `ComboBox`. */
-export type ComboBoxItemProps = React.ComponentPropsWithoutRef<'li'> &
+export type ComboBoxItemProps = React.ComponentProps<'li'> &
   MotionProps & {
     /** Option value this item represents. Must match the `value` of an option passed to the parent `ComboBox` to inherit its label, prefix, and disabled state. */
     value: string;
@@ -111,7 +111,7 @@ export type ComboBoxItemProps = React.ComponentPropsWithoutRef<'li'> &
   };
 
 /** The control that opens or toggles the associated content. */
-export type ComboBoxTriggerProps = React.ComponentPropsWithoutRef<'div'> &
+export type ComboBoxTriggerProps = React.ComponentProps<'div'> &
   MotionProps & {
     /** Controls the height, padding, and typography size of the trigger. */
     size?: TextInputProps['size'];

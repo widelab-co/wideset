@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { AriaAttributes } from 'react';
+import type { AriaAttributes, RefAttributes } from 'react';
 import type { Matcher, PropsBase, PropsRange } from 'react-day-picker';
 
 import type { MotionProps } from '../../motion/Motion.types';
@@ -44,7 +44,8 @@ type DateRangePickerDefaultValue =
     };
 
 /** A date range picker with optional presets. */
-export type DateRangePickerProps = DateRangePickerVariants &
+export type DateRangePickerProps = RefAttributes<HTMLButtonElement> &
+  DateRangePickerVariants &
   MotionProps &
   Omit<
     PropsBase,

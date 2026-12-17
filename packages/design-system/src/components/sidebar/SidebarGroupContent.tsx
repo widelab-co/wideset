@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useSidebarGroupContext } from './Sidebar.context';
@@ -10,26 +9,24 @@ import { sidebarGroupContentVariants } from './SidebarGroup.variants';
  * members (a group headed by an item) are hidden too: the rail shows the head's icon alone and
  * the open state comes back when the sidebar expands. A collapsible section keeps its rows.
  */
-const SidebarGroupContent = React.forwardRef<HTMLDivElement, SidebarGroupContentProps>(
-  ({ className, children, ...props }, ref) => {
-    const { isOpen, contentId } = useSidebarGroupContext();
+const SidebarGroupContent = ({ ref, className, children, ...props }: SidebarGroupContentProps) => {
+  const { isOpen, contentId } = useSidebarGroupContext();
 
-    return (
-      <div
-        ref={ref}
-        data-slot="sidebar-group-content"
-        data-state={isOpen ? 'open' : 'closed'}
-        // Keep: `hidden` loses to `flex` in an app without Tailwind's preflight.
-        className={cn(sidebarGroupContentVariants(), !isOpen && 'hidden', className)}
-        {...props}
-        id={contentId}
-        hidden={!isOpen}
-      >
-        {children}
-      </div>
-    );
-  },
-);
+  return (
+    <div
+      ref={ref}
+      data-slot="sidebar-group-content"
+      data-state={isOpen ? 'open' : 'closed'}
+      // Keep: `hidden` loses to `flex` in an app without Tailwind's preflight.
+      className={cn(sidebarGroupContentVariants(), !isOpen && 'hidden', className)}
+      {...props}
+      id={contentId}
+      hidden={!isOpen}
+    >
+      {children}
+    </div>
+  );
+};
 
 SidebarGroupContent.displayName = 'Sidebar.GroupContent';
 

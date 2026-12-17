@@ -1,12 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  AnchorHTMLAttributes,
-  ForwardRefExoticComponent,
-  MouseEventHandler,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, MouseEventHandler, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ButtonTruncatedTextProps } from './Button.types';
@@ -17,7 +10,7 @@ import type { linkButtonVariants } from './LinkButton.variants';
 export type LinkButtonTruncatedTextProps = ButtonTruncatedTextProps;
 
 /** A navigation link styled as a button. */
-export type LinkButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> &
+export type LinkButtonProps = ComponentProps<'a'> &
   MotionProps &
   VariantProps<typeof linkButtonVariants> & {
     /** Whether to render the link button styling onto its child element via Radix Slot. */
@@ -36,8 +29,6 @@ export type LinkButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> &
     underlined?: boolean;
   };
 
-export type LinkButtonWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<LinkButtonProps> & RefAttributes<HTMLAnchorElement>
-> & {
+export type LinkButtonWithSubComponents = FC<LinkButtonProps> & {
   TruncatedText: typeof ButtonTruncatedText;
 };

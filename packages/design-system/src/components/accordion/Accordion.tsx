@@ -1,5 +1,4 @@
 import * as RadixAccordion from '@radix-ui/react-accordion';
-import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -12,24 +11,30 @@ import { AccordionItem } from './AccordionItem';
 import { AccordionTitle } from './AccordionTitle';
 import { AccordionTrigger } from './AccordionTrigger';
 
-const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
-  ({ className, children, contained, defaultMotion, headingLevel = 3, ...props }, ref) => {
-    const motion = useDefaultMotion(defaultMotion);
+const Accordion = (({
+  ref,
+  className,
+  children,
+  contained,
+  defaultMotion,
+  headingLevel = 3,
+  ...props
+}: AccordionProps) => {
+  const motion = useDefaultMotion(defaultMotion);
 
-    return (
-      <AccordionContext value={{ contained, motion, headingLevel }}>
-        <RadixAccordion.Root
-          ref={ref}
-          className={cn('w-full', contained && 'space-y-ws-5', className)}
-          data-slot="accordion"
-          {...props}
-        >
-          {children}
-        </RadixAccordion.Root>
-      </AccordionContext>
-    );
-  },
-) as AccordionWithSubComponents;
+  return (
+    <AccordionContext value={{ contained, motion, headingLevel }}>
+      <RadixAccordion.Root
+        ref={ref}
+        className={cn('w-full', contained && 'space-y-ws-5', className)}
+        data-slot="accordion"
+        {...props}
+      >
+        {children}
+      </RadixAccordion.Root>
+    </AccordionContext>
+  );
+}) as AccordionWithSubComponents;
 
 Accordion.displayName = 'Accordion';
 Accordion.Item = AccordionItem;

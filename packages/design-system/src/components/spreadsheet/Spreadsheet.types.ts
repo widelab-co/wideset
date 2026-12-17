@@ -1,12 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  RefAttributes,
-  TdHTMLAttributes,
-  ThHTMLAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { spreadsheetCellVariants } from './Spreadsheet.variants';
@@ -30,7 +23,7 @@ export type SpreadsheetAlign = NonNullable<VariantProps<typeof spreadsheetCellVa
  * Attributes and `ref` go to the scroll container (size it with `className`); `aria-label`,
  * `aria-labelledby` and `aria-describedby` name the grid itself, the inner `<table role="grid">`.
  */
-export type SpreadsheetProps = HTMLAttributes<HTMLDivElement> &
+export type SpreadsheetProps = ComponentProps<'div'> &
   Pick<VariantProps<typeof spreadsheetCellVariants>, 'size'> & {
     /**
      * How many leading columns stay in place while the grid scrolls sideways. `1` pins the row
@@ -42,16 +35,16 @@ export type SpreadsheetProps = HTMLAttributes<HTMLDivElement> &
   };
 
 /** The head of the grid: the column header row, and any row you add under it. */
-export type SpreadsheetHeadProps = HTMLAttributes<HTMLTableSectionElement>;
+export type SpreadsheetHeadProps = ComponentProps<'tbody'>;
 
 /** The body of the grid: one `Spreadsheet.Row` per record. */
-export type SpreadsheetBodyProps = HTMLAttributes<HTMLTableSectionElement>;
+export type SpreadsheetBodyProps = ComponentProps<'tbody'>;
 
 /** A row of cells. */
-export type SpreadsheetRowProps = HTMLAttributes<HTMLTableRowElement>;
+export type SpreadsheetRowProps = ComponentProps<'tr'>;
 
 /** A column header cell (`<th scope="col">`): type icon, label and column menu trigger. */
-export type SpreadsheetColumnHeaderProps = ThHTMLAttributes<HTMLTableCellElement> & {
+export type SpreadsheetColumnHeaderProps = ComponentProps<'th'> & {
   /**
    * Horizontal alignment of the header content.
    * @default 'left'
@@ -75,13 +68,13 @@ export type SpreadsheetColumnHeaderIconProps = RemixiconProps & {
  * The chevron after a column header's label: a button that opens the column's menu. Wrap it in
  * `DropdownMenu.Trigger asChild`.
  */
-export type SpreadsheetColumnHeaderTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type SpreadsheetColumnHeaderTriggerProps = ComponentProps<'button'> & {
   /** Names the button for screen readers, e.g. "Customers options". */
   'aria-label': string;
 };
 
 /** A row header cell (`<th scope="row">`), the row's number. */
-export type SpreadsheetRowHeaderProps = ThHTMLAttributes<HTMLTableCellElement> & {
+export type SpreadsheetRowHeaderProps = ComponentProps<'th'> & {
   /**
    * Horizontal alignment of the content.
    * @default 'center'
@@ -94,7 +87,7 @@ export type SpreadsheetRowHeaderProps = ThHTMLAttributes<HTMLTableCellElement> &
  * `Checkbox`, `Avatar` and a name …) sized for the grid. Text and mixed content stay on one line
  * and end in an ellipsis when the column is narrower.
  */
-export type SpreadsheetCellProps = TdHTMLAttributes<HTMLTableCellElement> & {
+export type SpreadsheetCellProps = ComponentProps<'td'> & {
   /**
    * Horizontal alignment of the content. Right-align numbers and amounts.
    * @default 'left'
@@ -102,9 +95,7 @@ export type SpreadsheetCellProps = TdHTMLAttributes<HTMLTableCellElement> & {
   align?: SpreadsheetAlign;
 };
 
-export type SpreadsheetWithSubComponents = ForwardRefExoticComponent<
-  SpreadsheetProps & RefAttributes<HTMLDivElement>
-> & {
+export type SpreadsheetWithSubComponents = FC<SpreadsheetProps> & {
   Body: typeof SpreadsheetBody;
   Cell: typeof SpreadsheetCell;
   ColumnHeader: typeof SpreadsheetColumnHeader;

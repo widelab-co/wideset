@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Tooltip } from '../tooltip/Tooltip';
@@ -17,10 +17,14 @@ import { progressTrackerStepVariants } from './ProgressTracker.variants';
  */
 type ProgressTrackerStep = ProgressTrackerStepData;
 
-const ProgressTrackerStep = React.forwardRef<
-  HTMLDivElement | HTMLButtonElement,
-  ProgressTrackerStepProps
->(({ className, status, tooltip, stepIndex = 0, ...props }, ref) => {
+const ProgressTrackerStep = ({
+  ref,
+  className,
+  status,
+  tooltip,
+  stepIndex = 0,
+  ...props
+}: ProgressTrackerStepProps) => {
   const { activeStep, interactive, onStepClick, stepAriaLabel } = useProgressTrackerContext();
 
   const computedStatus =
@@ -43,14 +47,14 @@ const ProgressTrackerStep = React.forwardRef<
       }}
       className={stepBaseClassName}
       data-slot="progress-tracker-step"
-      {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+      {...(props as React.ComponentProps<'button'>)}
     />
   ) : (
     <div
       ref={ref as React.Ref<HTMLDivElement>}
       className={stepBaseClassName}
       data-slot="progress-tracker-step"
-      {...(props as React.HTMLAttributes<HTMLDivElement>)}
+      {...(props as React.ComponentProps<'div'>)}
     />
   );
 
@@ -68,7 +72,7 @@ const ProgressTrackerStep = React.forwardRef<
   }
 
   return stepElement;
-});
+};
 
 ProgressTrackerStep.displayName = 'ProgressTracker.Step';
 

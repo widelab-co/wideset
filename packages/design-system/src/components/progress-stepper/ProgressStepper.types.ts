@@ -1,9 +1,9 @@
 import type { VariantProps } from 'class-variance-authority';
 import type {
+  ComponentProps,
   ComponentType,
-  ForwardRefExoticComponent,
+  FC,
   HTMLAttributes,
-  PropsWithoutRef,
   ReactNode,
   RefAttributes,
 } from 'react';
@@ -13,7 +13,7 @@ import type { progressStepperIconVariants } from './ProgressStepper.variants';
 export type ProgressStepperOrientation = 'horizontal' | 'vertical';
 
 /** A sequence of named steps showing workflow progress. */
-export type ProgressStepperProps = Omit<HTMLAttributes<HTMLOListElement>, 'children'> & {
+export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
   /** Array-driven step definitions. Each entry requires a `title`, optionally a `caption`, and optionally a `status` to override the computed state. Mutually exclusive with `children`. */
   steps?: Array<{
     /** Title displayed for this item. */
@@ -38,7 +38,7 @@ export type ProgressStepperProps = Omit<HTMLAttributes<HTMLOListElement>, 'child
 };
 
 /** An icon rendered within `ProgressStepper`. */
-export type ProgressStepperIconProps = Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> & {
+export type ProgressStepperIconProps = Omit<ComponentProps<'div'>, 'onClick'> & {
   /** Zero-based step index. */
   step: number;
   /** Layout direction of the component. */
@@ -52,7 +52,10 @@ export type ProgressStepperIconProps = Omit<HTMLAttributes<HTMLDivElement>, 'onC
 } & VariantProps<typeof progressStepperIconVariants>;
 
 /** An individual stage in the progress indicator. */
-export type ProgressStepperStepProps = Omit<HTMLAttributes<HTMLLIElement>, 'children' | 'onClick'> &
+export type ProgressStepperStepProps = Omit<
+  HTMLAttributes<HTMLLIElement> & RefAttributes<HTMLLIElement>,
+  'children' | 'onClick'
+> &
   Omit<ProgressStepperIconProps, 'interactive' | 'title' | 'orientation' | 'stepAriaLabel'> & {
     /** Title displayed for this item. */
     title: string;
@@ -62,9 +65,7 @@ export type ProgressStepperStepProps = Omit<HTMLAttributes<HTMLLIElement>, 'chil
     orientation: ProgressStepperOrientation;
   };
 
-export type ProgressStepperWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ProgressStepperProps> & RefAttributes<HTMLOListElement>
-> & {
+export type ProgressStepperWithSubComponents = FC<ProgressStepperProps> & {
   Step: ComponentType<ProgressStepperStepProps>;
   Icon: ComponentType<ProgressStepperIconProps>;
 };

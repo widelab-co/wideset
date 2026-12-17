@@ -5,7 +5,7 @@ import type { MotionProps } from '../../motion/Motion.types';
 import type { SliderLabel } from './SliderLabel';
 
 /** The text label associated with `Slider`. */
-export type SliderLabelProps = React.HTMLAttributes<HTMLSpanElement>;
+export type SliderLabelProps = React.ComponentProps<'span'>;
 
 export type SliderTooltipPosition = 'top' | 'right' | 'bottom' | 'left';
 
@@ -24,7 +24,8 @@ export type SliderThumbProps = MotionProps &
   };
 
 /** A single value or range selected along a track. */
-export type SliderProps = React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> &
+export type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive.Root>, 'ref'> &
+  React.RefAttributes<HTMLDivElement> &
   MotionProps & {
     /** @deprecated The value's length sets the number of thumbs. */
     type?: 'single' | 'range';
@@ -42,8 +43,6 @@ export type SliderProps = React.ComponentPropsWithoutRef<typeof SliderPrimitive.
     children?: React.ReactNode;
   };
 
-export type SliderWithVariants = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<SliderProps> & React.RefAttributes<HTMLDivElement>
-> & {
+export type SliderWithVariants = React.FC<SliderProps> & {
   Label: typeof SliderLabel;
 };
