@@ -93,14 +93,26 @@ describe('graph.json: what it says', { skip: !built && 'no docs build (dist/grap
     assert.ok(token.usedBy.includes('button'));
   });
 
-  it('includes the internal parts FormField renders', () => {
-    const internal = new Set(
+  it('includes the public parts FormField renders', () => {
+    const parts = new Set(
       uses('form-field')
-        .filter((use) => use.internal)
+        .filter((use) => !use.internal)
         .map((use) => use.part),
     );
-    assert.ok(internal.has('FieldLabel'));
-    assert.ok(internal.has('HelperText'));
+    for (const part of [
+      'FormFieldLabel',
+      'FormFieldLabelSuffix',
+      'FormFieldTooltip',
+      'FormFieldAside',
+      'FormFieldDescription',
+      'FormFieldError',
+    ]) {
+      assert.ok(parts.has(part), part);
+    }
+  });
+
+  it('includes the internal scroll area viewport Card renders', () => {
+    assert.ok(uses('card').some((use) => use.internal && use.part === 'ScrollAreaViewport'));
   });
 
   it('reads Accordion from its own parts', () => {
