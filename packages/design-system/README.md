@@ -339,7 +339,7 @@ to customise (one role, `className`, composition), are on
 - TypeScript types ship with the package
 - The package is tree-shakeable: it ships one file per module with `sideEffects: false`, so your bundle contains only the components you import
 - Component modules start with `'use client'` for React Server Components. A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors when bundled … was ignored" for each of them; it is harmless
-- Parcel 2 resolves `@wideset/react/styles` only with `"@parcel/resolver-default": { "packageExports": true }` in your `package.json`
+- Parcel resolves `@wideset/react/styles` from version 2.9, and only with `"@parcel/resolver-default": { "packageExports": true }` in your `package.json`
 
 ---
 

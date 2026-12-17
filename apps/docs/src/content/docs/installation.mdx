@@ -354,9 +354,9 @@ export default function Document() {
 ## Other frameworks
 
 React Router, Astro and webpack 5 resolve the package's `exports` like Vite, so the steps in
-[Install the package](#install-the-package) apply. Parcel 2 reads `exports` only when you turn it
-on; without it, `import '@wideset/react/styles'` fails with "Cannot load file './styles'". Add this
-to your `package.json`:
+[Install the package](#install-the-package) apply. Parcel reads `exports` from version 2.9, and
+only when you turn it on; without it, `import '@wideset/react/styles'` fails with "Cannot load
+file './styles'". Add this to your `package.json`:
 
 ```json
 {

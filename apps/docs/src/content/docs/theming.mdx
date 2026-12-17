@@ -198,7 +198,7 @@ following it from then on:
 try {
   localStorage.removeItem('theme');
 } catch {
-  // Storage is blocked: nothing was stored.
+  // Storage is blocked: the script cannot read a stored choice either, so it follows the system.
 }
 document.documentElement.classList.toggle(
   'dark',
