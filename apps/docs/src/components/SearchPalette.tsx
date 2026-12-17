@@ -1,7 +1,8 @@
 import { RiSearchLine } from '@remixicon/react';
 import { IconButton, Modal, Search } from '@wideset/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
+import { track } from '../lib/track';
 import { listKeys } from './listKeys';
 
 export type SearchItem = { title: string; href: string; group: string };
@@ -28,6 +29,21 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
   }, []);
 
   const needle = query.trim().toLowerCase();
+  // One event per search, when it ends: with a result followed, or the dialog closed without one.
+  const sent = useRef('');
+  const trackSearch = () => {
+    if (!needle || needle === sent.current) return;
+    sent.current = needle;
+    track('search', { search_term: needle.slice(0, 100) });
+  };
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) trackSearch();
+    wasOpen.current = open;
+    // Runs when the dialog opens or closes, not on every key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   const matches = (
     needle ? items.filter((item) => item.title.toLowerCase().includes(needle)) : items
   ).slice(0, 12);
@@ -58,6 +74,7 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  onClick={trackSearch}
                   className="flex h-ws-15 items-center justify-between rounded-ws-control-lg px-ws-7 typography-body-md text-ws-static-strong outline-ws-dynamic-primary-strong-default hover:bg-ws-static-alpha-subtle focus-visible:bg-ws-static-alpha-subtle focus-visible:wds-focus-visible"
                 >
                   <span>{item.title}</span>

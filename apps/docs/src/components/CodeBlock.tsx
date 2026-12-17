@@ -3,6 +3,7 @@ import { IconButton } from '@wideset/react';
 import { useState } from 'react';
 
 import type { CodeLang } from '../lib/highlight';
+import { trackCopy } from '../lib/track';
 import { useHighlightedCode } from './useHighlightedCode';
 
 /**
@@ -33,6 +34,7 @@ export const CodeBlock = ({
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      trackCopy(code);
       setTimeout(() => setCopied(false), 1500);
     } catch {
       // clipboard unavailable

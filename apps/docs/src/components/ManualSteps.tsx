@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import type { CodeLang } from '../lib/highlight';
 import type { ManualFile, ManualFiles } from '../lib/registry';
+import { trackCopy } from '../lib/track';
 import { CodeBlock } from './CodeBlock';
 import TabRow from './TabRow';
 
@@ -40,6 +41,7 @@ const FileRow = ({ file }: { file: ManualFile }) => {
   const copy = async () => {
     await navigator.clipboard.writeText(file.content);
     setCopied(true);
+    trackCopy(file.content);
     setTimeout(() => setCopied(false), 1500);
   };
   return (

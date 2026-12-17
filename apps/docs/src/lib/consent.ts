@@ -1,0 +1,194 @@
+import './track';
+
+/**
+ * Analytics consent, shared with the landing page: wideset.co serves both, and both read the
+ * `fs-cc` cookie Finsweet's script writes, so a visitor chooses once. This is the landing page's
+ * CookieBanner script (widelab-co/wideset-landing-lumos); change the two together.
+ *
+ * Nothing loads before the visitor allows it, and nothing at all outside production.
+ */
+const PRODUCTION_HOST = 'wideset.co';
+const GTM_ID = 'GTM-KG5BPFDG';
+const HUBSPOT_ID = '3933010';
+const ANALYTICS_COOKIES = [
+  '_ga',
+  '_ga_B13J67GD0B',
+  '_ga_DBX7RL9MQP',
+  'hubspotutk',
+  '__hstc',
+  '__hssc',
+  '__hssrc',
+];
+
+type HubSpotCategories = { analytics: boolean; advertisement: boolean; functionality: boolean };
+type FinsweetConsent = {
+  banner: {
+    displayController: { noTransition: boolean };
+    isReady: () => boolean;
+    open: () => void;
+    close: () => void;
+    on: (event: 'ready' | 'close', listener: () => void) => void;
+  };
+  store: {
+    userHasConfirmed: () => boolean;
+    getConsent: (category: 'analytics') => boolean;
+  };
+  consentController: {
+    updateConsents: (consents: { analytics: boolean }, mode: 'submit') => void;
+    on: (event: 'updateconsents', listener: () => void) => void;
+  };
+};
+
+declare global {
+  interface Window {
+    /** An array until Finsweet's script has loaded and run what is in it. */
+    FsCC?: Pick<((consent: FinsweetConsent) => void)[], 'push'>;
+    _hsp?: Pick<unknown[], 'push'>;
+    disabledHsPopups?: string[];
+  }
+}
+
+const cookies = () => document.cookie.split('; ').map((entry) => entry.split(/=(.*)/s));
+
+const expire = (name: string) => {
+  document.cookie = `${name}=; Max-Age=0; Path=/`;
+  const labels = location.hostname.split('.');
+  while (labels.length > 1) {
+    document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${labels.join('.')}`;
+    labels.shift();
+  }
+};
+
+const clearAnalyticsCookies = () => {
+  const present = cookies().map(([name]) => name);
+  ANALYTICS_COOKIES.filter((name) => present.includes(name)).forEach(expire);
+};
+
+/** Drops what would make Finsweet misread the visitor's choice. Runs before its script. */
+export const repairConsentCookie = () => {
+  const stored = cookies();
+  // Finsweet 1.x otherwise clears every readable cookie on the next page load.
+  if (stored.some(([name]) => name === 'fs-cc-updated')) expire('fs-cc-updated');
+  const previous = stored.find(([name]) => name === 'fs-cc');
+  if (!previous) return;
+  try {
+    const { consents } = JSON.parse(decodeURIComponent(decodeURIComponent(previous[1])));
+    // The landing page's first banner granted every category when it was dismissed.
+    if (consents.marketing !== false || consents.personalization !== false) expire('fs-cc');
+  } catch {
+    expire('fs-cc');
+  }
+};
+
+/** Google reads an `arguments` object from the dataLayer and ignores an array. */
+const googleConsent: (...call: [string, string, Record<string, string>]) => void = function () {
+  // eslint-disable-next-line prefer-rest-params
+  (window.dataLayer ??= []).push(arguments);
+};
+
+const hubSpot = (...call: unknown[]) => (window._hsp ??= []).push(call);
+const setHubSpotConsent = (analytics: boolean) =>
+  hubSpot('setHubSpotConsent', { analytics, advertisement: false, functionality: false });
+
+const load = (src: string, id: string) => {
+  const script = document.createElement('script');
+  script.id = id;
+  script.async = true;
+  script.src = src;
+  document.head.append(script);
+};
+
+const startAnalytics = (allowed: () => boolean) => {
+  if (location.hostname !== PRODUCTION_HOST) return;
+  window.docsAnalytics = true;
+
+  googleConsent('consent', 'update', { analytics_storage: 'granted' });
+  window.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  load(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`, 'gtm-script');
+
+  // The portal's loader includes its Ads module even on a site with analytics only.
+  (window.disabledHsPopups ??= []).push('ADS');
+  setHubSpotConsent(true);
+  // The portal can apply its own defaults after it has read the calls queued here.
+  hubSpot('addPrivacyConsentListener', ({ categories }: { categories: HubSpotCategories }) => {
+    if (categories.analytics !== allowed() || categories.advertisement || categories.functionality)
+      setHubSpotConsent(allowed());
+  });
+  load(`https://js.hs-scripts.com/${HUBSPOT_ID}.js`, 'hs-script-loader');
+};
+
+/** The trackers on the page cannot be unloaded: cut them off, then reload without them. */
+const stopAnalytics = () => {
+  window.docsAnalytics = false;
+  const policy = document.createElement('meta');
+  policy.httpEquiv = 'Content-Security-Policy';
+  policy.content = "connect-src 'self'; img-src 'self' data: blob:";
+  document.head.append(policy);
+  googleConsent('consent', 'update', { analytics_storage: 'denied' });
+  setHubSpotConsent(false);
+  clearAnalyticsCookies();
+  location.reload();
+};
+
+/** Wires the banner (CookieBanner.astro) and the footer's "Cookie settings" to the consent. */
+export const startConsent = () => {
+  repairConsentCookie();
+  googleConsent('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+
+  (window.FsCC ??= []).push(({ banner, store, consentController }) => {
+    const settings = document.querySelector<HTMLElement>('[data-cookie-settings]')!;
+    const allow = document.querySelector<HTMLElement>('[data-allow-analytics]')!;
+    const deny = document.querySelector<HTMLElement>('#cookie-banner [fs-cc="deny"]')!;
+    const choice = document.querySelector<HTMLElement>('[data-cookie-choice]')!;
+    const hasConsent = () => store.userHasConfirmed() && store.getConsent('analytics');
+    let allowed = hasConsent();
+    let openedFromFooter = false;
+
+    if (allowed) startAnalytics(hasConsent);
+    else clearAnalyticsCookies();
+
+    // HubSpot records a press on a button before Finsweet handles the click that withdraws.
+    for (const press of ['mousedown', 'touchstart'])
+      deny.addEventListener(press, (event) => event.stopImmediatePropagation(), {
+        capture: true,
+        passive: true,
+      });
+
+    const enableSettings = () => {
+      // With the transition, a choice made while the banner fades in leaves it open.
+      banner.displayController.noTransition = true;
+      settings.hidden = false;
+    };
+    if (banner.isReady()) enableSettings();
+    else banner.on('ready', enableSettings);
+
+    settings.addEventListener('click', () => {
+      openedFromFooter = true;
+      choice.hidden = !store.userHasConfirmed();
+      choice.textContent = allowed
+        ? 'Analytics is currently allowed.'
+        : 'Analytics is currently off.';
+      banner.open();
+      allow.focus({ preventScroll: true });
+    });
+    allow.addEventListener('click', () => {
+      consentController.updateConsents({ analytics: true }, 'submit');
+      banner.close();
+    });
+    banner.on('close', () => {
+      if (openedFromFooter) settings.focus({ preventScroll: true });
+      openedFromFooter = false;
+    });
+    consentController.on('updateconsents', () => {
+      if (hasConsent() === allowed) return;
+      allowed = hasConsent();
+      if (allowed) startAnalytics(hasConsent);
+      else stopAnalytics();
+    });
+  });
+};

@@ -3,6 +3,7 @@ import { useId } from 'react';
 
 import { PLAYGROUNDS, resetValues, setValues, useValues, withPlayground } from '../lib/playground';
 import type { Control } from '../lib/playground-kit';
+import { track } from '../lib/track';
 
 /**
  * Which control a prop gets, decided here from the definition's `select | switch`, with no change
@@ -20,10 +21,18 @@ const segmented = (control: Control) =>
   control.options.length <= 3 &&
   control.options.every((option) => option.label.length <= SHORT);
 
+/** The playgrounds used since the page loaded: each counts once, not once per control. */
+const used = new Set<string>();
+
 const Field = ({ control, component }: { control: Control; component: string }) => {
   const id = useId();
   const values = useValues(component);
-  const set = (value: string | boolean) => setValues(component, { [control.key]: value });
+  const set = (value: string | boolean) => {
+    setValues(component, { [control.key]: value });
+    if (used.has(component)) return;
+    used.add(component);
+    track('use_playground', { component });
+  };
   const label = (
     <span id={id} className="typography-body-sm text-ws-static-subtle">
       {control.label}

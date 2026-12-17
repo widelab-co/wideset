@@ -31,3 +31,8 @@ export const docsNav = async (): Promise<NavSection[]> => {
   }));
   return [{ items: top }, ...groups].filter((section) => section.items.length > 0);
 };
+
+export const STORYBOOK_URL = 'https://storybook.wideset.co';
+/** The landing page's file: absolute, so it opens from a preview too. */
+export const PRIVACY_POLICY_URL =
+  'https://wideset.co/documents/Wideset_Privacy_Policy_26-06-2025.pdf';

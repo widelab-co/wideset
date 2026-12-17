@@ -1,0 +1,47 @@
+---
+import consentScript from '@finsweet/cookie-consent/fs-cc.js?url';
+import { Button } from '@wideset/react';
+
+import { PRIVACY_POLICY_URL } from '../lib/nav';
+
+/**
+ * The landing page's cookie banner, in its words: the two sites share one choice (`lib/consent.ts`).
+ * Finsweet's script shows and hides the section by its `fs-cc` attributes.
+ */
+---
+
+<section
+  id="cookie-banner"
+  fs-cc="banner"
+  aria-labelledby="cookie-title"
+  class="border-ws-static-subtle bg-ws-static-foreground shadow-ws-high fixed right-ws-9 bottom-ws-9 z-ws-sticky hidden max-h-[calc(100dvh-2rem)] w-[min(25rem,calc(100%-2rem))] flex-col gap-ws-7 overflow-y-auto rounded-ws-container-lg border p-ws-11"
+>
+  <h2 id="cookie-title" class="text-ws-static-strong typography-label-strong-md">
+    Cookie settings
+  </h2>
+  <p class="text-ws-static-subtle typography-body-sm">
+    We use essential cookies to run this site. With analytics cookies, we can measure how you use
+    Wideset and link your visit to a contact form you submit.{' '}
+    <a
+      href={PRIVACY_POLICY_URL}
+      class="text-ws-static-strong outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible rounded-ws-control-sm underline"
+    >
+      Privacy policy
+    </a>
+  </p>
+  <p data-cookie-choice hidden class="text-ws-static-strong typography-body-sm"></p>
+  <div class="flex flex-wrap gap-ws-5">
+    <Button size="sm" variant="secondary" preset="border" fs-cc="deny">
+      Reject analytics
+    </Button>
+    <Button size="sm" variant="secondary" preset="border" data-allow-analytics>
+      Allow analytics
+    </Button>
+  </div>
+</section>
+<script>
+  import { startConsent } from '../lib/consent';
+
+  startConsent();
+</script>
+<script is:inline defer src={consentScript} fs-cc-mode="opt-in"></script>

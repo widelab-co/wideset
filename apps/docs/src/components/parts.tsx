@@ -38,6 +38,7 @@ import type { ProjectPaths } from '../lib/importSource';
 import { PLAYGROUNDS, withPlayground } from '../lib/playground';
 import type { ManualFiles } from '../lib/registry';
 import { isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
+import { pageComponent, track, trackCopy } from '../lib/track';
 import { ImportPick, useShownCode } from './ComponentCode';
 import { Fit } from './Example';
 import { listKeys } from './listKeys';
@@ -48,7 +49,10 @@ import TabRow from './TabRow';
 import ThemeToggle from './ThemeToggle';
 import { useHighlightedCode } from './useHighlightedCode';
 
-/** Copies text to the clipboard; `copied` stays true for a moment after, for the button's label. */
+/**
+ * Copies text to the clipboard and says whether it worked; `copied` stays true for a moment after,
+ * for the button's label.
+ */
 export const useCopy = () => {
   const [copied, setCopied] = useState(false);
   const copy = async (text: string) => {
@@ -56,8 +60,10 @@ export const useCopy = () => {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
+      return true;
     } catch {
       // clipboard unavailable
+      return false;
     }
   };
   return { copied, copy };
@@ -82,7 +88,7 @@ const CopyIcon = ({ text, label = 'Copy code' }: { text: () => string; label?: s
       preset="ghost"
       variant="secondary"
       aria-label={copied ? 'Copied' : label}
-      onClick={() => copy(text())}
+      onClick={() => copy(text()).then((done) => done && trackCopy(text()))}
     />
   );
 };
@@ -747,6 +753,7 @@ export const PageTabs = ({ tabs }: { tabs: { id: string; label: string }[] }) =>
   }, []);
   const pick = (id: string) => {
     if (id === value) return;
+    track('select_tab', { component: pageComponent(), tab: id });
     // A tab's own address (a block's `?file=`) does not follow it to another tab.
     const url = new URL(location.pathname, location.href);
     if (id !== first) url.searchParams.set('tab', id);
