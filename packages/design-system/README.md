@@ -27,7 +27,7 @@ with AI assistants (`/llms.txt`, the shadcn MCP server).
 
 ### Prerequisites
 
-- **React 18 or 19** — declared as a peer dependency, your app provides it
+- **React 19** — declared as a peer dependency, your app provides it
 
 ### 1. Install the package
 

@@ -53,7 +53,7 @@ export const ActionBar = forwardRef<HTMLDivElement, ActionBarProps>(
         data-slot="action-bar"
         data-state={isOpen ? 'open' : 'closed'}
         aria-hidden={isOpen ? undefined : true}
-        inert={isOpen ? undefined : true}
+        inert={!isOpen}
         className={cn(
           actionBarVariants({ position, align }),
           actionBarMotionVariants({ enabled: motion, position }),

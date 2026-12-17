@@ -116,9 +116,9 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
-  A component that renders an element is `forwardRef` even when it works without it: React 19
-  passes `ref` as a prop, React 18 (still in the peer range) drops it, and an `asChild` parent
-  (toolbar item, tooltip trigger) then cannot register or focus the element. When the component
+  A component that renders an element is `forwardRef`, so its ref reaches that element even when
+  the component does not spread `...props` onto it: an `asChild` parent (toolbar item, tooltip
+  trigger) registers and focuses the element through it. When the component
   needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
   `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
   fails for a public component that does not forward.

@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -47,7 +46,7 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
     );
 
     const register = host?.register;
-    useIsomorphicLayoutEffect(() => {
+    React.useLayoutEffect(() => {
       if (!register) return;
 
       const isOwn = (current: SidebarContextValue | null) => current?.sidebarId === sidebarId;
