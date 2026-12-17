@@ -14,13 +14,13 @@ export const dropdownMenuContentClassName = cn(
 
 export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden';
 
-export const dropdownMenuCheckboxItemClassName = cn(
-  dropdownMenuItemClassName,
-  'justify-start select-none',
-  'data-[state=checked]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-default',
-  'data-[state=checked]:not-aria-disabled:[&:is(:hover,:focus,[data-highlighted]):not(:active)]:bg-ws-dynamic-secondary-alpha-hover',
-  'data-[state=checked]:active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed',
-);
+export const dropdownMenuCheckboxItemVariants = cva('', {
+  variants: {
+    defaultRow: {
+      true: [dropdownMenuItemClassName, 'justify-start select-none'],
+    },
+  },
+});
 
 export const dropdownMenuLabelVariants = cva(
   'typography-label-sm text-ws-dynamic-secondary-default pt-ws-7 pr-ws-5 pb-ws-5 pl-ws-5',

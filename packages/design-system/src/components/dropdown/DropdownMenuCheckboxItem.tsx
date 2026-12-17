@@ -6,23 +6,41 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { ListItem } from '../list-item/ListItem';
 import { useDropdownMenuContext } from './DropdownMenu.context';
 import type { DropdownMenuCheckboxItemProps } from './DropdownMenu.types';
-import { dropdownMenuCheckboxItemClassName } from './DropdownMenu.variants';
+import { dropdownMenuCheckboxItemVariants } from './DropdownMenu.variants';
 
 export const DropdownMenuCheckboxItem = forwardRef<
   ComponentRef<typeof DropdownMenuPrimitive.CheckboxItem>,
   DropdownMenuCheckboxItemProps
->(({ asChild, checked = false, disabled, className, children, ...props }, ref) => {
+>(({ asChild, checked = false, disabled, className, children, onClickCapture, ...props }, ref) => {
   const { motion } = useDropdownMenuContext();
+
+  const handleClickCapture: NonNullable<DropdownMenuCheckboxItemProps['onClickCapture']> = (
+    event,
+  ) => {
+    const { nativeEvent, target } = event;
+    if (
+      !nativeEvent.isTrusted &&
+      target instanceof HTMLInputElement &&
+      target.type === 'checkbox' &&
+      target.getAttribute('aria-hidden') === 'true'
+    ) {
+      event.stopPropagation();
+      return;
+    }
+
+    onClickCapture?.(event);
+  };
 
   return (
     <DropdownMenuPrimitive.CheckboxItem
       ref={ref}
       data-slot="dropdown-menu-checkbox-item"
-      className={asChild ? className : cn(dropdownMenuCheckboxItemClassName, className)}
+      className={cn(dropdownMenuCheckboxItemVariants({ defaultRow: !asChild }), className)}
       checked={checked}
       disabled={disabled}
       {...props}
       asChild
+      onClickCapture={handleClickCapture}
     >
       {asChild ? (
         children
@@ -32,7 +50,6 @@ export const DropdownMenuCheckboxItem = forwardRef<
             <Checkbox
               checked={checked}
               disabled={disabled}
-              size="sm"
               tabIndex={-1}
               className="pointer-events-none"
               defaultMotion={motion}

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { createRef, type ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { Checkbox } from '../checkbox/Checkbox';
 import { ListItem } from '../list-item/ListItem';
 import { DropdownMenu } from './DropdownMenu';
 
@@ -793,33 +794,22 @@ describe('data-slot', () => {
 });
 
 describe('Checkbox rows', () => {
-  it.each([
-    { checked: false, state: 'unchecked', ariaChecked: 'false' },
-    { checked: true, state: 'checked', ariaChecked: 'true' },
-    { checked: 'indeterminate', state: 'indeterminate', ariaChecked: 'mixed' },
-  ] as const)(
-    'shows a styled checkbox for the $state state',
-    async ({ checked, state, ariaChecked }) => {
-      render(
-        <DropdownMenu defaultOpen>
-          <DropdownMenu.Content>
-            <DropdownMenu.CheckboxItem checked={checked}>
-              Show archived files
-            </DropdownMenu.CheckboxItem>
-          </DropdownMenu.Content>
-        </DropdownMenu>,
-      );
+  it('matches the snapshot for all checkbox row states', async () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem checked={false}>Show archived files</DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem checked>Email updates</DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem checked="indeterminate">
+            Select all categories
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
 
-      const item = await screen.findByRole('menuitemcheckbox', { name: 'Show archived files' });
-      expect(item).toHaveClass('cursor-pointer', 'min-h-ws-14', 'justify-start', 'select-none');
-      expect(item).not.toHaveClass(
-        'data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default',
-      );
-      expect(item).toHaveAttribute('aria-checked', ariaChecked);
-      expect(item.querySelector('[data-slot="checkbox"]')).toHaveAttribute('data-state', state);
-      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-    },
-  );
+    expect(await screen.findByRole('menu')).toMatchSnapshot();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
 
   it('leaves the indicator and styling to the caller with asChild', async () => {
     render(
@@ -837,4 +827,54 @@ describe('Checkbox rows', () => {
     expect(item).not.toHaveClass('min-h-ws-14', 'select-none');
     expect(item.querySelector('[data-slot="checkbox"]')).not.toBeInTheDocument();
   });
+
+  it.each([{ asChild: false }, { asChild: true }])(
+    'selects once per activation inside a form with asChild=$asChild',
+    async ({ asChild }) => {
+      const user = userEvent.setup();
+      const onCheckedChange = vi.fn();
+      const onClick = vi.fn();
+      render(<form aria-label="Preferences" />);
+      const portalContainer = screen.getByRole('form', { name: 'Preferences' });
+
+      const menu = (checked: boolean) => (
+        <DropdownMenu defaultOpen>
+          <DropdownMenu.Content portalContainer={portalContainer}>
+            <DropdownMenu.CheckboxItem
+              asChild={asChild}
+              checked={checked}
+              onCheckedChange={onCheckedChange}
+              onClick={onClick}
+              onSelect={(event) => event.preventDefault()}
+            >
+              {asChild ? (
+                <div>
+                  <span aria-hidden="true">
+                    <Checkbox checked={checked} tabIndex={-1} />
+                  </span>
+                  Email updates
+                </div>
+              ) : (
+                'Email updates'
+              )}
+            </DropdownMenu.CheckboxItem>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      );
+
+      const { rerender } = render(menu(false));
+      const item = await screen.findByRole('menuitemcheckbox', { name: 'Email updates' });
+      expect(item.querySelector('input[type="checkbox"]')).toBeInTheDocument();
+
+      await user.click(item);
+      rerender(menu(true));
+      expect(onCheckedChange.mock.calls).toEqual([[true]]);
+
+      item.focus();
+      await user.keyboard('{Enter}');
+      rerender(menu(false));
+      expect(onCheckedChange.mock.calls).toEqual([[true], [false]]);
+      expect(onClick).toHaveBeenCalledTimes(2);
+    },
+  );
 });
