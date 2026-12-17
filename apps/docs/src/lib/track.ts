@@ -5,6 +5,7 @@
 type Events = {
   copy_install_command: { component?: string };
   copy_code: { component?: string };
+  copy_page: { component?: string };
   search: { search_term: string };
   select_tab: { component?: string; tab: string };
   use_playground: { component: string };
@@ -13,32 +14,41 @@ type Events = {
 declare global {
   interface Window {
     dataLayer?: unknown[];
-    /** Set while the visitor allows analytics and the trackers are on the page (`consent.ts`). */
-    docsAnalytics?: boolean;
   }
 }
 
-/** Sends an event, or nothing before the visitor has allowed analytics. */
+let allowed = false;
+/** `consent.ts` turns the events on once the visitor allows analytics and the trackers load. */
+export const allowTracking = (value: boolean) => {
+  allowed = value;
+};
+
+/** Sends an event and says whether it went: nothing does before the visitor allows analytics. */
 export const track = <Name extends keyof Events>(event: Name, params: Events[Name]) => {
-  if (!window.docsAnalytics) return;
-  // Tag Manager keeps a value until it is overwritten, so every event writes all three.
-  window.dataLayer?.push({
+  if (!allowed) return false;
+  // Tag Manager keeps a value until it is overwritten, so every event writes every parameter.
+  (window.dataLayer ??= []).push({
     event,
     component: undefined,
     search_term: undefined,
     tab: undefined,
     ...params,
   });
+  return true;
 };
 
-/** The component (`button`) or block (`block-chat`) the page is about, by its registry id. */
-export const pageComponent = (pathname = location.pathname) => {
+/** The registry id of the component (`button`) or block (`block-chat`) the page is about. */
+export const pageItem = (pathname = location.pathname) => {
   const [, area, id] = pathname.match(/^\/(components|blocks)\/([^/]+)/) ?? [];
   return id && (area === 'blocks' ? `block-${id}` : id);
 };
 
-const COMMAND = /^\s*(npx|npm|pnpm|yarn|bunx?)\s/;
+/** A command that adds Wideset or a part of it: not `npx wideset skills`, not `npm ls`. */
+const INSTALL =
+  /^\s*(npx|npm|pnpm|yarn|bunx?)\b.*(\bwideset(@\S+)? (init|add)\b|\b(add|install)\b.* @wideset\/)/m;
 
-/** Counts copied code: a package manager's command apart from the rest. */
+/** Counts copied code, the install commands apart from the rest. */
 export const trackCopy = (text: string) =>
-  track(COMMAND.test(text) ? 'copy_install_command' : 'copy_code', { component: pageComponent() });
+  track(INSTALL.test(text) ? 'copy_install_command' : 'copy_code', { component: pageItem() });
+
+export const trackTab = (tab: string) => track('select_tab', { component: pageItem(), tab });

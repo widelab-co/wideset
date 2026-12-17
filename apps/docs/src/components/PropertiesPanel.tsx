@@ -29,9 +29,7 @@ const Field = ({ control, component }: { control: Control; component: string }) 
   const values = useValues(component);
   const set = (value: string | boolean) => {
     setValues(component, { [control.key]: value });
-    if (used.has(component)) return;
-    used.add(component);
-    track('use_playground', { component });
+    if (!used.has(component) && track('use_playground', { component })) used.add(component);
   };
   const label = (
     <span id={id} className="typography-body-sm text-ws-static-subtle">

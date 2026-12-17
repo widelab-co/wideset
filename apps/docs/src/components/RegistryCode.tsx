@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { ManualFile } from '../lib/registry';
 import { Code } from './parts';
+import { useTrackSearch } from './useTrackSearch';
 
 /** More files than this, and the list gets a filter. */
 const FILTER_FROM = 12;
@@ -67,6 +68,7 @@ const RegistryCode = ({
     files[0].name;
   const [current, setCurrent] = useState(first);
   const [query, setQuery] = useState('');
+  useTrackSearch(query);
   const selectId = useId();
   useEffect(() => {
     const sync = () => {

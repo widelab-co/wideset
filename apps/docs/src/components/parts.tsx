@@ -38,7 +38,7 @@ import type { ProjectPaths } from '../lib/importSource';
 import { PLAYGROUNDS, withPlayground } from '../lib/playground';
 import type { ManualFiles } from '../lib/registry';
 import { isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
-import { pageComponent, track, trackCopy } from '../lib/track';
+import { pageItem, track, trackTab } from '../lib/track';
 import { ImportPick, useShownCode } from './ComponentCode';
 import { Fit } from './Example';
 import { listKeys } from './listKeys';
@@ -47,27 +47,9 @@ import { Pills } from './Pills';
 import SearchPalette, { type SearchItem } from './SearchPalette';
 import TabRow from './TabRow';
 import ThemeToggle from './ThemeToggle';
+import { useCopy } from './useCopy';
 import { useHighlightedCode } from './useHighlightedCode';
-
-/**
- * Copies text to the clipboard and says whether it worked; `copied` stays true for a moment after,
- * for the button's label.
- */
-export const useCopy = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-      return true;
-    } catch {
-      // clipboard unavailable
-      return false;
-    }
-  };
-  return { copied, copy };
-};
+import { useTrackSearch } from './useTrackSearch';
 
 /** Whether the page is in dark mode, following the toggle. */
 export const usePageDark = () => {
@@ -88,7 +70,7 @@ const CopyIcon = ({ text, label = 'Copy code' }: { text: () => string; label?: s
       preset="ghost"
       variant="secondary"
       aria-label={copied ? 'Copied' : label}
-      onClick={() => copy(text()).then((done) => done && trackCopy(text()))}
+      onClick={() => copy(text())}
     />
   );
 };
@@ -342,7 +324,7 @@ export const CopyPage = ({
   /** The page has a Markdown twin at `<page>.md` to view. */
   twin?: boolean;
 }) => {
-  const { copied, copy } = useCopy();
+  const { copied, copy } = useCopy(() => track('copy_page', { component: pageItem() }));
   const page = () => location.pathname.replace(/\/$/, '');
   const ask = () =>
     encodeURIComponent(
@@ -414,6 +396,7 @@ export const SideNav = ({
   className?: string;
 }) => {
   const [query, setQuery] = useState('');
+  useTrackSearch(query);
   useEffect(() => {
     // The list scrolls on its own; bring the current row to its middle.
     const row = document.querySelector<HTMLElement>('#docs-nav [aria-current="page"]');
@@ -753,7 +736,7 @@ export const PageTabs = ({ tabs }: { tabs: { id: string; label: string }[] }) =>
   }, []);
   const pick = (id: string) => {
     if (id === value) return;
-    track('select_tab', { component: pageComponent(), tab: id });
+    trackTab(id);
     // A tab's own address (a block's `?file=`) does not follow it to another tab.
     const url = new URL(location.pathname, location.href);
     if (id !== first) url.searchParams.set('tab', id);

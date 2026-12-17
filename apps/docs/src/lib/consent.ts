@@ -1,4 +1,4 @@
-import './track';
+import { allowTracking } from './track';
 
 /**
  * Analytics consent, shared with the landing page: wideset.co serves both, and both read the
@@ -7,7 +7,7 @@ import './track';
  *
  * Nothing loads before the visitor allows it, and nothing at all outside production.
  */
-const PRODUCTION_HOST = 'wideset.co';
+const PRODUCTION_HOSTS = ['wideset.co', 'www.wideset.co'];
 const GTM_ID = 'GTM-KG5BPFDG';
 const HUBSPOT_ID = '3933010';
 const ANALYTICS_COOKIES = [
@@ -64,20 +64,24 @@ const clearAnalyticsCookies = () => {
   ANALYTICS_COOKIES.filter((name) => present.includes(name)).forEach(expire);
 };
 
+type Consents = { analytics?: boolean; marketing?: boolean; personalization?: boolean };
+/** The choice in the cookie: undefined without one, or when it cannot be read. */
+const storedConsents = (): Consents | undefined => {
+  const value = cookies().find(([name]) => name === 'fs-cc')?.[1];
+  try {
+    return value && JSON.parse(decodeURIComponent(decodeURIComponent(value))).consents;
+  } catch {
+    return undefined;
+  }
+};
+
 /** Drops what would make Finsweet misread the visitor's choice. Runs before its script. */
 export const repairConsentCookie = () => {
-  const stored = cookies();
   // Finsweet 1.x otherwise clears every readable cookie on the next page load.
-  if (stored.some(([name]) => name === 'fs-cc-updated')) expire('fs-cc-updated');
-  const previous = stored.find(([name]) => name === 'fs-cc');
-  if (!previous) return;
-  try {
-    const { consents } = JSON.parse(decodeURIComponent(decodeURIComponent(previous[1])));
-    // The landing page's first banner granted every category when it was dismissed.
-    if (consents.marketing !== false || consents.personalization !== false) expire('fs-cc');
-  } catch {
-    expire('fs-cc');
-  }
+  expire('fs-cc-updated');
+  const consents = storedConsents();
+  // The landing page's first banner granted every category when it was dismissed.
+  if (consents?.marketing !== false || consents.personalization !== false) expire('fs-cc');
 };
 
 /** Google reads an `arguments` object from the dataLayer and ignores an array. */
@@ -98,9 +102,9 @@ const load = (src: string, id: string) => {
   document.head.append(script);
 };
 
-const startAnalytics = (allowed: () => boolean) => {
-  if (location.hostname !== PRODUCTION_HOST) return;
-  window.docsAnalytics = true;
+const startAnalytics = (hasConsent: () => boolean) => {
+  if (!PRODUCTION_HOSTS.includes(location.hostname)) return;
+  allowTracking(true);
 
   googleConsent('consent', 'update', { analytics_storage: 'granted' });
   window.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -111,15 +115,19 @@ const startAnalytics = (allowed: () => boolean) => {
   setHubSpotConsent(true);
   // The portal can apply its own defaults after it has read the calls queued here.
   hubSpot('addPrivacyConsentListener', ({ categories }: { categories: HubSpotCategories }) => {
-    if (categories.analytics !== allowed() || categories.advertisement || categories.functionality)
-      setHubSpotConsent(allowed());
+    if (
+      categories.analytics !== hasConsent() ||
+      categories.advertisement ||
+      categories.functionality
+    )
+      setHubSpotConsent(hasConsent());
   });
   load(`https://js.hs-scripts.com/${HUBSPOT_ID}.js`, 'hs-script-loader');
 };
 
 /** The trackers on the page cannot be unloaded: cut them off, then reload without them. */
 const stopAnalytics = () => {
-  window.docsAnalytics = false;
+  allowTracking(false);
   const policy = document.createElement('meta');
   policy.httpEquiv = 'Content-Security-Policy';
   policy.content = "connect-src 'self'; img-src 'self' data: blob:";
@@ -190,5 +198,15 @@ export const startConsent = () => {
       if (allowed) startAnalytics(hasConsent);
       else stopAnalytics();
     });
+
+    // Withdrawn on another page: this one, open in another tab or brought back by the Back
+    // button, still runs the trackers and knows only the choice it loaded with.
+    const recheck = () => {
+      if (!allowed || storedConsents()?.analytics) return;
+      allowed = false;
+      stopAnalytics();
+    };
+    addEventListener('pageshow', (event) => event.persisted && recheck());
+    document.addEventListener('visibilitychange', () => !document.hidden && recheck());
   });
 };

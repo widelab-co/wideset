@@ -1,9 +1,8 @@
 import { RiCheckLine, RiFileCopyLine } from '@remixicon/react';
 import { IconButton } from '@wideset/react';
-import { useState } from 'react';
 
 import type { CodeLang } from '../lib/highlight';
-import { trackCopy } from '../lib/track';
+import { useCopy } from './useCopy';
 import { useHighlightedCode } from './useHighlightedCode';
 
 /**
@@ -28,18 +27,7 @@ export const CodeBlock = ({
   className?: string;
 }) => {
   const html = useHighlightedCode(code, lang);
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      trackCopy(code);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard unavailable
-    }
-  };
+  const { copied, copy } = useCopy();
 
   const copyButton = (
     <IconButton
@@ -48,7 +36,7 @@ export const CodeBlock = ({
       preset="ghost"
       variant="secondary"
       aria-label={copied ? 'Copied' : 'Copy code'}
-      onClick={copy}
+      onClick={() => copy(code)}
     />
   );
 

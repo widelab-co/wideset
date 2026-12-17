@@ -1,13 +1,12 @@
 ---
-import consentScript from '@finsweet/cookie-consent/fs-cc.js?url';
-import { Button } from '@wideset/react';
-
-import { PRIVACY_POLICY_URL } from '../lib/nav';
-
 /**
  * The landing page's cookie banner, in its words: the two sites share one choice (`lib/consent.ts`).
  * Finsweet's script shows and hides the section by its `fs-cc` attributes.
  */
+import consentScript from '@finsweet/cookie-consent/fs-cc.js?url';
+import { Button, TextLink } from '@wideset/react';
+
+import { PRIVACY_POLICY_URL } from '../lib/nav';
 ---
 
 <section
@@ -22,12 +21,9 @@ import { PRIVACY_POLICY_URL } from '../lib/nav';
   <p class="text-ws-static-subtle typography-body-sm">
     We use essential cookies to run this site. With analytics cookies, we can measure how you use
     Wideset and link your visit to a contact form you submit.{' '}
-    <a
-      href={PRIVACY_POLICY_URL}
-      class="text-ws-static-strong outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible rounded-ws-control-sm underline"
-    >
+    <TextLink href={PRIVACY_POLICY_URL} className="text-ws-static-strong">
       Privacy policy
-    </a>
+    </TextLink>
   </p>
   <p data-cookie-choice hidden class="text-ws-static-strong typography-body-sm"></p>
   <div class="flex flex-wrap gap-ws-5">

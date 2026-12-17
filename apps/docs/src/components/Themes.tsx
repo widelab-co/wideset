@@ -40,8 +40,7 @@ import {
 import { highlight } from '../lib/highlight';
 import { LADDERS, type Radius, STEPS } from '../lib/radius';
 import { isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
-import { trackCopy } from '../lib/track';
-import { useCopy } from './parts';
+import { useCopy } from './useCopy';
 import { WidesetWordmark } from './Wordmark';
 
 /**
@@ -712,7 +711,6 @@ const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1
  */
 const GetCode = ({ css }: { css: string }) => {
   const { copied, copy } = useCopy();
-  const copyCss = async () => (await copy(css)) && trackCopy(css);
   const [html, setHtml] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
@@ -751,7 +749,7 @@ const GetCode = ({ css }: { css: string }) => {
             variant="secondary"
             preset="border"
             aria-label={copied ? 'Copied' : 'Copy CSS'}
-            onClick={copyCss}
+            onClick={() => copy(css)}
             className="absolute top-ws-7 right-ws-9"
           />
         </Modal.Body>
@@ -761,7 +759,7 @@ const GetCode = ({ css }: { css: string }) => {
               Close
             </Button>
           </Modal.Close>
-          <Button onClick={copyCss}>
+          <Button onClick={() => copy(css)}>
             <Button.Icon icon={copied ? RiCheckLine : RiFileCopyLine} />
             {copied ? 'Copied' : 'Copy CSS'}
           </Button>

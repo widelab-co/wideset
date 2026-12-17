@@ -1,7 +1,7 @@
 ---
+/** Every page's footer, beside the sidebar: the privacy policy and the cookie settings. */
 import { PRIVACY_POLICY_URL } from '../lib/nav';
 
-/** Every page's footer, beside the sidebar: the privacy policy and the cookie settings. */
 const link =
   'text-ws-static-subtle hover:text-ws-static-strong outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible rounded-ws-control-sm typography-label-sm no-underline transition-colors';
 ---
@@ -11,7 +11,13 @@ const link =
     Privacy policy
   </a>
   {/* Shown once Finsweet's script can open the banner (lib/consent.ts). */}
-  <button type="button" data-cookie-settings hidden class:list={[link, 'cursor-pointer']}>
+  <button
+    type="button"
+    data-cookie-settings
+    aria-controls="cookie-banner"
+    hidden
+    class:list={[link, 'cursor-pointer']}
+  >
     Cookie settings
   </button>
 </footer>
