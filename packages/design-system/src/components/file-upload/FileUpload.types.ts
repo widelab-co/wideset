@@ -1,4 +1,4 @@
-import type { ComponentProps, FC, HTMLAttributes, ReactNode } from 'react';
+import type { ComponentProps, FC, HTMLAttributes, ReactNode, RefAttributes } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { FileUploadDropzone } from './FileUploadDropzone';
@@ -18,35 +18,37 @@ export type FileUploadLabels = {
 };
 
 /** The drop area: with `browse` it carries a Browse button, otherwise the whole zone is the control. */
-export type FileUploadDropzoneProps = MotionProps & {
-  /** Disables the trigger and the Browse button. */
-  disabled?: boolean;
-  /** Marks the dropzone as actively receiving a drag — typically from react-dropzone. */
-  isDragActive?: boolean;
-  /** Renders the Browse button — Figma's `Type=Button`. Without it the zone itself is the control (`Type=Area`). */
-  browse?: boolean;
-  /** Opens the file picker — a file-handling library's `open()`. Called from the Browse button, or from the zone itself on `Type=Area`. */
-  onBrowse: () => void;
-  /**
-   * Spread onto the zone — a file-handling library's root props, for drag and
-   * drop. Only the drag props are kept: `onClick`, `onKeyDown`, `onKeyUp`,
-   * `tabIndex` and `role` are dropped, since activation is the component's
-   * and ends in `onBrowse`.
-   */
-  zoneProps?: HTMLAttributes<HTMLElement>;
-  /** Override default text labels for the dropzone, active dropzone, browse button, and upload button. */
-  labels?: Pick<FileUploadLabels, 'dropzone' | 'dropzoneActive' | 'dropzoneBrowse' | 'browse'>;
-};
+export type FileUploadDropzoneProps = MotionProps &
+  RefAttributes<HTMLDivElement> & {
+    /** Disables the trigger and the Browse button. */
+    disabled?: boolean;
+    /** Marks the dropzone as actively receiving a drag — typically from react-dropzone. */
+    isDragActive?: boolean;
+    /** Renders the Browse button — Figma's `Type=Button`. Without it the zone itself is the control (`Type=Area`). */
+    browse?: boolean;
+    /** Opens the file picker — a file-handling library's `open()`. Called from the Browse button, or from the zone itself on `Type=Area`. */
+    onBrowse: () => void;
+    /**
+     * Spread onto the zone — a file-handling library's root props, for drag and
+     * drop. Only the drag props are kept: `onClick`, `onKeyDown`, `onKeyUp`,
+     * `tabIndex` and `role` are dropped, since activation is the component's
+     * and ends in `onBrowse`.
+     */
+    zoneProps?: HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement>;
+    /** Override default text labels for the dropzone, active dropzone, browse button, and upload button. */
+    labels?: Pick<FileUploadLabels, 'dropzone' | 'dropzoneActive' | 'dropzoneBrowse' | 'browse'>;
+  };
 
 /** The control that opens or toggles the associated content. */
-export type FileUploadTriggerProps = MotionProps & {
-  /** Disables the trigger and the Browse button. */
-  disabled?: boolean;
-  /** Opens the file picker — a file-handling library’s `open()`. Called from the Browse button, from the `Type=Area` zone, or from the button trigger. */
-  onBrowse: () => void;
-  /** Visible label for the control. */
-  label?: ReactNode;
-};
+export type FileUploadTriggerProps = MotionProps &
+  RefAttributes<HTMLButtonElement> & {
+    /** Disables the trigger and the Browse button. */
+    disabled?: boolean;
+    /** Opens the file picker — a file-handling library’s `open()`. Called from the Browse button, from the `Type=Area` zone, or from the button trigger. */
+    onBrowse: () => void;
+    /** Visible label for the control. */
+    label?: ReactNode;
+  };
 
 /** A file browsing trigger or dropzone connected to an upload handler. */
 export type FileUploadProps = Omit<ComponentProps<'div'>, 'children'> &

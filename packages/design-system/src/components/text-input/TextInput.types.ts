@@ -6,6 +6,7 @@ import type {
   MouseEventHandler,
   ReactNode,
   Ref,
+  RefAttributes,
   RefObject,
 } from 'react';
 
@@ -118,7 +119,7 @@ export type TextInputIconButtonProps = ComponentProps<typeof IconButton>;
 export type TextInputButtonProps = ComponentProps<typeof Button>;
 
 /** An icon rendered within `TextInput`. */
-export type TextInputIconProps = {
+export type TextInputIconProps = RefAttributes<SVGSVGElement> & {
   /** The icon to render inside a `TextInput.Prefix` / `TextInput.Suffix`. Sized automatically from the input's `size`. */
   icon: IconSource;
   /** Layout/context overrides for the icon. */
