@@ -1,5 +1,5 @@
 import { Button, FormField, MultiSelect, Textarea } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { agendaTemplate, contact, guests } from './data';
 
@@ -26,7 +26,7 @@ export function DetailsForm({ initial, onBack, onBook }: DetailsFormProps) {
   const [note, setNote] = useState(initial?.note ?? '');
   const [error, setError] = useState<string>();
 
-  const submit = (formEvent: FormEvent) => {
+  const submit = (formEvent: SyntheticEvent) => {
     formEvent.preventDefault();
     if (!agenda.trim()) return setError(`Add at least one topic, so ${firstName} can prepare.`);
     onBook({ agenda: agenda.trim(), guests: invited, note: note.trim() });

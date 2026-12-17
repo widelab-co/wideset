@@ -1,7 +1,7 @@
 // TODO(custom): reply composer (recipient, text and actions in one field frame); Textarea has no ghost preset and no slot for actions inside its frame.
 import { RiAttachment2 } from '@remixicon/react';
 import { Button, IconButton, Tooltip } from '@wideset/react';
-import { type FormEvent, useRef, useState } from 'react';
+import { type SyntheticEvent, useRef, useState } from 'react';
 
 import type { Person } from './data';
 
@@ -14,7 +14,7 @@ export function ReplyComposer({ to, onSend }: { to: Person; onSend: (text: strin
   const [draft, setDraft] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     const text = draft.trim();
     // Nothing to send yet: put the cursor where the reply goes.

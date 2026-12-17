@@ -14,7 +14,7 @@ import {
   RadioButtonGroup,
   Textarea,
 } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { type Reason, REASONS, type Reportable, workspace } from './data';
 import { QuotedItem } from './quoted-item';
@@ -85,7 +85,7 @@ function ReportForm({ item, onSend }: { item: Reportable; onSend: (report: Repor
   const [error, setError] = useState<string>();
   const detailsRequired = reason === 'other';
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!reason) return;
     if (detailsRequired && !text.trim()) {

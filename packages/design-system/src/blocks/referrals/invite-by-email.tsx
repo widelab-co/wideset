@@ -1,5 +1,5 @@
 import { Button, FormField } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { FieldWithAction } from './field-with-action';
 
@@ -22,7 +22,7 @@ export function InviteByEmail({ taken, onInvite, className }: InviteByEmailProps
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string>();
 
-  const send = (event: FormEvent<HTMLFormElement>) => {
+  const send = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const typed = email.trim().toLowerCase();
     const problem = !typed

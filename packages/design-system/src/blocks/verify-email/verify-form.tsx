@@ -1,5 +1,5 @@
 import { Button, FormField, TextLink, useToast } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { CodeInput } from './code-input';
 import { CODE_LENGTH, DEMO_CODE, RESEND_COOLDOWN, ROUTES, SENT_TO } from './data';
@@ -79,7 +79,7 @@ export function VerifyForm({ onVerified }: { onVerified: () => void }) {
     }, 700);
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     check(String(new FormData(event.currentTarget).get('code') ?? ''));
   };
