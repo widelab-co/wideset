@@ -1,5 +1,13 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, FC, MouseEventHandler, ReactNode, Ref, RefObject } from 'react';
+import type {
+  ComponentProps,
+  FC,
+  MouseEventHandler,
+  ReactNode,
+  Ref,
+  RefAttributes,
+  RefObject,
+} from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource } from '../../types/icon.types';
@@ -83,7 +91,7 @@ export type TextInputIconButtonProps = ComponentProps<typeof IconButton>;
 export type TextInputButtonProps = ComponentProps<typeof Button>;
 
 /** An icon rendered within `TextInput`. */
-export type TextInputIconProps = {
+export type TextInputIconProps = RefAttributes<SVGSVGElement> & {
   /** The icon to render inside a `TextInput.Prefix` / `TextInput.Suffix`. Sized automatically from the input's `size`. */
   icon: IconSource;
   /** Layout/context overrides for the icon. */

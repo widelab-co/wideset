@@ -1,5 +1,6 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiUpload2Line } from '@remixicon/react';
-import type { HTMLAttributes, KeyboardEvent } from 'react';
+import type { HTMLAttributes, KeyboardEvent, RefAttributes } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -13,7 +14,7 @@ import {
 
 const ZONE_ACTIVATION_PROPS = ['onClick', 'onKeyDown', 'onKeyUp', 'tabIndex', 'role'] as const;
 
-const dropOnly = (zoneProps?: HTMLAttributes<HTMLElement>) => {
+const dropOnly = (zoneProps?: HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement>) => {
   if (!zoneProps) return undefined;
   const rest = { ...zoneProps };
   ZONE_ACTIVATION_PROPS.forEach((key) => delete rest[key]);
@@ -27,6 +28,7 @@ const dropOnly = (zoneProps?: HTMLAttributes<HTMLElement>) => {
  * library's root props for drag and drop.
  */
 export const FileUploadDropzone = ({
+  ref,
   disabled = false,
   isDragActive = false,
   browse = false,
@@ -36,6 +38,7 @@ export const FileUploadDropzone = ({
   defaultMotion,
 }: FileUploadDropzoneProps) => {
   const motion = useDefaultMotion(defaultMotion);
+  const zoneRef = useComposedRefs<HTMLElement>(ref, zoneProps?.ref);
   const type = browse ? 'button' : 'area';
 
   const dropzoneLabel = isDragActive
@@ -68,6 +71,7 @@ export const FileUploadDropzone = ({
       data-slot="file-upload-dropzone"
       {...dropOnly(zoneProps)}
       {...areaProps}
+      ref={zoneRef}
       className={cn(
         dropzoneVariants({ type, disabled, isDragActive }),
         dropzoneMotionVariants({ enabled: motion }),

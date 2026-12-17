@@ -123,7 +123,7 @@ export type SelectItemTextProps = React.ComponentProps<typeof SelectPrimitive.It
 export type SelectItemIndicatorProps = React.ComponentProps<typeof SelectPrimitive.ItemIndicator>;
 
 /** Search input inside the dropdown for filtering options. */
-export type SelectSearchProps = {
+export type SelectSearchProps = React.RefAttributes<HTMLInputElement> & {
   /** Current search query value for controlled usage. */
   value?: string;
   /** Called when the search input value changes. */

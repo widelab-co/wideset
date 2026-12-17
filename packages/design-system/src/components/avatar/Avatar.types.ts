@@ -1,5 +1,12 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, FC, MouseEvent, PropsWithChildren, ReactNode } from 'react';
+import type {
+  ComponentProps,
+  FC,
+  MouseEvent,
+  PropsWithChildren,
+  ReactNode,
+  RefAttributes,
+} from 'react';
 
 import type { AvatarColor } from './Avatar.colors';
 import type { avatarVariants, statusVariants } from './Avatar.variants';
@@ -100,7 +107,7 @@ export type GroupProps = PropsWithChildren<ComponentProps<'div'>> &
 export type MoreProps = ComponentProps<'button'> & Pick<AvatarCommonProps, 'size' | 'shape'>;
 
 /** Image content of an avatar, with initials or custom content as the fallback. */
-export type ImageProps = {
+export type ImageProps = RefAttributes<HTMLImageElement> & {
   /** The image source URL for the avatar. */
   src: string;
   /** Alternative text for the image. */
@@ -114,7 +121,7 @@ export type ImageProps = {
 } & AvatarCommonProps;
 
 /** The agent orb. */
-export type AgentProps = {
+export type AgentProps = RefAttributes<HTMLImageElement> & {
   /** Additional CSS classes to apply to the agent avatar. */
   className?: string;
   /** Alternative text for the orb. Defaults to "Agent". */
@@ -122,7 +129,7 @@ export type AgentProps = {
 } & AvatarCommonProps;
 
 /** An icon rendered within `Avatar`. */
-export type IconProps = {
+export type IconProps = RefAttributes<HTMLDivElement> & {
   /** Additional CSS classes to apply to the icon avatar. */
   className?: string;
   /** Custom icon to display in the avatar. */
@@ -130,7 +137,7 @@ export type IconProps = {
 } & AvatarCommonProps;
 
 /** Initials content of an avatar. */
-export type InitialsProps = {
+export type InitialsProps = RefAttributes<HTMLSpanElement> & {
   /** The initials to display; at `xs` and `sm` only the first letter is drawn. */
   initials: string;
   /** Additional CSS classes to apply to the initials avatar. */
@@ -138,7 +145,7 @@ export type InitialsProps = {
 } & AvatarCommonProps;
 
 /** The status dot drawn on the avatar. */
-export type StatusProps = {
+export type StatusProps = RefAttributes<HTMLDivElement> & {
   /** Additional CSS classes to apply to the status indicator. */
   className?: string;
 } & Pick<AvatarCommonProps, 'size' | 'status'>;
