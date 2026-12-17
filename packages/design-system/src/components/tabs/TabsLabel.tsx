@@ -1,12 +1,10 @@
-import { forwardRef } from 'react';
-
 import type { TabsLabelProps } from './Tabs.types';
 
-const TabsLabel = forwardRef<HTMLSpanElement, TabsLabelProps>(({ children, ...props }, ref) => (
+const TabsLabel = ({ ref, children, ...props }: TabsLabelProps) => (
   <span ref={ref} data-slot="tabs-label" {...props}>
     {children}
   </span>
-));
+);
 
 TabsLabel.displayName = 'Tabs.Label';
 

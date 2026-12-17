@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { CardContext } from './Card.context';
@@ -12,20 +11,20 @@ import { CardHeader } from './CardHeader';
 import { CardMedia } from './CardMedia';
 import { CardTitle } from './CardTitle';
 
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ variant, divider = false, className, children, ...props }, ref) => (
-    <CardContext value={{ variant, divider }}>
-      <div
-        ref={ref}
-        data-slot="card"
-        className={cn(cardVariants({ variant }), className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </CardContext>
-  ),
-) as CardWithSubComponents;
+export const Card = (({
+  ref,
+  variant,
+  divider = false,
+  className,
+  children,
+  ...props
+}: CardProps) => (
+  <CardContext value={{ variant, divider }}>
+    <div ref={ref} data-slot="card" className={cn(cardVariants({ variant }), className)} {...props}>
+      {children}
+    </div>
+  </CardContext>
+)) as CardWithSubComponents;
 
 Card.displayName = 'Card';
 
