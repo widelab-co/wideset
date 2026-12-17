@@ -1,32 +1,32 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import type React from 'react';
-import { useCallback, useRef } from 'react';
+import { type RefObject, useLayoutEffect, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Search } from '../search/Search';
 import type { SelectSearchProps } from './Select.types';
 import { selectSearchVariants } from './Select.variants';
 
+// Keep: Radix focuses the selected option when the content is placed or that option remounts
+const refocusAfterRadix = (inputRef: RefObject<HTMLInputElement | null>) =>
+  setTimeout(() => inputRef.current?.focus(), 0);
+
 export const SelectSearch = ({ ref, value, onChange, onClear, className }: SelectSearchProps) => {
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchRef = useComposedRefs(ref, inputRef);
 
-  // Keep: Radix focuses the selected option when the content is placed or that option remounts
-  const refocusAfterRadix = () => setTimeout(() => inputRef.current?.focus(), 0);
-
-  const focusRef = useCallback((input: HTMLInputElement | null) => {
-    inputRef.current = input;
-    if (input) refocusAfterRadix();
+  useLayoutEffect(() => {
+    refocusAfterRadix(inputRef);
   }, []);
-  const searchRef = useComposedRefs(ref, focusRef);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(event);
-    refocusAfterRadix();
+    refocusAfterRadix(inputRef);
   };
 
   const handleClear = () => {
     onClear?.();
-    refocusAfterRadix();
+    refocusAfterRadix(inputRef);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
