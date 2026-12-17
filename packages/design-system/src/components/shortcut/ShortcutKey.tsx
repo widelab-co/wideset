@@ -6,7 +6,6 @@ import {
   RiArrowUpLine,
   RiCornerDownLeftLine,
 } from '@remixicon/react';
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { ShortcutKeyProps } from './Shortcut.types';
@@ -30,34 +29,32 @@ const SYMBOLS = new Map<string, KeySymbol>([
   ['→', { symbol: 'arrow', name: 'Right Arrow', icon: RiArrowRightLine }],
 ]);
 
-const ShortcutKey = forwardRef<HTMLElement, ShortcutKeyProps>(
-  ({ className, children, ...props }, ref) => {
-    const symbol = typeof children === 'string' ? SYMBOLS.get(children) : undefined;
-    const Icon = symbol?.icon;
+const ShortcutKey = ({ ref, className, children, ...props }: ShortcutKeyProps) => {
+  const symbol = typeof children === 'string' ? SYMBOLS.get(children) : undefined;
+  const Icon = symbol?.icon;
 
-    return (
-      <kbd
-        ref={ref}
-        data-slot="shortcut-key"
-        className={cn(shortcutKeyVariants({ symbol: symbol?.symbol }), className)}
-        {...props}
-      >
-        {symbol ? (
-          <>
-            {Icon ? (
-              <Icon aria-hidden="true" className="shrink-0" />
-            ) : (
-              <span aria-hidden="true">{children}</span>
-            )}
-            <span className="sr-only">{symbol.name}</span>
-          </>
-        ) : (
-          children
-        )}
-      </kbd>
-    );
-  },
-);
+  return (
+    <kbd
+      ref={ref}
+      data-slot="shortcut-key"
+      className={cn(shortcutKeyVariants({ symbol: symbol?.symbol }), className)}
+      {...props}
+    >
+      {symbol ? (
+        <>
+          {Icon ? (
+            <Icon aria-hidden="true" className="shrink-0" />
+          ) : (
+            <span aria-hidden="true">{children}</span>
+          )}
+          <span className="sr-only">{symbol.name}</span>
+        </>
+      ) : (
+        children
+      )}
+    </kbd>
+  );
+};
 
 ShortcutKey.displayName = 'Shortcut.Key';
 

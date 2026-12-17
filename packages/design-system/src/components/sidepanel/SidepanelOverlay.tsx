@@ -1,15 +1,11 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import type { SidepanelOverlayProps } from './Sidepanel.types';
 import { sidepanelOverlayClassName, sidepanelOverlayMotionVariants } from './Sidepanel.variants';
 
-const SidepanelOverlay = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Overlay>,
-  SidepanelOverlayProps
->(({ className, defaultMotion, ...props }, ref) => {
+const SidepanelOverlay = ({ ref, className, defaultMotion, ...props }: SidepanelOverlayProps) => {
   const motion = useDefaultMotion(defaultMotion);
 
   return (
@@ -24,7 +20,7 @@ const SidepanelOverlay = React.forwardRef<
       ref={ref}
     />
   );
-});
+};
 
 SidepanelOverlay.displayName = 'Sidepanel.Overlay';
 

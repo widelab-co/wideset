@@ -1,16 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ComponentProps,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  InputHTMLAttributes,
-  MouseEventHandler,
-  PropsWithoutRef,
-  ReactNode,
-  Ref,
-  RefAttributes,
-  RefObject,
-} from 'react';
+import type { ComponentProps, FC, MouseEventHandler, ReactNode, Ref, RefObject } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource } from '../../types/icon.types';
@@ -44,7 +33,7 @@ export type TextInputContextValue = {
  * `defaultValue` is omitted: without `value` the field keeps its own value,
  * starting empty. To start with a value, control it with `value` + `onChange`.
  */
-export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'defaultValue'> &
+export type TextInputProps = Omit<ComponentProps<'input'>, 'size' | 'defaultValue'> &
   MotionProps &
   VariantProps<typeof textInputVariants> & {
     /** Layout/context overrides for the outer container. Visual styling goes through `variant`, `preset` and `size`. */
@@ -56,9 +45,7 @@ export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' 
     children?: ReactNode;
   };
 
-export type TextInputWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<TextInputProps> & RefAttributes<HTMLInputElement>
-> & {
+export type TextInputWithSubComponents = FC<TextInputProps> & {
   Prefix: typeof TextInputPrefix;
   Suffix: typeof TextInputSuffix;
   Input: typeof import('./TextInputInput').TextInputInput;
@@ -69,15 +56,12 @@ export type TextInputWithSubComponents = ForwardRefExoticComponent<
 };
 
 /** The native input inside a composed field. */
-export type TextInputInputProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'size' | 'defaultValue'
-> & {
+export type TextInputInputProps = Omit<ComponentProps<'input'>, 'size' | 'defaultValue'> & {
   /** Additional CSS classes merged with the rendered element. */
   className?: string;
 };
 
-export type TextInputInfoProps = HTMLAttributes<HTMLDivElement> &
+export type TextInputInfoProps = ComponentProps<'div'> &
   VariantProps<typeof textInputInfoVariants> & {
     position: 'prefix' | 'suffix';
     /**

@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -13,10 +12,14 @@ const ariaSort = (direction: SpreadsheetColumnHeaderProps['sortDirection']) =>
   direction === undefined ? undefined : direction === null ? 'none' : ARIA_SORT[direction];
 
 /** Figma: the Header cell type (icon, Body/Small label, chevron) on the header row's tint. */
-export const SpreadsheetColumnHeader = React.forwardRef<
-  HTMLTableCellElement,
-  SpreadsheetColumnHeaderProps
->(({ align = 'left', sortDirection, className, children, ...props }, ref) => {
+export const SpreadsheetColumnHeader = ({
+  ref,
+  align = 'left',
+  sortDirection,
+  className,
+  children,
+  ...props
+}: SpreadsheetColumnHeaderProps) => {
   const { size } = useSpreadsheetContext();
   const cell = useSpreadsheetCell();
   const { content, title } = cellContent(children, align);
@@ -35,6 +38,6 @@ export const SpreadsheetColumnHeader = React.forwardRef<
       {content}
     </th>
   );
-});
+};
 
 SpreadsheetColumnHeader.displayName = 'Spreadsheet.ColumnHeader';

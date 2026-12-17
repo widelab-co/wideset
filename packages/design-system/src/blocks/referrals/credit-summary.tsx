@@ -1,5 +1,5 @@
 import { Button, cn } from '@wideset/react';
-import { forwardRef } from 'react';
+import type { Ref } from 'react';
 
 import { programme } from './data';
 import { formatDay, formatTeams, formatUsd } from './format';
@@ -11,6 +11,7 @@ import { RewardProgress } from './reward-progress';
 const DIVIDED = 'border-ws-static-subtle pl-ws-9 border-l';
 
 type CreditSummaryProps = {
+  ref?: Ref<HTMLElement>;
   /** Credit earned so far, bonuses included. */
   earned: number;
   /** Credit that has gone against an invoice, this page's redemption included. */
@@ -33,10 +34,16 @@ type CreditSummaryProps = {
  * and the line under the figure says where the money went. The row can take focus, for the
  * moment the button that held it is gone.
  */
-export const CreditSummary = forwardRef<HTMLElement, CreditSummaryProps>(function CreditSummary(
-  { earned, redeemed, applied, invoiceDate, towardsBonus, onRedeem, className },
+export const CreditSummary = function CreditSummary({
   ref,
-) {
+  earned,
+  redeemed,
+  applied,
+  invoiceDate,
+  towardsBonus,
+  onRedeem,
+  className,
+}: CreditSummaryProps) {
   const available = earned - redeemed;
   const toGo = programme.bonus.every - towardsBonus;
 
@@ -80,4 +87,4 @@ export const CreditSummary = forwardRef<HTMLElement, CreditSummaryProps>(functio
       />
     </section>
   );
-});
+};

@@ -1,5 +1,4 @@
 import { RiSearchLine } from '@remixicon/react';
-import React from 'react';
 
 import { TextInput } from '../text-input/TextInput';
 import type { SearchProps } from './Search.types';
@@ -25,53 +24,49 @@ import type { SearchProps } from './Search.types';
  * - The root's `data-slot` becomes `text-input` (was `search`); pass `data-slot="search"` to
  *   `TextInput` to keep `[data-slot=search]` selectors working.
  */
-export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
-  (
-    {
-      preset = 'border',
-      size,
-      variant,
-      className,
-      showClearButton = true,
-      value,
-      onChange,
-      onClear,
-      clearAriaLabel,
-      disabled,
-      defaultMotion,
-      ...rest
-    },
-    ref,
-  ) => {
-    const { 'data-slot': dataSlot = 'search', ...inputProps } = rest as typeof rest & {
-      'data-slot'?: string;
-    };
-    return (
-      <TextInput
-        data-slot={dataSlot}
-        ref={ref}
-        preset={preset}
-        size={size}
-        variant={variant}
-        className={className}
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-        defaultMotion={defaultMotion}
-        {...inputProps}
-      >
-        <TextInput.Prefix inner>
-          <TextInput.Icon icon={RiSearchLine} />
-        </TextInput.Prefix>
-        <TextInput.Input type="search" />
-        {showClearButton && (
-          <TextInput.Suffix inner>
-            <TextInput.ClearButton onClear={onClear} aria-label={clearAriaLabel} />
-          </TextInput.Suffix>
-        )}
-      </TextInput>
-    );
-  },
-);
+export const Search = ({
+  ref,
+  preset = 'border',
+  size,
+  variant,
+  className,
+  showClearButton = true,
+  value,
+  onChange,
+  onClear,
+  clearAriaLabel,
+  disabled,
+  defaultMotion,
+  ...rest
+}: SearchProps) => {
+  const { 'data-slot': dataSlot = 'search', ...inputProps } = rest as typeof rest & {
+    'data-slot'?: string;
+  };
+  return (
+    <TextInput
+      data-slot={dataSlot}
+      ref={ref}
+      preset={preset}
+      size={size}
+      variant={variant}
+      className={className}
+      value={value}
+      onChange={onChange}
+      disabled={disabled}
+      defaultMotion={defaultMotion}
+      {...inputProps}
+    >
+      <TextInput.Prefix inner>
+        <TextInput.Icon icon={RiSearchLine} />
+      </TextInput.Prefix>
+      <TextInput.Input type="search" />
+      {showClearButton && (
+        <TextInput.Suffix inner>
+          <TextInput.ClearButton onClear={onClear} aria-label={clearAriaLabel} />
+        </TextInput.Suffix>
+      )}
+    </TextInput>
+  );
+};
 
 Search.displayName = 'Search';

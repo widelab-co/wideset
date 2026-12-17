@@ -14,9 +14,7 @@ import { SidebarSection } from './SidebarSection';
 import { SidebarSectionHeader } from './SidebarSectionHeader';
 import { SidebarTrigger } from './SidebarTrigger';
 
-type SidebarWithSubComponents = React.ForwardRefExoticComponent<
-  SidebarProps & React.RefAttributes<HTMLDivElement>
-> & {
+type SidebarWithSubComponents = React.FC<SidebarProps> & {
   Header: typeof SidebarHeader;
   Footer: typeof SidebarFooter;
   Section: typeof SidebarSection;

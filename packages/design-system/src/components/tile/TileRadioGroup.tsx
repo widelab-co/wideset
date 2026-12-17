@@ -19,10 +19,14 @@ import type { TileRadioGroupProps } from './Tile.types';
  * Otherwise mirrors `RadioButton.Group`'s contract (`value`, `onValueChange`,
  * `name`, `orientation`, `required`) so the two are interchangeable in a form.
  */
-const TileRadioGroup = React.forwardRef<
-  React.ComponentRef<typeof RadioGroupPrimitive.Root>,
-  TileRadioGroupProps
->(({ className, label, orientation = 'vertical', required, ...props }, ref) => {
+const TileRadioGroup = ({
+  ref,
+  className,
+  label,
+  orientation = 'vertical',
+  required,
+  ...props
+}: TileRadioGroupProps) => {
   const labelId = React.useId();
   const isLabelled = !!props['aria-label'] || !!props['aria-labelledby'];
 
@@ -49,7 +53,7 @@ const TileRadioGroup = React.forwardRef<
       {group}
     </div>
   );
-});
+};
 
 TileRadioGroup.displayName = 'Tile.RadioGroup';
 

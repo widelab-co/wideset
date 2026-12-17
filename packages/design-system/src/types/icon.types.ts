@@ -6,7 +6,7 @@ import type { ComponentProps, ReactElement } from 'react';
  * props, so derive them — needed by every `*.Icon` subcomponent that spreads the
  * caller's props onto the icon it renders.
  *
- * `RemixiconProps` is narrower than `SVGProps<SVGSVGElement>`: it drops `color`,
+ * `RemixiconProps` is narrower than `ComponentProps<'svg'>`: it drops `color`,
  * `size`, `width`, `height`, `fill` and `viewBox` (the package owns those) and
  * forbids `children`. Size and colour are set with utilities instead — see the
  * `.remixicon` rule in `src/styles/utilities/overrides.css`.

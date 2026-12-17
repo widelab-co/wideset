@@ -1,5 +1,4 @@
 import { RiCloseLine } from '@remixicon/react';
-import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -12,59 +11,55 @@ import {
   textInputClearButtonVariants,
 } from './TextInput.variants';
 
-export const TextInputClearButton = React.forwardRef<HTMLButtonElement, TextInputClearButtonProps>(
-  (
-    {
-      icon = RiCloseLine,
-      'aria-label': ariaLabel = 'Clear',
-      onClear,
-      onClick,
-      onMouseDown,
-      className,
-      iconClassName,
-      defaultMotion,
-      ...props
-    },
-    ref,
-  ) => {
-    const { size, disabled, currentValue, inputRef, inputProps, motion } = useTextInputContext();
+export const TextInputClearButton = ({
+  ref,
+  icon = RiCloseLine,
+  'aria-label': ariaLabel = 'Clear',
+  onClear,
+  onClick,
+  onMouseDown,
+  className,
+  iconClassName,
+  defaultMotion,
+  ...props
+}: TextInputClearButtonProps) => {
+  const { size, disabled, currentValue, inputRef, inputProps, motion } = useTextInputContext();
 
-    if (!currentValue || disabled || inputProps?.readOnly) return null;
+  if (!currentValue || disabled || inputProps?.readOnly) return null;
 
-    return (
-      <IconButton
-        ref={ref}
-        data-slot="text-input-clear-button"
-        aria-label={ariaLabel}
-        icon={icon}
-        preset="ghost"
-        variant="secondary"
-        size={textInputClearButtonSize[size ?? 'md']}
-        iconClassName={cn(textInputClearButtonIconVariants({ size }), iconClassName)}
-        className={cn(textInputClearButtonVariants({ size }), className)}
-        defaultMotion={defaultMotion ?? motion}
-        {...props}
-        data-affix-content="icon-button"
-        // Keep: mouse-down moves focus to the button before the click lands.
-        onMouseDown={(event) => {
-          onMouseDown?.(event);
-          event.preventDefault();
-        }}
-        onClick={(event) => {
-          onClick?.(event);
-          if (event.defaultPrevented) return;
-          event.preventDefault();
-          event.stopPropagation();
-          const input = inputRef.current;
-          if (!input) return;
-          // Keep: a real input event, so form libraries see the clear as an edit.
-          setNativeInputValue(input, '');
-          input.focus();
-          onClear?.();
-        }}
-      />
-    );
-  },
-);
+  return (
+    <IconButton
+      ref={ref}
+      data-slot="text-input-clear-button"
+      aria-label={ariaLabel}
+      icon={icon}
+      preset="ghost"
+      variant="secondary"
+      size={textInputClearButtonSize[size ?? 'md']}
+      iconClassName={cn(textInputClearButtonIconVariants({ size }), iconClassName)}
+      className={cn(textInputClearButtonVariants({ size }), className)}
+      defaultMotion={defaultMotion ?? motion}
+      {...props}
+      data-affix-content="icon-button"
+      // Keep: mouse-down moves focus to the button before the click lands.
+      onMouseDown={(event) => {
+        onMouseDown?.(event);
+        event.preventDefault();
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const input = inputRef.current;
+        if (!input) return;
+        // Keep: a real input event, so form libraries see the clear as an edit.
+        setNativeInputValue(input, '');
+        input.focus();
+        onClear?.();
+      }}
+    />
+  );
+};
 
 TextInputClearButton.displayName = 'TextInput.ClearButton';

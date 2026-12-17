@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { actionBarVariants } from './ActionBar.variants';
@@ -16,6 +16,6 @@ export type ActionBarProps = {
   children?: ReactNode;
   /** Accessible label for the close button. Defaults to `'Close'`. */
   closeAriaLabel?: string;
-} & Omit<ComponentPropsWithoutRef<'div'>, 'children'> &
+} & Omit<ComponentProps<'div'>, 'children'> &
   VariantProps<typeof actionBarVariants> &
   MotionProps;

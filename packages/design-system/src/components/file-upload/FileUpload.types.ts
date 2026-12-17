@@ -1,11 +1,4 @@
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  InputHTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, HTMLAttributes, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { FileUploadDropzone } from './FileUploadDropzone';
@@ -56,7 +49,7 @@ export type FileUploadTriggerProps = MotionProps & {
 };
 
 /** A file browsing trigger or dropzone connected to an upload handler. */
-export type FileUploadProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
+export type FileUploadProps = Omit<ComponentProps<'div'>, 'children'> &
   MotionProps & {
     /** The dropzone (default) or the compact button trigger — Figma's `File Upload` `Type`. */
     type?: 'dropzone' | 'button';
@@ -71,7 +64,7 @@ export type FileUploadProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
      * library's input props. `type="file"`, `sr-only` and `tabIndex={-1}` are
      * the defaults; anything given here wins.
      */
-    inputProps?: InputHTMLAttributes<HTMLInputElement>;
+    inputProps?: ComponentProps<'input'>;
     /** Override default text labels for the dropzone, active dropzone, browse button, and upload button. */
     labels?: FileUploadLabels;
     /** Dropzone only: marks the zone as receiving a drag. */
@@ -80,9 +73,7 @@ export type FileUploadProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
     zoneProps?: HTMLAttributes<HTMLElement>;
   };
 
-export type FileUploadWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<FileUploadProps> & RefAttributes<HTMLDivElement>
-> & {
+export type FileUploadWithSubComponents = FC<FileUploadProps> & {
   Dropzone: typeof FileUploadDropzone;
   Trigger: typeof FileUploadTrigger;
 };

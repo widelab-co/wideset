@@ -98,7 +98,7 @@ export type MultiSelectProps = {
   modal?: boolean;
 } & MotionProps &
   Omit<
-    React.ComponentPropsWithoutRef<'button'>,
+    React.ComponentProps<'button'>,
     'onChange' | 'value' | 'defaultValue' | 'disabled' | 'onClear' | 'name' | 'id'
   >;
 

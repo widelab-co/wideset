@@ -1,4 +1,4 @@
-import type { HTMLAttributes, LiHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
@@ -14,7 +14,7 @@ import type { TreeViewSuffix } from './TreeViewSuffix';
  * A hierarchy of items that fold open and shut, such as files and folders. Name the tree with
  * `aria-label` or `aria-labelledby`.
  */
-export type TreeViewProps = Omit<HTMLAttributes<HTMLUListElement>, 'defaultValue'> &
+export type TreeViewProps = Omit<ComponentProps<'ul'>, 'defaultValue'> &
   MotionProps & {
     /**
      * The `value` of the selected item (controlled). Only a `TreeView.Item` is selected; a
@@ -42,7 +42,7 @@ export type TreeViewProps = Omit<HTMLAttributes<HTMLUListElement>, 'defaultValue
  * `TreeView.Row`, as in a branch. Every item needs a `TreeView.Label`: it is the item's name and
  * what type-ahead matches.
  */
-export type TreeViewItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> & {
+export type TreeViewItemProps = Omit<ComponentProps<'li'>, 'value'> & {
   /** Identifies the item in `value`. Unique across the tree and not `""`, which selects nothing. */
   value: string;
   /**
@@ -56,7 +56,7 @@ export type TreeViewItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> &
  * An item that holds others, such as a folder: it folds open and shut by click, Enter, Space
  * and the Left and Right arrows. Its children are a `TreeView.Row` and a `TreeView.Group`.
  */
-export type TreeViewBranchProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> & {
+export type TreeViewBranchProps = Omit<ComponentProps<'li'>, 'value'> & {
   /** Identifies the branch in `expanded`. Unique across the tree. */
   value: string;
   /**
@@ -70,16 +70,16 @@ export type TreeViewBranchProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'value'>
  * What an item or a branch shows and is clicked by: its icon, label and suffix. A branch's row
  * starts with a chevron that turns when it opens; a leaf's keeps the same space empty.
  */
-export type TreeViewRowProps = HTMLAttributes<HTMLDivElement>;
+export type TreeViewRowProps = ComponentProps<'div'>;
 
 /** A branch's items, one level in; shown only while the branch is open. */
-export type TreeViewGroupProps = HTMLAttributes<HTMLUListElement>;
+export type TreeViewGroupProps = ComponentProps<'ul'>;
 
 /** The item's name, required in every item; the tree reads it out and types ahead to it. */
-export type TreeViewLabelProps = HTMLAttributes<HTMLSpanElement>;
+export type TreeViewLabelProps = ComponentProps<'span'>;
 
 /** Trailing content at the end of a row: a count, a status letter, a dot. One per item. */
-export type TreeViewSuffixProps = HTMLAttributes<HTMLSpanElement>;
+export type TreeViewSuffixProps = ComponentProps<'span'>;
 
 /** An icon before the item's label. */
 export type TreeViewIconProps = RemixiconProps & {
@@ -107,9 +107,7 @@ export type TreeViewItemContextType = {
   setSuffixId: (id: string | undefined) => void;
 };
 
-export type TreeViewWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<TreeViewProps> & React.RefAttributes<HTMLUListElement>
-> & {
+export type TreeViewWithSubComponents = React.FC<TreeViewProps> & {
   displayName?: string;
   Branch: typeof TreeViewBranch;
   Item: typeof TreeViewItem;

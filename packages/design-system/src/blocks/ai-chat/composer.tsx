@@ -23,7 +23,7 @@ import {
   SegmentedControl,
   Tooltip,
 } from '@wideset/react';
-import { type ComponentRef, forwardRef, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { ATTACHMENTS, type Source } from './data';
 
@@ -157,18 +157,16 @@ function MoreMenu() {
 type MenuItemProps = DropdownMenuItemProps & { icon: RemixiconComponentType; label: string };
 
 /** A menu row with Figma's 20px icon slot (a 16px subtle glyph); forwards its ref for a tooltip. */
-const MenuItem = forwardRef<ComponentRef<typeof DropdownMenu.Item>, MenuItemProps>(
-  function MenuItem({ icon: Icon, label, children, ...props }, ref) {
-    return (
-      <DropdownMenu.Item ref={ref} {...props}>
-        <ListItem.Prefix className="size-ws-11 justify-center">
-          <Icon aria-hidden className="size-ws-9 text-ws-static-subtle" />
-        </ListItem.Prefix>
-        <ListItem.Content>
-          <ListItem.Label>{label}</ListItem.Label>
-        </ListItem.Content>
-        {children}
-      </DropdownMenu.Item>
-    );
-  },
-);
+const MenuItem = function MenuItem({ ref, icon: Icon, label, children, ...props }: MenuItemProps) {
+  return (
+    <DropdownMenu.Item ref={ref} {...props}>
+      <ListItem.Prefix className="size-ws-11 justify-center">
+        <Icon aria-hidden className="size-ws-9 text-ws-static-subtle" />
+      </ListItem.Prefix>
+      <ListItem.Content>
+        <ListItem.Label>{label}</ListItem.Label>
+      </ListItem.Content>
+      {children}
+    </DropdownMenu.Item>
+  );
+};

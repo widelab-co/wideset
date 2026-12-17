@@ -20,59 +20,55 @@ import { SpreadsheetHead } from './SpreadsheetHead';
 import { SpreadsheetRow } from './SpreadsheetRow';
 import { SpreadsheetRowHeader } from './SpreadsheetRowHeader';
 
-export const Spreadsheet = React.forwardRef<HTMLDivElement, SpreadsheetProps>(
-  (
-    {
-      size = 'sm',
-      stickyColumns = 1,
-      className,
-      children,
-      'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledBy,
-      'aria-describedby': ariaDescribedBy,
-      ...props
-    },
-    ref,
-  ) => {
-    const [store] = React.useState(createActiveCellStore);
-    const scrollerRef = React.useRef<HTMLDivElement>(null);
-    const tableRef = React.useRef<HTMLTableElement>(null);
-    const composedRef = useComposedRefs(ref, scrollerRef);
-    const context = React.useMemo(() => ({ size: size ?? 'sm', store }), [size, store]);
-    const { focusWithin, onBlur, onFocus, onKeyDown } = useSpreadsheetKeyboard(scrollerRef, store);
+export const Spreadsheet = (({
+  ref,
+  size = 'sm',
+  stickyColumns = 1,
+  className,
+  children,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  ...props
+}: SpreadsheetProps) => {
+  const [store] = React.useState(createActiveCellStore);
+  const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const tableRef = React.useRef<HTMLTableElement>(null);
+  const composedRef = useComposedRefs(ref, scrollerRef);
+  const context = React.useMemo(() => ({ size: size ?? 'sm', store }), [size, store]);
+  const { focusWithin, onBlur, onFocus, onKeyDown } = useSpreadsheetKeyboard(scrollerRef, store);
 
-    useSpreadsheetLayout(scrollerRef, tableRef, stickyColumns, store, focusWithin);
-    useSpreadsheetControls(tableRef);
+  useSpreadsheetLayout(scrollerRef, tableRef, stickyColumns, store, focusWithin);
+  useSpreadsheetControls(tableRef);
 
-    return (
-      <SpreadsheetContext value={context}>
-        <div
-          ref={composedRef}
-          data-slot="spreadsheet"
-          // Keep: Firefox makes an overflowing scroller a tab stop of its own.
-          tabIndex={-1}
-          {...props}
-          className={cn(SPREADSHEET_CLASS, className)}
+  return (
+    <SpreadsheetContext value={context}>
+      <div
+        ref={composedRef}
+        data-slot="spreadsheet"
+        // Keep: Firefox makes an overflowing scroller a tab stop of its own.
+        tabIndex={-1}
+        {...props}
+        className={cn(SPREADSHEET_CLASS, className)}
+      >
+        <table
+          ref={tableRef}
+          role="grid"
+          data-slot="spreadsheet-grid"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          className={SPREADSHEET_TABLE_CLASS}
+          onBlur={onBlur}
+          onFocus={onFocus}
+          onKeyDown={onKeyDown}
         >
-          <table
-            ref={tableRef}
-            role="grid"
-            data-slot="spreadsheet-grid"
-            aria-label={ariaLabel}
-            aria-labelledby={ariaLabelledBy}
-            aria-describedby={ariaDescribedBy}
-            className={SPREADSHEET_TABLE_CLASS}
-            onBlur={onBlur}
-            onFocus={onFocus}
-            onKeyDown={onKeyDown}
-          >
-            {children}
-          </table>
-        </div>
-      </SpreadsheetContext>
-    );
-  },
-) as SpreadsheetWithSubComponents;
+          {children}
+        </table>
+      </div>
+    </SpreadsheetContext>
+  );
+}) as SpreadsheetWithSubComponents;
 
 Spreadsheet.displayName = 'Spreadsheet';
 

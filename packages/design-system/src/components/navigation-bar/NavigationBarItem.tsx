@@ -15,47 +15,43 @@ const blockClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
   event.stopPropagation();
 };
 
-const NavigationBarItem = React.forwardRef<HTMLAnchorElement, NavigationBarItemProps>(
-  (
-    {
-      asChild = false,
-      active = false,
-      disabled = false,
-      className,
-      href,
-      onClick,
-      onClickCapture,
-      defaultMotion,
-      ...props
-    },
-    ref,
-  ) => {
-    const motion = useDefaultMotion(defaultMotion);
-    const context = React.useMemo(() => ({ active, disabled }), [active, disabled]);
-    const Comp = asChild ? Slot : 'a';
+const NavigationBarItem = ({
+  ref,
+  asChild = false,
+  active = false,
+  disabled = false,
+  className,
+  href,
+  onClick,
+  onClickCapture,
+  defaultMotion,
+  ...props
+}: NavigationBarItemProps) => {
+  const motion = useDefaultMotion(defaultMotion);
+  const context = React.useMemo(() => ({ active, disabled }), [active, disabled]);
+  const Comp = asChild ? Slot : 'a';
 
-    return (
-      <NavigationBarItemContext value={context}>
-        <Comp
-          ref={ref}
-          data-slot="navigation-bar-item"
-          className={cn(
-            navigationBarItemVariants({ active }),
-            navigationBarItemMotionVariants({ enabled: motion }),
-            className,
-          )}
-          {...(disabled ? { role: 'link' } : href !== undefined && { href })}
-          aria-current={active ? 'page' : undefined}
-          aria-disabled={disabled || undefined}
-          tabIndex={disabled ? -1 : undefined}
-          onClick={disabled ? undefined : onClick}
-          onClickCapture={disabled ? blockClick : onClickCapture}
-          {...props}
-        />
-      </NavigationBarItemContext>
-    );
-  },
-);
+  return (
+    <NavigationBarItemContext value={context}>
+      <Comp
+        ref={ref}
+        data-slot="navigation-bar-item"
+        className={cn(
+          navigationBarItemVariants({ active }),
+          navigationBarItemMotionVariants({ enabled: motion }),
+          className,
+        )}
+        {...(disabled ? { role: 'link' } : href !== undefined && { href })}
+        aria-current={active ? 'page' : undefined}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={disabled ? undefined : onClick}
+        onClickCapture={disabled ? blockClick : onClickCapture}
+        {...props}
+      />
+    </NavigationBarItemContext>
+  );
+};
 
 NavigationBarItem.displayName = 'NavigationBar.Item';
 

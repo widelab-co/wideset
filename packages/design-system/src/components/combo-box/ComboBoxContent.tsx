@@ -7,42 +7,46 @@ import { selectContentVariants } from '../select/Select.variants';
 import { useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxContentProps } from './ComboBox.types';
 
-const ComboBoxContent = React.forwardRef<HTMLDivElement, ComboBoxContentProps>(
-  ({ children, className, defaultMotion, ...props }, ref) => {
-    const { contentId, filteredOptions, motion: comboBoxMotion } = useComboBoxContext();
-    const motion = useDefaultMotion(defaultMotion ?? comboBoxMotion);
+const ComboBoxContent = ({
+  ref,
+  children,
+  className,
+  defaultMotion,
+  ...props
+}: ComboBoxContentProps) => {
+  const { contentId, filteredOptions, motion: comboBoxMotion } = useComboBoxContext();
+  const motion = useDefaultMotion(defaultMotion ?? comboBoxMotion);
 
-    return filteredOptions.length > 0 ? (
-      <Popup.Container
-        ref={ref}
-        data-slot="combo-box-content"
-        defaultMotion={motion}
-        sideOffset={4}
-        collisionPadding={10}
-        className={cn(
-          selectContentVariants({ position: 'popper' }),
-          'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
-          className,
-        )}
-        onOpenAutoFocus={(e) => e.preventDefault()}
-        onCloseAutoFocus={(e) => e.preventDefault()}
-        {...props}
+  return filteredOptions.length > 0 ? (
+    <Popup.Container
+      ref={ref}
+      data-slot="combo-box-content"
+      defaultMotion={motion}
+      sideOffset={4}
+      collisionPadding={10}
+      className={cn(
+        selectContentVariants({ position: 'popper' }),
+        'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
+        className,
+      )}
+      onOpenAutoFocus={(e) => e.preventDefault()}
+      onCloseAutoFocus={(e) => e.preventDefault()}
+      {...props}
+    >
+      <ul
+        id={contentId}
+        role="listbox"
+        className="p-ws-3 ws-scrollbar max-h-[18rem] overflow-y-auto"
       >
-        <ul
-          id={contentId}
-          role="listbox"
-          className="p-ws-3 ws-scrollbar max-h-[18rem] overflow-y-auto"
-        >
-          {typeof children === 'function'
-            ? filteredOptions.map((option) => (
-                <React.Fragment key={option.value}>{children(option)}</React.Fragment>
-              ))
-            : children}
-        </ul>
-      </Popup.Container>
-    ) : null;
-  },
-);
+        {typeof children === 'function'
+          ? filteredOptions.map((option) => (
+              <React.Fragment key={option.value}>{children(option)}</React.Fragment>
+            ))
+          : children}
+      </ul>
+    </Popup.Container>
+  ) : null;
+};
 
 ComboBoxContent.displayName = 'ComboBox.Content';
 

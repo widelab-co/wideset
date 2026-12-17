@@ -19,12 +19,12 @@ type TreeViewNodeOptions = {
   value: string;
   disabled: boolean;
   isBranch: boolean;
-  ref: React.ForwardedRef<HTMLLIElement>;
+  ref?: React.Ref<HTMLLIElement>;
 };
 
 type TreeViewNode = {
   context: TreeViewItemContextType;
-  nodeProps: React.LiHTMLAttributes<HTMLLIElement> & { 'data-value': string };
+  nodeProps: React.ComponentProps<'li'> & { 'data-value': string };
   composedRef: React.Ref<HTMLLIElement>;
 };
 

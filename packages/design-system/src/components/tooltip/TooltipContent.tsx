@@ -11,10 +11,15 @@ import {
 } from './Tooltip.variants';
 import { TooltipContext, TooltipPortalContext } from './TooltipContext';
 
-export const TooltipContent = React.forwardRef<
-  React.ComponentRef<typeof TooltipPrimitive.Content>,
-  TooltipContentProps
->(({ className, sideOffset, children, portalContainer, defaultMotion, ...props }, ref) => {
+export const TooltipContent = ({
+  ref,
+  className,
+  sideOffset,
+  children,
+  portalContainer,
+  defaultMotion,
+  ...props
+}: TooltipContentProps) => {
   const { variant, size, arrow, motion: tooltipMotion } = React.useContext(TooltipContext);
   const motion = useDefaultMotion(defaultMotion ?? tooltipMotion);
   const insidePortal = React.useContext(TooltipPortalContext);
@@ -51,6 +56,6 @@ export const TooltipContent = React.forwardRef<
       {content}
     </TooltipPrimitive.Portal>
   );
-});
+};
 
 TooltipContent.displayName = 'Tooltip.Content';

@@ -1,14 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  MouseEvent,
-  PropsWithChildren,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, MouseEvent, PropsWithChildren, ReactNode } from 'react';
 
 import type { AvatarColor } from './Avatar.colors';
 import type { avatarVariants, statusVariants } from './Avatar.variants';
@@ -88,7 +79,7 @@ type AvatarContent =
   AvatarImageContent | AvatarInitialsContent | AvatarIconContent | AvatarAgentContent;
 
 /** An image, initials, icon, or agent identity. */
-export type AvatarProps = HTMLAttributes<HTMLSpanElement> &
+export type AvatarProps = ComponentProps<'span'> &
   AvatarCommonProps & {
     /** Additional CSS classes to apply to the avatar. */
     className?: string;
@@ -99,15 +90,14 @@ export type AvatarProps = HTMLAttributes<HTMLSpanElement> &
   } & AvatarContent;
 
 /** A container grouping related items. */
-export type GroupProps = PropsWithChildren<HTMLAttributes<HTMLDivElement>> &
+export type GroupProps = PropsWithChildren<ComponentProps<'div'>> &
   AvatarCommonProps & {
     /** Layout strategy for the group: `row` overlaps avatars on a single line; `grid` wraps with consistent spacing. */
     layout?: 'row' | 'grid';
   };
 
 /** Trailing button of `Avatar.Group`: an overflow count or an action. Inert without `onClick`. */
-export type MoreProps = ButtonHTMLAttributes<HTMLButtonElement> &
-  Pick<AvatarCommonProps, 'size' | 'shape'>;
+export type MoreProps = ComponentProps<'button'> & Pick<AvatarCommonProps, 'size' | 'shape'>;
 
 /** Image content of an avatar, with initials or custom content as the fallback. */
 export type ImageProps = {
@@ -153,9 +143,7 @@ export type StatusProps = {
   className?: string;
 } & Pick<AvatarCommonProps, 'size' | 'status'>;
 
-export type AvatarWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<AvatarProps> & RefAttributes<HTMLSpanElement>
-> & {
+export type AvatarWithSubComponents = FC<AvatarProps> & {
   Agent: typeof AvatarAgent;
   Group: typeof AvatarGroup;
   More: typeof AvatarMore;

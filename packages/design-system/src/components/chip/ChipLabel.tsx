@@ -1,11 +1,10 @@
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useChipContext } from './Chip.context';
 import type { ChipLabelProps } from './Chip.types';
 import { chipLabelVariants } from './Chip.variants';
 
-const ChipLabel = forwardRef<HTMLSpanElement, ChipLabelProps>(({ className, ...props }, ref) => {
+const ChipLabel = ({ ref, className, ...props }: ChipLabelProps) => {
   useChipContext();
 
   return (
@@ -16,7 +15,7 @@ const ChipLabel = forwardRef<HTMLSpanElement, ChipLabelProps>(({ className, ...p
       {...props}
     />
   );
-});
+};
 
 ChipLabel.displayName = 'Chip.Label';
 
