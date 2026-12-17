@@ -1,61 +1,17 @@
 ---
-import { RiGithubLine } from '@remixicon/react';
+import { PRIVACY_POLICY_URL } from '../lib/nav';
 
-import { GITHUB_URL, PRIVACY_POLICY_URL, STORYBOOK_URL } from '../lib/nav';
-import { WidesetWordmark } from './Wordmark';
-
-/**
- * Every page's footer, beside the sidebar: the wordmark, the site's pages and GitHub in one row,
- * and under a hairline the privacy policy and the cookie settings.
- */
-const LINKS = [
-  { label: 'Docs', href: '/docs/introduction' },
-  { label: 'Components', href: '/components' },
-  { label: 'Blocks', href: '/blocks' },
-  { label: 'Themes', href: '/docs/themes' },
-  { label: 'Storybook', href: STORYBOOK_URL },
-  { label: "What's new", href: '/docs/whats-new' },
-];
-const focus = 'outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible';
-const link = `text-ws-static-subtle hover:text-ws-static-strong rounded-ws-control-sm typography-label-sm no-underline transition-colors ${focus}`;
+/** Every page's footer, beside the sidebar: the privacy policy and the cookie settings. */
+const link =
+  'text-ws-static-subtle hover:text-ws-static-strong outline-ws-dynamic-primary-strong-default focus-visible:wds-focus-visible rounded-ws-control-sm typography-label-sm no-underline transition-colors';
 ---
 
-<footer class="pt-ws-14 pb-ws-11 lg:col-start-2 lg:-col-end-1">
-  <div class="flex flex-col items-center gap-ws-9 pb-ws-11 md:grid md:grid-cols-[1fr_auto_1fr]">
-    <a
-      href="/docs/introduction"
-      aria-label="Wideset — home"
-      class:list={['text-ws-static-strong rounded-ws-control-sm', focus]}
-    >
-      <WidesetWordmark width={91} />
-    </a>
-    <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-ws-11 gap-y-ws-5">
-      {LINKS.map(({ label, href }) => (
-        <a href={href} class={link}>
-          {label}
-        </a>
-      ))}
-    </nav>
-    <a
-      href={GITHUB_URL}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Wideset on GitHub"
-      class:list={[
-        'bg-ws-static-alpha-subtle text-ws-static-strong hover:bg-ws-static-alpha-base grid size-ws-14 place-items-center rounded-ws-control-full transition-colors md:justify-self-end',
-        focus,
-      ]}
-    >
-      <RiGithubLine className="size-ws-9" aria-hidden="true" />
-    </a>
-  </div>
-  <div class="border-ws-static-subtle flex flex-wrap justify-center gap-x-ws-11 gap-y-ws-5 border-t pt-ws-11">
-    <a href={PRIVACY_POLICY_URL} class={link}>
-      Privacy policy
-    </a>
-    {/* Shown once Finsweet's script can open the banner (lib/consent.ts). */}
-    <button type="button" data-cookie-settings hidden class:list={[link, 'cursor-pointer']}>
-      Cookie settings
-    </button>
-  </div>
+<footer class="border-ws-static-subtle flex flex-wrap justify-center gap-x-ws-11 gap-y-ws-5 border-t py-ws-11 lg:col-start-2 lg:-col-end-1">
+  <a href={PRIVACY_POLICY_URL} class={link}>
+    Privacy policy
+  </a>
+  {/* Shown once Finsweet's script can open the banner (lib/consent.ts). */}
+  <button type="button" data-cookie-settings hidden class:list={[link, 'cursor-pointer']}>
+    Cookie settings
+  </button>
 </footer>
