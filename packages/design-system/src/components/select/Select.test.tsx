@@ -1083,6 +1083,36 @@ describe('Select with a composed Select.Search', () => {
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Germany']);
   });
 
+  it('a character typed with AltGr on an option goes into the search', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('{AltGraph>}{Control>}{Alt>}ł{/Alt}{/Control}{/AltGraph}');
+
+    await waitFor(() => expect(search).toHaveFocus());
+  });
+
+  it('a character typed with Option on an option goes into the search', async () => {
+    const user = userEvent.setup();
+    const search = await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('{Alt>}ł{/Alt}');
+
+    await waitFor(() => expect(search).toHaveFocus());
+  });
+
+  it('a Ctrl shortcut on an option stays on the option', async () => {
+    const user = userEvent.setup();
+    await renderAndWaitForSearch();
+    await moveToFirstOption(user);
+
+    await user.keyboard('{Control>}c{/Control}');
+
+    expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
+  });
+
   it('Space on an option types into the search instead of selecting', async () => {
     const user = userEvent.setup();
     const search = await renderAndWaitForSearch();

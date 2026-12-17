@@ -14,11 +14,11 @@ import {
   selectViewportVariants,
 } from './Select.variants';
 
+const isShortcut = (event: React.KeyboardEvent) =>
+  (event.ctrlKey || event.metaKey) && !event.getModifierState('AltGraph');
+
 const isTypingKey = (event: React.KeyboardEvent) =>
-  !event.ctrlKey &&
-  !event.metaKey &&
-  !event.altKey &&
-  (event.key.length === 1 || event.key === 'Backspace');
+  !isShortcut(event) && (event.key.length === 1 || event.key === 'Backspace');
 
 const focusSearch = (input: HTMLInputElement) => {
   input.focus();
