@@ -82,7 +82,7 @@ Generated: `src/styles/tokens/theme-*-semantic.css` by `pnpm generate-semantic-v
 Component folder:
 
 ```
-Component.tsx              main component, React.forwardRef, displayName set
+Component.tsx              main component, ref as a prop, displayName set
 ComponentSub.tsx           subcomponents, PascalCase with the component prefix
 Component.types.ts         all public types + JSDoc on every public prop
 Component.variants.ts      CVA variants (never inline in .tsx)
@@ -107,21 +107,24 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   (`variant`, `size`, `disabled`, `onChange` / `onValueChange`). Props are camelCase even when they
   take a component: `icon={RiCheckLine}`, rendered with `({ icon: Icon }) => <Icon />`. Only
   subcomponents are PascalCase (`Button.Icon`).
-- **Types.** Props extend the element or primitive they render
-  (`React.ButtonHTMLAttributes<HTMLButtonElement>`, `React.ComponentPropsWithoutRef<typeof Primitive.Root>`).
-  Variant types come from `VariantProps<typeof variants>`. Mutually exclusive props are
+- **Types.** Props extend the element or primitive they render, `ref` included
+  (`React.ComponentProps<'button'>`, `React.ComponentProps<typeof Primitive.Root>`); where no single
+  tag fits (`HTMLAttributes<HTMLElement>`), add `React.RefAttributes<HTMLElement>`. A compound's type
+  is `XWithSubComponents = React.FC<XProps> & { Icon: typeof XIcon }`. Variant types come from `VariantProps<typeof variants>`. Mutually exclusive props are
   discriminated unions.
 - **Behaviour.** Forward `ref` and spread `...props` onto the root element. Merge `className` with
   `cn()`. Every rendered part carries `data-slot="<kebab of its export>"` (`TabsList` → `tabs-list`),
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
-  A component that renders an element is `forwardRef`, so its ref reaches that element even when
-  the component does not spread `...props` onto it: an `asChild` parent (toolbar item, tooltip
-  trigger) registers and focuses the element through it. When the component
-  needs its own ref on the same element, merge both with `useComposedRefs` and write the merged
-  `ref` after `{...props}`, or a caller's ref replaces it. `src/__tests__/forward-ref.test.ts`
-  fails for a public component that does not forward.
+  A component that renders an element takes `ref` as a prop (React 19; no `forwardRef`): it
+  destructures `ref` and writes it on that element, so the ref arrives even when the component does
+  not spread `...props` onto it: an `asChild` parent (toolbar item, tooltip trigger) registers and
+  focuses the element through it. When the component needs its own ref on the same element, merge
+  both with `useComposedRefs` and write the merged `ref` after `{...props}`, or a caller's ref
+  replaces it. `src/__tests__/ref.test.tsx` renders every public component with a ref and fails
+  unless it lands on the element carrying the component's `data-slot`; a part that needs its parent
+  open or a nested context gets a fixture there.
 - **Parts, not types.** A parent never inspects its child elements to decide what they are: not
   by type or name (`child.type === Part`, `displayName`), a marker prop
   (`child.props['data-slot']`) or position (`items[0]`). A part written in a Server Component, or
