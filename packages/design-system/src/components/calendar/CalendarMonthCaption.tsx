@@ -12,7 +12,6 @@ import {
   isSameMonth,
   min,
   startOfMonth,
-  subMonths,
 } from 'date-fns';
 import { useState } from 'react';
 import { useDayPicker } from 'react-day-picker';
@@ -90,17 +89,13 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   };
 
   const handleMonthSelect = (m: number) => {
-    const next = new Date(date);
-    next.setMonth(m);
-    onMonthChange(subMonths(next, offset));
+    onMonthChange(dateLib.addMonths(dateLib.setMonth(date, m), -offset));
     setIsMonthPickerOpen(false);
     onMonthSelect?.(m);
   };
 
   const handleYearSelect = (y: number) => {
-    const next = new Date(date);
-    next.setFullYear(y);
-    onMonthChange(subMonths(next, offset));
+    onMonthChange(dateLib.addMonths(dateLib.setYear(date, y), -offset));
     setIsYearPickerOpen(false);
     onYearSelect?.(y);
   };

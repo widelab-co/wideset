@@ -1,5 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { TZDate } from 'react-day-picker';
 import { pl } from 'react-day-picker/locale';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -551,6 +552,24 @@ describe('Calendar', () => {
       await user.click(screen.getByRole('option', { name: '2028' }));
 
       expect(screen.getByRole('grid', { name: 'December 2028' })).toBeInTheDocument();
+    });
+
+    it('keeps a month picked in the second header in a timeZone east of the browser', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          timeZone="Pacific/Kiritimati"
+          defaultMonth={new TZDate(2026, 6, 1, 'Pacific/Kiritimati')}
+        />,
+      );
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Feb' }));
+
+      expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'February 2026' })).toBeInTheDocument();
     });
 
     it('disables the months each header cannot show with two months shown', async () => {
