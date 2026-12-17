@@ -53,7 +53,7 @@ storybook: form-formfield--default
 | Part                    | Use for                                                                                   |
 | ----------------------- | ----------------------------------------------------------------------------------------- |
 | `FormField.Label`       | A short, visible label. Omit it when the control has its own label.                       |
-| `FormField.LabelSuffix` | Quiet text inside the label, such as ?(optional)?.                                        |
+| `FormField.LabelSuffix` | Quiet text inside the label, such as `(optional)`.                                        |
 | `FormField.Tooltip`     | Additional information behind an info button beside the label.                            |
 | `FormField.Aside`       | A counter or link at the end of the label row.                                            |
 | `FormField.Description` | A hint the user needs before entering a value.                                            |
@@ -70,7 +70,7 @@ Set the control's `variant="danger"` when you also want its error styling.
   link, set `htmlFor` on `FormField.Label` and give the control the same `id`.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
   name with `aria-label` or point its `aria-labelledby` at the label's `id`.
-- The tooltip button defaults to ?More information?. Supply `aria-label` on
+- The tooltip button defaults to "More information". Supply `aria-label` on
   `FormField.Tooltip` when you need a more specific or localized name.
 
 ## Do / Don't
@@ -105,5 +105,4 @@ Set the control's `variant="danger"` when you also want its error styling.
 
 ## API
 
-Full props: `https://wideset.co/components/form-field.md` ? Types:
-`packages/design-system/src/components/form-field/FormField.types.ts`
+[FormField props and examples](https://wideset.co/components/form-field.md)
