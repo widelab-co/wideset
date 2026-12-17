@@ -6,8 +6,9 @@
 // Tab `daily`: one row per day. Each run writes the whole 14-day window again, so a missed run
 // leaves no gap. GitHub does not say who cloned: `ci_clones` estimates our own CI's part of `clones`
 // by counting the checkout steps of every workflow run, and the rest is not only people.
-// Tab `referrers`: one row per source and run date. GitHub gives sources as a 14-day total, so those
-// numbers overlap from day to day and must not be added up.
+// Tabs `referrers` and `pages`: one row per source, or per visited page, and run date. GitHub gives
+// its top ten of each as 14-day totals, so those numbers overlap from day to day and must not be
+// added up.
 // Tab `repository`: the totals on each run date. Tab `npm`: downloads per package and day, for the
 // last year on every run.
 //
@@ -23,6 +24,11 @@ export const DAILY = {
 export const REFERRERS = {
   title: 'referrers',
   header: ['date', 'referrer', 'views_last_14_days', 'unique_visitors_last_14_days'],
+  keyColumns: 2,
+};
+export const PAGES = {
+  title: 'pages',
+  header: ['date', 'path', 'views_last_14_days', 'unique_visitors_last_14_days'],
   keyColumns: 2,
 };
 export const REPOSITORY = {
@@ -67,6 +73,10 @@ export function dailyRows(views, clones, ciClones) {
 
 export function referrerRows(date, referrers) {
   return referrers.map(({ referrer, count, uniques }) => [date, referrer, count, uniques]);
+}
+
+export function pageRows(date, paths) {
+  return paths.map(({ path, count, uniques }) => [date, path, count, uniques]);
 }
 
 /**
@@ -182,10 +192,11 @@ async function main() {
         'X-GitHub-Api-Version': '2022-11-28',
       },
     });
-  const [{ views }, { clones }, referrers, totals] = await Promise.all([
+  const [{ views }, { clones }, referrers, paths, totals] = await Promise.all([
     github('/traffic/views'),
     github('/traffic/clones'),
     github('/traffic/popular/referrers'),
+    github('/traffic/popular/paths'),
     github(''),
   ]);
 
@@ -226,7 +237,7 @@ async function main() {
 
   const { sheets: tabs } = await sheets('tabs', '?fields=sheets.properties.title');
   const titles = tabs.map(({ properties }) => properties.title);
-  const missing = [DAILY, REFERRERS, REPOSITORY, NPM].filter(
+  const missing = [DAILY, REFERRERS, PAGES, REPOSITORY, NPM].filter(
     ({ title }) => !titles.includes(title),
   );
   if (missing.length > 0) {
@@ -259,10 +270,11 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   await save([
     [REFERRERS, referrerRows(today, referrers)],
+    [PAGES, pageRows(today, paths)],
     [REPOSITORY, [[today, totals.stargazers_count, totals.forks_count, totals.subscribers_count]]],
     [DAILY, dailyRows(views, clones, null)],
   ]);
-  console.log('Visits, clones, referrers and repository totals saved to the sheet.');
+  console.log('Visits, clones, referrers, pages and repository totals saved to the sheet.');
 
   // After the save: this takes hundreds of requests, and its failure must not lose the numbers above.
   const dates = new Set([...views, ...clones].map(({ timestamp }) => timestamp.slice(0, 10)));

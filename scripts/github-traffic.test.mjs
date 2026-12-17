@@ -9,6 +9,7 @@ import {
   dailyRows,
   mergeRows,
   npmRows,
+  pageRows,
   parseServiceAccount,
   referrerRows,
   request,
@@ -116,6 +117,23 @@ describe('mergeRows', () => {
     const sameDay = mergeRows(first, referrerRows('2026-12-01', referrers), 2);
     const nextDay = mergeRows(sameDay, referrerRows('2026-12-02', referrers), 2);
     assert.equal(sameDay.length, 2);
+    assert.equal(nextDay.length, 4);
+  });
+});
+
+describe('pageRows', () => {
+  it('keeps one row per page and run date', () => {
+    const paths = [
+      { path: '/widelab-co/wideset', title: 'Wideset', count: 9, uniques: 4 },
+      { path: '/widelab-co/wideset/pulls', title: 'Pull requests', count: 5, uniques: 2 },
+    ];
+    const first = mergeRows([], pageRows('2026-12-01', paths), 2);
+    const sameDay = mergeRows(first, pageRows('2026-12-01', paths), 2);
+    const nextDay = mergeRows(sameDay, pageRows('2026-12-02', paths), 2);
+    assert.deepEqual(sameDay, [
+      ['2026-12-01', '/widelab-co/wideset', 9, 4],
+      ['2026-12-01', '/widelab-co/wideset/pulls', 5, 2],
+    ]);
     assert.equal(nextDay.length, 4);
   });
 });
