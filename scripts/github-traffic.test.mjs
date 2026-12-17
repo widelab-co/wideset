@@ -5,13 +5,16 @@ import { describe, it } from 'node:test';
 
 import {
   checkoutsByDay,
+  cloudflareGroups,
   DAILY,
   dailyRows,
+  lastDays,
   mergeRows,
   npmRows,
   pageRows,
   PAGES,
   parseServiceAccount,
+  registryRows,
   request,
   runDates,
   storedRows,
@@ -76,6 +79,36 @@ describe('npmRows', () => {
 
   it('gives no rows for a package without downloads', () => {
     assert.deepEqual(npmRows('wideset', [day('2026-12-01', 0)]), []);
+  });
+});
+
+describe('lastDays', () => {
+  it('gives whole UTC days that end before today', () => {
+    assert.deepEqual(lastDays(2, new Date('2026-12-01T15:30:00Z')), ['2026-11-29', '2026-11-30']);
+  });
+});
+
+describe('registryRows', () => {
+  it('keeps the items and leaves out the index and other files', () => {
+    const group = (clientRequestPath, count) => ({ count, dimensions: { clientRequestPath } });
+    const groups = [
+      group('/r/button.json', 3),
+      group('/r/registry.json', 9),
+      group('/r/styles/theme.css', 2),
+    ];
+    assert.deepEqual(registryRows('2026-12-01', groups), [['2026-12-01', 'button', 3]]);
+  });
+});
+
+describe('cloudflareGroups', () => {
+  it('reports an error sent with HTTP 200', () => {
+    assert.throws(() => cloudflareGroups({ data: null, errors: [{ message: 'not authorized' }] }), {
+      message: 'Cloudflare: not authorized',
+    });
+  });
+
+  it('reports a zone the token cannot read', () => {
+    assert.throws(() => cloudflareGroups({ data: { viewer: { zones: [] } } }), /cannot read/);
   });
 });
 

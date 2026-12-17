@@ -12,6 +12,9 @@
 // added up. A second run on the same day replaces that day's rows.
 // Tab `repository`: the totals on each run date. Tab `npm`: downloads per package and day, for the
 // last year on every run.
+// Tab `registry`: downloads of each shadcn registry item from wideset.co per day, for the last 28
+// days on every run, as Cloudflare deletes them after about a month. The counts are Cloudflare's
+// estimates, and installing one item also downloads the items it depends on.
 //
 // The repository is public, and so are its workflow logs: never log the numbers.
 import { createSign } from 'node:crypto';
@@ -43,6 +46,33 @@ export const NPM = {
   header: ['date', 'package', 'downloads'],
   keyColumns: 2,
 };
+export const REGISTRY = {
+  title: 'registry',
+  header: ['date', 'item', 'downloads'],
+  keyColumns: 2,
+};
+const REGISTRY_DAYS = 28;
+const REGISTRY_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
+  viewer {
+    zones(filter: { zoneTag: $zone }) {
+      httpRequestsAdaptiveGroups(
+        limit: 10000
+        filter: {
+          datetime_geq: $since
+          datetime_lt: $until
+          requestSource: "eyeball"
+          clientRequestHTTPHost: "wideset.co"
+          clientRequestHTTPMethodName: "GET"
+          edgeResponseStatus: 200
+          clientRequestPath_like: "/r/%"
+        }
+      ) {
+        count
+        dimensions { clientRequestPath }
+      }
+    }
+  }
+}`;
 const NPM_PACKAGES = ['@wideset/react', 'wideset'];
 
 /** Counts the successful `actions/checkout` steps in `jobs` by the day the job started. */
@@ -92,6 +122,32 @@ export function npmRows(name, downloads) {
     downloads.findLastIndex(counted) + 1,
   );
   return days.map(({ day, downloads: count }) => [day, name, count]);
+}
+
+/** The last `count` whole UTC days before `now`, oldest first. */
+export function lastDays(count, now = new Date()) {
+  const today = Date.parse(now.toISOString().slice(0, 10));
+  return Array.from({ length: count }, (_, i) =>
+    new Date(today - (count - i) * 86_400_000).toISOString().slice(0, 10),
+  );
+}
+
+/** One row per registry item; the index `registry.json` is not an item. */
+export function registryRows(date, groups) {
+  return groups.flatMap(({ count, dimensions }) => {
+    const item = dimensions.clientRequestPath.match(/^\/r\/([^/]+)\.json$/)?.[1];
+    return item && item !== 'registry' ? [[date, item, count]] : [];
+  });
+}
+
+/** The request groups in a Cloudflare GraphQL answer, which reports its errors with HTTP 200. */
+export function cloudflareGroups({ data, errors }) {
+  if (errors?.length) {
+    throw new Error(`Cloudflare: ${errors.map(({ message }) => message).join('; ')}`);
+  }
+  const zone = data?.viewer.zones[0];
+  if (!zone) throw new Error('Cloudflare: the token cannot read this zone');
+  return zone.httpRequestsAdaptiveGroups;
 }
 
 const byDate = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
@@ -201,6 +257,7 @@ async function main() {
   const githubToken = env('GITHUB_TOKEN');
   const sheetId = env('TRAFFIC_SHEET_ID');
   const serviceAccount = parseServiceAccount(env('GOOGLE_SERVICE_ACCOUNT_KEY'));
+  const cloudflareToken = process.env.CLOUDFLARE_ANALYTICS_TOKEN;
 
   const github = (path) =>
     request(`GitHub ${path || 'repository'}`, `https://api.github.com/repos/${repository}${path}`, {
@@ -314,6 +371,35 @@ async function main() {
     );
     await save(NPM, rows.flat());
   });
+  if (cloudflareToken) {
+    await part('Registry downloads', async () => {
+      const rows = [];
+      // One day per request: Cloudflare's free plan refuses longer ranges.
+      for (const date of lastDays(REGISTRY_DAYS)) {
+        const since = `${date}T00:00:00Z`;
+        const until = new Date(Date.parse(since) + 86_400_000).toISOString();
+        const answer = await request(
+          'Cloudflare analytics',
+          'https://api.cloudflare.com/client/v4/graphql',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${cloudflareToken}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              query: REGISTRY_QUERY,
+              variables: { zone: env('CLOUDFLARE_ZONE_ID'), since, until },
+            }),
+          },
+        );
+        rows.push(...registryRows(date, cloudflareGroups(answer)));
+      }
+      await save(REGISTRY, rows);
+    });
+  } else {
+    console.log('::warning::Registry downloads: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
+  }
 
   // Last: this takes hundreds of requests and can run into the job's time limit.
   if (!traffic) return;
