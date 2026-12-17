@@ -119,7 +119,7 @@ const Pagination = ({
   );
 
   return (
-    <PaginationContext.Provider value={contextValue}>
+    <PaginationContext value={contextValue}>
       <nav
         role="navigation"
         aria-label={navigationAriaLabel}
@@ -138,7 +138,7 @@ const Pagination = ({
           </>
         )}
       </nav>
-    </PaginationContext.Provider>
+    </PaginationContext>
   );
 };
 

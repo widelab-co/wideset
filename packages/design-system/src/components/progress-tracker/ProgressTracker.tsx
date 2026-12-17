@@ -51,7 +51,7 @@ const ProgressTracker = React.forwardRef<HTMLDivElement, ProgressTrackerProps>(
         ));
 
     return (
-      <ProgressTrackerContext.Provider
+      <ProgressTrackerContext
         value={{ activeStep: clampedActiveStep, interactive, onStepClick, stepAriaLabel }}
       >
         <div
@@ -70,7 +70,7 @@ const ProgressTracker = React.forwardRef<HTMLDivElement, ProgressTrackerProps>(
         >
           {renderedSteps}
         </div>
-      </ProgressTrackerContext.Provider>
+      </ProgressTrackerContext>
     );
   },
 ) as ProgressTrackerWithSubComponents;

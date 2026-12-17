@@ -13,7 +13,7 @@ export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(
     const context = React.useMemo(() => ({ required }), [required]);
 
     return (
-      <FieldLabelContext.Provider value={context}>
+      <FieldLabelContext value={context}>
         <label
           ref={ref}
           data-slot="field-label"
@@ -25,7 +25,7 @@ export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(
         >
           {children}
         </label>
-      </FieldLabelContext.Provider>
+      </FieldLabelContext>
     );
   },
 ) as FieldLabelWithSubComponents;

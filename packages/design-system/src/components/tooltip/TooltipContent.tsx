@@ -20,7 +20,7 @@ export const TooltipContent = React.forwardRef<
   const insidePortal = React.useContext(TooltipPortalContext);
 
   const content = (
-    <TooltipPortalContext.Provider value={false}>
+    <TooltipPortalContext value={false}>
       <TooltipPrimitive.Content
         ref={ref}
         data-slot="tooltip-content"
@@ -41,7 +41,7 @@ export const TooltipContent = React.forwardRef<
           />
         )}
       </TooltipPrimitive.Content>
-    </TooltipPortalContext.Provider>
+    </TooltipPortalContext>
   );
 
   return insidePortal ? (

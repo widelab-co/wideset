@@ -13,7 +13,7 @@ const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
     const { isBranch, expanded, selected, disabled, motion } = useTreeViewItemContext();
 
     return (
-      <TreeViewRowContext.Provider value={true}>
+      <TreeViewRowContext value={true}>
         <div
           ref={ref}
           data-slot="tree-view-row"
@@ -33,7 +33,7 @@ const TreeViewRow = React.forwardRef<HTMLDivElement, TreeViewRowProps>(
           )}
           {children}
         </div>
-      </TreeViewRowContext.Provider>
+      </TreeViewRowContext>
     );
   },
 );

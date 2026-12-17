@@ -8,7 +8,7 @@ export const TableRow = ({ children, className, selected, ...props }: TableRowPr
   const { selectionMode, interactive, striped } = tableContext;
 
   return (
-    <TableContext.Provider value={{ ...tableContext, selected }}>
+    <TableContext value={{ ...tableContext, selected }}>
       <tr
         data-slot="table-row"
         {...props}
@@ -22,7 +22,7 @@ export const TableRow = ({ children, className, selected, ...props }: TableRowPr
       >
         {children}
       </tr>
-    </TableContext.Provider>
+    </TableContext>
   );
 };
 

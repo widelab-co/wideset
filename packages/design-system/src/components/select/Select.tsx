@@ -224,7 +224,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
   );
 
   return (
-    <SelectContext.Provider value={{ motion }}>
+    <SelectContext value={{ motion }}>
       {isComposable ? (
         <SelectPrimitive.Root
           onValueChange={handleValueChange}
@@ -298,7 +298,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
           </SelectContent>
         </SelectPrimitive.Root>
       )}
-    </SelectContext.Provider>
+    </SelectContext>
   );
 }) as SelectWithSubComponents;
 

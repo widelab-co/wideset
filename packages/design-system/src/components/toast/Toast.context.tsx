@@ -205,10 +205,10 @@ export const ToastProvider = ({
   const value = useMemo(() => ({ showToast, dismissToast }), [showToast, dismissToast]);
 
   return (
-    <ToastContext.Provider value={value}>
+    <ToastContext value={value}>
       {children}
       <ToastViewport bus={busRef.current} position={position} defaultMotion={defaultMotion} />
-    </ToastContext.Provider>
+    </ToastContext>
   );
 };
 
@@ -226,5 +226,5 @@ export const ToastStateProvider = ({
   children,
   ...props
 }: React.PropsWithChildren<{ state: ToastStateContextType }>) => {
-  return <ToastStateContext.Provider value={props.state}>{children}</ToastStateContext.Provider>;
+  return <ToastStateContext value={props.state}>{children}</ToastStateContext>;
 };

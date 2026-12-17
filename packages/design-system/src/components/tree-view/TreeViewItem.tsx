@@ -16,7 +16,7 @@ const TreeViewItem = React.forwardRef<HTMLLIElement, TreeViewItemProps>(
     });
 
     return (
-      <TreeViewItemContext.Provider value={context}>
+      <TreeViewItemContext value={context}>
         <li
           {...nodeProps}
           data-slot="tree-view-item"
@@ -26,7 +26,7 @@ const TreeViewItem = React.forwardRef<HTMLLIElement, TreeViewItemProps>(
         >
           {children}
         </li>
-      </TreeViewItemContext.Provider>
+      </TreeViewItemContext>
     );
   },
 );

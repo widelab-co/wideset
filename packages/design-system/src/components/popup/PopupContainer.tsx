@@ -46,9 +46,7 @@ const PopupContainer = React.forwardRef<
         onEscapeKeyDown={(event) => (persistent ? event.preventDefault() : undefined)}
         {...props}
       >
-        <PopupContainerContext.Provider value={contextValue}>
-          {children}
-        </PopupContainerContext.Provider>
+        <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
       </PopoverPrimitive.Content>
     );
 

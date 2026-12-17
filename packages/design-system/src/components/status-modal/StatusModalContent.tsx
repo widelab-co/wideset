@@ -77,7 +77,7 @@ const StatusModalContent = React.forwardRef<
           onEscapeKeyDown={handleClose}
           {...restProps}
         >
-          <StatusModalContext.Provider
+          <StatusModalContext
             value={{
               status: resolvedStatus,
               orientation: resolvedOrientation,
@@ -85,7 +85,7 @@ const StatusModalContent = React.forwardRef<
             }}
           >
             {children}
-          </StatusModalContext.Provider>
+          </StatusModalContext>
 
           {resolvedShowCloseButton && (
             <ModalPrimitive.Close className="top-ws-11 right-ws-11 absolute" asChild>

@@ -56,7 +56,7 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
     }, [register, contextValue, sidebarId]);
 
     return (
-      <SidebarContext.Provider value={contextValue}>
+      <SidebarContext value={contextValue}>
         <div
           ref={ref}
           id={sidebarId}
@@ -74,7 +74,7 @@ const SidebarRoot = React.forwardRef<HTMLDivElement, SidebarProps>(
         >
           {children}
         </div>
-      </SidebarContext.Provider>
+      </SidebarContext>
     );
   },
 );
