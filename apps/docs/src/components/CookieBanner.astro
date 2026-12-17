@@ -18,7 +18,7 @@ import { PRIVACY_POLICY_URL } from '../lib/nav';
   <h2 id="cookie-title">Cookie settings</h2>
   <p>
     We use essential cookies to run this site. With analytics cookies, we can measure how you use
-    Wideset and link your visit to a contact form you submit.{' '}
+    Wideset and link your visit to a contact form you submit.
     <a href={PRIVACY_POLICY_URL}>Privacy policy</a>
   </p>
   <p data-cookie-choice hidden></p>
@@ -86,6 +86,8 @@ import { PRIVACY_POLICY_URL } from '../lib/nav';
     text-wrap: pretty;
   }
   a {
+    display: block;
+    width: fit-content;
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
