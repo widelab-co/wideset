@@ -88,7 +88,7 @@ Check each refactored component for:
 - [ ] `displayName` is set on every component file
 - [ ] Known props destructured, rest spread via `{...props}` to the base element
 - [ ] `ref` written on the base element
-- [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the caller's via `useComposedRefs`, and the merged `ref` is written **after** `{...props}`: a `ref` left in `props` would replace it
+- [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the caller's via `useComposedRefs`, and only the merged `ref` is written on the element
 - [ ] A test passes an outer `ref` and checks that it lands on the element; where jsdom can reproduce the behaviour built on the internal ref, the test also checks that it still works with the outer ref (e.g. focus returns to the trigger after clear)
 - [ ] A new public component that renders an element passes `src/__tests__/ref.test.tsx`: its ref lands on the element with its own `data-slot` (or the target listed in `REF_TARGET`); a part that needs its parent open or a nested context gets an entry in `FIXTURES`
 - [ ] `className` merged via `cn()` from `src/lib/utils` (never string concat or template literal)

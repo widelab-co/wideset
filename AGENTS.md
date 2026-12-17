@@ -121,10 +121,10 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   destructures `ref` and writes it on that element, so the ref arrives even when the component does
   not spread `...props` onto it: an `asChild` parent (toolbar item, tooltip trigger) registers and
   focuses the element through it. When the component needs its own ref on the same element, merge
-  both with `useComposedRefs` and write the merged `ref` after `{...props}`, or a caller's ref
-  replaces it. `src/__tests__/ref.test.tsx` renders every public component with a ref and fails
-  unless it lands on the element carrying the component's `data-slot`; a part that needs its parent
-  open or a nested context gets a fixture there.
+  both with `useComposedRefs` and write only the merged `ref` there. `src/__tests__/ref.test.tsx`
+  renders every public component with a ref and fails unless it lands on the element carrying the
+  component's `data-slot` (or the target `REF_TARGET` names); a part that needs its parent open or
+  a nested context gets a fixture there.
 - **Parts, not types.** A parent never inspects its child elements to decide what they are: not
   by type or name (`child.type === Part`, `displayName`), a marker prop
   (`child.props['data-slot']`) or position (`items[0]`). A part written in a Server Component, or

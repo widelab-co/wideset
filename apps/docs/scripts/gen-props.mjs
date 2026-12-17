@@ -166,7 +166,7 @@ for (const file of variantFiles) {
 /**
  * `{ SearchProps: { preset: 'border', showClearButton: 'true' } }`: the defaults a component
  * writes in its parameter destructuring, keyed by the props type the parameter is typed with
- * (`({ size = 'md' }: XProps)` or `forwardRef<El, XProps>(({ size = 'md' }) => …)`).
+ * (`({ size = 'md' }: XProps)`).
  */
 const destructuredDefaults = {};
 const collectDefaults = (typeName, pattern) => {
@@ -232,8 +232,9 @@ const TAGS = {
   '': 'element',
 };
 /**
- * What a part renders, read off its props type: the HTML element whose attributes it
- * extends (`<button>`), or the Radix part it wraps (`Radix Dialog.Content`).
+ * What a part renders, read off its props type: the HTML element whose props it extends
+ * (`ComponentProps<'button'>`, `HTMLAttributes<HTMLButtonElement>`), or the Radix part it wraps
+ * (`Radix Dialog.Content`). A `RefAttributes` only types the ref and says nothing about the element.
  */
 const elementOf = (text, fileText) => {
   const radix = text.match(/typeof\s+(\w+)\.(\w+)/);
@@ -243,7 +244,9 @@ const elementOf = (text, fileText) => {
     const name = from[1].replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
     return `Radix ${name}.${radix[2]}`;
   }
-  const html = text.match(/HTML(\w*)Element\b/);
+  const tag = text.match(/ComponentProps<'(\w+)'>/);
+  if (tag) return `<${tag[1]}>`;
+  const html = text.replace(/RefAttributes<[^>]*>/g, '').match(/HTML(\w*)Element\b/);
   if (html) return `<${TAGS[html[1]] ?? html[1].toLowerCase()}>`;
   return undefined;
 };

@@ -641,20 +641,23 @@ const AFTER_RENDER: Record<string, () => void> = {
   ComboBoxContent: () => fireEvent.click(screen.getByRole('combobox')),
 };
 
-const REF_TARGET: Record<string, string | null> = {
-  AccordionIcon: null,
-  CardContent: null,
-  ChipIcon: null,
+const INSIDE_OWN_SLOT = new Set([
+  'AccordionIcon',
+  'CardContent',
+  'ChipIcon',
+  'SplitButton',
+  'Textarea',
+]);
+
+const REF_TARGET: Record<string, string> = {
   ComboBox: 'combo-box-trigger',
   LinkButtonTruncatedText: 'button-truncated-text',
   MultiSelect: 'multi-select-trigger',
   Search: 'text-input-input',
   Select: 'select-trigger',
   SelectSearch: 'text-input-input',
-  SplitButton: null,
   SplitButtonIcon: 'button-icon',
   SplitButtonTruncatedText: 'button-truncated-text',
-  Textarea: null,
   TextInput: 'text-input-input',
 };
 
@@ -699,7 +702,7 @@ const genericElement = (name: string, ref: CallbackRef) => {
 const renderWithRef = (name: string) => {
   let current: Element | null = null;
   const ref: CallbackRef = (node) => {
-    if (node) current = node;
+    current = node;
   };
   render(FIXTURES[name]?.(ref) ?? genericElement(name, ref));
   AFTER_RENDER[name]?.();
@@ -734,10 +737,14 @@ describe('ref as a prop', () => {
   it.each(components.filter(([name]) => !NO_ELEMENT.has(name)))(
     '%s puts its ref on its element',
     (name) => {
-      const element = renderWithRef(name);
+      const element = renderWithRef(name) as Element | null;
       expect(element).toBeInstanceOf(Element);
-      const target = name in REF_TARGET ? REF_TARGET[name] : kebab(name);
-      expect((element as Element | null)?.getAttribute('data-slot') ?? null).toBe(target);
+      if (INSIDE_OWN_SLOT.has(name)) {
+        expect(element?.getAttribute('data-slot')).toBeNull();
+        expect(element?.parentElement?.closest(`[data-slot="${kebab(name)}"]`)).not.toBeNull();
+        return;
+      }
+      expect(element?.getAttribute('data-slot')).toBe(REF_TARGET[name] ?? kebab(name));
     },
   );
 });
