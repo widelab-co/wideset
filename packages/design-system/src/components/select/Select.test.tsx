@@ -971,6 +971,30 @@ describe('Select Keyboard navigation', () => {
       await waitFor(() => expect(search).toHaveFocus());
     });
 
+    it('ArrowDown moves focus from a composed Select.Search to the first option', async () => {
+      const user = userEvent.setup();
+      render(
+        <Select defaultOpen>
+          <Select.Trigger aria-label="Country">
+            <Select.Value placeholder="Select country" />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Search value="" onChange={() => {}} />
+            <Select.Option value="poland">Poland</Select.Option>
+            <Select.Option value="usa">USA</Select.Option>
+            <Select.Option value="germany">Germany</Select.Option>
+          </Select.Content>
+        </Select>,
+      );
+      await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+
+      await user.keyboard('{ArrowDown}');
+
+      await waitFor(() => {
+        expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
+      });
+    });
+
     it('maintains search focus while typing when Select has a pre-selected value', async () => {
       const user = userEvent.setup();
       render(

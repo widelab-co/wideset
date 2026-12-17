@@ -8,7 +8,9 @@ import { selectSearchVariants } from './Select.variants';
 
 export const SelectSearch = ({ value, onChange, onClear, className }: SelectSearchProps) => {
   const searchRef = useCallback((input: HTMLInputElement | null) => {
-    input?.focus();
+    if (!input) return;
+    // Keep: Radix focuses an option once the content is placed, after this ref runs
+    setTimeout(() => input.focus(), 0);
   }, []);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
