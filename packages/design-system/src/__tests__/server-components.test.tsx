@@ -26,12 +26,14 @@ beforeAll(async () => {
 const renderEveryWay = async (path: string) => {
   const markup = {} as Record<Mode, string>;
   const recovered = {} as Record<Mode, unknown[]>;
+  const logged = {} as Record<Mode, string[]>;
   for (const mode of MODES) {
     const result = await serverAndHydrated(loaded[mode][path]);
     markup[mode] = `${result.server}\n\n${result.hydrated}`;
     recovered[mode] = result.recovered;
+    logged[mode] = result.logged;
   }
-  return { ...markup, recovered };
+  return { ...markup, recovered, logged };
 };
 
 describe('server components', () => {
@@ -41,8 +43,13 @@ describe('server components', () => {
   });
 
   it.each(paths.map((path) => [fromSrc(path), path]))('%s', async (file, path) => {
-    const { direct, wrapper, lazy, recovered } = await renderEveryWay(path);
+    const { direct, wrapper, lazy, recovered, logged } = await renderEveryWay(path);
     expect(recovered, 'hydration recovered from a mismatch').toEqual({
+      direct: [],
+      wrapper: [],
+      lazy: [],
+    });
+    expect(logged, 'console errors or warnings on the server or while hydrating').toEqual({
       direct: [],
       wrapper: [],
       lazy: [],

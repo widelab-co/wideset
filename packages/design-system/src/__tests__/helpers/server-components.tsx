@@ -1,3 +1,5 @@
+import { format } from 'node:util';
+
 import { act } from '@testing-library/react';
 import React, { type ComponentType, Suspense } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
@@ -81,14 +83,60 @@ const tidy = <T extends Element | DocumentFragment>(root: T) => {
 };
 const lines = (html: string) => html.replace(/></g, '>\n<');
 
+const BROWSER_GLOBALS = ['window', 'document', 'navigator'] as const;
+
+async function withoutBrowserGlobals<T>(run: () => Promise<T>) {
+  const saved = BROWSER_GLOBALS.map(
+    (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
+  );
+  for (const name of BROWSER_GLOBALS)
+    Object.defineProperty(globalThis, name, { value: undefined, configurable: true });
+  try {
+    return await run();
+  } finally {
+    for (const [name, descriptor] of saved)
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+  }
+}
+
+const resetServerContexts = () => prerender(<></>);
+
+const SAME_PROCESS_WARNING = /^Detected multiple renderers concurrently rendering the same context/;
+
+function captureConsole() {
+  const logged: string[] = [];
+  const spies = (['error', 'warn'] as const).map((level) =>
+    vi.spyOn(console, level).mockImplementation((...args: unknown[]) => {
+      const message = format(...args);
+      if (!SAME_PROCESS_WARNING.test(message)) logged.push(`${level}: ${message}`);
+    }),
+  );
+  return { logged, restore: () => spies.forEach((spy) => spy.mockRestore()) };
+}
+
 export async function serverAndHydrated(Example: ComponentType) {
   const app = (
     <Suspense fallback={null}>
       <Example />
     </Suspense>
   );
-  const { prelude } = await prerender(app);
-  const html = await new Response(prelude).text();
+  const output = captureConsole();
+  try {
+    return { ...(await renderThenHydrate(app)), logged: output.logged };
+  } finally {
+    output.restore();
+  }
+}
+
+async function renderThenHydrate(app: React.ReactElement) {
+  const html = await withoutBrowserGlobals(async () => {
+    try {
+      const { prelude } = await prerender(app);
+      return await new Response(prelude).text();
+    } finally {
+      await resetServerContexts();
+    }
+  });
 
   const template = document.createElement('template');
   template.innerHTML = html.replace(/<!--[^>]*-->/g, '');
