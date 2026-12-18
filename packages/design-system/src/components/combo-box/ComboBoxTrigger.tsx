@@ -120,7 +120,7 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
     };
 
     return (
-      <TextInputContext.Provider
+      <TextInputContext
         value={{
           size,
           variant,
@@ -210,7 +210,7 @@ const ComboBoxTrigger = React.forwardRef<HTMLDivElement, ComboBoxTriggerProps>(
             </div>
           </div>
         </Popup.Trigger>
-      </TextInputContext.Provider>
+      </TextInputContext>
     );
   },
 );

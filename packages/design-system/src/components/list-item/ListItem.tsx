@@ -33,7 +33,7 @@ const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
     const isDisabled = disabled || props['data-disabled'];
 
     return (
-      <ListItemContext.Provider value={{ variant, disabled: isDisabled }}>
+      <ListItemContext value={{ variant, disabled: isDisabled }}>
         <div
           className={cn(
             listItemVariants({ variant }),
@@ -54,7 +54,7 @@ const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
             />
           )}
         </div>
-      </ListItemContext.Provider>
+      </ListItemContext>
     );
   },
 ) as ListItemWithSubComponents;

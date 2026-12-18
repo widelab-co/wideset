@@ -1,7 +1,7 @@
 // TODO(custom): task checklist (progress, rows that tick off into a Done group, an add row); Wideset has no checklist or task row.
 import { RiAddLine } from '@remixicon/react';
 import { Checkbox, cn, ProgressBar, StatusBadge, TextInput } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import type { Task } from './data';
 import { formatTime } from './format';
@@ -111,7 +111,7 @@ export function TaskList({ tasks, done, today, onDoneChange, onAdd }: TaskListPr
     />
   );
 
-  const add = (event: FormEvent) => {
+  const add = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!draft.trim()) return;
     onAdd(draft.trim());

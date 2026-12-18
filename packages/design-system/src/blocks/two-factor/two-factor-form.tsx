@@ -1,5 +1,5 @@
 import { Button, Checkbox, FormField, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { CodeInput } from './code-input';
 import { CODE_LENGTH, DEMO_BACKUP_CODE, DEMO_CODE, TRUST_DAYS } from './data';
@@ -26,7 +26,7 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
     setMethod(next);
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     let next: string | undefined;

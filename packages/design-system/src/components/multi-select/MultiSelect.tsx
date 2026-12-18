@@ -282,7 +282,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
   );
 
   return (
-    <SelectContext.Provider value={{ motion }}>
+    <SelectContext value={{ motion }}>
       {isComposable ? (
         <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
           {children}
@@ -422,7 +422,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
           )}
         </div>
       )}
-    </SelectContext.Provider>
+    </SelectContext>
   );
 }) as MultiSelectWithSubComponents;
 

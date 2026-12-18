@@ -77,7 +77,7 @@ const ProgressBar = React.forwardRef<
     );
 
     return (
-      <ProgressBarContext.Provider value={context}>
+      <ProgressBarContext value={context}>
         <ProgressPrimitive.Root
           ref={ref}
           value={value}
@@ -96,7 +96,7 @@ const ProgressBar = React.forwardRef<
         >
           {content}
         </ProgressPrimitive.Root>
-      </ProgressBarContext.Provider>
+      </ProgressBarContext>
     );
   },
 ) as ProgressBarWithSubComponents;

@@ -27,7 +27,7 @@ const Chip = forwardRef<HTMLDivElement, ChipProps>(
     const motion = useDefaultMotion(defaultMotion);
 
     return (
-      <ChipContext.Provider value={{ size, variant, style, disabled, motion }}>
+      <ChipContext value={{ size, variant, style, disabled, motion }}>
         <div
           className={cn(
             chipVariants({ size, variant, style }),
@@ -41,7 +41,7 @@ const Chip = forwardRef<HTMLDivElement, ChipProps>(
         >
           {children}
         </div>
-      </ChipContext.Provider>
+      </ChipContext>
     );
   },
 ) as ChipWithSubComponents;

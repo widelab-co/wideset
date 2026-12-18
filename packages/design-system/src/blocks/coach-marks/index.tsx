@@ -58,7 +58,7 @@ export default function CoachMarks() {
   return (
     // The tour's Popup holds the whole page: its anchor is whichever control the step rings.
     <Popup open={tour.open}>
-      <TourContext.Provider value={{ target: TOUR[tour.step].target, open: tour.open }}>
+      <TourContext value={{ target: TOUR[tour.step].target, open: tour.open }}>
         <AppShell direction="inset">
           <CustomersSidebar id={sidebarId} collapsed={collapsed} onCollapsedChange={setCollapsed} />
           <AppShell.Main>
@@ -124,7 +124,7 @@ export default function CoachMarks() {
             </div>
           </AppShell.Main>
         </AppShell>
-      </TourContext.Provider>
+      </TourContext>
       <CoachMark
         steps={TOUR}
         step={tour.step}

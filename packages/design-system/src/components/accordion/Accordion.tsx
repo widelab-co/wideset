@@ -17,7 +17,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     const motion = useDefaultMotion(defaultMotion);
 
     return (
-      <AccordionContext.Provider value={{ contained, motion, headingLevel }}>
+      <AccordionContext value={{ contained, motion, headingLevel }}>
         <RadixAccordion.Root
           ref={ref}
           className={cn('w-full', contained && 'space-y-ws-5', className)}
@@ -26,7 +26,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         >
           {children}
         </RadixAccordion.Root>
-      </AccordionContext.Provider>
+      </AccordionContext>
     );
   },
 ) as AccordionWithSubComponents;

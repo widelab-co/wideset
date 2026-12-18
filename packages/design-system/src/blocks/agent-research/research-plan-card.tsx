@@ -1,7 +1,7 @@
 // TODO(custom): the plan a research run follows, as a transcript row that opens to a card where it can be edited; Wideset has no plan or editable-list part, and the kit's approval card asks about one command.
 import { RiListCheck3, RiPencilLine } from '@remixicon/react';
 import { Button, Textarea } from '@wideset/react';
-import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 import { Fold } from './fold';
 import { IconAction } from './icon-action';
@@ -62,7 +62,7 @@ export function PlanCard({ steps, live, defaultOpen, locked, onChange }: PlanCar
     setDraft(null);
   };
 
-  const save = (event: FormEvent) => {
+  const save = (event: SyntheticEvent) => {
     event.preventDefault();
     const next = (draft ?? '')
       .split('\n')

@@ -18,7 +18,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     const motion = useDefaultMotion(defaultMotion);
 
     return (
-      <TabsContext.Provider value={{ size, type, divider, disabled, motion }}>
+      <TabsContext value={{ size, type, divider, disabled, motion }}>
         <RadixTabs.Root
           ref={ref}
           data-slot="tabs"
@@ -27,7 +27,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         >
           {children}
         </RadixTabs.Root>
-      </TabsContext.Provider>
+      </TabsContext>
     );
   },
 ) as TabsWithSubComponents;

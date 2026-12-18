@@ -1,6 +1,6 @@
 import { RiSendPlaneLine } from '@remixicon/react';
 import { TextInput } from '@wideset/react';
-import { type FormEvent, forwardRef, useState } from 'react';
+import { forwardRef, type SyntheticEvent, useState } from 'react';
 
 import { me } from './data';
 import { PersonAvatar } from './person-avatar';
@@ -19,7 +19,7 @@ export const CommentField = forwardRef<HTMLInputElement, CommentFieldProps>(
   ({ author, onComment }, ref) => {
     const [text, setText] = useState('');
 
-    const send = (event: FormEvent) => {
+    const send = (event: SyntheticEvent) => {
       event.preventDefault();
       if (!text.trim()) return;
       onComment(text.trim());

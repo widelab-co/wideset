@@ -22,9 +22,9 @@ const Tooltip = ({
 
   return (
     <TooltipPrimitive.Provider delayDuration={delayDuration}>
-      <TooltipContext.Provider value={{ variant, size, arrow, motion }}>
+      <TooltipContext value={{ variant, size, arrow, motion }}>
         <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>
-      </TooltipContext.Provider>
+      </TooltipContext>
     </TooltipPrimitive.Provider>
   );
 };

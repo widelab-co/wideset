@@ -59,12 +59,12 @@ const ModalContent = React.forwardRef<
           }}
           {...restProps}
         >
-          <ModalContext.Provider value={{ showCloseButton, motion }}>
+          <ModalContext value={{ showCloseButton, motion }}>
             {children}
             {showCloseButton && (
               <ModalClose aria-label={closeAriaLabel} className="top-ws-9 right-ws-11 absolute" />
             )}
-          </ModalContext.Provider>
+          </ModalContext>
         </ModalPrimitive.Content>
       </ModalPrimitive.Portal>
     </FormFieldControlReset>
