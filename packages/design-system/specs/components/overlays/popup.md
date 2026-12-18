@@ -93,7 +93,7 @@ Header, Content and Footer are each optional. `Popup.Container` portals itself t
 | `side`            | on Container: `bottom` (preferred), `top`, `left`, `right` | Edge of the trigger it opens against; flips when there is no room. |
 | `align`           | on Container: `start` (default), `center`, `end`           | Alignment along that edge.                                         |
 | `sideOffset`      | on Container, default 8                                    | Gap to the trigger.                                                |
-| `persistent`      | on Container                                               | Ignore outside clicks and Escape; close only from inside.          |
+| `persistent`      | on Container                                               | Stay open on outside clicks, outside focus, and Escape.            |
 | `portalContainer` | on Container                                               | Render into another node instead of `document.body`.               |
 | `modal`           | on `Popup`                                                 | Trap focus and block the page while open (off by default).         |
 
@@ -132,8 +132,6 @@ State: `open` + `onOpenChange` (controlled) or `defaultOpen`, on `Popup` (Radix 
 - Names differ from Modal: `Popup.Container` = surface (`Modal.Content`), `Popup.Content` =
   scrolling body (`Modal.Body`).
 - `Popup.Close` is unstyled (Radix pass-through): use it with `asChild`.
-- Passing your own `onEscapeKeyDown` or `onPointerDownOutside` to `Popup.Container` replaces the
-  built-in handlers, so `persistent` stops working; call `event.preventDefault()` yourself.
 - On `Popup.Content`, `className` styles the scroll wrapper; use `contentClassName` for the
   padded inner box.
 

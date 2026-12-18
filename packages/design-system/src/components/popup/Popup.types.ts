@@ -17,7 +17,7 @@ export type PopupCloseProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.C
 /** The floating surface or stack containing feedback content. */
 export type PopupContainerProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> &
   MotionProps & {
-    /** Prevents closing the popup by clicking outside or pressing Escape. */
+    /** Prevents dismissal on Escape or when users click or move focus outside. */
     persistent?: boolean;
     /** DOM element to portal the popup content into. Defaults to `document.body`. */
     portalContainer?: PopupPortalProps['container'];

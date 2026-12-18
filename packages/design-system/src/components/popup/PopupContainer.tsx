@@ -19,6 +19,8 @@ const PopupContainer = React.forwardRef<
       align = 'start',
       sideOffset = 8,
       persistent = false,
+      onEscapeKeyDown,
+      onInteractOutside,
       portalContainer,
       defaultMotion,
       ...props
@@ -42,8 +44,14 @@ const PopupContainer = React.forwardRef<
           popupContainerMotionVariants({ enabled: motion }),
           className,
         )}
-        onPointerDownOutside={(event) => (persistent ? event.preventDefault() : undefined)}
-        onEscapeKeyDown={(event) => (persistent ? event.preventDefault() : undefined)}
+        onInteractOutside={(event) => {
+          if (persistent) event.preventDefault();
+          onInteractOutside?.(event);
+        }}
+        onEscapeKeyDown={(event) => {
+          if (persistent) event.preventDefault();
+          onEscapeKeyDown?.(event);
+        }}
         {...props}
       >
         <PopupContainerContext.Provider value={contextValue}>
