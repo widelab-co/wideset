@@ -1,6 +1,25 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
+export const sidepanelCloseClassName = 'size-ws-forms-sm shrink-0 p-0';
+
+export const sidepanelHeaderVariants = cva(
+  [
+    'p-ws-12 flex flex-col',
+    'has-[>[data-sidepanel-actions]]:gap-ws-5',
+    'has-[>[data-sidepanel-actions]]:flex-row',
+    'has-[>[data-sidepanel-actions]]:flex-wrap',
+    'has-[>[data-sidepanel-actions]]:items-start',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:min-w-0',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:grow',
+    '[&:has(>[data-sidepanel-actions])>:not([data-sidepanel-actions])]:basis-1/2',
+  ],
+  {
+    variants: { divider: { true: 'border-ws-static-base border-b' } },
+    defaultVariants: { divider: true },
+  },
+);
+
 export const sidepanelPanelVariants = cva(
   'bg-ws-static-container text-ws-static-base rounded-ws-container-lg z-ws-drawer fixed flex max-h-[calc(100vh-2*var(--ws-size-5))] w-full flex-col overflow-hidden outline-hidden',
   {
