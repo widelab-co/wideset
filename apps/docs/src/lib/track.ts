@@ -4,12 +4,15 @@
  */
 type CopySource = 'code' | 'table' | 'text';
 
+/** Which field a search was typed in: the search dialog, a sidebar filter or a block's file filter. */
+export type SearchSource = 'palette' | 'sidebar' | 'files';
+
 type Events = {
   copy_install_command: { component?: string };
   copy_code: { component?: string };
   copy_page: { component?: string };
   copy_text: { component?: string; copy_source: CopySource; copied_text: string };
-  search: { search_term: string; search_results: number };
+  search: { search_term: string; search_results: number; search_source: SearchSource };
   select_search_result: { search_term: string; link_url: string; result_position: number };
   switch_theme: { component?: string; theme: 'light' | 'dark'; theme_scope: 'site' | 'preview' };
   web_vitals: { metric_name: string; metric_value: number; metric_rating: string };
@@ -29,6 +32,7 @@ const PARAMETERS = [
   'metric_value',
   'result_position',
   'search_results',
+  'search_source',
   'search_term',
   'tab',
   'theme',

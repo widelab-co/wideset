@@ -9,7 +9,7 @@ import { useTrackSearch } from './useTrackSearch';
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 const Field = ({ query, results }: { query: string; results: number }) => {
-  useTrackSearch(query, results);
+  useTrackSearch(query, results, 'palette');
   return null;
 };
 
@@ -37,7 +37,11 @@ describe('useTrackSearch', () => {
 
   it('sends how many results the search showed when it was sent', () => {
     type('zzz', 0);
-    expect(window.dataLayer?.at(-1)).toMatchObject({ search_term: 'zzz', search_results: 0 });
+    expect(window.dataLayer?.at(-1)).toMatchObject({
+      search_term: 'zzz',
+      search_results: 0,
+      search_source: 'palette',
+    });
   });
 
   it('sends nothing typed before consent, even after more typing', () => {

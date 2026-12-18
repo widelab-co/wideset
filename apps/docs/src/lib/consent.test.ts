@@ -74,7 +74,9 @@ describe('startConsent', () => {
   it('loads no tracker after a rejection', () => {
     start(false);
     expect(scripts()).toEqual([]);
-    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(false);
+    expect(
+      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
+    ).toBe(false);
   });
 
   it('loads Tag Manager and HubSpot once analytics is allowed', () => {
@@ -83,7 +85,9 @@ describe('startConsent', () => {
       'https://www.googletagmanager.com/gtm.js?id=GTM-KG5BPFDG',
       'https://js.hs-scripts.com/3933010.js',
     ]);
-    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(true);
+    expect(
+      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
+    ).toBe(true);
   });
 
   it('loads nothing outside wideset.co', () => {
@@ -95,7 +99,9 @@ describe('startConsent', () => {
     const { choose, reload } = start(true);
     document.cookie = '_ga=1; Path=/';
     choose(false);
-    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(false);
+    expect(
+      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
+    ).toBe(false);
     expect(document.cookie).not.toContain('_ga=');
     expect(reload).toHaveBeenCalledOnce();
   });
@@ -112,7 +118,9 @@ describe('startConsent', () => {
   it('sends no event once another visible window has withdrawn consent', () => {
     const { reload } = start(true);
     choice(false);
-    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(false);
+    expect(
+      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
+    ).toBe(false);
     expect(reload).toHaveBeenCalled();
   });
 

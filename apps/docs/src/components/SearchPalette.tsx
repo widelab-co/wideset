@@ -32,7 +32,7 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
   const needle = query.trim().toLowerCase();
   const found = needle ? items.filter((item) => item.title.toLowerCase().includes(needle)) : items;
   const matches = found.slice(0, 12);
-  useTrackSearch(query, found.length);
+  useTrackSearch(query, found.length, 'palette');
 
   return (
     <Modal open={open} onOpenChange={setOpen}>

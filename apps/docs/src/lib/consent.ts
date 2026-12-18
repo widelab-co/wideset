@@ -3,7 +3,7 @@ import { allowTracking, trackManualCopy, trackWebVitals } from './track';
 /**
  * Analytics consent, shared with the landing page: wideset.co serves both, and both read the
  * `fs-cc` cookie Finsweet's script writes, so a visitor chooses once. This is the landing page's
- * CookieBanner script (widelab-co/wideset-landing-lumos); change the two together.
+ * CookieBanner script; change the two together.
  *
  * Nothing loads before the visitor allows it, and nothing at all outside production.
  */

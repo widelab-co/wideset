@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-import { track, trackingAllowed } from '../lib/track';
+import { type SearchSource, track, trackingAllowed } from '../lib/track';
 
 /**
  * Counts what a search field was used for, with how many results it showed: once typing rests, or when the page is left sooner.
  * Only a search begun while analytics is allowed: text typed before that is not sent, even when
  * the visitor goes on typing after allowing it, until the field is cleared.
  */
-export const useTrackSearch = (query: string, results: number) => {
+export const useTrackSearch = (query: string, results: number, source: SearchSource) => {
   const term = query.trim().toLowerCase();
   const withheld = useRef(false);
   const shown = useRef(results);
@@ -27,6 +27,7 @@ export const useTrackSearch = (query: string, results: number) => {
         sent = track('search', {
           search_term: term.slice(0, 100),
           search_results: shown.current,
+          search_source: source,
         });
     };
     const timer = setTimeout(send, 1000);
@@ -35,5 +36,5 @@ export const useTrackSearch = (query: string, results: number) => {
       clearTimeout(timer);
       removeEventListener('pagehide', send);
     };
-  }, [term]);
+  }, [term, source]);
 };

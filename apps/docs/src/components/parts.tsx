@@ -414,6 +414,7 @@ export const SideNav = ({
   useTrackSearch(
     query,
     shown.reduce((count, group) => count + group.items.length, 0),
+    'sidebar',
   );
   return (
     <Sidebar

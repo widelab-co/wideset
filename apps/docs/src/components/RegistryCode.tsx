@@ -124,6 +124,7 @@ const RegistryCode = ({
   useTrackSearch(
     query,
     groups.reduce((count, group) => count + group.files.length, 0),
+    'files',
   );
 
   if (files.length === 1)
