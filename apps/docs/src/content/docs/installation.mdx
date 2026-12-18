@@ -173,7 +173,7 @@ export function Example() {
 ## Next.js
 
 Wideset components are Client Components and each module starts with `'use client'`, so you can
-import them straight into a Server Component. Two rules apply there:
+import them straight into a Server Component. Three rules apply there:
 
 - Use the named export of a part. `Card.Header` is `undefined` in a Server Component, and
   `CardHeader` works.
@@ -211,6 +211,163 @@ export default function Page() {
 know, so they fill it in after hydration and prerender as they are, `cacheComponents` included.
 When the server does know the viewer's date, for example in a dynamic route that reads the time
 zone from a cookie, pass it as `today` and it is in the HTML from the start.
+
+`cn` works in Server Components too; `@wideset/react/utils` exports it on its own.
+
+### Root layout
+
+The stylesheet, the font, the [dark mode script](/docs/theming#without-a-flash) and the toast
+provider, in one file:
+
+```tsx
+// app/layout.tsx
+import '@wideset/react/styles';
+import './globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import { Inter } from 'next/font/google';
+import type { ReactNode } from 'react';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
+
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The script is a string because the browser runs it from the HTML, before React loads: code in a
+component runs on the server or after hydration, too late to avoid the flash. It sets the `dark`
+class before React hydrates, and `suppressHydrationWarning` tells React that the class on `<html>`
+differs from the server's on purpose. `ToastProvider` and `MotionProvider` take no function, so they
+sit in this layout and it stays a Server Component. Add `MotionProvider` around `ToastProvider` only
+to turn motion off for the whole app.
+
+In `globals.css`, give `body` Wideset's font and page colours, which follow the `dark` class, and
+remove the `prefers-color-scheme` block the template adds
+([Existing global CSS](#existing-global-css)):
+
+```css
+body {
+  font-family: var(--font-ws-sans);
+  background: var(--background-color-ws-static-background);
+  color: var(--text-color-ws-static-base);
+}
+```
+
+### Pages Router
+
+The Pages Router has no Server Components, so the rules above do not apply there: the dotted form
+and both forms of `icon` work in every file. The stylesheet, the font and the providers go in
+`pages/_app.tsx`, and `styles/globals.css` changes as in [Root layout](#root-layout):
+
+```tsx
+// pages/_app.tsx
+import '@wideset/react/styles';
+import '@/styles/globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import type { AppProps } from 'next/app';
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export default function App({ Component, pageProps }: AppProps) {
+  return (
+    <ToastProvider>
+      <style jsx global>{`
+        :root {
+          --font-ws-sans: ${inter.style.fontFamily};
+        }
+      `}</style>
+      <Component {...pageProps} />
+    </ToastProvider>
+  );
+}
+```
+
+The dark mode script goes in `pages/_document.tsx`. React does not hydrate that file, so `<Html>`
+needs no `suppressHydrationWarning`:
+
+```tsx
+// pages/_document.tsx
+import { Head, Html, Main, NextScript } from 'next/document';
+
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function Document() {
+  return (
+    <Html lang="en">
+      <Head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  );
+}
+```
+
+## Other frameworks
+
+React Router, Astro and webpack 5 resolve the package's `exports` like Vite, so the steps in
+[Install the package](#install-the-package) apply. Parcel reads `exports` from version 2.9, and
+only when you turn it on; without it, `import '@wideset/react/styles'` fails with "Cannot load
+file './styles'". Add this to your `package.json`:
+
+```json
+{
+  "@parcel/resolver-default": {
+    "packageExports": true
+  }
+}
+```
+
+A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors
+when bundled … was ignored" once for every Wideset module it bundles. Rollup drops `'use client'`,
+a directive only Server Components need, so the warning is harmless.
 
 ## Existing global CSS
 

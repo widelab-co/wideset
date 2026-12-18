@@ -314,10 +314,19 @@ Handlers such as `onClick` are functions too: put that piece in a file that star
 `cn` works in Server Components from the main entry. `@wideset/react/utils` exports it alone,
 for code that needs the helper and nothing else.
 
+[wideset.co/docs/installation#nextjs](https://wideset.co/docs/installation#nextjs) keeps what
+changes between releases: the components that still need their parts in a Client Component, and
+what `cacheComponents` means for `Calendar` and `DateRangePicker`. It also has a complete
+`app/layout.tsx` (stylesheet, font, dark mode without a flash, providers) and the Pages Router
+setup.
+
 ### Theming
 
 Components read CSS variables, so theming is overriding them in a stylesheet loaded after
-Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper. To re-brand, replace both
+Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper; to remember a person's choice
+without a flash of the light theme, set it from an inline script in `<head>`
+([wideset.co/docs/theming#without-a-flash](https://wideset.co/docs/theming#without-a-flash)).
+To re-brand, replace both
 brand ramps, `--ws-colors-light-brand-*` and `--ws-colors-dark-brand-*` (steps 100–1100),
 or dark mode keeps the old colour; the tinted backgrounds come from `*-brand-opacity-*` tokens,
 which are fixed colours, so derive them with `color-mix()`. The full recipe, and the other ways
@@ -329,7 +338,8 @@ to customise (one role, `className`, composition), are on
 - Radix UI, clsx, tailwind-merge, and class-variance-authority are **bundled** — you don't need to install them separately
 - TypeScript types ship with the package
 - The package is tree-shakeable: it ships one file per module with `sideEffects: false`, so your bundle contains only the components you import
-- Component modules start with `'use client'` for React Server Components. Bundlers that do not know the directive (Vite, Rollup, webpack outside Next.js) may log "Module level directives cause errors when bundled … was ignored"; it is harmless
+- Component modules start with `'use client'` for React Server Components. A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors when bundled … was ignored" for each of them; it is harmless
+- Parcel resolves `@wideset/react/styles` from version 2.9, and only with `"@parcel/resolver-default": { "packageExports": true }` in your `package.json`
 
 ---
 
