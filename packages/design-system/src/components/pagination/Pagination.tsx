@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { clampPage } from 'src/lib/pagination-range';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { PaginationContext } from './Pagination.context';
-import { clampPage } from './Pagination.logic';
 import type { PaginationProps, PaginationWithSubComponents } from './Pagination.types';
+import { PaginationEllipsis } from './PaginationEllipsis';
+import { PaginationLink } from './PaginationLink';
+import { PaginationMenuItem } from './PaginationMenuItem';
+import { PaginationNext } from './PaginationNext';
 import { PaginationNumbers } from './PaginationNumbers';
 import { PaginationOverflow } from './PaginationOverflow';
+import { PaginationPageMenu } from './PaginationPageMenu';
+import { PaginationPages } from './PaginationPages';
+import { PaginationPrevious } from './PaginationPrevious';
 import { PaginationRowsPerPage } from './PaginationRowsPerPage';
 
 const Pagination = ({
@@ -34,8 +41,8 @@ const Pagination = ({
   children,
   ...props
 }: PaginationProps) => {
-  if (pagesCount < 1) {
-    throw new Error('Pagination: `pagesCount` must be greater than or equal to 1.');
+  if (pagesCount !== 0 && pagesCount < 1) {
+    throw new Error('Pagination: `pagesCount` must be 0 or at least 1.');
   }
 
   const motion = useDefaultMotion(defaultMotion);
@@ -79,6 +86,7 @@ const Pagination = ({
 
   const contextValue = useMemo(
     () => ({
+      type,
       localActivePage: currentPage,
       pagesCount,
       localItemsPerPage,
@@ -98,6 +106,7 @@ const Pagination = ({
       motion,
     }),
     [
+      type,
       currentPage,
       pagesCount,
       localItemsPerPage,
@@ -117,6 +126,8 @@ const Pagination = ({
       motion,
     ],
   );
+
+  if (pagesCount === 0) return null;
 
   return (
     <PaginationContext.Provider value={contextValue}>
@@ -147,5 +158,12 @@ PaginationComponent.displayName = 'Pagination';
 PaginationComponent.RowsPerPage = PaginationRowsPerPage;
 PaginationComponent.Numbers = PaginationNumbers;
 PaginationComponent.Overflow = PaginationOverflow;
+PaginationComponent.Pages = PaginationPages;
+PaginationComponent.Link = PaginationLink;
+PaginationComponent.Previous = PaginationPrevious;
+PaginationComponent.Next = PaginationNext;
+PaginationComponent.Ellipsis = PaginationEllipsis;
+PaginationComponent.PageMenu = PaginationPageMenu;
+PaginationComponent.MenuItem = PaginationMenuItem;
 
 export { PaginationComponent as Pagination };

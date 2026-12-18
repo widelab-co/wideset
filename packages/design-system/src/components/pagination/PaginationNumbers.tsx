@@ -2,11 +2,11 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
 import { forwardRef, useEffect, useMemo, useRef } from 'react';
 import { IconButton } from 'src/components/button/IconButton';
+import { getPagesToDisplay } from 'src/lib/pagination-range';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { usePaginationContext } from './Pagination.context';
-import { getPagesToDisplay } from './Pagination.logic';
 import type { PaginationNumbersProps } from './Pagination.types';
 import { PaginationNumbersItem } from './PaginationNumbersItem';
 
