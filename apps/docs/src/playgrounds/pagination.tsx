@@ -41,6 +41,16 @@ export default playground({
     ].filter(Boolean);
     return `<Pagination\n${props.map((p) => `  ${p}`).join('\n')}\n/>`;
   },
+  // Parts the stage cannot draw: the page-link parts replace the built-in controls, for pages with their own URL.
+  absent: {
+    PaginationPages: 'Only in a page-link bar',
+    PaginationLink: 'Only in a page-link bar',
+    PaginationPrevious: 'Only in a page-link bar',
+    PaginationNext: 'Only in a page-link bar',
+    PaginationEllipsis: 'Only in a page-link bar',
+    PaginationPageMenu: 'Only in an overflow page-link bar',
+    PaginationMenuItem: 'Only in an open page-link menu',
+  },
   // Numbers and Overflow are the two `type`s, not parts of one bar: no Anatomy section.
   anatomy: false,
 });
