@@ -16,6 +16,10 @@
 // days on every run, as Cloudflare deletes them after about a month. The counts are Cloudflare's
 // estimates, and installing one item also downloads the items it depends on. A day Cloudflare
 // refuses, or one left out of the run's time for it, is filled in by a later run.
+// Tabs `site_pages`, `site_countries` and `site_referrers`: page views on every wideset.co host
+// (docs, Storybook, the landing page where Cloudflare proxies it) per day, by page, by visitor
+// country and by referring site, for the last 28 days on every run. A page view is an HTML answer
+// to a GET: Cloudflare's estimate, bots included.
 //
 // The repository is public, and so are its workflow logs: never log the numbers.
 import { createSign } from 'node:crypto';
@@ -52,8 +56,23 @@ export const REGISTRY = {
   header: ['date', 'item', 'downloads'],
   keyColumns: 2,
 };
-const REGISTRY_DAYS = 28;
-const REGISTRY_TIME = 120_000;
+export const SITE_PAGES = {
+  title: 'site_pages',
+  header: ['date', 'host', 'path', 'views'],
+  keyColumns: 3,
+};
+export const SITE_COUNTRIES = {
+  title: 'site_countries',
+  header: ['date', 'host', 'country', 'views'],
+  keyColumns: 3,
+};
+export const SITE_REFERRERS = {
+  title: 'site_referrers',
+  header: ['date', 'host', 'referrer', 'views'],
+  keyColumns: 3,
+};
+const CLOUDFLARE_DAYS = 28;
+const CLOUDFLARE_TIME = 120_000;
 const REGISTRY_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
   viewer {
     zones(filter: { zoneTag: $zone }) {
@@ -71,6 +90,32 @@ const REGISTRY_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
       ) {
         count
         dimensions { clientRequestPath }
+      }
+    }
+  }
+}`;
+const SITE_FILTER = `{
+  datetime_geq: $since
+  datetime_lt: $until
+  requestSource: "eyeball"
+  clientRequestHTTPMethodName: "GET"
+  edgeResponseStatus: 200
+  edgeResponseContentTypeName: "html"
+}`;
+const SITE_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
+  viewer {
+    zones(filter: { zoneTag: $zone }) {
+      pages: httpRequestsAdaptiveGroups(limit: 10000, filter: ${SITE_FILTER}) {
+        count
+        dimensions { clientRequestHTTPHost clientRequestPath }
+      }
+      countries: httpRequestsAdaptiveGroups(limit: 10000, filter: ${SITE_FILTER}) {
+        count
+        dimensions { clientRequestHTTPHost clientCountryName }
+      }
+      referrers: httpRequestsAdaptiveGroups(limit: 10000, filter: ${SITE_FILTER}) {
+        count
+        dimensions { clientRequestHTTPHost clientRefererHost }
       }
     }
   }
@@ -142,6 +187,22 @@ export function registryRows(date, groups) {
   });
 }
 
+/** The rows of the three site tabs for one day; a visit with no referrer is `(direct)`. */
+export function siteRows(date, { pages, countries, referrers }) {
+  const rows = (groups, name, empty) =>
+    groups.map(({ count, dimensions }) => [
+      date,
+      dimensions.clientRequestHTTPHost,
+      dimensions[name] || empty,
+      count,
+    ]);
+  return {
+    pages: rows(pages, 'clientRequestPath', '/'),
+    countries: rows(countries, 'clientCountryName', '(unknown)'),
+    referrers: rows(referrers, 'clientRefererHost', '(direct)'),
+  };
+}
+
 /**
  * Runs `fetchDay` for each date in turn, without starting one after `time` milliseconds. Returns the
  * rows of the days that worked and the dates that failed or were not reached.
@@ -161,14 +222,14 @@ export async function collectDays(dates, fetchDay, time, now = Date.now) {
   return { rows, missed };
 }
 
-/** The request groups in a Cloudflare GraphQL answer, which reports its errors with HTTP 200. */
-export function cloudflareGroups({ data, errors }) {
+/** The zone in a Cloudflare GraphQL answer, which reports its errors with HTTP 200. */
+export function cloudflareZone({ data, errors }) {
   if (errors?.length) {
     throw new Error(`Cloudflare: ${errors.map(({ message }) => message).join('; ')}`);
   }
   const zone = data?.viewer.zones[0];
   if (!zone) throw new Error('Cloudflare: the token cannot read this zone');
-  return zone.httpRequestsAdaptiveGroups;
+  return zone;
 }
 
 const byDate = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
@@ -420,35 +481,65 @@ async function main() {
     await save(NPM, rows.flat());
   });
   if (cloudflareToken) {
-    await part('Registry downloads', async () => {
-      // One day per request: Cloudflare's free plan refuses longer ranges.
-      const fetchDay = async (date) => {
-        const since = `${date}T00:00:00Z`;
-        const until = new Date(Date.parse(since) + 86_400_000).toISOString();
-        const answer = await request(
-          'Cloudflare analytics',
-          'https://api.cloudflare.com/client/v4/graphql',
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${cloudflareToken}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              query: REGISTRY_QUERY,
-              variables: { zone: env('CLOUDFLARE_ZONE_ID'), since, until },
-            }),
+    const cloudflare = async (query, date) => {
+      const since = `${date}T00:00:00Z`;
+      const until = new Date(Date.parse(since) + 86_400_000).toISOString();
+      const answer = await request(
+        'Cloudflare analytics',
+        'https://api.cloudflare.com/client/v4/graphql',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cloudflareToken}`,
+            'Content-Type': 'application/json',
           },
-        );
-        return registryRows(date, cloudflareGroups(answer));
-      };
-      const { rows, missed } = await collectDays(lastDays(REGISTRY_DAYS), fetchDay, REGISTRY_TIME);
-      await save(REGISTRY, rows);
+          body: JSON.stringify({
+            query,
+            variables: { zone: env('CLOUDFLARE_ZONE_ID'), since, until },
+          }),
+        },
+      );
+      return cloudflareZone(answer);
+    };
+    const missedDays = (missed) => {
       if (missed.length > 0)
         throw new Error(`saved, except days Cloudflare did not give: ${missed.join(', ')}`);
+    };
+    // One day per request: Cloudflare's free plan refuses longer ranges.
+    await part('Registry downloads', async () => {
+      const fetchDay = async (date) =>
+        registryRows(date, (await cloudflare(REGISTRY_QUERY, date)).httpRequestsAdaptiveGroups);
+      const { rows, missed } = await collectDays(
+        lastDays(CLOUDFLARE_DAYS),
+        fetchDay,
+        CLOUDFLARE_TIME,
+      );
+      await save(REGISTRY, rows);
+      missedDays(missed);
+    });
+    await part('Site visits', async () => {
+      const fetchDay = async (date) => [siteRows(date, await cloudflare(SITE_QUERY, date))];
+      const { rows, missed } = await collectDays(
+        lastDays(CLOUDFLARE_DAYS),
+        fetchDay,
+        CLOUDFLARE_TIME,
+      );
+      await save(
+        SITE_PAGES,
+        rows.flatMap(({ pages }) => pages),
+      );
+      await save(
+        SITE_COUNTRIES,
+        rows.flatMap(({ countries }) => countries),
+      );
+      await save(
+        SITE_REFERRERS,
+        rows.flatMap(({ referrers }) => referrers),
+      );
+      missedDays(missed);
     });
   } else {
-    console.log('::warning::Registry downloads: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
+    console.log('::warning::Cloudflare tabs: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
   }
 
   // Last: this takes hundreds of requests and can run into the job's time limit.

@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 
 import {
   checkoutsByDay,
-  cloudflareGroups,
+  cloudflareZone,
   collectDays,
   DAILY,
   dailyRows,
@@ -18,6 +18,7 @@ import {
   registryRows,
   request,
   runDates,
+  siteRows,
   storedRows,
 } from './github-traffic.mjs';
 
@@ -101,6 +102,24 @@ describe('registryRows', () => {
   });
 });
 
+describe('siteRows', () => {
+  it('names a visit with no referrer direct', () => {
+    const group = (clientRefererHost) => ({
+      count: 2,
+      dimensions: { clientRequestHTTPHost: 'wideset.co', clientRefererHost },
+    });
+    const { referrers } = siteRows('2026-12-01', {
+      pages: [],
+      countries: [],
+      referrers: [group('github.com'), group('')],
+    });
+    assert.deepEqual(referrers, [
+      ['2026-12-01', 'wideset.co', 'github.com', 2],
+      ['2026-12-01', 'wideset.co', '(direct)', 2],
+    ]);
+  });
+});
+
 describe('collectDays', () => {
   it('keeps the days that worked when another one fails', async () => {
     const fetchDay = async (date) => {
@@ -135,15 +154,15 @@ describe('collectDays', () => {
   });
 });
 
-describe('cloudflareGroups', () => {
+describe('cloudflareZone', () => {
   it('reports an error sent with HTTP 200', () => {
-    assert.throws(() => cloudflareGroups({ data: null, errors: [{ message: 'not authorized' }] }), {
+    assert.throws(() => cloudflareZone({ data: null, errors: [{ message: 'not authorized' }] }), {
       message: 'Cloudflare: not authorized',
     });
   });
 
   it('reports a zone the token cannot read', () => {
-    assert.throws(() => cloudflareGroups({ data: { viewer: { zones: [] } } }), /cannot read/);
+    assert.throws(() => cloudflareZone({ data: { viewer: { zones: [] } } }), /cannot read/);
   });
 });
 

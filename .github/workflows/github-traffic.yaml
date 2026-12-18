@@ -2,7 +2,8 @@ name: GitHub traffic
 
 # Saves the repository's visits, clones and traffic sources to a Google Sheet once a day, because
 # GitHub keeps them for 14 days only, with its stars, forks and watchers, the packages' npm
-# downloads and the registry's downloads from Cloudflare (scripts/github-traffic.mjs).
+# downloads, and from Cloudflare the registry's downloads and the site's page views
+# (scripts/github-traffic.mjs).
 # Credentials: RELEASING.md.
 on:
   schedule:
