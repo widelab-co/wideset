@@ -2,11 +2,15 @@
  * The docs' click events. They reach GA4 through the `Docs clicks` trigger in Google Tag Manager,
  * which matches these names and reads these parameters: rename both sides together.
  */
+type CopySource = 'code' | 'table' | 'text';
+
 type Events = {
   copy_install_command: { component?: string };
   copy_code: { component?: string };
   copy_page: { component?: string };
+  copy_text: { component?: string; copy_source: CopySource; copied_text: string };
   search: { search_term: string };
+  select_file: { component?: string; file_name: string };
   select_tab: { component?: string; tab: string };
   use_playground: { component: string };
 };
@@ -36,6 +40,9 @@ export const track = <Name extends keyof Events>(event: Name, params: Events[Nam
   (window.dataLayer ??= []).push({
     event,
     component: undefined,
+    copied_text: undefined,
+    copy_source: undefined,
+    file_name: undefined,
     search_term: undefined,
     tab: undefined,
     ...params,
@@ -58,3 +65,29 @@ export const trackCopy = (text: string) =>
   track(INSTALL.test(text) ? 'copy_install_command' : 'copy_code', { component: pageItem() });
 
 export const trackTab = (tab: string) => track('select_tab', { component: pageItem(), tab });
+
+export const trackFile = (name: string) =>
+  track('select_file', { component: pageItem(), file_name: name });
+
+/**
+ * Counts text copied with the keyboard or the context menu, not what a field holds. The copy
+ * buttons write to the clipboard without this event and count as `copy_code`.
+ */
+export const trackManualCopy = (event: Event) => {
+  if ((event.target as Element | null)?.closest?.('input, textarea, [contenteditable]')) return;
+  const selection = document.getSelection();
+  const text = selection?.toString().replace(/\s+/g, ' ').trim();
+  if (!text) return;
+  const from = selection!.anchorNode;
+  const element = from instanceof Element ? from : from?.parentElement;
+  const source: CopySource = element?.closest('pre, code')
+    ? 'code'
+    : element?.closest('table')
+      ? 'table'
+      : 'text';
+  track('copy_text', {
+    component: pageItem(),
+    copy_source: source,
+    copied_text: text.slice(0, 100),
+  });
+};

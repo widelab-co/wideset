@@ -1,7 +1,7 @@
 // @vitest-environment-options { "url": "https://wideset.co/components/button" }
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { allowTracking, pageItem, track, trackCopy } from './track';
+import { allowTracking, pageItem, track, trackCopy, trackManualCopy } from './track';
 
 const events = () => window.dataLayer as Record<string, unknown>[];
 
@@ -29,7 +29,15 @@ describe('track', () => {
   it('clears the parameters the event does not use', () => {
     expect(track('search', { search_term: 'modal' })).toBe(true);
     expect(events()).toStrictEqual([
-      { event: 'search', component: undefined, search_term: 'modal', tab: undefined },
+      {
+        event: 'search',
+        component: undefined,
+        copied_text: undefined,
+        copy_source: undefined,
+        file_name: undefined,
+        search_term: 'modal',
+        tab: undefined,
+      },
     ]);
   });
 });
@@ -64,4 +72,38 @@ describe('pageItem', () => {
     ['/components', undefined],
     ['/docs/installation', undefined],
   ])('%s → %s', (path, id) => expect(pageItem(path)).toBe(id));
+});
+
+describe('trackManualCopy', () => {
+  const copyFrom = (html: string, selector: string) => {
+    document.body.innerHTML = html;
+    const target = document.querySelector(selector)!;
+    document.getSelection()!.selectAllChildren(target);
+    trackManualCopy(new Event('copy') as Event & { target: Element });
+    return target;
+  };
+
+  it('counts text copied from code with its source', () => {
+    copyFrom('<pre><code>import  { Button }\n from x</code></pre>', 'code');
+    expect(events()[0]).toMatchObject({
+      event: 'copy_text',
+      component: 'button',
+      copy_source: 'code',
+      copied_text: 'import { Button } from x',
+    });
+  });
+
+  it('tells a table from body text', () => {
+    copyFrom('<table><tr><td>variant</td></tr></table><p>Use it</p>', 'td');
+    copyFrom('<p>Use it</p>', 'p');
+    expect(events().map(({ copy_source }) => copy_source)).toEqual(['table', 'text']);
+  });
+
+  it('sends nothing for a field', () => {
+    document.body.innerHTML = '<input value="secret">';
+    const input = document.querySelector('input')!;
+    input.addEventListener('copy', trackManualCopy);
+    input.dispatchEvent(new Event('copy', { bubbles: true }));
+    expect(events()).toEqual([]);
+  });
 });

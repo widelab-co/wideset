@@ -3,6 +3,7 @@ import { ListItem, Select, Sidebar, TextInput } from '@wideset/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { ManualFile } from '../lib/registry';
+import { trackFile } from '../lib/track';
 import { Code } from './parts';
 import { useTrackSearch } from './useTrackSearch';
 
@@ -113,6 +114,7 @@ const RegistryCode = ({
     if (name === current) return;
     history.pushState(null, '', addressOf(name, first));
     setCurrent(name);
+    trackFile(name);
   };
   const file = files.find((item) => item.name === current) ?? files[0];
   const needle = query.trim().toLowerCase();
