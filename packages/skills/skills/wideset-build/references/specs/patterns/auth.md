@@ -64,7 +64,7 @@ fields, never a mark on one of them.
 
 ```tsx
 import { Button, Checkbox, FormField, InlineAlert, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 type Field = 'username' | 'password';
 
@@ -80,7 +80,7 @@ export function SignInForm({
   const [busy, setBusy] = useState(false);
   const clear = (field: Field) => setErrors((current) => ({ ...current, [field]: undefined }));
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const username = String(data.get('username') ?? '').trim();
