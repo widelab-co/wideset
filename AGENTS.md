@@ -112,7 +112,7 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   tag fits (`HTMLAttributes<HTMLElement>`), add `React.RefAttributes<HTMLElement>`. A compound's type
   is `XWithSubComponents = React.FC<XProps> & { Icon: typeof XIcon }`. Variant types come from `VariantProps<typeof variants>`. Mutually exclusive props are
   discriminated unions.
-- **Behaviour.** Forward `ref` and spread `...props` onto the root element. Merge `className` with
+- **Behaviour.** Write `ref` and spread `...props` onto the root element. Merge `className` with
   `cn()`. Every rendered part carries `data-slot="<kebab of its export>"` (`TabsList` → `tabs-list`),
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
@@ -123,8 +123,9 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   focuses the element through it. When the component needs its own ref on the same element, merge
   both with `useComposedRefs` and write only the merged `ref` there. `src/__tests__/ref.test.tsx`
   renders every public component with a ref and fails unless it lands on the element carrying the
-  component's `data-slot` (or the target `REF_TARGET` names); a part that needs its parent open or
-  a nested context gets a fixture there.
+  component's `data-slot` (or the target `REF_TARGET` names). A part whose ref belongs on an
+  element without a `data-slot`, inside its own slot (the `<textarea>` in `Textarea`), is listed in
+  `INSIDE_OWN_SLOT`; a part that needs its parent open or a nested context gets a fixture there.
 - **Parts, not types.** A parent never inspects its child elements to decide what they are: not
   by type or name (`child.type === Part`, `displayName`), a marker prop
   (`child.props['data-slot']`) or position (`items[0]`). A part written in a Server Component, or
