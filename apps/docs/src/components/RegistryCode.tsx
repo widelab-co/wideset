@@ -69,7 +69,6 @@ const RegistryCode = ({
     files[0].name;
   const [current, setCurrent] = useState(first);
   const [query, setQuery] = useState('');
-  useTrackSearch(query);
   const selectId = useId();
   useEffect(() => {
     const sync = () => {
@@ -121,6 +120,10 @@ const RegistryCode = ({
   const groups = groupsOf(
     files.filter((item) => item.name.toLowerCase().includes(needle)),
     entry,
+  );
+  useTrackSearch(
+    query,
+    groups.reduce((count, group) => count + group.files.length, 0),
   );
 
   if (files.length === 1)

@@ -1,4 +1,4 @@
-import { allowTracking, trackManualCopy } from './track';
+import { allowTracking, trackManualCopy, trackWebVitals } from './track';
 
 /**
  * Analytics consent, shared with the landing page: wideset.co serves both, and both read the
@@ -106,6 +106,7 @@ const startAnalytics = (hasConsent: () => boolean, stillAllowed: () => boolean) 
   if (!PRODUCTION_HOSTS.includes(location.hostname)) return;
   allowTracking(stillAllowed);
   document.addEventListener('copy', trackManualCopy);
+  void trackWebVitals();
 
   googleConsent('consent', 'update', { analytics_storage: 'granted' });
   window.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' });

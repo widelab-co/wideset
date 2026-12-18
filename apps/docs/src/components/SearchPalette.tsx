@@ -2,6 +2,7 @@ import { RiSearchLine } from '@remixicon/react';
 import { IconButton, Modal, Search } from '@wideset/react';
 import { useEffect, useState } from 'react';
 
+import { track } from '../lib/track';
 import { listKeys } from './listKeys';
 import { useTrackSearch } from './useTrackSearch';
 
@@ -16,7 +17,6 @@ export type SearchItem = { title: string; href: string; group: string };
 const SearchPalette = ({ items }: { items: SearchItem[] }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  useTrackSearch(query);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -30,9 +30,9 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
   }, []);
 
   const needle = query.trim().toLowerCase();
-  const matches = (
-    needle ? items.filter((item) => item.title.toLowerCase().includes(needle)) : items
-  ).slice(0, 12);
+  const found = needle ? items.filter((item) => item.title.toLowerCase().includes(needle)) : items;
+  const matches = found.slice(0, 12);
+  useTrackSearch(query, found.length);
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
@@ -56,10 +56,18 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
             placeholder="Search pages, components and blocks…"
           />
           <ul className="mt-ws-6 flex flex-col gap-ws-2">
-            {matches.map((item) => (
+            {matches.map((item, index) => (
               <li key={item.href}>
                 <a
                   href={item.href}
+                  onClick={() =>
+                    needle &&
+                    track('select_search_result', {
+                      search_term: needle.slice(0, 100),
+                      link_url: item.href,
+                      result_position: index + 1,
+                    })
+                  }
                   className="flex h-ws-15 items-center justify-between rounded-ws-control-lg px-ws-7 typography-body-md text-ws-static-strong outline-ws-dynamic-primary-strong-default hover:bg-ws-static-alpha-subtle focus-visible:bg-ws-static-alpha-subtle focus-visible:wds-focus-visible"
                 >
                   <span>{item.title}</span>

@@ -13,21 +13,21 @@ beforeEach(() => {
 describe('track', () => {
   it('sends nothing, and says so, before the visitor allows analytics', () => {
     allowTracking(false);
-    expect(track('search', { search_term: 'modal' })).toBe(false);
+    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(false);
     expect(events()).toEqual([]);
   });
 
   it('asks again before every event', () => {
     let consent = true;
     allowTracking(() => consent);
-    expect(track('search', { search_term: 'modal' })).toBe(true);
+    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(true);
     consent = false;
-    expect(track('search', { search_term: 'modal' })).toBe(false);
+    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(false);
     expect(events()).toHaveLength(1);
   });
 
   it('clears the parameters the event does not use', () => {
-    expect(track('search', { search_term: 'modal' })).toBe(true);
+    expect(track('search', { search_term: 'modal', search_results: 0 })).toBe(true);
     expect(events()).toStrictEqual([
       {
         event: 'search',
@@ -35,8 +35,16 @@ describe('track', () => {
         copied_text: undefined,
         copy_source: undefined,
         file_name: undefined,
+        link_url: undefined,
+        metric_name: undefined,
+        metric_rating: undefined,
+        metric_value: undefined,
+        result_position: undefined,
+        search_results: 0,
         search_term: 'modal',
         tab: undefined,
+        theme: undefined,
+        theme_scope: undefined,
       },
     ]);
   });

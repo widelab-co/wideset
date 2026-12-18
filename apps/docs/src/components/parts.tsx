@@ -396,7 +396,6 @@ export const SideNav = ({
   className?: string;
 }) => {
   const [query, setQuery] = useState('');
-  useTrackSearch(query);
   useEffect(() => {
     // The list scrolls on its own; bring the current row to its middle.
     const row = document.querySelector<HTMLElement>('#docs-nav [aria-current="page"]');
@@ -412,6 +411,10 @@ export const SideNav = ({
       items: group.items.filter((item) => item.title.toLowerCase().includes(needle)),
     }))
     .filter((group) => group.items.length > 0);
+  useTrackSearch(
+    query,
+    shown.reduce((count, group) => count + group.items.length, 0),
+  );
   return (
     <Sidebar
       className={cn('h-full w-full border-r-0 bg-transparent pt-ws-14', className)}

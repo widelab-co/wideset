@@ -8,14 +8,14 @@ import { useTrackSearch } from './useTrackSearch';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-const Field = ({ query }: { query: string }) => {
-  useTrackSearch(query);
+const Field = ({ query, results }: { query: string; results: number }) => {
+  useTrackSearch(query, results);
   return null;
 };
 
 const root = createRoot(document.createElement('div'));
-const type = (query: string) => {
-  act(() => root.render(createElement(Field, { query })));
+const type = (query: string, results = 1) => {
+  act(() => root.render(createElement(Field, { query, results })));
   act(() => vi.advanceTimersByTime(1000));
 };
 const terms = () =>
@@ -33,6 +33,11 @@ describe('useTrackSearch', () => {
   it('sends a search once typing rests', () => {
     type('Modal');
     expect(terms()).toEqual(['modal']);
+  });
+
+  it('sends how many results the search showed when it was sent', () => {
+    type('zzz', 0);
+    expect(window.dataLayer?.at(-1)).toMatchObject({ search_term: 'zzz', search_results: 0 });
   });
 
   it('sends nothing typed before consent, even after more typing', () => {

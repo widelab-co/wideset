@@ -3,6 +3,7 @@ import { IconButton } from '@wideset/react';
 import { useEffect, useState } from 'react';
 
 import { commitAppearance, isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
+import { trackTheme } from '../lib/track';
 
 /**
  * Light or dark, one press. A "system" preference collapses to whichever side it currently
@@ -23,7 +24,11 @@ const ThemeToggle = () => {
       size="sm"
       preset="ghost"
       variant="secondary"
-      onClick={() => commitAppearance(dark ? 'light' : 'dark')}
+      onClick={() => {
+        const next = dark ? 'light' : 'dark';
+        trackTheme(next, 'site');
+        commitAppearance(next);
+      }}
     />
   );
 };
