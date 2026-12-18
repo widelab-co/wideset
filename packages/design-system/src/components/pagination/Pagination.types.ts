@@ -1,4 +1,4 @@
-import type { ComponentProps, ComponentType } from 'react';
+import type { ComponentProps, ComponentType, Ref } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 
@@ -85,11 +85,16 @@ export type PaginationLinkProps = PaginationLinkBaseProps & {
   page: number;
 };
 
+type PaginationStepLinkBaseProps = Omit<PaginationLinkBaseProps, 'ref'> & {
+  /** Receives the link, or the disabled `<button>` that replaces it on the first or last page. */
+  ref?: Ref<HTMLAnchorElement | HTMLButtonElement>;
+};
+
 /** The link to the previous page. It becomes a disabled button on the first page. */
-export type PaginationPreviousProps = PaginationLinkBaseProps;
+export type PaginationPreviousProps = PaginationStepLinkBaseProps;
 
 /** The link to the next page. It becomes a disabled button on the last page. */
-export type PaginationNextProps = PaginationLinkBaseProps;
+export type PaginationNextProps = PaginationStepLinkBaseProps;
 
 /** The "…" menu listing the pages between two visible page links. */
 export type PaginationEllipsisProps = ComponentProps<'li'> &

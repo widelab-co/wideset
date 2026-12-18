@@ -904,4 +904,36 @@ describe('Page links', () => {
     const { container } = render(<OverflowLinkBar initialPage={3} />);
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it.each(['numbers', 'overflow'] as const)(
+    'keeps caller props and ref on the disabled %s previous control',
+    (type) => {
+      const ref = createRef<HTMLAnchorElement | HTMLButtonElement>();
+      render(
+        <Pagination type={type} activePage={1} pagesCount={3}>
+          <Pagination.Pages>
+            <Pagination.Previous
+              ref={ref}
+              href="?page=0"
+              target="_blank"
+              id="previous-page"
+              aria-describedby="results"
+              data-track="previous"
+            />
+          </Pagination.Pages>
+        </Pagination>,
+      );
+
+      const button = screen.getByRole('button', {
+        name: type === 'numbers' ? 'Go to previous page' : 'Prev',
+      });
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute('id', 'previous-page');
+      expect(button).toHaveAttribute('aria-describedby', 'results');
+      expect(button).toHaveAttribute('data-track', 'previous');
+      expect(button).not.toHaveAttribute('href');
+      expect(button).not.toHaveAttribute('target');
+      expect(ref.current).toBe(button);
+    },
+  );
 });

@@ -1,6 +1,7 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { Button } from 'src/components/button/Button';
 import { IconButton } from 'src/components/button/IconButton';
 import { cn } from 'src/lib/utils';
@@ -34,6 +35,31 @@ const PaginationStepLink = ({
     motion: paginationMotion,
   } = usePaginationContext();
   const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
+  const elementRef = useComposedRefs<HTMLAnchorElement | HTMLButtonElement>(ref);
+  const {
+    href,
+    target,
+    rel,
+    download,
+    hrefLang,
+    media,
+    ping,
+    referrerPolicy,
+    type: linkType,
+    ...elementProps
+  } = props;
+  const disabledProps: HTMLAttributes<HTMLElement> = elementProps;
+  const linkProps = {
+    href,
+    target,
+    rel,
+    download,
+    hrefLang,
+    media,
+    ping,
+    referrerPolicy,
+    type: linkType,
+  };
   const isPrevious = direction === 'previous';
   const isDisabled = isPrevious ? localActivePage <= 1 : localActivePage >= pagesCount;
   const slot = isPrevious ? 'pagination-previous' : 'pagination-next';
@@ -66,12 +92,12 @@ const PaginationStepLink = ({
     return (
       <li>
         {isDisabled ? (
-          <Button {...buttonProps} data-slot={slot} disabled>
+          <Button {...buttonProps} data-slot={slot} {...disabledProps} ref={elementRef} disabled>
             {content(label)}
           </Button>
         ) : (
           <Button {...buttonProps} asChild>
-            <Comp data-slot={slot} {...props} ref={ref}>
+            <Comp data-slot={slot} {...elementProps} {...linkProps} ref={elementRef}>
               {slotted}
               {content(label ? <span className="px-ws-2">{label}</span> : null)}
             </Comp>
@@ -91,10 +117,16 @@ const PaginationStepLink = ({
   return (
     <li className={isPrevious ? 'me-ws-3' : 'ms-ws-3'}>
       {isDisabled ? (
-        <IconButton {...iconButtonProps} data-slot={slot} disabled />
+        <IconButton
+          {...iconButtonProps}
+          data-slot={slot}
+          {...disabledProps}
+          ref={elementRef}
+          disabled
+        />
       ) : (
         <IconButton {...iconButtonProps} asChild>
-          <Comp data-slot={slot} {...props} ref={ref}>
+          <Comp data-slot={slot} {...elementProps} {...linkProps} ref={elementRef}>
             {slotted}
           </Comp>
         </IconButton>
