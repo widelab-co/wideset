@@ -25,8 +25,19 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          'FormField groups a control with its label, helper text, and validation message. Use it to build a complete form field. Use a native label when the surrounding layout already provides helper text and validation relationships.',
+        component: `FormField groups a control with its label, helper text, and validation message.
+
+**Composition**
+
+\`\`\`tsx
+<FormField>
+  <FormField.Label>Work email</FormField.Label>
+  <TextInput type="email" />
+  <FormField.Description>Use your company email address.</FormField.Description>
+</FormField>
+\`\`\`
+
+Use FormField.Error for a validation message. Use FormField.LabelSuffix inside the label, and FormField.Tooltip or FormField.Aside alongside it.`,
       },
     },
   },
@@ -34,11 +45,6 @@ const meta = {
   tags: ['autodocs'],
   component: FormField,
   argTypes: {
-    htmlFor: {
-      control: 'text',
-      description: "ID of the labeled control. Match this to the control's id.",
-      table: { category: 'Behavior', type: { summary: 'string' } },
-    },
     variant: {
       description: 'Layout variant of the form field.',
       table: { category: 'Appearance' },
@@ -51,30 +57,6 @@ const meta = {
       control: 'radio',
       options: ['div', 'fieldset'],
     },
-    errorText: { table: { category: 'Content' }, control: 'text' },
-    helperText: { table: { category: 'Content' }, control: 'text' },
-    helperTextId: {
-      control: false,
-      table: { category: 'Behavior', type: { summary: 'string' } },
-    },
-    children: {
-      control: false,
-      table: { category: 'Content', type: { summary: 'ReactNode' } },
-    },
-    label: { table: { category: 'Content' }, control: 'text' },
-    required: {
-      description:
-        'Displays the required marker beside the label. Set required on the control separately.',
-      table: { category: 'Behavior', type: { summary: 'boolean' } },
-      control: 'boolean',
-    },
-    suffix: {
-      table: { category: 'Content', type: { summary: 'string' } },
-      control: 'text',
-    },
-    tooltip: { table: { category: 'Content' }, control: 'text' },
-    tooltipAriaLabel: { table: { category: 'Behavior' }, control: 'text' },
-    aside: { table: { category: 'Content' }, control: 'text' },
   },
 } satisfies Meta<typeof FormField>;
 
@@ -86,38 +68,51 @@ export const Default: Story = {
   parameters: { docs: { description: { story: 'Minimal example with editable controls.' } } },
   render: (args) => (
     <div className="max-w-xs">
-      <FormField {...args} />
+      <FormField {...args}>
+        <FormField.Label>Billing email</FormField.Label>
+        <TextInput type="email" placeholder="name@company.com" />
+        <FormField.Description>We send receipts here.</FormField.Description>
+      </FormField>
     </div>
   ),
   args: {
-    label: 'Label',
-    children: <TextInput id="text-input" />,
-    htmlFor: 'text-input',
     variant: 'vertical',
     WrapperComponent: 'div',
-    helperText: 'Helper text',
-    errorText: '',
-    helperTextId: '',
   },
 };
 
 export const Variants: Story = {
   ...exampleStory(VariantsExample, variantsSource),
-  args: { label: '', children: null },
 };
 
 export const States: Story = {
   ...exampleStory(StatesExample, statesSource),
-  args: { label: '', children: null },
 };
 
 export const SelfLabelledControl: Story = {
   ...exampleStory(SelfLabelledControlExample, selfLabelledControlSource),
-  args: { label: null, children: null },
 };
 
 export const Composition: Story = {
-  args: { ...Default.args },
+  parameters: {
+    docs: { description: { story: 'Place additional label information alongside the field.' } },
+  },
+  render: () => (
+    <FormField className="w-[28rem] max-w-full">
+      <FormField.Label>
+        Work email <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+      </FormField.Label>
+      <FormField.Tooltip aria-label="About work email">
+        We use it to send updates about your workspace.
+      </FormField.Tooltip>
+      <FormField.Aside>80 characters max</FormField.Aside>
+      <TextInput type="email" maxLength={80} />
+      <FormField.Description>Use your company email address.</FormField.Description>
+    </FormField>
+  ),
+};
+
+export const ControlTypes: Story = {
   parameters: {
     docs: {
       description: {
@@ -136,13 +131,8 @@ export const Composition: Story = {
     ];
     return (
       <div className="gap-ws-8 flex max-w-3xl flex-col">
-        <FormField
-          label="Payment method"
-          id="payment-method-label"
-          WrapperComponent="fieldset"
-          helperText="Select one option"
-          helperTextId="payment-help"
-        >
+        <FormField WrapperComponent="fieldset">
+          <FormField.Label id="payment-method-label">Payment method</FormField.Label>
           <RadioButton.Group
             aria-labelledby="payment-method-label"
             aria-describedby="payment-help"
@@ -151,41 +141,44 @@ export const Composition: Story = {
             <RadioButton value="card" label="Card" />
             <RadioButton value="bank-transfer" label="Bank transfer" />
           </RadioButton.Group>
+          <FormField.Description id="payment-help">Select one option</FormField.Description>
         </FormField>
-        <FormField
-          variant="horizontal"
-          label="Notifications"
-          id="notifications-label"
-          WrapperComponent="fieldset"
-          helperText="Choose where to receive account updates."
-        >
+        <FormField variant="horizontal" WrapperComponent="fieldset">
+          <FormField.Label id="notifications-label">Notifications</FormField.Label>
           <Checkbox.Group aria-labelledby="notifications-label">
             <Checkbox label="Email" defaultChecked />
             <Checkbox label="Text message" />
           </Checkbox.Group>
+          <FormField.Description>Choose where to receive account updates.</FormField.Description>
         </FormField>
-        <FormField
-          label="Your comment"
-          htmlFor="comment"
-          helperText="Max 100 characters"
-          helperTextId="comment-help"
-        >
+        <FormField>
+          <FormField.Label htmlFor="comment">Your comment</FormField.Label>
           <Textarea id="comment" aria-describedby="comment-help" maxLength={100} />
+          <FormField.Description id="comment-help">Max 100 characters</FormField.Description>
         </FormField>
-        <FormField
-          label="Actions"
-          helperText="FormField can wrap custom content, not only classic inputs."
-        >
-          <div className="gap-ws-3 flex flex-wrap items-center">
+        <FormField>
+          <FormField.Label id="actions-label">Actions</FormField.Label>
+          <div
+            role="group"
+            aria-labelledby="actions-label"
+            aria-describedby="actions-help"
+            className="gap-ws-3 flex flex-wrap items-center"
+          >
             <Button>Approve</Button>
             <Button preset="ghost">Reject</Button>
           </div>
+          <FormField.Description id="actions-help">
+            FormField can wrap custom content, not only classic inputs.
+          </FormField.Description>
         </FormField>
-        <FormField
-          label="Attachments"
-          helperText="Upload supporting assets as PDF, PNG, or JPG files."
-        >
-          <div className="gap-ws-7 flex flex-col">
+        <FormField>
+          <FormField.Label id="attachments-label">Attachments</FormField.Label>
+          <div
+            role="group"
+            aria-labelledby="attachments-label"
+            aria-describedby="attachments-help"
+            className="gap-ws-7 flex flex-col"
+          >
             <FileUpload browse onBrowse={() => {}} />
             <FileItem onRemove={() => {}}>
               <FileItem.Thumbnail name="project-brief.pdf" />
@@ -198,20 +191,32 @@ export const Composition: Story = {
               <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
             </FileItem>
           </div>
+          <FormField.Description id="attachments-help">
+            Upload supporting assets as PDF, PNG, or JPG files.
+          </FormField.Description>
         </FormField>
-        <FormField label="Publish date" helperText="Choose when this content should go live.">
-          <Calendar
-            mode="single"
-            selected={selectedDate}
-            onSelect={setSelectedDate}
-            footer={selectedDate ? `Selected: ${selectedDate.toLocaleDateString()}` : 'Pick a date'}
-          />
+        <FormField>
+          <FormField.Label id="publish-date-label">Publish date</FormField.Label>
+          <div
+            role="group"
+            aria-labelledby="publish-date-label"
+            aria-describedby="publish-date-help"
+          >
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={setSelectedDate}
+              footer={
+                selectedDate ? `Selected: ${selectedDate.toLocaleDateString()}` : 'Pick a date'
+              }
+            />
+          </div>
+          <FormField.Description id="publish-date-help">
+            Choose when this content should go live.
+          </FormField.Description>
         </FormField>
-        <FormField
-          label="Country"
-          htmlFor="country-select"
-          helperText="Select your billing country."
-        >
+        <FormField>
+          <FormField.Label htmlFor="country-select">Country</FormField.Label>
           <Select
             id="country-select"
             className="w-full"
@@ -219,12 +224,10 @@ export const Composition: Story = {
             placeholder="Select country"
             defaultValue="poland"
           />
+          <FormField.Description>Select your billing country.</FormField.Description>
         </FormField>
-        <FormField
-          label="Markets"
-          htmlFor="markets-select"
-          helperText="Select one or more launch markets."
-        >
+        <FormField>
+          <FormField.Label htmlFor="markets-select">Markets</FormField.Label>
           <MultiSelect
             id="markets-select"
             className="w-full"
@@ -234,8 +237,10 @@ export const Composition: Story = {
             hasSearch
             hasSelectAll
           />
+          <FormField.Description>Select one or more launch markets.</FormField.Description>
         </FormField>
-        <FormField label="Due date">
+        <FormField>
+          <FormField.Label>Due date</FormField.Label>
           <DatePicker
             className="w-full"
             aria-label="Due date"

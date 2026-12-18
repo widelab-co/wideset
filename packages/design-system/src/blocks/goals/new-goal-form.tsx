@@ -92,7 +92,8 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField label="Name" htmlFor={`${id}-name`} errorText={errors.name}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-name`}>Name</FormField.Label>
         <TextInput
           id={`${id}-name`}
           name="name"
@@ -103,9 +104,11 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
           onChange={(event) => set({ name: event.target.value })}
           variant={errors.name ? 'danger' : 'primary'}
         />
+        <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
       <div className="gap-ws-9 grid grid-cols-2 items-start">
-        <FormField label="Measure" htmlFor={`${id}-measure`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-measure`}>Measure</FormField.Label>
           <Select
             id={`${id}-measure`}
             name="measure"
@@ -115,7 +118,8 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
             onValueChange={(measure) => set({ measure: measure as Measure })}
           />
         </FormField>
-        <FormField label="Target" htmlFor={`${id}-target`} errorText={errors.target}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-target`}>Target</FormField.Label>
           <TextInput
             id={`${id}-target`}
             name="target"
@@ -136,10 +140,12 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
             <TextInput.Input className="tabular-nums" />
             {unit && <TextInput.Suffix>{unit}</TextInput.Suffix>}
           </TextInput>
+          <FormField.Error>{errors.target}</FormField.Error>
         </FormField>
       </div>
       <div className="gap-ws-9 grid grid-cols-2 items-start">
-        <FormField label="Owner" htmlFor={`${id}-owner`} errorText={errors.owner}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-owner`}>Owner</FormField.Label>
           <Select
             id={`${id}-owner`}
             name="owner"
@@ -151,8 +157,10 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
             onValueChange={(owner) => set({ owner })}
             variant={errors.owner ? 'danger' : 'primary'}
           />
+          <FormField.Error>{errors.owner}</FormField.Error>
         </FormField>
-        <FormField label="Due date" htmlFor={`${id}-due`} errorText={errors.due}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-due`}>Due date</FormField.Label>
           <DatePicker
             id={`${id}-due`}
             className="w-full"
@@ -167,6 +175,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
             onSelect={(due) => set({ due })}
             variant={errors.due ? 'danger' : 'primary'}
           />
+          <FormField.Error>{errors.due}</FormField.Error>
         </FormField>
       </div>
     </form>

@@ -38,7 +38,8 @@ type CardFieldsProps = {
 export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
   return (
     <div className="gap-ws-9 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] items-start">
-      <FormField label="Card number" htmlFor={`${id}-number`} errorText={errors.number}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-number`}>Card number</FormField.Label>
         <TextInput
           id={`${id}-number`}
           size="sm"
@@ -57,8 +58,10 @@ export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
             <TextInput.Icon icon={BRAND_ICON[cardBrand(values.number)]} />
           </TextInput.Suffix>
         </TextInput>
+        <FormField.Error>{errors.number}</FormField.Error>
       </FormField>
-      <FormField label="Expiry date" htmlFor={`${id}-expiry`} errorText={errors.expiry}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-expiry`}>Expiry date</FormField.Label>
         <TextInput
           id={`${id}-expiry`}
           size="sm"
@@ -72,8 +75,10 @@ export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
             onChange({ ...values, expiry: formatCardExpiry(event.target.value) })
           }
         />
+        <FormField.Error>{errors.expiry}</FormField.Error>
       </FormField>
-      <FormField label="Security code" htmlFor={`${id}-cvc`} errorText={errors.cvc}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-cvc`}>Security code</FormField.Label>
         <TextInput
           id={`${id}-cvc`}
           size="sm"
@@ -85,6 +90,7 @@ export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
           value={values.cvc}
           onChange={(event) => onChange({ ...values, cvc: formatCardCvc(event.target.value) })}
         />
+        <FormField.Error>{errors.cvc}</FormField.Error>
       </FormField>
     </div>
   );

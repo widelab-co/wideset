@@ -67,7 +67,8 @@ export function NewDealDialog({
         </Modal.Header>
         <Modal.Body>
           <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-            <FormField label="Customer" htmlFor={`${id}-customer`} errorText={shown('customer')}>
+            <FormField>
+              <FormField.Label htmlFor={`${id}-customer`}>Customer</FormField.Label>
               <Select
                 id={`${id}-customer`}
                 className="w-full"
@@ -77,8 +78,10 @@ export function NewDealDialog({
                 value={values.customer}
                 onValueChange={(customer) => set({ customer })}
               />
+              <FormField.Error>{shown('customer')}</FormField.Error>
             </FormField>
-            <FormField label="Deal name" htmlFor={`${id}-name`} errorText={shown('name')}>
+            <FormField>
+              <FormField.Label htmlFor={`${id}-name`}>Deal name</FormField.Label>
               <TextInput
                 id={`${id}-name`}
                 autoComplete="off"
@@ -87,9 +90,11 @@ export function NewDealDialog({
                 value={values.name}
                 onChange={(event) => set({ name: event.target.value })}
               />
+              <FormField.Error>{shown('name')}</FormField.Error>
             </FormField>
             <div className="gap-ws-9 grid grid-cols-2">
-              <FormField label="Amount" htmlFor={`${id}-amount`} errorText={shown('amount')}>
+              <FormField>
+                <FormField.Label htmlFor={`${id}-amount`}>Amount</FormField.Label>
                 <TextInput
                   id={`${id}-amount`}
                   inputMode="decimal"
@@ -99,8 +104,10 @@ export function NewDealDialog({
                   value={values.amount}
                   onChange={(event) => set({ amount: event.target.value })}
                 />
+                <FormField.Error>{shown('amount')}</FormField.Error>
               </FormField>
-              <FormField label="Close date" htmlFor={`${id}-close`} errorText={shown('close')}>
+              <FormField>
+                <FormField.Label htmlFor={`${id}-close`}>Close date</FormField.Label>
                 <DatePicker
                   id={`${id}-close`}
                   className="w-full"
@@ -109,8 +116,10 @@ export function NewDealDialog({
                   selected={values.close || undefined}
                   onSelect={(close) => set({ close: close ?? '' })}
                 />
+                <FormField.Error>{shown('close')}</FormField.Error>
               </FormField>
-              <FormField label="Owner" htmlFor={`${id}-owner`}>
+              <FormField>
+                <FormField.Label htmlFor={`${id}-owner`}>Owner</FormField.Label>
                 <Select
                   id={`${id}-owner`}
                   className="w-full"
@@ -119,7 +128,8 @@ export function NewDealDialog({
                   onValueChange={(ownerId) => set({ ownerId })}
                 />
               </FormField>
-              <FormField label="Stage" htmlFor={`${id}-stage`}>
+              <FormField>
+                <FormField.Label htmlFor={`${id}-stage`}>Stage</FormField.Label>
                 <Select
                   id={`${id}-stage`}
                   className="w-full"

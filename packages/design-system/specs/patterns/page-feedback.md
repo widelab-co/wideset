@@ -12,7 +12,7 @@ trains users to ignore it.
 
 | What you need to say                                           | Component                | Where                                         | Stays?                          |
 | -------------------------------------------------------------- | ------------------------ | --------------------------------------------- | ------------------------------- |
-| One field is wrong                                             | `FormField` `errorText`  | Under the field                               | Until fixed                     |
+| One field is wrong                                             | `FormField.Error`        | Under the field                               | Until fixed                     |
 | A section or form has a problem, or a note about it            | `InlineAlert`            | Top of that section / form                    | Until fixed or dismissed        |
 | The whole product or page is affected (outage, billing, trial) | `SystemAlert`            | First thing in the page column                | Until dismissed or resolved     |
 | An action just finished (saved, sent, deleted, with Undo)      | `Toast` via `useToast()` | Screen corner, from `ToastProvider`           | A few seconds (default 5000 ms) |
@@ -48,7 +48,7 @@ main
   │ ├ ProgressBar.Header > Label, Value
   │ ├ ProgressBar.Track
   │ └ ProgressBar.Description
-  └ form > FormField errorText                   — field-level
+  └ form > FormField.Error                   — field-level
 ```
 
 ## Example

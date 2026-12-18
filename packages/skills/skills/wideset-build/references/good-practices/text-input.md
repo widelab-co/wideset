@@ -22,8 +22,10 @@
 
 ```tsx
 // Do: a labelled field with an error
-<FormField label="Email" htmlFor="email" errorText={error}>
+<FormField>
+  <FormField.Label htmlFor="email">Email</FormField.Label>
   <TextInput id="email" variant={error ? 'danger' : 'primary'} />
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 
 // Don't: danger without a reason, or a placeholder used as the label

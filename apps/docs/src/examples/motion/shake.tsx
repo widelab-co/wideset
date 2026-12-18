@@ -20,7 +20,8 @@ export default function MotionShake() {
       onSubmit={handleSubmit}
       className="flex w-full max-w-[20rem] flex-col items-start gap-ws-4"
     >
-      <FormField label="Email" htmlFor="motion-shake-email" errorText={error}>
+      <FormField>
+        <FormField.Label htmlFor="motion-shake-email">Email</FormField.Label>
         <TextInput
           ref={ref}
           id="motion-shake-email"
@@ -28,6 +29,7 @@ export default function MotionShake() {
           placeholder="name@company.com"
           variant={error ? 'danger' : 'primary'}
         />
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
       <Button type="submit">Submit</Button>
     </form>

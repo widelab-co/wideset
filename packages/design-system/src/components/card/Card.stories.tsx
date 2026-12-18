@@ -126,7 +126,8 @@ export const Default: Story = {
           className="gap-ws-11 flex flex-col"
           onSubmit={(event) => event.preventDefault()}
         >
-          <FormField label="Email address" htmlFor="card-login-email">
+          <FormField>
+            <FormField.Label htmlFor="card-login-email">Email address</FormField.Label>
             <TextInput
               id="card-login-email"
               type="email"
@@ -134,7 +135,8 @@ export const Default: Story = {
               autoComplete="email"
             />
           </FormField>
-          <FormField label="Password" htmlFor="card-login-password">
+          <FormField>
+            <FormField.Label htmlFor="card-login-password">Password</FormField.Label>
             <TextInput
               id="card-login-password"
               type="password"

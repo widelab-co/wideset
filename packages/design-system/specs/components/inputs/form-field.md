@@ -3,7 +3,16 @@ name: FormField
 import: import { FormField } from '@wideset/react'
 group: inputs
 status: stable
-parts: [FormField]
+parts:
+  [
+    FormField,
+    FormFieldLabel,
+    FormFieldLabelSuffix,
+    FormFieldTooltip,
+    FormFieldAside,
+    FormFieldDescription,
+    FormFieldError,
+  ]
 related: [TextInput, Textarea, Select, MultiSelect, ComboBox, FileUpload]
 docs: https://wideset.co/components/form-field
 storybook: form-formfield--default
@@ -30,92 +39,56 @@ storybook: form-formfield--default
 ## Anatomy
 
 ```tsx
-<FormField
-  label="Billing email"
-  htmlFor="billing-email"
-  required
-  helperText="We send receipts here."
-  errorText={error}
->
-  <TextInput id="billing-email" name="email" required variant={error ? 'danger' : 'primary'} />
+<FormField>
+  <FormField.Label required>Billing email</FormField.Label>
+  <TextInput name="email" type="email" required variant={error ? 'danger' : 'primary'} />
+  {error ? (
+    <FormField.Error>{error}</FormField.Error>
+  ) : (
+    <FormField.Description>We send receipts here.</FormField.Description>
+  )}
 </FormField>
 ```
 
-The label row holds the label, its info button and the aside. With `label={null}`, FormField
-omits the label and renders the row only if an info button or aside is present. A horizontal
-field keeps its label column to align the control with labelled fields. The label and the
-helper or error text use the internal parts `FieldLabel` and `HelperText`, accessed through
-FormField's props.
+| Part                    | Use for                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `FormField.Label`       | A short, visible label. Omit it when the control has its own label.                       |
+| `FormField.LabelSuffix` | Quiet text inside the label, such as `(optional)`.                                        |
+| `FormField.Tooltip`     | Additional information behind an info button beside the label.                            |
+| `FormField.Aside`       | A counter or link at the end of the label row.                                            |
+| `FormField.Description` | A hint the user needs before entering a value.                                            |
+| `FormField.Error`       | A message explaining how to fix an invalid value. Replaces the description while present. |
 
-## Choosing props
-
-| Prop               | Value                        | Use for                                                                                         |
-| ------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `label`            | ReactNode                    | Short noun phrase. Use `null` for a self-labelled control that needs a hint or error.           |
-| `htmlFor`          | the control's `id`           | Links the label to the control. Not generated: match it yourself.                               |
-| `helperText`       | string                       | A hint the user needs before typing (format, limits, why).                                      |
-| `errorText`        | string                       | The validation message. Replaces `helperText` while set.                                        |
-| `required`         | boolean                      | Red asterisk after the label (decorative, `aria-hidden`).                                       |
-| `suffix`           | string                       | Quiet text after the label, such as "(optional)".                                               |
-| `tooltip`          | ReactNode                    | Extra explanation behind an info button next to the label.                                      |
-| `aside`            | ReactNode                    | Quiet content at the far end of the label row.                                                  |
-| `variant`          | `vertical` (default)         | Label above the control. Most forms, narrow columns, mobile.                                    |
-|                    | `horizontal`                 | Label in a column beside the control, helper under the label. Settings pages with short values. |
-| `WrapperComponent` | `div` (default) / `fieldset` | `fieldset` for a group of controls.                                                             |
-| `helperTextId`     | string                       | Fix the helper/error id when you wire `aria-describedby` yourself.                              |
-
-## States
-
-- Helper: `helperText` under the control (under the label in `horizontal`).
-- Error: `errorText` shows with an icon in its place; the helper comes back once you clear it.
-- Warning: there is no warning state. Put an advisory in `helperText`.
-
-Validation is yours; FormField shows the message. It adds the helper or error id to the
-control's `aria-describedby` (keeping ids already there) and sets `aria-invalid` while
-`errorText` is set, also when the control sits inside a component of your own. The error text is a `role="alert"`, so a screen reader
-announces it when it appears. The red look is not automatic: set `variant="danger"` on
-the TextInput, Textarea, Select, MultiSelect or ComboBox. Show errors after blur or submit, not on
-the first keystroke; `useShake` on the control flags a rejected submit with motion.
-
-## Content
-
-- Labels: sentence case, no colon, no "Enter…". Helper text: one sentence, a period at the end.
-- Error text says how to fix it: "Enter an email address like name@company.com.", not "Invalid".
-- One `variant` per form.
-- Pass `label={null}` to add a hint or validation to a control with its own label, such as a
-  terms checkbox.
+The default `vertical` variant puts the description or error under the control. Use
+`horizontal` on wider forms to place it under the label, beside the control.
+Set the control's `variant="danger"` when you also want its error styling.
 
 ## Accessibility
 
-- `required` only draws the asterisk, and the asterisk is `aria-hidden`. Set `required` (or
-  `aria-required`) on the control too.
-- `htmlFor` works for native controls, TextInput, Textarea, Select and MultiSelect (their `id`
-  lands on the input or trigger). It does not reach `ComboBox`: give FormField an `id` (it lands on
-  the label) and pass it to the ComboBox as `aria-labelledby`.
-- With `fieldset`, the label is not a `<legend>`: also name the group (`aria-label` on
-  `RadioButton.Group`).
-- The `tooltip` is a `<button>` next to the label (not inside it), labelled "More information";
-  translate with `tooltipAriaLabel`. `suffix` is inside the label, so it is part of the control's
-  accessible name ("Nickname (optional)").
+- `required` on `FormField.Label` draws a decorative asterisk. Set `required` on the control too.
+- A single `TextInput` connects to the label automatically after hydration. For an explicit
+  link, set `htmlFor` on `FormField.Label` and give the control the same `id`.
+- Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
+  name with `aria-label` or point its `aria-labelledby` at the label's `id`.
+- The tooltip button defaults to "More information". Supply `aria-label` on
+  `FormField.Tooltip` when you need a more specific or localized name.
 
 ## Do / Don't
 
 ```tsx
-// Do: a group in a fieldset, named on the group itself
-<FormField label="Payment method" WrapperComponent="fieldset" helperText="Pick one.">
-  <RadioButton.Group aria-label="Payment method" defaultValue="card">
+// Do: give the group a visible label and use it to name the group.
+<FormField WrapperComponent="fieldset">
+  <FormField.Label id="payment-method">Payment method</FormField.Label>
+  <RadioButton.Group aria-labelledby="payment-method" defaultValue="card">
     <RadioButton value="card" label="Card" />
     <RadioButton value="bank-transfer" label="Bank transfer" />
   </RadioButton.Group>
+  <FormField.Description>Pick one.</FormField.Description>
 </FormField>
 
-// Don't: label not linked, red border with no reason
-<FormField label="Email">
-  <TextInput variant="danger" />
-</FormField>
-
-// Don't: two controls under one label; the label names only one of them
-<FormField label="Name" htmlFor="first" helperText="As on your ID.">
+// Don't: put two inputs under a single field label.
+<FormField>
+  <FormField.Label>Name</FormField.Label>
   <TextInput id="first" />
   <TextInput id="last" />
 </FormField>
@@ -123,25 +96,13 @@ the first keystroke; `useShake` on the control flags a rejected submit with moti
 
 ## Gotchas
 
-- Props other than `className`, `variant`, `WrapperComponent`, the texts, `helperTextId`,
-  `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
-  among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
-  and the `ref` reach the root.
-- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
-  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
-  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
-  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
-  pass it `aria-describedby={helperTextId}` yourself. A `RadioButton.Group asChild` whose child
-  sets its own `aria-describedby` or `aria-invalid` keeps the child's values, not the field's.
-- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
-  FormField adds its helper text id to the element's own `aria-describedby` and sets
-  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
-  props on to it.
-- The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
-  child. A group inside a wrapper element gets the regular field spacing.
-- `errorText` is a string; pass `''` or `undefined` to clear it.
+- Wideset controls that support FormField receive the description or error relationship
+  automatically. The relationship applies to a radio or checkbox group as a whole and
+  stays within the field when the control opens an overlay.
+- In a composed field with a native input or a custom control, give the message an
+  `id` and pass it to the control as `aria-describedby`. Set `aria-invalid` on the
+  control when you display an error.
 
 ## API
 
-Full props: `https://wideset.co/components/form-field.md` · Types:
-`packages/design-system/src/components/form-field/FormField.types.ts`
+[FormField props and examples](https://wideset.co/components/form-field.md)

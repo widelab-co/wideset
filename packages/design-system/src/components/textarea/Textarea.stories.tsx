@@ -181,13 +181,10 @@ export const Composition: Story = {
   render: function Render(args) {
     const [comment, setComment] = useState('');
     return (
-      <FormField
-        label="Comment"
-        htmlFor="comment-input"
-        suffix={`${comment.length}/100`}
-        helperText="Max 100 characters"
-        helperTextId="comment-limit"
-      >
+      <FormField>
+        <FormField.Label htmlFor="comment-input">
+          Comment <FormField.LabelSuffix>{comment.length}/100</FormField.LabelSuffix>
+        </FormField.Label>
         <Textarea
           {...args}
           id="comment-input"
@@ -196,6 +193,7 @@ export const Composition: Story = {
           value={comment}
           onChange={(event) => setComment(event.target.value)}
         />
+        <FormField.Description id="comment-limit">Max 100 characters</FormField.Description>
       </FormField>
     );
   },

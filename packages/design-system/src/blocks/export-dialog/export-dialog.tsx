@@ -141,7 +141,8 @@ export function ExportDialog({
         {stage.step === 'form' && (
           <>
             <Modal.Body className="gap-ws-12 flex flex-col">
-              <FormField label="Customers" id={`${id}-scope`} WrapperComponent="fieldset">
+              <FormField WrapperComponent="fieldset">
+                <FormField.Label id={`${id}-scope`}>Customers</FormField.Label>
                 <RadioButtonGroup
                   aria-labelledby={`${id}-scope`}
                   value={scope}
@@ -175,7 +176,8 @@ export function ExportDialog({
               </FormField>
 
               {datesApply && (
-                <FormField label="Added" htmlFor={`${id}-added`}>
+                <FormField>
+                  <FormField.Label htmlFor={`${id}-added`}>Added</FormField.Label>
                   <div className="gap-ws-5 flex">
                     <DateRangePicker
                       key={cleared}
@@ -207,7 +209,8 @@ export function ExportDialog({
                 </FormField>
               )}
 
-              <FormField label="Columns" id={`${id}-columns`} WrapperComponent="fieldset">
+              <FormField WrapperComponent="fieldset">
+                <FormField.Label id={`${id}-columns`}>Columns</FormField.Label>
                 <div className="gap-ws-7 flex flex-col">
                   <Checkbox
                     label="All columns"
@@ -245,7 +248,8 @@ export function ExportDialog({
 
               {/* Radios, not a segmented control: the format is sent with the form, and three
                   short options sit in one row. */}
-              <FormField label="Format" id={`${id}-format`} WrapperComponent="fieldset">
+              <FormField WrapperComponent="fieldset">
+                <FormField.Label id={`${id}-format`}>Format</FormField.Label>
                 <RadioButtonGroup
                   orientation="horizontal"
                   aria-labelledby={`${id}-format`}

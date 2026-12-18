@@ -22,7 +22,8 @@ function StepField({
   const variant = error ? 'danger' : 'primary';
 
   return (
-    <FormField label={field.label} htmlFor={id} helperText={field.helperText} errorText={error}>
+    <FormField>
+      <FormField.Label htmlFor={id}>{field.label}</FormField.Label>
       {field.control === 'select' ? (
         <Select
           id={id}
@@ -55,6 +56,8 @@ function StepField({
           onChange={(event) => onChange(event.target.value)}
         />
       )}
+      <FormField.Description>{field.helperText}</FormField.Description>
+      <FormField.Error>{error}</FormField.Error>
     </FormField>
   );
 }

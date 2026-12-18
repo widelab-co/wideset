@@ -108,12 +108,10 @@ export function VerifyForm({ onVerified }: { onVerified: () => void }) {
           <TextLink href={ROUTES.changeEmail}>Change</TextLink>
         </p>
       </div>
-      <FormField
-        id={`${id}-code-label`}
-        label="Verification code"
-        htmlFor={`${id}-code`}
-        errorText={error}
-      >
+      <FormField>
+        <FormField.Label id={`${id}-code-label`} htmlFor={`${id}-code`}>
+          Verification code
+        </FormField.Label>
         <CodeInput
           key={attempt}
           id={`${id}-code`}
@@ -129,6 +127,7 @@ export function VerifyForm({ onVerified }: { onVerified: () => void }) {
           // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
       <Button type="submit" size="lg" className="w-full" disabled={checking}>
         {checking ? 'Verifying…' : 'Verify e-mail'}

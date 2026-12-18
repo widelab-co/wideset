@@ -24,13 +24,8 @@ export function InviteColleague({ onInvite }: { onInvite: (email: string) => voi
 
   return (
     <form noValidate onSubmit={submit} className="gap-ws-7 flex flex-col items-start">
-      <FormField
-        label="Their e-mail"
-        htmlFor={fieldId}
-        helperText="They get their own invitation from the hosts."
-        errorText={error}
-        className="w-full"
-      >
+      <FormField className="w-full">
+        <FormField.Label htmlFor={fieldId}>Their e-mail</FormField.Label>
         <TextInput
           id={fieldId}
           size="sm"
@@ -44,6 +39,8 @@ export function InviteColleague({ onInvite }: { onInvite: (email: string) => voi
             if (error) setError(undefined);
           }}
         />
+        <FormField.Description>They get their own invitation from the hosts.</FormField.Description>
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
       <Button type="submit" variant="secondary" preset="border" size="sm">
         Send invitation

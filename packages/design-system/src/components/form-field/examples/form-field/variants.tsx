@@ -4,21 +4,15 @@ import { FormField, TextInput } from '@wideset/react';
 export default function FormFieldVariants() {
   return (
     <div className="gap-ws-11 flex w-[28rem] max-w-full flex-col">
-      <FormField
-        variant="vertical"
-        label="Workspace name"
-        htmlFor="workspace-vertical"
-        helperText="Shown on invoices and in emails."
-      >
-        <TextInput id="workspace-vertical" placeholder="Northwind" />
+      <FormField variant="vertical">
+        <FormField.Label>Workspace name</FormField.Label>
+        <TextInput placeholder="Northwind" />
+        <FormField.Description>Shown on invoices and in emails.</FormField.Description>
       </FormField>
-      <FormField
-        variant="horizontal"
-        label="Workspace name"
-        htmlFor="workspace-horizontal"
-        helperText="Shown on invoices and in emails."
-      >
-        <TextInput id="workspace-horizontal" placeholder="Northwind" />
+      <FormField variant="horizontal">
+        <FormField.Label>Workspace name</FormField.Label>
+        <TextInput placeholder="Northwind" />
+        <FormField.Description>Shown on invoices and in emails.</FormField.Description>
       </FormField>
     </div>
   );

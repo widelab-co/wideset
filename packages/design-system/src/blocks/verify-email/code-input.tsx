@@ -15,7 +15,7 @@ type CodeInputProps = {
   autoFocus?: boolean;
   /** Any change to the digits, so the form can clear its error. */
   onChange?: (code: string) => void;
-  /** Wired by `FormField` to its helper or error text; every box carries it. */
+  /** Additional description for each digit input. */
   'aria-describedby'?: string;
 };
 
@@ -85,7 +85,7 @@ export function CodeInput({
       ref={(element) => {
         boxes.current[index] = element;
       }}
-      id={index === 0 ? id : undefined}
+      id={index === 0 ? id : `${id}-digit-${index + 1}`}
       size="lg"
       variant={invalid ? 'danger' : 'primary'}
       className="w-ws-18 min-w-0"

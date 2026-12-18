@@ -40,12 +40,10 @@ export function BlockDialog({
           </Modal.Description>
         </Modal.Header>
         <Modal.Body>
-          <FormField
-            label="Reason"
-            suffix="(optional)"
-            htmlFor={reasonId}
-            helperText="Only admins see it, beside the name on the Blocked tab."
-          >
+          <FormField>
+            <FormField.Label htmlFor={reasonId}>
+              Reason <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+            </FormField.Label>
             <TextInput
               id={reasonId}
               autoComplete="off"
@@ -53,6 +51,9 @@ export function BlockDialog({
               value={reason}
               onChange={(event) => setReason(event.target.value)}
             />
+            <FormField.Description>
+              Only admins see it, beside the name on the Blocked tab.
+            </FormField.Description>
           </FormField>
         </Modal.Body>
         <Modal.Footer>

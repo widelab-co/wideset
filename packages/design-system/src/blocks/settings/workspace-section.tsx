@@ -28,14 +28,12 @@ export function WorkspaceSection({
       <SectionHeader id="settings-workspace-title" title="Workspace" />
 
       <div className="gap-ws-11 flex flex-col">
-        <FormField
-          label="Logo"
-          id="settings-logo-label"
-          helperText="On invoices and e-mails to customers. Square, 256 px or more."
-        >
+        <FormField>
+          <FormField.Label id="settings-logo-label">Logo</FormField.Label>
           <div
             role="group"
             aria-labelledby="settings-logo-label"
+            aria-describedby="settings-logo-description"
             className="gap-ws-9 flex items-center"
           >
             {values.logo ? (
@@ -90,9 +88,13 @@ export function WorkspaceSection({
               }}
             />
           </div>
+          <FormField.Description id="settings-logo-description">
+            On invoices and e-mails to customers. Square, 256 px or more.
+          </FormField.Description>
         </FormField>
 
-        <FormField label="Name" htmlFor="settings-name" errorText={errors.name}>
+        <FormField>
+          <FormField.Label htmlFor="settings-name">Name</FormField.Label>
           <TextInput
             id="settings-name"
             size="sm"
@@ -102,14 +104,11 @@ export function WorkspaceSection({
             value={values.name}
             onChange={(event) => onChange({ name: event.target.value })}
           />
+          <FormField.Error>{errors.name}</FormField.Error>
         </FormField>
 
-        <FormField
-          label="URL"
-          htmlFor="settings-slug"
-          helperText="Changing it breaks links people have saved."
-          errorText={errors.slug}
-        >
+        <FormField>
+          <FormField.Label htmlFor="settings-slug">URL</FormField.Label>
           <TextInput
             id="settings-slug"
             size="sm"
@@ -125,13 +124,12 @@ export function WorkspaceSection({
             <TextInput.Prefix>orbit.app/</TextInput.Prefix>
             <TextInput.Input />
           </TextInput>
+          <FormField.Description>Changing it breaks links people have saved.</FormField.Description>
+          <FormField.Error>{errors.slug}</FormField.Error>
         </FormField>
 
-        <FormField
-          label="Currency"
-          htmlFor="settings-currency"
-          helperText="New deals and revenue reports use it."
-        >
+        <FormField>
+          <FormField.Label htmlFor="settings-currency">Currency</FormField.Label>
           <Select
             id="settings-currency"
             size="sm"
@@ -140,13 +138,11 @@ export function WorkspaceSection({
             value={values.currency}
             onValueChange={(currency) => onChange({ currency })}
           />
+          <FormField.Description>New deals and revenue reports use it.</FormField.Description>
         </FormField>
 
-        <FormField
-          label="Time zone"
-          htmlFor="settings-timeZone"
-          helperText="Reports and the Monday digest follow it."
-        >
+        <FormField>
+          <FormField.Label htmlFor="settings-timeZone">Time zone</FormField.Label>
           <Select
             id="settings-timeZone"
             size="sm"
@@ -156,6 +152,7 @@ export function WorkspaceSection({
             value={values.timeZone}
             onValueChange={(timeZone) => onChange({ timeZone })}
           />
+          <FormField.Description>Reports and the Monday digest follow it.</FormField.Description>
         </FormField>
       </div>
     </section>

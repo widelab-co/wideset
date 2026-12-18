@@ -59,13 +59,13 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
       title="Media"
       description="Photos for lists and the product page. The first one is the cover."
     >
-      <FormField
-        label="Photos"
-        required
-        helperText="PNG or JPG, up to 20 MB each."
-        errorText={errors.photos}
-      >
-        <ul aria-label="Photos" className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]">
+      <FormField>
+        <FormField.Label required>Photos</FormField.Label>
+        <ul
+          aria-label="Photos"
+          aria-describedby={errors.photos ? `${id}-photos-error` : `${id}-photos-description`}
+          className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]"
+        >
           {photos.map((photo, index) => (
             <PhotoTile
               key={photo.id}
@@ -99,6 +99,10 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
             />
           </li>
         </ul>
+        <FormField.Description id={`${id}-photos-description`}>
+          PNG or JPG, up to 20 MB each.
+        </FormField.Description>
+        <FormField.Error id={`${id}-photos-error`}>{errors.photos}</FormField.Error>
       </FormField>
     </FormSection>
   );
