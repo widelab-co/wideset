@@ -124,6 +124,15 @@ describe('startConsent', () => {
     expect(reload).toHaveBeenCalled();
   });
 
+  it('does the same, without any event, in a browser without the Cookie Store API', () => {
+    vi.useFakeTimers();
+    const { reload } = start(true);
+    choice(false);
+    vi.advanceTimersByTime(2000);
+    expect(reload).toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
   it('does the same on a page the Back button restores', () => {
     const { reload } = start(true);
     choice(false);

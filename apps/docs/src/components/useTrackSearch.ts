@@ -5,7 +5,8 @@ import { type SearchSource, track, trackingAllowed } from '../lib/track';
 /**
  * Counts what a search field was used for, with how many results it showed: once typing rests, or when the page is left sooner.
  * Only a search begun while analytics is allowed: text typed before that is not sent, even when
- * the visitor goes on typing after allowing it, until the field is cleared.
+ * the visitor goes on typing after allowing it, until the field is cleared. Returns whether the
+ * current text may be sent with another event, such as the result picked.
  */
 export const useTrackSearch = (query: string, results: number, source: SearchSource) => {
   const term = query.trim().toLowerCase();
@@ -37,4 +38,5 @@ export const useTrackSearch = (query: string, results: number, source: SearchSou
       removeEventListener('pagehide', send);
     };
   }, [term, source]);
+  return () => !withheld.current;
 };

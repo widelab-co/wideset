@@ -10,6 +10,7 @@ import { allowTracking, trackManualCopy, trackWebVitals } from './track';
 const PRODUCTION_HOSTS = ['wideset.co', 'www.wideset.co'];
 const GTM_ID = 'GTM-KG5BPFDG';
 const HUBSPOT_ID = '3933010';
+const WITHDRAWAL_CHECK_MS = 2000;
 const ANALYTICS_COOKIES = [
   '_ga',
   '_ga_B13J67GD0B',
@@ -213,9 +214,11 @@ export const startConsent = () => {
       else stopAnalytics();
     });
 
-    // Keep: browsers without the Cookie Store API (Firefox) find out on the next event, or when
-    // the tab is shown again.
-    (globalThis as { cookieStore?: EventTarget }).cookieStore?.addEventListener('change', recheck);
+    const cookieStore = (globalThis as { cookieStore?: EventTarget }).cookieStore;
+    if (cookieStore) cookieStore.addEventListener('change', recheck);
+    // Keep: browsers without the Cookie Store API (Firefox) get no event when another window
+    // withdraws consent, so a visible window reads the cookie again every few seconds.
+    else setInterval(() => !document.hidden && recheck(), WITHDRAWAL_CHECK_MS);
     addEventListener('pageshow', (event) => event.persisted && recheck());
     document.addEventListener('visibilitychange', () => !document.hidden && recheck());
   });

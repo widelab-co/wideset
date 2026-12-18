@@ -8,8 +8,9 @@ import { useTrackSearch } from './useTrackSearch';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
+let sendable = () => true;
 const Field = ({ query, results }: { query: string; results: number }) => {
-  useTrackSearch(query, results, 'palette');
+  sendable = useTrackSearch(query, results, 'palette');
   return null;
 };
 
@@ -50,6 +51,16 @@ describe('useTrackSearch', () => {
     allowTracking(true);
     type('modal');
     expect(terms()).toEqual([]);
+  });
+
+  it('marks text typed before consent as not to be sent with a picked result', () => {
+    allowTracking(false);
+    type('mod');
+    allowTracking(true);
+    expect(sendable()).toBe(false);
+    type('');
+    type('tabs');
+    expect(sendable()).toBe(true);
   });
 
   it('sends a new search once the field is cleared', () => {
