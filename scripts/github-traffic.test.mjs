@@ -6,6 +6,7 @@ import { describe, it } from 'node:test';
 import {
   checkoutsByDay,
   cloudflareGroups,
+  collectDays,
   DAILY,
   dailyRows,
   lastDays,
@@ -100,6 +101,40 @@ describe('registryRows', () => {
   });
 });
 
+describe('collectDays', () => {
+  it('keeps the days that worked when another one fails', async () => {
+    const fetchDay = async (date) => {
+      if (date === '2026-12-02') throw new Error('refused');
+      return [[date, 'button', 1]];
+    };
+    assert.deepEqual(
+      await collectDays(['2026-12-01', '2026-12-02', '2026-12-03'], fetchDay, 1000),
+      {
+        rows: [
+          ['2026-12-01', 'button', 1],
+          ['2026-12-03', 'button', 1],
+        ],
+        missed: ['2026-12-02'],
+      },
+    );
+  });
+
+  it('starts no day once its time is up', async () => {
+    let clock = 0;
+    const fetchDay = async (date) => {
+      clock += 60;
+      return [[date, 'button', 1]];
+    };
+    const result = await collectDays(
+      ['2026-12-01', '2026-12-02', '2026-12-03'],
+      fetchDay,
+      100,
+      () => clock,
+    );
+    assert.deepEqual(result.missed, ['2026-12-03']);
+  });
+});
+
 describe('cloudflareGroups', () => {
   it('reports an error sent with HTTP 200', () => {
     assert.throws(() => cloudflareGroups({ data: null, errors: [{ message: 'not authorized' }] }), {
@@ -170,6 +205,14 @@ describe('mergeRows', () => {
       ['2026-12-02', '/a', 7, 1],
       ['2026-12-02', '/c', 6, 1],
     ]);
+  });
+
+  it('empties the day in a snapshot tab when the new list is empty', () => {
+    const stored = [
+      ['2026-12-01', '/a', 9, 1],
+      ['2026-12-02', '/a', 8, 1],
+    ];
+    assert.deepEqual(mergeRows(stored, [], PAGES, ['2026-12-02']), [['2026-12-01', '/a', 9, 1]]);
   });
 });
 

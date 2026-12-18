@@ -14,7 +14,8 @@
 // last year on every run.
 // Tab `registry`: downloads of each shadcn registry item from wideset.co per day, for the last 28
 // days on every run, as Cloudflare deletes them after about a month. The counts are Cloudflare's
-// estimates, and installing one item also downloads the items it depends on.
+// estimates, and installing one item also downloads the items it depends on. A day Cloudflare
+// refuses, or one left out of the run's time for it, is filled in by a later run.
 //
 // The repository is public, and so are its workflow logs: never log the numbers.
 import { createSign } from 'node:crypto';
@@ -52,6 +53,7 @@ export const REGISTRY = {
   keyColumns: 2,
 };
 const REGISTRY_DAYS = 28;
+const REGISTRY_TIME = 120_000;
 const REGISTRY_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
   viewer {
     zones(filter: { zoneTag: $zone }) {
@@ -140,6 +142,25 @@ export function registryRows(date, groups) {
   });
 }
 
+/**
+ * Runs `fetchDay` for each date in turn, without starting one after `time` milliseconds. Returns the
+ * rows of the days that worked and the dates that failed or were not reached.
+ */
+export async function collectDays(dates, fetchDay, time, now = Date.now) {
+  const stop = now() + time;
+  const rows = [];
+  const missed = [];
+  for (const date of dates) {
+    try {
+      if (now() > stop) throw new Error('out of time');
+      rows.push(...(await fetchDay(date)));
+    } catch {
+      missed.push(date);
+    }
+  }
+  return { rows, missed };
+}
+
 /** The request groups in a Cloudflare GraphQL answer, which reports its errors with HTTP 200. */
 export function cloudflareGroups({ data, errors }) {
   if (errors?.length) {
@@ -154,12 +175,17 @@ const byDate = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
 /**
  * Adds `fresh` to the `stored` rows of a tab. In a `snapshot` tab the fresh rows replace every stored
- * row of their dates. Elsewhere a fresh row replaces the stored row with the same key; a null cell
+ * row of the `replaced` dates, even when there are no fresh rows. Elsewhere a fresh row replaces the stored row with the same key; a null cell
  * keeps the stored value, or stays empty when there is none, and `highestColumn` never goes down.
  */
-export function mergeRows(stored, fresh, { keyColumns, highestColumn, snapshot }) {
+export function mergeRows(
+  stored,
+  fresh,
+  { keyColumns, highestColumn, snapshot },
+  replaced = fresh.map(([date]) => date),
+) {
   if (snapshot) {
-    const dates = new Set(fresh.map(([date]) => date));
+    const dates = new Set(replaced);
     return [...stored.filter(([date]) => !dates.has(date)), ...fresh].sort(byDate);
   }
   const key = (row) => JSON.stringify(row.slice(0, keyColumns));
@@ -302,25 +328,46 @@ async function main() {
       },
     );
 
-  const { sheets: tabs } = await sheets('tabs', '?fields=sheets.properties.title');
-  const titles = tabs.map(({ properties }) => properties.title);
+  const { sheets: tabs } = await sheets(
+    'tabs',
+    '?fields=sheets.properties(title,sheetId,gridProperties)',
+  );
+  const grids = new Map(tabs.map(({ properties }) => [properties.title, properties]));
 
-  const save = async (tab, fresh) => {
-    if (!titles.includes(tab.title)) {
-      await sheets(`add ${tab.title}`, ':batchUpdate', {
+  const save = async (tab, fresh, replaced) => {
+    if (!grids.has(tab.title)) {
+      const { replies } = await sheets(`add ${tab.title}`, ':batchUpdate', {
         method: 'POST',
         body: JSON.stringify({ requests: [{ addSheet: { properties: { title: tab.title } } }] }),
       });
-      titles.push(tab.title);
+      grids.set(tab.title, replies[0].addSheet.properties);
     }
     const range = `${tab.title}!A:${String.fromCharCode(64 + tab.header.length)}`;
     const { values = [] } = await sheets(
       `read ${tab.title}`,
       `/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE`,
     );
-    const rows = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab)];
+    const rows = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab, replaced)];
     // Blank rows clear what is left at the end when a snapshot has fewer rows than before.
     while (rows.length < values.length) rows.push(tab.header.map(() => ''));
+    const { sheetId, gridProperties } = grids.get(tab.title);
+    const grow = [
+      ['ROWS', rows.length - gridProperties.rowCount],
+      ['COLUMNS', tab.header.length - gridProperties.columnCount],
+    ].filter(([, length]) => length > 0);
+    // Keep: a values write that runs past the tab's grid fails instead of adding rows.
+    if (grow.length > 0) {
+      await sheets(`grow ${tab.title}`, ':batchUpdate', {
+        method: 'POST',
+        body: JSON.stringify({
+          requests: grow.map(([dimension, length]) => ({
+            appendDimension: { sheetId, dimension, length },
+          })),
+        }),
+      });
+      gridProperties.rowCount = Math.max(gridProperties.rowCount, rows.length);
+      gridProperties.columnCount = Math.max(gridProperties.columnCount, tab.header.length);
+    }
     // RAW: a referrer's name is outside text and must never run as a formula.
     await sheets(`write ${tab.title}`, '/values:batchUpdate', {
       method: 'POST',
@@ -337,7 +384,7 @@ async function main() {
       await run();
       console.log(`${label}: saved.`);
     } catch (error) {
-      console.error(`::error::${label}: not saved. ${error.message}`);
+      console.error(`::error::${label} failed: ${error.message}`);
       process.exitCode = 1;
     }
   };
@@ -353,10 +400,11 @@ async function main() {
     await save(DAILY, dailyRows(views, clones, null));
   });
   await part('Referrers', async () => {
-    await save(REFERRERS, referrerRows(today, await github('/traffic/popular/referrers')));
+    const referrers = await github('/traffic/popular/referrers');
+    await save(REFERRERS, referrerRows(today, referrers), [today]);
   });
   await part('Pages', async () => {
-    await save(PAGES, pageRows(today, await github('/traffic/popular/paths')));
+    await save(PAGES, pageRows(today, await github('/traffic/popular/paths')), [today]);
   });
   await part('Repository totals', async () => {
     const { stargazers_count, forks_count, subscribers_count } = await github('');
@@ -373,9 +421,8 @@ async function main() {
   });
   if (cloudflareToken) {
     await part('Registry downloads', async () => {
-      const rows = [];
       // One day per request: Cloudflare's free plan refuses longer ranges.
-      for (const date of lastDays(REGISTRY_DAYS)) {
+      const fetchDay = async (date) => {
         const since = `${date}T00:00:00Z`;
         const until = new Date(Date.parse(since) + 86_400_000).toISOString();
         const answer = await request(
@@ -393,9 +440,12 @@ async function main() {
             }),
           },
         );
-        rows.push(...registryRows(date, cloudflareGroups(answer)));
-      }
+        return registryRows(date, cloudflareGroups(answer));
+      };
+      const { rows, missed } = await collectDays(lastDays(REGISTRY_DAYS), fetchDay, REGISTRY_TIME);
       await save(REGISTRY, rows);
+      if (missed.length > 0)
+        throw new Error(`saved, except days Cloudflare did not give: ${missed.join(', ')}`);
     });
   } else {
     console.log('::warning::Registry downloads: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
