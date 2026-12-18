@@ -1,5 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { TZDate } from 'react-day-picker';
 import { pl } from 'react-day-picker/locale';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -224,6 +225,8 @@ describe('Calendar', () => {
   });
 
   describe('Navigation bounds', () => {
+    afterEach(() => vi.useRealTimers());
+
     it('disables the previous arrows on startMonth', () => {
       render(
         <Calendar mode="single" month={new Date(2025, 0, 1)} startMonth={new Date(2025, 0, 1)} />,
@@ -497,22 +500,101 @@ describe('Calendar', () => {
       expect(onMonthSelect).not.toHaveBeenCalled();
     });
 
-    it('shows the last two months when the last month is picked with two months shown', async () => {
+    it('shows a month picked in the second header in that header', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Sep' }));
+
+      expect(screen.getByRole('grid', { name: 'August 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
+    });
+
+    it('shows a month picked in the earlier header in that header with reverseMonths', async () => {
       const user = userEvent.setup();
       render(
         <Calendar
           mode="single"
           numberOfMonths={2}
+          reverseMonths
           defaultMonth={new Date(2025, 5, 1)}
-          endMonth={new Date(2025, 11, 1)}
         />,
       );
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
-      await user.click(screen.getByRole('option', { name: 'Dec' }));
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Sep' }));
 
-      expect(screen.getByRole('grid', { name: 'November 2025' })).toBeInTheDocument();
-      expect(screen.getByRole('grid', { name: 'December 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'October 2025' })).toBeInTheDocument();
+    });
+
+    it('shows a year picked in the second header in that header', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select year' })[1]);
+      await user.click(screen.getByRole('option', { name: '2027' }));
+
+      expect(screen.getByRole('grid', { name: 'June 2027' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'July 2027' })).toBeInTheDocument();
+    });
+
+    it('keeps the month when years are picked in a timeZone west of the browser', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-15T12:00:00Z'));
+      const user = userEvent.setup();
+      render(<Calendar mode="single" timeZone="Pacific/Pago_Pago" />);
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('option', { name: '2027' }));
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('option', { name: '2028' }));
+
+      expect(screen.getByRole('grid', { name: 'December 2028' })).toBeInTheDocument();
+    });
+
+    it('keeps a month picked in the second header in a timeZone east of the browser', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          timeZone="Pacific/Kiritimati"
+          defaultMonth={new TZDate(2026, 6, 1, 'Pacific/Kiritimati')}
+        />,
+      );
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getByRole('option', { name: 'Feb' }));
+
+      expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
+      expect(screen.getByRole('grid', { name: 'February 2026' })).toBeInTheDocument();
+    });
+
+    it('disables the months each header cannot show with two months shown', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          defaultMonth={new Date(2025, 0, 1)}
+          startMonth={new Date(2025, 0, 1)}
+          endMonth={new Date(2025, 11, 1)}
+        />,
+      );
+      const disabledOptions = () =>
+        screen
+          .getAllByRole('option')
+          .filter((option) => option.getAttribute('aria-disabled') === 'true')
+          .map((option) => option.textContent);
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
+      expect(disabledOptions()).toEqual(['Dec']);
+      await user.keyboard('{Escape}');
+
+      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      expect(disabledOptions()).toEqual(['Jan']);
     });
 
     it('moves an open year page back within the bounds when endMonth narrows', async () => {
