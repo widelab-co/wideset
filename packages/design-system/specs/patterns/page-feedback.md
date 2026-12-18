@@ -17,6 +17,7 @@ trains users to ignore it.
 | The whole product or page is affected (outage, billing, trial) | `SystemAlert`            | First thing in the page column                | Until dismissed or resolved     |
 | An action just finished (saved, sent, deleted, with Undo)      | `Toast` via `useToast()` | Screen corner, from `ToastProvider`           | A few seconds (default 5000 ms) |
 | A task is running and its progress is known                    | `ProgressBar`            | Where the task lives (upload area, row, card) | While running, then result      |
+| Usage or an amount against a limit or goal                     | `Meter`                  | Next to what is measured (plan, billing, row) | Part of the data                |
 | The user must decide or acknowledge before going on            | `Modal` / `StatusModal`  | Over the page                                 | Until answered                  |
 | State of a record (Paid, Failed)                               | `StatusBadge`            | On the record                                 | Part of the data                |
 
@@ -26,13 +27,13 @@ an `InlineAlert` there, not a `SystemAlert`. If the user must act before continu
 
 ## Status names differ per component
 
-| Meaning      | InlineAlert | SystemAlert | Toast     | StatusModal   | ProgressBar `status` | StatusBadge |
-| ------------ | ----------- | ----------- | --------- | ------------- | -------------------- | ----------- |
-| Failure      | `error`     | `negative`  | `error`   | `error`       | `error`              | `negative`  |
-| Warning      | `warning`   | `notice`    | —         | `notice`      | —                    | `notice`    |
-| Success      | `success`   | `positive`  | `success` | `positive`    | `success`            | `positive`  |
-| Information  | `info`      | `info`      | `info`    | `information` | —                    | `info`      |
-| No judgement | —           | `neutral`   | `neutral` | `neutral`     | `default`            | `neutral`   |
+| Meaning      | InlineAlert | SystemAlert | Toast     | StatusModal   | ProgressBar `status` | Meter `status` | StatusBadge |
+| ------------ | ----------- | ----------- | --------- | ------------- | -------------------- | -------------- | ----------- |
+| Failure      | `error`     | `negative`  | `error`   | `error`       | `error`              | `error`        | `negative`  |
+| Warning      | `warning`   | `notice`    | —         | `notice`      | —                    | `warning`      | `notice`    |
+| Success      | `success`   | `positive`  | `success` | `positive`    | `success`            | `success`      | `positive`  |
+| Information  | `info`      | `info`      | `info`    | `information` | —                    | —              | `info`      |
+| No judgement | —           | `neutral`   | `neutral` | `neutral`     | `default`            | `neutral`      | `neutral`   |
 
 ## Structure
 
@@ -119,6 +120,9 @@ onClick={undo}>Undo</Toast.Action> })`. Use for reversible actions instead of a 
 - **Compact progress.** `ProgressBar type="circle"` in a table row or file list; name the task
   in the text beside it and in `aria-label`. On completion switch `status` to `success` or `error` and say what
   happened in the text beside it.
+- **Usage against a limit.** `Meter` next to what is measured; the app sets `status` by its own
+  thresholds (`warning` near the limit, `error` over it, `success` for a reached goal). See
+  [Meter](../components/feedback/meter.md).
 - **Failure that needs a decision.** `StatusModal status="error"` with a Retry button.
 
 ## Accessibility
