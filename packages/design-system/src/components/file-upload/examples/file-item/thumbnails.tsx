@@ -26,21 +26,27 @@ export default function FileItemThumbnails() {
   return (
     <div className="gap-ws-5 flex w-[24rem] max-w-full flex-col">
       {files.map((file) => (
-        <FileItem key={file.name} onRemove={remove}>
+        <FileItem key={file.name} onRemove={remove} removeLabel={`Remove ${file.name}`}>
           <FileItem.Thumbnail name={file.name} />
-          <FileItem.Title>{file.name}</FileItem.Title>
-          <FileItem.Description>{file.size}</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>{file.name}</FileItem.Title>
+            <FileItem.Description>{file.size}</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
       ))}
-      <FileItem onRemove={remove}>
+      <FileItem onRemove={remove} removeLabel="Remove portrait.jpg">
         <FileItem.Thumbnail src={PREVIEW} alt="" />
-        <FileItem.Title>portrait.jpg</FileItem.Title>
-        <FileItem.Description>2.1 MB</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>portrait.jpg</FileItem.Title>
+          <FileItem.Description>2.1 MB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
-      <FileItem onRemove={remove}>
+      <FileItem onRemove={remove} removeLabel="Remove podcast-episode-12.mp3">
         <FileItem.Thumbnail icon={RiMusic2Fill} />
-        <FileItem.Title>podcast-episode-12.mp3</FileItem.Title>
-        <FileItem.Description>9.8 MB</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>podcast-episode-12.mp3</FileItem.Title>
+          <FileItem.Description>9.8 MB</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     </div>
   );

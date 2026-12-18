@@ -248,23 +248,22 @@ export const WithReactDropzone: Story = {
                 key={file.id}
                 isLoading={file.uploading}
                 error={file.error?.title}
+                message={file.error?.description}
                 onRemove={() => onRemove(file.id)}
+                removeLabel={`Remove ${file.name}`}
               >
                 {file.previewUrl ? (
                   <FileItem.Thumbnail src={file.previewUrl} alt="" />
                 ) : (
                   <FileItem.Thumbnail name={file.name} mimeType={file.mimeType} />
                 )}
-                <FileItem.Title>{file.name}</FileItem.Title>
-                <FileItem.Description>
-                  {file.size}
-                  {file.uploading && file.timeLeft}
-                </FileItem.Description>
-                {file.error && (
-                  <span className="typography-body-md text-ws-static-base">
-                    {file.error.description}
-                  </span>
-                )}
+                <FileItem.Info>
+                  <FileItem.Title>{file.name}</FileItem.Title>
+                  <FileItem.Description>
+                    {file.size}
+                    {file.uploading && file.timeLeft}
+                  </FileItem.Description>
+                </FileItem.Info>
               </FileItem>
             ))}
           </div>
@@ -329,23 +328,31 @@ export const Composition: Story = {
       <div className="gap-ws-5 flex flex-col">
         <FileItem isLoading>
           <FileItem.Thumbnail name="report.pdf" />
-          <FileItem.Title>report.pdf</FileItem.Title>
-          <FileItem.Description>1.2 MB{'2 seconds left'}</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>report.pdf</FileItem.Title>
+            <FileItem.Description>1.2 MB{'2 seconds left'}</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
 
-        <FileItem onRemove={() => {}}>
+        <FileItem onRemove={() => {}} removeLabel="Remove photo.jpg">
           <FileItem.Thumbnail name="photo.jpg" />
-          <FileItem.Title>photo.jpg</FileItem.Title>
-          <FileItem.Description>3.4 MB</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>photo.jpg</FileItem.Title>
+            <FileItem.Description>3.4 MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
 
-        <FileItem error="File too large" onRemove={() => {}}>
+        <FileItem
+          error="File too large"
+          message="Maximum file size is 10 MB."
+          onRemove={() => {}}
+          removeLabel="Remove archive.zip"
+        >
           <FileItem.Thumbnail name="archive.zip" />
-          <FileItem.Title>archive.zip</FileItem.Title>
-          <FileItem.Description>12 MB</FileItem.Description>
-          <span className="typography-body-md text-ws-static-base">
-            Maximum file size is 10 MB.
-          </span>
+          <FileItem.Info>
+            <FileItem.Title>archive.zip</FileItem.Title>
+            <FileItem.Description>12 MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { RiDeleteBinLine, RiErrorWarningFill } from '@remixicon/react';
-import { Children, forwardRef, isValidElement, type ReactNode } from 'react';
+import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -7,37 +7,10 @@ import { IconButton } from '../button/IconButton';
 import type { FileItemProps, FileItemWithSubComponents } from './FileItem.types';
 import { fileItemContentVariants, fileItemVariants } from './FileItem.variants';
 import { FileItemDescription } from './FileItemDescription';
-import { FileItemLoading } from './FileItemLoading';
+import { FileItemInfo } from './FileItemInfo';
+import { FileItemSpinner } from './FileItemSpinner';
 import { FileItemThumbnail } from './FileItemThumbnail';
 import { FileItemTitle } from './FileItemTitle';
-
-type Slots = {
-  thumbnail: ReactNode[];
-  info: ReactNode[];
-  loading: ReactNode[];
-  rest: ReactNode[];
-  titleText?: string;
-};
-
-const sortChildren = (children: ReactNode): Slots => {
-  const slots: Slots = { thumbnail: [], info: [], loading: [], rest: [] };
-
-  Children.toArray(children).forEach((child) => {
-    if (isValidElement(child)) {
-      if (child.type === FileItemThumbnail) return slots.thumbnail.push(child);
-      if (child.type === FileItemTitle) {
-        const text = (child.props as { children?: ReactNode }).children;
-        if (typeof text === 'string') slots.titleText = text;
-        return slots.info.push(child);
-      }
-      if (child.type === FileItemDescription) return slots.info.push(child);
-      if (child.type === FileItemLoading) return slots.loading.push(child);
-    }
-    slots.rest.push(child);
-  });
-
-  return slots;
-};
 
 /**
  * One file: thumbnail, title, a secondary line, and the trailing control — a
@@ -51,6 +24,7 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
       isLoading = false,
       hasError = false,
       error,
+      message,
       onRemove,
       removeLabel,
       defaultMotion,
@@ -61,12 +35,11 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
-    const slots = sortChildren(children);
     const isError = hasError || !!error;
-    const loading = !isError && (isLoading || slots.loading.length > 0);
+    const loading = !isError && isLoading;
     const state = isError ? 'error' : loading ? 'uploading' : 'success';
     const showRemove = !loading && !!onRemove;
-    const showMessage = !!error || slots.rest.length > 0;
+    const hasMessage = !!message || message === 0;
 
     return (
       <div
@@ -76,13 +49,22 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
         {...props}
       >
         <div className={fileItemContentVariants({ state })}>
-          {slots.thumbnail}
-
-          <div className="gap-ws-2 flex min-w-0 flex-1 flex-col">{slots.info}</div>
+          {children}
 
           {(loading || isError || showRemove) && (
             <div className="gap-ws-7 flex shrink-0 items-center">
-              {loading && (slots.loading.length > 0 ? slots.loading : <FileItemLoading />)}
+              {loading && (
+                <span
+                  data-slot="file-item-loading"
+                  className="size-ws-14 flex shrink-0 items-center justify-center"
+                >
+                  <FileItemSpinner
+                    aria-hidden="true"
+                    focusable="false"
+                    className="size-ws-control-sm text-ws-dynamic-secondary-default animate-spin"
+                  />
+                </span>
+              )}
               {isError && (
                 <RiErrorWarningFill
                   aria-hidden="true"
@@ -98,21 +80,26 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
                   size="sm"
                   onClick={onRemove}
                   defaultMotion={motion}
-                  aria-label={
-                    removeLabel ?? (slots.titleText ? `Remove ${slots.titleText}` : 'Remove file')
-                  }
+                  aria-label={removeLabel ?? 'Remove file'}
                 />
               )}
             </div>
           )}
         </div>
 
-        {showMessage && (
+        {(!!error || hasMessage) && (
           <div className="gap-ws-3 flex flex-col">
             {error && (
               <span className="typography-label-strong-sm text-ws-semantic-negative">{error}</span>
             )}
-            {slots.rest}
+            {hasMessage && (
+              <div
+                data-slot="file-item-message"
+                className="typography-body-md text-ws-static-base gap-ws-3 flex flex-col"
+              >
+                {message}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -122,8 +109,8 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
 
 FileItem.displayName = 'FileItem';
 FileItem.Thumbnail = FileItemThumbnail;
+FileItem.Info = FileItemInfo;
 FileItem.Title = FileItemTitle;
 FileItem.Description = FileItemDescription;
-FileItem.Loading = FileItemLoading;
 
 export { FileItem };

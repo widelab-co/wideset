@@ -37,7 +37,8 @@ storybook: components-statusbadge--default
 </StatusBadge>
 ```
 
-Plain text needs no `Label`; wrap it in `StatusBadge.Label` whenever an icon sits beside it.
+Text-only badges can take plain text. When an icon sits beside text, wrap the text in
+`StatusBadge.Label` or a custom element such as a `span`.
 Named exports `StatusBadgeIcon`, `StatusBadgeLabel` are the same parts.
 
 ## Choosing props

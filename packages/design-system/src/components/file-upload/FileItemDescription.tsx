@@ -4,8 +4,8 @@ import { cn } from 'src/lib/utils';
 import type { FileItemDescriptionProps } from './FileItem.types';
 
 /**
- * The secondary line under the title — size, time left. Each child is one
- * item; items are separated by Figma's 16px vertical rule.
+ * Treats each supplied child as one metadata entry so bare values get separate truncation and
+ * dividers. Omit optional entries at the call site when a child component would render nothing.
  */
 export const FileItemDescription = ({
   className,

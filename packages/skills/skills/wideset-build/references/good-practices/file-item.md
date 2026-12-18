@@ -14,15 +14,12 @@
 ## Do / Don't
 
 ```tsx
-// Do: parts as direct children
+// Do: group the title and description in Info
 <FileItem isLoading>
   <FileItem.Thumbnail name="demo.mp4" />
-  <FileItem.Title>demo.mp4</FileItem.Title>
-</FileItem>
-
-// Don't: parts wrapped in your own component; they land in the message area
-<FileItem>
-  <MyFileInfo name="demo.mp4" />
+  <FileItem.Info>
+    <FileItem.Title>demo.mp4</FileItem.Title>
+  </FileItem.Info>
 </FileItem>
 ```
 
@@ -30,7 +27,5 @@
 
 ## Gotchas
 
-- FileItem sorts its children by part type. A part wrapped in another component, or a
-  `<div>` around Title and Description, is no longer recognised and renders under the row.
 - `error` implies `hasError`; you don't need both.
 - `onRemove` only fires; removing the row from your state is your job.

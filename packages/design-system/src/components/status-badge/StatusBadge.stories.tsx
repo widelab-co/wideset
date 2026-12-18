@@ -36,7 +36,7 @@ Use Chip for interactive selection or dismissal.
 \`\`\`
 <StatusBadge>           — root, controls color / emphasis / size / shape
   <StatusBadge.Icon>    — optional icon (leading or trailing)
-  <StatusBadge.Label>   — text label; use alongside StatusBadge.Icon to apply correct spacings
+  <StatusBadge.Label>   — wraps text beside an icon; a custom element also works
 </StatusBadge>
 \`\`\``,
       },
@@ -167,7 +167,7 @@ export const Composition: Story = {
     docs: {
       description: {
         story:
-          'StatusBadge supports icon-only, icon + label, and label + icon layouts using `StatusBadge.Icon` and `StatusBadge.Label`.',
+          'When a badge has both an icon and text, wrap the text in `StatusBadge.Label` or a custom element. A text-only badge can take plain text.',
       },
     },
   },

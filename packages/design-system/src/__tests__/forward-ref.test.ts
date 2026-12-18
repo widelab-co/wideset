@@ -43,7 +43,6 @@ const NOT_YET_FORWARDING = new Set([
   'ComboBoxIcon',
   'ComboBoxPrefix',
   'FileItemDescription',
-  'FileItemLoading',
   'FileItemTitle',
   'FileUploadDropzone',
   'FileUploadTrigger',
