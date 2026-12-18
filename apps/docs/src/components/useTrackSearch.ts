@@ -1,12 +1,15 @@
 import { useEffect } from 'react';
 
-import { track } from '../lib/track';
+import { track, trackingAllowed } from '../lib/track';
 
-/** Counts what a search field was used for: once typing rests, or when the page is left sooner. */
+/**
+ * Counts what a search field was used for: once typing rests, or when the page is left sooner.
+ * Only text typed while analytics is allowed: allowing it later does not send an earlier search.
+ */
 export const useTrackSearch = (query: string) => {
   const term = query.trim().toLowerCase();
   useEffect(() => {
-    if (!term) return;
+    if (!term || !trackingAllowed()) return;
     let sent = false;
     const send = () => {
       if (!sent) sent = track('search', { search_term: term.slice(0, 100) });

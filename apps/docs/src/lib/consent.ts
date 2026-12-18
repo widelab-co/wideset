@@ -102,9 +102,9 @@ const load = (src: string, id: string) => {
   document.head.append(script);
 };
 
-const startAnalytics = (hasConsent: () => boolean) => {
+const startAnalytics = (hasConsent: () => boolean, stillAllowed: () => boolean) => {
   if (!PRODUCTION_HOSTS.includes(location.hostname)) return;
-  allowTracking(true);
+  allowTracking(stillAllowed);
 
   googleConsent('consent', 'update', { analytics_storage: 'granted' });
   window.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -157,7 +157,19 @@ export const startConsent = () => {
     let allowed = hasConsent();
     let openedFromFooter = false;
 
-    if (allowed) startAnalytics(hasConsent);
+    // Withdrawn on another page: this one, open in another tab or brought back by the Back
+    // button, still runs the trackers and knows only the choice it loaded with.
+    const recheck = () => {
+      if (!allowed || storedConsents()?.analytics) return;
+      allowed = false;
+      stopAnalytics();
+    };
+    const stillAllowed = () => {
+      recheck();
+      return allowed;
+    };
+
+    if (allowed) startAnalytics(hasConsent, stillAllowed);
     else clearAnalyticsCookies();
 
     // HubSpot records a press on a button before Finsweet handles the click that withdraws.
@@ -195,17 +207,13 @@ export const startConsent = () => {
     consentController.on('updateconsents', () => {
       if (hasConsent() === allowed) return;
       allowed = hasConsent();
-      if (allowed) startAnalytics(hasConsent);
+      if (allowed) startAnalytics(hasConsent, stillAllowed);
       else stopAnalytics();
     });
 
-    // Withdrawn on another page: this one, open in another tab or brought back by the Back
-    // button, still runs the trackers and knows only the choice it loaded with.
-    const recheck = () => {
-      if (!allowed || storedConsents()?.analytics) return;
-      allowed = false;
-      stopAnalytics();
-    };
+    // Keep: browsers without the Cookie Store API (Firefox) find out on the next event, or when
+    // the tab is shown again.
+    (globalThis as { cookieStore?: EventTarget }).cookieStore?.addEventListener('change', recheck);
     addEventListener('pageshow', (event) => event.persisted && recheck());
     document.addEventListener('visibilitychange', () => !document.hidden && recheck());
   });

@@ -109,6 +109,13 @@ describe('startConsent', () => {
     expect(reload).toHaveBeenCalled();
   });
 
+  it('sends no event once another visible window has withdrawn consent', () => {
+    const { reload } = start(true);
+    choice(false);
+    expect(track('search', { search_term: 'modal' })).toBe(false);
+    expect(reload).toHaveBeenCalled();
+  });
+
   it('does the same on a page the Back button restores', () => {
     const { reload } = start(true);
     choice(false);

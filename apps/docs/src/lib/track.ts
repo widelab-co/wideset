@@ -17,15 +17,21 @@ declare global {
   }
 }
 
-let allowed = false;
-/** `consent.ts` turns the events on once the visitor allows analytics and the trackers load. */
-export const allowTracking = (value: boolean) => {
-  allowed = value;
+let allowed = () => false;
+/**
+ * `consent.ts` turns the events on once the visitor allows analytics and the trackers load. A
+ * function is asked again before every event, so a choice made in another tab counts at once.
+ */
+export const allowTracking = (value: boolean | (() => boolean)) => {
+  allowed = typeof value === 'function' ? value : () => value;
 };
+
+/** Whether an event sent now would go. */
+export const trackingAllowed = () => allowed();
 
 /** Sends an event and says whether it went: nothing does before the visitor allows analytics. */
 export const track = <Name extends keyof Events>(event: Name, params: Events[Name]) => {
-  if (!allowed) return false;
+  if (!allowed()) return false;
   // Tag Manager keeps a value until it is overwritten, so every event writes every parameter.
   (window.dataLayer ??= []).push({
     event,

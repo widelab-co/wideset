@@ -17,6 +17,15 @@ describe('track', () => {
     expect(events()).toEqual([]);
   });
 
+  it('asks again before every event', () => {
+    let consent = true;
+    allowTracking(() => consent);
+    expect(track('search', { search_term: 'modal' })).toBe(true);
+    consent = false;
+    expect(track('search', { search_term: 'modal' })).toBe(false);
+    expect(events()).toHaveLength(1);
+  });
+
   it('clears the parameters the event does not use', () => {
     expect(track('search', { search_term: 'modal' })).toBe(true);
     expect(events()).toStrictEqual([
