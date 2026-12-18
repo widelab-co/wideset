@@ -2,11 +2,11 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
 import { forwardRef, useEffect, useMemo, useRef } from 'react';
 import { IconButton } from 'src/components/button/IconButton';
+import { getPagesToDisplay } from 'src/lib/pagination-range';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { usePaginationContext } from './Pagination.context';
-import { getPagesToDisplay } from './Pagination.logic';
 import type { PaginationNumbersProps } from './Pagination.types';
 import { PaginationNumbersItem } from './PaginationNumbersItem';
 
@@ -15,7 +15,6 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
     const {
       localActivePage,
       pagesCount,
-      getPageHref,
       maxVisiblePages,
       onChange,
       prevPageAriaLabel,
@@ -56,8 +55,6 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
     }
 
     const buttonSizeClassName = 'size-ws-14 p-0 flex-shrink-0';
-    const previousHref = localActivePage > 1 ? getPageHref?.(localActivePage - 1) : undefined;
-    const nextHref = localActivePage < pagesCount ? getPageHref?.(localActivePage + 1) : undefined;
 
     const handleEllipsisClose = (event: Event, selectedPage: number) => {
       pendingFocusPage.current = null;
@@ -86,16 +83,9 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
           defaultMotion={motion}
           icon={RiArrowLeftSLine}
           disabled={localActivePage <= 1}
-          asChild={previousHref !== undefined}
-          onClick={previousHref === undefined ? () => onChange(localActivePage - 1) : undefined}
+          onClick={() => onChange(localActivePage - 1)}
           className={buttonSizeClassName}
-        >
-          {previousHref !== undefined && (
-            <a href={previousHref}>
-              <span className="sr-only">{prevPageAriaLabel}</span>
-            </a>
-          )}
-        </IconButton>
+        />
         <ul className="gap-ws-5 flex">
           {pagesToDisplay.map((page, index) => (
             <PaginationNumbersItem
@@ -125,16 +115,9 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
           defaultMotion={motion}
           icon={RiArrowRightSLine}
           disabled={localActivePage >= pagesCount}
-          asChild={nextHref !== undefined}
-          onClick={nextHref === undefined ? () => onChange(localActivePage + 1) : undefined}
+          onClick={() => onChange(localActivePage + 1)}
           className={buttonSizeClassName}
-        >
-          {nextHref !== undefined && (
-            <a href={nextHref}>
-              <span className="sr-only">{nextPageAriaLabel}</span>
-            </a>
-          )}
-        </IconButton>
+        />
       </div>
     );
   },

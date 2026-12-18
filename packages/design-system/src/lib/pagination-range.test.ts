@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clampPage, getPagesToDisplay } from './Pagination.logic';
+import { clampPage, getPagesToDisplay, getPaginationRange } from './pagination-range';
 
 describe('clampPage', () => {
   it('returns 1 when value is below range', () => {
@@ -74,5 +74,42 @@ describe('getPagesToDisplay', () => {
   it('returns undefined when pagesCount is 0', () => {
     const result = getPagesToDisplay(0, 0);
     expect(result).toBeUndefined();
+  });
+});
+
+describe('getPaginationRange', () => {
+  it('lists every page when they all fit', () => {
+    expect(getPaginationRange(2, 4)).toEqual([
+      { type: 'page', page: 1 },
+      { type: 'page', page: 2 },
+      { type: 'page', page: 3 },
+      { type: 'page', page: 4 },
+    ]);
+  });
+
+  it('puts an ellipsis with the hidden pages on each side of the window', () => {
+    expect(getPaginationRange(10, 20)).toEqual([
+      { type: 'page', page: 1 },
+      { type: 'ellipsis', key: 'ellipsis-1-8', pages: [2, 3, 4, 5, 6, 7] },
+      { type: 'page', page: 8 },
+      { type: 'page', page: 9 },
+      { type: 'page', page: 10 },
+      { type: 'page', page: 11 },
+      { type: 'page', page: 12 },
+      { type: 'ellipsis', key: 'ellipsis-12-20', pages: [13, 14, 15, 16, 17, 18, 19] },
+      { type: 'page', page: 20 },
+    ]);
+  });
+
+  it('shows the same pages as getPagesToDisplay', () => {
+    const pages = getPaginationRange(3, 30, 5).flatMap((item) =>
+      item.type === 'page' ? [item.page] : [],
+    );
+
+    expect(pages).toEqual(getPagesToDisplay(3, 30, 5));
+  });
+
+  it('returns no items when there are no pages', () => {
+    expect(getPaginationRange(1, 0)).toEqual([]);
   });
 });

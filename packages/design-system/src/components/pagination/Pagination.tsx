@@ -1,19 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { clampPage } from 'src/lib/pagination-range';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { PaginationContext } from './Pagination.context';
-import { clampPage } from './Pagination.logic';
 import type { PaginationProps, PaginationWithSubComponents } from './Pagination.types';
+import { PaginationEllipsis } from './PaginationEllipsis';
+import { PaginationLink } from './PaginationLink';
+import { PaginationMenuItem } from './PaginationMenuItem';
+import { PaginationNext } from './PaginationNext';
 import { PaginationNumbers } from './PaginationNumbers';
 import { PaginationOverflow } from './PaginationOverflow';
+import { PaginationPageMenu } from './PaginationPageMenu';
+import { PaginationPages } from './PaginationPages';
+import { PaginationPrevious } from './PaginationPrevious';
 import { PaginationRowsPerPage } from './PaginationRowsPerPage';
 
 const Pagination = ({
   activePage,
   defaultActivePage = 1,
   pagesCount = 1,
-  getPageHref,
   onChangeActivePage,
   itemsPerPage,
   defaultItemsPerPage = 10,
@@ -51,18 +57,13 @@ const Pagination = ({
     (value: number) => {
       const newActivePage = clampPage(value, pagesCount);
 
-      if (getPageHref) {
-        globalThis.window?.location.assign(getPageHref(newActivePage));
-        return;
-      }
-
       if (!isControlled) {
         setLocalActivePage(newActivePage);
       }
 
       onChangeActivePage?.(newActivePage);
     },
-    [getPageHref, isControlled, onChangeActivePage, pagesCount],
+    [isControlled, onChangeActivePage, pagesCount],
   );
 
   const onItemsPerPageChange = useCallback(
@@ -85,9 +86,9 @@ const Pagination = ({
 
   const contextValue = useMemo(
     () => ({
+      type,
       localActivePage: currentPage,
       pagesCount,
-      getPageHref,
       localItemsPerPage,
       rowsPerPageLabel,
       prevLabel,
@@ -105,9 +106,9 @@ const Pagination = ({
       motion,
     }),
     [
+      type,
       currentPage,
       pagesCount,
-      getPageHref,
       localItemsPerPage,
       rowsPerPageLabel,
       prevLabel,
@@ -126,7 +127,7 @@ const Pagination = ({
     ],
   );
 
-  if (pagesCount === 0 && children == null && !contextValue.rowsPerPageOptions.length) return null;
+  if (pagesCount === 0) return null;
 
   return (
     <PaginationContext.Provider value={contextValue}>
@@ -137,7 +138,6 @@ const Pagination = ({
         className={cn(
           'flex items-center',
           rowsPerPageOptions ? 'justify-between' : 'justify-end',
-          pagesCount === 0 && 'empty:hidden',
           className,
         )}
         {...props}
@@ -158,5 +158,12 @@ PaginationComponent.displayName = 'Pagination';
 PaginationComponent.RowsPerPage = PaginationRowsPerPage;
 PaginationComponent.Numbers = PaginationNumbers;
 PaginationComponent.Overflow = PaginationOverflow;
+PaginationComponent.Pages = PaginationPages;
+PaginationComponent.Link = PaginationLink;
+PaginationComponent.Previous = PaginationPrevious;
+PaginationComponent.Next = PaginationNext;
+PaginationComponent.Ellipsis = PaginationEllipsis;
+PaginationComponent.PageMenu = PaginationPageMenu;
+PaginationComponent.MenuItem = PaginationMenuItem;
 
 export { PaginationComponent as Pagination };

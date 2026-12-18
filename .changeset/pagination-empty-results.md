@@ -2,4 +2,4 @@
 '@wideset/react': minor
 ---
 
-Add native page links to Pagination and allow zero pages for empty results while keeping the rows-per-page selector available when configured.
+Pagination accepts `pagesCount={0}` for empty results and renders nothing instead of throwing, and adds page-link parts (`Pagination.Pages`, `Link`, `Previous`, `Next`, `Ellipsis`, `PageMenu`, `MenuItem`) with `getPaginationRange` for pages that have their own URL, in both the `numbers` and `overflow` layouts; pass your router's link with `asChild`.

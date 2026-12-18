@@ -1,8 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { exampleStory } from '../../stories/example';
 import { Table } from '../table/Table';
+import PageLinksExample from './examples/pagination/page-links';
+import pageLinksSource from './examples/pagination/page-links?raw';
+import PageLinksOverflowExample from './examples/pagination/page-links-overflow';
+import pageLinksOverflowSource from './examples/pagination/page-links-overflow?raw';
 import RowsPerPageExample from './examples/pagination/rows-per-page';
 import rowsPerPageSource from './examples/pagination/rows-per-page?raw';
 import TypesExample from './examples/pagination/types';
@@ -104,6 +108,13 @@ const meta = {
   subcomponents: {
     'Pagination.RowsPerPage': Pagination.RowsPerPage,
     'Pagination.Overflow': Pagination.Overflow,
+    'Pagination.Pages': Pagination.Pages,
+    'Pagination.Link': Pagination.Link,
+    'Pagination.Previous': Pagination.Previous,
+    'Pagination.Next': Pagination.Next,
+    'Pagination.Ellipsis': Pagination.Ellipsis,
+    'Pagination.MenuItem': Pagination.MenuItem,
+    'Pagination.PageMenu': Pagination.PageMenu,
   },
   parameters: {
     docs: {
@@ -127,12 +138,13 @@ Use it when content is already split into pages and users need either direct pag
   <Pagination.Overflow />      — compact prev/select/next navigation (use instead of Numbers)
 </Pagination>
 \`\`\`
+
+**Page links:** when each page has its own URL, compose \`Pagination.Pages\` from \`Pagination.Previous\`, \`Pagination.Link\`, \`Pagination.Ellipsis\` and \`Pagination.Next\` over \`getPaginationRange()\`, passing your router's link with \`asChild\`. With \`type="overflow"\`, \`Pagination.PageMenu\` takes the place of the page links. Both menus list \`Pagination.MenuItem\`s.
         `,
       },
     },
   },
   argTypes: {
-    getPageHref: { control: false, table: { category: 'Behavior' } },
     selectPageAriaLabel: { control: false, table: { category: 'Content' } },
     defaultMotion: { table: { category: 'Behavior', type: { summary: 'boolean' } } },
     navigationAriaLabel: { table: { category: 'Content', type: { summary: 'string' } } },
@@ -275,7 +287,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Default pagination with numbered navigation and an optional rows-per-page selector. Pass `pagesCount={0}` to hide page navigation when there are no results.',
+          'Default pagination with numbered navigation and an optional rows-per-page selector. Pass `pagesCount={0}` to hide pagination when there are no results.',
       },
       source: {
         code: `const [activePage, setActivePage] = useState(3);
@@ -334,6 +346,22 @@ return (
 export const Types: Story = exampleStory(TypesExample, typesSource);
 
 export const RowsPerPage: Story = exampleStory(RowsPerPageExample, rowsPerPageSource);
+
+const withoutLinkNavigation: Decorator = (Story) => (
+  <div role="presentation" onClick={(event) => event.preventDefault()}>
+    <Story />
+  </div>
+);
+
+export const PageLinks: Story = {
+  ...exampleStory(PageLinksExample, pageLinksSource),
+  decorators: [withoutLinkNavigation],
+};
+
+export const PageLinksOverflow: Story = {
+  ...exampleStory(PageLinksOverflowExample, pageLinksOverflowSource),
+  decorators: [withoutLinkNavigation],
+};
 
 export const WithTable: Story = {
   parameters: {
@@ -564,19 +592,5 @@ return (
     pagesCount: 20,
     defaultActivePage: 5,
     defaultItemsPerPage: 10,
-  },
-};
-
-export const EmptyResults: Story = {
-  args: {
-    pagesCount: 0,
-    rowsPerPageOptions: [10, 25, 50],
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Keep the rows-per-page selector available when there are no results.',
-      },
-    },
   },
 };

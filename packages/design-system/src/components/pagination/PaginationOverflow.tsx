@@ -19,7 +19,6 @@ const PaginationOverflow = ({
   const {
     localActivePage,
     pagesCount,
-    getPageHref,
     onChange,
     prevLabel: contextPrevLabel,
     nextLabel: contextNextLabel,
@@ -41,13 +40,6 @@ const PaginationOverflow = ({
     [pagesCount],
   );
 
-  if (pagesCount === 0) return null;
-
-  const previousHref = localActivePage > 1 ? getPageHref?.(localActivePage - 1) : undefined;
-  const nextHref = localActivePage < pagesCount ? getPageHref?.(localActivePage + 1) : undefined;
-  const previousIcon = <Button.Icon key="icon" icon={RiArrowLeftSLine} />;
-  const nextIcon = <Button.Icon key="icon" icon={RiArrowRightSLine} />;
-
   return (
     <div
       data-slot="pagination-overflow"
@@ -61,17 +53,10 @@ const PaginationOverflow = ({
         variant="secondary"
         defaultMotion={motion}
         disabled={localActivePage <= 1}
-        asChild={previousHref !== undefined}
-        onClick={previousHref === undefined ? () => onChange(localActivePage - 1) : undefined}
+        onClick={() => onChange(localActivePage - 1)}
       >
-        {previousHref === undefined ? (
-          [previousIcon, visiblePrevLabel]
-        ) : (
-          <a href={previousHref}>
-            {previousIcon}
-            <span className="px-ws-2">{visiblePrevLabel}</span>
-          </a>
-        )}
+        <Button.Icon icon={RiArrowLeftSLine} />
+        {visiblePrevLabel}
       </Button>
 
       <div className="gap-ws-7 flex items-center">
@@ -97,17 +82,10 @@ const PaginationOverflow = ({
         variant="secondary"
         defaultMotion={motion}
         disabled={localActivePage >= pagesCount}
-        asChild={nextHref !== undefined}
-        onClick={nextHref === undefined ? () => onChange(localActivePage + 1) : undefined}
+        onClick={() => onChange(localActivePage + 1)}
       >
-        {nextHref === undefined ? (
-          [visibleNextLabel, nextIcon]
-        ) : (
-          <a href={nextHref}>
-            <span className="px-ws-2">{visibleNextLabel}</span>
-            {nextIcon}
-          </a>
-        )}
+        {visibleNextLabel}
+        <Button.Icon icon={RiArrowRightSLine} />
       </Button>
     </div>
   );

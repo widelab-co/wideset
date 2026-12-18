@@ -314,14 +314,28 @@ export { NavigationBarNav } from './components/navigation-bar/NavigationBarNav';
 export { NavigationBarStart } from './components/navigation-bar/NavigationBarStart';
 export { Pagination } from './components/pagination/Pagination';
 export type {
+  PaginationEllipsisProps,
+  PaginationLinkProps,
+  PaginationMenuItemProps,
+  PaginationNextProps,
   PaginationNumbersProps,
   PaginationOverflowProps,
+  PaginationPageMenuProps,
+  PaginationPagesProps,
+  PaginationPreviousProps,
   PaginationProps,
   PaginationRowsPerPageProps,
   PaginationType,
 } from './components/pagination/Pagination.types';
+export { PaginationEllipsis } from './components/pagination/PaginationEllipsis';
+export { PaginationLink } from './components/pagination/PaginationLink';
+export { PaginationMenuItem } from './components/pagination/PaginationMenuItem';
+export { PaginationNext } from './components/pagination/PaginationNext';
 export { PaginationNumbers } from './components/pagination/PaginationNumbers';
 export { PaginationOverflow } from './components/pagination/PaginationOverflow';
+export { PaginationPageMenu } from './components/pagination/PaginationPageMenu';
+export { PaginationPages } from './components/pagination/PaginationPages';
+export { PaginationPrevious } from './components/pagination/PaginationPrevious';
 export { PaginationRowsPerPage } from './components/pagination/PaginationRowsPerPage';
 export { Popup } from './components/popup/Popup';
 export type {
@@ -658,6 +672,8 @@ export { TooltipDescription } from './components/tooltip/TooltipDescription';
 export { TooltipLabel } from './components/tooltip/TooltipLabel';
 
 // Utilities
+export type { PaginationRangeItem } from './lib/pagination-range';
+export { getPaginationRange } from './lib/pagination-range';
 export { cn } from './lib/utils';
 
 // Hooks
