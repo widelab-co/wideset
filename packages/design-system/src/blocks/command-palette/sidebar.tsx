@@ -14,8 +14,9 @@ import {
   Sidebar,
   type SidebarProps,
   TextInput,
+  useModifier,
 } from '@wideset/react';
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 
 import { BrandMark } from './brand-mark';
 import {
@@ -28,16 +29,6 @@ import {
   workspace,
 } from './data';
 import { PersonAvatar } from './person-avatar';
-
-const never = () => () => {};
-const apple = () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl');
-
-/**
- * ⌘ on Apple keyboards, Ctrl elsewhere; both open the palette everywhere. The server, which has
- * no keyboard, renders Ctrl and the browser corrects it after hydration, so a server-rendered
- * page does not mismatch.
- */
-const useModifier = () => useSyncExternalStore(never, apple, () => 'Ctrl');
 
 /**
  * The workspace sidebar: switcher, search, the app's pages, settings and the signed-in account.

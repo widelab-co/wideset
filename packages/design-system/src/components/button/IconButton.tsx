@@ -20,7 +20,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       size,
       asChild = false,
       defaultMotion,
-      icon: Icon,
+      icon,
       ...props
     },
     ref,
@@ -42,7 +42,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           {...props}
         >
           {children ? <Slottable>{children}</Slottable> : null}
-          <ButtonIcon icon={Icon} className={iconClassName} />
+          <ButtonIcon icon={icon} className={iconClassName} />
         </Comp>
       </ButtonContext.Provider>
     );

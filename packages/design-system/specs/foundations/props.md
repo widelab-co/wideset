@@ -90,8 +90,9 @@ export function Actions() {
 - **`Sidebar.Section` needs mode wrappers.** See [app-shell](../patterns/app-shell.md).
 - **`Toast` is imperative in apps.** Call `showToast` from `useToast()` under one
   `ToastProvider`; render `Toast` directly only in documentation.
-- **Icons are component props**, always `icon` ([iconography](iconography.md)); `Avatar` alone
-  takes an element.
+- **Icons are props**, always `icon` ([iconography](iconography.md)): the component, or the element
+  in a Server Component. `Avatar` takes any node, not the component: pass the
+  element.
 
 ## Things that always work
 

@@ -37,19 +37,13 @@ const ActionTile = ({
   ref,
   ...props
 }: ActionTileProps) => {
-  // `type` alone must select a button: form submit/reset tiles often have no
-  // onClick, and must still participate as a native <button type="submit">.
+  // Keep: a submit or reset tile often has no onClick and must still be a native <button>.
   const isInteractive = !!href || !!onClick || !!asChild || type !== undefined;
   const motion = useDefaultMotion(defaultMotion);
 
-  // Widened because a polymorphic root cannot satisfy <a>, <button> and <div>
-  // prop types at once; `ActionTileProps` still constrains the public surface.
   const Comp: React.ElementType = asChild ? Slot : href ? 'a' : isInteractive ? 'button' : 'div';
   const isButton = Comp === 'button';
 
-  // Only <button> has a native `disabled`. An <a>, a Slot child or a div has
-  // nothing to disable, so the state is carried by `aria-disabled`, the element
-  // leaves the tab order, and the click (and a link's navigation) is blocked.
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     if (disabled) {
       event.preventDefault();

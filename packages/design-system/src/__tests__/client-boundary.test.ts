@@ -3,12 +3,6 @@ import { join, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-/*
-  The 'use client' directive belongs on component modules, never on the barrel. A client barrel
-  makes every React Server Component reference point at the whole barrel, so Next.js bundles the
-  entire library for a page that imports one Button. Checked against dist/, so it runs after
-  `pnpm build:lib` (CI builds before it tests) and is skipped locally without a build.
-*/
 const DIST = resolve(__dirname, '../../dist');
 const hasDist = existsSync(join(DIST, 'index.mjs'));
 

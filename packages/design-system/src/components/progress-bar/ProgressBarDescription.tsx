@@ -20,7 +20,6 @@ const ProgressBarDescription = React.forwardRef<HTMLSpanElement, ProgressBarDesc
 
     return (
       <HelperText
-        // Remount per status so an error is announced as a fresh alert.
         key={status}
         ref={ref}
         data-slot="progress-bar-description"

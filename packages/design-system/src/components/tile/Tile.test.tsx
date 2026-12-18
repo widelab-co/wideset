@@ -141,10 +141,6 @@ describe('Tile', () => {
       expect(screen.getByRole('radiogroup', { name: 'Billing plan' })).toBeInTheDocument();
     });
 
-    // Arrow-key navigation itself belongs to Radix and is not re-tested here,
-    // in line with RadioButton and Checkbox. What is worth asserting is the
-    // consequence for consumers: the whole group is one tab stop, not one per
-    // tile.
     it('should be a single tab stop for the whole group', async () => {
       const user = userEvent.setup();
 
@@ -163,8 +159,6 @@ describe('Tile', () => {
       const radios = screen.getAllByRole('radio');
       expect(radios.some((radio) => radio === document.activeElement)).toBe(true);
 
-      // One more Tab leaves the group entirely, rather than stepping through
-      // the remaining tiles.
       await user.tab();
       expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
     });

@@ -229,7 +229,6 @@ describe('FilterButton', () => {
       const canadaOption = screen.getByText('Canada');
       await user.click(canadaOption);
 
-      // Should not have been called because Canada is disabled
       expect(onChange).not.toHaveBeenCalled();
     });
   });
@@ -250,7 +249,6 @@ describe('FilterButton', () => {
   });
 });
 
-// Snapshot Tests
 describe('FilterButton Snapshots', () => {
   const options: FilterButtonProps['options'] = [
     { label: 'Option 1', value: 'option1' },

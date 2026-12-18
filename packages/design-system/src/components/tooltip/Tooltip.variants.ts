@@ -74,9 +74,7 @@ export const tooltipDescriptionVariants = cva('', {
   },
 });
 
-// Placed from the parent content's data-side, the side Radix resolved after collision flipping, not
-// the requested side prop: a flipped tooltip keeps its arrow pointing at the trigger. Only the
-// direct parent counts, so a tooltip content nested inside another one cannot match both sides.
+// Keep: data-side is the side Radix resolved after flipping, not the requested one.
 export const tooltipArrowVariants = cva(
   cn(
     'absolute',

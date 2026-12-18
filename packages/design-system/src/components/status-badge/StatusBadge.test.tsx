@@ -74,8 +74,6 @@ describe('StatusBadge', () => {
   });
 
   describe('Bare text beside an icon', () => {
-    // `has-[>svg:only-child]` ignores text nodes, so unwrapped text would leave the icon as the
-    // only child and squeeze the badge to an icon-only square.
     const iconIsOnlyChild = (badge: HTMLElement) =>
       badge.querySelector(':scope > svg:only-child') !== null;
 

@@ -36,12 +36,7 @@ export const TableHeader = ({
   const shouldTruncate = truncate ?? contextTruncate;
 
   const icon =
-    sortDirection === 'asc'
-      ? RiSortAsc
-      : sortDirection === 'desc'
-        ? RiSortDesc
-        : // Sortable but not sorted: arrows along the column, the axis a sort runs on.
-          RiArrowUpDownLine;
+    sortDirection === 'asc' ? RiSortAsc : sortDirection === 'desc' ? RiSortDesc : RiArrowUpDownLine;
 
   const sortButton = sortable && (
     <IconButton
@@ -80,8 +75,6 @@ export const TableHeader = ({
       )}
     >
       {shouldTruncate ? (
-        // Truncate an inner wrapper, not the th itself — clipping the th would
-        // also clip the sort button out of view in a narrow column.
         <span className="flex items-center">
           <span className="min-w-0 flex-1 truncate">{children}</span>
           {sortButton}

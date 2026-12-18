@@ -19,8 +19,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
             'group/item border-ws-static-strong bg-ws-dynamic-secondary-alpha-default overflow-hidden',
             contained
               ? 'radix-disabled:border-ws-dynamic-secondary-disabled border'
-              : // Figma's Focused variant carries no stroke at all — the focus ring replaces it.
-                'border-b has-focus-visible:border-transparent',
+              : 'border-b has-focus-visible:border-transparent',
             contained &&
               'hover:bg-ws-dynamic-secondary-alpha-hover has-active:bg-ws-dynamic-secondary-alpha-pressed rounded-ws-container-md',
             contained

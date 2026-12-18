@@ -34,7 +34,6 @@ Card.Footer = CardFooter;
 Card.Header = CardHeader;
 Card.Media = CardMedia;
 
-/** Header subcomponents */
 Card.Title = CardTitle;
 Card.Description = CardDescription;
 Card.Action = CardAction;

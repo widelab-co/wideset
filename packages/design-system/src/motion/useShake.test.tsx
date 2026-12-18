@@ -20,7 +20,6 @@ describe('useShake', () => {
     const addListener = vi.spyOn(document, 'addEventListener');
     render(<ShakingTextInput />);
     const input = screen.getByRole('textbox', { name: 'Email' });
-    // The ref is the input; the field around it animates through `has-data-[shake=true]`.
     const field = input.parentElement!;
 
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }));

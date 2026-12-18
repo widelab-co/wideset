@@ -35,8 +35,6 @@ export const filterButtonTriggerVariants = cva(
       },
     },
     compoundVariants: [
-      // Selected swaps the trailing chevron for a clear IconButton, which Figma
-      // sits closer to the edge and on a tighter gap than the bare chevron.
       { size: 'sm', selected: true, class: 'gap-ws-4 pr-ws-3 pl-ws-7' },
       { size: 'md', selected: true, class: 'gap-ws-4 pr-ws-3 pl-ws-9' },
       { size: 'lg', selected: true, class: 'gap-ws-4 pr-ws-5 pl-ws-9' },

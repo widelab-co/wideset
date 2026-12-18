@@ -124,20 +124,16 @@ export function SignInForm({
         Sign in to Wideset
       </h1>
       {alert === 'rejected' && (
-        <InlineAlert
-          status="error"
-          persistent
-          title="That e-mail and password don't match"
-          message="Check both, or reset your password."
-        />
+        <InlineAlert status="error" persistent>
+          <InlineAlert.Title>That e-mail and password don't match</InlineAlert.Title>
+          <InlineAlert.Message>Check both, or reset your password.</InlineAlert.Message>
+        </InlineAlert>
       )}
       {alert === 'failed' && (
-        <InlineAlert
-          status="error"
-          persistent
-          title="We couldn't sign you in"
-          message="Check your connection and try again."
-        />
+        <InlineAlert status="error" persistent>
+          <InlineAlert.Title>We couldn't sign you in</InlineAlert.Title>
+          <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
+        </InlineAlert>
       )}
       <FormField label="E-mail or username" htmlFor={`${id}-username`} errorText={errors.username}>
         <TextInput

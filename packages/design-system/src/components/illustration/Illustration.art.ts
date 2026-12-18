@@ -1,9 +1,3 @@
-/*
-  Figma Wideset Core › Illustrations › Illustration (Calendar, Computer, Folder × Large, Small),
-  exported to SVG and converted by a one-off script; coordinates rounded to 0.01px. Ink paths take
-  the text colour (Static/Text/Strong), accent paths the primary fill (Dynamic/Fill/Primary/Default).
-  Re-export from Figma and regenerate rather than editing by hand.
-*/
 import type { IllustrationName, IllustrationSize } from './Illustration.types';
 
 export type IllustrationPath = {

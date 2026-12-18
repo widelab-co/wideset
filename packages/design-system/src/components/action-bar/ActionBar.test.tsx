@@ -122,7 +122,6 @@ describe('ActionBar', () => {
   });
 });
 
-// Snapshot Tests
 describe('ActionBar Snapshots', () => {
   const positions = ['top', 'bottom'] as const;
   const aligns = ['left', 'center', 'right'] as const;

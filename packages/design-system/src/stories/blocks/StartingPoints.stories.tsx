@@ -14,12 +14,6 @@ import CustomersBlock from '../../blocks/customers';
 import IntegrationsBlock from '../../blocks/integrations';
 import ProductFormBlock from '../../blocks/product-form';
 
-/*
-  The starting points: whole screens in src/blocks/<id>/, one story each, full screen. The docs
-  site shows the same blocks under Starting points, with their code. A gallery of screens, not a
-  component: no autodocs page and no Controls, and `component` is only the lookup that renders a
-  block by id.
-*/
 const modules = import.meta.glob<{ default: ComponentType }>('../../blocks/*/index.tsx', {
   eager: true,
 });
@@ -65,7 +59,6 @@ const panelStory = (id: string): Story => {
   };
 };
 
-/** The same block in another state: a prop picks the screen, the pane or the view it opens on. */
 const variant = <P extends object>(
   id: string,
   Block: ComponentType<P>,
@@ -98,7 +91,6 @@ export const Analytics = story('analytics');
 export const SalesOverview = story('sales-overview');
 export const Customers = story('customers');
 
-/** A screen in another direction: the page stays the same, only the surround changes. */
 const inDirection = <D extends BlockDirection>(
   id: string,
   Block: ComponentType<{ direction?: D }>,

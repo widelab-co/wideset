@@ -1,8 +1,8 @@
-import type { RemixiconComponentType } from '@remixicon/react';
 import type { VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
+import type { IconSource } from '../../types/icon.types';
 import type { sidebarVariants } from './Sidebar.variants';
 
 /** Props for the root Sidebar container. Supports both controlled and uncontrolled collapsed state. */
@@ -91,7 +91,7 @@ export type SidebarCollapsedProps = {
 /** Shared options for a navigation item. */
 type SidebarItemBaseProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & {
   /** Leading icon. Rendered on its own when the sidebar is collapsed. */
-  icon?: RemixiconComponentType;
+  icon?: IconSource;
   /** Row label. Hidden when the sidebar is collapsed, where it falls back to `aria-label`. */
   label?: React.ReactNode;
   /**
@@ -149,6 +149,13 @@ export type SidebarContextValue = {
   motion: boolean;
   /** The root element's `id`, referenced by the trigger's `aria-controls`. */
   sidebarId: string;
+};
+
+export type SidebarHostContextValue = {
+  /** The surface the layout asks for; the Sidebar's own `surface` prop wins. */
+  surface?: SidebarProps['surface'];
+  /** Receives the first Sidebar's state as it changes, and `null` when that Sidebar unmounts. */
+  register: React.Dispatch<React.SetStateAction<SidebarContextValue | null>>;
 };
 
 export type SidebarGroupContextValue = {

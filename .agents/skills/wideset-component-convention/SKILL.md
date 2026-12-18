@@ -96,8 +96,9 @@ Check each refactored component for:
 - [ ] Compound subcomponents attached as properties (e.g. `Button.Icon = ButtonIcon`)
 - [ ] Public API uses a single top-level component (e.g. `<ComboBox>`), not Radix-style `.Root`. Providers, context, and primitive wrappers are hidden inside — users write `<ComboBox><ComboBox.Trigger /></ComboBox>`, never `<ComboBox.Root>` or `<ComboBox.Provider>`. See `Accordion` for reference.
 - [ ] Parent→child data shared via Context in `Component.context.tsx` when subcomponents need parent state
+- [ ] No parent inspects its child elements to decide what they are: not by type or name (`child.type === Part`, `displayName`), a marker prop (`child.props['data-slot']`) or position (`items[0]`). A part from a Server Component or inside the consumer's own component arrives wrapped. Parts read state from context; layout comes from CSS (`data-slot`, `:has`, `:empty`). Only `asChild` may look at its one child. The ESLint rule `wideset/no-child-identity` and `server-components.test.tsx` enforce it; files that still break it are listed in `src/__tests__/server-components/child-identity-debt.json`, which only shrinks (code owners approve it). Pattern: the parent puts what parts need in context, each part reads it and sets its own `data-*`, and the parent's layout reacts with CSS
 - [ ] Context hook throws with convention: `use{X}Context must be used within a <{X}>`
-- [ ] Comments are avoided; one appears only where the code cannot say why it is not obvious, never why it changed or where a value came from ("Figma: …", "was X, now Y"): that goes in the commit message, changeset or PR
+- [ ] No comments in code, only JSDoc on public props in `*.types.ts`, on exports and at the top of an example file, and a one-line `// Keep:` over a workaround for something outside the repo (`wideset/no-comments` in ESLint)
 
 #### Styling
 
@@ -188,6 +189,7 @@ Check each refactored component for:
 - [ ] Correct **`role`** when not native (`role="alert"` for urgent errors, `role="status"` for non-critical feedback, dialog patterns for modals)
 - [ ] **Keyboard support**: focusable, operable with Enter/Space; Escape closes overlays; arrow keys for menus/lists/tabs where applicable
 - [ ] **Focus management** for overlays: focus trap in modal, restore focus on close, portal does not break tab order
+- [ ] An overlay (modal, panel, popup, menu) wraps its portal in `FormFieldControlReset`, so a FormField it opens from does not link the controls inside it; add it to the overlay cases in `FormField.test.tsx`
 - [ ] **Visible focus** — focus ring/token styles present; not removed without an accessible alternative
 - [ ] **Accessible names**: icon-only controls have `aria-label`; inputs have associated labels (`FieldLabel`, `aria-labelledby`, or visible label)
 - [ ] **`disabled` vs `aria-disabled`** used intentionally — `disabled` removes from tab order; `aria-disabled` only when focus must stay

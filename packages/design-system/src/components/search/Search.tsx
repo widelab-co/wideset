@@ -43,8 +43,6 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
     },
     ref,
   ) => {
-    // The other props and the ref go to the `<input>` through TextInput; the part marker
-    // belongs to the root, and a composing component (Select.Search) passes its own.
     const { 'data-slot': dataSlot = 'search', ...inputProps } = rest as typeof rest & {
       'data-slot'?: string;
     };

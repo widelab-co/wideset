@@ -2,7 +2,6 @@
 import { Calendar } from '@wideset/react';
 import { useState } from 'react';
 
-/** The shape `mode="range"` selects. */
 type DateRange = { from: Date | undefined; to?: Date };
 
 export default function CalendarModes() {

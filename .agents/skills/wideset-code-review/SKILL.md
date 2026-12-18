@@ -63,6 +63,10 @@ The library lives in `packages/design-system/`; the `src/…` paths below are re
   no `--no-verify` / `continue-on-error`.
 - **Tests** — `*.test.*`, `__snapshots__/**`.
   No test deleted or `.skip`ped without a reason. Snapshot diffs read hunk by hunk.
+- **Docs token graph** — a new part, variant or Tailwind state variant in a component; `apps/docs/src/lib/tokenUsage*`,
+  `apps/docs/src/playgrounds/**`. The token graph test in `pnpm test` passes in the same PR: a new part is drawn in the
+  playground's `anatomy()`, an unknown variant is added to `tokenUsageStates.ts`. Never silenced by an `absent` entry
+  without a reason, or by widening `NOT_LISTED` for a class someone would match a surface by.
 - **Agent instructions** — `AGENTS.md`, `CLAUDE.md`, `.agents/**`, `.claude/**`, `.mcp.json`.
   Ships publicly: no credentials or internal links. A changed convention changes `AGENTS.md` too.
 
@@ -103,9 +107,17 @@ beyond a one-line fix), `RELEASING.md` (changesets). On top of them, the Wideset
    this breaks, which is why it is a review question, not a CI question. Also check that a component's own ref is
    merged with the forwarded one (`useComposedRefs`, written after `{...props}`), so a caller's ref does not replace it.
 
-Avoid comments. A comment the code does not need (it restates the code, or names and structure could say it) is a
-finding, and so is one that justifies the change instead of explaining the code ("Figma: …", "now uses X"): the
-commit message, changeset or PR carry that (`AGENTS.md` › Comments).
+No comments in code (`AGENTS.md` › Comments). ESLint's `wideset/no-comments` catches most of them. It does not check:
+
+- `src/blocks/`;
+- CSS and HTML files.
+
+ESLint allows these, but they are still findings:
+
+- JSDoc that only repeats the name (`/** The size. */`) or records a change (`/** Figma: 12px */`);
+- a `// Keep:` about our own code. Read the code below it without the comment: if it is already clear, or a better
+  name or a test would make it clear, flag the comment;
+- a new `eslint-disable` of `wideset/no-comments`, unless a reviewer asked for that comment.
 
 Judgement-call smells (labelled as such, repo practice wins): prop bag where siblings compose; one-off synonym (`isDisabled`,
 `kind`); duplicated class strings across hunks; leaked `.Root`/`.Provider`/context; speculative prop nothing in Figma or the

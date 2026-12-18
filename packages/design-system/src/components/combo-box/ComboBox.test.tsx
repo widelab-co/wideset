@@ -15,8 +15,6 @@ const options = [
   { label: 'UK', value: 'uk' },
 ];
 
-// Thin wrapper over a real Remix icon so the component under test still gets the
-// exact type it ships with, while keeping a stable test id to assert on.
 const MockIcon = (props: RemixiconProps) => (
   <RiCheckboxBlankCircleLine data-testid="mock-icon" {...props} />
 );
@@ -608,7 +606,6 @@ describe('ComboBox data-slot', () => {
   });
 });
 
-// Kept after the snapshot blocks: an earlier render would shift the useId values they record.
 describe('ComboBox aria-invalid', () => {
   it('marks the filter input invalid in the danger variant', async () => {
     const user = userEvent.setup();
@@ -616,7 +613,6 @@ describe('ComboBox aria-invalid', () => {
 
     await user.click(screen.getByText('Select country'));
 
-    // Open, the filter input carries the combobox role.
     expect(await screen.findByRole('combobox')).toHaveAttribute('aria-invalid', 'true');
   });
 });

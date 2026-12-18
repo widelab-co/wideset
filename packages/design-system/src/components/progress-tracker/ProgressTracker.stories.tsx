@@ -32,7 +32,6 @@ Use ProgressStepper when each stage needs a visible title or caption.
     },
   },
   argTypes: {
-    // ProgressTracker props
     activeStep: {
       control: 'number',
       table: {

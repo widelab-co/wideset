@@ -76,12 +76,8 @@ const ProgressStepperStep = forwardRef<HTMLLIElement, ProgressStepperStepInterna
       isStepInteractive
         ? 'group flex cursor-pointer items-center disabled:cursor-default'
         : 'flex items-center',
-      // No surface for error: Figma gives the error step no background in any
-      // state — default, hover, pressed or active — only a red focus ring.
       className,
     );
-    // Shrinks with its step: a squeezed stepper wraps a step's text instead of pushing it out
-    // of the step and under the next one's line.
     const stepContentClass = 'flex min-w-0 items-center gap-ws-7';
 
     return isStepInteractive ? (

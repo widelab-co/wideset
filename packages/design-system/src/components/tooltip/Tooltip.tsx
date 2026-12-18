@@ -1,13 +1,13 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import * as React from 'react';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import type { TooltipProps, TooltipTriggerProps } from './Tooltip.types';
+import type { TooltipProps } from './Tooltip.types';
 import { TooltipContent } from './TooltipContent';
 import { TooltipContext } from './TooltipContext';
 import { TooltipDescription } from './TooltipDescription';
 import { TooltipLabel } from './TooltipLabel';
 import { TooltipPortal } from './TooltipPortal';
+import { TooltipTrigger } from './TooltipTrigger';
 
 const Tooltip = ({
   children,
@@ -31,14 +31,9 @@ const Tooltip = ({
 
 Tooltip.displayName = 'Tooltip';
 Tooltip.Content = TooltipContent;
-export const TooltipTrigger = React.forwardRef<
-  React.ComponentRef<typeof TooltipPrimitive.Trigger>,
-  TooltipTriggerProps
->((props, ref) => <TooltipPrimitive.Trigger ref={ref} data-slot="tooltip-trigger" {...props} />);
-TooltipTrigger.displayName = 'Tooltip.Trigger';
 Tooltip.Trigger = TooltipTrigger;
 Tooltip.Portal = TooltipPortal;
 Tooltip.Label = TooltipLabel;
 Tooltip.Description = TooltipDescription;
 
-export { Tooltip, TooltipPortal };
+export { Tooltip };

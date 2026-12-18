@@ -138,7 +138,6 @@ describe('HelperText', () => {
   });
 });
 
-// Snapshot Tests
 describe('HelperText Snapshots', () => {
   const states: Array<'default' | 'error' | 'warning' | 'success'> = [
     'default',

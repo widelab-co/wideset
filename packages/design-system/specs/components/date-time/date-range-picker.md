@@ -43,7 +43,7 @@ A single component; the trigger, the calendar and the preset panel are built in.
 
 | Prop                                     | Value                                  | Use for                                                         |
 | ---------------------------------------- | -------------------------------------- | --------------------------------------------------------------- |
-| `selected` / `defaultSelected`           | `{ from?: string; to?: string }` (ISO) | controlled / uncontrolled range                                 |
+| `selected` / `defaultSelected`           | `{ from?: string; to?: string }` (ISO) | controlled / uncontrolled range; `selected={null}` clears it    |
 | `activeDatePreset` / `defaultDatePreset` | a preset key                           | controlled / uncontrolled preset                                |
 | `onSelect`                               | `(range?, preset?) => void`            | the range plus its preset (`'custom'` for a hand-picked span)   |
 | `showDatePresets`                        | `true`                                 | reporting filters; leave off when the user books specific days  |
@@ -53,7 +53,7 @@ A single component; the trigger, the calendar and the preset panel are built in.
 | `size`                                   | `md` (default) / `sm` / `lg`           | match the inputs beside it                                      |
 | `disabledDates`                          | dates or matchers                      | days that cannot be picked                                      |
 | `dateFormat`                             | date-fns format, default `'MM/dd/yy'`  | how the trigger displays each end                               |
-| `today`                                  | a `Date`, default the current date     | a fixed sample date: presets and the today marker count from it |
+| `today`                                  | a `Date`, default the viewer's date    | a fixed sample date; the viewer's date when the server knows it |
 
 Preset keys: `custom`, `today`, `yesterday`, `thisWeek`, `lastWeek`, `thisMonth`, `lastMonth`,
 `thisYear`, `lastYear`.
@@ -62,7 +62,9 @@ Preset keys: `custom`, `today`, `yesterday`, `thisWeek`, `lastWeek`, `thisMonth`
 
 - Empty (placeholder, default `'Select date range'`), filled with a range, filled with a preset,
   open, invalid, disabled.
-- A chosen preset shows its name in the field ("Last Week"), not the dates.
+- A chosen preset shows its name in the field ("Last Week"), not the dates, while the range is
+  still that preset's. Once the range changes (the app resets it, a new day starts) the field shows
+  the dates.
 
 ## Content
 
@@ -80,7 +82,7 @@ Preset keys: `custom`, `today`, `yesterday`, `thisWeek`, `lastWeek`, `thisMonth`
 
 ```tsx
 // Do: control range and preset together
-const [range, setRange] = useState<{ from?: string; to?: string }>();
+const [range, setRange] = useState<{ from?: string; to?: string } | null>(null);
 const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMonth');
 
 <DateRangePicker
@@ -90,7 +92,7 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
   activeDatePreset={preset}
   weekStartsOn={1}
   onSelect={(next, nextPreset) => {
-    setRange(next);
+    setRange(next ?? null);
     if (nextPreset) setPreset(nextPreset);
   }}
 />;
@@ -98,17 +100,22 @@ const [preset, setPreset] = useState<keyof typeof dateRangePresetLabels>('thisMo
 
 - Don't pass `defaultSelected` and `defaultDatePreset` together; the types reject it.
 - Don't pass `Date` objects; both ends are ISO `yyyy-MM-dd` strings.
+- Don't clear a controlled range with `selected={undefined}`: that makes the field uncontrolled.
+  Pass `null`.
 
 ## Gotchas
 
 - `onSelect` fires once the range is complete (the second click) or when a preset is picked, not on
-  the first click.
+  the first click. After a complete range, the next click starts a new one.
+- `onSelect` reports how the range was picked: a span picked in the calendar is `'custom'` even
+  when it equals a preset.
 - A preset closes the popup; a hand-picked range leaves it open so the user can adjust it.
-- Preset ranges are worked out from `today` (the current date unless the prop is set). Week
-  presets start on Monday unless `weekStartsOn` is set, while the calendar grid follows its own
-  default; pass `weekStartsOn` so both agree.
-- `defaultDatePreset` reads the current date while rendering. A Next.js prerender with
-  `cacheComponents` stops there: pass `today` or wrap the picker in `<Suspense>`.
+- Preset ranges are worked out from `today` (the viewer's date unless the prop is set). Week
+  presets start on the calendar grid's first day: Monday with `ISOWeek` or `broadcastCalendar`, else
+  `weekStartsOn`, else the `locale`'s (Sunday for the default en-US).
+- With `defaultDatePreset` the field shows the preset's label from the first render; its range is
+  worked out from the viewer's date after hydration, since a server cannot know it. Pass `today`
+  when the page knows that date on the server.
 - A controlled `activeDatePreset` other than `custom` wins over `selected` in the field's text.
 - Default display format differs from `DatePicker` (`MM/dd/yy` vs `MM.dd.yyyy`); set `dateFormat`
   on both when they appear together.

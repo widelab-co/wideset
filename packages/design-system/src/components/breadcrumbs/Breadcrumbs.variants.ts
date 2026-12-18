@@ -20,6 +20,12 @@ export const breadcrumbsDividerVariants = cva(
   },
 );
 
+/**
+ * Text sits 2px further in than icons and other elements. Text can be a bare text node, which no
+ * class reaches, so the item carries the inset and every element child takes it back.
+ */
+export const breadcrumbsItemLabelInsetClassName = 'gap-ws-5 px-ws-6 [:where(&>*)]:-mx-ws-2';
+
 export const breadcrumbsItemMotionVariants = cva('', {
   variants: {
     enabled: { true: hoverTintMotion, false: '' },

@@ -1,5 +1,6 @@
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
+import type { ReactNode } from 'react';
 import { Button } from 'src/components/button/Button';
 import { IconButton } from 'src/components/button/IconButton';
 import { cn } from 'src/lib/utils';
@@ -49,10 +50,10 @@ const PaginationStepLink = ({
 
   if (type === 'overflow') {
     const label = isPrevious ? prevLabel : nextLabel;
-    const content = (
+    const content = (labelContent: ReactNode) => (
       <>
         {isPrevious ? <Button.Icon icon={icon} /> : null}
-        {label ? <span className="px-ws-2">{label}</span> : null}
+        {labelContent}
         {isPrevious ? null : <Button.Icon icon={icon} />}
       </>
     );
@@ -66,13 +67,13 @@ const PaginationStepLink = ({
       <li>
         {isDisabled ? (
           <Button {...buttonProps} data-slot={slot} disabled>
-            {content}
+            {content(label)}
           </Button>
         ) : (
           <Button {...buttonProps} asChild>
             <Comp data-slot={slot} {...props} ref={ref}>
               {slotted}
-              {content}
+              {content(label ? <span className="px-ws-2">{label}</span> : null)}
             </Comp>
           </Button>
         )}

@@ -1,8 +1,6 @@
 import type { SnapshotSerializer } from 'vitest';
 
-// React 18 uses :r0:, and React 19 uses «r0» or _r_0_. Keep Radix prefixes and
-// component-specific suffixes intact; only the generated React identity is noise.
-// Match at the start of an ID token, not inside an explicit consumer ID.
+// Keep: React 18 generates ids like :r0:, React 19 like «r0» or _r_0_.
 const generatedId =
   /(^|\s)(radix-)?(:[rR][\da-v]+(?:H[\da-v]+)*:|«[rR][\da-v]+(?:H[\da-v]+)*»|_[rR]_[\da-v]+(?:H[\da-v]+)*_)/g;
 const idAttributes = new Set([
@@ -19,7 +17,6 @@ const idAttributes = new Set([
   'headers',
   'list',
   'form',
-  // Spreadsheet stores its generated cell identity in this custom attribute.
   'data-spreadsheet-cell',
 ]);
 
@@ -31,8 +28,6 @@ function elements(node: Element | DocumentFragment): Element[] {
 
 function idValue(attribute: Attr): string | null {
   if (idAttributes.has(attribute.name)) return attribute.value;
-  // A local fragment refers to one ID. Exclude the # from normalization and
-  // restore it below; links to other pages must remain untouched.
   if (attribute.name === 'href' && attribute.value.startsWith('#')) {
     return attribute.value.slice(1);
   }
@@ -71,7 +66,6 @@ export const stableIdSerializer: SnapshotSerializer = {
     );
   },
   serialize(value, config, indentation, depth, refs, printer) {
-    // The clone no longer matches test(), so printer uses the normal DOM serializer.
     return printer(normalizeSnapshotIds(value), config, indentation, depth, refs);
   },
 };

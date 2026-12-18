@@ -21,15 +21,30 @@ export const sharedButtonVariants = {
   },
 };
 
-// Height comes from the Components/Forms/* token, as in Figma, rather than
-// being derived from padding + line-height. Figma binds the frame height and
-// sets vertical padding to Gap/0, so there is no py-* here by design.
 export const buttonSizeVariants = {
   xs: 'typography-caption-strong-md h-ws-forms-xs gap-ws-2 rounded-ws-control-md px-ws-4',
   sm: 'typography-label-strong-sm h-ws-forms-sm gap-ws-2 rounded-ws-control-lg px-ws-6',
   md: 'typography-label-strong-sm h-ws-forms-md gap-ws-3 rounded-ws-control-lg px-ws-7',
   lg: 'typography-label-strong-md h-ws-forms-lg gap-ws-4 rounded-ws-control-xl px-ws-9',
 };
+
+/**
+ * Text sits 2px further in than icons and other elements. Text can be a bare text node, which no
+ * class reaches, so the button carries the inset and every element child takes it back.
+ */
+export const buttonLabelInsetVariants = cva('[:where(&>*)]:-mx-ws-2', {
+  variants: {
+    size: {
+      xs: 'gap-ws-4 px-ws-5',
+      sm: 'gap-ws-4 px-ws-7',
+      md: 'gap-ws-5 px-ws-8',
+      lg: 'gap-ws-6 px-ws-10',
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+  },
+});
 
 type SharedVariantKeys = {
   variant: keyof typeof sharedButtonVariants.variant;

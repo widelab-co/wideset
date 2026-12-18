@@ -79,10 +79,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
 
     const hasSelection = selectedValues.length > 0;
 
-    // The trigger's summary grows as options are picked ("Design, +3"). The list must not follow it
-    // while it is open, or it slides out from under the pointer. So while open the popup anchors to
-    // a copy of the trigger frozen at its opening width, pinned to whichever side has not moved:
-    // the left in a left-aligned toolbar, the right in a right-aligned one.
     const openRect = useRef<DOMRect | null>(null);
     const makeAnchor = () => ({
       getBoundingClientRect: () => {
@@ -91,7 +87,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
         const { left, top, width, height } = frozenAnchor(openRect.current, live);
         return new DOMRect(left, top, width, height);
       },
-      // A getter: the first anchor is made during render, before the trigger mounts.
       get contextElement() {
         return triggerRef.current ?? undefined;
       },
@@ -99,8 +94,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
     const anchorRef = useRef(makeAnchor());
     const handleOpenChange = (open: boolean) => {
       openRect.current = open ? (triggerRef.current?.getBoundingClientRect() ?? null) : null;
-      // A new object each time: Radix registers a virtual anchor only when its identity changes,
-      // and it drops the anchor when the trigger stops being one.
       anchorRef.current = makeAnchor();
     };
 
@@ -168,9 +161,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
           )}
         </div>
         <Popup.Container
-          // Width floor: max(trigger, Size/28) so the list neither shrinks below
-          // the menu minimum nor jumps around as the trigger's own width
-          // changes with the selection summary.
           className="rounded-ws-container-sm p-ws-3 z-ws-popout max-h-[var(--radix-popover-content-available-height)] w-auto min-w-[max(var(--radix-popover-trigger-width),var(--spacing-ws-28))]"
           collisionPadding={10}
           defaultMotion={motion}
@@ -198,8 +188,6 @@ export const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProp
                     if (option.disabled) return;
                     handleSelect(option.value);
                   }}
-                  // Figma binds the row's min-height to `Size/14` (32px); the
-                  // padding alone (Gap/3 + 20px content + Gap/3) only reaches 28px.
                   defaultMotion={motion}
                   className={cn('min-h-ws-14', {
                     'bg-ws-dynamic-primary-alpha-default': selected,

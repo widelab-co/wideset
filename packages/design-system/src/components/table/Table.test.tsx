@@ -193,8 +193,6 @@ describe('Table', () => {
         </Table>,
       );
       const header = screen.getByTestId('header-truncated');
-      // truncate lives on an inner span, not the th — clipping the th would
-      // also clip the sort button out of view
       expect(header).not.toHaveClass('truncate');
       expect(header.querySelector('.truncate')).not.toBeNull();
       expect(header).toHaveAttribute('title', 'Column');
@@ -463,8 +461,6 @@ describe('Table', () => {
   });
 
   describe('Table.Foot', () => {
-    // Resolves the cell's `border-t` classes the way Tailwind does: an arbitrary
-    // variant `[selector]:border-t` applies where `&` (the cell) matches it.
     const hasTopLine = (cell: HTMLElement) =>
       Array.from(cell.classList).some((cls) => {
         if (cls === 'border-t') return true;

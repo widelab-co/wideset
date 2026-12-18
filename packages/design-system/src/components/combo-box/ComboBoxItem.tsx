@@ -109,8 +109,6 @@ const ComboBoxItem = React.forwardRef<HTMLLIElement, ComboBoxItemProps>(
           data-highlighted={isItemHighlighted || undefined}
           defaultMotion={motion}
           className={cn(
-            // Figma pins the menu row's min-height to `Size/14` (32px); ListItem's
-            // padding (Gap/3 + 20px content + Gap/3) only reaches 28px on its own.
             'min-h-ws-14',
             !isSelected &&
               isItemHighlighted &&

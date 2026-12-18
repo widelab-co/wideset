@@ -11,7 +11,6 @@ import {
 
 export const splitButtonWrapperVariants = cva('inline-flex w-fit');
 
-// No pressMotion: a half that shrank alone would open the seam between the two.
 export const splitButtonMotionVariants = cva('', {
   variants: {
     enabled: { true: hoverTintMotion, false: '' },

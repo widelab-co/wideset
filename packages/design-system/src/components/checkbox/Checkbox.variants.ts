@@ -14,8 +14,6 @@ export const checkboxVariants = cva(
   {
     variants: {
       size: {
-        // my-ws-2 reproduces Figma's 16×20 Control Container (paddingTop/Bottom = 2)
-        // so the sm control centers against the 20px label line.
         sm: 'w-ws-control-sm h-ws-control-sm rounded-ws-control-sm my-ws-2',
         lg: 'w-ws-control-md h-ws-control-md rounded-ws-control-md',
       },
@@ -98,8 +96,6 @@ export const checkboxIndicatorMotionVariants = cva('', {
 });
 
 export const checkboxCheckedIndicatorVariants = cva(
-  // size-ws-9 (=16px) pins the icon to Figma's 16×16 check-line instance at both sizes;
-  // without it the icon renders at 1em and depends on inherited font-size.
   'group-radix-state-indeterminate:hidden group-radix-state-unchecked:hidden size-ws-9',
   {
     variants: {

@@ -97,8 +97,8 @@ export function BillingSidebar() {
         </div>
       </Sidebar.Header>
 
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
+      <Sidebar.Expanded>
+        <Sidebar.Section scrollable>
           <nav aria-label="Workspace" className="gap-ws-9 flex flex-col">
             <div className="flex flex-col">{mainLinks.map(link)}</div>
             <Divider weight="thin" />
@@ -107,8 +107,8 @@ export function BillingSidebar() {
               {settingsLinks.map(link)}
             </div>
           </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+        </Sidebar.Section>
+      </Sidebar.Expanded>
 
       <Sidebar.Footer>
         <div className="gap-ws-9 flex flex-col">

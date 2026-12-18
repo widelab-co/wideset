@@ -7,13 +7,11 @@ import { stableIdSerializer } from './__tests__/helpers/stable-id-serializer';
 
 expect.addSnapshotSerializer(stableIdSerializer);
 
-// Render in StrictMode, as apps do in development, so stale state and leaky effects fail here.
 configure({ reactStrictMode: true });
 
-// Mock scrollIntoView for jsdom (used by Radix primitives)
+// Keep: jsdom has no scrollIntoView or pointer capture, which Radix primitives call.
 Element.prototype.scrollIntoView = vi.fn();
 
-// Mock pointer capture methods for Radix UI (used by select, dropdown, etc.)
 if (!Element.prototype.hasPointerCapture) {
   Element.prototype.hasPointerCapture = vi.fn().mockReturnValue(false);
 }

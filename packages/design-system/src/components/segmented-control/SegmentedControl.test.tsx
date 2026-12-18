@@ -751,7 +751,6 @@ describe('SegmentedControl', () => {
       const onFormClick = vi.fn();
 
       render(
-        // Observe bubbled React events; the form is not an interactive click target.
         // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <form aria-label="View settings" onClick={(event) => onFormClick(event.target)}>
           <SegmentedControl name="view" defaultValue="list" aria-label="View">
@@ -875,7 +874,6 @@ describe('SegmentedControl', () => {
       expect(item1).not.toBeChecked();
       expect(onValueChange).toHaveBeenCalledExactlyOnceWith('item-2');
 
-      // Stay checked
       await user.keyboard(' ');
       expect(item2).toBeChecked();
       expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -1014,7 +1012,6 @@ describe('SegmentedControl', () => {
       );
 
       const grid = screen.getByRole('radio', { name: 'Grid' });
-      // JSDOM has no layout; give the destination a distinct position and size.
       Object.defineProperties(grid, {
         offsetLeft: { value: 100 },
         offsetWidth: { value: 120 },

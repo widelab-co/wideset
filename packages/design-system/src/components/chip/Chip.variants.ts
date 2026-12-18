@@ -14,15 +14,11 @@ export const chipVariants = cva(
         primary: '',
         secondary: '',
       },
-      // Figma's Filled variants carry no stroke (strokes: []), so the border
-      // belongs to the Border style rather than the base.
       style: {
         filled: '',
         border: 'border',
       },
       size: {
-        // gap = Figma frame itemSpacing + the 2px inset its "Container" wrapper
-        // adds on each side (Gap/0+2, Gap/2+2, Gap/3+2).
         sm: 'rounded-ws-control-md typography-caption-strong-md h-ws-11 gap-ws-2 px-ws-3 py-ws-2',
         md: 'rounded-ws-control-lg typography-label-strong-sm h-ws-14 gap-ws-3 px-ws-6 py-ws-2',
         lg: 'rounded-ws-control-lg typography-label-strong-sm h-ws-16 gap-ws-4 px-ws-7 py-ws-4',
@@ -35,7 +31,6 @@ export const chipVariants = cva(
         className: cn(
           'bg-ws-dynamic-primary-default data-disabled:bg-ws-dynamic-primary-disabled',
           'has-[[data-slot=chip-action]:enabled:hover]:bg-ws-dynamic-primary-hover has-[[data-slot=chip-action]:enabled:active]:bg-ws-dynamic-primary-pressed',
-          // Figma binds Dynamic/Text/OnPrimary per state, not just default.
           'text-ws-dynamic-on-primary-default data-disabled:text-ws-dynamic-on-primary-disabled',
           'has-[[data-slot=chip-action]:enabled:hover]:text-ws-dynamic-on-primary-hover has-[[data-slot=chip-action]:enabled:active]:text-ws-dynamic-on-primary-pressed',
         ),
@@ -52,9 +47,6 @@ export const chipVariants = cva(
       {
         variant: 'secondary',
         style: 'filled',
-        // Figma holds the Secondary/Filled fill at Alpha/Strong/Default when
-        // disabled — only the label colour changes — and its label is
-        // Dynamic/Text/Secondary/Default at Default, Hover and Pressed alike.
         className: cn(
           'bg-ws-dynamic-secondary-alpha-strong-default text-ws-dynamic-secondary-default data-disabled:text-ws-dynamic-on-secondary-disabled',
           'has-[[data-slot=chip-action]:enabled:hover]:bg-ws-dynamic-secondary-alpha-strong-hover has-[[data-slot=chip-action]:enabled:active]:bg-ws-dynamic-secondary-alpha-strong-pressed',
@@ -82,8 +74,6 @@ export const chipActionVariants = cva(
   'group/chip-action inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center self-stretch rounded-[inherit] bg-transparent text-inherit outline-none disabled:pointer-events-none disabled:cursor-default',
   {
     variants: {
-      // The action owns the padding so its hit area reaches the chip edges.
-      // Reserve room for the overlaid removal button without covering its label.
       size: {
         sm: 'gap-ws-2 px-ws-3 py-ws-2 group-has-[[data-slot=chip-icon-button]]/chip:pe-[calc(var(--spacing-ws-3)+var(--spacing-ws-2)+var(--spacing-ws-9))]',
         md: 'gap-ws-3 px-ws-6 py-ws-2 group-has-[[data-slot=chip-icon-button]]/chip:pe-[calc(var(--spacing-ws-6)+var(--spacing-ws-3)+var(--spacing-ws-11))]',
@@ -198,8 +188,6 @@ export const chipIconVariants = cva('', {
       filled: '',
       border: '',
     },
-    // Figma draws the glyph at Size/9 (16) at every chip size; only the prefix
-    // slot grows to Size/11 (20) at Large, to make room for Avatar/Logo prefixes.
     size: {
       sm: 'size-ws-9',
       md: 'size-ws-9',

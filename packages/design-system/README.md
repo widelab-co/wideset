@@ -91,6 +91,12 @@ Or use your own brand font — `body { font-family: … }`.
 
 > **Use a variable font.** Wideset's weights come straight from Figma and are not round numbers — `font-ws-medium` is 520, `font-ws-normal` is 480. A variable font renders them exactly; a static family rounds each one to its nearest cut (400, 500, 600 …), so 520 shows up as semibold. The Fontsource and `next/font` options below both give you variable Inter.
 
+If you use `Shortcut`, the default Inter subsets from Fontsource (including the CLI setup) and
+Google Fonts omit the modifier glyphs `⌘ ⇧ ⌥ ⌃`. Browsers use a fallback font for them. To render
+them in Inter, request a [subset containing those four glyphs](https://fonts.googleapis.com/css2?family=Inter:wght@100..900&text=%E2%8C%98%E2%87%A7%E2%8C%A5%E2%8C%83)
+and register its `@font-face` under the same family name as your main Inter font (for example,
+`Inter Variable` with Fontsource).
+
 **Fontsource** (self-hosted, works with any bundler):
 
 ```bash
@@ -263,7 +269,7 @@ import { IconButton } from '@wideset/react';
 
 - **Sizing** — Remix renders hardcoded `width`/`height` attributes; the design system's stylesheet resets every icon to `1em`, so a `text-<size>` utility scales it like text. Prefer that over the `size` prop, which takes raw pixels and escapes the type scale. An explicit `size-ws-11` / `h-ws-11 w-ws-11` still wins over the `1em` default.
 - **Colour** — icons render `fill="currentColor"`, so set colour with a text utility (e.g. `text-ws-static-strong`) rather than a hard-coded value or the `color` prop, so they follow the theme.
-- **Custom icons** — icon props accept any component matching the Remix shape (takes `className`, no extra required props), so brand assets don't have to come from Remix. Give them `width="1em" height="1em"` and `fill="currentColor"` to size and colour like the rest.
+- **Custom icons** — icon props accept any component matching the Remix shape (takes `className`, no extra required props), or an element of one, so brand assets don't have to come from Remix. Give them `width="1em" height="1em"` and `fill="currentColor"` to size and colour like the rest, and spread the props they get onto the `<svg>`.
 
 See **Foundation → Icons** in Storybook for live examples.
 
@@ -298,9 +304,12 @@ export default function Page() {
 named import comes from the sub-component's own file, for example
 `import { CardHeader } from '@/components/ui/wideset/card/CardHeader'`.
 
-**2. Icons and handlers need a Client Component.** React does not pass functions from the server to
-the client, and an icon prop (`icon={RiHeartLine}`, `<Button.Icon icon={RiCheckLine} />`) is a
-function, like `onClick`. Put that piece in a file that starts with `'use client'`.
+**2. Pass icons as elements; handlers need a Client Component.** React does not pass functions from
+the server to the client. An icon component (`icon={RiCheckLine}`) is a function, so in a Server
+Component pass the element instead: `<ButtonIcon icon={<RiCheckLine />} />`,
+`<IconButton icon={<RiMoreLine />} aria-label="More actions" />`. Both forms render the same.
+Handlers such as `onClick` are functions too: put that piece in a file that starts with
+`'use client'`.
 
 `cn` works in Server Components from the main entry. `@wideset/react/utils` exports it alone,
 for code that needs the helper and nothing else.

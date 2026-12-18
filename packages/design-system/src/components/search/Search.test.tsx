@@ -70,8 +70,6 @@ describe('Search', () => {
     });
 
     it('reports the cleared value through onChange', async () => {
-      // Read inside the handler: a controlled input the parent has not updated yet is
-      // restored to its `value` right after the event.
       const seen: string[] = [];
       const handleChange = vi.fn((event: React.ChangeEvent<HTMLInputElement>) => {
         seen.push(event.target.value);

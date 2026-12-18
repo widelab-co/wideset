@@ -4,16 +4,8 @@ import { join, resolve } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-/*
-  Every compound member has to be reachable by name as well: `Card.Header` and `CardHeader`.
-  A React Server Component (Next.js App Router) receives a reference to a client module's named
-  exports only, so `Card.Header` is undefined there and `<CardHeader>` is the only form that works.
-  The name is always Component + Member. Members of an internal component (one `src/index.ts`
-  does not export, like Thumbnail) are internal too.
-*/
 const ROOT = resolve(__dirname, '..');
 const COMPONENTS = join(ROOT, 'components');
-// Internal identifier → public name, where they differ.
 const PUBLIC_NAME: Record<string, string> = { PaginationComponent: 'Pagination' };
 
 const valueExports = (() => {

@@ -67,19 +67,19 @@ export function ImportPage({
 
   return (
     <div className="gap-ws-12 p-ws-12 flex flex-col">
-      <SystemAlert status="notice" message="Imports are paused on Sunday from 02:00 to 04:00.">
+      <SystemAlert status="notice">
+        <SystemAlert.Message>Imports are paused on Sunday from 02:00 to 04:00.</SystemAlert.Message>
         <SystemAlert.Action>Learn more</SystemAlert.Action>
       </SystemAlert>
 
       <section className="gap-ws-9 flex flex-col">
         <h2 className="typography-subtitle-xs text-ws-static-strong">Import contacts</h2>
         {failedRows > 0 && (
-          <InlineAlert
-            status="warning"
-            persistent
-            title={`${failedRows} rows were skipped`}
-            message="They have no email address. Fix them in the file and import again."
-          >
+          <InlineAlert status="warning" persistent>
+            <InlineAlert.Title>{failedRows} rows were skipped</InlineAlert.Title>
+            <InlineAlert.Message>
+              They have no email address. Fix them in the file and import again.
+            </InlineAlert.Message>
             <InlineAlert.Action>Download skipped rows</InlineAlert.Action>
           </InlineAlert>
         )}
@@ -110,8 +110,8 @@ export function ImportPage({
 onClick={undo}>Undo</Toast.Action> })`. Use for reversible actions instead of a confirmation.
 - **Long-running toast.** `variant: 'expanded'` with `description` and `footer`, `duration: 0`
   to keep it until dismissed.
-- **Alerts from code.** `useInlineAlert()` returns `ref` and `showInlineAlert`; mount
-  `<InlineAlert.Outlet ref={ref} />` where the alerts should appear.
+- **Alerts from code.** Keep them in state and render one `InlineAlert` per item, removing it in
+  `onDismiss`.
 - **InlineAlert layout.** `orientation="vertical"` for long copy, several actions or a narrow
   column (side panel); `horizontal` (default) for one short line.
 - **Blocking problem.** `SystemAlert emphasis="high"` for something that blocks work (failed

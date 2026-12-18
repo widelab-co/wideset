@@ -37,10 +37,6 @@ const tailwindDefaults = new Set(
   ),
 );
 
-/**
- * Wideset tokens must never collide with Tailwind's default theme, shadcn, or a consumer's
- * own variables. See src/styles/tokens/README.md → "The `ws` prefix".
- */
 describe('Wideset token prefix', () => {
   it('never redefines a Tailwind default theme variable', () => {
     const collisions = definedVariables().filter(({ name }) => tailwindDefaults.has(name));
@@ -48,8 +44,6 @@ describe('Wideset token prefix', () => {
   });
 
   it('prefixes every token with ws', () => {
-    // Semantic tokens carry the prefix inside the name (Tailwind builds the class from it);
-    // primitives carry it up front, where a consumer overriding them can read it.
     const unprefixed = definedVariables().filter(({ name, file }) => {
       const style = styleForFile(file);
       const styles = style === 'either' ? ['leading', 'namespace'] : [style];
@@ -59,8 +53,6 @@ describe('Wideset token prefix', () => {
   });
 
   it('keeps Tailwind defaults working for unprefixed classes', () => {
-    // The point of the prefix: a plain `p-4` means Tailwind's 1rem again, not Wideset's
-    // 0.375rem, while the Wideset value lives on `p-ws-4`.
     const css = compileCss('index.css', 'p-4 p-ws-4 gap-2 gap-ws-2 font-medium font-ws-medium');
     const rule = (cls: string) =>
       css
@@ -68,7 +60,6 @@ describe('Wideset token prefix', () => {
         .replace(/\s+/g, ' ')
         .trim();
 
-    // theme(inline) means the default scale is inlined: 0.25rem * 4 is Tailwind's 1rem.
     expect(rule('p-4')).toBe('padding: calc(0.25rem * 4);');
     expect(rule('p-ws-4')).toBe('padding: var(--spacing-ws-4);');
     expect(rule('gap-2')).toBe('gap: calc(0.25rem * 2);');
@@ -87,8 +78,6 @@ describe('Wideset token prefix', () => {
       [],
     );
 
-    // Consumers override primitives and semantic tokens directly, so every token must reach
-    // :root even when no utility references it (`@theme static` in the theme-*.css files).
     const emittedSet = new Set(Array.from(css.matchAll(/(--[\w-]+)\s*:/g), (m) => m[1]));
     const notEmitted = definedVariables()
       .filter(({ file }) => /(^|\/)theme-.*\.css$/.test(file))
@@ -97,15 +86,11 @@ describe('Wideset token prefix', () => {
     expect(notEmitted).toEqual([]);
   }, 60_000);
 
-  /**
-   * styles.css must not touch the consumer's page: no reset, no font loading, no Tailwind font
-   * variables.
-   */
   it('keeps preflight and fonts out of styles.css', () => {
     const css = compileCss('index.css');
     expect(css).not.toContain('googleapis');
     expect(css).not.toMatch(/--font-(sans|serif|mono)\s*:/);
-    expect(css).not.toContain(':-moz-ui-invalid'); // preflight marker
+    expect(css).not.toContain(':-moz-ui-invalid');
     expect(css).toContain('--font-ws-sans');
   }, 60_000);
 
@@ -116,8 +101,6 @@ describe('Wideset token prefix', () => {
     expect(css).not.toMatch(/--[\w-]+\s*:/);
   }, 60_000);
 
-  // Components inherit the page font, so nothing in src/ uses these. Consumers do — README and
-  // the Typography docs point at them — so they have to survive tree-shaking into styles.css.
   it('ships the opt-in font classes and their variables', () => {
     const css = compileCss('index.css', 'font-ws-heading font-ws-body font-ws-sans font-ws-mono');
     for (const name of ['sans', 'heading', 'body', 'mono']) {
@@ -126,8 +109,6 @@ describe('Wideset token prefix', () => {
     }
   }, 60_000);
 
-  // Layer order is fixed by first appearance, so both entries must declare the same list:
-  // otherwise importing preflight first pushes Tailwind's `properties` layer past `utilities`.
   it('declares the same layer order in both entries', () => {
     const declared = (entry: string) =>
       fs
@@ -139,12 +120,7 @@ describe('Wideset token prefix', () => {
     expect(declared('preflight.css')).toBe(declared('index.css'));
   });
 
-  /**
-   * theme.css is the Tailwind v4 export: source tokens and utilities a consumer compiles in
-   * their own build, with no preflight, no component CSS and no unresolved relative imports.
-   */
   it('compiles ws utilities from theme.css alone', () => {
-    // How a Tailwind v4 consumer uses the export: their own `tailwindcss` import, then ours.
     const entry = '.theme-consumer.test.css';
     fs.writeFileSync(
       path.resolve(stylesDir, entry),
@@ -160,8 +136,6 @@ describe('Wideset token prefix', () => {
     expect(css).toContain('.p-ws-4');
     expect(css).toContain('.typography-body-md');
 
-    // The reset above comes from the consumer's own `tailwindcss` import, never from ours:
-    // theme.css pulls in tokens and utilities only.
     const source = fs.readFileSync(path.resolve(stylesDir, 'theme.css'), 'utf-8');
     expect(source).not.toMatch(/@import[^;]*preflight/);
     expect(source).not.toMatch(/@import[^;]*overrides/);

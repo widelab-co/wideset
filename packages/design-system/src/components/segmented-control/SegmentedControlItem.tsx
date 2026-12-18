@@ -3,6 +3,7 @@ import * as RadioGroup from '@radix-ui/react-radio-group';
 import React, { Children, Fragment, isValidElement, useEffect, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
+import { Icon } from '../icon/Icon';
 import { useSegmentedControlContext } from './SegmentedControl.context';
 import type { SegmentedControlItemProps } from './SegmentedControl.types';
 import {
@@ -21,7 +22,6 @@ const flattenFragments = (children: React.ReactNode): React.ReactNode[] =>
       : [child],
   );
 
-// Elements that can name the item without text, e.g. `<img alt="Map" />`.
 const NAMED_CONTENT_SELECTOR = 'img[alt], [aria-label]';
 
 const hasOwnName = (element: Element) =>
@@ -30,10 +30,7 @@ const hasOwnName = (element: Element) =>
     (element.matches('img') && element.getAttribute('alt')?.trim()),
   );
 
-// Attributes only: reading computed styles here would force a style recalculation on every render,
-// so content hidden by CSS alone still counts.
-// Stops at the item: an aria-hidden ancestor outside it (e.g. behind an open modal) says nothing
-// about whether the item's content names it.
+// Keep: reading computed styles here would force a style recalculation on every render.
 const isHiddenWithin = (element: Element | null, item: Element) => {
   for (let node = element; node && node !== item; node = node.parentElement) {
     if (node.getAttribute('aria-hidden') === 'true' || node.hasAttribute('hidden')) return true;
@@ -51,34 +48,27 @@ const hasVisibleName = (item: Element) => {
   );
 };
 
-// A directly referenced element supplies its name even when it is aria-hidden itself, so only
-// what is hidden inside it is skipped.
 const hasReferencedName = (item: HTMLElement, id: string) => {
   const label = item.ownerDocument.getElementById(id);
   return Boolean(label && (hasOwnName(label) || hasVisibleName(label)));
 };
 
 const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
-  ({ className, children, icon: Icon, ...props }, ref) => {
+  ({ className, children, icon, ...props }, ref) => {
     const { size, variant, motion } = useSegmentedControlContext();
-    // Children.toArray drops null/undefined/booleans (e.g. `{showLabel && 'Map'}` when false),
-    // but keeps empty/whitespace-only strings — those don't count as a label either.
-    // A `SegmentedControl.Icon` child is an icon, not a label.
+    // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
     const childArray = flattenFragments(children);
     const hasIconChild = childArray.some(isIconChild);
     const hasLabel = childArray.some((child) =>
       typeof child === 'string' ? child.trim() !== '' : !isIconChild(child),
     );
-    const iconOnly = !hasLabel && (Boolean(Icon) || hasIconChild);
+    const iconOnly = !hasLabel && (Boolean(icon) || hasIconChild);
     const ariaLabel = props['aria-label'];
     const ariaLabelledby = props['aria-labelledby'];
     const itemRef = useRef<HTMLButtonElement>(null);
     const composedRef = useComposedRefs(ref, itemRef);
     const warned = useRef(false);
 
-    // Reads the rendered item, so a wrapper component around the icon is caught too. Runs after
-    // every render because the content can change; `warned` keeps it to one warning, StrictMode's
-    // repeated effects included.
     useEffect(() => {
       const item = itemRef.current;
       if (!item) return;
@@ -108,8 +98,9 @@ const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedContro
         data-slot="segmented-control-item"
         {...props}
       >
-        {Icon && (
+        {icon && (
           <Icon
+            icon={icon}
             data-slot="segmented-control-icon"
             aria-hidden="true"
             focusable="false"

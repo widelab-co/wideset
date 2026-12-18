@@ -33,12 +33,6 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
     return (
       <div ref={ref} data-slot="file-upload" className={cn('flex flex-col', className)} {...props}>
         {inputProps && (
-          // A library's file input, visually hidden and out of the tab order by
-          // default — the zone or the Browse button is the control, this is only
-          // the mechanism. Anything in `inputProps` overrides these (react-dropzone
-          // brings its own `display: none`). `disabled` has to reach the input
-          // itself: it sits outside the zone, so the zone's `pointer-events-none`
-          // does not cover it.
           <input
             type="file"
             tabIndex={-1}

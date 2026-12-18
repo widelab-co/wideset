@@ -36,7 +36,6 @@ export const cardHeaderVariants = cva(cn('flex flex-col'), {
       divider: true,
       className: 'border-ws-static-base [&:not(:last-child)]:border-b',
     },
-    // Without the line the content's own top padding is the whole gap under the header.
     {
       variant: 'bordered',
       divider: false,
@@ -79,7 +78,6 @@ export const cardFooterVariants = cva(cn('flex'), {
       className:
         'border-ws-static-base [&:not(:first-child)]:border-t [.ws-card-header+&]:border-t-0',
     },
-    // Without the line the content's own bottom padding is the whole gap above the footer.
     {
       variant: 'bordered',
       divider: false,

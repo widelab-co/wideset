@@ -3,14 +3,11 @@ import { TextInput } from 'src/components/text-input/TextInput';
 import { cn } from 'src/lib/utils';
 
 import { useComboBoxContext } from './ComboBox.context';
-import type {
-  ComboBoxIconProps,
-  ComboBoxPrefixProps,
-  ComboBoxProps,
-  ComboBoxWithSubComponents,
-} from './ComboBox.types';
+import type { ComboBoxProps, ComboBoxWithSubComponents } from './ComboBox.types';
 import { ComboBoxContent } from './ComboBoxContent';
+import { ComboBoxIcon } from './ComboBoxIcon';
 import { ComboBoxItem } from './ComboBoxItem';
+import { ComboBoxPrefix } from './ComboBoxPrefix';
 import { ComboBoxRoot } from './ComboBoxRoot';
 import { ComboBoxTrigger } from './ComboBoxTrigger';
 
@@ -131,15 +128,7 @@ ComboBox.displayName = 'ComboBox';
 ComboBox.Trigger = ComboBoxTrigger;
 ComboBox.Content = ComboBoxContent;
 ComboBox.Item = ComboBoxItem;
-export const ComboBoxPrefix = (props: ComboBoxPrefixProps) => (
-  <TextInput.Prefix data-slot="combo-box-prefix" {...props} />
-);
-ComboBoxPrefix.displayName = 'ComboBox.Prefix';
 ComboBox.Prefix = ComboBoxPrefix;
-export const ComboBoxIcon = (props: ComboBoxIconProps) => (
-  <TextInput.Icon data-slot="combo-box-icon" {...props} />
-);
-ComboBoxIcon.displayName = 'ComboBox.Icon';
 ComboBox.Icon = ComboBoxIcon;
 
 export { ComboBox };

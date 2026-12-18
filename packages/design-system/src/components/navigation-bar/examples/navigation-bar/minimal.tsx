@@ -44,7 +44,6 @@ export default function NavigationBarMinimal() {
   );
 }
 
-/** Your logo goes here; this is the Wideset mark on its tile. */
 function Logo() {
   return (
     <span className="bg-ws-static-alpha-strong text-ws-static-strong rounded-ws-control-lg size-ws-14 flex shrink-0 items-center justify-center">

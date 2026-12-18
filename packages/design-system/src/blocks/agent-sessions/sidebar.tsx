@@ -17,11 +17,11 @@ import {
   Sidebar,
   type SidebarProps,
   TextInput,
+  useModifier,
 } from '@wideset/react';
 import { type MouseEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { BrandMark } from './brand-mark';
-import { useModifier } from './keyboard-key';
 import type { Mode, ThreadGroup } from './model';
 import { PersonAvatar } from './person-avatar';
 import { ThreadMark } from './thread-mark';
@@ -255,8 +255,8 @@ export function AgentSidebar({
           collapsed rail leaves the list to the expanded sidebar. The scroll area sizes its
           content to the longest row, so a long title would widen the whole list instead of
           truncating: `contain-inline-size` keeps the list as wide as its column. */}
-      <Sidebar.Section scrollable>
-        <Sidebar.Expanded>
+      <Sidebar.Expanded>
+        <Sidebar.Section scrollable>
           <nav
             aria-label={mode === 'chat' ? 'Chats' : 'Sessions'}
             className="gap-ws-9 flex flex-col contain-inline-size"
@@ -315,8 +315,8 @@ export function AgentSidebar({
               {nothingFound ? `No ${thread}s match “${query.trim()}”` : ''}
             </p>
           </nav>
-        </Sidebar.Expanded>
-      </Sidebar.Section>
+        </Sidebar.Section>
+      </Sidebar.Expanded>
 
       <Sidebar.Footer>
         {/* On the grey ground the line keeps the nav's inset: run edge to edge, it would stop

@@ -181,7 +181,6 @@ const client = (
   address,
 });
 
-// The Clients screen in Figma (13501:3173), row for row.
 const CLIENTS: Client[] = [
   client(
     'Tech Nova',
@@ -480,7 +479,6 @@ export const Composition: Story = {
           {rows.map((client, index) => (
             <Spreadsheet.Row key={client.id} className="group/row">
               <Spreadsheet.RowHeader>
-                {/* The number, or the checkbox: on hover, with focus in the row, or once any is selected. */}
                 <span
                   className={cn(
                     selected.length
@@ -571,7 +569,6 @@ export const Editing: Story = {
           }
         >
           {isEditing ? (
-            // An in-cell editor: borderless, the cell's own text style.
             <input
               aria-label={`${key === 'name' ? 'Name' : 'Price'}: ${item.name}`}
               defaultValue={item[key]}
@@ -589,7 +586,6 @@ export const Editing: Story = {
                   cellElement?.focus();
                 }
                 if (event.key === 'Escape') {
-                  // Put the value back so the blur that follows saves nothing new.
                   event.currentTarget.value = item[key];
                   setEditing(null);
                 }

@@ -3,6 +3,7 @@ import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
 import { TextInput } from '../text-input/TextInput';
 import type { DatePickerTriggerProps } from './DatePicker.types';
 import { datePickerTriggerMotionVariants, datePickerTriggerVariants } from './DatePicker.variants';
@@ -26,14 +27,16 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
     const motion = useDefaultMotion(defaultMotion);
     const isGhost = preset === 'ghost';
     const valueId = React.useId();
-    // Named from outside (`aria-label`, `aria-labelledby` or a `<label htmlFor>` on `id`), the
-    // button no longer announces its content, so the selected value becomes its description.
-    // Unnamed, the value already is the name; describing it again would read it twice.
+    // Keep: a button named from outside no longer reads its content, so the value describes it.
     const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || props.id);
     const describedBy =
       [ariaDescribedBy, isNamedExternally && value ? valueId : undefined]
         .filter(Boolean)
         .join(' ') || undefined;
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': describedBy,
+      'aria-invalid': props['aria-invalid'],
+    });
 
     return (
       <button
@@ -47,44 +50,46 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
         type="button"
         data-slot="date-picker-trigger"
         {...props}
-        aria-describedby={describedBy}
+        {...fieldAria}
       >
-        <TextInput
-          size={size}
-          preset={preset}
-          variant={variant}
-          disabled={disabled}
-          defaultMotion={motion}
-          className={datePickerTriggerVariants({ preset, variant })}
-        >
-          {isGhost && (
-            <TextInput.Prefix inner>
-              <TextInput.Icon
-                icon={RiCalendarLine}
-                className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
-              />
-            </TextInput.Prefix>
-          )}
-          <TextInput.Input
-            placeholder={placeholder}
-            value={value}
-            readOnly
-            tabIndex={-1}
-            aria-hidden
-            className="cursor-pointer"
-          />
-          <span id={valueId} className="sr-only">
-            {value || placeholder}
-          </span>
-          {!isGhost && (
-            <TextInput.Suffix inner>
-              <TextInput.Icon
-                icon={RiCalendarLine}
-                className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
-              />
-            </TextInput.Suffix>
-          )}
-        </TextInput>
+        <FormFieldControlReset>
+          <TextInput
+            size={size}
+            preset={preset}
+            variant={variant}
+            disabled={disabled}
+            defaultMotion={motion}
+            className={datePickerTriggerVariants({ preset, variant })}
+          >
+            {isGhost && (
+              <TextInput.Prefix inner>
+                <TextInput.Icon
+                  icon={RiCalendarLine}
+                  className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
+                />
+              </TextInput.Prefix>
+            )}
+            <TextInput.Input
+              placeholder={placeholder}
+              value={value}
+              readOnly
+              tabIndex={-1}
+              aria-hidden
+              className="cursor-pointer"
+            />
+            <span id={valueId} className="sr-only">
+              {value || placeholder}
+            </span>
+            {!isGhost && (
+              <TextInput.Suffix inner>
+                <TextInput.Icon
+                  icon={RiCalendarLine}
+                  className={cn('text-ws-dynamic-secondary-default', size === 'lg' && 'size-ws-11')}
+                />
+              </TextInput.Suffix>
+            )}
+          </TextInput>
+        </FormFieldControlReset>
       </button>
     );
   },

@@ -1,18 +1,13 @@
 import { cva } from 'class-variance-authority';
 import { cn } from 'src/lib/utils';
 
-/**
- * Viewport gutter, applied on both axes. `100%` (not `100vw`/`100vh`) resolves
- * against the initial containing block on a fixed element, so it excludes the
- * scrollbar. `--spacing-ws-5` = 8px, matching Sidepanel's inset.
- */
+// Keep: on a fixed element 100% excludes the scrollbar, 100vw and 100vh do not.
 const VIEWPORT_INSET =
   'w-[calc(100%-2*var(--spacing-ws-5))] max-h-[calc(100%-2*var(--spacing-ws-5))]';
 
 export const modalContainerVariants = cva(
   cn(
     'rounded-ws-container-md z-ws-modal fixed top-1/2 left-1/2 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden border',
-    // Figma draws every generic Modal frame at 600px wide.
     'max-w-[600px]',
     VIEWPORT_INSET,
     'bg-ws-static-overlay text-ws-static-base border-ws-dynamic-secondary-default shadow-ws-high',

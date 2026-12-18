@@ -3,10 +3,10 @@ import { forwardRef, useEffect, useId } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { AvatarProps, AvatarWithSubComponents } from './Avatar.types';
-import { selectionRingVariants } from './Avatar.variants';
+import { groupItemVariants, selectionRingVariants } from './Avatar.variants';
 import { AvatarAgent } from './AvatarAgent';
 import { AvatarGroup } from './AvatarGroup';
-import { useAvatarGroupContext } from './AvatarGroup.context';
+import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './AvatarGroup.context';
 import { AvatarIcon } from './AvatarIcon';
 import { AvatarImage } from './AvatarImage';
 import { AvatarInitials } from './AvatarInitials';
@@ -39,10 +39,23 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     ref,
   ) => {
     const context = useAvatarGroupContext();
+    const hues = useAvatarGroupHues();
     const label = rest['aria-label'];
     const labelledBy = rest['aria-labelledby'];
     const named = Boolean(label || labelledBy);
     const statusId = useId();
+    if (hues && color) hues.pin(color);
+    const order = hues?.order(statusId);
+    const groupColor =
+      hues && !color && !context?.color && initials && !src
+        ? hues.pick(statusId, initials)
+        : undefined;
+    useEffect(() => {
+      if (!hues || !groupColor) return undefined;
+      hues.claim(statusId, groupColor);
+      return () => hues.release(statusId);
+    }, [hues, statusId, groupColor]);
+
     const unnamedButton = Boolean(onClick) && !named && !agent && !initials && !(src && alt);
 
     useEffect(() => {
@@ -79,7 +92,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
             size={size}
             shape={shape}
             status={status}
-            color={color}
+            color={color ?? groupColor}
             className={className}
           />
         );
@@ -94,6 +107,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
         ref={ref}
         className={cn(
           'relative inline-flex',
+          groupItemVariants({ layout: context?.layout }),
           onClick &&
             'focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default cursor-pointer',
         )}
@@ -103,19 +117,18 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
             ? (event) => {
                 if (event.key !== 'Enter' && event.key !== ' ') return;
                 event.preventDefault();
-                // Dispatch a real click so `onClick` always receives a genuine
-                // MouseEvent rather than a keyboard event wearing its type.
+                // Keep: a real click, so onClick receives a MouseEvent, not a keyboard event.
                 event.currentTarget.click();
               }
             : undefined
         }
-        // A labelled avatar is an image of that person or thing; `aria-label`
-        // on a bare span would be ignored.
+        // Keep: aria-label on a span without a role is ignored.
         role={onClick ? 'button' : named ? 'img' : undefined}
         tabIndex={onClick ? 0 : undefined}
         data-slot="avatar"
         {...rest}
-        // Children of an img or button are not read, so the status joins the name.
+        style={order === undefined ? rest.style : { ...rest.style, ...avatarOrderStyle(order) }}
+        // Keep: children of an img or a button are not read, so the status joins the name.
         aria-label={label && status ? `${label}, ${status}` : label}
         aria-labelledby={labelledBy && status ? `${labelledBy} ${statusId}` : labelledBy}
       >

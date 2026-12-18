@@ -1,9 +1,8 @@
-import { Card } from '@wideset/react';
+import { Card, TextLink } from '@wideset/react';
 import { useId } from 'react';
 
 import { Code } from './code';
 import { fields, guide } from './data';
-import { TextLink } from './text-link';
 
 /**
  * Beside the steps: the columns Orbit reads, as the help article lists them, so the file can be
@@ -40,7 +39,11 @@ export function FileGuide() {
             ))}
           </dl>
           <p className="typography-body-md text-ws-static-subtle">
-            More in <TextLink href={guide.href}>{guide.title}</TextLink>.
+            More in{' '}
+            <TextLink underline="hover" href={guide.href}>
+              {guide.title}
+            </TextLink>
+            .
           </p>
         </Card.Content>
       </Card>

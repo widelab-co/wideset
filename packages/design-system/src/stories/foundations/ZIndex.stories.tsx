@@ -22,8 +22,6 @@ const Code = ({ children }: { children: React.ReactNode }) => (
   </code>
 );
 
-// ── Data ────────────────────────────────────────────────────────────────────
-
 const BANDS: { name: string; value: number; usage: string; components: string }[] = [
   {
     name: 'deep',
@@ -81,8 +79,6 @@ const BANDS: { name: string; value: number; usage: string; components: string }[
   },
 ];
 
-// ── Page ────────────────────────────────────────────────────────────────────
-
 const cell: React.CSSProperties = {
   padding: '10px 12px',
   borderBottom: '1px solid var(--ws-static-stroke-base)',
@@ -133,7 +129,6 @@ function BandsTable() {
   );
 }
 
-/** Every band rendered as an overlapping card, so the order is visible without reading numbers. */
 function Stack() {
   const visible = BANDS.filter((band) => band.value > 1);
   return (
@@ -219,8 +214,6 @@ type Story = StoryObj;
 
 export const Bands: Story = { render: () => <ZIndexPage /> };
 
-// ── Layers: every band at once ──────────────────────────────────────────────
-
 const ROWS = ['Redesign website', 'Launch mobile app', 'Token audit', 'Storybook docs'];
 
 const ShowToastButton = () => {
@@ -236,11 +229,6 @@ const ShowToastButton = () => {
   );
 };
 
-/**
- * The real stacking scenario: page content, a Sidepanel over it, a Modal opened from the panel and
- * floating content opened from the Modal. No Portal wrappers anywhere: each component carries its
- * band and portals itself.
- */
 function LayersPage() {
   return (
     <ToastProvider position="top-right">

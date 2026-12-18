@@ -14,9 +14,6 @@ const StatusModalTitle = ({ status, orientation, className, ...props }: StatusMo
   } = useStatusModal();
   const resolvedStatus = status ?? contextStatus;
   const resolvedOrientation = orientation ?? contextOrientation;
-  // Without a status badge there is no header row above the text, so in the
-  // horizontal layout the close button shares the title's line (Figma:
-  // Type=Neutral, Orientation=Horizontal -> Content is a ROW).
   const sharesRowWithClose =
     resolvedOrientation === 'horizontal' && resolvedStatus === 'neutral' && showCloseButton;
 

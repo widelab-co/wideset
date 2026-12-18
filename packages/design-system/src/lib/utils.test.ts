@@ -26,5 +26,4 @@ const cases: [string, string][] = [
   ['min-w-0 min-w-ws-11', 'min-w-ws-11'],
   ['max-h-ws-forms-md max-h-none', 'max-h-none'],
 ];
-// Wideset token classes must still resolve conflicts like plain Tailwind classes do.
 test.each(cases)('cn(%s)', (input, out) => expect(cn(input)).toBe(out));

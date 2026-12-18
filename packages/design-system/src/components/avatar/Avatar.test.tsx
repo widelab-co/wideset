@@ -1,6 +1,7 @@
 import { RiBugLine } from '@remixicon/react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Avatar } from './Avatar';
@@ -51,7 +52,6 @@ describe('Avatar', () => {
     });
 
     it('should show one letter in an image fallback at xs and sm', () => {
-      // jsdom never loads the image, so the fallback renders.
       const { rerender } = render(<Avatar src="/photo.jpg" alt="" initials="AS" size="sm" />);
       expect(screen.getByText('A')).toBeInTheDocument();
       rerender(<Avatar src="/photo.jpg" alt="" initials="AS" size="md" />);
@@ -200,7 +200,6 @@ describe('Avatar', () => {
         </Avatar.Group>,
       );
 
-      // The whole point of placing the badge by hand: 198 people, 2 elements.
       expect(screen.getByText('+196')).toBeInTheDocument();
     });
 
@@ -305,8 +304,6 @@ describe('Avatar', () => {
   });
 
   describe('Focus ring', () => {
-    // A bare `wds-focus-visible` draws the outline all the time; the
-    // `focus-visible:` variant keeps it to keyboard focus.
     const ringClasses = (element: Element) =>
       element.className
         .split(/\s+/)
@@ -357,9 +354,6 @@ describe('Avatar', () => {
     });
 
     it('should keep the ring off the masked avatar box', () => {
-      // The avatar box is masked whenever a status dot is present, and a mask
-      // clips the element's outline too — the ring computed correctly there but
-      // never painted.
       const { container } = render(<Avatar initials="WD" selected status="online" />);
 
       expect(screen.getByText('WD').className).not.toContain('outline-2');
@@ -372,8 +366,6 @@ describe('Avatar', () => {
       const cls = ringOf(container)?.className ?? '';
 
       expect(cls).toContain('mask-[radial-gradient');
-      // Without `no-clip` the mask clips to the border box and takes the
-      // outline — which sits outside it — away entirely.
       expect(cls).toContain('[mask-clip:no-clip]');
     });
 
@@ -386,8 +378,6 @@ describe('Avatar', () => {
     it('should leave the status dot outside the ring mask', () => {
       const { container } = render(<Avatar initials="WD" selected status="online" />);
 
-      // The dot is a sibling of the ring, not a descendant, so the notch cannot
-      // erase it.
       const ring = ringOf(container) as HTMLElement;
 
       expect(ring.contains(screen.getByText('online'))).toBe(false);
@@ -415,7 +405,6 @@ describe('Avatar', () => {
   });
 
   describe('Group ring', () => {
-    // Which avatars a row group rings; the ring itself is in the snapshots.
     const grouped = () => vi.mocked(avatarVariants).mock.calls.map(([props]) => props?.grouped);
 
     beforeEach(() => {
@@ -484,8 +473,6 @@ describe('Avatar', () => {
     });
 
     it('should not reserve a hue for an avatar that renders an image', () => {
-      // An image avatar paints no hue, so reserving one for its `initials`
-      // fallback pushes a real sibling off the colour it hashed to.
       render(
         <Avatar.Group>
           <Avatar alt="" initials="AB" src="https://example.com/a.png" />
@@ -680,9 +667,6 @@ describe('Avatar', () => {
     });
 
     it('should not map stepped initials onto stepped hues', () => {
-      // Guards the hash, not the palette. `h * 31 + c` is linear once reduced
-      // mod 13, so `AA..AG` came out 0,1,2,3,4,5,6 and a row of avatars walked
-      // neighbouring colours. No palette order can fix that — only avalanche can.
       const stepped = ['AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG'];
       const indices = stepped.map((value) => AVATAR_COLORS.indexOf(getAvatarColor(value)));
       const deltas = indices.slice(1).map((value, i) => value - indices[i]);
@@ -700,8 +684,6 @@ describe('Avatar', () => {
       }
 
       expect(counts.size).toBe(AVATAR_COLORS.length);
-      // 676 initials over 13 hues; a linear hash lands exactly on 52 every time,
-      // so the bound is deliberately loose — this asks for no starved hue.
       expect(Math.min(...counts.values())).toBeGreaterThan(20);
     });
 
@@ -874,5 +856,140 @@ describe('Avatar data-slot', () => {
     expect(container.querySelector('[data-slot="avatar-icon"]')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="avatar-agent"]')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="avatar-more"]')).toBeInTheDocument();
+  });
+});
+
+describe('Avatar.Group with avatars wrapped in a component of the consumer', () => {
+  const people = [
+    { name: 'Dana Smith', initials: 'DS' },
+    { name: 'Dan Sully', initials: 'DS' },
+    { name: 'Ana Bell', initials: 'AB' },
+  ];
+  const UserAvatar = ({ person }: { person: (typeof people)[number] }) => (
+    <Avatar initials={person.initials} aria-label={person.name} />
+  );
+  const huesIn = (container: HTMLElement) =>
+    [...container.querySelectorAll('[data-slot="avatar-initials"]')].map(
+      (element) => element.className.match(/bg-ws-non-semantic-([a-z]+)-subtle/)?.[1],
+    );
+
+  it('gives wrapped avatars the same distinct hues as direct ones', () => {
+    const direct = render(
+      <Avatar.Group>
+        {people.map((person) => (
+          <Avatar key={person.name} initials={person.initials} aria-label={person.name} />
+        ))}
+      </Avatar.Group>,
+    ).container;
+    const wrapped = render(
+      <Avatar.Group>
+        {people.map((person) => (
+          <UserAvatar key={person.name} person={person} />
+        ))}
+      </Avatar.Group>,
+    ).container;
+
+    expect(huesIn(wrapped)).toEqual(huesIn(direct));
+    expect(new Set(huesIn(wrapped)).size).toBe(people.length);
+  });
+
+  it('keeps a hue when one avatar re-renders on its own', async () => {
+    const Toggle = () => {
+      const [selected, setSelected] = useState(false);
+      return (
+        <Avatar
+          initials="DS"
+          aria-label="Dana"
+          selected={selected}
+          onClick={() => setSelected(true)}
+        />
+      );
+    };
+    const { container } = render(
+      <Avatar.Group>
+        <Avatar initials="DS" aria-label="Dan" />
+        <Toggle />
+      </Avatar.Group>,
+    );
+    const before = huesIn(container);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Dana' }));
+
+    expect(huesIn(container)).toEqual(before);
+    expect(new Set(before).size).toBe(2);
+  });
+
+  it('frees the hue of an avatar that unmounts', async () => {
+    const Swap = () => {
+      const [round, setRound] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setRound((value) => value + 1)}>
+            Swap
+          </button>
+          <Avatar key={round} initials="DS" aria-label="Dana" />
+        </>
+      );
+    };
+    const { container } = render(
+      <Avatar.Group>
+        <Avatar initials="DS" aria-label="Dan" />
+        <Swap />
+      </Avatar.Group>,
+    );
+
+    for (let round = 0; round < AVATAR_COLORS.length; round += 1) {
+      await userEvent.click(screen.getByRole('button', { name: 'Swap' }));
+    }
+
+    expect(new Set(huesIn(container)).size).toBe(2);
+  });
+});
+
+describe('Avatar.Group stacking', () => {
+  it('numbers every avatar and the More badge in order, past twenty', () => {
+    const { container } = render(
+      <Avatar.Group>
+        {Array.from({ length: 22 }, (_, index) => (
+          <Avatar key={index} initials={`A${index}`} />
+        ))}
+        <Avatar.More>+3</Avatar.More>
+      </Avatar.Group>,
+    );
+    const order = [
+      ...container.querySelectorAll<HTMLElement>('[data-slot="avatar-group"] > *'),
+    ].map((element) => element.style.getPropertyValue('--avatar-order'));
+    expect(order).toEqual(Array.from({ length: 23 }, (_, index) => String(index)));
+  });
+
+  it('stacks avatars inside wrappers by their own order, not the wrapper', () => {
+    const { container } = render(
+      <Avatar.Group>
+        <div data-testid="wrapper">
+          <Avatar initials="AB" aria-label="Ann" />
+        </div>
+        <div data-testid="wrapper">
+          <Avatar initials="CD" aria-label="Cid" />
+        </div>
+        <div data-testid="wrapper">
+          <Avatar.More>+3</Avatar.More>
+        </div>
+      </Avatar.Group>,
+    );
+    const stacked = [...container.querySelectorAll<HTMLElement>('[class*="--avatar-order"]')];
+
+    expect(stacked).toEqual([
+      screen.getByRole('img', { name: 'Ann' }),
+      screen.getByRole('img', { name: 'Cid' }),
+      screen.getByText('+3'),
+    ]);
+    expect(stacked.map((element) => element.style.getPropertyValue('--avatar-order'))).toEqual([
+      '0',
+      '1',
+      '2',
+    ]);
+    for (const wrapper of screen.getAllByTestId('wrapper')) {
+      expect(wrapper.style.getPropertyValue('--avatar-order')).toBe('');
+    }
   });
 });

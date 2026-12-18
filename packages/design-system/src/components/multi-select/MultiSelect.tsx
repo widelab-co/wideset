@@ -2,7 +2,6 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
-  type ComponentRef,
   forwardRef,
   isValidElement,
   type KeyboardEvent,
@@ -23,21 +22,20 @@ import { SelectContext } from '../select/Select.context';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
+  selectSearchVariants,
   selectTriggerClearButtonVariants,
   selectTriggerClearPaddingVariants,
 } from '../select/Select.variants';
 import { SelectContent } from '../select/SelectContent';
 import { SelectTrigger } from '../select/SelectTrigger';
-import type {
-  MultiSelectContentProps,
-  MultiSelectGroupProps,
-  MultiSelectLabelProps,
-  MultiSelectProps,
-  MultiSelectSeparatorProps,
-  MultiSelectTriggerProps,
-} from './MultiSelect.types';
+import type { MultiSelectProps } from './MultiSelect.types';
 import { multiSelectTriggerVariants, multiSelectValueRowVariants } from './MultiSelect.variants';
+import { MultiSelectContent } from './MultiSelectContent';
+import { MultiSelectGroup } from './MultiSelectGroup';
+import { MultiSelectLabel } from './MultiSelectLabel';
 import { MultiSelectOption } from './MultiSelectOption';
+import { MultiSelectSeparator } from './MultiSelectSeparator';
+import { MultiSelectTrigger } from './MultiSelectTrigger';
 import { MultiSelectValue } from './MultiSelectValue';
 
 const SELECT_ALL_VALUE = 'wideset_multi_select_all' as const;
@@ -157,8 +155,6 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
       return;
     }
 
-    // setSelected also reports the new list through onValueChange, so it takes a value, not a
-    // function; selectedValues is the controlled value when there is one.
     // eslint-disable-next-line no-restricted-syntax
     setSelected([...selectedValues, optionValue]);
   };
@@ -353,7 +349,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
                 <>
                   <Search
                     ref={searchRef}
-                    className="m-ws-5 w-auto shrink-0"
+                    className={selectSearchVariants()}
                     value={searchQuery}
                     onChange={handleFilterChange}
                     onClear={handleSearchClear}
@@ -431,38 +427,10 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
 }) as MultiSelectWithSubComponents;
 
 MultiSelect.displayName = 'MultiSelect';
-
-export const MultiSelectTrigger = forwardRef<
-  ComponentRef<typeof DropdownMenu.Trigger>,
-  MultiSelectTriggerProps
->((props, ref) => <DropdownMenu.Trigger ref={ref} data-slot="multi-select-trigger" {...props} />);
-MultiSelectTrigger.displayName = 'MultiSelect.Trigger';
 MultiSelect.Trigger = MultiSelectTrigger;
-export const MultiSelectContent = forwardRef<
-  ComponentRef<typeof SelectContent>,
-  MultiSelectContentProps
->((props, ref) => <SelectContent ref={ref} data-slot="multi-select-content" {...props} />);
-MultiSelectContent.displayName = 'MultiSelect.Content';
 MultiSelect.Content = MultiSelectContent;
 MultiSelect.Value = MultiSelectValue;
 MultiSelect.Option = MultiSelectOption;
-export const MultiSelectGroup = forwardRef<
-  ComponentRef<typeof DropdownMenu.Group>,
-  MultiSelectGroupProps
->((props, ref) => <DropdownMenu.Group ref={ref} data-slot="multi-select-group" {...props} />);
-MultiSelectGroup.displayName = 'MultiSelect.Group';
 MultiSelect.Group = MultiSelectGroup;
-export const MultiSelectLabel = forwardRef<
-  ComponentRef<typeof DropdownMenu.Label>,
-  MultiSelectLabelProps
->((props, ref) => <DropdownMenu.Label ref={ref} data-slot="multi-select-label" {...props} />);
-MultiSelectLabel.displayName = 'MultiSelect.Label';
 MultiSelect.Label = MultiSelectLabel;
-export const MultiSelectSeparator = forwardRef<
-  ComponentRef<typeof DropdownMenu.Separator>,
-  MultiSelectSeparatorProps
->((props, ref) => (
-  <DropdownMenu.Separator ref={ref} data-slot="multi-select-separator" {...props} />
-));
-MultiSelectSeparator.displayName = 'MultiSelect.Separator';
 MultiSelect.Separator = MultiSelectSeparator;

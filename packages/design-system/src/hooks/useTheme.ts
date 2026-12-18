@@ -1,13 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-/*
-  The `dark` class on <html> is the source of truth, read through useSyncExternalStore:
-  - on the server there is no `document`, so React uses getServerSnapshot and nothing here is read;
-  - during hydration React starts from that same server value and then switches to the real one,
-    which avoids a hydration mismatch when the page is already dark;
-  - every caller subscribes to the class, so two components using the hook, or code that changes
-    the class directly, stay in sync.
-*/
+// Keep: the server snapshot holds until hydration, so an already dark page does not mismatch.
 const isDark = () => document.documentElement.classList.contains('dark');
 const isDarkOnServer = () => false;
 

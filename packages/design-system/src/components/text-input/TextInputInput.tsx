@@ -2,6 +2,7 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import React from 'react';
 import { cn } from 'src/lib/utils';
 
+import { useFormFieldControl } from '../form-field/FormField.context';
 import { useTextInputContext } from './TextInput.context';
 import type { TextInputInputProps } from './TextInput.types';
 import { textInputInputVariants } from './TextInput.variants';
@@ -19,22 +20,27 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
       handleChange,
     } = useTextInputContext();
     const composedRef = useComposedRefs(inputRef, forwardedInputRef, ref);
+    const fieldAria = useFormFieldControl({
+      'aria-describedby': ownProps['aria-describedby'] ?? inputProps?.['aria-describedby'],
+      'aria-invalid':
+        ownProps['aria-invalid'] ??
+        inputProps?.['aria-invalid'] ??
+        (variant === 'danger' || undefined),
+    });
 
     return (
       <input
         ref={composedRef}
         data-slot="text-input-input"
         type="text"
-        // Before the spreads, so an explicit `aria-invalid` (even `false`) wins.
         aria-invalid={variant === 'danger' || undefined}
         data-disabled={disabled}
         disabled={disabled}
-        // Root wiring first, then the root's input props, then this part's own:
-        // an explicit `value`/`onChange` here still wins (a display-only trigger, say).
         value={currentValue}
         onChange={handleChange}
         {...inputProps}
         {...ownProps}
+        {...fieldAria}
         className={cn(textInputInputVariants({ size }), className)}
       />
     );

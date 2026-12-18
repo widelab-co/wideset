@@ -5,6 +5,7 @@ import {
   Card,
   cn,
   IconButton,
+  TextLink,
   ToastProvider,
   useToast,
 } from '@wideset/react';
@@ -19,7 +20,6 @@ import { ProfileFacts } from './profile-facts';
 import { ProfileHeader } from './profile-header';
 import { Section } from './section';
 import { ProfileSidebar } from './sidebar';
-import { TextLink } from './text-link';
 
 /** One column of the page: the header and the body share its edges. */
 const COLUMN = 'px-ws-14 mx-auto w-full max-w-[80rem]';
@@ -29,19 +29,31 @@ const firstName = profile.name.split(' ')[0];
 const CONTACT = [
   {
     label: 'E-mail',
-    value: <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>,
+    value: (
+      <TextLink underline="hover" href={`mailto:${profile.email}`}>
+        {profile.email}
+      </TextLink>
+    ),
   },
   {
     label: 'Phone',
     value: (
-      <TextLink href={`tel:${profile.phone.replace(/\s/g, '')}`} className="tabular-nums">
+      <TextLink
+        underline="hover"
+        href={`tel:${profile.phone.replace(/\s/g, '')}`}
+        className="tabular-nums"
+      >
         {profile.phone}
       </TextLink>
     ),
   },
   {
     label: 'Calendar',
-    value: <TextLink href={`#meet/${profile.id}`}>Book a meeting</TextLink>,
+    value: (
+      <TextLink underline="hover" href={`#meet/${profile.id}`}>
+        Book a meeting
+      </TextLink>
+    ),
   },
 ];
 

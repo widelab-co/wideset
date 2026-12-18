@@ -1,6 +1,5 @@
 import type { AvatarCommonProps } from './Avatar.types';
 
-/** Below 32px two letters crowd the circle: Figma draws one letter there, so xs and sm show the first. */
 const ONE_LETTER_SIZES = new Set<AvatarCommonProps['size']>(['xs', 'sm']);
 
 /**
@@ -12,11 +11,7 @@ export const getVisibleInitials = (initials: string, size: AvatarCommonProps['si
   return firstGrapheme(initials.trim());
 };
 
-/**
- * The first user-perceived character: "कि" keeps its vowel sign, "👩🏽‍💻" stays whole.
- * `Intl.Segmenter` is missing from older browsers (Firefox before 125); there it falls back to
- * the first code point, which still keeps "Ł" or a single-code-point emoji whole.
- */
+// Keep: Intl.Segmenter is missing before Firefox 125; there it falls back to the first code point.
 const firstGrapheme = (text: string): string => {
   if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
     const [first] = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text);

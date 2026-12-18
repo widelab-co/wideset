@@ -22,7 +22,6 @@ export const SpreadsheetCell = React.forwardRef<HTMLTableCellElement, Spreadshee
     return (
       <td
         ref={ref}
-        // A td in a grid is a gridcell to browsers already; the role says so to every tool.
         role="gridcell"
         data-slot="spreadsheet-cell"
         title={title}

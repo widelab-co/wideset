@@ -1,7 +1,8 @@
 // TODO(custom): page header (title, a line of facts, the call's state on the right); no PageHeader in Wideset.
+import { TextLink } from '@wideset/react';
+
 import { call } from './data';
 import { formatClock } from './format';
-import { TextLink } from './text-link';
 
 type CallHeaderProps = {
   /** Seconds since the call started, or nothing before it connects. */
@@ -32,7 +33,10 @@ export function CallHeader({ elapsed, recording, count }: CallHeaderProps) {
         <h1 className="typography-title-sm text-ws-static-strong">{call.title}</h1>
         <p className="typography-body-md text-ws-static-subtle gap-ws-5 flex flex-wrap items-center">
           <span>
-            Deal <TextLink href={`#${call.deal.id}`}>{call.deal.name}</TextLink>
+            Deal{' '}
+            <TextLink underline="hover" href={`#${call.deal.id}`}>
+              {call.deal.name}
+            </TextLink>
           </span>
           <Dot />
           <span className="tabular-nums">{count} people</span>

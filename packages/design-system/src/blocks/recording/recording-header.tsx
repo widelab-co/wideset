@@ -8,12 +8,11 @@ import {
   RiMoreFill,
   RiShareLine,
 } from '@remixicon/react';
-import { Avatar, Button, DropdownMenu, IconButton, ListItem } from '@wideset/react';
+import { Avatar, Button, DropdownMenu, IconButton, ListItem, TextLink } from '@wideset/react';
 
 import { call, speakers } from './data';
 import { formatDateTime, formatLength } from './format';
 import { PersonAvatar } from './person-avatar';
-import { TextLink } from './text-link';
 
 const MENU: { label: string; icon: RemixiconComponentType }[] = [
   { label: 'Copy link', icon: RiLinkM },
@@ -59,7 +58,10 @@ export function RecordingHeader() {
           <span className="tabular-nums">{formatLength(call.duration)}</span>
           <Dot />
           <span>
-            Deal <TextLink href={`#${call.deal.id}`}>{call.deal.name}</TextLink>
+            Deal{' '}
+            <TextLink underline="hover" href={`#${call.deal.id}`}>
+              {call.deal.name}
+            </TextLink>
           </span>
         </div>
       </div>

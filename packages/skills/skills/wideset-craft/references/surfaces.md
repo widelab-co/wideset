@@ -23,7 +23,7 @@ and status colours keep their meaning because they are not used for decoration.
 ### Do / don't
 
 - Do: one filled primary per view; the second action `variant="secondary" preset="border"`.
-- Do: links and inline actions as `LinkButton` or ghost buttons, not brand-coloured text you style.
+- Do: a link inside a sentence as `TextLink`; other links and inline actions as `LinkButton` or ghost buttons, not brand-coloured text you style.
 - Don't: brand-coloured icons, headings, card borders or backgrounds "to add personality".
 - Don't: a second filled primary in the same view. Two equal buttons mean you have not decided.
 - Don't: status colour as decoration (a green "Active" heading, a red icon on a neutral setting).

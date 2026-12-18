@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type React from 'react';
 
-// ── Shared style constants ──────────────────────────────────────────────────
-
 const SANS = 'var(--font-ws-sans, Inter, system-ui, sans-serif)';
 const MONO = 'ui-monospace, "SFMono-Regular", monospace';
 
@@ -55,8 +53,6 @@ const Code = ({ children }: { children: React.ReactNode }) => (
     {children}
   </code>
 );
-
-// ── Chips ───────────────────────────────────────────────────────────────────
 
 function ColorChip({ token, size = 40, label }: { token: string; size?: number; label?: string }) {
   return (
@@ -179,8 +175,6 @@ function Section({ children }: { children: React.ReactNode }) {
   return <section>{children}</section>;
 }
 
-// ── 1. Primitive palettes (real, sparse steps from tokens) ──────────────────
-
 const PALETTE_STEPS: Record<string, number[]> = {
   brand: [300, 400, 500, 600, 700, 800, 900, 1100],
   neutral: [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100],
@@ -249,8 +243,6 @@ function PrimitivePalettesPage() {
   );
 }
 
-// ── 2. Dynamic fill ─────────────────────────────────────────────────────────
-
 const FILL_ROLES = [
   { role: 'primary', label: 'Primary', description: 'Brand — violet' },
   { role: 'secondary', label: 'Secondary', description: 'Neutral — ghost' },
@@ -318,8 +310,6 @@ function DynamicFillPage() {
   );
 }
 
-// ── 3. Dynamic stroke ───────────────────────────────────────────────────────
-
 const STROKE_ROLES = [
   { role: 'primary', label: 'Primary', description: 'Brand border — focus rings, active states' },
   { role: 'secondary', label: 'Secondary', description: 'Neutral — default input borders' },
@@ -380,8 +370,6 @@ function DynamicStrokePage() {
     </div>
   );
 }
-
-// ── 4. Dynamic text ─────────────────────────────────────────────────────────
 
 const TEXT_ROLES = [
   { role: 'primary', label: 'Primary', description: 'Brand text — links, active labels' },
@@ -511,8 +499,6 @@ function DynamicTextPage() {
   );
 }
 
-// ── 5. Semantic status ──────────────────────────────────────────────────────
-
 const STATUS_ROLES = [
   { key: 'positive', label: 'Positive', description: 'Success / done' },
   { key: 'negative', label: 'Negative', description: 'Error / danger' },
@@ -628,8 +614,6 @@ function SemanticStatusPage() {
   );
 }
 
-// ── 6. Accent colors (non-semantic) ─────────────────────────────────────────
-
 const ACCENT_KEYS = [
   'brand',
   'blue',
@@ -739,8 +723,6 @@ function AccentColorsPage() {
     </div>
   );
 }
-
-// ── Storybook meta ──────────────────────────────────────────────────────────
 
 const meta: Meta = {
   title: 'Foundation/Colors',

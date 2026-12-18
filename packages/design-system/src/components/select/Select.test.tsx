@@ -295,7 +295,6 @@ describe('Select', () => {
     });
   });
 
-  // Ghost reads as a value, not a boxed control (an issue's properties, a table cell).
   describe('Ghost preset', () => {
     const withPrefix = [
       { label: 'Marek Zieliński', value: 'marek', prefix: <Avatar size="xs" initials="MZ" /> },
@@ -325,7 +324,6 @@ describe('Select', () => {
       render(
         <Select options={withPrefix} defaultValue="marek" preset="ghost" aria-label="Owner" />,
       );
-      // Found by the avatar, not its initials: small avatars draw one letter.
       const avatar = screen
         .getByRole('combobox', { name: 'Owner' })
         .querySelector('[data-slot="avatar"]');
@@ -334,8 +332,6 @@ describe('Select', () => {
     });
   });
 
-  // A field reads left to right on one line: a <button> centres and wraps by default, so a long
-  // value next to a prefix once broke onto two centred lines.
   describe('Long values', () => {
     const longOptions = [
       {

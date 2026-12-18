@@ -333,7 +333,6 @@ describe('SplitButton', () => {
   });
 });
 
-// Snapshot Tests
 describe('SplitButton Snapshots', () => {
   const presets: Array<'filled' | 'border'> = ['filled', 'border'];
   const sizes: Array<'xs' | 'sm' | 'md' | 'lg'> = ['xs', 'sm', 'md', 'lg'];

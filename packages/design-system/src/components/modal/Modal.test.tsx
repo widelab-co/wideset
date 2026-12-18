@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
@@ -93,6 +93,22 @@ describe('Modal', () => {
     await waitFor(() => {
       expect(getByLabelText('Close modal')).toBeInTheDocument();
     });
+  });
+
+  it('puts the close button last in the tab order', async () => {
+    render(
+      <Modal defaultOpen>
+        <Modal.Content>
+          <Modal.Title>Delete project</Modal.Title>
+          <Button>Delete</Button>
+        </Modal.Content>
+      </Modal>,
+    );
+
+    const buttons = within(await screen.findByRole('dialog')).getAllByRole('button');
+    expect(
+      buttons.map((button) => button.getAttribute('aria-label') ?? button.textContent),
+    ).toEqual(['Delete', 'Close modal']);
   });
 
   it('keeps Modal.Close working as a pass-through with asChild', async () => {

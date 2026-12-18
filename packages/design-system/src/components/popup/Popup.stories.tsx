@@ -190,8 +190,16 @@ export const Sections: Story = exampleStory(SectionsExample, sectionsSource);
 
 export const Positions: Story = exampleStory(PositionsExample, positionsSource);
 
+const getPopupContainerArgs = (args: PopupStoryArgs): PopupContainerProps => {
+  const containerArgs = { ...args };
+  delete containerArgs.open;
+  delete containerArgs.onOpenChange;
+  return containerArgs;
+};
+
 export const Header: Story = {
   parameters: {
+    controls: { exclude: ['open'] },
     docs: {
       description: {
         story:
@@ -199,21 +207,14 @@ export const Header: Story = {
       },
     },
   },
-  render: function Render({ open = false, onOpenChange, ...args }) {
-    const [, updateArgs] = useArgs<PopupStoryArgs>();
+  render: (args) => {
     return (
       <div className={storyLayoutClassName}>
-        <Popup
-          open={open}
-          onOpenChange={(nextOpen) => {
-            updateArgs({ open: nextOpen });
-            onOpenChange?.(nextOpen);
-          }}
-        >
+        <Popup>
           <Popup.Trigger asChild>
             <Button size="md">Open popup</Button>
           </Popup.Trigger>
-          <Popup.Container {...args}>
+          <Popup.Container {...getPopupContainerArgs(args)}>
             <Popup.Header>
               <div className="gap-ws-5 flex items-center justify-between">
                 <Popup.Title>Popup Title</Popup.Title>
@@ -244,6 +245,7 @@ export const Header: Story = {
 
 export const Footer: Story = {
   parameters: {
+    controls: { exclude: ['open'] },
     docs: {
       description: {
         story:
@@ -251,21 +253,14 @@ export const Footer: Story = {
       },
     },
   },
-  render: function Render({ open = false, onOpenChange, ...args }) {
-    const [, updateArgs] = useArgs<PopupStoryArgs>();
+  render: (args) => {
     return (
       <div className={storyLayoutClassName}>
-        <Popup
-          open={open}
-          onOpenChange={(nextOpen) => {
-            updateArgs({ open: nextOpen });
-            onOpenChange?.(nextOpen);
-          }}
-        >
+        <Popup>
           <Popup.Trigger asChild>
             <Button size="md">Open popup</Button>
           </Popup.Trigger>
-          <Popup.Container {...args}>
+          <Popup.Container {...getPopupContainerArgs(args)}>
             <Popup.Content>
               <Popup.Description>Popup description text</Popup.Description>
             </Popup.Content>
@@ -293,6 +288,7 @@ export const Footer: Story = {
 
 export const Content: Story = {
   parameters: {
+    controls: { exclude: ['open'] },
     docs: {
       description: {
         story:
@@ -300,21 +296,14 @@ export const Content: Story = {
       },
     },
   },
-  render: function Render({ open = false, onOpenChange, ...args }) {
-    const [, updateArgs] = useArgs<PopupStoryArgs>();
+  render: (args) => {
     return (
       <div className={storyLayoutClassName}>
-        <Popup
-          open={open}
-          onOpenChange={(nextOpen) => {
-            updateArgs({ open: nextOpen });
-            onOpenChange?.(nextOpen);
-          }}
-        >
+        <Popup>
           <Popup.Trigger asChild>
             <Button size="md">Open popup</Button>
           </Popup.Trigger>
-          <Popup.Container {...args}>
+          <Popup.Container {...getPopupContainerArgs(args)}>
             <Popup.Content>Simple content without header or footer.</Popup.Content>
           </Popup.Container>
         </Popup>
@@ -328,28 +317,22 @@ export const Content: Story = {
 
 export const Composition: Story = {
   parameters: {
+    controls: { exclude: ['open'] },
     docs: {
       description: {
         story:
-          'A persistent popup ignores outside clicks and Escape key presses. Use when the user must take an explicit action — e.g. confirming a destructive operation — before the popup can be dismissed.',
+          'A persistent popup stays open on Escape, outside clicks, and when focus moves outside. Use `Popup.Close` to dismiss it from inside.',
       },
     },
   },
-  render: function Render({ open = false, onOpenChange, ...args }) {
-    const [, updateArgs] = useArgs<PopupStoryArgs>();
+  render: (args) => {
     return (
       <div className={storyLayoutClassName}>
-        <Popup
-          open={open}
-          onOpenChange={(nextOpen) => {
-            updateArgs({ open: nextOpen });
-            onOpenChange?.(nextOpen);
-          }}
-        >
+        <Popup>
           <Popup.Trigger asChild>
             <Button size="md">Open persistent popup</Button>
           </Popup.Trigger>
-          <Popup.Container {...args}>
+          <Popup.Container {...getPopupContainerArgs(args)}>
             <Popup.Header>
               <Popup.Title>Persistent Popup</Popup.Title>
             </Popup.Header>

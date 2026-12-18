@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DateRange, OnSelectHandler } from 'react-day-picker';
+import { pl } from 'react-day-picker/locale';
+import { useArgs } from 'storybook/preview-api';
 
 import { exampleStory } from '../../stories/example';
 import { Calendar } from './Calendar';
@@ -17,6 +19,20 @@ type CalendarSingleProps = Extract<CalendarProps, { mode: 'single' }>;
 type CalendarRangeProps = Extract<CalendarProps, { mode: 'range' }>;
 
 type Story = StoryObj<typeof meta>;
+
+type SelectionArgs = {
+  mode?: CalendarProps['mode'];
+  selected?: unknown;
+  onSelect?: (...params: unknown[]) => void;
+};
+
+const selectionFitsMode = ({ mode, selected }: SelectionArgs) => {
+  if (mode === 'multiple') return Array.isArray(selected);
+  if (mode === 'range') {
+    return selected !== undefined && !(selected instanceof Date) && !Array.isArray(selected);
+  }
+  return selected instanceof Date;
+};
 
 const meta = {
   title: 'Components/Calendar',
@@ -140,7 +156,28 @@ export const Default: Story = {
       },
     },
   },
-  render: (args: CalendarProps) => <Calendar {...args} />,
+  render: function Interactive(args) {
+    const selectionArgs = args as SelectionArgs;
+    const [, updateArgs] = useArgs<SelectionArgs>();
+    const fitsMode = selectionFitsMode(selectionArgs);
+
+    useEffect(() => {
+      if (!fitsMode && selectionArgs.selected !== undefined) updateArgs({ selected: undefined });
+    }, [fitsMode, selectionArgs.selected, updateArgs]);
+
+    const handleSelect = (selected: unknown, ...rest: unknown[]) => {
+      updateArgs({ selected });
+      selectionArgs.onSelect?.(selected, ...rest);
+    };
+
+    const props = {
+      ...args,
+      selected: fitsMode ? selectionArgs.selected : undefined,
+      onSelect: handleSelect,
+    } as CalendarProps;
+
+    return <Calendar {...props} />;
+  },
   args: {
     showOutsideDays: false,
     footer: 'Pick a date',
@@ -194,4 +231,62 @@ export const Composition: Story = {
       />
     );
   },
+};
+
+export const Bounds: Story = {
+  render: Default.render,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Navigation stays between `startMonth` and `endMonth`. The arrows stop at a bound and keep focus, and the month and year grids dim what lies outside the range.',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    defaultMonth: new Date(2025, 5, 1),
+    startMonth: new Date(2024, 2, 1),
+    endMonth: new Date(2026, 9, 1),
+  } satisfies CalendarSingleProps,
+};
+
+export const Locale: Story = {
+  render: Default.render,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `locale`, the header and the month grid name months in that language, in the form used on their own ("styczeń", not "stycznia").',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    locale: pl,
+    defaultMonth: new Date(2025, 0, 1),
+  } satisfies CalendarSingleProps,
+};
+
+export const Formatters: Story = {
+  render: Default.render,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The header and the year grid name the month and year through `formatters.formatMonthDropdown` and `formatters.formatYearDropdown`.',
+      },
+    },
+  },
+  args: {
+    ...(Default.args as CalendarSingleProps),
+    footer: undefined,
+    defaultMonth: new Date(2025, 5, 1),
+    formatters: {
+      formatMonthDropdown: (month) => `M${month.getMonth() + 1}`,
+      formatYearDropdown: (year) => `Y${year.getFullYear()}`,
+    },
+  } satisfies CalendarSingleProps,
 };

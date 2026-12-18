@@ -20,7 +20,7 @@
       "name": "logic",
       "type": "registry:lib",
       "title": "Date helpers",
-      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber) shared by components.",
+      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber), the part-id registry (usePartIds), the mount flag (useHasMounted) and a layout effect that stays quiet on the server (useIsomorphicLayoutEffect) shared by components.",
       "files": [
         {
           "path": "src/logic/date.ts",
@@ -31,6 +31,21 @@
           "path": "src/logic/helpers.ts",
           "type": "registry:lib",
           "target": "lib/wideset/helpers.ts"
+        },
+        {
+          "path": "src/hooks/usePartIds.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/usePartIds.ts"
+        },
+        {
+          "path": "src/hooks/useHasMounted.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/useHasMounted.ts"
+        },
+        {
+          "path": "src/hooks/useIsomorphicLayoutEffect.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/useIsomorphicLayoutEffect.ts"
         },
         {
           "path": "src/consts.ts",
@@ -87,6 +102,19 @@
           "path": "src/motion/useShake.ts",
           "type": "registry:lib",
           "target": "lib/wideset/motion/useShake.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-modifier",
+      "type": "registry:hook",
+      "title": "useModifier",
+      "description": "The shortcut modifier on the user's platform: ⌘ on Apple devices, Ctrl elsewhere.",
+      "files": [
+        {
+          "path": "src/hooks/useModifier.ts",
+          "type": "registry:hook",
+          "target": "hooks/wideset/useModifier.ts"
         }
       ]
     },
@@ -478,6 +506,19 @@
       ]
     },
     {
+      "name": "form-field-control",
+      "type": "registry:component",
+      "title": "FormField control context",
+      "description": "Links the controls inside a FormField to its helper and error text.",
+      "files": [
+        {
+          "path": "src/components/form-field/FormField.context.tsx",
+          "type": "registry:component",
+          "target": "components/ui/wideset/form-field/FormField.context.tsx"
+        }
+      ]
+    },
+    {
       "name": "helper-text",
       "type": "registry:component",
       "title": "HelperText",
@@ -487,6 +528,19 @@
           "path": "src/components/helper-text/HelperText.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/helper-text/HelperText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:component",
+      "title": "Icon",
+      "description": "Icon renders the icon prop of every component, given as a Remix icon component or an element of one.",
+      "files": [
+        {
+          "path": "src/components/icon/Icon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/icon/Icon.tsx"
         }
       ]
     },
@@ -526,11 +580,6 @@
           "path": "src/components/inline-alert/InlineAlert.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/inline-alert/InlineAlert.tsx"
-        },
-        {
-          "path": "src/components/inline-alert/InlineAlert.hooks.ts",
-          "type": "registry:ui",
-          "target": "components/ui/wideset/inline-alert/InlineAlert.hooks.ts"
         }
       ]
     },
@@ -735,6 +784,19 @@
       ]
     },
     {
+      "name": "shortcut",
+      "type": "registry:ui",
+      "title": "Shortcut",
+      "description": "Shortcut shows the keyboard shortcut for an action: its keys, in the order they are pressed.",
+      "files": [
+        {
+          "path": "src/components/shortcut/Shortcut.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/shortcut/Shortcut.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -904,6 +966,19 @@
       ]
     },
     {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "TextLink",
+      "description": "TextLink is a link inside running text: it keeps the size and weight of the sentence around it and adds the primary colour and an underline.",
+      "files": [
+        {
+          "path": "src/components/text-link/TextLink.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/text-link/TextLink.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -983,6 +1058,19 @@
           "path": "src/components/tooltip/Tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/tooltip/Tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView",
+      "description": "TreeView shows a hierarchy whose levels fold open and shut, such as the files and folders of a repository.",
+      "files": [
+        {
+          "path": "src/components/tree-view/TreeView.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/tree-view/TreeView.tsx"
         }
       ]
     }

@@ -49,6 +49,24 @@ describe('TextInput', () => {
       expect(container.firstChild).toHaveAttribute('data-slot', 'search');
       expect(screen.getByRole('textbox')).toHaveAttribute('data-slot', 'text-input-input');
     });
+
+    it('keeps the affix content marker when a caller overrides a part slot', () => {
+      render(
+        <TextInput>
+          <TextInput.Input aria-label="Search" />
+          <TextInput.Suffix inner>
+            <TextInput.IconButton
+              data-slot="search-trigger"
+              icon={RiSearchLine}
+              aria-label="Search now"
+            />
+          </TextInput.Suffix>
+        </TextInput>,
+      );
+      const button = screen.getByRole('button', { name: 'Search now' });
+      expect(button).toHaveAttribute('data-slot', 'search-trigger');
+      expect(button).toHaveAttribute('data-affix-content', 'icon-button');
+    });
   });
 
   describe('Basic rendering', () => {
@@ -275,7 +293,6 @@ describe('TextInput', () => {
   });
 
   describe('TextInput.ClearButton', () => {
-    /** The field is controlled-only, so the harness owns the value. */
     const Clearable = ({
       initialValue = '',
       disabled,
@@ -392,8 +409,6 @@ describe('TextInput', () => {
 
     it('reports the cleared value through onChange', async () => {
       const user = userEvent.setup();
-      // The value is read inside the handler: a controlled input the parent does not
-      // update is restored to its `value` right after the event.
       const seen: string[] = [];
       const handleChange = vi.fn((event: React.ChangeEvent<HTMLInputElement>) => {
         seen.push(event.target.value);
@@ -768,7 +783,6 @@ describe('TextInput', () => {
   });
 });
 
-// Snapshot Tests
 describe('TextInput Snapshots', () => {
   const variants: Array<'primary' | 'danger'> = ['primary', 'danger'];
   const presets: Array<'border' | 'ghost'> = ['border', 'ghost'];

@@ -33,11 +33,6 @@ const iconsMap: Record<ToastStatus, typeof RiCheckboxCircleFill | null> = {
 const isToastSlot = (child: React.ReactNode, slot: React.ElementType) =>
   isValidElement(child) && child.type === slot;
 
-/**
- * True when the node is the slot itself or wraps one — an icon action composed
- * as `DropdownMenu > Trigger asChild > Toast.IconAction` still belongs in the
- * top-right actions cluster.
- */
 const containsToastSlot = (node: React.ReactNode, slot: React.ElementType): boolean => {
   if (isToastSlot(node, slot)) return true;
   if (!isValidElement(node)) return false;
@@ -105,9 +100,6 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(
         <ToastStateProvider state={{ status, variant }}>
           {isExpanded ? (
             <div className="flex flex-1 flex-col">
-              {/* Figma: 16px content inset on every side (root owns
-                  pt-ws-9), icon→text gap 12 — the dismiss X lands 16px from the
-                  top and right corner. */}
               <div className="gap-ws-7 px-ws-9 pb-ws-9 flex items-start">
                 {IconComponent && (
                   <IconComponent
@@ -133,8 +125,6 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(
                     </div>
 
                     {(iconActionSlots.length > 0 || onDismiss) && (
-                      // Figma's "Actions" cluster: icon buttons before the
-                      // dismiss X; each carries ml-ws-3 for the 4px gap.
                       <div className="flex shrink-0 items-start">
                         {iconActionSlots}
                         {onDismiss && (

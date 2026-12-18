@@ -61,7 +61,6 @@ describe('FileUpload', () => {
       );
       const zone = () => container.querySelector('.rounded-ws-container-md')!;
 
-      // Type=Area: activation is the component's, so the picker opens once.
       await user.click(zone());
       expect(onBrowse).toHaveBeenCalledTimes(1);
       expect(onClick).not.toHaveBeenCalled();
@@ -69,7 +68,6 @@ describe('FileUpload', () => {
       fireEvent.drop(zone());
       expect(onDrop).toHaveBeenCalledTimes(1);
 
-      // Type=Button: the zone is a drop target and nothing else.
       rerender(<FileUpload browse onBrowse={onBrowse} zoneProps={zoneProps} />);
       await user.click(zone());
       expect(onBrowse).toHaveBeenCalledTimes(1);
@@ -107,7 +105,6 @@ describe('FileUpload', () => {
       expect(zone()).not.toHaveClass('bg-ws-dynamic-secondary-alpha-hover');
       expect(zone()).toHaveClass('hover:bg-ws-dynamic-secondary-alpha-hover');
 
-      // Type=Button hovers its Browse button alone, as Figma draws it.
       rerender(<FileUpload browse onBrowse={vi.fn()} />);
       expect(zone()).not.toHaveClass('hover:bg-ws-dynamic-secondary-alpha-hover');
       expect(zone()).toHaveClass('cursor-default');
@@ -116,8 +113,6 @@ describe('FileUpload', () => {
     it('sets the focus ring colour before focus, so the ring does not flash black', () => {
       const { container } = render(<FileUpload onBrowse={vi.fn()} />);
       const zone = container.querySelector('.rounded-ws-container-md')!;
-      // `transition-colors` covers `outline-color`; a colour applied only under
-      // `focus-visible` would animate in from `currentColor`.
       expect(zone).toHaveClass('outline-ws-dynamic-primary-strong-default');
       expect(zone).not.toHaveClass('focus-visible:outline-ws-dynamic-primary-strong-default');
     });
@@ -137,7 +132,6 @@ describe('FileUpload', () => {
       expect(input()).toHaveAttribute('tabindex', '-1');
       expect(input()).toHaveClass('sr-only');
 
-      // The library's own input props win over the defaults.
       rerender(
         <FileUpload
           onBrowse={vi.fn()}
