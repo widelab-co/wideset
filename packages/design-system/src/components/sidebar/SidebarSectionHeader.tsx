@@ -45,23 +45,27 @@ const SectionHeaderToggle = ({ children }: { children: React.ReactNode }) => {
  * groups stay apart and named, as in Figma. `collapsible` turns it into the toggle of the
  * `Sidebar.Group` around it.
  */
-const SidebarSectionHeader = React.forwardRef<HTMLDivElement, SidebarSectionHeaderProps>(
-  ({ collapsible = false, children, className, ...props }, ref) => (
-    <div
-      ref={ref}
-      data-slot="sidebar-section-header"
-      className={cn(sidebarSectionHeaderVariants({ collapsible }), className)}
-      {...props}
-    >
-      {collapsible ? (
-        <SectionHeaderToggle>{children}</SectionHeaderToggle>
-      ) : (
-        <span className="typography-caption-strong-md text-ws-static-subtle min-w-0 truncate">
-          {children}
-        </span>
-      )}
-    </div>
-  ),
+const SidebarSectionHeader = ({
+  ref,
+  collapsible = false,
+  children,
+  className,
+  ...props
+}: SidebarSectionHeaderProps) => (
+  <div
+    ref={ref}
+    data-slot="sidebar-section-header"
+    className={cn(sidebarSectionHeaderVariants({ collapsible }), className)}
+    {...props}
+  >
+    {collapsible ? (
+      <SectionHeaderToggle>{children}</SectionHeaderToggle>
+    ) : (
+      <span className="typography-caption-strong-md text-ws-static-subtle min-w-0 truncate">
+        {children}
+      </span>
+    )}
+  </div>
 );
 
 SidebarSectionHeader.displayName = 'Sidebar.SectionHeader';

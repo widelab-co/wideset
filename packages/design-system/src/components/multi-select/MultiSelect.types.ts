@@ -98,12 +98,12 @@ export type MultiSelectProps = {
   modal?: boolean;
 } & MotionProps &
   Omit<
-    React.ComponentPropsWithoutRef<'button'>,
+    React.ComponentProps<'button'>,
     'onChange' | 'value' | 'defaultValue' | 'disabled' | 'onClear' | 'name' | 'id'
   >;
 
 /** The rendered selected values and their labels. */
-export type MultiSelectValueProps = {
+export type MultiSelectValueProps = React.RefAttributes<HTMLElement> & {
   /** Whether any values are currently selected. */
   hasValue: boolean;
   /** Placeholder text shown when no values are selected. */
@@ -130,7 +130,7 @@ export type MultiSelectValueProps = {
 } & MotionProps;
 
 /** A selectable option within the dropdown. */
-export type MultiSelectOptionProps = {
+export type MultiSelectOptionProps = React.RefAttributes<HTMLDivElement> & {
   /** The option data to render. */
   option: MultiSelectOptionType;
   /** Whether the option is disabled and uninteractable. */

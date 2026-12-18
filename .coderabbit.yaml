@@ -54,7 +54,7 @@ reviews:
     - path: 'packages/design-system/src/components/**'
       instructions: |
         Review against AGENTS.md (Conventions) and the wideset-component-convention skill:
-        composition over configuration, named exports for subcomponents, forwardRef and ...props
+        composition over configuration, named exports for subcomponents, ref as a prop and ...props
         on the root, data-slot on every part, cn() for className, ws-prefixed design tokens only
         (no Tailwind scale or palette classes, no raw hex), icons from @remixicon/react,
         accessibility (native elements, keyboard, visible focus, aria-label on icon-only controls).

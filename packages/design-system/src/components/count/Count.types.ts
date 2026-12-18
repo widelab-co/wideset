@@ -3,7 +3,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type { countVariants } from './Count.variants';
 
 /** How many items sit behind a label: a tab, a list group, a filter. */
-export type CountProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type CountProps = React.ComponentProps<'span'> & {
   /** The quantity: a number, or a short capped value such as `99+`. */
   children?: React.ReactNode;
   /** Additional CSS classes for layout overrides. */

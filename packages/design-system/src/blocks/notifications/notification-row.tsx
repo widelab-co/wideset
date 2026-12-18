@@ -1,7 +1,7 @@
 // TODO(custom): notification row (actor, sentence, preview, age, unread dot); ListItem is a one-line menu row with a brand-tinted checked state.
 import { RiBankCardLine, RiCalendarScheduleLine } from '@remixicon/react';
 import { Avatar, cn } from '@wideset/react';
-import { forwardRef } from 'react';
+import type { Ref } from 'react';
 
 import type { Notification } from './data';
 import { formatAge, formatDateTime } from './format';
@@ -43,6 +43,7 @@ export function Sentence({
 }
 
 type NotificationRowProps = {
+  ref?: Ref<HTMLButtonElement>;
   notification: Notification;
   selected: boolean;
   onSelect: () => void;
@@ -52,48 +53,51 @@ type NotificationRowProps = {
  * One notification in the list: one target across the whole row. Unread rows carry weight and a
  * dot; the open one takes the neutral selected fill of the sidebar's active item.
  */
-export const NotificationRow = forwardRef<HTMLButtonElement, NotificationRowProps>(
-  ({ notification, selected, onSelect }, ref) => {
-    const unread = !notification.read;
-    return (
-      <button
-        ref={ref}
-        type="button"
-        aria-current={selected || undefined}
-        onClick={onSelect}
-        className={cn(
-          'gap-ws-7 px-ws-7 py-ws-6 rounded-ws-control-lg flex w-full items-start text-left',
-          'hover:bg-ws-static-alpha-subtle aria-[current=true]:bg-ws-dynamic-tertiary-alpha-strong-default',
-          'focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2',
-        )}
-      >
-        <Actor notification={notification} />
-        <span className="gap-ws-2 flex min-w-0 flex-1 flex-col">
-          <span className="gap-ws-5 flex items-start">
-            <span className="typography-body-md text-ws-static-base line-clamp-2 min-w-0 flex-1">
-              <Sentence notification={notification} emphasis={unread} />
-            </span>
-            <time
-              dateTime={notification.at}
-              title={formatDateTime(notification.at)}
-              className="typography-label-sm text-ws-static-subtle shrink-0 tabular-nums"
-            >
-              {formatAge(notification.at)}
-            </time>
+export const NotificationRow = ({
+  ref,
+  notification,
+  selected,
+  onSelect,
+}: NotificationRowProps) => {
+  const unread = !notification.read;
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-current={selected || undefined}
+      onClick={onSelect}
+      className={cn(
+        'gap-ws-7 px-ws-7 py-ws-6 rounded-ws-control-lg flex w-full items-start text-left',
+        'hover:bg-ws-static-alpha-subtle aria-[current=true]:bg-ws-dynamic-tertiary-alpha-strong-default',
+        'focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default focus-visible:-outline-offset-2',
+      )}
+    >
+      <Actor notification={notification} />
+      <span className="gap-ws-2 flex min-w-0 flex-1 flex-col">
+        <span className="gap-ws-5 flex items-start">
+          <span className="typography-body-md text-ws-static-base line-clamp-2 min-w-0 flex-1">
+            <Sentence notification={notification} emphasis={unread} />
           </span>
-          <span className="gap-ws-5 flex items-center">
-            <span className="typography-label-sm text-ws-static-subtle min-w-0 flex-1 truncate">
-              {notification.preview}
-            </span>
-            {unread && (
-              <span className="bg-ws-dynamic-primary-default rounded-ws-control-full size-ws-4 shrink-0">
-                <span className="sr-only">Unread</span>
-              </span>
-            )}
-          </span>
+          <time
+            dateTime={notification.at}
+            title={formatDateTime(notification.at)}
+            className="typography-label-sm text-ws-static-subtle shrink-0 tabular-nums"
+          >
+            {formatAge(notification.at)}
+          </time>
         </span>
-      </button>
-    );
-  },
-);
+        <span className="gap-ws-5 flex items-center">
+          <span className="typography-label-sm text-ws-static-subtle min-w-0 flex-1 truncate">
+            {notification.preview}
+          </span>
+          {unread && (
+            <span className="bg-ws-dynamic-primary-default rounded-ws-control-full size-ws-4 shrink-0">
+              <span className="sr-only">Unread</span>
+            </span>
+          )}
+        </span>
+      </span>
+    </button>
+  );
+};
 NotificationRow.displayName = 'NotificationRow';

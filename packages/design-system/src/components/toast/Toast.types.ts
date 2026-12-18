@@ -1,13 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ComponentPropsWithoutRef,
-  ComponentType,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, ComponentType, FC, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ButtonProps } from '../button/Button.types';
@@ -85,7 +77,7 @@ export type ToastContextType = {
 
 export type ToastStateContextType = Pick<ToastProps, 'status' | 'variant'>;
 
-type ToastPropsBase = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className'> & {
+type ToastPropsBase = Omit<ComponentProps<'div'>, 'children' | 'className'> & {
   /** Additional CSS classes merged with the toast root element. */
   className?: string;
   /** Toast content, typically composed from `Toast.Message`, `Toast.Description`, and `Toast.Action`. */
@@ -132,7 +124,7 @@ export type ToastMessageProps = {
 };
 
 /** Supporting descriptive text. */
-export type ToastDescriptionProps = ComponentPropsWithoutRef<'span'>;
+export type ToastDescriptionProps = ComponentProps<'span'>;
 
 /** The floating surface or stack containing feedback content. */
 export type ToastContainerProps = {
@@ -154,13 +146,9 @@ export type ToastProviderProps = {
   position?: ToastPosition;
 } & MotionProps;
 
-export type ToastWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ToastProps> & RefAttributes<HTMLDivElement>
-> & {
+export type ToastWithSubComponents = FC<ToastProps> & {
   Action: ComponentType<ToastActionProps>;
-  IconAction: ForwardRefExoticComponent<
-    PropsWithoutRef<ToastIconActionProps> & RefAttributes<HTMLButtonElement>
-  >;
+  IconAction: FC<ToastIconActionProps>;
   Message: ComponentType<ToastMessageProps>;
   Description: ComponentType<ToastDescriptionProps>;
 };

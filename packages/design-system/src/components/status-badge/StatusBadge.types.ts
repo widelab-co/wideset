@@ -15,7 +15,7 @@ export type StatusBadgeProps = {
   VariantProps<typeof statusBadgeVariants>;
 
 /** An icon rendered within `StatusBadge`. */
-export type StatusBadgeIconProps = {
+export type StatusBadgeIconProps = React.RefAttributes<SVGSVGElement> & {
   /** Additional CSS classes to apply to the badge. */
   className?: string;
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
@@ -23,15 +23,13 @@ export type StatusBadgeIconProps = {
 };
 
 /** Props for `StatusBadge.Label`. */
-export type StatusBadgeLabelProps = React.HTMLAttributes<HTMLDivElement>;
+export type StatusBadgeLabelProps = React.ComponentProps<'div'>;
 
 export type StatusBadgeContextType = {
   size: VariantProps<typeof statusBadgeVariants>['size'];
 };
 
-export type StatusBadgeWithSubComponents = React.ForwardRefExoticComponent<
-  StatusBadgeProps & React.RefAttributes<HTMLDivElement>
-> & {
+export type StatusBadgeWithSubComponents = React.FC<StatusBadgeProps> & {
   Icon: typeof StatusBadgeIcon;
   Label: typeof StatusBadgeLabel;
 };

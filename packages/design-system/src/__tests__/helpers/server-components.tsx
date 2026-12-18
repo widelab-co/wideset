@@ -13,14 +13,13 @@ export type Mode = (typeof MODES)[number];
 
 type Module = { default: ComponentType };
 
-const FORWARD_REF = Symbol.for('react.forward_ref');
 const MEMO = Symbol.for('react.memo');
 
 const isComponent = (name: string, value: unknown) => {
   if (!/^[A-Z]/.test(name)) return false;
   if (typeof value === 'function') return true;
   const kind = (value as { $$typeof?: symbol } | null)?.$$typeof;
-  return kind === FORWARD_REF || kind === MEMO;
+  return kind === MEMO;
 };
 
 export function wrapLibrary(actual: Record<string, unknown>, mode: Exclude<Mode, 'direct'>) {

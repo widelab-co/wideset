@@ -9,6 +9,7 @@ import { SelectOption } from '../select/SelectOption';
 import type { MultiSelectOptionProps } from './MultiSelect.types';
 
 export const MultiSelectOption = ({
+  ref,
   option,
   isDisabled,
   onSelect,
@@ -33,6 +34,7 @@ export const MultiSelectOption = ({
 
   return (
     <DropdownMenu.CheckboxItem
+      ref={ref}
       checked={checkedState}
       disabled={isDisabled}
       onSelect={handleSelect}

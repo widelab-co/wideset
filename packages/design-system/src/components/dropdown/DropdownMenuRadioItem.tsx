@@ -1,5 +1,4 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { type ComponentRef, forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { ListItem } from '../list-item/ListItem';
@@ -7,10 +6,13 @@ import { useDropdownMenuContext } from './DropdownMenu.context';
 import type { DropdownMenuRadioItemProps } from './DropdownMenu.types';
 import { dropdownMenuRadioItemVariants } from './DropdownMenu.variants';
 
-export const DropdownMenuRadioItem = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.RadioItem>,
-  DropdownMenuRadioItemProps
->(({ asChild, className, children, ...props }, ref) => {
+export const DropdownMenuRadioItem = ({
+  ref,
+  asChild,
+  className,
+  children,
+  ...props
+}: DropdownMenuRadioItemProps) => {
   const { motion } = useDropdownMenuContext();
 
   return (
@@ -24,6 +26,6 @@ export const DropdownMenuRadioItem = forwardRef<
       {asChild ? children : <ListItem defaultMotion={motion}>{children}</ListItem>}
     </DropdownMenuPrimitive.RadioItem>
   );
-});
+};
 
 DropdownMenuRadioItem.displayName = 'DropdownMenu.RadioItem';

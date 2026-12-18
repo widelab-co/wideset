@@ -8,6 +8,7 @@ import { avatarVariants } from './Avatar.variants';
 import { useAvatarGroupContext } from './AvatarGroup.context';
 
 const AvatarImage = ({
+  ref,
   src,
   alt,
   size,
@@ -28,6 +29,7 @@ const AvatarImage = ({
   return (
     <>
       <AvatarPrimitive.Image
+        ref={ref}
         data-slot="avatar-image"
         src={src}
         alt={alt}

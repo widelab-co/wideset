@@ -665,12 +665,6 @@ describe('SegmentedControl', () => {
   });
 
   describe('Ref forwarding', () => {
-    it('should be forwardRef components', () => {
-      const forwardRef = Symbol.for('react.forward_ref');
-      expect((SegmentedControl as unknown as { $$typeof: symbol }).$$typeof).toBe(forwardRef);
-      expect((SegmentedControl.Item as unknown as { $$typeof: symbol }).$$typeof).toBe(forwardRef);
-    });
-
     it('should forward ref on the root to the group element', () => {
       const ref = createRef<HTMLDivElement>();
 

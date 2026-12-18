@@ -19,112 +19,108 @@ import { CheckboxDescription } from './CheckboxDescription';
 import { CheckboxGroup } from './CheckboxGroup';
 import { CheckboxLabel } from './CheckboxLabel';
 
-const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
-  (
-    {
-      className,
-      size = 'lg',
-      variant = 'primary',
-      id,
-      label,
-      description,
-      disabled,
-      defaultMotion,
-      children,
-      'aria-describedby': ariaDescribedBy,
-      ...props
-    },
-    ref,
-  ) => {
-    const fallbackId = React.useId();
-    const motion = useDefaultMotion(defaultMotion);
-    const checkboxId = id || fallbackId;
-    const descriptionId = `${checkboxId}-description`;
-    const [composedDescriptionId, setComposedDescriptionId] = React.useState<string>();
-    const describedBy =
-      [ariaDescribedBy, label && description ? descriptionId : composedDescriptionId]
-        .filter(Boolean)
-        .join(' ') || undefined;
-    const fieldAria = useFormFieldControl({
-      'aria-describedby': describedBy,
-      'aria-invalid': props['aria-invalid'],
-    });
+const Checkbox = (({
+  ref,
+  className,
+  size = 'lg',
+  variant = 'primary',
+  id,
+  label,
+  description,
+  disabled,
+  defaultMotion,
+  children,
+  'aria-describedby': ariaDescribedBy,
+  ...props
+}: CheckboxProps) => {
+  const fallbackId = React.useId();
+  const motion = useDefaultMotion(defaultMotion);
+  const checkboxId = id || fallbackId;
+  const descriptionId = `${checkboxId}-description`;
+  const [composedDescriptionId, setComposedDescriptionId] = React.useState<string>();
+  const describedBy =
+    [ariaDescribedBy, label && description ? descriptionId : composedDescriptionId]
+      .filter(Boolean)
+      .join(' ') || undefined;
+  const fieldAria = useFormFieldControl({
+    'aria-describedby': describedBy,
+    'aria-invalid': props['aria-invalid'],
+  });
 
-    const checkboxElement = (
-      <CheckboxPrimitive.Root
-        ref={ref}
-        id={checkboxId}
+  const checkboxElement = (
+    <CheckboxPrimitive.Root
+      ref={ref}
+      id={checkboxId}
+      className={cn(
+        checkboxVariants({ size, variant }),
+        checkboxMotionVariants({ enabled: motion }),
+        className,
+      )}
+      disabled={disabled}
+      data-slot="checkbox"
+      {...props}
+      {...fieldAria}
+    >
+      <CheckboxPrimitive.Indicator
         className={cn(
-          checkboxVariants({ size, variant }),
-          checkboxMotionVariants({ enabled: motion }),
-          className,
+          'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+          checkboxIndicatorMotionVariants({ enabled: motion }),
         )}
-        disabled={disabled}
-        data-slot="checkbox"
-        {...props}
-        {...fieldAria}
       >
-        <CheckboxPrimitive.Indicator
-          className={cn(
-            'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
-            checkboxIndicatorMotionVariants({ enabled: motion }),
-          )}
-        >
-          <RiCheckLine
-            aria-hidden="true"
-            focusable="false"
-            className={checkboxCheckedIndicatorVariants({ variant })}
-          />
-          <div className={checkboxIndeterminateIndicatorVariants({ size, variant })} />
-        </CheckboxPrimitive.Indicator>
-      </CheckboxPrimitive.Root>
-    );
-    return (
-      <CheckboxContext
-        value={{
-          disabled,
-          id: checkboxId,
-          descriptionId,
-          onDescriptionIdChange: setComposedDescriptionId,
-        }}
-      >
-        {label ? (
-          <div className={cn('gap-ws-5 flex w-fit')}>
-            {checkboxElement}
-            <div className="gap-ws-3 flex flex-col">
-              <Label.Root
-                data-slot="checkbox-label"
-                htmlFor={checkboxId}
-                className={cn(
-                  'typography-label-sm text-ws-static-base',
-                  disabled ? 'text-ws-static-subtle pointer-events-none' : 'cursor-pointer',
-                )}
-              >
-                {label}
-              </Label.Root>
-              {description && (
-                <div
-                  id={descriptionId}
-                  data-slot="checkbox-description"
-                  className="text-ws-static-subtle typography-body-sm"
-                >
-                  {description}
-                </div>
+        <RiCheckLine
+          aria-hidden="true"
+          focusable="false"
+          className={checkboxCheckedIndicatorVariants({ variant })}
+        />
+        <div className={checkboxIndeterminateIndicatorVariants({ size, variant })} />
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
+  );
+  return (
+    <CheckboxContext
+      value={{
+        disabled,
+        id: checkboxId,
+        descriptionId,
+        onDescriptionIdChange: setComposedDescriptionId,
+      }}
+    >
+      {label ? (
+        <div className={cn('gap-ws-5 flex w-fit')}>
+          {checkboxElement}
+          <div className="gap-ws-3 flex flex-col">
+            <Label.Root
+              data-slot="checkbox-label"
+              htmlFor={checkboxId}
+              className={cn(
+                'typography-label-sm text-ws-static-base',
+                disabled ? 'text-ws-static-subtle pointer-events-none' : 'cursor-pointer',
               )}
-            </div>
+            >
+              {label}
+            </Label.Root>
+            {description && (
+              <div
+                id={descriptionId}
+                data-slot="checkbox-description"
+                className="text-ws-static-subtle typography-body-sm"
+              >
+                {description}
+              </div>
+            )}
           </div>
-        ) : children ? (
-          <div className={cn('gap-ws-5 flex w-fit')}>
-            {checkboxElement}
-            <div className="gap-ws-3 flex flex-col">{children}</div>
-          </div>
-        ) : (
-          checkboxElement
-        )}
-      </CheckboxContext>
-    );
-  },
-) as CheckboxWithVariants;
+        </div>
+      ) : children ? (
+        <div className={cn('gap-ws-5 flex w-fit')}>
+          {checkboxElement}
+          <div className="gap-ws-3 flex flex-col">{children}</div>
+        </div>
+      ) : (
+        checkboxElement
+      )}
+    </CheckboxContext>
+  );
+}) as CheckboxWithVariants;
 
 Checkbox.displayName = 'Checkbox';
 Checkbox.Group = CheckboxGroup;

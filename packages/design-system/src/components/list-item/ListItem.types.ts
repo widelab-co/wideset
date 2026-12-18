@@ -1,10 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { listItemVariants } from './ListItem.variants';
@@ -15,7 +10,7 @@ import type { ListItemPrefix } from './ListItemPrefix';
 import type { ListItemSuffix } from './ListItemSuffix';
 
 /** A composable row used within menus and selection controls. */
-export type ListItemProps = HTMLAttributes<HTMLDivElement> &
+export type ListItemProps = ComponentProps<'div'> &
   VariantProps<typeof listItemVariants> &
   MotionProps & {
     /** Selection state. The checked state displays a checkmark when enabled. */
@@ -28,9 +23,7 @@ export type ListItemProps = HTMLAttributes<HTMLDivElement> &
     shouldDisplayCheckmark?: boolean;
   };
 
-export type ListItemWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ListItemProps> & RefAttributes<HTMLDivElement>
-> & {
+export type ListItemWithSubComponents = FC<ListItemProps> & {
   Content: typeof ListItemContent;
   Description: typeof ListItemDescription;
   Label: typeof ListItemLabel;
@@ -39,16 +32,16 @@ export type ListItemWithSubComponents = ForwardRefExoticComponent<
 };
 
 /** Leading slot of the list item, such as an icon, avatar or checkbox. */
-export type ListItemPrefixProps = HTMLAttributes<HTMLDivElement>;
+export type ListItemPrefixProps = ComponentProps<'div'>;
 
 /** Trailing slot of the list item, such as a badge, shortcut or chevron. */
-export type ListItemSuffixProps = HTMLAttributes<HTMLDivElement>;
+export type ListItemSuffixProps = ComponentProps<'div'>;
 
 /** The content surface rendered within `ListItem`. */
-export type ListItemContentProps = HTMLAttributes<HTMLDivElement>;
+export type ListItemContentProps = ComponentProps<'div'>;
 
 /** The text label associated with `ListItem`. */
-export type ListItemLabelProps = HTMLAttributes<HTMLDivElement>;
+export type ListItemLabelProps = ComponentProps<'div'>;
 
 /** Supporting descriptive text. */
-export type ListItemDescriptionProps = HTMLAttributes<HTMLDivElement>;
+export type ListItemDescriptionProps = ComponentProps<'div'>;

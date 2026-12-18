@@ -382,7 +382,7 @@ describe('registry build', () => {
   });
 
   it("marks components, contexts and hooks 'use client' and nothing else", () => {
-    const usesReact = /\b(createContext|forwardRef|use[A-Z]\w*)\s*[(<]/;
+    const usesReact = /\b(createContext|use[A-Z]\w*)\s*[(<]/;
     for (const item of items) {
       for (const file of item.files.filter((file) => /\.tsx?$/.test(file.path))) {
         const hasDirective = file.content.startsWith("'use client';\n");

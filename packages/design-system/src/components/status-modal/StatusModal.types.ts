@@ -1,6 +1,6 @@
 import type * as ModalPrimitive from '@radix-ui/react-dialog';
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentPropsWithoutRef, HTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { statusModalContainerVariants } from './StatusModal.variants';
@@ -14,7 +14,7 @@ export type StatusModalOrientation = NonNullable<
 >;
 
 /** The content surface rendered within `StatusModal`. */
-export type StatusModalContentProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Content> &
+export type StatusModalContentProps = ComponentProps<typeof ModalPrimitive.Content> &
   MotionProps & {
     /** Status that controls the icon style and color. */
     status?: StatusModalStatus;
@@ -31,11 +31,10 @@ export type StatusModalContentProps = ComponentPropsWithoutRef<typeof ModalPrimi
   };
 
 /** Props for `StatusModal.Overlay` — the scrim behind the content. */
-export type StatusModalOverlayProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Overlay> &
-  MotionProps;
+export type StatusModalOverlayProps = ComponentProps<typeof ModalPrimitive.Overlay> & MotionProps;
 
 /** The primary title text. */
-export type StatusModalTitleProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Title> & {
+export type StatusModalTitleProps = ComponentProps<typeof ModalPrimitive.Title> & {
   /** Status that controls the icon style and color. */
   status?: StatusModalStatus;
   /** Layout orientation for title and content alignment. */
@@ -43,19 +42,19 @@ export type StatusModalTitleProps = ComponentPropsWithoutRef<typeof ModalPrimiti
 };
 
 /** The main content area. */
-export type StatusModalBodyProps = ComponentPropsWithoutRef<'div'> & {
+export type StatusModalBodyProps = ComponentProps<'div'> & {
   /** Layout orientation for title and content alignment. */
   orientation?: StatusModalOrientation;
 };
 
 /** The action area beneath the main content. */
-export type StatusModalFooterProps = HTMLAttributes<HTMLDivElement> & {
+export type StatusModalFooterProps = ComponentProps<'div'> & {
   /** Layout orientation for title and content alignment. */
   orientation?: StatusModalOrientation;
 };
 
 /** A dialog communicating a status through its icon and layout. */
-export type StatusModalProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Root> & {
+export type StatusModalProps = ComponentProps<typeof ModalPrimitive.Root> & {
   /** Status that controls the icon style and color. */
   status?: StatusModalStatus;
   /** Layout orientation for title and content alignment. */
@@ -65,7 +64,7 @@ export type StatusModalProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Ro
 };
 
 /** Props for `StatusModal.Trigger` — the Radix Dialog trigger. */
-export type StatusModalTriggerProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Trigger>;
+export type StatusModalTriggerProps = ComponentProps<typeof ModalPrimitive.Trigger>;
 
 /** Props for `StatusModal.Close` — the Radix Dialog close control. */
-export type StatusModalCloseProps = ComponentPropsWithoutRef<typeof ModalPrimitive.Close>;
+export type StatusModalCloseProps = ComponentProps<typeof ModalPrimitive.Close>;

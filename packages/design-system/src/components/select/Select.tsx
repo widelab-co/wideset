@@ -29,9 +29,7 @@ import { SelectSeparator } from './SelectSeparator';
 import { SelectTrigger } from './SelectTrigger';
 import { SelectValue } from './SelectValue';
 
-type SelectWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<SelectProps> & React.RefAttributes<HTMLButtonElement>
-> & {
+type SelectWithSubComponents = React.FC<SelectProps> & {
   Group: typeof SelectGroup;
   Value: typeof SelectValue;
   ItemText: typeof SelectItemText;
@@ -44,36 +42,34 @@ type SelectWithSubComponents = React.ForwardRefExoticComponent<
   Trigger: typeof SelectTrigger;
 };
 
-export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function Select(
-  {
-    options,
-    placeholder,
-    className,
-    variant = 'primary',
-    size,
-    preset,
-    hideArrow,
-    clearable,
-    id,
-    name,
-    children,
-    onClear,
-    onValueChange,
-    value,
-    defaultValue,
-    open,
-    defaultOpen,
-    onOpenChange,
-    dir,
-    required,
-    disabled,
-    hasSearch = false,
-    clearSelectionAriaLabel = 'Clear selection',
-    defaultMotion,
-    ...triggerProps
-  },
-  forwardedRef,
-) {
+export const Select = function Select({
+  ref: forwardedRef,
+  options,
+  placeholder,
+  className,
+  variant = 'primary',
+  size,
+  preset,
+  hideArrow,
+  clearable,
+  id,
+  name,
+  children,
+  onClear,
+  onValueChange,
+  value,
+  defaultValue,
+  open,
+  defaultOpen,
+  onOpenChange,
+  dir,
+  required,
+  disabled,
+  hasSearch = false,
+  clearSelectionAriaLabel = 'Clear selection',
+  defaultMotion,
+  ...triggerProps
+}: SelectProps) {
   const motion = useDefaultMotion(defaultMotion);
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string>(defaultValue ?? '');
@@ -300,7 +296,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
       )}
     </SelectContext>
   );
-}) as SelectWithSubComponents;
+} as SelectWithSubComponents;
 
 Select.displayName = 'Select';
 Select.Group = SelectGroup;

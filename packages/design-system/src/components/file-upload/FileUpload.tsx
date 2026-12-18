@@ -1,4 +1,3 @@
-import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -11,59 +10,55 @@ import { FileUploadTrigger } from './FileUploadTrigger';
  * library hands one over, its hidden file input. Purely presentational: the
  * library owns state, drag tracking and the picker; `onBrowse` is its `open()`.
  */
-const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
-  (
-    {
-      className,
-      disabled = false,
-      inputProps,
-      labels,
-      type = 'dropzone',
-      browse,
-      onBrowse,
-      isDragActive,
-      zoneProps,
-      defaultMotion,
-      ...props
-    },
-    ref,
-  ) => {
-    const motion = useDefaultMotion(defaultMotion);
+const FileUpload = (({
+  ref,
+  className,
+  disabled = false,
+  inputProps,
+  labels,
+  type = 'dropzone',
+  browse,
+  onBrowse,
+  isDragActive,
+  zoneProps,
+  defaultMotion,
+  ...props
+}: FileUploadProps) => {
+  const motion = useDefaultMotion(defaultMotion);
 
-    return (
-      <div ref={ref} data-slot="file-upload" className={cn('flex flex-col', className)} {...props}>
-        {inputProps && (
-          <input
-            type="file"
-            tabIndex={-1}
-            {...inputProps}
-            disabled={disabled || inputProps.disabled}
-            className={cn('sr-only', inputProps.className)}
-          />
-        )}
+  return (
+    <div ref={ref} data-slot="file-upload" className={cn('flex flex-col', className)} {...props}>
+      {inputProps && (
+        <input
+          type="file"
+          tabIndex={-1}
+          {...inputProps}
+          disabled={disabled || inputProps.disabled}
+          className={cn('sr-only', inputProps.className)}
+        />
+      )}
 
-        {type === 'button' ? (
-          <FileUploadTrigger
-            disabled={disabled}
-            onBrowse={onBrowse}
-            label={labels?.upload}
-            defaultMotion={motion}
-          />
-        ) : (
-          <FileUploadDropzone
-            disabled={disabled}
-            isDragActive={isDragActive}
-            browse={browse}
-            onBrowse={onBrowse}
-            zoneProps={zoneProps}
-            labels={labels}
-            defaultMotion={motion}
-          />
-        )}
-      </div>
-    );
-  },
-) as FileUploadWithSubComponents;
+      {type === 'button' ? (
+        <FileUploadTrigger
+          disabled={disabled}
+          onBrowse={onBrowse}
+          label={labels?.upload}
+          defaultMotion={motion}
+        />
+      ) : (
+        <FileUploadDropzone
+          disabled={disabled}
+          isDragActive={isDragActive}
+          browse={browse}
+          onBrowse={onBrowse}
+          zoneProps={zoneProps}
+          labels={labels}
+          defaultMotion={motion}
+        />
+      )}
+    </div>
+  );
+}) as FileUploadWithSubComponents;
 
 FileUpload.displayName = 'FileUpload';
 FileUpload.Dropzone = FileUploadDropzone;

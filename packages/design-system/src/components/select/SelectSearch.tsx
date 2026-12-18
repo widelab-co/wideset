@@ -1,14 +1,18 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import type React from 'react';
-import { useCallback } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Search } from '../search/Search';
 import type { SelectSearchProps } from './Select.types';
 import { selectSearchVariants } from './Select.variants';
 
-export const SelectSearch = ({ value, onChange, onClear, className }: SelectSearchProps) => {
-  const searchRef = useCallback((input: HTMLInputElement | null) => {
-    input?.focus();
+export const SelectSearch = ({ ref, value, onChange, onClear, className }: SelectSearchProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchRef = useComposedRefs(ref, inputRef);
+
+  useLayoutEffect(() => {
+    inputRef.current?.focus();
   }, []);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {

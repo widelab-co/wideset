@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
@@ -28,7 +22,7 @@ export type ChipContextValue = {
  * A passive visual container for a label, optional main action, and optional removal button.
  * Supply handlers on Action and IconButton; selection and removal are owned by the consumer.
  */
-export type ChipProps = Omit<HTMLAttributes<HTMLDivElement>, 'style'> &
+export type ChipProps = Omit<ComponentProps<'div'>, 'style'> &
   MotionProps &
   VariantProps<typeof chipVariants> & {
     /** Disables both the main action and the removal button. */
@@ -36,13 +30,13 @@ export type ChipProps = Omit<HTMLAttributes<HTMLDivElement>, 'style'> &
   };
 
 /** The optional native main button. Place the leading Icon and Label inside it. */
-export type ChipActionProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ChipActionProps = ComponentProps<'button'> & {
   /** Main action supplied by the consumer; Chip does not automatically toggle or select. */
-  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
+  onClick?: ComponentProps<'button'>['onClick'];
   /** Disables only this action. A disabled Chip always disables it too. */
   disabled?: boolean;
   /** Native button type; defaults to `button`, so activation does not submit a form. */
-  type?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
+  type?: ComponentProps<'button'>['type'];
 };
 
 /** A decorative leading icon. Place it before Label, inside Action when one is present. */
@@ -52,7 +46,7 @@ export type ChipIconProps = RemixiconProps & {
 };
 
 /** The chip's text label, inside an action or directly inside a passive chip. */
-export type ChipLabelProps = HTMLAttributes<HTMLSpanElement>;
+export type ChipLabelProps = ComponentProps<'span'>;
 
 /**
  * An independent native icon button, normally used for removal. Place it after Action or Label
@@ -77,9 +71,7 @@ export type ChipIconButtonProps = Omit<
   type?: IconButtonProps['type'];
 } & ({ 'aria-label': string } | { 'aria-labelledby': string });
 
-export type ChipWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ChipProps> & RefAttributes<HTMLDivElement>
-> & {
+export type ChipWithSubComponents = FC<ChipProps> & {
   Action: typeof ChipAction;
   Icon: typeof ChipIcon;
   IconButton: typeof ChipIconButton;

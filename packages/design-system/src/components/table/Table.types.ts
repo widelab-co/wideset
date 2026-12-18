@@ -23,7 +23,7 @@ export type TableContextType = Omit<VariantProps<typeof cellVariants>, 'header'>
 };
 
 /** Structured content arranged in rows and columns. */
-export type TableProps = React.HTMLAttributes<HTMLTableElement> & TableContextType;
+export type TableProps = React.ComponentProps<'table'> & TableContextType;
 
 export type SortDirection = 'asc' | 'desc' | null;
 
@@ -43,7 +43,7 @@ type TableCellBaseProps = {
 };
 
 /** A column header cell (`<th>`), optionally sortable. */
-export type TableHeaderProps = React.ThHTMLAttributes<HTMLTableCellElement> &
+export type TableHeaderProps = React.ComponentProps<'th'> &
   TableCellBaseProps & {
     /** Makes the column sortable — renders a sort button and sets aria-sort on the th. */
     sortable?: boolean;
@@ -63,29 +63,29 @@ export type TableHeaderProps = React.ThHTMLAttributes<HTMLTableCellElement> &
   };
 
 /** A data row with an optional selected state. */
-export type TableRowProps = React.HTMLAttributes<HTMLTableRowElement> & {
+export type TableRowProps = React.ComponentProps<'tr'> & {
   /** Whether the row is in the selected state. */
   selected?: boolean;
 };
 
 /** A data cell with optional alignment and truncation. */
-export type TableCellProps = React.TdHTMLAttributes<HTMLTableCellElement> &
+export type TableCellProps = React.ComponentProps<'td'> &
   TableCellBaseProps & {
     /** Vertical alignment of the cell content. Overrides the table-level value. */
     placement?: 'top' | 'middle' | 'bottom';
   };
 
 /** The table section containing column headings. */
-export type TableHeadProps = React.HTMLAttributes<HTMLTableSectionElement>;
+export type TableHeadProps = React.ComponentProps<'tbody'>;
 
 /** The table section containing the body rows. */
-export type TableBodyProps = React.HTMLAttributes<HTMLTableSectionElement>;
+export type TableBodyProps = React.ComponentProps<'tbody'>;
 
 /** The table section containing summary rows. */
-export type TableFootProps = React.HTMLAttributes<HTMLTableSectionElement>;
+export type TableFootProps = React.ComponentProps<'tbody'>;
 
 /**
  * A second line under a cell's label, e.g. a project's summary under its name. Use it in `md`
  * and `lg` tables; an `sm` row has no room for two lines.
  */
-export type TableCellDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;
+export type TableCellDescriptionProps = React.ComponentProps<'span'>;

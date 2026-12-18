@@ -29,7 +29,7 @@ type ActionTileSharedProps = {
  * Button path: no `href`. Renders a `<button>` when given `onClick`, `type` or
  * `asChild`, and a plain `div` when given none of those.
  */
-type ActionTileAsButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> &
+type ActionTileAsButtonProps = Omit<React.ComponentProps<'button'>, 'type'> &
   ActionTileSharedProps & {
     href?: never;
     /**
@@ -43,7 +43,7 @@ type ActionTileAsButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement
  * Link path: `href` is required. Renders an `<a>`; native anchor attributes
  * (`target`, `rel`, `download`, …) are accepted, button `type` is not.
  */
-type ActionTileAsLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'type'> &
+type ActionTileAsLinkProps = Omit<React.ComponentProps<'a'>, 'type'> &
   ActionTileSharedProps & {
     /** Renders an `<a>` instead of a `<button>` and navigates on activation. */
     href: string;
@@ -54,25 +54,25 @@ type ActionTileAsLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>,
 export type ActionTileProps = ActionTileAsButtonProps | ActionTileAsLinkProps;
 
 /** The primary title text. */
-export type TitleProps = React.HTMLAttributes<HTMLParagraphElement> & {
+export type TitleProps = React.ComponentProps<'p'> & {
   /** Ref to the rendered element. */
   ref?: React.Ref<HTMLParagraphElement>;
 };
 
 /** Supporting descriptive text. */
-export type DescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
+export type DescriptionProps = React.ComponentProps<'p'> & {
   /** Ref to the rendered element. */
   ref?: React.Ref<HTMLParagraphElement>;
 };
 
 /** The square icon badge rendered by `ActionTile.Entity`. */
-export type EntityProps = React.HTMLAttributes<HTMLDivElement> & {
+export type EntityProps = React.ComponentProps<'div'> & {
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
 };
 
 /** An icon rendered within `ActionTile`. */
-export type IconProps = React.HTMLAttributes<HTMLDivElement> & {
+export type IconProps = React.ComponentProps<'div'> & {
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
 };

@@ -5,12 +5,14 @@ import type { FileUploadTriggerProps } from './FileUpload.types';
 
 /** The compact trigger: a secondary button that opens the file picker. Figma's `File Upload` `Type=Button`. */
 export const FileUploadTrigger = ({
+  ref,
   disabled = false,
   onBrowse,
   label,
   defaultMotion,
 }: FileUploadTriggerProps) => (
   <Button
+    ref={ref}
     data-slot="file-upload-trigger"
     variant="secondary"
     preset="border"

@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ButtonHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { filterButtonTriggerVariants } from './FilterButton.variants';
@@ -29,6 +29,6 @@ export type FilterButtonProps = {
   label?: string;
   /** Accessible label for the clear-filter button. Defaults to `'Clear filter'`. */
   clearFilterAriaLabel?: string;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> &
+} & Omit<ComponentProps<'button'>, 'onChange'> &
   MotionProps &
   VariantProps<typeof filterButtonTriggerVariants>;

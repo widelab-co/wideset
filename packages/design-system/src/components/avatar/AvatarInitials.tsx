@@ -7,7 +7,15 @@ import type { InitialsProps } from './Avatar.types';
 import { avatarVariants } from './Avatar.variants';
 import { useAvatarGroupContext } from './AvatarGroup.context';
 
-const AvatarInitials = ({ initials, size, shape, status, color, className }: InitialsProps) => {
+const AvatarInitials = ({
+  ref,
+  initials,
+  size,
+  shape,
+  status,
+  color,
+  className,
+}: InitialsProps) => {
   const context = useAvatarGroupContext();
   const resolvedSize = size || context?.size;
   const shown = getVisibleInitials(initials, resolvedSize);
@@ -16,6 +24,7 @@ const AvatarInitials = ({ initials, size, shape, status, color, className }: Ini
 
   return (
     <AvatarPrimitive.Fallback
+      ref={ref}
       data-slot="avatar-initials"
       className={cn(
         avatarVariants({

@@ -10,46 +10,53 @@ import { sidebarGroupVariants } from './SidebarGroup.variants';
  * `Sidebar.GroupTrigger`), or a section under a `collapsible` section header. Holds the open
  * state; the toggle and `Sidebar.GroupContent` read it.
  */
-const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
-  ({ open, defaultOpen, onOpenChange, defaultMotion, className, children, ...props }, ref) => {
-    const { isCollapsed, motion: inheritedMotion } = useSidebarContext();
-    const motion = defaultMotion ?? inheritedMotion;
-    const [internalOpen, setInternalOpen] = React.useState(!!defaultOpen);
-    const isControlled = open !== undefined;
-    const isOpen = isControlled ? !!open : internalOpen;
-    const contentId = React.useId();
+const SidebarGroup = ({
+  ref,
+  open,
+  defaultOpen,
+  onOpenChange,
+  defaultMotion,
+  className,
+  children,
+  ...props
+}: SidebarGroupProps) => {
+  const { isCollapsed, motion: inheritedMotion } = useSidebarContext();
+  const motion = defaultMotion ?? inheritedMotion;
+  const [internalOpen, setInternalOpen] = React.useState(!!defaultOpen);
+  const isControlled = open !== undefined;
+  const isOpen = isControlled ? !!open : internalOpen;
+  const contentId = React.useId();
 
-    const toggle = React.useCallback(() => {
-      const next = !isOpen;
+  const toggle = React.useCallback(() => {
+    const next = !isOpen;
 
-      if (!isControlled) {
-        setInternalOpen(next);
-      }
+    if (!isControlled) {
+      setInternalOpen(next);
+    }
 
-      onOpenChange?.(next);
-    }, [isControlled, isOpen, onOpenChange]);
+    onOpenChange?.(next);
+  }, [isControlled, isOpen, onOpenChange]);
 
-    const contextValue = React.useMemo(
-      () => ({ isOpen, toggle, motion, contentId }),
-      [isOpen, toggle, motion, contentId],
-    );
+  const contextValue = React.useMemo(
+    () => ({ isOpen, toggle, motion, contentId }),
+    [isOpen, toggle, motion, contentId],
+  );
 
-    return (
-      <SidebarGroupContext value={contextValue}>
-        <div
-          ref={ref}
-          data-slot="sidebar-group"
-          data-state={isOpen ? 'open' : 'closed'}
-          className={cn(sidebarGroupVariants(), className)}
-          {...props}
-          data-collapsed={isCollapsed ? '' : undefined}
-        >
-          {children}
-        </div>
-      </SidebarGroupContext>
-    );
-  },
-);
+  return (
+    <SidebarGroupContext value={contextValue}>
+      <div
+        ref={ref}
+        data-slot="sidebar-group"
+        data-state={isOpen ? 'open' : 'closed'}
+        className={cn(sidebarGroupVariants(), className)}
+        {...props}
+        data-collapsed={isCollapsed ? '' : undefined}
+      >
+        {children}
+      </div>
+    </SidebarGroupContext>
+  );
+};
 
 SidebarGroup.displayName = 'Sidebar.Group';
 

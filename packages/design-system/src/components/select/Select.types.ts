@@ -15,7 +15,7 @@ export type SelectContextValue = {
 };
 
 /** The control that opens or toggles the associated content. */
-export type SelectTriggerProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> &
+export type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
   MotionProps & {
     /** Controls the height, padding, and typography size of the trigger. */
     size?: VariantProps<typeof selectTriggerVariants>['size'];
@@ -36,7 +36,7 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<typeof SelectPri
   };
 
 /** The content surface rendered within `Select`. */
-export type SelectContentProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> &
+export type SelectContentProps = React.ComponentProps<typeof SelectPrimitive.Content> &
   MotionProps & {
     /** Controls how the dropdown is positioned relative to the trigger. */
     position?: VariantProps<typeof selectContentVariants>['position'];
@@ -57,14 +57,14 @@ type SelectOptionSharedProps = MotionProps & {
 };
 
 /** Option rendered as a Radix Select item (the default). */
-type SelectOptionPrimitiveProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item> &
+type SelectOptionPrimitiveProps = React.ComponentProps<typeof SelectPrimitive.Item> &
   SelectOptionSharedProps & {
     /** Internal flag — omit or set to `true` to use the Radix Select item primitive. */
     shouldUsePrimitive?: true;
   };
 
 /** Option rendered as a plain `<div>`, used inside Dropdown. */
-type SelectOptionNonPrimitiveProps = React.ComponentPropsWithoutRef<'div'> &
+type SelectOptionNonPrimitiveProps = React.ComponentProps<'div'> &
   SelectOptionSharedProps & {
     /** Internal flag — set to `false` to render as a plain `<div>` (used inside Dropdown). */
     shouldUsePrimitive: false;
@@ -78,7 +78,7 @@ type SelectOptionNonPrimitiveProps = React.ComponentPropsWithoutRef<'div'> &
 export type SelectOptionProps = SelectOptionPrimitiveProps | SelectOptionNonPrimitiveProps;
 
 /** The option row content. */
-export type SelectOptionBodyProps = React.ComponentPropsWithoutRef<'div'> &
+export type SelectOptionBodyProps = React.ComponentProps<'div'> &
   MotionProps & {
     /** Color variant applied to the list item row. */
     variant?: SelectOptionProps['variant'];
@@ -90,42 +90,40 @@ export type SelectOptionBodyProps = React.ComponentPropsWithoutRef<'div'> &
 
 /** The content area within an option. */
 export type SelectOptionContentProps = Pick<SelectOptionProps, 'children'> &
-  Omit<React.ComponentPropsWithoutRef<'div'>, 'children'>;
+  Omit<React.ComponentProps<'div'>, 'children'>;
 
 /** Props passed to the Radix Select item when the option uses the primitive. */
 export type SelectPrimitiveItemProps = Omit<
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>,
+  React.ComponentProps<typeof SelectPrimitive.Item>,
   'children' | 'className' | 'disabled' | 'value' | 'textValue'
 >;
 
 /** Props passed to the plain `<div>` when the option renders outside Radix Select. */
 export type SelectOptionBodyElementProps = Omit<
-  React.ComponentPropsWithoutRef<'div'>,
+  React.ComponentProps<'div'>,
   'children' | 'className' | 'disabled'
 >;
 
 /** The text label associated with `Select`. */
-export type SelectLabelProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>;
+export type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>;
 
 /** A visual separator between groups of items. */
-export type SelectSeparatorProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>;
+export type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>;
 
 /** Props for `Select.Group` — the Radix Select group. */
-export type SelectGroupProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Group>;
+export type SelectGroupProps = React.ComponentProps<typeof SelectPrimitive.Group>;
 
 /** Props for `Select.Value` — renders the selected value inside the trigger. */
-export type SelectValueProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>;
+export type SelectValueProps = React.ComponentProps<typeof SelectPrimitive.Value>;
 
 /** Props for `Select.ItemText`. */
-export type SelectItemTextProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.ItemText>;
+export type SelectItemTextProps = React.ComponentProps<typeof SelectPrimitive.ItemText>;
 
 /** Props for `Select.ItemIndicator`. */
-export type SelectItemIndicatorProps = React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.ItemIndicator
->;
+export type SelectItemIndicatorProps = React.ComponentProps<typeof SelectPrimitive.ItemIndicator>;
 
 /** Search input inside the dropdown for filtering options. */
-export type SelectSearchProps = {
+export type SelectSearchProps = React.RefAttributes<HTMLInputElement> & {
   /** Current search query value for controlled usage. */
   value?: string;
   /** Called when the search input value changes. */
@@ -137,18 +135,16 @@ export type SelectSearchProps = {
 };
 
 /** Button that scrolls the option list up when it overflows. */
-export type SelectScrollUpButtonProps = React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.ScrollUpButton
->;
+export type SelectScrollUpButtonProps = React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>;
 
 /** Button that scrolls the option list down when it overflows. */
-export type SelectScrollDownButtonProps = React.ComponentPropsWithoutRef<
+export type SelectScrollDownButtonProps = React.ComponentProps<
   typeof SelectPrimitive.ScrollDownButton
 >;
 
 export type SelectOptionType<T extends Record<string, unknown> = Record<string, unknown>> = {
   /** Unique identifier submitted to `onValueChange` when this option is selected. */
-  value: React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>['value'];
+  value: React.ComponentProps<typeof SelectPrimitive.Item>['value'];
   /** Display text shown in the dropdown list and in the trigger once selected. */
   label: string;
   /** Whether this option is disabled and unselectable. */
@@ -192,6 +188,6 @@ export type SelectProps = {
 } & MotionProps &
   SelectRootProps &
   Omit<
-    React.HTMLAttributes<HTMLButtonElement>,
+    React.HTMLAttributes<HTMLButtonElement> & React.RefAttributes<HTMLButtonElement>,
     'onValueChange' | 'value' | 'defaultValue' | 'disabled' | 'onClear' | 'onChange' | 'name' | 'id'
   >;

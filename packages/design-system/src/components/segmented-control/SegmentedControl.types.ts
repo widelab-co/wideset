@@ -1,13 +1,6 @@
 import type * as RadioGroup from '@radix-ui/react-radio-group';
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ComponentPropsWithoutRef,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource } from '../../types/icon.types';
@@ -44,16 +37,13 @@ export type SegmentedControlProps = {
   /** ID of a visible element that names the group. Use instead of `aria-label` when a heading or label is on screen. */
   'aria-labelledby'?: string;
 } & MotionProps &
-  Omit<
-    ComponentPropsWithoutRef<typeof RadioGroup.Root>,
-    'value' | 'defaultValue' | 'onValueChange'
-  >;
+  Omit<ComponentProps<typeof RadioGroup.Root>, 'value' | 'defaultValue' | 'onValueChange'>;
 
 /** An icon rendered within `SegmentedControl`. */
 export type SegmentedControlIconProps = {
   /** Remix icon rendered inside the item (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
-} & HTMLAttributes<HTMLDivElement>;
+} & ComponentProps<'div'>;
 
 /**
  * Icon-only items (icon set, no children) must provide an accessible name. An item whose only
@@ -92,15 +82,13 @@ type SegmentedControlItemIconProps =
 
 /** An individual item within `SegmentedControl`. */
 export type SegmentedControlItemProps = Omit<
-  ComponentPropsWithoutRef<typeof RadioGroup.Item>,
+  ComponentProps<typeof RadioGroup.Item>,
   'checked' | 'required'
 > &
   Omit<VariantProps<typeof segmentedControlItemVariants>, 'iconOnly'> &
   SegmentedControlItemIconProps;
 
-export type SegmentedControlWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<SegmentedControlProps> & RefAttributes<HTMLDivElement>
-> & {
+export type SegmentedControlWithSubComponents = FC<SegmentedControlProps> & {
   Item: typeof SegmentedControlItem;
   Icon: typeof SegmentedControlIcon;
 };

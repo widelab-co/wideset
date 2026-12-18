@@ -15,7 +15,7 @@ export type ProgressBarType = NonNullable<VariantProps<typeof progressBarRootVar
 
 /** Shows how far a task has got, as a bar or a ring. */
 export type ProgressBarProps = Omit<
-  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>,
+  React.ComponentProps<typeof ProgressPrimitive.Root>,
   'children' | 'getValueLabel'
 > &
   MotionProps & {
@@ -57,9 +57,7 @@ export type ProgressBarContextValue = {
   registerDescription: (id: string) => () => void;
 };
 
-export type ProgressBarWithSubComponents = React.ForwardRefExoticComponent<
-  ProgressBarProps & React.RefAttributes<React.ComponentRef<typeof ProgressPrimitive.Root>>
-> & {
+export type ProgressBarWithSubComponents = React.FC<ProgressBarProps> & {
   Header: typeof ProgressBarHeader;
   Label: typeof ProgressBarLabel;
   Value: typeof ProgressBarValue;
@@ -68,16 +66,16 @@ export type ProgressBarWithSubComponents = React.ForwardRefExoticComponent<
 };
 
 /** The row above the bar holding `ProgressBar.Label` and `ProgressBar.Value` (bar type). */
-export type ProgressBarHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+export type ProgressBarHeaderProps = React.ComponentProps<'div'>;
 
 /** The visible label; it names the progressbar through `aria-labelledby`. */
-export type ProgressBarLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
+export type ProgressBarLabelProps = React.ComponentProps<'label'> & {
   /** Label content: plain text or rich content such as formatted text. */
   children?: React.ReactNode;
 };
 
 /** The value as text, the percentage by default. */
-export type ProgressBarValueProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type ProgressBarValueProps = React.ComponentProps<'span'> & {
   /**
    * Builds the text from the clamped value and `max`, e.g. `(value, max) => \`${value} / ${max}\``.
    * Visual only: screen readers hear the percentage, or the root's `aria-valuetext` when you set it.
@@ -88,7 +86,7 @@ export type ProgressBarValueProps = React.HTMLAttributes<HTMLSpanElement> & {
 };
 
 /** The bar's track and fill, or the ring (an icon on success and error) for the circle type. */
-export type ProgressBarTrackProps = React.HTMLAttributes<HTMLDivElement>;
+export type ProgressBarTrackProps = React.ComponentProps<'div'>;
 
 /** Helper text below the bar, coloured by the root `status`; it describes the progressbar. */
-export type ProgressBarDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;
+export type ProgressBarDescriptionProps = React.ComponentProps<'span'>;

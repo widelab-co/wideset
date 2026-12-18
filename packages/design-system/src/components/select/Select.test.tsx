@@ -1,5 +1,5 @@
 import { RiCalendarLine, RiFolderLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -934,6 +934,28 @@ describe('Select Keyboard navigation', () => {
       await waitFor(() => {
         expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
       });
+    });
+
+    it('keeps focus on an option when it re-renders with an inline ref', async () => {
+      const SearchWithInlineRef = () => (
+        <Select defaultOpen>
+          <Select.Trigger aria-label="Country">
+            <Select.Value placeholder="Select country" />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Search ref={(node) => void node} value="" onChange={() => {}} />
+            <Select.Option value="poland">Poland</Select.Option>
+            <Select.Option value="usa">USA</Select.Option>
+          </Select.Content>
+        </Select>
+      );
+      const { rerender } = render(<SearchWithInlineRef />);
+      await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus(), { timeout: 3000 });
+      act(() => screen.getByRole('option', { name: 'Poland' }).focus());
+
+      rerender(<SearchWithInlineRef />);
+
+      expect(screen.getByRole('option', { name: 'Poland' })).toHaveFocus();
     });
 
     it('ArrowUp moves focus from search to last enabled option', async () => {

@@ -1,5 +1,5 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
+import type * as React from 'react';
 
 import type { SidepanelCloseProps, SidepanelProps, SidepanelTriggerProps } from './Sidepanel.types';
 import { SidepanelActions } from './SidepanelActions';
@@ -25,10 +25,9 @@ const Sidepanel = ((props: SidepanelProps) => (
 };
 
 Sidepanel.displayName = 'Sidepanel';
-export const SidepanelClose = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Close>,
-  SidepanelCloseProps
->((props, ref) => <SidepanelPrimitive.Close ref={ref} data-slot="sidepanel-close" {...props} />);
+export const SidepanelClose = ({ ref, ...props }: SidepanelCloseProps) => (
+  <SidepanelPrimitive.Close ref={ref} data-slot="sidepanel-close" {...props} />
+);
 SidepanelClose.displayName = 'Sidepanel.Close';
 Sidepanel.Close = SidepanelClose;
 Sidepanel.Panel = SidepanelPanel;
@@ -38,12 +37,9 @@ Sidepanel.Content = SidepanelContent;
 Sidepanel.Header = SidepanelHeader;
 Sidepanel.Title = SidepanelTitle;
 Sidepanel.Actions = SidepanelActions;
-export const SidepanelTrigger = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Trigger>,
-  SidepanelTriggerProps
->((props, ref) => (
+export const SidepanelTrigger = ({ ref, ...props }: SidepanelTriggerProps) => (
   <SidepanelPrimitive.Trigger ref={ref} data-slot="sidepanel-trigger" {...props} />
-));
+);
 SidepanelTrigger.displayName = 'Sidepanel.Trigger';
 Sidepanel.Trigger = SidepanelTrigger;
 

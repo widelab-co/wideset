@@ -11,42 +11,41 @@ import type { NavigationBarNav } from './NavigationBarNav';
 import type { NavigationBarStart } from './NavigationBarStart';
 
 /** The app's top bar: menu button and logo, page links or breadcrumbs, tools at the end. */
-export type NavigationBarProps = React.HTMLAttributes<HTMLElement> & {
-  /**
-   * Draws the line along the bottom edge. Turn it off when the page under the bar opens with a
-   * large title, or when the bar sits on a grey canvas above content cards.
-   * @default true
-   */
-  divider?: boolean;
-};
+export type NavigationBarProps = React.HTMLAttributes<HTMLElement> &
+  React.RefAttributes<HTMLElement> & {
+    /**
+     * Draws the line along the bottom edge. Turn it off when the page under the bar opens with a
+     * large title, or when the bar sits on a grey canvas above content cards.
+     * @default true
+     */
+    divider?: boolean;
+  };
 
 /** The leading group: menu button, logo and product name. */
-export type NavigationBarStartProps = React.HTMLAttributes<HTMLDivElement>;
+export type NavigationBarStartProps = React.ComponentProps<'div'>;
 
 /** The page links, rendered as a `nav` landmark. */
-export type NavigationBarNavProps = React.HTMLAttributes<HTMLElement> & {
-  /**
-   * Names the landmark for screen readers, which add "navigation" themselves. Change it when the
-   * page has another `nav` with the same name, such as a `Sidebar`.
-   * @default 'Main'
-   */
-  'aria-label'?: string;
-};
+export type NavigationBarNavProps = React.HTMLAttributes<HTMLElement> &
+  React.RefAttributes<HTMLElement> & {
+    /**
+     * Names the landmark for screen readers, which add "navigation" themselves. Change it when the
+     * page has another `nav` with the same name, such as a `Sidebar`.
+     * @default 'Main'
+     */
+    'aria-label'?: string;
+  };
 
 /** The trailing group, pushed to the end of the bar: search, segmented control, actions. */
-export type NavigationBarEndProps = React.HTMLAttributes<HTMLDivElement>;
+export type NavigationBarEndProps = React.ComponentProps<'div'>;
 
 /** A tight row of icon buttons, usually the last thing in `NavigationBar.End`. */
-export type NavigationBarActionsProps = React.HTMLAttributes<HTMLDivElement>;
+export type NavigationBarActionsProps = React.ComponentProps<'div'>;
 
 /**
  * A page link in `NavigationBar.Nav`. Renders an `<a>`; with `asChild` it renders its only child
  * instead, such as a router `Link`, which then holds the parts.
  */
-export type NavigationBarItemProps = Omit<
-  React.AnchorHTMLAttributes<HTMLAnchorElement>,
-  'children'
-> & {
+export type NavigationBarItemProps = Omit<React.ComponentProps<'a'>, 'children'> & {
   /** Marks the link as the current page: active styling plus `aria-current="page"`. */
   active?: boolean;
   /**
@@ -78,16 +77,14 @@ export type NavigationBarIconProps = RemixiconProps & {
 };
 
 /** The page name of a `NavigationBar.Item`; it truncates when the bar runs out of room. */
-export type NavigationBarLabelProps = React.HTMLAttributes<HTMLSpanElement>;
+export type NavigationBarLabelProps = React.ComponentProps<'span'>;
 
 export type NavigationBarItemContextValue = {
   active: boolean;
   disabled: boolean;
 };
 
-export type NavigationBarWithSubComponents = React.ForwardRefExoticComponent<
-  NavigationBarProps & React.RefAttributes<HTMLElement>
-> & {
+export type NavigationBarWithSubComponents = React.FC<NavigationBarProps> & {
   Start: typeof NavigationBarStart;
   Nav: typeof NavigationBarNav;
   Item: typeof NavigationBarItem;

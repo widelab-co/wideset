@@ -7,7 +7,6 @@ import {
   RiTableFill,
   RiVidiconFill,
 } from '@remixicon/react';
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type {
@@ -37,47 +36,56 @@ const FILE_TYPE_ICONS: Record<ThumbnailFileType, RemixiconComponentType> = {
  * The content mode follows the prop you pass: `icon` for a glyph, `src` for a
  * picture, `text` for a letter, or `type` for one of the fixed file kinds.
  */
-export const Thumbnail = forwardRef<HTMLDivElement, ThumbnailProps>(
-  ({ className, size, children, type, icon: Icon, src, alt, text, ...props }, ref) => {
-    const resolvedType = type ?? (src ? 'image' : text !== undefined ? 'text' : 'icon');
+export const Thumbnail = (({
+  ref,
+  className,
+  size,
+  children,
+  type,
+  icon: Icon,
+  src,
+  alt,
+  text,
+  ...props
+}: ThumbnailProps) => {
+  const resolvedType = type ?? (src ? 'image' : text !== undefined ? 'text' : 'icon');
 
-    const renderContent = () => {
-      if (children) return children;
+  const renderContent = () => {
+    if (children) return children;
 
-      switch (resolvedType) {
-        case 'image':
-          return <ThumbnailImage src={src as string} alt={alt ?? ''} />;
-        case 'logo':
-          return (
-            <ThumbnailImage
-              src={src as string}
-              alt={alt ?? ''}
-              className={cn(thumbnailIconVariants({ size }), 'object-contain')}
-            />
-          );
-        case 'text':
-          return <span className={thumbnailTextVariants({ size })}>{text}</span>;
-        case 'icon':
-          return <ThumbnailIcon icon={Icon ?? RiBarChartFill} />;
-        default:
-          return <ThumbnailIcon icon={FILE_TYPE_ICONS[resolvedType]} />;
-      }
-    };
+    switch (resolvedType) {
+      case 'image':
+        return <ThumbnailImage src={src as string} alt={alt ?? ''} />;
+      case 'logo':
+        return (
+          <ThumbnailImage
+            src={src as string}
+            alt={alt ?? ''}
+            className={cn(thumbnailIconVariants({ size }), 'object-contain')}
+          />
+        );
+      case 'text':
+        return <span className={thumbnailTextVariants({ size })}>{text}</span>;
+      case 'icon':
+        return <ThumbnailIcon icon={Icon ?? RiBarChartFill} />;
+      default:
+        return <ThumbnailIcon icon={FILE_TYPE_ICONS[resolvedType]} />;
+    }
+  };
 
-    return (
-      <ThumbnailContext value={{ size }}>
-        <div
-          ref={ref}
-          data-slot="thumbnail"
-          className={cn(thumbnailVariants({ size, type: resolvedType }), className)}
-          {...props}
-        >
-          {renderContent()}
-        </div>
-      </ThumbnailContext>
-    );
-  },
-) as ThumbnailWithSubComponents;
+  return (
+    <ThumbnailContext value={{ size }}>
+      <div
+        ref={ref}
+        data-slot="thumbnail"
+        className={cn(thumbnailVariants({ size, type: resolvedType }), className)}
+        {...props}
+      >
+        {renderContent()}
+      </div>
+    </ThumbnailContext>
+  );
+}) as ThumbnailWithSubComponents;
 
 Thumbnail.displayName = 'Thumbnail';
 Thumbnail.Icon = ThumbnailIcon;

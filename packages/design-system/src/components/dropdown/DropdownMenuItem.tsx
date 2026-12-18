@@ -1,5 +1,4 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { type ComponentRef, forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { ListItem } from '../list-item/ListItem';
@@ -7,10 +6,15 @@ import { useDropdownMenuContext } from './DropdownMenu.context';
 import type { DropdownMenuItemProps } from './DropdownMenu.types';
 import { dropdownMenuItemClassName } from './DropdownMenu.variants';
 
-export const DropdownMenuItem = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.Item>,
-  DropdownMenuItemProps
->(({ className, children, onSelect, variant, defaultMotion, ...props }, ref) => {
+export const DropdownMenuItem = ({
+  ref,
+  className,
+  children,
+  onSelect,
+  variant,
+  defaultMotion,
+  ...props
+}: DropdownMenuItemProps) => {
   const { motion } = useDropdownMenuContext();
 
   return (
@@ -27,6 +31,6 @@ export const DropdownMenuItem = forwardRef<
       </ListItem>
     </DropdownMenuPrimitive.Item>
   );
-});
+};
 
 DropdownMenuItem.displayName = 'DropdownMenu.Item';

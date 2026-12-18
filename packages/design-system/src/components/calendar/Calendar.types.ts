@@ -5,6 +5,7 @@ import type { MotionProps } from '../../motion/Motion.types';
 
 /** A date selection calendar with month and year navigation. */
 export type CalendarProps = DayPickerProps &
+  React.RefAttributes<HTMLDivElement> &
   MotionProps & {
     /** Number of years shown per page in the year picker popover. Defaults to 16. */
     yearsPerPage?: number;

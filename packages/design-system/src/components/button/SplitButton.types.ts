@@ -1,12 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  MouseEventHandler,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, MouseEventHandler, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ButtonIconProps, ButtonTruncatedTextProps } from './Button.types';
@@ -21,7 +14,7 @@ export type SplitButtonIconProps = ButtonIconProps;
 export type SplitButtonTruncatedTextProps = ButtonTruncatedTextProps;
 
 /** A primary action with a separate dropdown trigger. */
-export type SplitButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+export type SplitButtonProps = ComponentProps<'button'> &
   MotionProps &
   VariantProps<typeof splitButtonMainVariants> & {
     /** Button label or custom content rendered in the main action area. */
@@ -54,9 +47,7 @@ export type SplitButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
     type?: 'button' | 'submit' | 'reset';
   };
 
-export type SplitButtonWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<SplitButtonProps> & RefAttributes<HTMLButtonElement>
-> & {
+export type SplitButtonWithSubComponents = FC<SplitButtonProps> & {
   Icon: typeof ButtonIcon;
   TruncatedText: typeof ButtonTruncatedText;
 };

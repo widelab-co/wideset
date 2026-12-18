@@ -1,5 +1,4 @@
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { TileRadioProps } from './Tile.types';
@@ -15,10 +14,15 @@ import { TileBody } from './TileBody';
  * tabindex, so the group is one tab stop, not one per tile. None of that is
  * expressible with `role="button"`.
  */
-const TileRadio = React.forwardRef<
-  React.ComponentRef<typeof RadioGroupPrimitive.Item>,
-  TileRadioProps
->(({ className, children, description, icon, title, ...props }, ref) => (
+const TileRadio = ({
+  ref,
+  className,
+  children,
+  description,
+  icon,
+  title,
+  ...props
+}: TileRadioProps) => (
   <RadioGroupPrimitive.Item
     ref={ref}
     className={cn(selectableTileVariants(), className)}
@@ -29,7 +33,7 @@ const TileRadio = React.forwardRef<
       {children}
     </TileBody>
   </RadioGroupPrimitive.Item>
-));
+);
 
 TileRadio.displayName = 'Tile.Radio';
 

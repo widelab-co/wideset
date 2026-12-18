@@ -1,13 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  MouseEventHandler,
-  PropsWithChildren,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, MouseEventHandler, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
@@ -21,7 +13,7 @@ export type ButtonContextValue = {
 };
 
 /** An action button with optional composed content. */
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+export type ButtonProps = ComponentProps<'button'> &
   MotionProps &
   VariantProps<typeof buttonVariants> & {
     /** Whether to render the button styling onto its child element via Radix Slot. */
@@ -47,11 +39,9 @@ export type ButtonIconProps = RemixiconProps & {
 };
 
 /** Props for `Button.TruncatedText` — a label that truncates with an ellipsis. */
-export type ButtonTruncatedTextProps = PropsWithChildren;
+export type ButtonTruncatedTextProps = ComponentProps<'span'>;
 
-export type ButtonWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ButtonProps> & RefAttributes<HTMLButtonElement>
-> & {
+export type ButtonWithSubComponents = FC<ButtonProps> & {
   Icon: typeof ButtonIcon;
   TruncatedText: typeof ButtonTruncatedText;
 };

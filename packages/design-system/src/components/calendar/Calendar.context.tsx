@@ -21,6 +21,7 @@ export type CalendarContextValue = Pick<
   dateLib: DateLib;
   onMonthChange: (month: Date) => void;
   motion: boolean;
+  ref: CalendarProps['ref'];
 };
 
 export const CalendarContext = createContext<CalendarContextValue | undefined>(undefined);

@@ -8,57 +8,50 @@ import { PopupContainerContext } from './Popup.context';
 import type { PopupContainerProps } from './Popup.types';
 import { popupContainerClassName, popupContainerMotionVariants } from './Popup.variants';
 
-const PopupContainer = React.forwardRef<
-  React.ComponentRef<typeof PopoverPrimitive.Content>,
-  PopupContainerProps
->(
-  (
-    {
-      className,
-      children,
-      align = 'start',
-      sideOffset = 8,
-      persistent = false,
-      portalContainer,
-      defaultMotion,
-      ...props
-    },
-    ref,
-  ) => {
-    const motion = useDefaultMotion(defaultMotion);
-    const [titleId, setTitleId] = React.useState<string>();
-    const [descriptionId, setDescriptionId] = React.useState<string>();
-    const contextValue = React.useMemo(() => ({ setTitleId, setDescriptionId }), []);
-    const content = (
-      <PopoverPrimitive.Content
-        ref={ref}
-        data-slot="popup-container"
-        aria-labelledby={props['aria-label'] ? undefined : titleId}
-        aria-describedby={descriptionId}
-        align={align}
-        sideOffset={sideOffset}
-        className={cn(
-          popupContainerClassName,
-          popupContainerMotionVariants({ enabled: motion }),
-          className,
-        )}
-        onPointerDownOutside={(event) => (persistent ? event.preventDefault() : undefined)}
-        onEscapeKeyDown={(event) => (persistent ? event.preventDefault() : undefined)}
-        {...props}
-      >
-        <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
-      </PopoverPrimitive.Content>
-    );
+const PopupContainer = ({
+  ref,
+  className,
+  children,
+  align = 'start',
+  sideOffset = 8,
+  persistent = false,
+  portalContainer,
+  defaultMotion,
+  ...props
+}: PopupContainerProps) => {
+  const motion = useDefaultMotion(defaultMotion);
+  const [titleId, setTitleId] = React.useState<string>();
+  const [descriptionId, setDescriptionId] = React.useState<string>();
+  const contextValue = React.useMemo(() => ({ setTitleId, setDescriptionId }), []);
+  const content = (
+    <PopoverPrimitive.Content
+      ref={ref}
+      data-slot="popup-container"
+      aria-labelledby={props['aria-label'] ? undefined : titleId}
+      aria-describedby={descriptionId}
+      align={align}
+      sideOffset={sideOffset}
+      className={cn(
+        popupContainerClassName,
+        popupContainerMotionVariants({ enabled: motion }),
+        className,
+      )}
+      onPointerDownOutside={(event) => (persistent ? event.preventDefault() : undefined)}
+      onEscapeKeyDown={(event) => (persistent ? event.preventDefault() : undefined)}
+      {...props}
+    >
+      <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
+    </PopoverPrimitive.Content>
+  );
 
-    return (
-      <FormFieldControlReset>
-        <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
-          {content}
-        </PopoverPrimitive.Portal>
-      </FormFieldControlReset>
-    );
-  },
-);
+  return (
+    <FormFieldControlReset>
+      <PopoverPrimitive.Portal container={portalContainer} forceMount={props.forceMount}>
+        {content}
+      </PopoverPrimitive.Portal>
+    </FormFieldControlReset>
+  );
+};
 PopupContainer.displayName = 'Popup.Container';
 
 export { PopupContainer };

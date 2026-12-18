@@ -1,3 +1,4 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import { cn } from 'src/lib/utils';
 
@@ -9,6 +10,7 @@ import type { MultiSelectValueProps } from './MultiSelect.types';
 import { multiSelectTagRemoveMotionVariants } from './MultiSelect.variants';
 
 export const MultiSelectValue = ({
+  ref,
   hasValue,
   placeholder,
   areTagsVisible,
@@ -20,12 +22,17 @@ export const MultiSelectValue = ({
   wrap,
   defaultMotion,
 }: MultiSelectValueProps) => {
+  const elementRef = useComposedRefs(ref);
   const { motion: selectMotion } = useSelectContext();
   const motion = useDefaultMotion(defaultMotion ?? selectMotion);
 
   if (!hasValue) {
     return (
-      <span data-slot="multi-select-value" className="text-ws-static-subtle truncate">
+      <span
+        ref={elementRef}
+        data-slot="multi-select-value"
+        className="text-ws-static-subtle truncate"
+      >
         {placeholder}
       </span>
     );
@@ -43,6 +50,7 @@ export const MultiSelectValue = ({
   if (areTagsVisible) {
     return (
       <div
+        ref={elementRef}
         data-slot="multi-select-value"
         className={cn(
           'flex min-w-0 flex-1 items-center',
@@ -77,7 +85,11 @@ export const MultiSelectValue = ({
   }
 
   return (
-    <span data-slot="multi-select-value" className={cn('truncate', hasClearButton && 'pr-ws-11')}>
+    <span
+      ref={elementRef}
+      data-slot="multi-select-value"
+      className={cn('truncate', hasClearButton && 'pr-ws-11')}
+    >
       {`${selectedOptions.length} ${
         multiValuesLabel ?? (selectedOptions.length === 1 ? 'value selected' : 'values selected')
       }`}

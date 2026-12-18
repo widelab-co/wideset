@@ -1,17 +1,13 @@
 // TODO(custom): an action drawn as the help line's text link; Wideset has no text-style button for an action inside a sentence (LinkButton is an anchor with control padding).
 import { cn } from '@wideset/react';
-import type { ButtonHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 /**
  * An action inside a sentence (resend, change the address, switch the method), drawn as
  * `TextLink` draws a link: body text in the primary colour, underlined. It is a `button`, so it
  * never navigates or submits.
  */
-export function TextButton({
-  className,
-  children,
-  ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
+export function TextButton({ className, children, ...props }: ComponentProps<'button'>) {
   return (
     <button
       type="button"

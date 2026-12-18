@@ -5,7 +5,7 @@ import {
   RiErrorWarningFill,
   RiInformationFill,
 } from '@remixicon/react';
-import { forwardRef, useState } from 'react';
+import { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -31,76 +31,72 @@ const iconsMap: Record<SystemAlertStatus, RemixiconComponentType | null> = {
   neutral: null,
 };
 
-const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
-  (
-    {
-      className,
-      status = 'info',
-      emphasis = 'low',
-      dismissed,
-      onDismiss,
-      dismissible = true,
-      dismissAriaLabel = 'Dismiss',
-      children,
-      ...props
-    },
-    ref,
-  ) => {
-    const [isDismissed, setIsDismissed] = useState(false);
+const SystemAlert = (({
+  ref,
+  className,
+  status = 'info',
+  emphasis = 'low',
+  dismissed,
+  onDismiss,
+  dismissible = true,
+  dismissAriaLabel = 'Dismiss',
+  children,
+  ...props
+}: SystemAlertProps) => {
+  const [isDismissed, setIsDismissed] = useState(false);
 
-    const isControlled = dismissed !== undefined;
-    const isVisible = isControlled ? !dismissed : !isDismissed;
+  const isControlled = dismissed !== undefined;
+  const isVisible = isControlled ? !dismissed : !isDismissed;
 
-    const IconComponent = iconsMap[status];
-    const actionVariant = emphasis === 'high' && status !== 'notice' ? 'inverse' : 'secondary';
+  const IconComponent = iconsMap[status];
+  const actionVariant = emphasis === 'high' && status !== 'notice' ? 'inverse' : 'secondary';
 
-    const dismiss = () => {
-      if (!isControlled) {
-        setIsDismissed(true);
-      }
+  const dismiss = () => {
+    if (!isControlled) {
+      setIsDismissed(true);
+    }
 
-      onDismiss?.();
-    };
+    onDismiss?.();
+  };
 
-    if (!isVisible) return null;
+  if (!isVisible) return null;
 
-    return (
-      <SystemAlertContext value={{ emphasis, status }}>
-        <div
-          ref={ref}
-          data-slot="system-alert"
-          className={cn(systemAlertVariants({ status, emphasis }), className)}
-          role={status === 'negative' ? 'alert' : 'status'}
-          {...props}
-        >
-          {IconComponent && (
-            <IconComponent
-              data-slot="system-alert-icon"
-              aria-hidden="true"
-              focusable="false"
-              className={systemAlertIconVariants({ status, emphasis })}
-            />
-          )}
-          {children}
-          {dismissible && (
-            <IconButton
-              icon={RiCloseLine}
-              preset="ghost"
-              variant={actionVariant}
-              size="xs"
-              aria-label={dismissAriaLabel}
-              onClick={dismiss}
-              className={cn(
-                'order-last shrink-0',
-                emphasis === 'high' && systemAlertOnColorActionClassName,
-              )}
-            />
-          )}
-        </div>
-      </SystemAlertContext>
-    );
-  },
-) as SystemAlertWithSubComponents;
+  return (
+    <SystemAlertContext value={{ emphasis, status }}>
+      <div
+        ref={ref}
+        data-slot="system-alert"
+        className={cn(systemAlertVariants({ status, emphasis }), className)}
+        role={status === 'negative' ? 'alert' : 'status'}
+        {...props}
+      >
+        {IconComponent && (
+          <IconComponent
+            data-slot="system-alert-icon"
+            aria-hidden="true"
+            focusable="false"
+            className={systemAlertIconVariants({ status, emphasis })}
+          />
+        )}
+        {children}
+        {dismissible && (
+          <IconButton
+            icon={RiCloseLine}
+            preset="ghost"
+            variant={actionVariant}
+            size="xs"
+            aria-label={dismissAriaLabel}
+            onClick={dismiss}
+            className={cn(
+              'order-last shrink-0',
+              emphasis === 'high' && systemAlertOnColorActionClassName,
+            )}
+          />
+        )}
+      </div>
+    </SystemAlertContext>
+  );
+}) as SystemAlertWithSubComponents;
 
 SystemAlert.displayName = 'SystemAlert';
 

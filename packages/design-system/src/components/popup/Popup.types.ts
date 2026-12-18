@@ -1,21 +1,21 @@
 import type * as PopoverPrimitive from '@radix-ui/react-popover';
-import type { ComponentProps, ComponentPropsWithoutRef, HTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 
-export type PopupProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Root>;
+export type PopupProps = ComponentProps<typeof PopoverPrimitive.Root>;
 
 /** The portal destination for floating content. */
 export type PopupPortalProps = ComponentProps<typeof PopoverPrimitive.Portal>;
 
 /** The control that opens or toggles the associated content. */
-export type PopupTriggerProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Trigger>;
+export type PopupTriggerProps = ComponentProps<typeof PopoverPrimitive.Trigger>;
 
 /** A control that closes the associated dialog. */
-export type PopupCloseProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Close>;
+export type PopupCloseProps = ComponentProps<typeof PopoverPrimitive.Close>;
 
 /** The floating surface or stack containing feedback content. */
-export type PopupContainerProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> &
+export type PopupContainerProps = ComponentProps<typeof PopoverPrimitive.Content> &
   MotionProps & {
     /** Prevents closing the popup by clicking outside or pressing Escape. */
     persistent?: boolean;
@@ -24,19 +24,19 @@ export type PopupContainerProps = ComponentPropsWithoutRef<typeof PopoverPrimiti
   };
 
 /** The header area for a title and supporting content. */
-export type PopupHeaderProps = HTMLAttributes<HTMLDivElement>;
+export type PopupHeaderProps = ComponentProps<'div'>;
 
 /** The primary title text. */
-export type PopupTitleProps = HTMLAttributes<HTMLHeadingElement>;
+export type PopupTitleProps = ComponentProps<'h2'>;
 
 /** Supporting descriptive text. */
-export type PopupDescriptionProps = HTMLAttributes<HTMLParagraphElement>;
+export type PopupDescriptionProps = ComponentProps<'p'>;
 
 /** The content surface rendered within `Popup`. */
-export type PopupContentProps = HTMLAttributes<HTMLDivElement> & {
+export type PopupContentProps = ComponentProps<'div'> & {
   /** Additional className applied to the inner scroll content wrapper. */
   contentClassName?: string;
 };
 
 /** The action area beneath the main content. */
-export type PopupFooterProps = HTMLAttributes<HTMLDivElement>;
+export type PopupFooterProps = ComponentProps<'div'>;
