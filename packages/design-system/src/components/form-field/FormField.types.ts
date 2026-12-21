@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ForwardRefExoticComponent, HTMLAttributes, RefAttributes } from 'react';
+import type { HTMLAttributes, ReactElement, Ref } from 'react';
 
 import type { FieldLabelProps, FieldLabelTooltipProps } from '../field-label/FieldLabel.types';
 import type { formFieldVariants } from './FormField.variants';
@@ -17,21 +17,39 @@ export type FormFieldProps = HTMLAttributes<HTMLDivElement | HTMLFieldSetElement
     invalid?: boolean;
     /** Use a fieldset for a group of related controls. Defaults to div. */
     WrapperComponent?: 'div' | 'fieldset';
+    /** Ref to the root `div` or `fieldset`. */
+    ref?: Ref<HTMLDivElement | HTMLFieldSetElement>;
   };
 
 export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
   /** ID of the control. Leave it out for a TextInput without its own `id`: it takes the field's. */
   htmlFor?: string;
+  /** Ref to the `label` element. */
+  ref?: Ref<HTMLLabelElement>;
 };
-export type FormFieldLabelSuffixProps = HTMLAttributes<HTMLSpanElement>;
-export type FormFieldTooltipProps = FieldLabelTooltipProps;
-export type FormFieldAsideProps = HTMLAttributes<HTMLDivElement>;
-export type FormFieldDescriptionProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
-export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
+export type FormFieldLabelSuffixProps = HTMLAttributes<HTMLSpanElement> & {
+  /** Ref to the rendered `span`. */
+  ref?: Ref<HTMLSpanElement>;
+};
+export type FormFieldTooltipProps = FieldLabelTooltipProps & {
+  /** Ref to the info `button`. */
+  ref?: Ref<HTMLButtonElement>;
+};
+export type FormFieldAsideProps = HTMLAttributes<HTMLDivElement> & {
+  /** Ref to the rendered `div`. */
+  ref?: Ref<HTMLDivElement>;
+};
+export type FormFieldDescriptionProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & {
+  /** Ref to the rendered `span`. */
+  ref?: Ref<HTMLSpanElement>;
+};
+export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & {
+  /** Ref to the rendered `span`. */
+  ref?: Ref<HTMLSpanElement>;
+};
 
-export type FormFieldWithSubComponents = ForwardRefExoticComponent<
-  FormFieldProps & RefAttributes<HTMLDivElement | HTMLFieldSetElement>
-> & {
+export type FormFieldWithSubComponents = ((props: FormFieldProps) => ReactElement | null) & {
+  displayName?: string;
   Label: typeof FormFieldLabel;
   LabelSuffix: typeof FormFieldLabelSuffix;
   Tooltip: typeof FormFieldTooltip;

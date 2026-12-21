@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { forwardRef, useId, useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { FormFieldControlProvider, FormFieldProvider } from './FormField.context';
@@ -12,41 +12,44 @@ import { FormFieldLabel } from './FormFieldLabel';
 import { FormFieldLabelSuffix } from './FormFieldLabelSuffix';
 import { FormFieldTooltip } from './FormFieldTooltip';
 
-const FormField = forwardRef<HTMLDivElement | HTMLFieldSetElement, FormFieldProps>(
-  (
-    { children, variant, invalid = false, WrapperComponent: Root = 'div', className, ...props },
-    ref,
-  ) => {
-    const baseId = useId();
-    const controlId = Root === 'fieldset' ? undefined : `${baseId}-control`;
-    const descriptionId = `${baseId}-description`;
-    const errorId = `${baseId}-error`;
+const FormField = (({
+  children,
+  variant,
+  invalid = false,
+  WrapperComponent: Root = 'div',
+  className,
+  ref,
+  ...props
+}: FormFieldProps) => {
+  const baseId = useId();
+  const controlId = Root === 'fieldset' ? undefined : `${baseId}-control`;
+  const descriptionId = `${baseId}-description`;
+  const errorId = `${baseId}-error`;
 
-    const field = useMemo(
-      () => ({ invalid, labelFor: controlId, descriptionId, errorId }),
-      [controlId, descriptionId, errorId, invalid],
-    );
-    const control = useMemo(
-      () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId }),
-      [controlId, descriptionId, errorId, invalid],
-    );
+  const field = useMemo(
+    () => ({ invalid, labelFor: controlId, descriptionId, errorId }),
+    [controlId, descriptionId, errorId, invalid],
+  );
+  const control = useMemo(
+    () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId }),
+    [controlId, descriptionId, errorId, invalid],
+  );
 
-    return (
-      <FormFieldProvider value={field}>
-        <FormFieldControlProvider value={control}>
-          <Root
-            ref={ref as Ref<HTMLDivElement & HTMLFieldSetElement>}
-            data-slot="form-field"
-            className={cn(formFieldVariants({ variant }), className)}
-            {...props}
-          >
-            {children}
-          </Root>
-        </FormFieldControlProvider>
-      </FormFieldProvider>
-    );
-  },
-) as FormFieldWithSubComponents;
+  return (
+    <FormFieldProvider value={field}>
+      <FormFieldControlProvider value={control}>
+        <Root
+          ref={ref as Ref<HTMLDivElement & HTMLFieldSetElement>}
+          data-slot="form-field"
+          className={cn(formFieldVariants({ variant }), className)}
+          {...props}
+        >
+          {children}
+        </Root>
+      </FormFieldControlProvider>
+    </FormFieldProvider>
+  );
+}) as FormFieldWithSubComponents;
 
 FormField.displayName = 'FormField';
 

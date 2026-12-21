@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
+import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
@@ -328,6 +329,67 @@ describe('FormField', () => {
       const part = screen.getByTestId('part');
       expect(part).toHaveClass('custom-part');
       expect(part).toHaveAttribute('aria-details', 'extra');
+    });
+  });
+
+  describe('ref', () => {
+    it.each(['div', 'fieldset'] as const)('passes the ref to the root %s', (WrapperComponent) => {
+      const ref = createRef<HTMLDivElement | HTMLFieldSetElement>();
+      const { container } = render(
+        <FormField ref={ref} WrapperComponent={WrapperComponent}>
+          <FormField.Label>Email</FormField.Label>
+        </FormField>,
+      );
+
+      expect(ref.current).toBe(container.firstChild);
+    });
+
+    it.each<[string, (ref: React.Ref<HTMLElement>) => React.ReactElement, string]>([
+      [
+        'Label',
+        (ref) => <FormField.Label ref={ref as React.Ref<HTMLLabelElement>}>Email</FormField.Label>,
+        'form-field-label',
+      ],
+      [
+        'LabelSuffix',
+        (ref) => (
+          <FormField.Label>
+            Email <FormField.LabelSuffix ref={ref}>(optional)</FormField.LabelSuffix>
+          </FormField.Label>
+        ),
+        'form-field-label-suffix',
+      ],
+      [
+        'Tooltip',
+        (ref) => (
+          <FormField.Tooltip ref={ref as React.Ref<HTMLButtonElement>} aria-label="About email">
+            Help
+          </FormField.Tooltip>
+        ),
+        'form-field-tooltip',
+      ],
+      [
+        'Aside',
+        (ref) => <FormField.Aside ref={ref as React.Ref<HTMLDivElement>}>5/10</FormField.Aside>,
+        'form-field-aside',
+      ],
+      [
+        'Description',
+        (ref) => <FormField.Description ref={ref}>Help</FormField.Description>,
+        'form-field-description',
+      ],
+      [
+        'Error',
+        (ref) => <FormField.Error ref={ref}>Fix this.</FormField.Error>,
+        'form-field-error',
+      ],
+    ])('passes the ref to %s', (name, renderPart, slot) => {
+      const ref = createRef<HTMLElement>();
+      const { container } = render(
+        <FormField invalid={name === 'Error'}>{renderPart(ref)}</FormField>,
+      );
+
+      expect(ref.current).toBe(container.querySelector(`[data-slot="${slot}"]`));
     });
   });
 });
