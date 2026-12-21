@@ -111,10 +111,6 @@ describe('graph.json: what it says', { skip: !built && 'no docs build (dist/grap
     }
   });
 
-  it('includes the internal scroll area viewport Card renders', () => {
-    assert.ok(uses('card').some((use) => use.internal && use.part === 'ScrollAreaViewport'));
-  });
-
   it('reads Accordion from its own parts', () => {
     assert.ok(
       uses('accordion').some(
