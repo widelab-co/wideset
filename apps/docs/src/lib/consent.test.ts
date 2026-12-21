@@ -124,11 +124,11 @@ describe('startConsent', () => {
     expect(document.cookie).not.toContain('_ga_NEWPROPERTY=');
   });
 
-  it('keeps cookies that only start like an analytics one', () => {
-    document.cookie = '_gat=1; Path=/';
+  it('keeps other cookies that start with _ga', () => {
+    document.cookie = '_gallery=1; Path=/';
     start(false);
-    expect(document.cookie).toContain('_gat=');
-    document.cookie = '_gat=; Max-Age=0; Path=/';
+    expect(document.cookie).toContain('_gallery=');
+    document.cookie = '_gallery=; Max-Age=0; Path=/';
   });
 
   it('does the same when consent was withdrawn in another tab', () => {
