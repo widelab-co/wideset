@@ -188,12 +188,11 @@ export const Composition: Story = {
         <Textarea
           {...args}
           id="comment-input"
-          aria-describedby="comment-limit"
           maxLength={100}
           value={comment}
           onChange={(event) => setComment(event.target.value)}
         />
-        <FormField.Description id="comment-limit">Max 100 characters</FormField.Description>
+        <FormField.Description>Max 100 characters</FormField.Description>
       </FormField>
     );
   },

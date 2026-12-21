@@ -1,4 +1,4 @@
-/** Set required on the control for validation. Use an error message to tell the user how to fix the value. */
+/** Set required on the control for validation. Mark the field invalid to show the error message that tells the user how to fix the value. */
 import { FormField, TextInput } from '@wideset/react';
 
 export default function FormFieldStates() {
@@ -9,7 +9,7 @@ export default function FormFieldStates() {
         <TextInput type="email" placeholder="name@company.com" required />
         <FormField.Description>We send receipts here.</FormField.Description>
       </FormField>
-      <FormField>
+      <FormField invalid>
         <FormField.Label required>Billing email</FormField.Label>
         <TextInput type="email" placeholder="name@company.com" variant="danger" required />
         <FormField.Error>Enter an email address like name@company.com.</FormField.Error>

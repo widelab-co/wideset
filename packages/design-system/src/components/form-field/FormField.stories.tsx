@@ -117,7 +117,7 @@ export const ControlTypes: Story = {
     docs: {
       description: {
         story:
-          'Build a settings form with radio and checkbox groups, text, file, calendar, select, date, and custom action controls. Give native controls matching IDs and connect help through aria-describedby.',
+          'Build a settings form with radio and checkbox groups, text, file, calendar, select, date, and custom action controls. Wideset controls pick up the help text on their own; give a custom group an id on its help text and point aria-describedby at it.',
       },
     },
   },
@@ -133,15 +133,11 @@ export const ControlTypes: Story = {
       <div className="gap-ws-8 flex max-w-3xl flex-col">
         <FormField WrapperComponent="fieldset">
           <FormField.Label id="payment-method-label">Payment method</FormField.Label>
-          <RadioButton.Group
-            aria-labelledby="payment-method-label"
-            aria-describedby="payment-help"
-            defaultValue="card"
-          >
+          <RadioButton.Group aria-labelledby="payment-method-label" defaultValue="card">
             <RadioButton value="card" label="Card" />
             <RadioButton value="bank-transfer" label="Bank transfer" />
           </RadioButton.Group>
-          <FormField.Description id="payment-help">Select one option</FormField.Description>
+          <FormField.Description>Select one option</FormField.Description>
         </FormField>
         <FormField variant="horizontal" WrapperComponent="fieldset">
           <FormField.Label id="notifications-label">Notifications</FormField.Label>
@@ -153,8 +149,8 @@ export const ControlTypes: Story = {
         </FormField>
         <FormField>
           <FormField.Label htmlFor="comment">Your comment</FormField.Label>
-          <Textarea id="comment" aria-describedby="comment-help" maxLength={100} />
-          <FormField.Description id="comment-help">Max 100 characters</FormField.Description>
+          <Textarea id="comment" maxLength={100} />
+          <FormField.Description>Max 100 characters</FormField.Description>
         </FormField>
         <FormField>
           <FormField.Label id="actions-label">Actions</FormField.Label>
@@ -167,8 +163,10 @@ export const ControlTypes: Story = {
             <Button>Approve</Button>
             <Button preset="ghost">Reject</Button>
           </div>
-          <FormField.Description id="actions-help">
-            FormField can wrap custom content, not only classic inputs.
+          <FormField.Description>
+            <span id="actions-help">
+              FormField can wrap custom content, not only classic inputs.
+            </span>
           </FormField.Description>
         </FormField>
         <FormField>
@@ -191,8 +189,8 @@ export const ControlTypes: Story = {
               <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
             </FileItem>
           </div>
-          <FormField.Description id="attachments-help">
-            Upload supporting assets as PDF, PNG, or JPG files.
+          <FormField.Description>
+            <span id="attachments-help">Upload supporting assets as PDF, PNG, or JPG files.</span>
           </FormField.Description>
         </FormField>
         <FormField>
@@ -211,8 +209,8 @@ export const ControlTypes: Story = {
               }
             />
           </div>
-          <FormField.Description id="publish-date-help">
-            Choose when this content should go live.
+          <FormField.Description>
+            <span id="publish-date-help">Choose when this content should go live.</span>
           </FormField.Description>
         </FormField>
         <FormField>

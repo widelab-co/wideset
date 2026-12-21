@@ -88,12 +88,14 @@ export function WorkspaceSection({
               }}
             />
           </div>
-          <FormField.Description id="settings-logo-description">
-            On invoices and e-mails to customers. Square, 256 px or more.
+          <FormField.Description>
+            <span id="settings-logo-description">
+              On invoices and e-mails to customers. Square, 256 px or more.
+            </span>
           </FormField.Description>
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(errors.name)}>
           <FormField.Label htmlFor="settings-name">Name</FormField.Label>
           <TextInput
             id="settings-name"
@@ -107,7 +109,7 @@ export function WorkspaceSection({
           <FormField.Error>{errors.name}</FormField.Error>
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(errors.slug)}>
           <FormField.Label htmlFor="settings-slug">URL</FormField.Label>
           <TextInput
             id="settings-slug"

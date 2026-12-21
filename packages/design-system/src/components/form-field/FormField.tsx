@@ -1,8 +1,8 @@
 import type { Ref } from 'react';
-import { forwardRef, useCallback, useMemo, useState } from 'react';
+import { forwardRef, useId, useMemo } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { FormFieldControlProvider } from './FormField.context';
+import { FormFieldControlProvider, FormFieldProvider } from './FormField.context';
 import type { FormFieldProps, FormFieldWithSubComponents } from './FormField.types';
 import { formFieldVariants } from './FormField.variants';
 import { FormFieldAside } from './FormFieldAside';
@@ -10,53 +10,29 @@ import { FormFieldDescription } from './FormFieldDescription';
 import { FormFieldError } from './FormFieldError';
 import { FormFieldLabel } from './FormFieldLabel';
 import { FormFieldLabelSuffix } from './FormFieldLabelSuffix';
-import type { FormFieldParts } from './FormFieldParts.context';
-import { FormFieldPartsProvider } from './FormFieldParts.context';
 import { FormFieldTooltip } from './FormFieldTooltip';
 
 const FormField = forwardRef<HTMLDivElement | HTMLFieldSetElement, FormFieldProps>(
-  ({ children, variant, WrapperComponent: Root = 'div', className, ...props }, ref) => {
-    const [parts, setParts] = useState<FormFieldParts>({});
-    const [controlId, setControlId] = useState<string>();
+  (
+    { children, variant, invalid = false, WrapperComponent: Root = 'div', className, ...props },
+    ref,
+  ) => {
+    const baseId = useId();
+    const controlId = Root === 'fieldset' ? undefined : `${baseId}-control`;
+    const descriptionId = `${baseId}-description`;
+    const errorId = `${baseId}-error`;
 
-    const registerPart = useCallback(
-      <Part extends keyof FormFieldParts>(part: Part, value: FormFieldParts[Part]) => {
-        setParts((current) => ({ ...current, [part]: value }));
-        return () => {
-          setParts((current) =>
-            current[part] === value ? { ...current, [part]: undefined } : current,
-          );
-        };
-      },
-      [],
+    const field = useMemo(
+      () => ({ invalid, labelFor: controlId, descriptionId, errorId }),
+      [controlId, descriptionId, errorId, invalid],
     );
-
-    const registerControlId = useCallback((id: string) => {
-      setControlId(id);
-      return () => setControlId((current) => (current === id ? undefined : current));
-    }, []);
-
-    const canLinkLabel = Root !== 'fieldset';
-    const helperTextId = parts.error ?? parts.description;
-    const hasError = parts.error !== undefined;
-    const label = parts.label;
-
     const control = useMemo(
-      () => ({
-        helperTextId,
-        invalid: hasError,
-        controlId: canLinkLabel && typeof label === 'string' ? label : undefined,
-        registerControlId: canLinkLabel && label === true ? registerControlId : undefined,
-      }),
-      [canLinkLabel, hasError, helperTextId, label, registerControlId],
-    );
-    const composition = useMemo(
-      () => ({ registerPart, controlId: canLinkLabel ? controlId : undefined, hasError }),
-      [canLinkLabel, controlId, hasError, registerPart],
+      () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId }),
+      [controlId, descriptionId, errorId, invalid],
     );
 
     return (
-      <FormFieldPartsProvider value={composition}>
+      <FormFieldProvider value={field}>
         <FormFieldControlProvider value={control}>
           <Root
             ref={ref as Ref<HTMLDivElement & HTMLFieldSetElement>}
@@ -67,7 +43,7 @@ const FormField = forwardRef<HTMLDivElement | HTMLFieldSetElement, FormFieldProp
             {children}
           </Root>
         </FormFieldControlProvider>
-      </FormFieldPartsProvider>
+      </FormFieldProvider>
     );
   },
 ) as FormFieldWithSubComponents;

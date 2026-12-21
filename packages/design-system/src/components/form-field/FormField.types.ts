@@ -13,19 +13,21 @@ import type { FormFieldTooltip } from './FormFieldTooltip';
 /** A labeled field wrapper with helper and validation text. */
 export type FormFieldProps = HTMLAttributes<HTMLDivElement | HTMLFieldSetElement> &
   VariantProps<typeof formFieldVariants> & {
+    /** Shows `FormField.Error` in place of `FormField.Description` and marks the control invalid. */
+    invalid?: boolean;
     /** Use a fieldset for a group of related controls. Defaults to div. */
     WrapperComponent?: 'div' | 'fieldset';
   };
 
 export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
-  /** ID of the control. Optional for a single TextInput. */
+  /** ID of the control. Leave it out for a TextInput without its own `id`: it takes the field's. */
   htmlFor?: string;
 };
 export type FormFieldLabelSuffixProps = HTMLAttributes<HTMLSpanElement>;
 export type FormFieldTooltipProps = FieldLabelTooltipProps;
 export type FormFieldAsideProps = HTMLAttributes<HTMLDivElement>;
-export type FormFieldDescriptionProps = HTMLAttributes<HTMLSpanElement>;
-export type FormFieldErrorProps = HTMLAttributes<HTMLSpanElement>;
+export type FormFieldDescriptionProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
+export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
 
 export type FormFieldWithSubComponents = ForwardRefExoticComponent<
   FormFieldProps & RefAttributes<HTMLDivElement | HTMLFieldSetElement>

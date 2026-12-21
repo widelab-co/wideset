@@ -59,7 +59,7 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
       title="Media"
       description="Photos for lists and the product page. The first one is the cover."
     >
-      <FormField>
+      <FormField invalid={Boolean(errors.photos)}>
         <FormField.Label required>Photos</FormField.Label>
         <ul
           aria-label="Photos"
@@ -99,10 +99,12 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
             />
           </li>
         </ul>
-        <FormField.Description id={`${id}-photos-description`}>
-          PNG or JPG, up to 20 MB each.
+        <FormField.Description>
+          <span id={`${id}-photos-description`}>PNG or JPG, up to 20 MB each.</span>
         </FormField.Description>
-        <FormField.Error id={`${id}-photos-error`}>{errors.photos}</FormField.Error>
+        <FormField.Error>
+          <span id={`${id}-photos-error`}>{errors.photos}</span>
+        </FormField.Error>
       </FormField>
     </FormSection>
   );

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { Checkbox } from '../checkbox/Checkbox';
@@ -89,7 +90,7 @@ describe('FormField', () => {
 
   it('renders helper text for error with icon when enabled', () => {
     const { container } = render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Label</FormField.Label>
         <div>Child</div>
         <FormField.Error>Error message</FormField.Error>
@@ -133,9 +134,9 @@ describe('FormField', () => {
     expect(helper).toHaveClass('text-ws-static-subtle');
   });
 
-  it('shows the error when both an error and a description are provided', () => {
+  it('shows the error in place of the description while invalid', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Label</FormField.Label>
         <div>Child</div>
         <FormField.Description>Helper message</FormField.Description>
@@ -152,11 +153,11 @@ describe('FormField', () => {
       <FormField>
         <FormField.Label>Label</FormField.Label>
         <div>Child</div>
-        <FormField.Description id="helper-id" />
+        <FormField.Description />
       </FormField>,
     );
 
-    expect(document.querySelector('#helper-id')).not.toBeInTheDocument();
+    expect(document.querySelector('[data-slot="form-field-description"]')).not.toBeInTheDocument();
   });
 
   it('supports changing root WrapperComponent to fieldset', () => {
@@ -245,6 +246,20 @@ describe('FormField', () => {
 
     expect(screen.getByText('Email').parentElement).toBe(container.firstChild);
   });
+
+  it('renders the error only while the field is invalid', () => {
+    render(
+      <FormField>
+        <FormField.Label>Label</FormField.Label>
+        <div>Child</div>
+        <FormField.Description>Helper message</FormField.Description>
+        <FormField.Error>Error message</FormField.Error>
+      </FormField>,
+    );
+
+    expect(screen.getByText('Helper message')).toBeInTheDocument();
+    expect(screen.queryByText('Error message')).not.toBeInTheDocument();
+  });
 });
 
 describe('FormField helper text linking', () => {
@@ -263,7 +278,7 @@ describe('FormField helper text linking', () => {
 
   it('describes the control with the error text and marks it invalid', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label htmlFor="email">Email</FormField.Label>
         <TextInput id="email" />
         <FormField.Error>Enter an email.</FormField.Error>
@@ -276,7 +291,7 @@ describe('FormField helper text linking', () => {
 
   it('marks the control invalid while an error shows, even if it sets aria-invalid={false}', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label htmlFor="email">Email</FormField.Label>
         <TextInput id="email" aria-invalid={false} />
         <FormField.Error>Enter an email.</FormField.Error>
@@ -287,10 +302,12 @@ describe('FormField helper text linking', () => {
 
   it('supports an explicit error association for a native input', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label htmlFor="email">Email</FormField.Label>
         <input id="email" aria-invalid aria-describedby="email-error" />
-        <FormField.Error id="email-error">Enter an email.</FormField.Error>
+        <FormField.Error>
+          <span id="email-error">Enter an email.</span>
+        </FormField.Error>
       </FormField>,
     );
     const input = screen.getByRole('textbox', { name: 'Email' });
@@ -300,7 +317,7 @@ describe('FormField helper text linking', () => {
 
   it('links the error text to the input of a composed TextInput', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label htmlFor="email">Email</FormField.Label>
         <TextInput>
           <TextInput.Input id="email" />
@@ -320,13 +337,13 @@ describe('FormField helper text linking', () => {
         <FormField>
           <FormField.Label htmlFor="email">Email</FormField.Label>
           <TextInput id="email" aria-describedby="extra" />
-          <FormField.Description id="email-hint">Hint</FormField.Description>
+          <FormField.Description>Hint</FormField.Description>
         </FormField>
       </>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
       'aria-describedby',
-      'extra email-hint',
+      `extra ${screen.getByText('Hint').id}`,
     );
   });
 
@@ -337,7 +354,7 @@ describe('FormField helper text linking', () => {
         <FormField>
           <FormField.Label htmlFor="email">Email</FormField.Label>
           <input id="email" aria-describedby="extra" />
-          <FormField.Description id="email-hint">Hint</FormField.Description>
+          <FormField.Description>Hint</FormField.Description>
         </FormField>
       </>,
     );
@@ -348,16 +365,20 @@ describe('FormField helper text linking', () => {
   });
 
   it('does not repeat the description ID the control already points at', () => {
-    render(
+    const Field = ({ describedBy }: { describedBy?: string }) => (
       <FormField>
         <FormField.Label htmlFor="email">Email</FormField.Label>
-        <TextInput id="email" aria-describedby="email-hint" />
-        <FormField.Description id="email-hint">Hint</FormField.Description>
-      </FormField>,
+        <TextInput id="email" aria-describedby={describedBy} />
+        <FormField.Description>Hint</FormField.Description>
+      </FormField>
     );
+    const { rerender } = render(<Field />);
+    const hintId = screen.getByText('Hint').id;
+
+    rerender(<Field describedBy={hintId} />);
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
       'aria-describedby',
-      'email-hint',
+      hintId,
     );
   });
 
@@ -366,7 +387,9 @@ describe('FormField helper text linking', () => {
       <FormField>
         <FormField.Label htmlFor="email">Email</FormField.Label>
         <input id="email" aria-describedby="email-hint" />
-        <FormField.Description id="email-hint">Hint</FormField.Description>
+        <FormField.Description>
+          <span id="email-hint">Hint</span>
+        </FormField.Description>
       </FormField>,
     );
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription('Hint');
@@ -435,15 +458,19 @@ describe.each(controls)('FormField with %s', (_name, renderControl, getControl) 
 
   const linking = (control: React.ReactElement) => {
     const { unmount } = render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label htmlFor="control">Field</FormField.Label>
         {control}
-        <FormField.Error id="field-hint">Fix this.</FormField.Error>
+        <FormField.Error>Fix this.</FormField.Error>
       </FormField>,
     );
     const element = getControl();
+    const errorId = screen.getByText('Fix this.').id;
     const result = {
-      describedBy: element.getAttribute('aria-describedby')?.split(' '),
+      describedBy: element
+        .getAttribute('aria-describedby')
+        ?.split(' ')
+        .map((id) => (id === errorId ? 'error' : id)),
       invalid: element.getAttribute('aria-invalid'),
     };
     unmount();
@@ -452,7 +479,7 @@ describe.each(controls)('FormField with %s', (_name, renderControl, getControl) 
 
   it('links the error text when given directly', () => {
     const { describedBy, invalid } = linking(renderControl());
-    expect(describedBy).toContain('field-hint');
+    expect(describedBy).toContain('error');
     expect(invalid).toBe('true');
   });
 
@@ -464,18 +491,18 @@ describe.each(controls)('FormField with %s', (_name, renderControl, getControl) 
 describe('FormField with nested controls', () => {
   it('links a checkbox group, not each checkbox in it', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Plans</FormField.Label>
         <CheckboxGroup aria-label="Plans">
           <Checkbox label="Basic" />
           <Checkbox label="Pro" />
         </CheckboxGroup>
-        <FormField.Error id="plans-hint">Pick one.</FormField.Error>
+        <FormField.Error>Pick one.</FormField.Error>
       </FormField>,
     );
     expect(screen.getByRole('group', { name: 'Plans' })).toHaveAttribute(
       'aria-describedby',
-      'plans-hint',
+      screen.getByText('Pick one.').id,
     );
     for (const checkbox of screen.getAllByRole('checkbox')) {
       expect(checkbox).not.toHaveAttribute('aria-describedby');
@@ -485,16 +512,19 @@ describe('FormField with nested controls', () => {
 
   it('links a radio group, not each radio in it', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Plan</FormField.Label>
         <RadioButtonGroup aria-label="Plan">
           <RadioButton value="basic" label="Basic" />
           <RadioButton value="pro" label="Pro" />
         </RadioButtonGroup>
-        <FormField.Error id="plan-hint">Pick one.</FormField.Error>
+        <FormField.Error>Pick one.</FormField.Error>
       </FormField>,
     );
-    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-describedby', 'plan-hint');
+    expect(screen.getByRole('radiogroup')).toHaveAttribute(
+      'aria-describedby',
+      screen.getByText('Pick one.').id,
+    );
     for (const radio of screen.getAllByRole('radio')) {
       expect(radio).not.toHaveAttribute('aria-describedby');
     }
@@ -561,10 +591,10 @@ const overlays: [string, (control: React.ReactElement) => React.ReactElement][] 
 describe.each(overlays)('FormField with a %s opened from it', (_name, renderOverlay) => {
   it('does not link a control inside it', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Owner</FormField.Label>
         {renderOverlay(<TextInput aria-label="Search people" />)}
-        <FormField.Error id="owner-hint">Pick an owner.</FormField.Error>
+        <FormField.Error>Pick an owner.</FormField.Error>
       </FormField>,
     );
     const input = screen.getByRole('textbox', { name: 'Search people', hidden: true });
@@ -576,12 +606,12 @@ describe.each(overlays)('FormField with a %s opened from it', (_name, renderOver
 describe('FormField with a plain element around a control', () => {
   it('links the control through a native wrapper', () => {
     render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Email</FormField.Label>
         <div data-testid="wrapper">
           <TextInput aria-label="Email" />
         </div>
-        <FormField.Error id="email-hint">Enter an email.</FormField.Error>
+        <FormField.Error>Enter an email.</FormField.Error>
       </FormField>,
     );
     expect(screen.getByTestId('wrapper')).not.toHaveAttribute('aria-describedby');
@@ -612,7 +642,7 @@ describe('FormField keeps the control mounted', () => {
     await user.type(input, 'ann@');
 
     rerender(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Email</FormField.Label>
         {child}
         <FormField.Error>Enter an email.</FormField.Error>
@@ -664,7 +694,7 @@ describe('FormField Snapshots', () => {
 
   it('matches snapshot with error and icon', () => {
     const { container } = render(
-      <FormField>
+      <FormField invalid>
         <FormField.Label>Email</FormField.Label>
         <div>Child</div>
         <FormField.Error>Invalid email</FormField.Error>
@@ -677,22 +707,18 @@ describe('FormField Snapshots', () => {
 
 describe('FormField error announcement', () => {
   it('inserts a new alert when helper text turns into an error', () => {
-    const { rerender } = render(
-      <FormField>
+    const Field = ({ invalid }: { invalid?: boolean }) => (
+      <FormField invalid={invalid}>
         <FormField.Label>Email</FormField.Label>
         <div>Child</div>
         <FormField.Description>We never share it.</FormField.Description>
-      </FormField>,
+        <FormField.Error>Enter an email.</FormField.Error>
+      </FormField>
     );
+    const { rerender } = render(<Field />);
     const helper = screen.getByText('We never share it.');
 
-    rerender(
-      <FormField>
-        <FormField.Label>Email</FormField.Label>
-        <div>Child</div>
-        <FormField.Error>Enter an email.</FormField.Error>
-      </FormField>,
-    );
+    rerender(<Field invalid />);
 
     expect(screen.getByRole('alert')).toHaveTextContent('Enter an email.');
     expect(helper).not.toBeInTheDocument();
@@ -779,7 +805,7 @@ describe('FormField TextInput label', () => {
     expect(input).toHaveFocus();
   });
 
-  it('links to the explicitly assigned ID on a wrapped and composed input', () => {
+  it('links to the explicitly assigned ID on a wrapped and composed input through htmlFor', () => {
     const BillingInput = () => (
       <TextInput id="billing-root">
         <TextInput.Input id="billing-input" />
@@ -787,7 +813,7 @@ describe('FormField TextInput label', () => {
     );
     render(
       <FormField>
-        <FormField.Label>Billing email</FormField.Label>
+        <FormField.Label htmlFor="billing-input">Billing email</FormField.Label>
         <BillingInput />
       </FormField>,
     );
@@ -795,20 +821,6 @@ describe('FormField TextInput label', () => {
     expect(screen.getByRole('textbox', { name: 'Billing email' })).toHaveAttribute(
       'id',
       'billing-input',
-    );
-  });
-
-  it('uses the supplied htmlFor as the input ID when the input has no ID', () => {
-    render(
-      <FormField>
-        <FormField.Label htmlFor="billing-email">Billing email</FormField.Label>
-        <TextInput />
-      </FormField>,
-    );
-
-    expect(screen.getByRole('textbox', { name: 'Billing email' })).toHaveAttribute(
-      'id',
-      'billing-email',
     );
   });
 
@@ -857,31 +869,22 @@ describe('FormField composition', () => {
     expect(screen.getByText('80 characters max')).toHaveAttribute('data-slot', 'form-field-aside');
   });
 
-  it('uses the supplied label target as the ID of an input without its own ID', () => {
-    render(
-      <FormField>
-        <FormField.Label htmlFor="work-email">Work email</FormField.Label>
-        <TextInput />
-      </FormField>,
-    );
-    expect(screen.getByRole('textbox', { name: 'Work email' })).toHaveAttribute('id', 'work-email');
-  });
-
   it('switches the accessible description and invalid state when an error appears and clears', () => {
-    const Hint = () => (
-      <FormFieldDescription id="email-hint">Use your company email.</FormFieldDescription>
-    );
+    const Hint = () => <FormFieldDescription>Use your company email.</FormFieldDescription>;
     const Field = ({ error }: { error?: string }) => (
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label>Work email</FormField.Label>
         <TextInput />
         <Hint />
-        {error && <FormField.Error>{error}</FormField.Error>}
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
     );
     const { rerender } = render(<Field />);
     const input = screen.getByRole('textbox', { name: 'Work email' });
-    expect(input).toHaveAttribute('aria-describedby', 'email-hint');
+    expect(input).toHaveAttribute(
+      'aria-describedby',
+      screen.getByText('Use your company email.').id,
+    );
 
     rerender(<Field error="Enter a valid email address." />);
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a valid email address.');
@@ -892,5 +895,43 @@ describe('FormField composition', () => {
     rerender(<Field />);
     expect(input).toHaveAccessibleDescription('Use your company email.');
     expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});
+
+describe('FormField server render', () => {
+  const parse = (tree: React.ReactElement) => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(tree);
+    return container;
+  };
+
+  it('links the label to the TextInput in the server HTML', () => {
+    const html = parse(
+      <FormField>
+        <FormField.Label>Billing email</FormField.Label>
+        <TextInput />
+      </FormField>,
+    );
+
+    const input = html.querySelector('input')!;
+    expect(input.id).not.toBe('');
+    expect(html.querySelector('label')).toHaveAttribute('for', input.id);
+  });
+
+  it('describes and marks an invalid control with the error in the server HTML', () => {
+    const html = parse(
+      <FormField invalid>
+        <FormField.Label>Billing email</FormField.Label>
+        <TextInput />
+        <FormField.Description>We send receipts here.</FormField.Description>
+        <FormField.Error>Enter an email.</FormField.Error>
+      </FormField>,
+    );
+
+    const input = html.querySelector('input')!;
+    const error = html.querySelector('[data-slot="form-field-error"]')!;
+    expect(input).toHaveAttribute('aria-describedby', error.id);
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(html.querySelector('[data-slot="form-field-description"]')).toBeNull();
   });
 });

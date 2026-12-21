@@ -1,26 +1,23 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef } from 'react';
 
 import { HelperText } from '../helper-text/HelperText';
+import { useFormFieldContext } from './FormField.context';
 import type { FormFieldDescriptionProps } from './FormField.types';
-import { useFormFieldPart } from './FormFieldParts.context';
 
 export const FormFieldDescription = forwardRef<HTMLSpanElement, FormFieldDescriptionProps>(
-  ({ id: explicitId, children, ...props }, ref) => {
-    const generatedId = useId();
-    const id = explicitId ?? generatedId;
+  ({ children, ...props }, ref) => {
+    const { invalid, descriptionId } = useFormFieldContext();
     const present = children != null && typeof children !== 'boolean' && children !== '';
-    const { hasError } = useFormFieldPart('description', present ? id : undefined);
 
-    if (!present || hasError) return null;
+    if (!present || invalid) return null;
 
     return (
       <HelperText
         ref={ref}
         data-slot="form-field-description"
         data-form-field-part="message"
-        id={id}
+        id={descriptionId}
         state="default"
-
         {...props}
       >
         {children}

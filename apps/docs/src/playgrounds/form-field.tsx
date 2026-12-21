@@ -8,10 +8,7 @@ const HELPER = 'We send receipts here.';
 export default playground({
   from: 'FormFieldProps',
   labels: { variant: 'Layout' },
-  content: [
-    { key: 'helper', label: 'Helper text', type: 'switch', default: true },
-    { key: 'error', label: 'Error', type: 'switch', default: false, group: 'State' },
-  ],
+  content: [{ key: 'helper', label: 'Helper text', type: 'switch', default: true }],
   anatomy: () => (
     <FormField className="w-[20rem] max-w-full">
       <FormField.Label>
@@ -35,29 +32,24 @@ export default playground({
       <TextInput
         type="email"
         placeholder="name@company.com"
-        variant={v.error ? 'danger' : undefined}
+        variant={v.invalid ? 'danger' : undefined}
       />
-      {v.error ? (
-        <FormField.Error>{ERROR}</FormField.Error>
-      ) : (
-        v.helper && <FormField.Description>{HELPER}</FormField.Description>
-      )}
+      {v.helper && <FormField.Description>{HELPER}</FormField.Description>}
+      <FormField.Error>{ERROR}</FormField.Error>
     </FormField>
   ),
   code: (v, { attrs }) => {
     const attributes = attrs();
     const input =
       '<TextInput type="email" placeholder="name@company.com"' +
-      (v.error ? ' variant="danger"' : '') +
+      (v.invalid ? ' variant="danger"' : '') +
       ' />';
-    const message = v.error
-      ? '<FormField.Error>' + ERROR + '</FormField.Error>'
-      : v.helper && '<FormField.Description>' + HELPER + '</FormField.Description>';
     return [
       '<FormField' + (attributes ? ' ' + attributes : '') + '>',
       '  <FormField.Label>Billing email</FormField.Label>',
       '  ' + input,
-      message && '  ' + message,
+      v.helper && '  <FormField.Description>' + HELPER + '</FormField.Description>',
+      '  <FormField.Error>' + ERROR + '</FormField.Error>',
       '</FormField>',
     ]
       .filter(Boolean)

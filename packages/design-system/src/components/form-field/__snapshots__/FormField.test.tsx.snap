@@ -9,6 +9,7 @@ exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
     class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
     data-form-field-part="label"
     data-slot="form-field-label"
+    for=":id-1:-control"
   >
     Label
   </label>
@@ -19,7 +20,7 @@ exports[`FormField Snapshots > matches snapshot for default form field 1`] = `
     class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
     data-form-field-part="message"
     data-slot="form-field-description"
-    id=":id-1:"
+    id=":id-1:-description"
   >
     Help
   </span>
@@ -35,6 +36,7 @@ exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
     class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
     data-form-field-part="label"
     data-slot="form-field-label"
+    for=":id-1:-control"
   >
     Label
   </label>
@@ -45,7 +47,7 @@ exports[`FormField Snapshots > matches snapshot for horizontal variant 1`] = `
     class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-static-subtle"
     data-form-field-part="message"
     data-slot="form-field-description"
-    id=":id-1:"
+    id=":id-1:-description"
   >
     Description
   </span>
@@ -61,6 +63,7 @@ exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
     class="text-ws-static-strong typography-label-strong-sm gap-ws-3 inline-flex min-w-0 flex-wrap items-center wrap-anywhere"
     data-form-field-part="label"
     data-slot="form-field-label"
+    for=":id-1:-control"
   >
     Email
   </label>
@@ -71,7 +74,7 @@ exports[`FormField Snapshots > matches snapshot with error and icon 1`] = `
     class="typography-body-sm gap-ws-3 py-ws-3 flex items-center text-ws-semantic-negative"
     data-form-field-part="message"
     data-slot="form-field-error"
-    id=":id-1:"
+    id=":id-1:-error"
     role="alert"
   >
     <svg

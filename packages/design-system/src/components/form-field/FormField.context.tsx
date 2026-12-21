@@ -1,10 +1,26 @@
 import * as React from 'react';
 
+export type FormFieldContextValue = {
+  invalid: boolean;
+  labelFor?: string;
+  descriptionId: string;
+  errorId: string;
+};
+
+const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
+
+export const FormFieldProvider = FormFieldContext.Provider;
+
+export function useFormFieldContext(): FormFieldContextValue {
+  const field = React.useContext(FormFieldContext);
+  if (!field) throw new Error('useFormFieldContext must be used within a <FormField>');
+  return field;
+}
+
 export type FormFieldControlContextValue = {
   helperTextId?: string;
   invalid: boolean;
   controlId?: string;
-  registerControlId?: (id: string) => () => void;
 };
 
 type FormFieldControlAria = Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'>;
@@ -20,24 +36,17 @@ export const FormFieldControlReset = ({ children }: { children?: React.ReactNode
 
 /**
  * The control's own `aria-describedby` and `aria-invalid` merged with the enclosing FormField's:
- * its helper or error text id added once, and `aria-invalid` true while an error shows.
+ * its helper or error text id added once, and `aria-invalid` true while the field is invalid.
  * Keys that end up `undefined` are left out, so spreading the result never clears a default.
  */
 export function useFormFieldControl(own: FormFieldControlAria): FormFieldControlAria {
   return mergeFormFieldAria(own, React.useContext(FormFieldControlContext));
 }
 
+/** The control's own id, or the id the enclosing FormField's label points at. */
 export function useFormFieldControlId(ownId?: string): string | undefined {
-  const generatedId = React.useId();
   const field = React.useContext(FormFieldControlContext);
-  const register = field?.registerControlId;
-  const id = ownId ?? field?.controlId ?? (register ? generatedId : undefined);
-
-  React.useEffect(() => {
-    if (id) return register?.(id);
-  }, [id, register]);
-
-  return id;
+  return ownId ?? field?.controlId;
 }
 
 export function mergeFormFieldAria(
