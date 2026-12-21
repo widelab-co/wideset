@@ -3,8 +3,8 @@
 Controls where the user enters or picks a value in a form: typed text, one or several choices
 from a list, and files. Each control draws only itself; `FormField` adds the label, the helper
 text and the validation message and links them to the control for screen readers. Validation
-logic is always yours: set `variant="danger"` on the control and `FormField.Error`
-after blur or submit. The label and helper text inside FormField (`FieldLabel`, `HelperText`) are
+logic is always yours: set `variant="danger"` on the control and `invalid` on the
+field after blur or submit. The label and helper text inside FormField (`FieldLabel`, `HelperText`) are
 internal parts, not exported from `@wideset/react`; reach them only through FormField's
 props.
 

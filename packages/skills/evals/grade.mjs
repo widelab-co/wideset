@@ -253,6 +253,8 @@ export function checkCraft(source) {
       if (tag === 'IconButton' && !spreads && !attributes.has('aria-label'))
         problems.push('IconButton without aria-label');
       if (tag === 'FormField' && children.some((child) => /^FormField\.?Error$/.test(child.tag))) {
+        if (!spreads && !attributes.has('invalid'))
+          problems.push('FormField.Error without invalid');
         const controls = children.filter((child) => !formFieldPart.test(child.tag));
         if (controls.length === 1 && !controls[0].attributes.has('variant'))
           problems.push('FormField.Error without variant on its control');

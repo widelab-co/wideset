@@ -86,8 +86,8 @@ export function Actions() {
   input either way.
 - **`FormField` connects one control.** Wideset controls that support FormField receive
   `aria-describedby` from the field. For a group, use `WrapperComponent="fieldset"`.
-  `FormField.Error` replaces `FormField.Description`. Set `variant="danger"` on the control
-  for error styling.
+  `invalid` on the field shows `FormField.Error` in place of `FormField.Description`. Set
+  `variant="danger"` on the control for error styling.
 - **`Sidebar.Section` needs mode wrappers.** See [app-shell](../patterns/app-shell.md).
 - **`Toast` is imperative in apps.** Call `showToast` from `useToast()` under one
   `ToastProvider`; render `Toast` directly only in documentation.

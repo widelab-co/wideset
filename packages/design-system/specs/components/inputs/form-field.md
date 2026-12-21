@@ -39,25 +39,22 @@ storybook: form-formfield--default
 ## Anatomy
 
 ```tsx
-<FormField>
+<FormField invalid={Boolean(error)}>
   <FormField.Label required>Billing email</FormField.Label>
   <TextInput name="email" type="email" required variant={error ? 'danger' : 'primary'} />
-  {error ? (
-    <FormField.Error>{error}</FormField.Error>
-  ) : (
-    <FormField.Description>We send receipts here.</FormField.Description>
-  )}
+  <FormField.Description>We send receipts here.</FormField.Description>
+  <FormField.Error>{error}</FormField.Error>
 </FormField>
 ```
 
-| Part                    | Use for                                                                                   |
-| ----------------------- | ----------------------------------------------------------------------------------------- |
-| `FormField.Label`       | A short, visible label. Omit it when the control has its own label.                       |
-| `FormField.LabelSuffix` | Quiet text inside the label, such as `(optional)`.                                        |
-| `FormField.Tooltip`     | Additional information behind an info button beside the label.                            |
-| `FormField.Aside`       | A counter or link at the end of the label row.                                            |
-| `FormField.Description` | A hint the user needs before entering a value.                                            |
-| `FormField.Error`       | A message explaining how to fix an invalid value. Replaces the description while present. |
+| Part                    | Use for                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `FormField.Label`       | A short, visible label. Omit it when the control has its own label.                           |
+| `FormField.LabelSuffix` | Quiet text inside the label, such as `(optional)`.                                            |
+| `FormField.Tooltip`     | Additional information behind an info button beside the label.                                |
+| `FormField.Aside`       | A counter or link at the end of the label row.                                                |
+| `FormField.Description` | A hint the user needs before entering a value.                                                |
+| `FormField.Error`       | A message explaining how to fix the value. Shows in place of the description while `invalid`. |
 
 The default `vertical` variant puts the description or error under the control. Use
 `horizontal` on wider forms to place it under the label, beside the control.
@@ -66,8 +63,8 @@ Set the control's `variant="danger"` when you also want its error styling.
 ## Accessibility
 
 - `required` on `FormField.Label` draws a decorative asterisk. Set `required` on the control too.
-- A single `TextInput` connects to the label automatically after hydration. For an explicit
-  link, set `htmlFor` on `FormField.Label` and give the control the same `id`.
+- A `TextInput` without its own `id` connects to the label automatically. Any other control,
+  or a `TextInput` with an `id`, needs `htmlFor` on `FormField.Label` with the same `id`.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
   name with `aria-label` or point its `aria-labelledby` at the label's `id`.
 - The tooltip button defaults to "More information". Supply `aria-label` on
@@ -99,9 +96,12 @@ Set the control's `variant="danger"` when you also want its error styling.
 - Wideset controls that support FormField receive the description or error relationship
   automatically. The relationship applies to a radio or checkbox group as a whole and
   stays within the field when the control opens an overlay.
-- In a composed field with a native input or a custom control, give the message an
-  `id` and pass it to the control as `aria-describedby`. Set `aria-invalid` on the
-  control when you display an error.
+- `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
+  state that holds the message.
+- With a native input or a custom control, put an `id` on a `span` inside the message and pass
+  it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
+- Every `TextInput` without an `id` takes the field's id. When a field holds more than one,
+  give each its own `id`.
 
 ## API
 

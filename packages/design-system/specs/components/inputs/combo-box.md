@@ -101,7 +101,7 @@ only). `onChange` gets the next string in both modes.
 
 ```tsx
 // Do: inside FormField, labelled by the label's id
-<FormField>
+<FormField invalid={Boolean(error)}>
   <FormField.Label id="city-label">City</FormField.Label>
   <ComboBox aria-labelledby="city-label" options={cities} variant={error ? 'danger' : 'primary'} />
   <FormField.Error>{error}</FormField.Error>

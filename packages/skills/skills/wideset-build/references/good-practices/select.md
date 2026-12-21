@@ -19,7 +19,7 @@
 
 ```tsx
 // Do: a labelled select in a form, filling its column
-<FormField>
+<FormField invalid={Boolean(error)}>
   <FormField.Label htmlFor="country">Country</FormField.Label>
   <Select id="country" className="w-full" options={countries} variant={error ? 'danger' : 'primary'} />
   <FormField.Error>{error}</FormField.Error>
@@ -45,7 +45,7 @@
 - `preset="ghost"` shows its arrow only while the field is hovered, keyboard-focused or open
   (always on touch screens), and a prefix sits beside the value with no divider. Don't add your
   own arrow or `hideArrow` to get a quiet field; the ghost preset already is one.
-- `danger` does not set `aria-invalid` by itself; `FormField` sets it while `FormField.Error` shows.
+- `danger` does not set `aria-invalid` by itself; `FormField` sets it while the field is `invalid`.
 - The list portals to `document.body` and clears modals and side panels. Don't point
   `portalContainer` at a modal: the list gets clipped.
 - `shouldUsePrimitive` on Trigger, Content and Option is internal (used by `DropdownMenu`); leave

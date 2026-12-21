@@ -135,7 +135,7 @@ export function SignInForm({
           <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
         </InlineAlert>
       )}
-      <FormField>
+      <FormField invalid={Boolean(errors.username)}>
         <FormField.Label htmlFor={`${id}-username`}>E-mail or username</FormField.Label>
         <TextInput
           id={`${id}-username`}
@@ -150,7 +150,7 @@ export function SignInForm({
         />
         <FormField.Error>{errors.username}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.password)}>
         <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}

@@ -39,6 +39,9 @@
 - Wideset controls that support FormField receive the description or error relationship
   automatically. The relationship applies to a radio or checkbox group as a whole and
   stays within the field when the control opens an overlay.
-- In a composed field with a native input or a custom control, give the message an
-  `id` and pass it to the control as `aria-describedby`. Set `aria-invalid` on the
-  control when you display an error.
+- `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
+  state that holds the message.
+- With a native input or a custom control, put an `id` on a `span` inside the message and pass
+  it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
+- Every `TextInput` without an `id` takes the field's id. When a field holds more than one,
+  give each its own `id`.

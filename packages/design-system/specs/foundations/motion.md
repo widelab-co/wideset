@@ -109,7 +109,7 @@ import { Button, FormField, TextInput, useShake } from '@wideset/react';
 const { ref, shake } = useShake<HTMLInputElement>();
 // in onSubmit: if (!valid) { setError('Enter a valid email address'); shake(); }
 
-<FormField>
+<FormField invalid={Boolean(error)}>
   <FormField.Label htmlFor="email">Email</FormField.Label>
   <TextInput ref={ref} id="email" name="email" variant={error ? 'danger' : 'primary'} />
   <FormField.Error>{error}</FormField.Error>

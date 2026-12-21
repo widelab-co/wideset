@@ -67,7 +67,7 @@ A single component: a `Select` whose options are generated from `min`, `max` and
 - Name it with `id` plus a label (`FormField.Label htmlFor`) or `aria-label`; don't rely on the
   placeholder.
 - The clear button is a separate control; `clearSelectionAriaLabel` sets its name.
-- For an invalid time, use `variant="danger"` with `FormField.Error`, which links the message.
+- For an invalid time, use `variant="danger"` with `FormField.Error` in an `invalid` field, which links the message.
 
 ## Do / Don't
 

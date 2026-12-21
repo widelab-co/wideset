@@ -69,7 +69,7 @@ Calendar options such as `weekStartsOn` and `numberOfMonths` pass through to the
 
 - Name the trigger: `id` plus a `<label htmlFor>` (or `FormField.Label htmlFor`), or `aria-label`.
   Once named, the chosen date is announced as its description.
-- `FormField` with `FormField.Error` links the message and sets `aria-invalid`; red alone tells a screen
+- An `invalid` `FormField` with `FormField.Error` links the message and sets `aria-invalid`; red alone tells a screen
   reader nothing, so pair `variant="danger"` with an error message.
 
 ## Do / Don't

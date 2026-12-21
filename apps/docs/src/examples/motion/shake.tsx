@@ -20,7 +20,7 @@ export default function MotionShake() {
       onSubmit={handleSubmit}
       className="flex w-full max-w-[20rem] flex-col items-start gap-ws-4"
     >
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor="motion-shake-email">Email</FormField.Label>
         <TextInput
           ref={ref}

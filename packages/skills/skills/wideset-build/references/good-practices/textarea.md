@@ -16,7 +16,7 @@
 
 ```tsx
 // Do
-<FormField>
+<FormField invalid>
   <FormField.Label htmlFor="reason">Reason</FormField.Label>
   <Textarea id="reason" variant="danger" required />
   <FormField.Error>Tell us why you are leaving.</FormField.Error>

@@ -82,14 +82,14 @@ export function ProjectForm({
           <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
         </InlineAlert>
       )}
-      <FormField>
+      <FormField invalid={Boolean(errors.name)}>
         <FormField.Label htmlFor="name" required>
           Project name
         </FormField.Label>
         <TextInput id="name" name="name" required variant={errors.name ? 'danger' : 'primary'} />
         <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.email)}>
         <FormField.Label htmlFor="email" required>
           Owner email
         </FormField.Label>
@@ -209,10 +209,11 @@ keep the input when the user goes back. A sticky footer belongs only on long pag
 
 ## Accessibility
 
-- A single `TextInput` links to its label automatically. For an explicit link, match
-  `htmlFor` on `FormField.Label` to the control's `id`.
-- Wideset controls that support FormField receive `aria-describedby` and `aria-invalid`
-  from the field. Supply those attributes explicitly on native controls.
+- A `TextInput` without its own `id` links to its label automatically. For any other control,
+  match `htmlFor` on `FormField.Label` to the control's `id`.
+- Set `invalid` on the field while it has an error: it shows `FormField.Error` and gives
+  Wideset controls `aria-describedby` and `aria-invalid`. Supply those attributes explicitly
+  on native controls.
 - `required` on `FormField.Label` draws the asterisk. Set `required` on the control too.
 - Set `variant={error ? 'danger' : 'primary'}` on the control to style errors.
 - A `CheckboxGroup` or `RadioButtonGroup` needs `aria-labelledby` (the label's `id`) or `aria-label`.

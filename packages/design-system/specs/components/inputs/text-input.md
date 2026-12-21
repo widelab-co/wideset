@@ -108,7 +108,7 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 ```tsx
 // Do: a labelled field with an error
-<FormField>
+<FormField invalid={Boolean(error)}>
   <FormField.Label htmlFor="email">Email</FormField.Label>
   <TextInput id="email" variant={error ? 'danger' : 'primary'} />
   <FormField.Error>{error}</FormField.Error>

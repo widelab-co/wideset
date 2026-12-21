@@ -70,8 +70,8 @@ Choose by what the thing does. These pairs get mixed up most:
 - `persistent`, `showCloseButton` and `autoFocusOnOpen` go on `Modal.Content`, not on `Modal`.
 - `Modal.Close asChild` closes at once. For a save that can fail, control `open` and close it yourself.
 - Controlling `open` does not reset what is inside. Reset the form when the modal opens, not when it closes.
-- `FormField` wires only one direct child. Set `WrapperComponent="fieldset"` for a group, and do not wrap the control in a Fragment.
-- Use `FormField.Error` to explain the problem and set `variant="danger"` on the control while the error is present.
+- `FormField` wires one control. Set `WrapperComponent="fieldset"` for a group.
+- Use `FormField.Error` to explain the problem. While the error is present, set `invalid` on the field (without it the error does not render) and `variant="danger"` on the control.
 - Give a `CheckboxGroup` or `RadioButtonGroup` an accessible name with `aria-label` or point its `aria-labelledby` to the `id` on `FormField.Label`. Use `WrapperComponent="fieldset"` on the field for a group.
 - `Select` has two forms, `options` or composed parts, and they do not mix. A composed `Select` takes `id`, `size` and `aria-*` on `Select.Trigger`.
 - An option's `value` cannot be `''`: the empty string means no value.
@@ -95,7 +95,7 @@ For how a finished screen should look, and for the rules on token choice, focus,
 Re-read what you wrote, and fix any of these:
 
 - A raw `<button>`, `<input>`, `<select>` or `<table>` where Wideset has a component.
-- A `FormField.Error` whose control has no `variant`, or a checkbox or radio group with no `aria-labelledby` or `aria-label`.
+- A `FormField.Error` in a field without `invalid` or whose control has no `variant`, or a checkbox or radio group with no `aria-labelledby` or `aria-label`.
 - A class without `ws` for spacing, colour, radius or type, or a `dark:` variant.
 - A component you chose because it looked right, without checking its group file.
 - A `Gotchas` line in a component's good-practices file that your code breaks.
