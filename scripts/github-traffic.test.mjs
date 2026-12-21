@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  changedRows,
   checkoutsByDay,
   cloudflareZone,
   collectDays,
@@ -11,6 +12,7 @@ import {
   dailyRows,
   lastDays,
   mergeRows,
+  missedMessage,
   npmRows,
   pageRows,
   PAGES,
@@ -133,7 +135,7 @@ describe('collectDays', () => {
           ['2026-12-01', 'button', 1],
           ['2026-12-03', 'button', 1],
         ],
-        missed: ['2026-12-02'],
+        missed: [{ date: '2026-12-02', reason: 'refused' }],
       },
     );
   });
@@ -150,7 +152,20 @@ describe('collectDays', () => {
       100,
       () => clock,
     );
-    assert.deepEqual(result.missed, ['2026-12-03']);
+    assert.deepEqual(result.missed, [{ date: '2026-12-03', reason: 'out of time' }]);
+  });
+});
+
+describe('missedMessage', () => {
+  it('names the missed dates and the first reason', () => {
+    const missed = [
+      { date: '2026-12-01', reason: 'Cloudflare: not authorized' },
+      { date: '2026-12-02', reason: 'out of time' },
+    ];
+    assert.equal(
+      missedMessage(missed),
+      'saved, except days Cloudflare did not give: 2026-12-01, 2026-12-02 (first error: Cloudflare: not authorized)',
+    );
   });
 });
 
@@ -232,6 +247,58 @@ describe('mergeRows', () => {
       ['2026-12-02', '/a', 8, 1],
     ];
     assert.deepEqual(mergeRows(stored, [], PAGES, ['2026-12-02']), [['2026-12-01', '/a', 9, 1]]);
+  });
+});
+
+describe('changedRows', () => {
+  const header = ['date', 'host', 'path', 'views'];
+  const stored = [
+    header,
+    ['2026-12-01', 'wideset.co', '/', 5],
+    ['2026-12-02', 'wideset.co', '/', 6],
+    ['2026-12-02', 'wideset.co', '/docs', 2],
+  ];
+
+  it('writes the header and every row to an empty tab', () => {
+    const rows = [header, ['2026-12-01', 'wideset.co', '/', 5]];
+    assert.deepEqual(changedRows([], rows), { start: 0, rows });
+  });
+
+  it('writes nothing when no row changed', () => {
+    assert.deepEqual(
+      changedRows(
+        stored,
+        stored.map((row) => [...row]),
+      ),
+      { start: 4, rows: [] },
+    );
+  });
+
+  it('leaves the rows before the oldest changed day alone', () => {
+    const rows = [...stored.slice(0, 2), ['2026-12-02', 'wideset.co', '/', 7], stored[3]];
+    assert.deepEqual(changedRows(stored, rows), { start: 2, rows: rows.slice(2) });
+  });
+
+  it('appends new days after the stored ones', () => {
+    const added = ['2026-12-03', 'wideset.co', '/', 1];
+    assert.deepEqual(changedRows(stored, [...stored, added]), { start: 4, rows: [added] });
+  });
+
+  it('clears the rows left below when a day has fewer rows than before', () => {
+    const rows = [...stored.slice(0, 2), ['2026-12-02', 'wideset.co', '/', 8]];
+    assert.deepEqual(changedRows(stored, rows), {
+      start: 2,
+      rows: [
+        ['2026-12-02', 'wideset.co', '/', 8],
+        ['', '', '', ''],
+      ],
+    });
+  });
+
+  it('reads a number stored as a number and an empty cell the sheet left out as unchanged', () => {
+    const values = [DAILY.header, ['2026-12-01', 1, 1, 1, 1]];
+    const rows = [DAILY.header, ['2026-12-01', 1, 1, 1, 1, '']];
+    assert.deepEqual(changedRows(values, rows), { start: 2, rows: [] });
   });
 });
 

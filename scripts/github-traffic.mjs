@@ -3,7 +3,7 @@
 // only, and next to it the repository's stars, forks and watchers and the packages' npm downloads.
 // Run daily by .github/workflows/github-traffic.yaml; see RELEASING.md for the credentials.
 //
-// Tab `daily`: one row per day. Each run writes the whole 14-day window again, so a missed run
+// Tab `daily`: one row per day. Each run fetches the whole 14-day window again, so a missed run
 // leaves no gap. GitHub does not say who cloned: `ci_clones` estimates our own CI's part of `clones`
 // by counting the checkout steps of every workflow run, and the rest is not only people. A stored
 // estimate only goes up: a later run can miss jobs that started long after their run was created.
@@ -205,7 +205,7 @@ export function siteRows(date, { pages, countries, referrers }) {
 
 /**
  * Runs `fetchDay` for each date in turn, without starting one after `time` milliseconds. Returns the
- * rows of the days that worked and the dates that failed or were not reached.
+ * rows of the days that worked and, for each date that failed or was not reached, why.
  */
 export async function collectDays(dates, fetchDay, time, now = Date.now) {
   const stop = now() + time;
@@ -215,8 +215,8 @@ export async function collectDays(dates, fetchDay, time, now = Date.now) {
     try {
       if (now() > stop) throw new Error('out of time');
       rows.push(...(await fetchDay(date)));
-    } catch {
-      missed.push(date);
+    } catch (error) {
+      missed.push({ date, reason: error.message });
     }
   }
   return { rows, missed };
@@ -282,6 +282,37 @@ export function storedRows(values, { title, header }) {
     throw new Error(`Tab "${title}", row ${bad + 2}: the date is not text like 2026-01-31`);
   }
   return rows;
+}
+
+/** The dates of `missed`, and the first reason, which is usually the reason for all of them. */
+export function missedMessage(missed) {
+  const dates = missed.map(({ date }) => date).join(', ');
+  return `saved, except days Cloudflare did not give: ${dates} (first error: ${missed[0].reason})`;
+}
+
+const sameCell = (a, b) => String(a ?? '') === String(b ?? '');
+
+/**
+ * The part of a tab to write: from the first row that differs from `values`, the tab as read, to the
+ * end of `rows`, the tab as it should be, with blank rows to clear what is left below. Rows are
+ * sorted by date, so the days before the oldest changed one are not written again.
+ */
+export function changedRows(values, rows) {
+  const width = Math.max(0, ...rows.map((row) => row.length));
+  const differs = (i) => {
+    const [a = [], b = []] = [values[i], rows[i]];
+    return Array.from({ length: Math.max(width, a.length) }, (_, j) => j).some(
+      (j) => !sameCell(a[j], b[j]),
+    );
+  };
+  const length = Math.max(values.length, rows.length);
+  let start = 0;
+  while (start < length && !differs(start)) start++;
+  const blank = Array(width).fill('');
+  return {
+    start,
+    rows: Array.from({ length: length - start }, (_, i) => rows[start + i] ?? blank),
+  };
 }
 
 /** One JSON request, tried up to three times when the network or the server fails. */
@@ -408,12 +439,12 @@ async function main() {
       `read ${tab.title}`,
       `/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE`,
     );
-    const rows = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab, replaced)];
-    // Blank rows clear what is left at the end when a snapshot has fewer rows than before.
-    while (rows.length < values.length) rows.push(tab.header.map(() => ''));
+    const merged = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab, replaced)];
+    const { start, rows } = changedRows(values, merged);
+    if (rows.length === 0) return;
     const { sheetId, gridProperties } = grids.get(tab.title);
     const grow = [
-      ['ROWS', rows.length - gridProperties.rowCount],
+      ['ROWS', start + rows.length - gridProperties.rowCount],
       ['COLUMNS', tab.header.length - gridProperties.columnCount],
     ].filter(([, length]) => length > 0);
     // Keep: a values write that runs past the tab's grid fails instead of adding rows.
@@ -426,7 +457,7 @@ async function main() {
           })),
         }),
       });
-      gridProperties.rowCount = Math.max(gridProperties.rowCount, rows.length);
+      gridProperties.rowCount = Math.max(gridProperties.rowCount, start + rows.length);
       gridProperties.columnCount = Math.max(gridProperties.columnCount, tab.header.length);
     }
     // RAW: a referrer's name is outside text and must never run as a formula.
@@ -434,7 +465,7 @@ async function main() {
       method: 'POST',
       body: JSON.stringify({
         valueInputOption: 'RAW',
-        data: [{ range: `${tab.title}!A1`, values: rows }],
+        data: [{ range: `${tab.title}!A${start + 1}`, values: rows }],
       }),
     });
   };
@@ -502,8 +533,7 @@ async function main() {
       return cloudflareZone(answer);
     };
     const missedDays = (missed) => {
-      if (missed.length > 0)
-        throw new Error(`saved, except days Cloudflare did not give: ${missed.join(', ')}`);
+      if (missed.length > 0) throw new Error(missedMessage(missed));
     };
     // One day per request: Cloudflare's free plan refuses longer ranges.
     await part('Registry downloads', async () => {
