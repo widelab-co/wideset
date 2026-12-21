@@ -23,7 +23,7 @@ export function DetailsSection({ id, draft, errors, onChange }: DetailsSectionPr
       title="Details"
       description="What customers read about it, in lists and on its page."
     >
-      <FormField>
+      <FormField invalid={Boolean(errors.name)}>
         <FormField.Label htmlFor={`${id}-name`} required>
           Name
         </FormField.Label>

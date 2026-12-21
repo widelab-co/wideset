@@ -34,7 +34,7 @@ export function PricingSection({ id, draft, errors, onChange }: PricingSectionPr
       description="What customers pay, and what each sale leaves Lumen Studio."
     >
       <div className="gap-x-ws-9 gap-y-ws-11 grid grid-cols-2 items-start">
-        <FormField>
+        <FormField invalid={Boolean(errors.price)}>
           <FormField.Label htmlFor={`${id}-price`} required>
             Price
           </FormField.Label>

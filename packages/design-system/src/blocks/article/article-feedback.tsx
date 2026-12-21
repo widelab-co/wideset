@@ -66,7 +66,7 @@ export function ArticleFeedback() {
 
       {step === 'missing' && (
         <form noValidate onSubmit={send} className="gap-ws-7 flex max-w-[32rem] flex-col">
-          <FormField>
+          <FormField invalid={Boolean(error)}>
             <FormField.Label htmlFor={fieldId}>What was missing?</FormField.Label>
             <Textarea
               ref={field}
@@ -81,7 +81,7 @@ export function ArticleFeedback() {
                 setError('');
               }}
             />
-            <FormField.Error>{error || undefined}</FormField.Error>
+            <FormField.Error>{error}</FormField.Error>
           </FormField>
           <div className="gap-ws-5 flex">
             <Button type="submit" variant="secondary" preset="border" size="sm">

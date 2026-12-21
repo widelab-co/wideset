@@ -66,7 +66,7 @@ export function NameDialog({
             <Modal.Description>{description}</Modal.Description>
           </Modal.Header>
           <Modal.Body>
-            <FormField>
+            <FormField invalid={Boolean(error)}>
               <FormField.Label htmlFor={fieldId}>{label}</FormField.Label>
               <TextInput
                 id={fieldId}

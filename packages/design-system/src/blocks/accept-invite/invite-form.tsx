@@ -62,7 +62,7 @@ export function InviteForm() {
           </p>
         </div>
       </div>
-      <FormField>
+      <FormField invalid={Boolean(errors.name)}>
         <FormField.Label htmlFor={`${id}-name`}>Full name</FormField.Label>
         <TextInput
           id={`${id}-name`}
@@ -95,7 +95,7 @@ export function InviteForm() {
         </TextInput>
         <FormField.Description>The invitation was sent to this address.</FormField.Description>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.password)}>
         <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}
@@ -120,7 +120,7 @@ export function InviteForm() {
         <FormField.Error>{errors.password}</FormField.Error>
       </FormField>
       {/* FormField draws the terms' error under the box; the checkbox carries its own label. */}
-      <FormField>
+      <FormField invalid={Boolean(errors.terms)}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"

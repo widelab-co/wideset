@@ -108,7 +108,7 @@ export function VerifyForm({ onVerified }: { onVerified: () => void }) {
           <TextLink href={ROUTES.changeEmail}>Change</TextLink>
         </p>
       </div>
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label id={`${id}-code-label`} htmlFor={`${id}-code`}>
           Verification code
         </FormField.Label>

@@ -93,7 +93,7 @@ export function ProfileSection({
           </div>
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(errors.name)}>
           <FormField.Label htmlFor="account-name">Name</FormField.Label>
           <TextInput
             id="account-name"
@@ -120,7 +120,7 @@ export function ProfileSection({
           />
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(errors.email)}>
           <FormField.Label htmlFor="account-email">E-mail</FormField.Label>
           <FormField.Aside>
             {editing ? undefined : (

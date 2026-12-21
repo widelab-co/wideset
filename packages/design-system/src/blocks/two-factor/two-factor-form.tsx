@@ -73,7 +73,7 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
         </p>
       </div>
       {app ? (
-        <FormField>
+        <FormField invalid={Boolean(error)}>
           <FormField.Label id={`${id}-app-label`} htmlFor={`${id}-app`}>
             Authentication code
           </FormField.Label>
@@ -90,7 +90,7 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
           <FormField.Error>{error}</FormField.Error>
         </FormField>
       ) : (
-        <FormField>
+        <FormField invalid={Boolean(error)}>
           <FormField.Label htmlFor={`${id}-backup`}>Backup code</FormField.Label>
           <TextInput
             id={`${id}-backup`}

@@ -34,7 +34,7 @@ export function DetailsForm({ initial, onBack, onBook }: DetailsFormProps) {
 
   return (
     <form noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor={agendaId} required>
           Agenda
         </FormField.Label>

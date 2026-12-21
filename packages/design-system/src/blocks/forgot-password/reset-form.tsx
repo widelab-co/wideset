@@ -51,7 +51,7 @@ export function ResetForm({ email, onEmailChange, onSent }: ResetFormProps) {
           Enter the e-mail you use for Orbit and we’ll send you a reset link.
         </p>
       </div>
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor={`${id}-email`}>E-mail</FormField.Label>
         <TextInput
           id={`${id}-email`}

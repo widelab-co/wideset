@@ -24,7 +24,7 @@ export function InviteColleague({ onInvite }: { onInvite: (email: string) => voi
 
   return (
     <form noValidate onSubmit={submit} className="gap-ws-7 flex flex-col items-start">
-      <FormField className="w-full">
+      <FormField className="w-full" invalid={Boolean(error)}>
         <FormField.Label htmlFor={fieldId}>Their e-mail</FormField.Label>
         <TextInput
           id={fieldId}

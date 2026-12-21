@@ -36,7 +36,7 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={send} className="gap-ws-11 flex flex-col">
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor={`${id}-customer`}>Customer</FormField.Label>
         <Select
           id={`${id}-customer`}

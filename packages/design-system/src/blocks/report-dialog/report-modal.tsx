@@ -123,7 +123,7 @@ function ReportForm({ item, onSend }: { item: Reportable; onSend: (report: Repor
           </RadioButtonGroup>
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(error)}>
           <FormField.Label htmlFor={`${id}-details`} required={detailsRequired}>
             Details{' '}
             <FormField.LabelSuffix>

@@ -40,7 +40,7 @@ export function InviteByEmail({ taken, onInvite, className }: InviteByEmailProps
 
   return (
     <form noValidate onSubmit={send} className={className}>
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor={id}>Invite by e-mail</FormField.Label>
         <FieldWithAction
           id={id}

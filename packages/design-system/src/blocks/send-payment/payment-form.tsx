@@ -50,7 +50,7 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
         {/* Card.Content keeps 10px free on its right for a scrollbar: the padding gives it back. */}
         <Card.Content contentClassName="pr-ws-6">
           <div className="gap-ws-11 flex flex-col">
-            <FormField>
+            <FormField invalid={Boolean(errors.recipientId)}>
               <FormField.Label htmlFor={`${id}-recipientId`}>Recipient</FormField.Label>
               <Select
                 id={`${id}-recipientId`}
@@ -68,7 +68,7 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
               <FormField.Error>{errors.recipientId}</FormField.Error>
             </FormField>
 
-            <FormField>
+            <FormField invalid={Boolean(errors.amount)}>
               <FormField.Label htmlFor={`${id}-amount`}>Amount</FormField.Label>
               <TextInput
                 id={`${id}-amount`}
@@ -109,7 +109,7 @@ export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentF
                 </RadioButtonGroup>
               </FormField>
               {values.when === 'date' && (
-                <FormField>
+                <FormField invalid={Boolean(errors.date)}>
                   <FormField.Label htmlFor={`${id}-date`}>Date</FormField.Label>
                   <DatePicker
                     id={`${id}-date`}

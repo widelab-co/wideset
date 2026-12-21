@@ -67,7 +67,7 @@ export function NewDealDialog({
         </Modal.Header>
         <Modal.Body>
           <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-            <FormField>
+            <FormField invalid={Boolean(shown('customer'))}>
               <FormField.Label htmlFor={`${id}-customer`}>Customer</FormField.Label>
               <Select
                 id={`${id}-customer`}
@@ -80,7 +80,7 @@ export function NewDealDialog({
               />
               <FormField.Error>{shown('customer')}</FormField.Error>
             </FormField>
-            <FormField>
+            <FormField invalid={Boolean(shown('name'))}>
               <FormField.Label htmlFor={`${id}-name`}>Deal name</FormField.Label>
               <TextInput
                 id={`${id}-name`}
@@ -93,7 +93,7 @@ export function NewDealDialog({
               <FormField.Error>{shown('name')}</FormField.Error>
             </FormField>
             <div className="gap-ws-9 grid grid-cols-2">
-              <FormField>
+              <FormField invalid={Boolean(shown('amount'))}>
                 <FormField.Label htmlFor={`${id}-amount`}>Amount</FormField.Label>
                 <TextInput
                   id={`${id}-amount`}
@@ -106,7 +106,7 @@ export function NewDealDialog({
                 />
                 <FormField.Error>{shown('amount')}</FormField.Error>
               </FormField>
-              <FormField>
+              <FormField invalid={Boolean(shown('close'))}>
                 <FormField.Label htmlFor={`${id}-close`}>Close date</FormField.Label>
                 <DatePicker
                   id={`${id}-close`}

@@ -21,7 +21,7 @@ export function PromoCode({ onApply }: { onApply: () => void }) {
 
   return (
     <form noValidate onSubmit={apply}>
-      <FormField>
+      <FormField invalid={Boolean(error)}>
         <FormField.Label htmlFor={id}>Promo code</FormField.Label>
         <TextInput
           id={id}

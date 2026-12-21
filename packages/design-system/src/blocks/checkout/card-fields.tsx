@@ -38,7 +38,7 @@ type CardFieldsProps = {
 export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
   return (
     <div className="gap-ws-9 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] items-start">
-      <FormField>
+      <FormField invalid={Boolean(errors.number)}>
         <FormField.Label htmlFor={`${id}-number`}>Card number</FormField.Label>
         <TextInput
           id={`${id}-number`}
@@ -60,7 +60,7 @@ export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
         </TextInput>
         <FormField.Error>{errors.number}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.expiry)}>
         <FormField.Label htmlFor={`${id}-expiry`}>Expiry date</FormField.Label>
         <TextInput
           id={`${id}-expiry`}
@@ -77,7 +77,7 @@ export function CardFields({ id, values, errors, onChange }: CardFieldsProps) {
         />
         <FormField.Error>{errors.expiry}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.cvc)}>
         <FormField.Label htmlFor={`${id}-cvc`}>Security code</FormField.Label>
         <TextInput
           id={`${id}-cvc`}

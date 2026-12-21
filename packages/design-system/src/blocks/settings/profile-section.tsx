@@ -18,7 +18,7 @@ export function ProfileSection({
       <SectionHeader id="settings-profile-title" title="Your profile" />
 
       <div className="gap-ws-11 flex flex-col">
-        <FormField>
+        <FormField invalid={Boolean(errors.fullName)}>
           <FormField.Label htmlFor="settings-fullName">Full name</FormField.Label>
           <TextInput
             id="settings-fullName"
@@ -32,7 +32,7 @@ export function ProfileSection({
           <FormField.Error>{errors.fullName}</FormField.Error>
         </FormField>
 
-        <FormField>
+        <FormField invalid={Boolean(errors.email)}>
           <FormField.Label htmlFor="settings-email">E-mail</FormField.Label>
           <TextInput
             id="settings-email"

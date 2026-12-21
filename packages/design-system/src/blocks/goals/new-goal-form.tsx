@@ -92,7 +92,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField>
+      <FormField invalid={Boolean(errors.name)}>
         <FormField.Label htmlFor={`${id}-name`}>Name</FormField.Label>
         <TextInput
           id={`${id}-name`}
@@ -118,7 +118,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
             onValueChange={(measure) => set({ measure: measure as Measure })}
           />
         </FormField>
-        <FormField>
+        <FormField invalid={Boolean(errors.target)}>
           <FormField.Label htmlFor={`${id}-target`}>Target</FormField.Label>
           <TextInput
             id={`${id}-target`}
@@ -144,7 +144,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
         </FormField>
       </div>
       <div className="gap-ws-9 grid grid-cols-2 items-start">
-        <FormField>
+        <FormField invalid={Boolean(errors.owner)}>
           <FormField.Label htmlFor={`${id}-owner`}>Owner</FormField.Label>
           <Select
             id={`${id}-owner`}
@@ -159,7 +159,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
           />
           <FormField.Error>{errors.owner}</FormField.Error>
         </FormField>
-        <FormField>
+        <FormField invalid={Boolean(errors.due)}>
           <FormField.Label htmlFor={`${id}-due`}>Due date</FormField.Label>
           <DatePicker
             id={`${id}-due`}

@@ -69,7 +69,7 @@ export function SsoForm() {
         aria-label="Single sign-on"
         className="gap-ws-12 flex flex-col"
       >
-        <FormField>
+        <FormField invalid={Boolean(error)}>
           <FormField.Label htmlFor={`${id}-email`}>Work e-mail</FormField.Label>
           <TextInput
             id={`${id}-email`}

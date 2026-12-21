@@ -22,7 +22,7 @@ function StepField({
   const variant = error ? 'danger' : 'primary';
 
   return (
-    <FormField>
+    <FormField invalid={Boolean(error)}>
       <FormField.Label htmlFor={id}>{field.label}</FormField.Label>
       {field.control === 'select' ? (
         <Select

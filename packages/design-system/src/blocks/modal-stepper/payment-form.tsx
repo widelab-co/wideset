@@ -80,7 +80,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField>
+      <FormField invalid={Boolean(errors.number)}>
         <FormField.Label htmlFor={`${id}-number`}>Card number</FormField.Label>
         <TextInput
           {...text('number')}
@@ -96,7 +96,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
         <FormField.Error>{errors.number}</FormField.Error>
       </FormField>
       <div className="gap-ws-9 grid grid-cols-2">
-        <FormField>
+        <FormField invalid={Boolean(errors.expiry)}>
           <FormField.Label htmlFor={`${id}-expiry`}>Expiration date</FormField.Label>
           <TextInput
             {...text('expiry')}
@@ -106,14 +106,14 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           />
           <FormField.Error>{errors.expiry}</FormField.Error>
         </FormField>
-        <FormField>
+        <FormField invalid={Boolean(errors.cvc)}>
           <FormField.Label htmlFor={`${id}-cvc`}>Security code</FormField.Label>
           <TextInput {...text('cvc')} inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" />
           <FormField.Error>{errors.cvc}</FormField.Error>
         </FormField>
       </div>
       <div className="gap-ws-9 grid grid-cols-2">
-        <FormField>
+        <FormField invalid={Boolean(errors.country)}>
           <FormField.Label htmlFor={`${id}-country`}>Country</FormField.Label>
           <FormField.Tooltip>
             Where the card is billed. It sets the tax on your invoices.
@@ -132,13 +132,13 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
           />
           <FormField.Error>{errors.country}</FormField.Error>
         </FormField>
-        <FormField>
+        <FormField invalid={Boolean(errors.zip)}>
           <FormField.Label htmlFor={`${id}-zip`}>ZIP code</FormField.Label>
           <TextInput {...text('zip')} autoComplete="postal-code" placeholder="12345" />
           <FormField.Error>{errors.zip}</FormField.Error>
         </FormField>
       </div>
-      <FormField>
+      <FormField invalid={Boolean(errors.email)}>
         <FormField.Label htmlFor={`${id}-email`}>Billing email</FormField.Label>
         <TextInput
           {...text('email')}
@@ -148,7 +148,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
         />
         <FormField.Error>{errors.email}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.terms)}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"

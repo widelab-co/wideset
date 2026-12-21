@@ -60,7 +60,7 @@ export function SignUpForm() {
       <h1 id={`${id}-title`} className="typography-title-md text-ws-static-strong mb-ws-5">
         Create a Wideset account
       </h1>
-      <FormField>
+      <FormField invalid={Boolean(errors.name)}>
         <FormField.Label htmlFor={`${id}-name`}>Full name</FormField.Label>
         <TextInput
           id={`${id}-name`}
@@ -75,7 +75,7 @@ export function SignUpForm() {
         />
         <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.email)}>
         <FormField.Label htmlFor={`${id}-email`}>Work e-mail</FormField.Label>
         <TextInput
           id={`${id}-email`}
@@ -91,7 +91,7 @@ export function SignUpForm() {
         />
         <FormField.Error>{errors.email}</FormField.Error>
       </FormField>
-      <FormField>
+      <FormField invalid={Boolean(errors.password)}>
         <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}
@@ -116,7 +116,7 @@ export function SignUpForm() {
         <FormField.Error>{errors.password}</FormField.Error>
       </FormField>
       {/* FormField draws the terms' error under the box; the checkbox carries its own label. */}
-      <FormField>
+      <FormField invalid={Boolean(errors.terms)}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"

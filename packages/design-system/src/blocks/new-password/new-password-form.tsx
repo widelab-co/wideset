@@ -112,7 +112,7 @@ export function NewPasswordForm({ onSaved, onExpired }: NewPasswordFormProps) {
           <PasswordRules id={`${id}-rules`} rules={rules} />
         </>
       </FormField>
-      <FormField>
+      <FormField invalid={mismatch}>
         <FormField.Label htmlFor={`${id}-confirm`}>Confirm password</FormField.Label>
         <TextInput
           id={`${id}-confirm`}
@@ -126,7 +126,7 @@ export function NewPasswordForm({ onSaved, onExpired }: NewPasswordFormProps) {
         >
           <TextInput.Input type={type} />
         </TextInput>
-        <FormField.Error>{mismatch ? 'The passwords don’t match.' : undefined}</FormField.Error>
+        <FormField.Error>The passwords don’t match.</FormField.Error>
       </FormField>
       <Button type="submit" size="lg" className="w-full" disabled={!ready || saving}>
         {saving ? 'Saving…' : 'Save and sign in'}
