@@ -40,6 +40,42 @@ describe('FormField', () => {
         'form-field-description',
       );
     });
+
+    it('marks every part with data-slot', () => {
+      const field = (invalid: boolean) => (
+        <FormField invalid={invalid}>
+          <FormField.Label>
+            Work email <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+          </FormField.Label>
+          <FormField.Tooltip aria-label="About work email">Help</FormField.Tooltip>
+          <FormField.Aside>80 characters max</FormField.Aside>
+          <TextInput />
+          <FormField.Description>Use your company email.</FormField.Description>
+          <FormField.Error>Enter an email.</FormField.Error>
+        </FormField>
+      );
+      const { container, rerender } = render(field(false));
+      expect(container.querySelector('label')).toHaveAttribute('data-slot', 'form-field-label');
+      expect(screen.getByText('(optional)')).toHaveAttribute(
+        'data-slot',
+        'form-field-label-suffix',
+      );
+      expect(screen.getByRole('button', { name: 'About work email' })).toHaveAttribute(
+        'data-slot',
+        'form-field-tooltip',
+      );
+      expect(screen.getByText('80 characters max')).toHaveAttribute(
+        'data-slot',
+        'form-field-aside',
+      );
+      expect(screen.getByText('Use your company email.')).toHaveAttribute(
+        'data-slot',
+        'form-field-description',
+      );
+
+      rerender(field(true));
+      expect(screen.getByText('Enter an email.')).toHaveAttribute('data-slot', 'form-field-error');
+    });
   });
 
   it('renders children and label', () => {
@@ -259,6 +295,40 @@ describe('FormField', () => {
 
     expect(screen.getByText('Helper message')).toBeInTheDocument();
     expect(screen.queryByText('Error message')).not.toBeInTheDocument();
+  });
+
+  describe('rest props', () => {
+    type Rest = { className: string; 'data-testid': string; 'aria-details': string };
+    const rest: Rest = { className: 'custom-part', 'data-testid': 'part', 'aria-details': 'extra' };
+
+    it.each<[string, (props: Rest) => React.ReactElement]>([
+      ['Label', (props) => <FormField.Label {...props}>Email</FormField.Label>],
+      [
+        'LabelSuffix',
+        (props) => (
+          <FormField.Label>
+            Email <FormField.LabelSuffix {...props}>(optional)</FormField.LabelSuffix>
+          </FormField.Label>
+        ),
+      ],
+      [
+        'Tooltip',
+        (props) => (
+          <FormField.Tooltip aria-label="About email" {...props}>
+            Help
+          </FormField.Tooltip>
+        ),
+      ],
+      ['Aside', (props) => <FormField.Aside {...props}>5/10</FormField.Aside>],
+      ['Description', (props) => <FormField.Description {...props}>Help</FormField.Description>],
+      ['Error', (props) => <FormField.Error {...props}>Fix this.</FormField.Error>],
+    ])('passes className, data-* and aria-* to %s', (name, renderPart) => {
+      render(<FormField invalid={name === 'Error'}>{renderPart(rest)}</FormField>);
+
+      const part = screen.getByTestId('part');
+      expect(part).toHaveClass('custom-part');
+      expect(part).toHaveAttribute('aria-details', 'extra');
+    });
   });
 });
 
