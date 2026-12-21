@@ -47,17 +47,29 @@ describe('startConsent', () => {
     const reload = vi.fn();
     vi.stubGlobal('location', { hostname, reload, pathname: '/' });
     document.body.innerHTML =
-      '<div id="cookie-banner"><p data-cookie-choice></p><button fs-cc="deny"></button>' +
-      '<button data-allow-analytics></button></div><button data-cookie-settings hidden></button>';
+      '<div id="cookie-banner"><p data-cookie-choice></p><button fs-cc="deny">Reject</button>' +
+      '<button data-allow-analytics>Allow</button></div><a href="/docs/introduction">Home</a>' +
+      '<input aria-label="Search" /><button data-cookie-settings hidden>Cookie settings</button>';
     choice(analytics);
     let allowed = analytics;
     let changed = () => {};
+    const bannerListeners: Record<string, () => void> = {};
+    const banner = {
+      displayController: {},
+      isReady: () => true,
+      on: (event: string, listener: () => void) => {
+        bannerListeners[event] = listener;
+      },
+      open: vi.fn(),
+      close: () => bannerListeners.close?.(),
+    };
     startConsent();
     const [run] = window.FsCC as unknown as ((consent: unknown) => void)[];
     run({
-      banner: { displayController: {}, isReady: () => true, on: () => {} },
+      banner,
       store: { userHasConfirmed: () => true, getConsent: () => allowed },
       consentController: {
+        updateConsents: () => {},
         on: (_: string, listener: () => void) => {
           changed = listener;
         },
@@ -68,7 +80,7 @@ describe('startConsent', () => {
       choice(value);
       changed();
     };
-    return { choose, reload };
+    return { choose, reload, banner };
   };
 
   it('loads no tracker after a rejection', () => {
@@ -106,6 +118,19 @@ describe('startConsent', () => {
     expect(reload).toHaveBeenCalledOnce();
   });
 
+  it('clears the cookies of any GA4 property', () => {
+    document.cookie = '_ga_NEWPROPERTY=1; Path=/';
+    start(false);
+    expect(document.cookie).not.toContain('_ga_NEWPROPERTY=');
+  });
+
+  it('keeps cookies that only start like an analytics one', () => {
+    document.cookie = '_gat=1; Path=/';
+    start(false);
+    expect(document.cookie).toContain('_gat=');
+    document.cookie = '_gat=; Max-Age=0; Path=/';
+  });
+
   it('does the same when consent was withdrawn in another tab', () => {
     const { reload } = start(true);
     document.dispatchEvent(new Event('visibilitychange'));
@@ -138,5 +163,50 @@ describe('startConsent', () => {
     choice(false);
     window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     expect(reload).toHaveBeenCalled();
+  });
+
+  describe('focus', () => {
+    const element = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+    const pressEnter = (onKeyDown: () => void) => {
+      dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      onKeyDown();
+      document.activeElement!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }));
+      dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter' }));
+    };
+
+    it('does not reopen the banner when Enter on Reject closes it', () => {
+      const { banner } = start(false);
+      element('[data-cookie-settings]').focus();
+      element('[data-cookie-settings]').click();
+      element('[fs-cc="deny"]').focus();
+      pressEnter(banner.close);
+      expect(banner.open).toHaveBeenCalledOnce();
+      expect(document.activeElement).toBe(element('[data-cookie-settings]'));
+    });
+
+    it('still opens the banner from Cookie settings after that key press', () => {
+      const { banner } = start(false);
+      element('[data-cookie-settings]').click();
+      pressEnter(banner.close);
+      element('[data-cookie-settings]').dispatchEvent(
+        new MouseEvent('click', { bubbles: true, detail: 0 }),
+      );
+      expect(banner.open).toHaveBeenCalledTimes(2);
+    });
+
+    it('returns focus to where it was before the banner', () => {
+      const { banner } = start(false);
+      element('input').focus();
+      element('[data-allow-analytics]').focus();
+      banner.close();
+      expect(document.activeElement).toBe(element('input'));
+    });
+
+    it('moves focus past the banner when the page had none', () => {
+      const { banner } = start(false);
+      element('[fs-cc="deny"]').focus();
+      banner.close();
+      expect(document.activeElement).toBe(element('a'));
+    });
   });
 });

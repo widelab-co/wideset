@@ -104,6 +104,8 @@ const searchItems: SearchItem[] = [
     </script>
   </head>
   <body class="docs bg-ws-static-foreground">
+    {/* First in the tab order: fixed to a corner, it would otherwise come after the whole page. */}
+    <CookieBanner />
     <header class="border-ws-static-subtle bg-ws-static-foreground sticky top-0 z-30 flex h-ws-19 items-center border-b px-ws-9 sm:px-ws-14">
       {/* The app icon of the website's navbar, at 2x. */}
       <a
@@ -187,6 +189,5 @@ const searchItems: SearchItem[] = [
       )}
     </div>
     <ProseCopy client:idle />
-    <CookieBanner />
   </body>
 </html>

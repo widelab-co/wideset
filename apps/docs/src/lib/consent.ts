@@ -11,15 +11,10 @@ const PRODUCTION_HOSTS = ['wideset.co', 'www.wideset.co'];
 const GTM_ID = 'GTM-KG5BPFDG';
 const HUBSPOT_ID = '3933010';
 const WITHDRAWAL_CHECK_MS = 2000;
-const ANALYTICS_COOKIES = [
-  '_ga',
-  '_ga_B13J67GD0B',
-  '_ga_DBX7RL9MQP',
-  'hubspotutk',
-  '__hstc',
-  '__hssc',
-  '__hssrc',
-];
+const ANALYTICS_COOKIES = ['_ga', 'hubspotutk', '__hstc', '__hssc', '__hssrc'];
+const GA4_PROPERTY_COOKIE_PREFIX = '_ga_';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 type HubSpotCategories = { analytics: boolean; advertisement: boolean; functionality: boolean };
 type FinsweetConsent = {
@@ -60,10 +55,25 @@ const expire = (name: string) => {
   }
 };
 
+const isAnalyticsCookie = (name: string) =>
+  ANALYTICS_COOKIES.includes(name) || name.startsWith(GA4_PROPERTY_COOKIE_PREFIX);
+
 const clearAnalyticsCookies = () => {
-  const present = cookies().map(([name]) => name);
-  ANALYTICS_COOKIES.filter((name) => present.includes(name)).forEach(expire);
+  cookies()
+    .map(([name]) => name)
+    .filter(isAnalyticsCookie)
+    .forEach(expire);
 };
+
+/** The first element after `element` that Tab reaches, so focus resumes where the page starts. */
+const focusableAfter = (element: Element) =>
+  [...document.querySelectorAll<HTMLElement>(FOCUSABLE)].find(
+    (candidate) =>
+      element.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_FOLLOWING &&
+      !element.contains(candidate) &&
+      !candidate.closest('[hidden]') &&
+      (candidate.checkVisibility?.() ?? true),
+  );
 
 type Consents = { analytics?: boolean; marketing?: boolean; personalization?: boolean };
 /** The choice in the cookie: undefined without one, or when it cannot be read. */
@@ -156,9 +166,12 @@ export const startConsent = () => {
     const allow = document.querySelector<HTMLElement>('[data-allow-analytics]')!;
     const deny = document.querySelector<HTMLElement>('#cookie-banner [fs-cc="deny"]')!;
     const choice = document.querySelector<HTMLElement>('[data-cookie-choice]')!;
+    const section = document.getElementById('cookie-banner')!;
     const hasConsent = () => store.userHasConfirmed() && store.getConsent('analytics');
     let allowed = hasConsent();
-    let openedFromFooter = false;
+    let returnFocusTo: HTMLElement | null = null;
+    let keyHeld = false;
+    let swallowKeyClick = false;
 
     // Withdrawn on another page: this one, open in another tab or brought back by the Back
     // button, still runs the trackers and knows only the choice it loaded with.
@@ -190,8 +203,27 @@ export const startConsent = () => {
     if (banner.isReady()) enableSettings();
     else banner.on('ready', enableSettings);
 
+    section.addEventListener('focusin', (event) => {
+      const from = event.relatedTarget;
+      if (from instanceof HTMLElement && from !== document.body && !section.contains(from))
+        returnFocusTo = from;
+    });
+    addEventListener('keydown', () => (keyHeld = true), { capture: true });
+    addEventListener('keyup', () => (keyHeld = swallowKeyClick = false), { capture: true });
+    // Keep: Finsweet closes the banner on Enter's keydown; the browser then clicks whatever has
+    // focus by the keypress, which would be the element focus was just handed back to.
+    addEventListener(
+      'click',
+      (event) => {
+        if (!swallowKeyClick || event.detail !== 0) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      },
+      { capture: true },
+    );
+
     settings.addEventListener('click', () => {
-      openedFromFooter = true;
+      returnFocusTo = settings;
       choice.hidden = !store.userHasConfirmed();
       choice.textContent = allowed
         ? 'Analytics is currently allowed.'
@@ -204,8 +236,10 @@ export const startConsent = () => {
       banner.close();
     });
     banner.on('close', () => {
-      if (openedFromFooter) settings.focus({ preventScroll: true });
-      openedFromFooter = false;
+      const target = returnFocusTo?.isConnected ? returnFocusTo : focusableAfter(section);
+      returnFocusTo = null;
+      swallowKeyClick = keyHeld;
+      target?.focus({ preventScroll: true });
     });
     consentController.on('updateconsents', () => {
       if (hasConsent() === allowed) return;
