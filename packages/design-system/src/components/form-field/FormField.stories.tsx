@@ -250,3 +250,23 @@ export const ControlTypes: Story = {
     );
   },
 };
+
+export const HorizontalStackedControls: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Several controls in a horizontal field stack in the control column, with the description under the label.',
+      },
+    },
+  },
+  render: () => (
+    <FormField variant="horizontal" className="w-[36rem] max-w-full">
+      <FormField.Label>Shipping address</FormField.Label>
+      <TextInput aria-label="Street address" placeholder="221B Baker Street" />
+      <TextInput aria-label="City" placeholder="London" />
+      <TextInput aria-label="Postal code" placeholder="NW1 6XE" />
+      <FormField.Description>We ship to this address only.</FormField.Description>
+    </FormField>
+  ),
+};
