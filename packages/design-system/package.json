@@ -157,7 +157,7 @@
     "tailwindcss-animate": "^1.0.7",
     "tailwindcss-radix": "^4.0.2",
     "typescript": "^5.0.4",
-    "vite": "^7.2.2",
+    "vite": "^7.3.8",
     "vite-plugin-dts": "^4.5.4",
     "vite-tsconfig-paths": "^4.2.0",
     "vitest": "^4.0.10"
