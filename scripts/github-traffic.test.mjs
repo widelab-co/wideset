@@ -207,6 +207,16 @@ describe('changedRows', () => {
     ['2026-12-02', 'wideset.co', '/docs', 2],
   ];
 
+  it('handles a tab with hundreds of thousands of rows', () => {
+    const rows = Array.from({ length: 300_000 }, (_, i) => [
+      '2026-12-01',
+      'wideset.co',
+      `/${i}`,
+      1,
+    ]);
+    assert.deepEqual(changedRows(rows, rows), { start: 300_000, rows: [] });
+  });
+
   it('writes the header and every row to an empty tab', () => {
     const rows = [header, ['2026-12-01', 'wideset.co', '/', 5]];
     assert.deepEqual(changedRows([], rows), { start: 0, rows });

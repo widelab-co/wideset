@@ -265,7 +265,8 @@ const sameCell = (a, b) => String(a ?? '') === String(b ?? '');
  * sorted by date, so the days before the oldest changed one are not written again.
  */
 export function changedRows(values, rows) {
-  const width = Math.max(0, ...rows.map((row) => row.length));
+  // A loop, not Math.max(...): spreading every row as an argument overflows the stack on a big tab.
+  const width = rows.reduce((max, row) => Math.max(max, row.length), 0);
   const differs = (i) => {
     const [a = [], b = []] = [values[i], rows[i]];
     return Array.from({ length: Math.max(width, a.length) }, (_, j) => j).some(
@@ -495,19 +496,20 @@ async function main() {
         fetchDay,
         CLOUDFLARE_TIME,
       );
-      await save(
-        SITE_PAGES,
-        rows.flatMap(({ pages }) => pages),
-      );
-      await save(
-        SITE_COUNTRIES,
-        rows.flatMap(({ countries }) => countries),
-      );
-      await save(
-        SITE_REFERRERS,
-        rows.flatMap(({ referrers }) => referrers),
-      );
-      missedDays(missed);
+      // Each tab on its own: one that cannot be saved does not stop the other two.
+      const failed = [];
+      for (const [tab, key] of [
+        [SITE_PAGES, 'pages'],
+        [SITE_COUNTRIES, 'countries'],
+        [SITE_REFERRERS, 'referrers'],
+      ]) {
+        await save(
+          tab,
+          rows.flatMap((row) => row[key]),
+        ).catch((error) => failed.push(`${tab.title}: ${error.message}`));
+      }
+      if (missed.length > 0) failed.push(missedMessage(missed));
+      if (failed.length > 0) throw new Error(failed.join('; '));
     });
   } else {
     console.log('::warning::Cloudflare tabs: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
