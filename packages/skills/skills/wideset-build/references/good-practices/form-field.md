@@ -43,5 +43,6 @@
   state that holds the message.
 - With a native input or a custom control, put an `id` on a `span` inside the message and pass
   it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
-- Every `TextInput` without an `id` takes the field's id. When a field holds more than one,
-  give each its own `id`.
+- Only the first control in a field connects to the label. For several inputs under one label,
+  use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
+  `aria-label`.

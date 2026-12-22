@@ -63,8 +63,9 @@ Set the control's `variant="danger"` when you also want its error styling.
 ## Accessibility
 
 - `required` on `FormField.Label` draws a decorative asterisk. Set `required` on the control too.
-- A `TextInput` without its own `id` connects to the label automatically. Any other control,
-  or a `TextInput` with an `id`, needs `htmlFor` on `FormField.Label` with the same `id`.
+- A `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` connects to the label
+  automatically. Any other control needs `htmlFor` on `FormField.Label` with the same `id`:
+  set both or neither.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
   name with `aria-label` or point its `aria-labelledby` at the label's `id`.
 - The tooltip button defaults to "More information". Supply `aria-label` on
@@ -100,8 +101,9 @@ Set the control's `variant="danger"` when you also want its error styling.
   state that holds the message.
 - With a native input or a custom control, put an `id` on a `span` inside the message and pass
   it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
-- Every `TextInput` without an `id` takes the field's id. When a field holds more than one,
-  give each its own `id`.
+- Only the first control in a field connects to the label. For several inputs under one label,
+  use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
+  `aria-label`.
 
 ## API
 

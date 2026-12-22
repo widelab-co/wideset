@@ -209,8 +209,8 @@ keep the input when the user goes back. A sticky footer belongs only on long pag
 
 ## Accessibility
 
-- A `TextInput` without its own `id` links to its label automatically. For any other control,
-  match `htmlFor` on `FormField.Label` to the control's `id`.
+- A `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` links to its label
+  automatically. For any other control, match `htmlFor` on `FormField.Label` to the control's `id`.
 - Set `invalid` on the field while it has an error: it shows `FormField.Error` and gives
   Wideset controls `aria-describedby` and `aria-invalid`. Supply those attributes explicitly
   on native controls.

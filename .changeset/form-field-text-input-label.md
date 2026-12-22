@@ -2,7 +2,7 @@
 '@wideset/react': minor
 ---
 
-`FormField` is written with parts (`FormField.Label`, `LabelSuffix`, `Tooltip`, `Aside`, `Description`, `Error`), a new `invalid` prop shows the error in place of the description, and a `TextInput` without its own `id` connects to the label, in the server's HTML too.
+`FormField` is written with parts (`FormField.Label`, `LabelSuffix`, `Tooltip`, `Aside`, `Description`, `Error`), a new `invalid` prop shows the error in place of the description, and a `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` connects to the label, in the server's HTML too.
 
 **Breaking:**
 
