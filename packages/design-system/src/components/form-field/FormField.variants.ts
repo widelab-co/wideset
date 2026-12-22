@@ -25,6 +25,7 @@ export const formFieldVariants = cva(
           'grid-rows-[auto_minmax(0,1fr)]',
           '[&>:not([data-form-field-part])]:col-start-5 [&>:not([data-form-field-part])]:row-span-2 [&>:not([data-form-field-part])]:row-start-1',
           '[&>:not([data-form-field-part])~:not([data-form-field-part])]:mt-ws-4 [&>:not([data-form-field-part])~:not([data-form-field-part])]:row-auto',
+          'has-[>:not([data-form-field-part])~:not([data-form-field-part])]:[&>:not([data-form-field-part])]:row-end-auto',
           '[&>[data-form-field-part=message]]:col-span-3 [&>[data-form-field-part=message]]:col-start-1 [&>[data-form-field-part=message]]:row-start-2',
           'has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip],[data-form-field-part=aside])]:[&>[data-form-field-part=message]]:mt-ws-3',
         ],

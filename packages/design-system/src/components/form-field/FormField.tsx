@@ -2,7 +2,11 @@ import type { Ref } from 'react';
 import { useId, useMemo } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { FormFieldControlProvider, FormFieldProvider } from './FormField.context';
+import {
+  createControlIdClaim,
+  FormFieldControlProvider,
+  FormFieldProvider,
+} from './FormField.context';
 import type { FormFieldProps, FormFieldWithSubComponents } from './FormField.types';
 import { formFieldVariants } from './FormField.variants';
 import { FormFieldAside } from './FormFieldAside';
@@ -30,9 +34,10 @@ const FormField = (({
     () => ({ invalid, labelFor: controlId, descriptionId, errorId }),
     [controlId, descriptionId, errorId, invalid],
   );
+  const claim = useMemo(() => createControlIdClaim(), []);
   const control = useMemo(
-    () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId }),
-    [controlId, descriptionId, errorId, invalid],
+    () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId, claim }),
+    [claim, controlId, descriptionId, errorId, invalid],
   );
 
   return (

@@ -256,13 +256,18 @@ export const HorizontalStackedControls: Story = {
     docs: {
       description: {
         story:
-          'Several controls in a horizontal field stack in the control column, with the description under the label.',
+          'Several controls in a horizontal field stack in the control column, with the description under the label. The field is a fieldset named by its label, and each control has its own name.',
       },
     },
   },
   render: () => (
-    <FormField variant="horizontal" className="w-[36rem] max-w-full">
-      <FormField.Label>Shipping address</FormField.Label>
+    <FormField
+      variant="horizontal"
+      WrapperComponent="fieldset"
+      aria-labelledby="shipping-address-label"
+      className="w-[36rem] max-w-full"
+    >
+      <FormField.Label id="shipping-address-label">Shipping address</FormField.Label>
       <TextInput aria-label="Street address" placeholder="221B Baker Street" />
       <TextInput aria-label="City" placeholder="London" />
       <TextInput aria-label="Postal code" placeholder="NW1 6XE" />

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Checkbox } from '../checkbox/Checkbox';
 import { CheckboxGroup } from '../checkbox/CheckboxGroup';
@@ -329,6 +329,18 @@ describe('FormField', () => {
       const part = screen.getByTestId('part');
       expect(part).toHaveClass('custom-part');
       expect(part).toHaveAttribute('aria-details', 'extra');
+    });
+
+    it('passes data-* and aria-* to the root', () => {
+      render(
+        <FormField data-testid="field" aria-details="extra">
+          <FormField.Label>Email</FormField.Label>
+          <TextInput />
+        </FormField>,
+      );
+
+      expect(screen.getByTestId('field')).toHaveAttribute('aria-details', 'extra');
+      expect(screen.getByTestId('field')).toHaveAttribute('data-slot', 'form-field');
     });
   });
 
@@ -974,6 +986,113 @@ describe('FormField TextInput label', () => {
     const shipping = screen.getByRole('textbox', { name: 'Shipping email' });
     expect(billing.id).not.toBe(shipping.id);
   });
+
+  it('gives the field id to the first input only', () => {
+    render(
+      <FormField variant="horizontal">
+        <FormField.Label>Name</FormField.Label>
+        <TextInput />
+        <TextInput aria-label="Last name" />
+      </FormField>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('id');
+    expect(screen.getByRole('textbox', { name: 'Last name' })).not.toHaveAttribute('id');
+  });
+
+  it('keeps the field id unused when the first input has its own id', () => {
+    render(
+      <FormField>
+        <FormField.Label htmlFor="first-name">Name</FormField.Label>
+        <TextInput id="first-name" />
+        <TextInput aria-label="Last name" />
+      </FormField>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('id', 'first-name');
+    expect(screen.getByRole('textbox', { name: 'Last name' })).not.toHaveAttribute('id');
+  });
+
+  it.each<[string, () => React.ReactElement, () => HTMLElement]>([
+    ['Textarea', () => <Textarea />, () => screen.getByRole('textbox', { name: 'Notes' })],
+    [
+      'Select',
+      () => <Select options={[{ value: 'pl', label: 'Poland' }]} placeholder="Pick one" />,
+      () => screen.getByRole('combobox', { name: 'Notes' }),
+    ],
+    [
+      'DatePicker',
+      () => <DatePicker placeholder="Pick a date" />,
+      () => screen.getByRole('button', { name: 'Notes' }),
+    ],
+  ])('links the label to a %s without explicit ids', (_, renderControl, getControl) => {
+    render(
+      <FormField>
+        <FormField.Label>Notes</FormField.Label>
+        {renderControl()}
+      </FormField>,
+    );
+
+    expect(getControl()).toBeInTheDocument();
+  });
+
+  it('leaves for off a label with an id', () => {
+    render(
+      <FormField>
+        <FormField.Label id="actions-label">Actions</FormField.Label>
+        <div role="group" aria-labelledby="actions-label" />
+      </FormField>,
+    );
+
+    expect(screen.getByText('Actions').closest('label')).not.toHaveAttribute('for');
+    expect(screen.getByRole('group', { name: 'Actions' })).toBeInTheDocument();
+  });
+
+  it('warns when the label points at an id that no element has', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <FormField>
+        <FormField.Label htmlFor="email">Email</FormField.Label>
+        <TextInput />
+      </FormField>,
+    );
+
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('points at "email"'));
+    warn.mockRestore();
+  });
+
+  it('moves the field id to a control that replaces the input', () => {
+    const { rerender } = render(
+      <FormField>
+        <FormField.Label>Due date</FormField.Label>
+        <TextInput />
+      </FormField>,
+    );
+
+    rerender(
+      <FormField>
+        <FormField.Label>Due date</FormField.Label>
+        <Textarea />
+      </FormField>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Due date' })).toBeInTheDocument();
+  });
+
+  it('moves the field id to the next input when the first one unmounts', () => {
+    const fields = (showFirst: boolean) => (
+      <FormField>
+        <FormField.Label>Name</FormField.Label>
+        {showFirst && <TextInput aria-label="First name" />}
+        <TextInput />
+      </FormField>
+    );
+    const { rerender } = render(fields(true));
+
+    rerender(fields(false));
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('id');
+  });
 });
 
 describe('FormField composition', () => {
@@ -1065,5 +1184,19 @@ describe('FormField server render', () => {
     expect(input).toHaveAttribute('aria-describedby', error.id);
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(html.querySelector('[data-slot="form-field-description"]')).toBeNull();
+  });
+
+  it('gives only the first input the field id in the server HTML', () => {
+    const html = parse(
+      <FormField variant="horizontal">
+        <FormField.Label>Name</FormField.Label>
+        <TextInput aria-label="First name" />
+        <TextInput aria-label="Last name" />
+      </FormField>,
+    );
+
+    const [first, last] = html.querySelectorAll('input');
+    expect(html.querySelector('label')).toHaveAttribute('for', first.id);
+    expect(last).not.toHaveAttribute('id');
   });
 });

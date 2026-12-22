@@ -3,7 +3,11 @@ import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlId,
+} from '../form-field/FormField.context';
 import { TextInput } from '../text-input/TextInput';
 import type { DatePickerTriggerProps } from './DatePicker.types';
 import { datePickerTriggerMotionVariants, datePickerTriggerVariants } from './DatePicker.variants';
@@ -28,7 +32,8 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
     const isGhost = preset === 'ghost';
     const valueId = React.useId();
     // Keep: a button named from outside no longer reads its content, so the value describes it.
-    const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || props.id);
+    const id = useFormFieldControlId(props.id);
+    const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || id);
     const describedBy =
       [ariaDescribedBy, isNamedExternally && value ? valueId : undefined]
         .filter(Boolean)
@@ -50,6 +55,7 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
         type="button"
         data-slot="date-picker-trigger"
         {...props}
+        id={id}
         {...fieldAria}
       >
         <FormFieldControlReset>

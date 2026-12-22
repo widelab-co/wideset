@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlId } from '../form-field/FormField.context';
 import type { TextareaProps } from './Textarea.types';
 import {
   textareaMotionVariants,
@@ -25,6 +25,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     ref,
   ) => {
     const motion = useDefaultMotion(defaultMotion);
+    const id = useFormFieldControlId(props.id);
     const fieldAria = useFormFieldControl({
       'aria-describedby': props['aria-describedby'],
       'aria-invalid': props['aria-invalid'] ?? (variant === 'danger' || undefined),
@@ -52,6 +53,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           disabled={disabled}
           ref={ref}
           {...props}
+          id={id}
           {...fieldAria}
           className={cn(textareaVariants({ size }), widthClass, contentClassName)}
         />

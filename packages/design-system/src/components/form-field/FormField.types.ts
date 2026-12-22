@@ -22,7 +22,12 @@ export type FormFieldProps = HTMLAttributes<HTMLDivElement | HTMLFieldSetElement
   };
 
 export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
-  /** ID of the control. Leave it out for a TextInput without its own `id`: it takes the field's. */
+  /**
+   * ID of the control. Leave it out, and the control's `id` too, for a `TextInput`, `Textarea`,
+   * `Select` or `DatePicker`: the first one in the field takes the field's id. Set both or
+   * neither: `htmlFor` alone points at nothing. A label with an `id` (for `aria-labelledby` on
+   * custom content) gets no `for`.
+   */
   htmlFor?: string;
   /** Ref to the `label` element. */
   ref?: Ref<HTMLLabelElement>;

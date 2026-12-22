@@ -17,10 +17,43 @@ export function useFormFieldContext(): FormFieldContextValue {
   return field;
 }
 
+/**
+ * Hands the field's control id to one control: the first to ask keeps it until it unmounts, then
+ * the controls still waiting are told it is free.
+ */
+export type FormFieldControlIdClaim = {
+  take: (claimant: string) => boolean;
+  release: (claimant: string) => void;
+  subscribe: (listener: () => void) => () => void;
+};
+
+export const createControlIdClaim = (): FormFieldControlIdClaim => {
+  let owner: string | undefined;
+  const listeners = new Set<() => void>();
+  return {
+    take: (claimant) => {
+      owner ??= claimant;
+      return owner === claimant;
+    },
+    release: (claimant) => {
+      if (owner !== claimant) return;
+      owner = undefined;
+      listeners.forEach((listener) => listener());
+    },
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+};
+
 export type FormFieldControlContextValue = {
   helperTextId?: string;
   invalid: boolean;
   controlId?: string;
+  claim?: FormFieldControlIdClaim;
 };
 
 type FormFieldControlAria = Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'>;
@@ -43,10 +76,38 @@ export function useFormFieldControl(own: FormFieldControlAria): FormFieldControl
   return mergeFormFieldAria(own, React.useContext(FormFieldControlContext));
 }
 
-/** The control's own id, or the id the enclosing FormField's label points at. */
+/**
+ * The control's own id, or the id the enclosing FormField's label points at. Only the first
+ * control of a field takes the field's id, so a second control never repeats it; a first control
+ * with its own `id` keeps that and leaves the field's id unused. When the control holding it
+ * unmounts, the next control to ask takes it over.
+ */
 export function useFormFieldControlId(ownId?: string): string | undefined {
   const field = React.useContext(FormFieldControlContext);
-  return ownId ?? field?.controlId;
+  const claimant = React.useId();
+  const claim = field?.controlId ? field.claim : undefined;
+  const first = claim?.take(claimant) ?? false;
+  const [, rerender] = React.useReducer((count: number) => count + 1, 0);
+  const rendersId = React.useRef(first);
+
+  React.useEffect(() => {
+    rendersId.current = first;
+  });
+
+  React.useEffect(() => {
+    if (!claim) return undefined;
+    const tryTake = () => {
+      if (claim.take(claimant) && !rendersId.current) rerender();
+    };
+    tryTake();
+    const unsubscribe = claim.subscribe(tryTake);
+    return () => {
+      unsubscribe();
+      claim.release(claimant);
+    };
+  }, [claim, claimant]);
+
+  return ownId ?? (first ? field?.controlId : undefined);
 }
 
 export function mergeFormFieldAria(
