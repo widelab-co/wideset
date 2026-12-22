@@ -1,6 +1,6 @@
 import type { SnapshotSerializer } from 'vitest';
 
-// Keep: React 18 generates ids like :r0:, React 19 like «r0» or _r_0_.
+// Keep: React 19.0 generates ids like :r0:, 19.1 like «r0», 19.2 like _r_0_.
 const generatedId =
   /(^|\s)(radix-)?(:[rR][\da-v]+(?:H[\da-v]+)*:|«[rR][\da-v]+(?:H[\da-v]+)*»|_[rR]_[\da-v]+(?:H[\da-v]+)*_)/g;
 const idAttributes = new Set([

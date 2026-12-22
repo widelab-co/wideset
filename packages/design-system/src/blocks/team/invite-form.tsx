@@ -1,6 +1,6 @@
 // TODO(custom): the invite row: several e-mails typed comma-separated (no token input in Wideset) and an error line under a field with no label (FormField needs a visible label, HelperText is not exported).
 import { Button, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { RoleMenu, type RoleOption } from './role-menu';
 
@@ -29,7 +29,7 @@ export function InviteForm<Role extends string>({
   const [role, setRole] = useState(defaultRole);
   const [error, setError] = useState('');
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     const list = [
       ...new Set(

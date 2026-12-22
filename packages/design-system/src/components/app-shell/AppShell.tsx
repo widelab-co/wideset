@@ -21,8 +21,8 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
     );
 
     return (
-      <AppShellContext.Provider value={contextValue}>
-        <SidebarHostContext.Provider value={sidebarHost}>
+      <AppShellContext value={contextValue}>
+        <SidebarHostContext value={sidebarHost}>
           <div
             ref={ref}
             data-slot="app-shell"
@@ -32,8 +32,8 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
           >
             {children}
           </div>
-        </SidebarHostContext.Provider>
-      </AppShellContext.Provider>
+        </SidebarHostContext>
+      </AppShellContext>
     );
   },
 ) as AppShellWithSubComponents;

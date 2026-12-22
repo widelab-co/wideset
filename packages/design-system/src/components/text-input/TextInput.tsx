@@ -45,7 +45,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     };
 
     return (
-      <TextInputContext.Provider
+      <TextInputContext
         value={{
           size,
           variant,
@@ -70,7 +70,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
         >
           {children || <TextInputInput />}
         </div>
-      </TextInputContext.Provider>
+      </TextInputContext>
     );
   },
 ) as TextInputWithSubComponents;

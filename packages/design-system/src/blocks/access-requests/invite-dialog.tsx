@@ -1,5 +1,5 @@
 import { Button, FormField, Modal, Select, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { type Role, ROLES, workspace } from './data';
 
@@ -41,7 +41,7 @@ export function InviteDialog({
           ? `${address} is blocked. Unblock it on the Blocked tab first.`
           : undefined;
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     setTried(true);
     if (error) {

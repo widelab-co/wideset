@@ -77,7 +77,7 @@ const RadioButton = React.forwardRef<
     );
 
     return (
-      <RadioButtonContext.Provider
+      <RadioButtonContext
         value={{
           disabled,
           id: radioId,
@@ -106,7 +106,7 @@ const RadioButton = React.forwardRef<
             Boolean(children) && <div className="gap-ws-3 flex flex-col">{children}</div>
           )}
         </div>
-      </RadioButtonContext.Provider>
+      </RadioButtonContext>
     );
   },
 ) as RadioButtonWithSubComponents;

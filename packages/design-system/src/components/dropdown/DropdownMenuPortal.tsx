@@ -4,11 +4,9 @@ import { DropdownMenuPortalContext } from './DropdownMenu.context';
 import type { DropdownMenuPortalProps } from './DropdownMenu.types';
 
 export const DropdownMenuPortal = (props: DropdownMenuPortalProps) => (
-  <DropdownMenuPortalContext.Provider
-    value={{ container: props.container, hasExplicitPortal: true }}
-  >
+  <DropdownMenuPortalContext value={{ container: props.container, hasExplicitPortal: true }}>
     <DropdownMenuPrimitive.Portal {...props} />
-  </DropdownMenuPortalContext.Provider>
+  </DropdownMenuPortalContext>
 );
 
 DropdownMenuPortal.displayName = 'DropdownMenu.Portal';

@@ -7,7 +7,7 @@ import {
   Select,
   Textarea,
 } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { account, product, SCALE, TOPICS } from './data';
 import { PageThumbnail } from './page-thumbnail';
@@ -81,7 +81,7 @@ function FeedbackForm({ page, onSend }: { page: string; onSend: (feedback: Feedb
   const [screenshot, setScreenshot] = useState(false);
   const [followUp, setFollowUp] = useState(false);
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     if (score) onSend({ score, topic, words: words.trim(), screenshot, followUp });
   };

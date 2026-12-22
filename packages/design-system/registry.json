@@ -20,7 +20,7 @@
       "name": "logic",
       "type": "registry:lib",
       "title": "Date helpers",
-      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber), the part-id registry (usePartIds), the mount flag (useHasMounted) and a layout effect that stays quiet on the server (useIsomorphicLayoutEffect) shared by components.",
+      "description": "Date formatting and range helpers shared by the date pickers, and number helpers (clamp, isFiniteNumber), the part-id registry (usePartIds) and the mount flag (useHasMounted) shared by components.",
       "files": [
         {
           "path": "src/logic/date.ts",
@@ -41,11 +41,6 @@
           "path": "src/hooks/useHasMounted.ts",
           "type": "registry:lib",
           "target": "lib/wideset/useHasMounted.ts"
-        },
-        {
-          "path": "src/hooks/useIsomorphicLayoutEffect.ts",
-          "type": "registry:lib",
-          "target": "lib/wideset/useIsomorphicLayoutEffect.ts"
         },
         {
           "path": "src/consts.ts",

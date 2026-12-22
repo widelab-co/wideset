@@ -14,7 +14,7 @@ import { CardTitle } from './CardTitle';
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ variant, divider = false, className, children, ...props }, ref) => (
-    <CardContext.Provider value={{ variant, divider }}>
+    <CardContext value={{ variant, divider }}>
       <div
         ref={ref}
         data-slot="card"
@@ -23,7 +23,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       >
         {children}
       </div>
-    </CardContext.Provider>
+    </CardContext>
   ),
 ) as CardWithSubComponents;
 

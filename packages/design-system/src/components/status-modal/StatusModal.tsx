@@ -18,9 +18,9 @@ const StatusModal = (({
   children,
   ...props
 }: StatusModalProps) => (
-  <StatusModalContext.Provider value={{ status, orientation, showCloseButton }}>
+  <StatusModalContext value={{ status, orientation, showCloseButton }}>
     <ModalPrimitive.Root {...props}>{children}</ModalPrimitive.Root>
-  </StatusModalContext.Provider>
+  </StatusModalContext>
 )) as React.FC<StatusModalProps> & {
   Body: typeof StatusModalBody;
   Close: typeof StatusModalClose;

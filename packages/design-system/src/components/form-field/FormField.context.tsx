@@ -9,11 +9,11 @@ type FormFieldControlAria = Pick<React.AriaAttributes, 'aria-describedby' | 'ari
 
 const FormFieldControlContext = React.createContext<FormFieldControlContextValue | null>(null);
 
-export const FormFieldControlProvider = FormFieldControlContext.Provider;
+export const FormFieldControlProvider = FormFieldControlContext;
 
 /** Stops the enclosing FormField from linking the controls inside: group items, popups. */
 export const FormFieldControlReset = ({ children }: { children?: React.ReactNode }) => (
-  <FormFieldControlContext.Provider value={null}>{children}</FormFieldControlContext.Provider>
+  <FormFieldControlContext value={null}>{children}</FormFieldControlContext>
 );
 
 /**

@@ -30,11 +30,11 @@ const ComboBoxRoot = ({
   });
 
   return (
-    <ComboBoxContext.Provider value={{ ...contextValue, motion }}>
+    <ComboBoxContext value={{ ...contextValue, motion }}>
       <Popup {...popupProps} open={contextValue.open} onOpenChange={contextValue.onOpenChange}>
         {children}
       </Popup>
-    </ComboBoxContext.Provider>
+    </ComboBoxContext>
   );
 };
 

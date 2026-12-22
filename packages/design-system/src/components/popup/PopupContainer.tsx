@@ -54,9 +54,7 @@ const PopupContainer = React.forwardRef<
         }}
         {...props}
       >
-        <PopupContainerContext.Provider value={contextValue}>
-          {children}
-        </PopupContainerContext.Provider>
+        <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
       </PopoverPrimitive.Content>
     );
 

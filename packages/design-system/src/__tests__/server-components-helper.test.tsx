@@ -56,9 +56,9 @@ describe('serverAndHydrated context', () => {
     const Nested = () => (
       <>
         <Reader />
-        <Level.Provider value={2}>
+        <Level value={2}>
           <Later />
-        </Level.Provider>
+        </Level>
       </>
     );
     const { logged } = await serverAndHydrated(Nested);

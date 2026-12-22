@@ -6,7 +6,7 @@
 
 An open source React design system with a matching Figma library, <br/> built for the people and the coding agents who ship product UI together.
 
-**Public beta** · Built on [React 18+](https://react.dev), [Radix](https://www.radix-ui.com) and [Tailwind CSS v4](https://tailwindcss.com)
+**Public beta** · Built on [React 19](https://react.dev), [Radix](https://www.radix-ui.com) and [Tailwind CSS v4](https://tailwindcss.com)
 
 [![npm version](https://img.shields.io/npm/v/@wideset/react?label=npm&color=cb3837&logo=npm)](https://www.npmjs.com/package/@wideset/react)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -44,7 +44,7 @@ variables, and a Figma library the code matches.
 
 ## Getting started
 
-Wideset needs **React 18 or 19** (`react` and `react-dom` are peer dependencies). Icons come from
+Wideset needs **React 19** (`react` and `react-dom` are peer dependencies). Icons come from
 [Remix Icon](https://remixicon.com).
 
 ```bash

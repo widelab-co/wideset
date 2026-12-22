@@ -1,6 +1,6 @@
 import { RiLock2Line, RiMailCheckLine } from '@remixicon/react';
 import { Button, FormField, Textarea } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { account, report, ROUTES } from './data';
 import { OwnerRow } from './owner-row';
@@ -19,7 +19,7 @@ export function RequestAccess() {
   const [sent, setSent] = useState(false);
 
   // A real screen posts the request and waits for it; here it is sent at once.
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     setSent(true);
   };

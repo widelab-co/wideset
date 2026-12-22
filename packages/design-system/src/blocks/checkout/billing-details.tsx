@@ -1,5 +1,5 @@
 import { Button, FormField, Select, TextInput, Tile } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { type BillingDetails as Details, countries, countryName } from './data';
 
@@ -66,7 +66,7 @@ export function BillingDetails({ details, onChange }: BillingDetailsProps) {
     setErrors({});
   };
 
-  const save = (event: FormEvent<HTMLFormElement>) => {
+  const save = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const empty = (Object.keys(REQUIRED) as Field[]).filter((field) => !draft[field].trim());
     setErrors(Object.fromEntries(empty.map((field) => [field, REQUIRED[field]])));

@@ -65,7 +65,7 @@ const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
     if (!isVisible) return null;
 
     return (
-      <SystemAlertContext.Provider value={{ emphasis, status }}>
+      <SystemAlertContext value={{ emphasis, status }}>
         <div
           ref={ref}
           data-slot="system-alert"
@@ -97,7 +97,7 @@ const SystemAlert = forwardRef<HTMLDivElement, SystemAlertProps>(
             />
           )}
         </div>
-      </SystemAlertContext.Provider>
+      </SystemAlertContext>
     );
   },
 ) as SystemAlertWithSubComponents;
