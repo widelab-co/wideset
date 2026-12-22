@@ -14,7 +14,6 @@ const choice = (analytics: boolean) =>
 beforeEach(() => {
   allowTracking(false);
   window.dataLayer = [];
-  window._hsp = undefined;
   window.FsCC = undefined;
   document.head.innerHTML = '';
   for (const name of ['fs-cc', '_ga']) document.cookie = `${name}=; Max-Age=0; Path=/`;
@@ -91,12 +90,9 @@ describe('startConsent', () => {
     ).toBe(false);
   });
 
-  it('loads Tag Manager and HubSpot once analytics is allowed', () => {
+  it('loads only Tag Manager once analytics is allowed', () => {
     start(false).choose(true);
-    expect(scripts()).toEqual([
-      'https://www.googletagmanager.com/gtm.js?id=GTM-KG5BPFDG',
-      'https://js.hs-scripts.com/3933010.js',
-    ]);
+    expect(scripts()).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-KG5BPFDG']);
     expect(
       track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
     ).toBe(true);

@@ -82,7 +82,7 @@ src/lib/playground.tsx         the playgrounds: the library's examples/<id>/defa
 src/playgrounds/<id>.tsx       optional tuning of a playground (labels, hidden props, dark stage, …)
 src/content/docs/*.mdx         guide pages; the file name is the URL (/docs/<name>)
 src/lib/blocks.ts              the blocks: the library's manifest (src/blocks/index.ts), their files, the categories
-src/lib/consent.ts             the cookie choice shared with the landing page; Tag Manager and HubSpot after it, on wideset.co only
+src/lib/consent.ts             the cookie choice shared with the landing page; Tag Manager after it, on wideset.co only
 src/lib/track.ts               the click events Tag Manager sends to GA4, and their parameters
 ```
 
