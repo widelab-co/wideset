@@ -8,9 +8,8 @@ import { useTrackSearch } from './useTrackSearch';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
-let sendable = () => true;
 const Field = ({ query, results }: { query: string; results: number }) => {
-  sendable = useTrackSearch(query, results, 'palette');
+  useTrackSearch(query, results, 'palette');
   return null;
 };
 
@@ -19,8 +18,10 @@ const type = (query: string, results = 1) => {
   act(() => root.render(createElement(Field, { query, results })));
   act(() => vi.advanceTimersByTime(1000));
 };
-const terms = () =>
-  (window.dataLayer as { search_term?: string }[]).map((event) => event.search_term);
+const searches = () =>
+  (window.dataLayer as { event?: string; search_results?: number }[])
+    .filter(({ event }) => event === 'search')
+    .map(({ search_results }) => search_results);
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -31,15 +32,15 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('useTrackSearch', () => {
-  it('sends a search once typing rests', () => {
-    type('Modal');
-    expect(terms()).toEqual(['modal']);
+  it('sends a search once typing rests, without the text', () => {
+    type('Modal', 3);
+    expect(searches()).toEqual([3]);
+    expect(JSON.stringify(window.dataLayer).toLowerCase()).not.toContain('modal');
   });
 
   it('sends how many results the search showed when it was sent', () => {
     type('zzz', 0);
     expect(window.dataLayer?.at(-1)).toMatchObject({
-      search_term: 'zzz',
       search_results: 0,
       search_source: 'palette',
     });
@@ -50,17 +51,7 @@ describe('useTrackSearch', () => {
     type('mod');
     allowTracking(true);
     type('modal');
-    expect(terms()).toEqual([]);
-  });
-
-  it('marks text typed before consent as not to be sent with a picked result', () => {
-    allowTracking(false);
-    type('mod');
-    allowTracking(true);
-    expect(sendable()).toBe(false);
-    type('');
-    type('tabs');
-    expect(sendable()).toBe(true);
+    expect(searches()).toEqual([]);
   });
 
   it('sends a new search once the field is cleared', () => {
@@ -68,7 +59,7 @@ describe('useTrackSearch', () => {
     type('mod');
     allowTracking(true);
     type('');
-    type('tabs');
-    expect(terms()).toEqual(['tabs']);
+    type('tabs', 2);
+    expect(searches()).toEqual([2]);
   });
 });

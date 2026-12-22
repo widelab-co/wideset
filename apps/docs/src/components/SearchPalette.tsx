@@ -32,7 +32,7 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
   const needle = query.trim().toLowerCase();
   const found = needle ? items.filter((item) => item.title.toLowerCase().includes(needle)) : items;
   const matches = found.slice(0, 12);
-  const searchSendable = useTrackSearch(query, found.length, 'palette');
+  useTrackSearch(query, found.length, 'palette');
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
@@ -62,9 +62,7 @@ const SearchPalette = ({ items }: { items: SearchItem[] }) => {
                   href={item.href}
                   onClick={() =>
                     needle &&
-                    searchSendable() &&
                     track('select_search_result', {
-                      search_term: needle.slice(0, 100),
                       link_url: item.href,
                       result_position: index + 1,
                     })

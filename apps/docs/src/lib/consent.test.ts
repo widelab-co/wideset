@@ -85,17 +85,13 @@ describe('startConsent', () => {
   it('loads no tracker after a rejection', () => {
     start(false);
     expect(scripts()).toEqual([]);
-    expect(
-      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
-    ).toBe(false);
+    expect(track('search', { search_results: 0, search_source: 'palette' })).toBe(false);
   });
 
   it('loads only Tag Manager once analytics is allowed', () => {
     start(false).choose(true);
     expect(scripts()).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-KG5BPFDG']);
-    expect(
-      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
-    ).toBe(true);
+    expect(track('search', { search_results: 0, search_source: 'palette' })).toBe(true);
   });
 
   it('loads nothing outside wideset.co', () => {
@@ -107,9 +103,7 @@ describe('startConsent', () => {
     const { choose, reload } = start(true);
     document.cookie = '_ga=1; Path=/';
     choose(false);
-    expect(
-      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
-    ).toBe(false);
+    expect(track('search', { search_results: 0, search_source: 'palette' })).toBe(false);
     expect(document.cookie).not.toContain('_ga=');
     expect(reload).toHaveBeenCalledOnce();
   });
@@ -139,9 +133,7 @@ describe('startConsent', () => {
   it('sends no event once another visible window has withdrawn consent', () => {
     const { reload } = start(true);
     choice(false);
-    expect(
-      track('search', { search_term: 'modal', search_results: 0, search_source: 'palette' }),
-    ).toBe(false);
+    expect(track('search', { search_results: 0, search_source: 'palette' })).toBe(false);
     expect(reload).toHaveBeenCalled();
   });
 

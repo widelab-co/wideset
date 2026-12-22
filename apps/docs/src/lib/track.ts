@@ -12,8 +12,8 @@ type Events = {
   copy_code: { component?: string };
   copy_page: { component?: string };
   copy_text: { component?: string; copy_source: CopySource };
-  search: { search_term: string; search_results: number; search_source: SearchSource };
-  select_search_result: { search_term: string; link_url: string; result_position: number };
+  search: { search_results: number; search_source: SearchSource };
+  select_search_result: { link_url: string; result_position: number };
   switch_theme: { component?: string; theme: 'light' | 'dark'; theme_scope: 'site' | 'preview' };
   web_vitals: { metric_name: string; metric_value: number; metric_rating: string };
   select_file: { component?: string; file_name: string };
@@ -32,7 +32,6 @@ const PARAMETERS = [
   'result_position',
   'search_results',
   'search_source',
-  'search_term',
   'tab',
   'theme',
   'theme_scope',
