@@ -70,6 +70,11 @@ jobs:
       - name: Build library
         run: pnpm build
 
+      # Consumers' skipLibCheck hides a broken published d.ts: a type it cannot resolve turns
+      # into any (TextInput.Input lost its props this way). Check it strictly.
+      - name: Check published types
+        run: pnpm --filter @wideset/react check:dts
+
       # The skills' references are generated and committed; `pnpm build` just rewrote them.
       - name: Check generated skills are committed
         run: |
