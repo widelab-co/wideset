@@ -181,11 +181,7 @@ export default defineConfig(({ mode }) => {
 
               // `extraSources` is appended, never prepended: the entry's own @import statements
               // must stay above every other statement (see the comment at the top of index.css).
-              // Tailwind splits the entry's layer order into `@layer properties,theme;` and
-              // `@layer components,utilities;`. A consumer who @imports styles.css and
-              // preflight.css from CSS then gets base after utilities (Vite inlines the imports),
-              // and the reset wins over every component class. The full order goes first, so
-              // the first statement a browser sees fixes it whatever the import order.
+              // Keep: without it, the reset overrides component styles in consumers' Vite builds.
               const layerOrder = '@layer properties, theme, base, components, utilities;\n';
               const compile = async (entry: string, extraSources = '') => {
                 const from = resolve(stylesSrcDir, entry);
