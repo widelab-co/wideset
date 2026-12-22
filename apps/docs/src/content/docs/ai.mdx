@@ -118,8 +118,8 @@ Agents read an instructions file on every task, even when they skip a skill.
 - Compose with subcomponents instead of config props:
   `<Button>Continue<Button.Icon icon={RiArrowRightLine} /></Button>`.
 - Icons are components from `@remixicon/react`, passed as the component (`icon={RiCheckLine}`) or,
-  in a Server Component, as an element (`icon={<RiCheckLine />}`); never an inline `<svg>`. They size with `text-*` and colour with `currentColor`.
-  Icon-only controls need an `aria-label`.
+  in a Server Component, as an element (`icon={<RiCheckLine />}`); never an inline `<svg>`. They
+  size with `text-*` and colour with `currentColor`. Icon-only controls need an `aria-label`.
 - In React Server Components use the named subcomponent exports (`CardHeader`, not `Card.Header`),
   and put anything that passes a function (`onClick`) in a `'use client'` file.
 - Override `className` for one-off tweaks. Re-brand by overriding both brand ramps,
