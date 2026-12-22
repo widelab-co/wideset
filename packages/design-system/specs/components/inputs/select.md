@@ -117,6 +117,8 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 
 - Name it: `FormField` `htmlFor` + `id` on Select (it lands on the trigger), or `aria-label`.
 - Radix gives the listbox roles, typeahead and arrow keys.
+- With a search field, typing on an option goes into the field (instead of typeahead), and ArrowUp
+  on the first option or Shift+Tab returns to it. Both `hasSearch` and `Select.Search` do this.
 - The clear button is labelled "Clear selection"; translate with `clearSelectionAriaLabel`.
 
 ## Do / Don't

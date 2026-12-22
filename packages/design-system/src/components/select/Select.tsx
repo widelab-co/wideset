@@ -132,33 +132,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
     event.stopPropagation();
   };
 
-  const handleContentKeyDown = (event: React.KeyboardEvent) => {
-    if (
-      hasSearch &&
-      event.shiftKey &&
-      event.key === 'Tab' &&
-      event.target !== searchInputRef.current
-    ) {
-      event.preventDefault();
-      searchInputRef.current?.focus();
-      return;
-    }
-
-    if (hasSearch && event.key === 'ArrowUp' && event.target !== searchInputRef.current) {
-      const viewport = (event.currentTarget as HTMLElement).querySelector(
-        '[data-radix-select-viewport]',
-      );
-      const items = Array.from(
-        viewport?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ??
-          [],
-      );
-      if (items.length > 0 && event.target === items[0]) {
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    }
-  };
-
   const optionsList = filteredOptions.map((option) => (
     <SelectOption
       key={option.value}
@@ -271,7 +244,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
           ) : (
             trigger
           )}
-          <SelectContent onKeyDown={handleContentKeyDown}>
+          <SelectContent>
             {hasSearch && (
               <>
                 <Search
