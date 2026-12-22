@@ -11,7 +11,7 @@ type Events = {
   copy_install_command: { component?: string };
   copy_code: { component?: string };
   copy_page: { component?: string };
-  copy_text: { component?: string; copy_source: CopySource; copied_text: string };
+  copy_text: { component?: string; copy_source: CopySource };
   search: { search_term: string; search_results: number; search_source: SearchSource };
   select_search_result: { search_term: string; link_url: string; result_position: number };
   switch_theme: { component?: string; theme: 'light' | 'dark'; theme_scope: 'site' | 'preview' };
@@ -23,7 +23,6 @@ type Events = {
 
 const PARAMETERS = [
   'component',
-  'copied_text',
   'copy_source',
   'file_name',
   'link_url',
@@ -105,24 +104,20 @@ export const trackFile = (name: string) =>
   track('select_file', { component: pageItem(), file_name: name });
 
 /**
- * Counts text copied with the keyboard or the context menu, not what a field holds. The copy
- * buttons write to the clipboard without this event and count as `copy_code`.
+ * Counts text copied with the keyboard or the context menu, not what a field holds, by where it
+ * was copied from. The text itself is never sent. The copy buttons write to the clipboard without
+ * this event and count as `copy_code`.
  */
 export const trackManualCopy = (event: Event) => {
   if ((event.target as Element | null)?.closest?.('input, textarea, [contenteditable]')) return;
   const selection = document.getSelection();
-  const text = selection?.toString().replace(/\s+/g, ' ').trim();
-  if (!text) return;
-  const from = selection!.anchorNode;
+  if (!selection?.toString().trim()) return;
+  const from = selection.anchorNode;
   const element = from instanceof Element ? from : from?.parentElement;
   const source: CopySource = element?.closest('pre, code')
     ? 'code'
     : element?.closest('table')
       ? 'table'
       : 'text';
-  track('copy_text', {
-    component: pageItem(),
-    copy_source: source,
-    copied_text: text.slice(0, 100),
-  });
+  track('copy_text', { component: pageItem(), copy_source: source });
 };

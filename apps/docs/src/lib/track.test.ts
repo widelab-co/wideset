@@ -40,7 +40,6 @@ describe('track', () => {
       {
         event: 'search',
         component: undefined,
-        copied_text: undefined,
         copy_source: undefined,
         file_name: undefined,
         link_url: undefined,
@@ -100,14 +99,14 @@ describe('trackManualCopy', () => {
     return target;
   };
 
-  it('counts text copied from code with its source', () => {
+  it('counts text copied from code by its source, without the text', () => {
     copyFrom('<pre><code>import  { Button }\n from x</code></pre>', 'code');
     expect(events()[0]).toMatchObject({
       event: 'copy_text',
       component: 'button',
       copy_source: 'code',
-      copied_text: 'import { Button } from x',
     });
+    expect(JSON.stringify(events())).not.toContain('Button }');
   });
 
   it('tells a table from body text', () => {
