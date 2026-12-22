@@ -4,9 +4,8 @@
 // Run daily by .github/workflows/github-traffic.yaml; see RELEASING.md for the credentials.
 //
 // Tab `daily`: one row per day. Each run fetches the whole 14-day window again, so a missed run
-// leaves no gap. GitHub does not say who cloned: `ci_clones` estimates our own CI's part of `clones`
-// by counting the checkout steps of every workflow run, and the rest is not only people. A stored
-// estimate only goes up: a later run can miss jobs that started long after their run was created.
+// leaves no gap. GitHub does not say who cloned: most of `clones` is our own CI checking the
+// repository out, so it says little about people.
 // Tabs `referrers` and `pages`: one row per source, or per visited page, and run date. GitHub gives
 // its top ten of each as 14-day totals, so those numbers overlap from day to day and must not be
 // added up. A second run on the same day replaces that day's rows.
@@ -27,9 +26,8 @@ import { pathToFileURL } from 'node:url';
 
 export const DAILY = {
   title: 'daily',
-  header: ['date', 'views', 'unique_visitors', 'clones', 'unique_cloners', 'ci_clones'],
+  header: ['date', 'views', 'unique_visitors', 'clones', 'unique_cloners'],
   keyColumns: 1,
-  highestColumn: 5,
 };
 export const REFERRERS = {
   title: 'referrers',
@@ -122,27 +120,11 @@ const SITE_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
 }`;
 const NPM_PACKAGES = ['@wideset/react', 'wideset'];
 
-/** Counts the successful `actions/checkout` steps in `jobs` by the day the job started. */
-export function checkoutsByDay(jobs) {
-  const days = new Map();
-  for (const { started_at, steps = [] } of jobs) {
-    const checkouts = steps.filter(
-      ({ name, conclusion }) => name.startsWith('Run actions/checkout') && conclusion === 'success',
-    ).length;
-    if (checkouts === 0) continue;
-    const date = started_at.slice(0, 10);
-    days.set(date, (days.get(date) ?? 0) + checkouts);
-  }
-  return days;
-}
-
-/** `ciClones` is null when it is not known: its cells are then null, see `mergeRows`. */
-export function dailyRows(views, clones, ciClones) {
+export function dailyRows(views, clones) {
   const days = new Map();
   const day = (timestamp) => {
     const date = timestamp.slice(0, 10);
-    const ci = ciClones && (ciClones.get(date) ?? 0);
-    if (!days.has(date)) days.set(date, [date, 0, 0, 0, 0, ci]);
+    if (!days.has(date)) days.set(date, [date, 0, 0, 0, 0]);
     return days.get(date);
   };
   for (const { timestamp, count, uniques } of views) day(timestamp).splice(1, 2, count, uniques);
@@ -236,13 +218,13 @@ const byDate = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
 /**
  * Adds `fresh` to the `stored` rows of a tab. In a `snapshot` tab the fresh rows replace every stored
- * row of the `replaced` dates, even when there are no fresh rows. Elsewhere a fresh row replaces the stored row with the same key; a null cell
- * keeps the stored value, or stays empty when there is none, and `highestColumn` never goes down.
+ * row of the `replaced` dates, even when there are no fresh rows. Elsewhere a fresh row replaces the
+ * stored row with the same key.
  */
 export function mergeRows(
   stored,
   fresh,
-  { keyColumns, highestColumn, snapshot },
+  { keyColumns, snapshot },
   replaced = fresh.map(([date]) => date),
 ) {
   if (snapshot) {
@@ -251,23 +233,8 @@ export function mergeRows(
   }
   const key = (row) => JSON.stringify(row.slice(0, keyColumns));
   const rows = new Map(stored.map((row) => [key(row), row]));
-  for (const row of fresh) {
-    const old = rows.get(key(row)) ?? [];
-    const merged = row.map((cell, i) => {
-      if (cell === null) return old[i] ?? '';
-      return i === highestColumn ? Math.max(cell, Number(old[i]) || 0) : cell;
-    });
-    rows.set(key(row), merged);
-  }
+  for (const row of fresh) rows.set(key(row), row);
   return [...rows.values()].sort(byDate);
-}
-
-/** The dates to look CI runs up for: the day before too, whose runs can start jobs after midnight. */
-export function runDates(dates) {
-  const [first] = [...dates].sort();
-  if (!first) return [];
-  const before = new Date(Date.parse(first) - 86_400_000).toISOString().slice(0, 10);
-  return [before, ...dates];
 }
 
 /** The rows under the header. Throws when the tab holds something this script did not write. */
@@ -385,30 +352,6 @@ async function main() {
         'X-GitHub-Api-Version': '2022-11-28',
       },
     });
-  const pages = async (path, key) => {
-    const items = [];
-    for (let page = 1; ; page++) {
-      const batch = (await github(`${path}&per_page=100&page=${page}`))[key];
-      items.push(...batch);
-      if (batch.length < 100) return items;
-    }
-  };
-  /** Every job of every workflow run created on `dates`, earlier attempts included. */
-  const ciJobs = async (dates) => {
-    const runs = [];
-    for (const date of dates) {
-      runs.push(...(await pages(`/actions/runs?created=${date}`, 'workflow_runs')));
-    }
-    const jobs = [];
-    const worker = async () => {
-      for (let run = runs.pop(); run; run = runs.pop()) {
-        jobs.push(...(await pages(`/actions/runs/${run.id}/jobs?filter=all`, 'jobs')));
-      }
-    };
-    await Promise.all(Array.from({ length: 8 }, worker));
-    return jobs;
-  };
-
   const accessToken = await googleToken(serviceAccount);
   const sheets = (label, path, options = {}) =>
     request(
@@ -482,14 +425,12 @@ async function main() {
   };
 
   const today = new Date().toISOString().slice(0, 10);
-  let traffic;
   await part('Visits and clones', async () => {
     const [{ views }, { clones }] = await Promise.all([
       github('/traffic/views'),
       github('/traffic/clones'),
     ]);
-    traffic = { views, clones };
-    await save(DAILY, dailyRows(views, clones, null));
+    await save(DAILY, dailyRows(views, clones));
   });
   await part('Referrers', async () => {
     const referrers = await github('/traffic/popular/referrers');
@@ -571,17 +512,6 @@ async function main() {
   } else {
     console.log('::warning::Cloudflare tabs: skipped, CLOUDFLARE_ANALYTICS_TOKEN is not set.');
   }
-
-  // Last: this takes hundreds of requests and can run into the job's time limit.
-  if (!traffic) return;
-  const { views, clones } = traffic;
-  const dates = new Set([...views, ...clones].map(({ timestamp }) => timestamp.slice(0, 10)));
-  const jobs = await ciJobs(runDates(dates)).catch((error) => {
-    console.log(`::warning::ci_clones not updated: ${error.message}`);
-    return null;
-  });
-  if (!jobs) return;
-  await part('CI clones', () => save(DAILY, dailyRows(views, clones, checkoutsByDay(jobs))));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

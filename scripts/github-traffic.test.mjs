@@ -5,7 +5,6 @@ import { describe, it } from 'node:test';
 
 import {
   changedRows,
-  checkoutsByDay,
   cloudflareZone,
   collectDays,
   DAILY,
@@ -19,7 +18,6 @@ import {
   parseServiceAccount,
   registryRows,
   request,
-  runDates,
   siteRows,
   storedRows,
 } from './github-traffic.mjs';
@@ -27,21 +25,16 @@ import {
 const at = (date, count, uniques) => ({ timestamp: `${date}T00:00:00Z`, count, uniques });
 
 describe('dailyRows', () => {
-  it('joins views, clones and CI clones by day', () => {
-    assert.deepEqual(
-      dailyRows(
-        [at('2026-12-01', 10, 3)],
-        [at('2026-12-01', 50, 7)],
-        new Map([['2026-12-01', 20]]),
-      ),
-      [['2026-12-01', 10, 3, 50, 7, 20]],
-    );
+  it('joins views and clones by day', () => {
+    assert.deepEqual(dailyRows([at('2026-12-01', 10, 3)], [at('2026-12-01', 50, 7)]), [
+      ['2026-12-01', 10, 3, 50, 7],
+    ]);
   });
 
   it('writes zeros for a day present in only one of the lists', () => {
-    assert.deepEqual(dailyRows([at('2026-12-01', 10, 3)], [at('2026-12-02', 50, 7)], new Map()), [
-      ['2026-12-01', 10, 3, 0, 0, 0],
-      ['2026-12-02', 0, 0, 50, 7, 0],
+    assert.deepEqual(dailyRows([at('2026-12-01', 10, 3)], [at('2026-12-02', 50, 7)]), [
+      ['2026-12-01', 10, 3, 0, 0],
+      ['2026-12-02', 0, 0, 50, 7],
     ]);
   });
 });
@@ -51,21 +44,6 @@ describe('parseServiceAccount', () => {
     assert.throws(() => parseServiceAccount('{"private_key":MIIEvQIBAD"}'), {
       message: 'GOOGLE_SERVICE_ACCOUNT_KEY is not valid JSON',
     });
-  });
-});
-
-describe('checkoutsByDay', () => {
-  it('counts successful checkouts by the day the job started', () => {
-    const step = (name, conclusion = 'success') => ({ name, conclusion });
-    const job = (date, ...steps) => ({ started_at: `${date}T10:00:00Z`, steps });
-    const checkout = 'Run actions/checkout@v4';
-    const days = checkoutsByDay([
-      job('2026-12-01', step(checkout), step('Post Run actions/checkout@v4')),
-      job('2026-12-01', step(checkout), step('Run pnpm test', 'failure')),
-      job('2026-12-01', step(checkout, 'failure')),
-      job('2026-12-02', step('Run pnpm test')),
-    ]);
-    assert.deepEqual([...days], [['2026-12-01', 2]]);
   });
 });
 
@@ -198,36 +176,6 @@ describe('mergeRows', () => {
     ]);
   });
 
-  it('keeps the stored CI clones when the lookup failed, and leaves a new day empty', () => {
-    const stored = [['2026-12-01', 10, 3, 50, 7, 20]];
-    const fresh = dailyRows(
-      [at('2026-12-01', 11, 4), at('2026-12-02', 5, 2)],
-      [at('2026-12-01', 60, 8), at('2026-12-02', 9, 1)],
-      null,
-    );
-    assert.deepEqual(mergeRows(stored, fresh, DAILY), [
-      ['2026-12-01', 11, 4, 60, 8, 20],
-      ['2026-12-02', 5, 2, 9, 1, ''],
-    ]);
-  });
-
-  it('never lowers a stored CI count, and raises it', () => {
-    const stored = [
-      ['2026-12-01', 10, 3, 50, 7, 20],
-      ['2026-12-02', 10, 3, 50, 7, ''],
-      ['2026-12-03', 10, 3, 50, 7, 4],
-    ];
-    const fresh = [
-      ['2026-12-01', 10, 3, 50, 7, 0],
-      ['2026-12-02', 10, 3, 50, 7, 6],
-      ['2026-12-03', 10, 3, 50, 7, 9],
-    ];
-    assert.deepEqual(
-      mergeRows(stored, fresh, DAILY).map((row) => row[5]),
-      [20, 6, 9],
-    );
-  });
-
   it('replaces the whole day in a snapshot tab and keeps the other days', () => {
     const page = (path, count) => ({ path, title: path, count, uniques: 1 });
     const yesterday = pageRows('2026-12-01', [page('/a', 9)]);
@@ -299,16 +247,6 @@ describe('changedRows', () => {
     const values = [DAILY.header, ['2026-12-01', 1, 1, 1, 1]];
     const rows = [DAILY.header, ['2026-12-01', 1, 1, 1, 1, '']];
     assert.deepEqual(changedRows(values, rows), { start: 2, rows: [] });
-  });
-});
-
-describe('runDates', () => {
-  it('adds the day before the earliest date', () => {
-    assert.deepEqual(runDates(new Set(['2026-12-02', '2026-12-01'])), [
-      '2026-11-30',
-      '2026-12-02',
-      '2026-12-01',
-    ]);
   });
 });
 

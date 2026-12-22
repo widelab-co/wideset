@@ -172,9 +172,8 @@ skipped.
 The analysts check the sheet daily and tell the Widelab dev team if new days stop appearing in the
 `daily` or `npm` tab (both can be a day or two behind). The dev team also watches for failed runs in
 Actions, and fixes them within 14 days; after that GitHub deletes the missing days. Each tab is saved
-on its own, so one can stop while the others go on. Empty `ci_clones` cells mean that only the CI
-lookup failed. Nobody edits the tabs by hand: a run can overwrite the edit, and a changed header
-stops that tab.
+on its own, so one can stop while the others go on. Nobody edits the tabs by hand: a run can
+overwrite the edit, and a changed header stops that tab.
 
 Production on `wideset.co`:
 
