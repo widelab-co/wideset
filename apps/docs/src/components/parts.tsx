@@ -38,6 +38,7 @@ import type { ProjectPaths } from '../lib/importSource';
 import { PLAYGROUNDS, withPlayground } from '../lib/playground';
 import type { ManualFiles } from '../lib/registry';
 import { isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
+import { pageItem, track, trackTab } from '../lib/track';
 import { ImportPick, useShownCode } from './ComponentCode';
 import { Fit } from './Example';
 import { listKeys } from './listKeys';
@@ -46,22 +47,9 @@ import { Pills } from './Pills';
 import SearchPalette, { type SearchItem } from './SearchPalette';
 import TabRow from './TabRow';
 import ThemeToggle from './ThemeToggle';
+import { useCopy } from './useCopy';
 import { useHighlightedCode } from './useHighlightedCode';
-
-/** Copies text to the clipboard; `copied` stays true for a moment after, for the button's label. */
-export const useCopy = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard unavailable
-    }
-  };
-  return { copied, copy };
-};
+import { useTrackSearch } from './useTrackSearch';
 
 /** Whether the page is in dark mode, following the toggle. */
 export const usePageDark = () => {
@@ -336,7 +324,7 @@ export const CopyPage = ({
   /** The page has a Markdown twin at `<page>.md` to view. */
   twin?: boolean;
 }) => {
-  const { copied, copy } = useCopy();
+  const { copied, copy } = useCopy(() => track('copy_page', { component: pageItem() }));
   const page = () => location.pathname.replace(/\/$/, '');
   const ask = () =>
     encodeURIComponent(
@@ -423,6 +411,11 @@ export const SideNav = ({
       items: group.items.filter((item) => item.title.toLowerCase().includes(needle)),
     }))
     .filter((group) => group.items.length > 0);
+  useTrackSearch(
+    query,
+    shown.reduce((count, group) => count + group.items.length, 0),
+    'sidebar',
+  );
   return (
     <Sidebar
       className={cn('h-full w-full border-r-0 bg-transparent pt-ws-14', className)}
@@ -747,6 +740,7 @@ export const PageTabs = ({ tabs }: { tabs: { id: string; label: string }[] }) =>
   }, []);
   const pick = (id: string) => {
     if (id === value) return;
+    trackTab(id);
     // A tab's own address (a block's `?file=`) does not follow it to another tab.
     const url = new URL(location.pathname, location.href);
     if (id !== first) url.searchParams.set('tab', id);

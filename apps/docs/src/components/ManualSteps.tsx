@@ -4,8 +4,10 @@ import { useState } from 'react';
 
 import type { CodeLang } from '../lib/highlight';
 import type { ManualFile, ManualFiles } from '../lib/registry';
+import { trackTab } from '../lib/track';
 import { CodeBlock } from './CodeBlock';
 import TabRow from './TabRow';
+import { useCopy } from './useCopy';
 
 const langOf = (path: string): CodeLang => (path.endsWith('.tsx') ? 'tsx' : 'ts');
 const nameOf = (path: string) => path.split('/').pop() ?? path;
@@ -36,12 +38,7 @@ const FileCode = ({ file }: { file: ManualFile }) => {
 /** A required file as one row: its path and a copy button; the code opens on request. */
 const FileRow = ({ file }: { file: ManualFile }) => {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(file.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+  const { copied, copy } = useCopy();
   return (
     <li className="border-b border-ws-static-base last:border-b-0">
       <div className="flex items-center gap-ws-5 py-ws-5 pr-ws-5 pl-ws-9">
@@ -66,7 +63,7 @@ const FileRow = ({ file }: { file: ManualFile }) => {
           preset="ghost"
           variant="secondary"
           aria-label={copied ? 'Copied' : `Copy ${nameOf(file.path)}`}
-          onClick={copy}
+          onClick={() => copy(file.content)}
         />
       </div>
       {open && (
@@ -111,7 +108,12 @@ const Step = ({
 export const ManualSteps = ({ files }: { files: ManualFiles }) => (
   <ol>
     <Step n={1} title="Copy component files">
-      <Tabs defaultValue={files.own[0]?.path} size="sm" divider={false}>
+      <Tabs
+        defaultValue={files.own[0]?.path}
+        onValueChange={(path) => trackTab(nameOf(path))}
+        size="sm"
+        divider={false}
+      >
         <TabRow>
           <Tabs.List aria-label="Component files">
             {files.own.map((file) => (
