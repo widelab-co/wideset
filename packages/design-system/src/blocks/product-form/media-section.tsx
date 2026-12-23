@@ -60,9 +60,11 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
       description="Photos for lists and the product page. The first one is the cover."
     >
       <FormField invalid={Boolean(errors.photos)}>
-        <FormField.Label required>Photos</FormField.Label>
+        <FormField.Label id={`${id}-photos-label`} required>
+          Photos
+        </FormField.Label>
         <ul
-          aria-label="Photos"
+          aria-labelledby={`${id}-photos-label`}
           aria-describedby={errors.photos ? `${id}-photos-error` : `${id}-photos-description`}
           className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]"
         >
