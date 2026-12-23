@@ -57,7 +57,8 @@ storybook: form-formfield--default
 | `FormField.Error`       | A message explaining how to fix the value. Shows in place of the description while `invalid`. |
 
 The default `vertical` variant puts the description or error under the control. Use
-`horizontal` on wider forms to place it under the label, beside the control.
+`horizontal` on wider forms to place it under the label, beside the control. The horizontal label
+column keeps its width while the control shrinks, so switch to `vertical` on narrow screens.
 Set the control's `variant="danger"` when you also want its error styling.
 
 ## Accessibility
@@ -65,7 +66,8 @@ Set the control's `variant="danger"` when you also want its error styling.
 - `required` on `FormField.Label` draws a decorative asterisk. Set `required` on the control too.
 - A `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` connects to the label
   automatically. Any other control needs `htmlFor` on `FormField.Label` with the same `id`:
-  set both or neither.
+  set both or neither. A label's `for` doesn't reach `ComboBox`: give the label an `id` and pass
+  it to `ComboBox` as `aria-labelledby`.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
   name with `aria-label` or point its `aria-labelledby` at the label's `id`.
 - The tooltip button defaults to "More information". Supply `aria-label` on

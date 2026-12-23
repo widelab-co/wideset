@@ -1,8 +1,8 @@
 /**
  * Primary is the default. Danger marks a selection that failed validation, such as none chosen
- * where at least one is required; put the reason in the FormField's `errorText`,
- * which FormField links to the control, because the red border alone does not reach screen reader
- * users.
+ * where at least one is required; put the reason in `FormField.Error` on a FormField with
+ * `invalid`, which FormField links to the control, because the red border alone does not reach
+ * screen reader users.
  */
 import { MultiSelect } from '@wideset/react';
 

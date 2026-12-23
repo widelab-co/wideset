@@ -1,7 +1,7 @@
 /**
  * `danger` marks a time that failed validation, such as an end before the start. It changes only
- * the colour: put the reason in the FormField's `errorText`, which FormField links to the
- * control, because the red border alone does not reach screen reader users.
+ * the colour: put the reason in `FormField.Error` on a FormField with `invalid`, which FormField
+ * links to the control, because the red border alone does not reach screen reader users.
  */
 import { TimePicker } from '@wideset/react';
 

@@ -12,6 +12,7 @@
 - `helperTextId` is removed, and `FormField.Description` and `FormField.Error` take no `id`: Wideset controls are linked to the message for you. For a native input or a custom control, put an `id` on a `span` inside the message and pass it to the control as `aria-describedby`; set `aria-invalid` yourself. The field no longer clones a native child to add them.
 - `label={null}` for a control with its own label becomes a field without `FormField.Label`.
 - The `form-field-label-content`, `form-field-label-row` and `form-field-content` wrappers are gone: parts are direct children of the root grid. Update CSS or tests that target those `data-slot`s.
+- The parts inside a field have new `data-slot`s: `field-label` → `form-field-label`, `field-label-suffix` → `form-field-label-suffix`, `field-label-tooltip` → `form-field-tooltip`, `field-label-aside` → `form-field-aside`, `helper-text` → `form-field-description` or `form-field-error`. CSS and tests that target the old names stop matching without an error.
 
 ```tsx
 // before
