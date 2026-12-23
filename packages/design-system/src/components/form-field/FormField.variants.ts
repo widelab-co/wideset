@@ -2,24 +2,31 @@ import { cva } from 'class-variance-authority';
 
 export const formFieldVariants = cva(
   [
-    'grid items-start',
-    '[&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1',
-    '[&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1',
-    'has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3',
-    '[&>[data-form-field-part=aside]]:col-start-3 [&>[data-form-field-part=aside]]:row-start-1 [&>[data-form-field-part=aside]]:justify-self-end',
-    'rtl:[&>[data-form-field-part=aside]]:ml-[0]',
-    'has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-ws-3',
+    'items-start',
     'has-[>:is([data-slot=checkbox-group],[data-slot=radio-button-group])]:[--form-field-gap:var(--spacing-ws-7)]',
   ],
   {
     variants: {
       variant: {
         vertical: [
-          'grid-cols-[auto_auto_minmax(0,1fr)] gap-(--form-field-gap) gap-x-[0] [--form-field-gap:var(--spacing-ws-4)]',
-          '[&>:not([data-form-field-part])]:col-span-full',
-          '[&>[data-form-field-part=message]]:col-span-full',
+          'gap-x-ws-3 flex flex-wrap gap-y-(--form-field-gap) [--form-field-gap:var(--spacing-ws-4)]',
+          '[&>[data-form-field-part=aside]]:ml-[0]',
+          '[&>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:me-auto',
+          'has-[>[data-form-field-part=tooltip]]:[&>[data-form-field-part=label]]:me-[0]',
+          'not-has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:ms-auto',
+          '[&>:not([data-form-field-part])]:order-1 [&>:not([data-form-field-part])]:basis-full',
+          '[&>[data-form-field-part=message]]:order-1 [&>[data-form-field-part=message]]:basis-full',
         ],
         horizontal: [
+          'grid',
+          '[&>[data-form-field-part=label]]:col-start-1 [&>[data-form-field-part=label]]:row-start-1',
+          '[&>[data-form-field-part=tooltip]]:col-start-2 [&>[data-form-field-part=tooltip]]:row-start-1',
+          'has-[>[data-form-field-part=label]]:[&>[data-form-field-part=tooltip]]:ms-ws-3',
+          '[&>[data-form-field-part=aside]]:col-span-3 [&>[data-form-field-part=aside]]:col-start-1 [&>[data-form-field-part=aside]]:row-start-2 [&>[data-form-field-part=aside]]:ml-[0]',
+          'has-[>:is([data-form-field-part=label],[data-form-field-part=tooltip])]:[&>[data-form-field-part=aside]]:mt-ws-3',
+          'has-[>[data-form-field-part=aside]]:grid-rows-[auto_auto_minmax(0,1fr)]',
+          'has-[>[data-form-field-part=aside]]:[&>:not([data-form-field-part])]:row-end-4',
+          'has-[>[data-form-field-part=aside]]:[&>[data-form-field-part=message]]:row-start-3',
           '[--form-field-gap:var(--spacing-ws-5)]',
           'grid-cols-[auto_auto_minmax(0,1fr)_var(--form-field-gap)_minmax(0,calc(100%_-_min(100%,10rem)_-_var(--form-field-gap)))]',
           'grid-rows-[auto_minmax(0,1fr)]',

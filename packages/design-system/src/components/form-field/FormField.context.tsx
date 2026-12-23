@@ -19,23 +19,32 @@ export function useFormFieldContext(): FormFieldContextValue {
 
 /**
  * Hands the field's control id to one control: the first to ask keeps it until it unmounts, then
- * the controls still waiting are told it is free.
+ * the controls still waiting are told it is free. A control that mounts takes the id over from an
+ * owner that never mounted, whose render React threw away.
  */
 export type FormFieldControlIdClaim = {
   take: (claimant: string) => boolean;
+  mount: (claimant: string) => boolean;
   release: (claimant: string) => void;
   subscribe: (listener: () => void) => () => void;
 };
 
 export const createControlIdClaim = (): FormFieldControlIdClaim => {
   let owner: string | undefined;
+  const mounted = new Set<string>();
   const listeners = new Set<() => void>();
   return {
     take: (claimant) => {
       owner ??= claimant;
       return owner === claimant;
     },
+    mount: (claimant) => {
+      mounted.add(claimant);
+      if (owner === undefined || !mounted.has(owner)) owner = claimant;
+      return owner === claimant;
+    },
     release: (claimant) => {
+      mounted.delete(claimant);
       if (owner !== claimant) return;
       owner = undefined;
       listeners.forEach((listener) => listener());
@@ -80,7 +89,7 @@ export function useFormFieldControl(own: FormFieldControlAria): FormFieldControl
  * The control's own id, or the id the enclosing FormField's label points at. Only the first
  * control of a field takes the field's id, so a second control never repeats it; a first control
  * with its own `id` keeps that and leaves the field's id unused. When the control holding it
- * unmounts, the next control to ask takes it over.
+ * unmounts, or never mounted because React threw its render away, the next control takes it over.
  */
 export function useFormFieldControlId(ownId?: string): string | undefined {
   const field = React.useContext(FormFieldControlContext);
@@ -99,7 +108,7 @@ export function useFormFieldControlId(ownId?: string): string | undefined {
     const tryTake = () => {
       if (claim.take(claimant) && !rendersId.current) rerender();
     };
-    tryTake();
+    if (claim.mount(claimant) && !rendersId.current) rerender();
     const unsubscribe = claim.subscribe(tryTake);
     return () => {
       unsubscribe();

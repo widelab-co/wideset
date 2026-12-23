@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
-import { createRef } from 'react';
+import { createRef, Suspense, use } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -110,7 +110,7 @@ describe('FormField', () => {
       </FormField>,
     );
 
-    expect(container.firstChild).toHaveClass('grid-cols-[auto_auto_minmax(0,1fr)]');
+    expect(container.firstChild).toHaveClass('flex-wrap');
 
     rerender(
       <FormField variant="horizontal">
@@ -1092,6 +1092,34 @@ describe('FormField TextInput label', () => {
     rerender(fields(false));
 
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('id');
+  });
+
+  it('links the input that mounts after a sibling suspended its first render', async () => {
+    let resolve = () => {};
+    const ready = new Promise<void>((done) => {
+      resolve = done;
+    });
+    const Loads = () => {
+      use(ready);
+      return null;
+    };
+    const field = (withInput: boolean) => (
+      <FormField>
+        <FormField.Label>Name</FormField.Label>
+        {withInput && (
+          <Suspense fallback={null}>
+            <TextInput />
+            <Loads />
+          </Suspense>
+        )}
+      </FormField>
+    );
+    const { rerender } = render(field(false));
+
+    await act(async () => rerender(field(true)));
+    await act(async () => resolve());
+
+    expect(await screen.findByRole('textbox', { name: 'Name' })).toBeInTheDocument();
   });
 });
 
