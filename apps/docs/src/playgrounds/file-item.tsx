@@ -40,7 +40,7 @@ export default playground({
       <FileItem
         className="w-[22rem] max-w-full"
         {...rest}
-        hasError={hasError}
+        hasError={hasError === true}
         onRemove={v.removable ? remove : undefined}
       >
         <FileItem.Thumbnail name={name} />
