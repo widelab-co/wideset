@@ -5,8 +5,10 @@ export default function FileItemDefault(props: FileItemProps) {
   return (
     <FileItem className="w-[22rem] max-w-full" onRemove={() => {}} {...props}>
       <FileItem.Thumbnail name="q3-report.pdf" />
-      <FileItem.Title>q3-report.pdf</FileItem.Title>
-      <FileItem.Description>1.2 MB</FileItem.Description>
+      <FileItem.Info>
+        <FileItem.Title>q3-report.pdf</FileItem.Title>
+        <FileItem.Description>1.2 MB</FileItem.Description>
+      </FileItem.Info>
     </FileItem>
   );
 }

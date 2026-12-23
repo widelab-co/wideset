@@ -13,8 +13,10 @@ export default function FileItemVariants() {
       {(['contained', 'uncontained'] as const).map((variant) => (
         <FileItem key={variant} variant={variant} onRemove={remove}>
           <FileItem.Thumbnail name="q3-report.pdf" />
-          <FileItem.Title>q3-report.pdf</FileItem.Title>
-          <FileItem.Description>1.2 MB</FileItem.Description>
+          <FileItem.Info>
+            <FileItem.Title>q3-report.pdf</FileItem.Title>
+            <FileItem.Description>1.2 MB</FileItem.Description>
+          </FileItem.Info>
         </FileItem>
       ))}
     </div>

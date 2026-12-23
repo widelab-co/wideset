@@ -13,7 +13,7 @@ const remove = () => {};
 
 /**
  * Variant, uploading and failed come from `FileItemProps`. A failed row on the stage also
- * carries its headline, so `hasError` is printed as `error="…"`, which implies it.
+ * carries its headline in `FileItem.Error`.
  */
 export default playground({
   from: 'FileItemProps',
@@ -40,43 +40,49 @@ export default playground({
       <FileItem
         className="w-[22rem] max-w-full"
         {...rest}
-        error={hasError ? ERROR : undefined}
+        hasError={hasError === true}
         onRemove={v.removable ? remove : undefined}
       >
         <FileItem.Thumbnail name={name} />
-        <FileItem.Title>{name}</FileItem.Title>
-        <FileItem.Description>
-          {size}
-          {v.isLoading && !hasError && left}
-        </FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>{name}</FileItem.Title>
+          <FileItem.Description>
+            {size}
+            {v.isLoading && !hasError && left}
+          </FileItem.Description>
+        </FileItem.Info>
+        {hasError && <FileItem.Error>{ERROR}</FileItem.Error>}
       </FileItem>
     );
   },
   code: (v, { attrs }) => {
     const name = String(v.file);
     const { size, left } = FILES[name];
-    const open = `<FileItem${attrs().replace(' hasError', ` error="${ERROR}"`)}${
-      v.removable ? ' onRemove={() => remove(file)}' : ''
-    }>`;
+    const open = `<FileItem${attrs()}${v.removable ? ' onRemove={() => remove(file)}' : ''}>`;
     const description =
       v.isLoading && !v.hasError
-        ? `  <FileItem.Description>\n    ${size}\n    {'${left}'}\n  </FileItem.Description>`
-        : `  <FileItem.Description>${size}</FileItem.Description>`;
+        ? `    <FileItem.Description>\n      ${size}\n      {'${left}'}\n    </FileItem.Description>`
+        : `    <FileItem.Description>${size}</FileItem.Description>`;
     return [
       open,
       `  <FileItem.Thumbnail name="${name}" />`,
-      `  <FileItem.Title>${name}</FileItem.Title>`,
+      '  <FileItem.Info>',
+      `    <FileItem.Title>${name}</FileItem.Title>`,
       description,
+      '  </FileItem.Info>',
+      ...(v.hasError ? [`  <FileItem.Error>${ERROR}</FileItem.Error>`] : []),
       '</FileItem>',
     ].join('\n');
   },
-  // Placing FileItem.Loading puts the row in its uploading state, so every part shows.
   anatomy: () => (
-    <FileItem className="w-[20rem] max-w-full">
+    <FileItem className="w-[20rem] max-w-full" hasError>
       <FileItem.Thumbnail name="product-demo.mp4" />
-      <FileItem.Title>product-demo.mp4</FileItem.Title>
-      <FileItem.Description>48 MB{'1 minute left'}</FileItem.Description>
-      <FileItem.Loading />
+      <FileItem.Info>
+        <FileItem.Title>product-demo.mp4</FileItem.Title>
+        <FileItem.Description>48 MB</FileItem.Description>
+      </FileItem.Info>
+      <FileItem.Error>File exceeds the size limit</FileItem.Error>
+      <FileItem.Message>Choose a smaller file.</FileItem.Message>
     </FileItem>
   ),
 });

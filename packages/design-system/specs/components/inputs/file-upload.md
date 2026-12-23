@@ -45,10 +45,12 @@ const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
   />
   <div className="gap-ws-5 flex flex-col">
     {files.map((file) => (
-      <FileItem key={file.id} onRemove={() => remove(file.id)}>
+      <FileItem key={file.id} onRemove={() => remove(file.id)} removeLabel={`Remove ${file.name}`}>
         <FileItem.Thumbnail name={file.name} />
-        <FileItem.Title>{file.name}</FileItem.Title>
-        <FileItem.Description>{file.size}</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>{file.name}</FileItem.Title>
+          <FileItem.Description>{file.size}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
     ))}
   </div>
@@ -76,7 +78,7 @@ the hidden input lives elsewhere; normally set `type` on `FileUpload` instead.
 
 - Drag active: the label changes to "Drop files here" and the Browse button steps aside.
 - Disabled: out of the tab order, ignores the pointer and drops; the hidden input is disabled too.
-- No error state on FileUpload itself. A rejected or failed file is a `FileItem` with `error`; a
+- No error state on FileUpload itself. A rejected or failed file is a `FileItem` with `hasError` and `FileItem.Error`; a
   rule for the whole field ("attach at least one file") goes in `FormField`'s `errorText`.
 
 ## Content

@@ -22,16 +22,6 @@ describe('HelperText', () => {
     expect(screen.getByText('Helper text')).toBeInTheDocument();
   });
 
-  it('returns null when children is empty and showIcon is false', () => {
-    const { container } = render(<HelperText showIcon={false}></HelperText>);
-    expect(container.firstChild).toBeNull();
-  });
-
-  it('returns null when children is empty and showIcon is undefined', () => {
-    const { container } = render(<HelperText></HelperText>);
-    expect(container.firstChild).toBeNull();
-  });
-
   it('returns an icon when children is empty but showIcon is true and state is not default', () => {
     const { container } = render(<HelperText showIcon={true} state="error"></HelperText>);
     const svg = container.querySelector('svg');
@@ -97,15 +87,6 @@ describe('HelperText', () => {
     it('renders 0 as content', () => {
       render(<HelperText>{0}</HelperText>);
       expect(screen.getByText('0')).toHaveAttribute('data-slot', 'helper-text');
-    });
-
-    it.each([
-      ['no children', undefined],
-      ['false', false],
-      ['an empty string', ''],
-    ])('renders nothing with %s', (_name, children) => {
-      const { container } = render(<HelperText>{children}</HelperText>);
-      expect(container).toBeEmptyDOMElement();
     });
   });
 

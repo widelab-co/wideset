@@ -10,6 +10,9 @@ export const isFiniteNumber = (value: unknown): value is number =>
 export const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
-/** False for `null`, `undefined`, booleans and `''`; `0` counts as content. */
+/**
+ * ProgressBar uses this to keep the default track and skip empty label or description links,
+ * including for arrays of empty children. `0` counts as content.
+ */
 export const hasContent = (node: React.ReactNode) =>
   React.Children.toArray(node).some((child) => child !== '');
