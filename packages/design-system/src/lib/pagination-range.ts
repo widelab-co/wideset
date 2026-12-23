@@ -49,3 +49,39 @@ export const getPagesToDisplay = (activePage: number, pagesCount: number, maxVis
 
   return [1, ...allPages.slice(start - 1, end), pagesCount];
 };
+
+/** One entry of a page list: a page to link to, or an ellipsis standing in for the pages it hides. */
+export type PaginationRangeItem =
+  { type: 'page'; page: number } | { type: 'ellipsis'; key: string; pages: number[] };
+
+/**
+ * The pages to show around `activePage`, with an ellipsis for each run of hidden pages. Uses the
+ * same windowing as `Pagination.Numbers`, so a bar of `Pagination.Link` parts matches it. Safe to
+ * call in a React Server Component.
+ */
+export const getPaginationRange = (
+  activePage: number,
+  pagesCount: number,
+  maxVisiblePages = 7,
+): PaginationRangeItem[] => {
+  const pages = getPagesToDisplay(activePage, pagesCount, maxVisiblePages) ?? [];
+
+  return pages.flatMap((page, index): PaginationRangeItem[] => {
+    const previousPage = pages[index - 1];
+    const pageItem = { type: 'page', page } as const;
+
+    if (previousPage === undefined || page - previousPage <= 1) return [pageItem];
+
+    return [
+      {
+        type: 'ellipsis',
+        key: `ellipsis-${previousPage}-${page}`,
+        pages: Array.from(
+          { length: page - previousPage - 1 },
+          (_, offset) => previousPage + offset + 1,
+        ),
+      },
+      pageItem,
+    ];
+  });
+};

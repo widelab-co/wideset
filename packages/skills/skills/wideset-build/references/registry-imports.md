@@ -122,8 +122,15 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { NavigationBarNav } from '@/components/ui/wideset/navigation-bar/NavigationBarNav';`
 - `import { NavigationBarStart } from '@/components/ui/wideset/navigation-bar/NavigationBarStart';`
 - `import { Pagination } from '@/components/ui/wideset/pagination/Pagination';`
+- `import { PaginationEllipsis } from '@/components/ui/wideset/pagination/PaginationEllipsis';`
+- `import { PaginationLink } from '@/components/ui/wideset/pagination/PaginationLink';`
+- `import { PaginationMenuItem } from '@/components/ui/wideset/pagination/PaginationMenuItem';`
+- `import { PaginationNext } from '@/components/ui/wideset/pagination/PaginationNext';`
 - `import { PaginationNumbers } from '@/components/ui/wideset/pagination/PaginationNumbers';`
 - `import { PaginationOverflow } from '@/components/ui/wideset/pagination/PaginationOverflow';`
+- `import { PaginationPageMenu } from '@/components/ui/wideset/pagination/PaginationPageMenu';`
+- `import { PaginationPages } from '@/components/ui/wideset/pagination/PaginationPages';`
+- `import { PaginationPrevious } from '@/components/ui/wideset/pagination/PaginationPrevious';`
 - `import { PaginationRowsPerPage } from '@/components/ui/wideset/pagination/PaginationRowsPerPage';`
 - `import { Popup } from '@/components/ui/wideset/popup/Popup';`
 - `import { PopupClose } from '@/components/ui/wideset/popup/PopupClose';`
@@ -269,6 +276,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { useModifier } from '@/hooks/wideset/useModifier';`
 - `import { useTheme } from '@/hooks/wideset/useTheme';`
 - `import { MotionProvider, useShake } from '@/lib/wideset/motion';`
+- `import { getPaginationRange } from '@/lib/wideset/pagination-range';`
 - `import { cn } from '@/lib/wideset/utils';`
 
 ## Types
@@ -304,7 +312,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { ModalBodyProps, ModalCloseProps, ModalContentProps, ModalDescriptionProps, ModalFooterProps, ModalHeaderProps, ModalOverlayProps, ModalProps, ModalTitleProps, ModalTriggerProps } from '@/components/ui/wideset/modal/Modal.types';`
 - `import type { MultiSelectContentProps, MultiSelectGroupProps, MultiSelectLabelProps, MultiSelectOptionProps, MultiSelectOptionType, MultiSelectProps, MultiSelectSeparatorProps, MultiSelectTriggerProps, MultiSelectValueProps } from '@/components/ui/wideset/multi-select/MultiSelect.types';`
 - `import type { NavigationBarActionsProps, NavigationBarEndProps, NavigationBarIconProps, NavigationBarItemProps, NavigationBarLabelProps, NavigationBarNavProps, NavigationBarProps, NavigationBarStartProps } from '@/components/ui/wideset/navigation-bar/NavigationBar.types';`
-- `import type { PaginationNumbersProps, PaginationOverflowProps, PaginationProps, PaginationRowsPerPageProps, PaginationType } from '@/components/ui/wideset/pagination/Pagination.types';`
+- `import type { PaginationEllipsisProps, PaginationLinkProps, PaginationMenuItemProps, PaginationNextProps, PaginationNumbersProps, PaginationOverflowProps, PaginationPageMenuProps, PaginationPagesProps, PaginationPreviousProps, PaginationProps, PaginationRowsPerPageProps, PaginationType } from '@/components/ui/wideset/pagination/Pagination.types';`
 - `import type { PopupCloseProps, PopupContainerProps, PopupContentProps, PopupDescriptionProps, PopupFooterProps, PopupHeaderProps, PopupProps, PopupTitleProps, PopupTriggerProps } from '@/components/ui/wideset/popup/Popup.types';`
 - `import type { ProgressBarDescriptionProps, ProgressBarHeaderProps, ProgressBarLabelProps, ProgressBarProps, ProgressBarStatus, ProgressBarTrackProps, ProgressBarType, ProgressBarValueProps, ProgressBarWithSubComponents } from '@/components/ui/wideset/progress-bar/ProgressBar.types';`
 - `import type { ProgressStepperIconProps, ProgressStepperOrientation, ProgressStepperProps, ProgressStepperStepProps } from '@/components/ui/wideset/progress-stepper/ProgressStepper.types';`
@@ -338,3 +346,4 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { Modifier } from '@/hooks/wideset/useModifier';`
 - `import type { IconSource } from '@/lib/wideset/icon.types';`
 - `import type { MotionProps, MotionProviderProps } from '@/lib/wideset/motion';`
+- `import type { PaginationRangeItem } from '@/lib/wideset/pagination-range';`

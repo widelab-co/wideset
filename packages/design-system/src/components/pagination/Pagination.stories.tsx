@@ -1,8 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { exampleStory } from '../../stories/example';
 import { Table } from '../table/Table';
+import PageLinksExample from './examples/pagination/page-links';
+import pageLinksSource from './examples/pagination/page-links?raw';
+import PageLinksOverflowExample from './examples/pagination/page-links-overflow';
+import pageLinksOverflowSource from './examples/pagination/page-links-overflow?raw';
 import RowsPerPageExample from './examples/pagination/rows-per-page';
 import rowsPerPageSource from './examples/pagination/rows-per-page?raw';
 import TypesExample from './examples/pagination/types';
@@ -104,6 +108,13 @@ const meta = {
   subcomponents: {
     'Pagination.RowsPerPage': Pagination.RowsPerPage,
     'Pagination.Overflow': Pagination.Overflow,
+    'Pagination.Pages': Pagination.Pages,
+    'Pagination.Link': Pagination.Link,
+    'Pagination.Previous': Pagination.Previous,
+    'Pagination.Next': Pagination.Next,
+    'Pagination.Ellipsis': Pagination.Ellipsis,
+    'Pagination.MenuItem': Pagination.MenuItem,
+    'Pagination.PageMenu': Pagination.PageMenu,
   },
   parameters: {
     docs: {
@@ -127,6 +138,8 @@ Use it when content is already split into pages and users need either direct pag
   <Pagination.Overflow />      — compact prev/select/next navigation (use instead of Numbers)
 </Pagination>
 \`\`\`
+
+**Page links:** when each page has its own URL, compose \`Pagination.Pages\` from \`Pagination.Previous\`, \`Pagination.Link\`, \`Pagination.Ellipsis\` and \`Pagination.Next\` over \`getPaginationRange()\`, passing your router's link with \`asChild\`. With \`type="overflow"\`, \`Pagination.PageMenu\` takes the place of the page links. Both menus list \`Pagination.MenuItem\`s.
         `,
       },
     },
@@ -148,7 +161,7 @@ Use it when content is already split into pages and users need either direct pag
       },
     },
     pagesCount: {
-      control: { type: 'number', min: 1, step: 1 },
+      control: { type: 'number', min: 0, step: 1 },
       table: {
         category: 'Behavior',
         type: { summary: 'number' },
@@ -274,7 +287,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Default pagination with numbered navigation and an optional rows-per-page selector.',
+          'Default pagination with numbered navigation and an optional rows-per-page selector. Pass `pagesCount={0}` to hide pagination when there are no results.',
       },
       source: {
         code: `const [activePage, setActivePage] = useState(3);
@@ -333,6 +346,31 @@ return (
 export const Types: Story = exampleStory(TypesExample, typesSource);
 
 export const RowsPerPage: Story = exampleStory(RowsPerPageExample, rowsPerPageSource);
+
+const withHashLinksInPreview: Decorator = (Story) => (
+  <div
+    role="presentation"
+    onClick={(event) => {
+      const link = (event.target as Element).closest('a');
+      if (!link) return;
+      // Keep: the preview's <base target="_parent"> opens hash links in the whole Storybook.
+      event.preventDefault();
+      if (link.hash) window.location.hash = link.hash;
+    }}
+  >
+    <Story />
+  </div>
+);
+
+export const PageLinks: Story = {
+  ...exampleStory(PageLinksExample, pageLinksSource),
+  decorators: [withHashLinksInPreview],
+};
+
+export const PageLinksOverflow: Story = {
+  ...exampleStory(PageLinksOverflowExample, pageLinksOverflowSource),
+  decorators: [withHashLinksInPreview],
+};
 
 export const WithTable: Story = {
   parameters: {
@@ -397,15 +435,16 @@ export const WithTable: Story = {
     const [activePage, setActivePage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(5);
 
-    const pagesCount = Math.max(1, Math.ceil(paginatedTableRows.length / itemsPerPage));
+    const pagesCount = Math.ceil(paginatedTableRows.length / itemsPerPage);
     const startIndex = (activePage - 1) * itemsPerPage;
     const visibleRows = paginatedTableRows.slice(startIndex, startIndex + itemsPerPage);
 
     return (
       <div className="gap-ws-8 flex w-full flex-col">
         <p className="text-ws-static-subtle typography-label-sm">
-          Showing {startIndex + 1}–{startIndex + visibleRows.length} of {paginatedTableRows.length}{' '}
-          projects
+          {visibleRows.length
+            ? `Showing ${startIndex + 1}–${startIndex + visibleRows.length} of ${paginatedTableRows.length} projects`
+            : 'No results'}
         </p>
 
         <div className="ws-scrollbar w-full overflow-auto">

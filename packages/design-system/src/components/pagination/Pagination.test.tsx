@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { type ComponentProps, createRef, useState } from 'react';
+import { getPaginationRange } from 'src/lib/pagination-range';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Pagination } from './Pagination';
@@ -130,10 +131,51 @@ describe('Pagination', () => {
     });
   });
 
-  it('throws error when pagesCount is lower than 1', () => {
-    expect(() => render(<Pagination pagesCount={0} />)).toThrow(
-      'Pagination: `pagesCount` must be greater than or equal to 1.',
+  it.each([-1, 0.5])('throws for an invalid pagesCount of %s', (pagesCount) => {
+    expect(() => render(<Pagination pagesCount={pagesCount} />)).toThrow(
+      'Pagination: `pagesCount` must be 0 or at least 1.',
     );
+  });
+
+  describe('Empty results', () => {
+    it('hides pagination until there are pages to show', () => {
+      const { rerender } = render(<Pagination pagesCount={0} />);
+
+      expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+
+      rerender(<Pagination pagesCount={2} />);
+      expect(screen.getByRole('button', { name: '1', current: 'page' })).toBeInTheDocument();
+    });
+
+    it('hides the rows-per-page selector too', () => {
+      render(<Pagination pagesCount={0} type="overflow" rowsPerPageOptions={[10, 25]} />);
+
+      expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+      expect(screen.queryByText('Rows per page')).not.toBeInTheDocument();
+    });
+
+    it.each([
+      { type: 'numbers', PageControls: Pagination.Numbers },
+      { type: 'overflow', PageControls: Pagination.Overflow },
+    ])('hides composed $type controls and the rows-per-page selector', ({ PageControls }) => {
+      render(
+        <Pagination pagesCount={0}>
+          <Pagination.RowsPerPage options={[10, 25]} />
+          <PageControls />
+        </Pagination>,
+      );
+
+      expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+      expect(screen.queryByText('Rows per page')).not.toBeInTheDocument();
+    });
+
+    it('opens on the default page once the pages arrive', () => {
+      const { rerender } = render(<Pagination defaultActivePage={5} pagesCount={0} />);
+
+      rerender(<Pagination defaultActivePage={5} pagesCount={20} />);
+
+      expect(screen.getByRole('button', { name: '5', current: 'page' })).toBeInTheDocument();
+    });
   });
 
   describe('Keyboard', () => {
@@ -517,4 +559,389 @@ describe('Overflow accessible names', () => {
     expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
   });
+});
+
+type RouterLinkProps = ComponentProps<'a'> & {
+  href: string;
+  navigate: (href: string) => void;
+};
+
+const RouterLink = ({ ref, href, navigate, onClick, children, ...props }: RouterLinkProps) => {
+  return (
+    <a
+      {...props}
+      href={href}
+      ref={ref}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        navigate(href);
+      }}
+    >
+      {children}
+    </a>
+  );
+};
+
+function LinkBar({
+  initialPage = 1,
+  pagesCount = 10,
+}: {
+  initialPage?: number;
+  pagesCount?: number;
+}) {
+  const [page, setPage] = useState(initialPage);
+  const navigate = (href: string) => setPage(Number(new URLSearchParams(href).get('page')));
+  const link = (target: number) => <RouterLink href={`?page=${target}`} navigate={navigate} />;
+
+  return (
+    <Pagination activePage={page} pagesCount={pagesCount}>
+      <Pagination.Pages>
+        <Pagination.Previous asChild>{link(page - 1)}</Pagination.Previous>
+        {getPaginationRange(page, pagesCount, 5).map((item) =>
+          item.type === 'page' ? (
+            <Pagination.Link key={item.page} page={item.page} asChild>
+              {link(item.page)}
+            </Pagination.Link>
+          ) : (
+            <Pagination.Ellipsis key={item.key} pages={item.pages}>
+              {item.pages.map((hiddenPage) => (
+                <Pagination.MenuItem key={hiddenPage} page={hiddenPage} asChild>
+                  {link(hiddenPage)}
+                </Pagination.MenuItem>
+              ))}
+            </Pagination.Ellipsis>
+          ),
+        )}
+        <Pagination.Next asChild>{link(page + 1)}</Pagination.Next>
+      </Pagination.Pages>
+    </Pagination>
+  );
+}
+
+function OverflowLinkBar({
+  initialPage = 1,
+  pagesCount = 5,
+}: {
+  initialPage?: number;
+  pagesCount?: number;
+}) {
+  const [page, setPage] = useState(initialPage);
+  const navigate = (href: string) => setPage(Number(new URLSearchParams(href).get('page')));
+  const link = (target: number) => <RouterLink href={`?page=${target}`} navigate={navigate} />;
+
+  return (
+    <Pagination type="overflow" activePage={page} pagesCount={pagesCount}>
+      <Pagination.Pages>
+        <Pagination.Previous asChild>{link(page - 1)}</Pagination.Previous>
+        <Pagination.PageMenu>
+          {Array.from({ length: pagesCount }, (_, index) => index + 1).map((menuPage) => (
+            <Pagination.MenuItem key={menuPage} page={menuPage} asChild>
+              {link(menuPage)}
+            </Pagination.MenuItem>
+          ))}
+        </Pagination.PageMenu>
+        <Pagination.Next asChild>{link(page + 1)}</Pagination.Next>
+      </Pagination.Pages>
+    </Pagination>
+  );
+}
+
+describe('Page links', () => {
+  it('renders page links and marks the current page', () => {
+    render(<LinkBar initialPage={3} pagesCount={5} />);
+
+    expect(screen.getByRole('link', { name: '3', current: 'page' })).toHaveAttribute(
+      'href',
+      '?page=3',
+    );
+    expect(screen.getByRole('link', { name: '4' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('renders previous and next as links to the neighbouring pages', () => {
+    render(<LinkBar initialPage={3} pagesCount={5} />);
+
+    expect(screen.getByRole('link', { name: 'Go to previous page' })).toHaveAttribute(
+      'href',
+      '?page=2',
+    );
+    expect(screen.getByRole('link', { name: 'Go to next page' })).toHaveAttribute(
+      'href',
+      '?page=4',
+    );
+  });
+
+  it.each([
+    { page: 1, name: 'Go to previous page' },
+    { page: 5, name: 'Go to next page' },
+  ])('turns the $name control into a disabled button on page $page', ({ page, name }) => {
+    render(<LinkBar initialPage={page} pagesCount={5} />);
+
+    expect(screen.queryByRole('link', { name })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name })).toBeDisabled();
+  });
+
+  it('navigates through the router link', async () => {
+    const user = userEvent.setup();
+    render(<LinkBar initialPage={1} pagesCount={5} />);
+
+    await user.click(screen.getByRole('link', { name: '2' }));
+
+    expect(screen.getByRole('link', { name: '2', current: 'page' })).toBeInTheDocument();
+  });
+
+  it('lists the hidden pages of an ellipsis as links', async () => {
+    const user = userEvent.setup();
+    render(<LinkBar />);
+
+    await user.click(screen.getByRole('button', { name: 'Select page between 5 and 9' }));
+
+    const items = await screen.findAllByRole('menuitem');
+    expect(items.map((item) => item.textContent)).toEqual(['5', '6', '7', '8', '9']);
+    expect(items[0]).toHaveAttribute('href', '?page=5');
+  });
+
+  it('moves focus to the chosen page when selecting it from the ellipsis removes the trigger', async () => {
+    const user = userEvent.setup();
+    render(<LinkBar />);
+
+    const trigger = screen.getByRole('button', { name: 'Select page between 5 and 9' });
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '5' })).toHaveFocus());
+    await user.keyboard('{End}');
+    expect(screen.getByRole('menuitem', { name: '9' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    await waitFor(() => {
+      expect(trigger).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: '9', current: 'page' })).toHaveFocus();
+    });
+  });
+
+  it('restores focus to the ellipsis trigger on Escape without navigating', async () => {
+    const user = userEvent.setup();
+    render(<LinkBar />);
+
+    const trigger = screen.getByRole('button', { name: 'Select page between 5 and 9' });
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '5' })).toHaveFocus());
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.getByRole('link', { name: '1', current: 'page' })).toBeInTheDocument();
+  });
+
+  it('renders a plain anchor without asChild', () => {
+    render(
+      <Pagination activePage={1} pagesCount={3}>
+        <Pagination.Pages>
+          <Pagination.Link page={2} href="?page=2" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    expect(screen.getByRole('link', { name: '2' })).toHaveAttribute('href', '?page=2');
+  });
+
+  it('uses an explicit accessible name for the ellipsis', () => {
+    render(
+      <Pagination activePage={1} pagesCount={10}>
+        <Pagination.Pages>
+          <Pagination.Ellipsis pages={[5, 6]} aria-label="Strony 5–6" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Strony 5–6' })).toBeInTheDocument();
+  });
+
+  it('hides page links at zero pages', () => {
+    render(
+      <Pagination pagesCount={0} rowsPerPageOptions={[10, 25]}>
+        <Pagination.RowsPerPage />
+        <Pagination.Pages>
+          <Pagination.Link page={1} href="?page=1" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('throws when a page link is used outside Pagination.Pages', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() =>
+      render(
+        <Pagination pagesCount={3}>
+          <Pagination.Link page={1} href="?page=1" />
+        </Pagination>,
+      ),
+    ).toThrow('usePaginationPagesContext must be used within a <Pagination.Pages>');
+  });
+
+  it('passes rest props and className to the link element', () => {
+    render(
+      <Pagination activePage={1} pagesCount={3}>
+        <Pagination.Pages data-track="pages" aria-describedby="results">
+          <Pagination.Link page={2} href="?page=2" data-track="page" className="custom-link" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    const link = screen.getByRole('link', { name: '2' });
+    expect(link).toHaveAttribute('data-track', 'page');
+    expect(link).toHaveClass('custom-link');
+    expect(screen.getByRole('list')).toHaveAttribute('data-track', 'pages');
+    expect(screen.getByRole('list')).toHaveAttribute('aria-describedby', 'results');
+  });
+
+  it('marks each link part with data-slot', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<LinkBar initialPage={2} />);
+
+    await user.click(screen.getByRole('button', { name: 'Select page between 5 and 9' }));
+    await screen.findAllByRole('menuitem');
+
+    expect(container.querySelector('[data-slot="pagination-pages"]')).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-slot="pagination-link"]')).toHaveLength(5);
+    expect(container.querySelector('[data-slot="pagination-previous"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="pagination-next"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="pagination-ellipsis"]')).toBeInTheDocument();
+    expect(document.querySelectorAll('[data-slot="pagination-menu-item"]')).toHaveLength(5);
+  });
+
+  it('matches snapshot for page links', () => {
+    const { container } = render(<LinkBar initialPage={5} />);
+    expect(container.firstChild).toMatchSnapshot();
+  });
+
+  it('passes ref to each part element', () => {
+    const pagesRef = createRef<HTMLUListElement>();
+    const linkRef = createRef<HTMLAnchorElement>();
+    const previousRef = createRef<HTMLAnchorElement>();
+    const nextRef = createRef<HTMLAnchorElement>();
+    const ellipsisRef = createRef<HTMLLIElement>();
+    render(
+      <Pagination activePage={2} pagesCount={10}>
+        <Pagination.Pages ref={pagesRef}>
+          <Pagination.Previous ref={previousRef} href="?page=1" />
+          <Pagination.Link ref={linkRef} page={2} href="?page=2" />
+          <Pagination.Ellipsis ref={ellipsisRef} pages={[3, 4]}>
+            <Pagination.MenuItem page={3} href="?page=3" />
+          </Pagination.Ellipsis>
+          <Pagination.Next ref={nextRef} href="?page=3" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    expect(pagesRef.current).toHaveAttribute('data-slot', 'pagination-pages');
+    expect(linkRef.current).toHaveAttribute('data-slot', 'pagination-link');
+    expect(previousRef.current).toHaveAttribute('data-slot', 'pagination-previous');
+    expect(nextRef.current).toHaveAttribute('data-slot', 'pagination-next');
+    expect(ellipsisRef.current).toHaveAttribute('data-slot', 'pagination-ellipsis');
+  });
+
+  it('renders labelled previous and next links in the overflow layout', () => {
+    render(<OverflowLinkBar initialPage={3} />);
+
+    expect(screen.getByRole('link', { name: 'Prev' })).toHaveAttribute('href', '?page=2');
+    expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '?page=4');
+  });
+
+  it('turns the overflow step links into disabled buttons at the ends', () => {
+    const { unmount } = render(<OverflowLinkBar initialPage={1} />);
+    expect(screen.getByRole('button', { name: 'Prev' })).toBeDisabled();
+    unmount();
+
+    render(<OverflowLinkBar initialPage={5} />);
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
+
+  it('names the page menu button by the active page and the page count', () => {
+    render(<OverflowLinkBar initialPage={3} />);
+
+    expect(screen.getByRole('button', { name: '3 of 5' })).toHaveAttribute('aria-haspopup', 'menu');
+  });
+
+  it('lists every page in the page menu and marks the active one', async () => {
+    const user = userEvent.setup();
+    render(<OverflowLinkBar initialPage={3} />);
+
+    await user.click(screen.getByRole('button', { name: '3 of 5' }));
+
+    const items = await screen.findAllByRole('menuitem');
+    expect(items.map((item) => item.textContent)).toEqual(['1', '2', '3', '4', '5']);
+    expect(items[2]).toHaveAttribute('aria-current', 'page');
+    expect(items[3]).not.toHaveAttribute('aria-current');
+  });
+
+  it('navigates from the page menu by keyboard and returns focus to its button', async () => {
+    const user = userEvent.setup();
+    render(<OverflowLinkBar initialPage={3} />);
+
+    screen.getByRole('button', { name: '3 of 5' }).focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '1' })).toHaveFocus());
+    await user.keyboard('{End}{Enter}');
+
+    const trigger = screen.getByRole('button', { name: '5 of 5' });
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('passes ref and rest props to the page menu element', () => {
+    const ref = createRef<HTMLLIElement>();
+    render(
+      <Pagination type="overflow" activePage={1} pagesCount={3}>
+        <Pagination.Pages>
+          <Pagination.PageMenu ref={ref} data-track="page-menu" className="custom-menu" />
+        </Pagination.Pages>
+      </Pagination>,
+    );
+
+    expect(ref.current).toHaveAttribute('data-slot', 'pagination-page-menu');
+    expect(ref.current).toHaveAttribute('data-track', 'page-menu');
+    expect(ref.current).toHaveClass('custom-menu');
+  });
+
+  it('matches snapshot for overflow page links', () => {
+    const { container } = render(<OverflowLinkBar initialPage={3} />);
+    expect(container.firstChild).toMatchSnapshot();
+  });
+
+  it.each(['numbers', 'overflow'] as const)(
+    'keeps caller props and ref on the disabled %s previous control',
+    (type) => {
+      const ref = createRef<HTMLAnchorElement | HTMLButtonElement>();
+      render(
+        <Pagination type={type} activePage={1} pagesCount={3}>
+          <Pagination.Pages>
+            <Pagination.Previous
+              ref={ref}
+              href="?page=0"
+              target="_blank"
+              id="previous-page"
+              aria-describedby="results"
+              data-track="previous"
+            />
+          </Pagination.Pages>
+        </Pagination>,
+      );
+
+      const button = screen.getByRole('button', {
+        name: type === 'numbers' ? 'Go to previous page' : 'Prev',
+      });
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute('id', 'previous-page');
+      expect(button).toHaveAttribute('aria-describedby', 'results');
+      expect(button).toHaveAttribute('data-track', 'previous');
+      expect(button).not.toHaveAttribute('href');
+      expect(button).not.toHaveAttribute('target');
+      expect(ref.current).toBe(button);
+    },
+  );
 });

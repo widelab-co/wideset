@@ -3,7 +3,20 @@ name: Pagination
 import: import { Pagination } from '@wideset/react'
 group: navigation
 status: stable
-parts: [Pagination, PaginationNumbers, PaginationOverflow, PaginationRowsPerPage]
+parts:
+  [
+    Pagination,
+    PaginationNumbers,
+    PaginationOverflow,
+    PaginationRowsPerPage,
+    PaginationPages,
+    PaginationLink,
+    PaginationPrevious,
+    PaginationNext,
+    PaginationEllipsis,
+    PaginationPageMenu,
+    PaginationMenuItem,
+  ]
 related: [Table]
 docs: https://wideset.co/components/pagination
 storybook: components-pagination--default
@@ -22,7 +35,7 @@ storybook: components-pagination--default
 
 - Steps of a flow that must be done in order → `ProgressStepper`.
 - Switching between sections of a page → `Tabs`.
-- Fewer items than one page holds: render no pagination at all.
+- At most one page of results and no need for a rows-per-page selector.
 
 ## Anatomy
 
@@ -51,6 +64,55 @@ Compose only to reorder or restyle the pieces; pick `Numbers` or `Overflow`, nev
 </Pagination>
 ```
 
+When each page has its own URL, compose links instead of `Numbers`. `getPaginationRange` gives the
+same pages and ellipses; pass your router's link with `asChild` and let the part supply the label:
+
+```tsx
+<Pagination activePage={page} pagesCount={20}>
+  <Pagination.Pages>
+    <Pagination.Previous asChild>
+      <Link href={`?page=${page - 1}`} />
+    </Pagination.Previous>
+    {getPaginationRange(page, 20).map((item) =>
+      item.type === 'page' ? (
+        <Pagination.Link key={item.page} page={item.page} asChild>
+          <Link href={`?page=${item.page}`} />
+        </Pagination.Link>
+      ) : (
+        <Pagination.Ellipsis key={item.key} pages={item.pages}>
+          {item.pages.map((hidden) => (
+            <Pagination.MenuItem key={hidden} page={hidden} asChild>
+              <Link href={`?page=${hidden}`} />
+            </Pagination.MenuItem>
+          ))}
+        </Pagination.Ellipsis>
+      ),
+    )}
+    <Pagination.Next asChild>
+      <Link href={`?page=${page + 1}`} />
+    </Pagination.Next>
+  </Pagination.Pages>
+</Pagination>
+```
+
+With `type="overflow"`, `Pagination.PageMenu` takes the place of the page links:
+
+```tsx
+<Pagination type="overflow" activePage={page} pagesCount={20}>
+  <Pagination.Pages>
+    <Pagination.Previous asChild>…</Pagination.Previous>
+    <Pagination.PageMenu>
+      {pages.map((p) => (
+        <Pagination.MenuItem key={p} page={p} asChild>
+          <Link href={`?page=${p}`} />
+        </Pagination.MenuItem>
+      ))}
+    </Pagination.PageMenu>
+    <Pagination.Next asChild>…</Pagination.Next>
+  </Pagination.Pages>
+</Pagination>
+```
+
 ## Choosing props
 
 | Prop                 | Value               | Use for                                                                 |
@@ -59,7 +121,7 @@ Compose only to reorder or restyle the pieces; pick `Numbers` or `Overflow`, nev
 |                      | `overflow`          | Prev, page select, Next; constant width for long sets and narrow bars.  |
 | `maxVisiblePages`    | number (default 7)  | How many numbered buttons `numbers` shows before folding into ellipses. |
 | `rowsPerPageOptions` | `number[]`          | Shows the rows-per-page select. Default `false` hides it.               |
-| `pagesCount`         | number ≥ 1          | Total pages. Defaults to 1, so always pass it; below 1 it throws.       |
+| `pagesCount`         | 0 or number ≥ 1     | Total pages. Use 0 for empty results to hide Pagination. Defaults to 1. |
 
 State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; rows per page:
 `itemsPerPage` + `onChangeItemsPerPage` or `defaultItemsPerPage` (default 10).
@@ -67,7 +129,8 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 ## States
 
 - First page disables Prev; last page disables Next.
-- Out-of-range pages are clamped to `1…pagesCount`.
+- When there are pages, out-of-range pages are clamped to `1…pagesCount`.
+- At zero pages, Pagination renders nothing, the rows-per-page selector included.
 
 ## Content
 
@@ -81,13 +144,17 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 - The root is a `nav` landmark labelled by `navigationAriaLabel`; give it a specific label when
   a page has more than one ("Invoices pages").
 - The current page carries `aria-current="page"`; arrow buttons have their own names.
+- Page links are real links: users can open a page in a new tab and crawlers can follow them. The
+  link ellipsis and `PageMenu` are menus of links.
 
 ## Do / Don't
 
 - Do reset to page 1 in `onChangeItemsPerPage`; Pagination does not do it for you.
 - Do recompute `pagesCount` when the page size or the data changes.
+- Do pass `pagesCount={0}` when there are no results, and show your own empty state.
 - Don't put `Pagination.Numbers` and `Pagination.Overflow` in the same bar.
-- Don't render Pagination for a single page of results.
+- Do use page links when the page lives in the URL; derive `activePage` from that URL.
+- Don't put `Pagination.Pages` next to `Numbers` or `Overflow`: it replaces them.
 
 ## Gotchas
 
@@ -96,7 +163,10 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 - `Pagination.RowsPerPage` renders nothing unless `rowsPerPageOptions` is set on the root or
   `options` on the part.
 - Pagination does not slice data; it only reports the page. Fetch or slice yourself.
-- Parts throw outside `<Pagination>`.
+- Parts throw outside `<Pagination>`; `Link` and `MenuItem` also throw outside `Pagination.Pages`.
+- Page links navigate; they do not call `onChangeActivePage`.
+- The link parts render the page number, arrow or label themselves: give the router link only
+  `href`, no children. In a Server Component use the named exports (`PaginationLink`, …), not `Pagination.Link`.
 
 ## API
 
