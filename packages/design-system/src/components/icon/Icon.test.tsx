@@ -222,6 +222,22 @@ describe('Icon', () => {
       expect(svg).toHaveAttribute('focusable', 'false');
     });
 
+    it('renders an element a Server Component sent as a lazy reference', () => {
+      const element = <RiCheckLine className="size-ws-5" />;
+      const lazyElement = {
+        $$typeof: Symbol.for('react.lazy'),
+        _payload: Object.assign(Promise.resolve(element), { status: 'fulfilled', value: element }),
+        _init: (payload: { value: typeof element }) => payload.value,
+      } as unknown as IconSource;
+      const ref = createRef<SVGSVGElement>();
+      const { container } = render(<IconButton icon={lazyElement} aria-label="Confirm" />);
+      render(<Icon ref={ref} icon={lazyElement} data-slot="test-icon" />);
+
+      expect(container.querySelector('svg')).toHaveClass('size-ws-5');
+      expect(ref.current).toBeInstanceOf(SVGSVGElement);
+      expect(ref.current).toHaveAttribute('data-slot', 'test-icon');
+    });
+
     it('passes rest props to the svg', () => {
       const { container } = render(
         <Icon icon={<RiArrowRightSLine />} data-slot="test-icon" aria-hidden="true" />,
