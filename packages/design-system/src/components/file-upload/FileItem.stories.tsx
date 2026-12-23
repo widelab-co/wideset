@@ -23,11 +23,13 @@ const meta = {
   subcomponents: {
     'FileItem.Thumbnail': FileItem.Thumbnail,
     'FileItem.Info': FileItem.Info,
+    'FileItem.Error': FileItem.Error,
+    'FileItem.Message': FileItem.Message,
   },
   parameters: {
     docs: {
       description: {
-        component: `FileItem displays a file with its thumbnail, metadata, and upload state. Group the title and description in \`FileItem.Info\` and pass supporting text below the row through \`message\`.
+        component: `FileItem displays a file with its thumbnail, metadata, and upload state. Group the title and description in \`FileItem.Info\`; \`FileItem.Error\` and \`FileItem.Message\` go under the row.
 
 Pairs with \`FileUpload\` — the trigger sits above, the \`FileItem\` rows beneath.
 
@@ -62,14 +64,6 @@ Use a plain image when only a file preview is needed, without file metadata or a
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
-    },
-    error: {
-      control: 'text',
-      table: { category: 'Content', type: { summary: 'ReactNode' } },
-    },
-    message: {
-      control: 'text',
-      table: { category: 'Content' },
     },
     onRemove: {
       table: { category: 'Events', type: { summary: '() => void' } },
@@ -160,7 +154,6 @@ export const Errors: Story = {
   args: { ...Default.args },
   argTypes: {
     hasError: { table: { category: 'Behavior' }, control: false },
-    error: { table: { category: 'Behavior' }, control: false },
   },
   render: (args) => (
     <div className="gap-ws-5 flex w-96 flex-col">
@@ -172,25 +165,23 @@ export const Errors: Story = {
         </FileItem.Info>
       </FileItem>
 
-      <FileItem {...args} error="File too large" onRemove={() => {}}>
+      <FileItem {...args} hasError onRemove={() => {}}>
         <FileItem.Thumbnail name="archive.zip" />
         <FileItem.Info>
           <FileItem.Title>archive.zip</FileItem.Title>
           <FileItem.Description>1.2 GB</FileItem.Description>
         </FileItem.Info>
+        <FileItem.Error>File too large</FileItem.Error>
       </FileItem>
 
-      <FileItem
-        {...args}
-        error="File too large"
-        message="Maximum file size is 10 MB."
-        onRemove={() => {}}
-      >
+      <FileItem {...args} hasError onRemove={() => {}}>
         <FileItem.Thumbnail name="archive.zip" />
         <FileItem.Info>
           <FileItem.Title>archive.zip</FileItem.Title>
           <FileItem.Description>1.2 GB</FileItem.Description>
         </FileItem.Info>
+        <FileItem.Error>File too large</FileItem.Error>
+        <FileItem.Message>Maximum file size is 10 MB.</FileItem.Message>
       </FileItem>
     </div>
   ),
@@ -198,7 +189,7 @@ export const Errors: Story = {
     docs: {
       description: {
         story:
-          '`hasError` shows the error state. Use `error` for the headline and `message` for guidance below it.',
+          '`hasError` shows the error state. Say what failed in `FileItem.Error` and how to fix it in `FileItem.Message`.',
       },
     },
   },

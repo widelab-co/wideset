@@ -4,7 +4,6 @@ import type {
   ForwardRefExoticComponent,
   HTMLAttributes,
   PropsWithoutRef,
-  ReactNode,
   RefAttributes,
 } from 'react';
 
@@ -12,7 +11,9 @@ import type { MotionProps } from '../../motion/Motion.types';
 import type { ThumbnailProps } from '../thumbnail/Thumbnail.types';
 import type { fileItemVariants } from './FileItem.variants';
 import type { FileItemDescription } from './FileItemDescription';
+import type { FileItemError } from './FileItemError';
 import type { FileItemInfo } from './FileItemInfo';
+import type { FileItemMessage } from './FileItemMessage';
 import type { FileItemThumbnail } from './FileItemThumbnail';
 import type { FileItemTitle } from './FileItemTitle';
 
@@ -24,12 +25,11 @@ export type FileItemProps = ComponentProps<'div'> &
      * The upload is in flight: a spinner replaces the remove button.
      */
     isLoading?: boolean;
-    /** The upload failed: danger tint (contained) and a warning icon. Figma's `Type=Error`. */
+    /**
+     * The upload failed: danger tint (contained) and a warning icon. Figma's `Type=Error`.
+     * Say what failed in `FileItem.Error`.
+     */
     hasError?: boolean;
-    /** Error headline under the row, in the negative colour. Implies `hasError`. */
-    error?: ReactNode;
-    /** Supporting content below the row, displayed after the error headline when present. */
-    message?: ReactNode;
     /** Shows the remove button (hidden while loading). */
     onRemove?: () => void;
     /** Accessible label for the remove button. Defaults to `Remove file`. */
@@ -56,6 +56,12 @@ export type FileItemDescriptionProps = HTMLAttributes<HTMLSpanElement>;
 /** Groups the title and description inside the file row. */
 export type FileItemInfoProps = HTMLAttributes<HTMLDivElement>;
 
+/** The failed upload's headline, shown under the row. */
+export type FileItemErrorProps = HTMLAttributes<HTMLSpanElement>;
+
+/** Supporting text under the row, after the error headline. */
+export type FileItemMessageProps = HTMLAttributes<HTMLDivElement>;
+
 export type FileItemWithSubComponents = ForwardRefExoticComponent<
   PropsWithoutRef<FileItemProps> & RefAttributes<HTMLDivElement>
 > & {
@@ -63,4 +69,6 @@ export type FileItemWithSubComponents = ForwardRefExoticComponent<
   Info: typeof FileItemInfo;
   Title: typeof FileItemTitle;
   Description: typeof FileItemDescription;
+  Error: typeof FileItemError;
+  Message: typeof FileItemMessage;
 };

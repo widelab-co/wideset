@@ -1,7 +1,7 @@
 /**
  * Uploading swaps the remove button for a spinner, and the description's second item (time left)
- * follows a divider. Use `error` for a failed upload's headline and `message` to explain how
- * to fix it.
+ * follows a divider. A failed upload sets `hasError`, says what failed in `FileItem.Error` and
+ * how to fix it in `FileItem.Message`; both go under the row.
  */
 import { FileItem } from '@wideset/react';
 
@@ -27,17 +27,14 @@ export default function FileItemStates() {
           <FileItem.Description>1.2 MB</FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem
-        error="File exceeds the 25 MB limit"
-        message="Split the archive or upload the files one by one."
-        onRemove={remove}
-        removeLabel="Remove assets.zip"
-      >
+      <FileItem hasError onRemove={remove} removeLabel="Remove assets.zip">
         <FileItem.Thumbnail name="assets.zip" />
         <FileItem.Info>
           <FileItem.Title>assets.zip</FileItem.Title>
           <FileItem.Description>48 MB</FileItem.Description>
         </FileItem.Info>
+        <FileItem.Error>File exceeds the 25 MB limit</FileItem.Error>
+        <FileItem.Message>Split the archive or upload the files one by one.</FileItem.Message>
       </FileItem>
     </div>
   );

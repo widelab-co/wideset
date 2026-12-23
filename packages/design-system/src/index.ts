@@ -191,13 +191,17 @@ export { DropdownMenuTrigger } from './components/dropdown/DropdownMenuTrigger';
 export { FileItem } from './components/file-upload/FileItem';
 export type {
   FileItemDescriptionProps,
+  FileItemErrorProps,
   FileItemInfoProps,
+  FileItemMessageProps,
   FileItemProps,
   FileItemThumbnailProps,
   FileItemTitleProps,
 } from './components/file-upload/FileItem.types';
 export { FileItemDescription } from './components/file-upload/FileItemDescription';
+export { FileItemError } from './components/file-upload/FileItemError';
 export { FileItemInfo } from './components/file-upload/FileItemInfo';
+export { FileItemMessage } from './components/file-upload/FileItemMessage';
 export { FileItemThumbnail } from './components/file-upload/FileItemThumbnail';
 export { FileItemTitle } from './components/file-upload/FileItemTitle';
 export { FileUpload } from './components/file-upload/FileUpload';

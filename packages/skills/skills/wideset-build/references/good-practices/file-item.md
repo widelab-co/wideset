@@ -27,5 +27,6 @@
 
 ## Gotchas
 
-- `error` implies `hasError`; you don't need both.
+- `FileItem.Error` needs `hasError` on the row: without it the headline shows in an untinted row
+  with no icon (a warning in development).
 - `onRemove` only fires; removing the row from your state is your job.

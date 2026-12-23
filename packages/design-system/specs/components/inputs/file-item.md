@@ -3,7 +3,16 @@ name: FileItem
 import: import { FileItem } from '@wideset/react'
 group: inputs
 status: stable
-parts: [FileItem, FileItemThumbnail, FileItemInfo, FileItemTitle, FileItemDescription]
+parts:
+  [
+    FileItem,
+    FileItemThumbnail,
+    FileItemInfo,
+    FileItemTitle,
+    FileItemDescription,
+    FileItemError,
+    FileItemMessage,
+  ]
 related: [FileUpload, FormField]
 docs: https://wideset.co/components/file-item
 storybook: form-fileupload-fileitem--default
@@ -27,17 +36,14 @@ storybook: form-fileupload-fileitem--default
 ## Anatomy
 
 ```tsx
-<FileItem
-  error={error}
-  message="Split the archive and try again."
-  onRemove={() => remove(file.id)}
-  removeLabel="Remove q3-report.pdf"
->
+<FileItem hasError onRemove={() => remove(file.id)} removeLabel="Remove q3-report.pdf">
   <FileItem.Thumbnail name="q3-report.pdf" />
   <FileItem.Info>
     <FileItem.Title>q3-report.pdf</FileItem.Title>
     <FileItem.Description>1.2 MB</FileItem.Description>
   </FileItem.Info>
+  <FileItem.Error>File too large</FileItem.Error>
+  <FileItem.Message>Split the archive and try again.</FileItem.Message>
 </FileItem>
 ```
 
@@ -45,28 +51,28 @@ storybook: form-fileupload-fileitem--default
 - `FileItem.Info` groups `FileItem.Title` (the file name) and `FileItem.Description` (size and time left).
   In a description,
   several children are split by a thin divider.
-- Pass supporting text through `message` to show it below the row.
-- The remove button and the error icon belong to the row; set `onRemove` / `error`, don't add
-  them.
+- `FileItem.Error` (what failed) and `FileItem.Message` (how to fix it) show under the row
+  wherever they are written; write the error first.
+- The spinner, the error icon and the remove button belong to the row; set `isLoading` /
+  `hasError` / `onRemove`, don't add them. Another action (Retry, Download) goes after
+  `FileItem.Info`, before the row's own controls.
 
 ## Choosing props
 
-| Prop          | Value                 | Use for                                                           |
-| ------------- | --------------------- | ----------------------------------------------------------------- |
-| `variant`     | `contained` (default) | Rows standing on their own in a form or on a busy surface.        |
-|               | `uncontained`         | Rows inside a card or side panel that already frames them.        |
-| `isLoading`   | boolean               | Upload in flight: a spinner replaces the remove button.           |
-| `error`       | ReactNode             | Failed upload: headline under the row, danger tint, warning icon. |
-| `hasError`    | boolean               | Error look without a headline.                                    |
-| `onRemove`    | function              | Shows the remove button (hidden while loading).                   |
-| `message`     | ReactNode             | Supporting content below the row.                                 |
-| `removeLabel` | string                | Accessible name of the remove button. Defaults to "Remove file".  |
+| Prop          | Value                 | Use for                                                          |
+| ------------- | --------------------- | ---------------------------------------------------------------- |
+| `variant`     | `contained` (default) | Rows standing on their own in a form or on a busy surface.       |
+|               | `uncontained`         | Rows inside a card or side panel that already frames them.       |
+| `isLoading`   | boolean               | Upload in flight: a spinner replaces the remove button.          |
+| `hasError`    | boolean               | Failed upload: danger tint and warning icon.                     |
+| `onRemove`    | function              | Shows the remove button (hidden while loading).                  |
+| `removeLabel` | string                | Accessible name of the remove button. Defaults to "Remove file". |
 
 ## States
 
 - Uploading (`isLoading`): spinner, no remove button.
 - Done: remove button when `onRemove` is set.
-- Failed (`error` or `hasError`): warning icon and tint; the remove button stays so the user can
+- Failed (`hasError`): warning icon and tint; the remove button stays so the user can
   drop the file. Error wins over `isLoading`.
 
 ## Content
@@ -75,8 +81,8 @@ storybook: form-fileupload-fileitem--default
 - Description: size first ("1.2 MB"), then time left while uploading. No progress percentage.
 - Omit optional description entries at the call site. A child component that renders nothing can
   still leave a divider.
-- Use `error` for a short headline ("File too large") and `message` to say how to fix it
-  ("Maximum file size is 10 MB.").
+- Use `FileItem.Error` for a short headline ("File too large") and `FileItem.Message` to say how
+  to fix it ("Maximum file size is 10 MB.").
 
 ## Accessibility
 
@@ -84,6 +90,8 @@ storybook: form-fileupload-fileitem--default
 - The spinner and the error icon are hidden from screen readers, and nothing is announced when a
   row changes state. Announce finished or failed uploads yourself.
 - Give a `src` preview an empty `alt`; the title already names the file.
+- `FileItem.Message` comes before the row's controls in the page, so a link in it is reached by
+  Tab before the remove button.
 
 ## Do / Don't
 
@@ -101,7 +109,8 @@ storybook: form-fileupload-fileitem--default
 
 ## Gotchas
 
-- `error` implies `hasError`; you don't need both.
+- `FileItem.Error` needs `hasError` on the row: without it the headline shows in an untinted row
+  with no icon (a warning in development).
 - `onRemove` only fires; removing the row from your state is your job.
 
 ## API

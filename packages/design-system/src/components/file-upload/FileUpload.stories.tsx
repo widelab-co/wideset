@@ -247,8 +247,7 @@ export const WithReactDropzone: Story = {
               <FileItem
                 key={file.id}
                 isLoading={file.uploading}
-                error={file.error?.title}
-                message={file.error?.description}
+                hasError={!!file.error}
                 onRemove={() => onRemove(file.id)}
                 removeLabel={`Remove ${file.name}`}
               >
@@ -264,6 +263,10 @@ export const WithReactDropzone: Story = {
                     {file.uploading && file.timeLeft}
                   </FileItem.Description>
                 </FileItem.Info>
+                {file.error && <FileItem.Error>{file.error.title}</FileItem.Error>}
+                {file.error?.description && (
+                  <FileItem.Message>{file.error.description}</FileItem.Message>
+                )}
               </FileItem>
             ))}
           </div>
@@ -342,17 +345,14 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
 
-        <FileItem
-          error="File too large"
-          message="Maximum file size is 10 MB."
-          onRemove={() => {}}
-          removeLabel="Remove archive.zip"
-        >
+        <FileItem hasError onRemove={() => {}} removeLabel="Remove archive.zip">
           <FileItem.Thumbnail name="archive.zip" />
           <FileItem.Info>
             <FileItem.Title>archive.zip</FileItem.Title>
             <FileItem.Description>12 MB</FileItem.Description>
           </FileItem.Info>
+          <FileItem.Error>File too large</FileItem.Error>
+          <FileItem.Message>Maximum file size is 10 MB.</FileItem.Message>
         </FileItem>
       </div>
     </div>

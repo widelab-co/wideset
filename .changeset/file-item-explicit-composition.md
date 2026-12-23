@@ -4,13 +4,12 @@
 
 FileItem uses explicit composition so its parts render in order in React Server Components.
 
-**Breaking**: Group the title and description in `FileItem.Info`, move below-row content to `message`, and replace `FileItem.Loading` with `isLoading`. Set `removeLabel` for a filename-specific remove button.
+**Breaking**: Group the title and description in `FileItem.Info`, replace `error="…"` with `hasError` and a `FileItem.Error` part, move below-row content to `FileItem.Message`, and replace `FileItem.Loading` with `isLoading`. Set `removeLabel` for a filename-specific remove button.
 
 ```tsx
 <FileItem
   isLoading={uploading}
-  error={error}
-  message={error ? 'Choose a smaller file.' : undefined}
+  hasError={!!error}
   onRemove={remove}
   removeLabel="Remove report.pdf"
 >
@@ -19,5 +18,7 @@ FileItem uses explicit composition so its parts render in order in React Server 
     <FileItem.Title>report.pdf</FileItem.Title>
     <FileItem.Description>48 MB</FileItem.Description>
   </FileItem.Info>
+  {error && <FileItem.Error>{error}</FileItem.Error>}
+  {error && <FileItem.Message>Choose a smaller file.</FileItem.Message>}
 </FileItem>
 ```

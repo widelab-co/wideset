@@ -7,7 +7,7 @@ exports[`FileItem > snapshots > matches snapshot for default 1`] = `
     data-slot="file-item"
   >
     <div
-      class="flex items-center gap-ws-7"
+      class="gap-y-ws-7 flex flex-wrap items-center [&>[data-slot=file-item-error]]:order-1 [&>[data-slot=file-item-error]]:basis-full [&>[data-slot=file-item-message]]:order-2 [&>[data-slot=file-item-message]]:basis-full [&>[data-slot=file-item-error]+[data-slot=file-item-message]]:mt-[calc(var(--spacing-ws-3)-var(--spacing-ws-7))] gap-x-ws-7"
     >
       <div
         class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-ws-control-lg size-ws-14 bg-ws-non-semantic-pink-strong text-ws-non-semantic-purple-on-strong"
@@ -88,7 +88,7 @@ exports[`FileItem > snapshots > matches snapshot for uncontained 1`] = `
     data-slot="file-item"
   >
     <div
-      class="flex items-center gap-ws-7"
+      class="gap-y-ws-7 flex flex-wrap items-center [&>[data-slot=file-item-error]]:order-1 [&>[data-slot=file-item-error]]:basis-full [&>[data-slot=file-item-message]]:order-2 [&>[data-slot=file-item-message]]:basis-full [&>[data-slot=file-item-error]+[data-slot=file-item-message]]:mt-[calc(var(--spacing-ws-3)-var(--spacing-ws-7))] gap-x-ws-7"
     >
       <div
         class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-ws-control-lg size-ws-14 bg-ws-non-semantic-pink-strong text-ws-non-semantic-purple-on-strong"
@@ -143,7 +143,7 @@ exports[`FileItem > snapshots > matches snapshot while loading 1`] = `
     data-slot="file-item"
   >
     <div
-      class="flex items-center gap-ws-9"
+      class="gap-y-ws-7 flex flex-wrap items-center [&>[data-slot=file-item-error]]:order-1 [&>[data-slot=file-item-error]]:basis-full [&>[data-slot=file-item-message]]:order-2 [&>[data-slot=file-item-message]]:basis-full [&>[data-slot=file-item-error]+[data-slot=file-item-message]]:mt-[calc(var(--spacing-ws-3)-var(--spacing-ws-7))] gap-x-ws-9"
     >
       <div
         class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-ws-control-lg size-ws-14 bg-ws-non-semantic-pink-strong text-ws-non-semantic-purple-on-strong"
@@ -236,7 +236,7 @@ exports[`FileItem > snapshots > matches snapshot with an error 1`] = `
     data-slot="file-item"
   >
     <div
-      class="flex items-center gap-ws-7"
+      class="gap-y-ws-7 flex flex-wrap items-center [&>[data-slot=file-item-error]]:order-1 [&>[data-slot=file-item-error]]:basis-full [&>[data-slot=file-item-message]]:order-2 [&>[data-slot=file-item-message]]:basis-full [&>[data-slot=file-item-error]+[data-slot=file-item-message]]:mt-[calc(var(--spacing-ws-3)-var(--spacing-ws-7))] gap-x-ws-7"
     >
       <div
         class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-ws-control-lg size-ws-14 bg-ws-non-semantic-pink-strong text-ws-non-semantic-purple-on-strong"
@@ -279,6 +279,18 @@ exports[`FileItem > snapshots > matches snapshot with an error 1`] = `
           </span>
         </span>
       </div>
+      <span
+        class="typography-label-strong-sm text-ws-semantic-negative"
+        data-slot="file-item-error"
+      >
+        Error
+      </span>
+      <div
+        class="typography-body-md text-ws-static-base gap-ws-3 flex flex-col"
+        data-slot="file-item-message"
+      >
+        Description
+      </div>
       <div
         class="gap-ws-7 flex shrink-0 items-center"
       >
@@ -318,21 +330,6 @@ exports[`FileItem > snapshots > matches snapshot with an error 1`] = `
             />
           </svg>
         </button>
-      </div>
-    </div>
-    <div
-      class="gap-ws-3 flex flex-col"
-    >
-      <span
-        class="typography-label-strong-sm text-ws-semantic-negative"
-      >
-        Error
-      </span>
-      <div
-        class="typography-body-md text-ws-static-base gap-ws-3 flex flex-col"
-        data-slot="file-item-message"
-      >
-        Description
       </div>
     </div>
   </div>
