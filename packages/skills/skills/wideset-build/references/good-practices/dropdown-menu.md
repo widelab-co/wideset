@@ -37,7 +37,8 @@
 - Use `RadioGroup` and `RadioItem` for a single menu setting, such as sort order. The selected item
   includes a checkmark. For a custom row with its own chevron or checkmark, pass the row through
   `asChild`.
-- `CheckboxItem` and `ItemIndicator` need custom styling.
+- Use `CheckboxItem` for independent toggles. The default row includes a checkbox. Pass a custom
+  row through `asChild` when you need your own layout or indicator.
 - Submenus portal into their parent menu's container by default. Use `DropdownMenu.Portal` to
   choose another `container` or set `forceMount`.
 - Items are styled by `ListItem`; do not wrap their children in another `ListItem`.
