@@ -70,6 +70,9 @@ jobs:
       - name: Build library
         run: pnpm build
 
+      - name: Check published types
+        run: pnpm --filter @wideset/react check:dts
+
       # The skills' references are generated and committed; `pnpm build` just rewrote them.
       - name: Check generated skills are committed
         run: |
