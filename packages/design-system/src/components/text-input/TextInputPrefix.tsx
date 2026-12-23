@@ -1,4 +1,5 @@
-import { TextInputInfo, type TextInputInfoProps } from './TextInputInfo';
+import type { TextInputInfoProps } from './TextInput.types';
+import { TextInputInfo } from './TextInputInfo';
 
 export type TextInputPrefixProps = Omit<TextInputInfoProps, 'position'>;
 

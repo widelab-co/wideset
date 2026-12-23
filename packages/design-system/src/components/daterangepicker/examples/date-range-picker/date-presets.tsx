@@ -1,4 +1,4 @@
-/** `showDatePresets` adds a side panel of common ranges (Today, This Week, Last Month…) next to the calendar. A chosen preset shows its name in the field, not the dates, and is worked out from today when the field mounts. Turn it on for reporting filters; leave it off when the user books specific days. Open the field to see the panel. */
+/** `showDatePresets` adds a side panel of common ranges (Today, This Week, Last Month…) next to the calendar. A chosen preset shows its name in the field, not the dates, while the range is still that preset's; the week ones start on the calendar's first day of the week. Turn it on for reporting filters; leave it off when the user books specific days. Open the field to see the panel. */
 import { DateRangePicker } from '@wideset/react';
 
 export default function DateRangePickerDatePresets() {

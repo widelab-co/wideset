@@ -86,8 +86,8 @@ function Board() {
             </div>
           </Sidebar.Expanded>
         </Sidebar.Header>
-        <Sidebar.Section scrollable>
-          <Sidebar.Expanded>
+        <Sidebar.Expanded>
+          <Sidebar.Section scrollable>
             <nav aria-label="Workspace" className="gap-ws-11 flex flex-col">
               <div className="flex flex-col">
                 {navigation.map((item) => (
@@ -120,8 +120,8 @@ function Board() {
                 </div>
               ))}
             </nav>
-          </Sidebar.Expanded>
-        </Sidebar.Section>
+          </Sidebar.Section>
+        </Sidebar.Expanded>
         <Sidebar.Footer>
           <Sidebar.Expanded>
             <div className="gap-ws-5 px-ws-5 py-ws-3 flex items-center">

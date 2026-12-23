@@ -12,7 +12,7 @@ export type SwitchContextType = {
   disabled?: boolean;
   id?: string;
   descriptionId?: string;
-  onDescriptionIdChange?: React.Dispatch<React.SetStateAction<string | undefined>>;
+  registerDescription?: (descriptionId: string) => () => void;
 };
 
 /** The text label associated with `Switch`. */

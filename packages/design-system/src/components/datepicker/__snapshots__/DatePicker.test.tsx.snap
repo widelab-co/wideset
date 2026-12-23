@@ -34,7 +34,7 @@ exports[`DatePicker > Snapshots > should match snapshot 1`] = `
         Pick a date
       </span>
       <div
-        class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7"
+        class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
         data-disabled="false"
         data-slot="text-input-suffix"
         role="none"
@@ -103,7 +103,7 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
           08.17.2025
         </span>
         <div
-          class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7"
+          class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
           data-disabled="false"
           data-slot="text-input-suffix"
           role="none"
@@ -132,7 +132,7 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
     style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 8px); min-width: max-content; --radix-popper-available-width: 0px; --radix-popper-available-height: -8px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px; --radix-popper-transform-origin: 0% 0px;"
   >
     <div
-      class="rounded-ws-container-lg flex flex-col bg-ws-static-overlay text-ws-static-base shadow-ws-high z-ws-popout outline-hidden transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick) w-auto"
+      class="rounded-ws-container-lg flex flex-col bg-ws-static-overlay text-ws-static-base shadow-ws-high z-ws-popout outline-hidden transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick) data-[state=closed]:fill-mode-forwards w-auto"
       data-align="start"
       data-side="bottom"
       data-slot="popup-container"
@@ -944,7 +944,7 @@ exports[`DatePicker > Snapshots > should match snapshot with selected date 1`] =
         08.17.2025
       </span>
       <div
-        class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-ws-7"
+        class="text-ws-static-subtle border-ws-static-base flex h-full shrink-0 items-center justify-center data-[disabled=true]:border-ws-static-base data-[disabled=true]:opacity-50 empty:hidden pr-(--text-input-affix-inset) [--text-input-affix-inset:var(--spacing-ws-7)] [&:has(>[data-affix-content=icon-button])]:[--text-input-affix-inset:var(--spacing-ws-3)]"
         data-disabled="false"
         data-slot="text-input-suffix"
         role="none"

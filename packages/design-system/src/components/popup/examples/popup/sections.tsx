@@ -1,4 +1,4 @@
-/** Header, content and footer are each optional. Add the footer when the popup asks for a decision, and drop it when the popup only shows information or applies changes as the user makes them. The title is not linked to the popup for screen readers: point `aria-labelledby` on the container at it, or give the container an `aria-label`. */
+/** Header, content and footer are each optional. Add the footer when the popup asks for a decision, and drop it when the popup only shows information or applies changes as the user makes them. `Popup.Title` names the popup. Pass `aria-label` to the container when there is no visible title. */
 import { Button, Popup } from '@wideset/react';
 
 const frame =

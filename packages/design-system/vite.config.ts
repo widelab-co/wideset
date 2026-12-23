@@ -181,13 +181,15 @@ export default defineConfig(({ mode }) => {
 
               // `extraSources` is appended, never prepended: the entry's own @import statements
               // must stay above every other statement (see the comment at the top of index.css).
+              // Keep: without it, the reset overrides component styles in consumers' Vite builds.
+              const layerOrder = '@layer properties, theme, base, components, utilities;\n';
               const compile = async (entry: string, extraSources = '') => {
                 const from = resolve(stylesSrcDir, entry);
                 const { css } = await postcss([tailwindcssPlugin()]).process(
                   readFileSync(from, 'utf-8') + extraSources,
                   { from, to: resolve(distDir, entry) },
                 );
-                return css;
+                return layerOrder + css;
               };
 
               // styles.css: tokens, component CSS and used Tailwind classes. No preflight, no font.
