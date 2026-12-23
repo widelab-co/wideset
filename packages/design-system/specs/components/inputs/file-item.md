@@ -110,7 +110,7 @@ storybook: form-fileupload-fileitem--default
 ## Gotchas
 
 - `FileItem.Error` needs `hasError` on the row: without it the headline shows in an untinted row
-  with no icon (a warning in development).
+  with no icon (a console warning).
 - `onRemove` only fires; removing the row from your state is your job.
 
 ## API
