@@ -43,7 +43,8 @@ export function DeleteAccountModal({
           </Modal.Description>
         </Modal.Header>
         <Modal.Body>
-          <FormField label={`To confirm, type “${email}”`} htmlFor={inputId}>
+          <FormField>
+            <FormField.Label htmlFor={inputId}>{`To confirm, type “${email}”`}</FormField.Label>
             <TextInput
               id={inputId}
               type="email"

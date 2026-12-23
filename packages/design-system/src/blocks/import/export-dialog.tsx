@@ -48,7 +48,8 @@ function ExportForm({ total, onExport }: ExportFormProps) {
         </Modal.Description>
       </Modal.Header>
       <Modal.Body className="gap-ws-11 flex flex-col">
-        <FormField label="Customers" id={`${id}-scope`} WrapperComponent="fieldset">
+        <FormField WrapperComponent="fieldset">
+          <FormField.Label id={`${id}-scope`}>Customers</FormField.Label>
           <RadioButtonGroup
             aria-labelledby={`${id}-scope`}
             value={scope}
@@ -62,7 +63,8 @@ function ExportForm({ total, onExport }: ExportFormProps) {
             />
           </RadioButtonGroup>
         </FormField>
-        <FormField label="Fields" id={`${id}-fields`} WrapperComponent="fieldset">
+        <FormField WrapperComponent="fieldset">
+          <FormField.Label id={`${id}-fields`}>Fields</FormField.Label>
           <CheckboxGroup aria-labelledby={`${id}-fields`} className="grid grid-cols-2">
             {fields.map((field) => (
               <Checkbox

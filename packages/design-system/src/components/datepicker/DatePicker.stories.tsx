@@ -214,18 +214,10 @@ export const Composition: Story = {
   },
   args: { ...Default.args },
   render: (args) => (
-    <FormField
-      label="Due date"
-      htmlFor="due-date"
-      helperText="Choose a working day."
-      helperTextId="due-date-help"
-    >
-      <DatePicker
-        {...args}
-        id="due-date"
-        aria-describedby="due-date-help"
-        disabledDates={{ dayOfWeek: [0, 6] }}
-      />
+    <FormField>
+      <FormField.Label htmlFor="due-date">Due date</FormField.Label>
+      <DatePicker {...args} id="due-date" disabledDates={{ dayOfWeek: [0, 6] }} />
+      <FormField.Description>Choose a working day.</FormField.Description>
     </FormField>
   ),
 };

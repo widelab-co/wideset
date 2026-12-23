@@ -28,7 +28,8 @@ storybook: components-checkbox-checkboxgroup--default
 ## Anatomy
 
 ```tsx
-<FormField label="Notify me by" id="notify-label">
+<FormField>
+  <FormField.Label id="notify-label">Notify me by</FormField.Label>
   <CheckboxGroup aria-labelledby="notify-label">
     <Checkbox label="Email" description="A daily digest at 8:00" defaultChecked />
     <Checkbox label="Push" description="Mentions and replies only" defaultChecked />

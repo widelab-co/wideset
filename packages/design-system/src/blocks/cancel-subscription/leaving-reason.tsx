@@ -43,7 +43,10 @@ export function LeavingReason({
         ))}
       </RadioButtonGroup>
       {reason === 'other' && (
-        <FormField label="What should we know?" suffix="(optional)" htmlFor={noteId}>
+        <FormField>
+          <FormField.Label htmlFor={noteId}>
+            What should we know? <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+          </FormField.Label>
           <Textarea
             id={noteId}
             name="note"

@@ -24,11 +24,8 @@ export function InventorySection({ id, draft, onChange }: InventorySectionProps)
   return (
     <FormSection title="Inventory" description="How Orbit keeps count of what is on the shelf.">
       <div className="gap-x-ws-9 grid grid-cols-2 items-start">
-        <FormField
-          label="SKU"
-          htmlFor={`${id}-sku`}
-          helperText="The stock number on packing slips and invoices."
-        >
+        <FormField>
+          <FormField.Label htmlFor={`${id}-sku`}>SKU</FormField.Label>
           <TextInput
             id={`${id}-sku`}
             name="sku"
@@ -37,8 +34,12 @@ export function InventorySection({ id, draft, onChange }: InventorySectionProps)
             value={draft.sku}
             onChange={(event) => onChange({ sku: event.target.value.toUpperCase() })}
           />
+          <FormField.Description>
+            The stock number on packing slips and invoices.
+          </FormField.Description>
         </FormField>
-        <FormField label="Stock" htmlFor={`${id}-stock`} helperText={stockHelp}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-stock`}>Stock</FormField.Label>
           <TextInput
             id={`${id}-stock`}
             name="stock"
@@ -52,6 +53,7 @@ export function InventorySection({ id, draft, onChange }: InventorySectionProps)
           >
             <TextInput.Input className="tabular-nums" />
           </TextInput>
+          <FormField.Description>{stockHelp}</FormField.Description>
         </FormField>
       </div>
       {/* Sent with the form, so a checkbox: a switch would promise it applies at once. */}

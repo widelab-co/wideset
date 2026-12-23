@@ -105,6 +105,6 @@ Every region that shows data has these states, and each gets the same care as th
 Wideset has no `EmptyState`, `Skeleton` or `Spinner`: compose the empty state from an icon, a `typography-subtitle-xs`
 title, a `typography-body-md text-ws-static-subtle` line and one `Button`, centred in the region.
 
-Feedback goes where the problem is: a field error under the field (`FormField errorText`), a form
+Feedback goes where the problem is: a field error under the field (`FormField.Error`), a form
 or section problem at its top (`InlineAlert`), a product-wide problem at the top of the page
 (`SystemAlert`), the result of an action in a Toast. Never the only copy of an error in a Toast.

@@ -15,7 +15,7 @@ Before writing UI, load the `wideset-build` skill. Its specs say which component
 3. **Compose, do not rebuild.** Use Wideset's components and subcomponents (`Card.Header`, `Modal.Content`) before writing your own. Overlay triggers use `asChild`. In Next.js Server Components use named exports (`CardHeader`).
 4. **Icons are Remix components passed as props**, from `@remixicon/react`: `<IconButton icon={RiAddLine} aria-label="Add" />`. In a Server Component pass the element instead: `icon={<RiAddLine />}`. No inline `<svg>`, no other icon library.
 5. **One primary action per view.** Hierarchy comes from type and space, colour carries meaning, and cards do not nest.
-6. **Forms: two things that compile and fail.** `FormField errorText={…}` does not turn the control red: also set `variant={error ? 'danger' : 'primary'}` on it. A `CheckboxGroup` or `RadioButtonGroup` has no name: `<FormField label="Notify me by" id="notify" WrapperComponent="fieldset"><CheckboxGroup aria-labelledby="notify">`.
+6. **Forms: two things that compile and fail.** Pair `FormField.Error` with `invalid={Boolean(error)}` on the field and `variant={error ? 'danger' : 'primary'}` on the control. Name a `CheckboxGroup` or `RadioButtonGroup` with `aria-label` or point its `aria-labelledby` to the `id` on `FormField.Label`.
 7. **The screen holds the state.** Components own only open, hover and focus. Data, selection, filters and pages live in the screen, and `open` does not reset what is inside an overlay.
 
 ## Tokens

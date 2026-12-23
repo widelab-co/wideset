@@ -28,7 +28,8 @@ export function MeetingPane({ typeId, onTypeChange, place, onPlaceChange }: Meet
 
   return (
     <div className="gap-ws-11 flex flex-col">
-      <FormField label="Meeting" htmlFor={typeField}>
+      <FormField>
+        <FormField.Label htmlFor={typeField}>Meeting</FormField.Label>
         <Select
           id={typeField}
           size="sm"
@@ -46,7 +47,8 @@ export function MeetingPane({ typeId, onTypeChange, place, onPlaceChange }: Meet
         <PeopleList people={attendees} labelledBy={whoId} />
       </div>
 
-      <FormField label="Where" htmlFor={placeField} helperText={detail}>
+      <FormField>
+        <FormField.Label htmlFor={placeField}>Where</FormField.Label>
         <Select
           id={placeField}
           size="sm"
@@ -55,6 +57,7 @@ export function MeetingPane({ typeId, onTypeChange, place, onPlaceChange }: Meet
           value={place}
           onValueChange={onPlaceChange}
         />
+        <FormField.Description>{detail}</FormField.Description>
       </FormField>
     </div>
   );

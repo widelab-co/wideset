@@ -13,8 +13,10 @@ Wideset has no `Form` component: a native `<form>` holds `FormField`s, each wrap
 ```
 form (noValidate, onSubmit)                     — flex column, gap-ws-11
 ├ InlineAlert status="error" persistent         — only after a failed save, first
-├ FormField label htmlFor required errorText    — one per field
-│ └ TextInput | Textarea | Select (id, name, required, variant)
+├ FormField                                    — one per field
+│ ├ FormField.Label
+│ ├ TextInput | Textarea | Select (id, name, required, variant)
+│ └ FormField.Description or FormField.Error
 ├ FormField WrapperComponent="fieldset"         — a group of Checkbox / RadioButton, named by aria-labelledby
 └ div (actions, right-aligned)                  — Cancel (secondary border) + submit (primary)
 on success → useToast().showToast({ status: 'success' })
@@ -80,16 +82,17 @@ export function ProjectForm({
           <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
         </InlineAlert>
       )}
-      <FormField label="Project name" htmlFor="name" required errorText={errors.name}>
+      <FormField invalid={Boolean(errors.name)}>
+        <FormField.Label htmlFor="name" required>
+          Project name
+        </FormField.Label>
         <TextInput id="name" name="name" required variant={errors.name ? 'danger' : 'primary'} />
+        <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
-      <FormField
-        label="Owner email"
-        htmlFor="email"
-        required
-        helperText="We send status updates here."
-        errorText={errors.email}
-      >
+      <FormField invalid={Boolean(errors.email)}>
+        <FormField.Label htmlFor="email" required>
+          Owner email
+        </FormField.Label>
         <TextInput
           id="email"
           name="email"
@@ -98,8 +101,11 @@ export function ProjectForm({
           placeholder="name@company.com"
           variant={errors.email ? 'danger' : 'primary'}
         />
+        <FormField.Description>We send status updates here.</FormField.Description>
+        <FormField.Error>{errors.email}</FormField.Error>
       </FormField>
-      <FormField label="Team" htmlFor="team">
+      <FormField>
+        <FormField.Label htmlFor="team">Team</FormField.Label>
         <Select
           id="team"
           name="team"
@@ -110,8 +116,10 @@ export function ProjectForm({
           ]}
         />
       </FormField>
-      <FormField label="Description" htmlFor="description" helperText="Shown on the project card.">
+      <FormField>
+        <FormField.Label htmlFor="description">Description</FormField.Label>
         <Textarea id="description" name="description" rows={4} />
+        <FormField.Description>Shown on the project card.</FormField.Description>
       </FormField>
       <div className="gap-ws-5 flex justify-end">
         <Button variant="secondary" preset="border" onClick={onCancel}>
@@ -135,7 +143,8 @@ export function ProjectForm({
   `<legend>`): give the label an `id` and point the group at it, or the group has no accessible name.
 
   ```tsx
-  <FormField label="Notify me by" id="notify-label" WrapperComponent="fieldset">
+  <FormField WrapperComponent="fieldset">
+    <FormField.Label id="notify-label">Notify me by</FormField.Label>
     <CheckboxGroup aria-labelledby="notify-label">
       <Checkbox label="Email" description="A daily digest" />
       <Checkbox label="SMS" description="Security alerts only" />
@@ -152,7 +161,7 @@ export function ProjectForm({
   In a `Modal` the `<form>` can instead wrap `Modal.Header`, `Modal.Body` and `Modal.Footer`
   inside `Modal.Content`, so Enter submits. Hold the field state above the modal and reset it when
   it opens ([composition](composition.md)).
-- **Warnings.** FormField has no warning state; put advisory text in `helperText`.
+- **Warnings.** FormField has no warning state; put advisory text in `FormField.Description`.
 
 ## Behaviour
 
@@ -189,8 +198,7 @@ above it that lists what to fix.
 **Fields.**
 
 - One column. Ask only for what you need; each field costs completions.
-- Mark the exception: when most fields are required, mark the optional ones with `FormField`
-  `suffix="(optional)"`; otherwise use `required`.
+- When most fields are required, mark the optional ones with `FormField.LabelSuffix` inside the label.
 - Set the `type` and `autoComplete` of each input (`email`, `tel`, `organization`): they change
   the mobile keyboard and autofill. Size a field by its content: a postcode is short.
 - Fewer than five visible options → `RadioButtonGroup`; more → `Select`
@@ -201,13 +209,13 @@ keep the input when the user goes back. A sticky footer belongs only on long pag
 
 ## Accessibility
 
-- `htmlFor` on `FormField` must equal the control's `id`; that is the label link.
-- `FormField` sets `aria-describedby` (helper or error) and `aria-invalid` on a single child
-  control. It cannot do this through a wrapper `div` or a Fragment.
-- `required` on `FormField` only draws the asterisk; set `required` on the control too.
-- The red look is yours: `errorText` on `FormField` never turns the border red. Every field that can
-  show an error sets `variant={error ? 'danger' : 'primary'}` on its control (`TextInput`,
-  `Textarea`, `Select`, `Checkbox`), not only the examples above that have `errorText` today.
+- A `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` links to its label
+  automatically. For any other control, match `htmlFor` on `FormField.Label` to the control's `id`.
+- Set `invalid` on the field while it has an error: it shows `FormField.Error` and gives
+  Wideset controls `aria-describedby` and `aria-invalid`. Supply those attributes explicitly
+  on native controls.
+- `required` on `FormField.Label` draws the asterisk. Set `required` on the control too.
+- Set `variant={error ? 'danger' : 'primary'}` on the control to style errors.
 - A `CheckboxGroup` or `RadioButtonGroup` needs `aria-labelledby` (the label's `id`) or `aria-label`.
 - After a failed submit, move focus to the first invalid field. A save failure in an
   `InlineAlert status="error"` is announced (`role="alert"`).
@@ -217,7 +225,7 @@ keep the input when the user goes back. A sticky footer belongs only on long pag
 
 - `<Button>` without `type="submit"` as the submit: Button defaults to `type="button"` and
   won't submit.
-- Errors only in a toast or a top banner; field errors belong to the field (`errorText`).
+- Errors only in a toast or a top banner; field errors belong to the field (`FormField.Error`).
 - A disabled submit button as the only hint that something is wrong; validate on submit and
   say what to fix.
 - `placeholder` as the label.

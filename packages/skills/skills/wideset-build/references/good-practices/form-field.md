@@ -16,21 +16,19 @@
 ## Do / Don't
 
 ```tsx
-// Do: a group in a fieldset, named on the group itself
-<FormField label="Payment method" WrapperComponent="fieldset" helperText="Pick one.">
-  <RadioButton.Group aria-label="Payment method" defaultValue="card">
+// Do: give the group a visible label and use it to name the group.
+<FormField WrapperComponent="fieldset">
+  <FormField.Label id="payment-method">Payment method</FormField.Label>
+  <RadioButton.Group aria-labelledby="payment-method" defaultValue="card">
     <RadioButton value="card" label="Card" />
     <RadioButton value="bank-transfer" label="Bank transfer" />
   </RadioButton.Group>
+  <FormField.Description>Pick one.</FormField.Description>
 </FormField>
 
-// Don't: label not linked, red border with no reason
-<FormField label="Email">
-  <TextInput variant="danger" />
-</FormField>
-
-// Don't: two controls under one label; the label names only one of them
-<FormField label="Name" htmlFor="first" helperText="As on your ID.">
+// Don't: put two inputs under a single field label.
+<FormField>
+  <FormField.Label>Name</FormField.Label>
   <TextInput id="first" />
   <TextInput id="last" />
 </FormField>
@@ -38,20 +36,13 @@
 
 ## Gotchas
 
-- Props other than `className`, `variant`, `WrapperComponent`, the texts, `helperTextId`,
-  `suffix`, `tooltip`, `tooltipAriaLabel` and `aside` go to the label part, and HTML attributes
-  among them (`htmlFor`, `id`, `data-*`) land on the `<label>` when it renders. Only `className`
-  and the `ref` reach the root.
-- Wideset text inputs, selects, pickers, checkboxes, switches, sliders and groups are wired
-  wherever they sit in `children`, wrapped in your own component or not. A group (`CheckboxGroup`,
-  `RadioButton.Group`, `SegmentedControl`) takes the link, not its items; a control inside a
-  Popup, Modal, StatusModal, Sidepanel or menu opened from the field is not linked. `FileUpload` is not wired:
-  pass it `aria-describedby={helperTextId}` yourself. A `RadioButton.Group asChild` whose child
-  sets its own `aria-describedby` or `aria-invalid` keeps the child's values, not the field's.
-- A plain element (`<input>`, `<div>`) is wired only as the single child (not a Fragment):
-  FormField adds its helper text id to the element's own `aria-describedby` and sets
-  `aria-invalid` while an error shows. Controls inside that element are then not linked. Your own component that renders a plain element is wired only if it passes those
-  props on to it.
-- The wider group spacing applies only when `Checkbox.Group` or `RadioButton.Group` is the direct
-  child. A group inside a wrapper element gets the regular field spacing.
-- `errorText` is a string; pass `''` or `undefined` to clear it.
+- Wideset controls that support FormField receive the description or error relationship
+  automatically. The relationship applies to a radio or checkbox group as a whole and
+  stays within the field when the control opens an overlay.
+- `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
+  state that holds the message.
+- With a native input or a custom control, put an `id` on a `span` inside the message and pass
+  it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
+- Only the first control in a field connects to the label. For several inputs under one label,
+  use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
+  `aria-label`.

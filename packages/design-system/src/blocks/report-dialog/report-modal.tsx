@@ -107,11 +107,8 @@ function ReportForm({ item, onSend }: { item: Reportable; onSend: (report: Repor
       <Modal.Body className="gap-ws-11 flex flex-col">
         <QuotedItem item={item} />
 
-        <FormField
-          label="Why are you reporting it?"
-          id={`${id}-reason`}
-          WrapperComponent="fieldset"
-        >
+        <FormField WrapperComponent="fieldset">
+          <FormField.Label id={`${id}-reason`}>Why are you reporting it?</FormField.Label>
           <RadioButtonGroup
             aria-labelledby={`${id}-reason`}
             value={reason ?? ''}
@@ -126,13 +123,13 @@ function ReportForm({ item, onSend }: { item: Reportable; onSend: (report: Repor
           </RadioButtonGroup>
         </FormField>
 
-        <FormField
-          label="Details"
-          htmlFor={`${id}-details`}
-          suffix={detailsRequired ? undefined : '(optional)'}
-          required={detailsRequired}
-          errorText={error}
-        >
+        <FormField invalid={Boolean(error)}>
+          <FormField.Label htmlFor={`${id}-details`} required={detailsRequired}>
+            Details{' '}
+            <FormField.LabelSuffix>
+              {detailsRequired ? undefined : '(optional)'}
+            </FormField.LabelSuffix>
+          </FormField.Label>
           <Textarea
             ref={details}
             id={`${id}-details`}
@@ -147,6 +144,7 @@ function ReportForm({ item, onSend }: { item: Reportable; onSend: (report: Repor
               setError(undefined);
             }}
           />
+          <FormField.Error>{error}</FormField.Error>
         </FormField>
 
         <Checkbox

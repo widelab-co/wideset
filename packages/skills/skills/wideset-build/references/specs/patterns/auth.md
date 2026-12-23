@@ -135,7 +135,8 @@ export function SignInForm({
           <InlineAlert.Message>Check your connection and try again.</InlineAlert.Message>
         </InlineAlert>
       )}
-      <FormField label="E-mail or username" htmlFor={`${id}-username`} errorText={errors.username}>
+      <FormField invalid={Boolean(errors.username)}>
+        <FormField.Label htmlFor={`${id}-username`}>E-mail or username</FormField.Label>
         <TextInput
           id={`${id}-username`}
           name="username"
@@ -147,8 +148,10 @@ export function SignInForm({
           variant={errors.username ? 'danger' : 'primary'}
           onChange={() => clear('username')}
         />
+        <FormField.Error>{errors.username}</FormField.Error>
       </FormField>
-      <FormField label="Password" htmlFor={`${id}-password`} errorText={errors.password}>
+      <FormField invalid={Boolean(errors.password)}>
+        <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}
           name="password"
@@ -158,6 +161,7 @@ export function SignInForm({
           variant={errors.password ? 'danger' : 'primary'}
           onChange={() => clear('password')}
         />
+        <FormField.Error>{errors.password}</FormField.Error>
       </FormField>
       <Checkbox name="remember" label="Keep me signed in" />
       <Button type="submit" size="lg" className="w-full" disabled={busy}>
@@ -185,7 +189,7 @@ export function SignInForm({
 
   An identifier also takes `autoCapitalize="none"` and `spellCheck={false}`. A new password takes
   `minLength`, so a password manager generates one the form accepts, and says the rule in
-  `helperText` before anyone types.
+  `FormField.Description` before anyone types.
 
 - **Password managers** need a real `<form>` with a `type="submit"` button, stable `name`s, the
   username and password in the same form, and paste left alone. Never block paste, split one
@@ -194,7 +198,7 @@ export function SignInForm({
 - **Terms** on sign up are a `Checkbox`, not a `Switch` (they are read with the form), unticked,
   with the documents as links in its label. Checked on submit like a field.
 - **Errors.** On submit, say at each field what is missing or malformed, in `FormField`
-  `errorText` with the control's `variant="danger"`, and move focus to the first. Clear a field's
+  `FormField.Error` with the control's `variant="danger"`, and move focus to the first. Clear a field's
   error as soon as it is typed into; never validate while someone types. The server's answer is
   different: a wrong pair is one `InlineAlert` above the fields ("That e-mail and password don't
   match"), never "No account with this e-mail" or a red password field, which tell an attacker
@@ -213,7 +217,8 @@ import { useState } from 'react';
 export function NewPassword() {
   const [shown, setShown] = useState(false);
   return (
-    <FormField label="Password" htmlFor="new-password" helperText="At least 8 characters.">
+    <FormField>
+      <FormField.Label htmlFor="new-password">Password</FormField.Label>
       <TextInput
         id="new-password"
         name="password"
@@ -230,6 +235,7 @@ export function NewPassword() {
           />
         </TextInput.Suffix>
       </TextInput>
+      <FormField.Description>At least 8 characters.</FormField.Description>
     </FormField>
   );
 }

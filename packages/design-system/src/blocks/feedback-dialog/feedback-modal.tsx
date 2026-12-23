@@ -95,11 +95,10 @@ function FeedbackForm({ page, onSend }: { page: string; onSend: (feedback: Feedb
         </Modal.Description>
       </Modal.Header>
       <Modal.Body className="gap-ws-11 flex flex-col">
-        <FormField
-          label={`How easy is ${product.name} to use?`}
-          id={`${id}-score`}
-          WrapperComponent="fieldset"
-        >
+        <FormField WrapperComponent="fieldset">
+          <FormField.Label
+            id={`${id}-score`}
+          >{`How easy is ${product.name} to use?`}</FormField.Label>
           <SegmentedControl
             variant="fullWidth"
             aria-labelledby={`${id}-score`}
@@ -114,7 +113,8 @@ function FeedbackForm({ page, onSend }: { page: string; onSend: (feedback: Feedb
           </SegmentedControl>
         </FormField>
 
-        <FormField label="What is it about?" htmlFor={`${id}-topic`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-topic`}>What is it about?</FormField.Label>
           <Select
             id={`${id}-topic`}
             preset="border"
@@ -126,7 +126,8 @@ function FeedbackForm({ page, onSend }: { page: string; onSend: (feedback: Feedb
           />
         </FormField>
 
-        <FormField label="A few words" htmlFor={`${id}-words`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-words`}>A few words</FormField.Label>
           <Textarea
             id={`${id}-words`}
             rows={4}

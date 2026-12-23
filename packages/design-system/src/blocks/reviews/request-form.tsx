@@ -36,16 +36,8 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
 
   return (
     <form id={id} noValidate onSubmit={send} className="gap-ws-11 flex flex-col">
-      <FormField
-        label="Customer"
-        htmlFor={`${id}-customer`}
-        errorText={error}
-        helperText={
-          request
-            ? `Goes to ${request.person}, the contact on ${request.deal}, closed ${formatDate(request.closed)}.`
-            : 'Customers with a closed deal and no review yet.'
-        }
-      >
+      <FormField invalid={Boolean(error)}>
+        <FormField.Label htmlFor={`${id}-customer`}>Customer</FormField.Label>
         <Select
           id={`${id}-customer`}
           name="customer"
@@ -60,8 +52,17 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
           }}
           variant={error ? 'danger' : 'primary'}
         />
+        <FormField.Description>
+          {request
+            ? `Goes to ${request.person}, the contact on ${request.deal}, closed ${formatDate(request.closed)}.`
+            : 'Customers with a closed deal and no review yet.'}
+        </FormField.Description>
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
-      <FormField label="Message" suffix="(optional)" htmlFor={`${id}-message`}>
+      <FormField>
+        <FormField.Label htmlFor={`${id}-message`}>
+          Message <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+        </FormField.Label>
         <Textarea
           id={`${id}-message`}
           name="message"
@@ -72,8 +73,11 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
           onChange={(event) => setMessage(event.target.value)}
         />
       </FormField>
-      <FormField label="What the customer sees">
-        <RequestPreview message={message} />
+      <FormField>
+        <FormField.Label id={`${id}-preview-label`}>What the customer sees</FormField.Label>
+        <div role="group" aria-labelledby={`${id}-preview-label`}>
+          <RequestPreview message={message} />
+        </div>
       </FormField>
     </form>
   );

@@ -60,7 +60,8 @@ export function SignUpForm() {
       <h1 id={`${id}-title`} className="typography-title-md text-ws-static-strong mb-ws-5">
         Create a Wideset account
       </h1>
-      <FormField label="Full name" htmlFor={`${id}-name`} errorText={errors.name}>
+      <FormField invalid={Boolean(errors.name)}>
+        <FormField.Label htmlFor={`${id}-name`}>Full name</FormField.Label>
         <TextInput
           id={`${id}-name`}
           name="name"
@@ -72,8 +73,10 @@ export function SignUpForm() {
           // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
+        <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
-      <FormField label="Work e-mail" htmlFor={`${id}-email`} errorText={errors.email}>
+      <FormField invalid={Boolean(errors.email)}>
+        <FormField.Label htmlFor={`${id}-email`}>Work e-mail</FormField.Label>
         <TextInput
           id={`${id}-email`}
           name="email"
@@ -86,13 +89,10 @@ export function SignUpForm() {
           variant={errors.email ? 'danger' : 'primary'}
           onChange={() => clear('email')}
         />
+        <FormField.Error>{errors.email}</FormField.Error>
       </FormField>
-      <FormField
-        label="Password"
-        htmlFor={`${id}-password`}
-        helperText={`At least ${MIN_PASSWORD_LENGTH} characters.`}
-        errorText={errors.password}
-      >
+      <FormField invalid={Boolean(errors.password)}>
+        <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}
           name="password"
@@ -112,9 +112,11 @@ export function SignUpForm() {
             />
           </TextInput.Suffix>
         </TextInput>
+        <FormField.Description>{`At least ${MIN_PASSWORD_LENGTH} characters.`}</FormField.Description>
+        <FormField.Error>{errors.password}</FormField.Error>
       </FormField>
       {/* FormField draws the terms' error under the box; the checkbox carries its own label. */}
-      <FormField label={null} errorText={errors.terms}>
+      <FormField invalid={Boolean(errors.terms)}>
         <Checkbox
           id={`${id}-terms`}
           name="terms"
@@ -126,6 +128,7 @@ export function SignUpForm() {
             <TextLink href={ROUTES.privacy}>Privacy Policy</TextLink>
           </Checkbox.Label>
         </Checkbox>
+        <FormField.Error>{errors.terms}</FormField.Error>
       </FormField>
       <Button type="submit" size="lg" className="w-full">
         Create account

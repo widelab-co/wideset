@@ -31,7 +31,8 @@ storybook: components-datepicker--default
 A single component; the trigger and the popup calendar are built in.
 
 ```tsx
-<FormField label="Due date" htmlFor="due-date">
+<FormField>
+  <FormField.Label htmlFor="due-date">Due date</FormField.Label>
   <DatePicker id="due-date" placeholder="Pick a due date" defaultSelected="2026-11-03" />
 </FormField>
 ```
@@ -66,9 +67,9 @@ Calendar options such as `weekStartsOn` and `numberOfMonths` pass through to the
 
 ## Accessibility
 
-- Name the trigger: `id` plus a `<label htmlFor>` (or `FormField` `htmlFor`), or `aria-label`.
+- Name the trigger: `id` plus a `<label htmlFor>` (or `FormField.Label htmlFor`), or `aria-label`.
   Once named, the chosen date is announced as its description.
-- `FormField` with `errorText` links the message and sets `aria-invalid`; red alone tells a screen
+- An `invalid` `FormField` with `FormField.Error` links the message and sets `aria-invalid`; red alone tells a screen
   reader nothing, so pair `variant="danger"` with an error message.
 
 ## Do / Don't

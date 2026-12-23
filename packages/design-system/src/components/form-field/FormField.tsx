@@ -1,138 +1,76 @@
-import * as React from 'react';
+import type { Ref } from 'react';
+import { useId, useMemo } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { FieldLabel } from '../field-label/FieldLabel';
-import { HelperText } from '../helper-text/HelperText';
 import {
+  createControlIdClaim,
   FormFieldControlProvider,
-  FormFieldControlReset,
-  mergeFormFieldAria,
+  FormFieldProvider,
 } from './FormField.context';
-import { hasContent } from './FormField.logic';
-import type { FormFieldProps } from './FormField.types';
-import {
-  formFieldContentVariants,
-  formFieldLabelRowVariants,
-  formFieldLabelVariants,
-  formFieldVariants,
-} from './FormField.variants';
+import type { FormFieldProps, FormFieldWithSubComponents } from './FormField.types';
+import { formFieldVariants } from './FormField.variants';
+import { FormFieldAside } from './FormFieldAside';
+import { FormFieldDescription } from './FormFieldDescription';
+import { FormFieldError } from './FormFieldError';
+import { FormFieldLabel } from './FormFieldLabel';
+import { FormFieldLabelSuffix } from './FormFieldLabelSuffix';
+import { FormFieldTooltip } from './FormFieldTooltip';
 
-export const FormField = React.forwardRef<HTMLDivElement | HTMLFieldSetElement, FormFieldProps>(
-  (
-    {
-      children,
-      variant = 'vertical',
-      className,
-      WrapperComponent = 'div',
-      errorText,
-      helperText,
-      helperTextId: helperTextIdProp,
-      label,
-      suffix,
-      tooltip,
-      tooltipAriaLabel,
-      aside,
-      ...props
-    },
-    ref,
-  ) => {
-    const hasLabel = hasContent(label);
-    const hasTooltip = hasContent(tooltip);
-    const hasAside = hasContent(aside);
-    const hasLabelRow = hasLabel || hasTooltip || hasAside;
-    const generatedHelperTextId = React.useId();
-    const helperTextId = helperTextIdProp || generatedHelperTextId;
-    const hasHelperText = Boolean(errorText || helperText);
+const FormField = (({
+  children,
+  variant,
+  invalid = false,
+  WrapperComponent: Root = 'div',
+  className,
+  ref,
+  ...props
+}: FormFieldProps) => {
+  const baseId = useId();
+  const controlId = Root === 'fieldset' ? undefined : `${baseId}-control`;
+  const descriptionId = `${baseId}-description`;
+  const errorId = `${baseId}-error`;
 
-    const helperTextComponent = hasHelperText ? (
-      <HelperText
-        key={errorText ? 'error' : 'helper'}
-        state={errorText ? 'error' : 'default'}
-        showIcon={!!errorText}
-        id={helperTextId}
-      >
-        {errorText || helperText}
-      </HelperText>
-    ) : null;
+  const field = useMemo(
+    () => ({ invalid, labelFor: controlId, descriptionId, errorId }),
+    [controlId, descriptionId, errorId, invalid],
+  );
+  const claim = useMemo(() => createControlIdClaim(), []);
+  const control = useMemo(
+    () => ({ helperTextId: invalid ? errorId : descriptionId, invalid, controlId, claim }),
+    [claim, controlId, descriptionId, errorId, invalid],
+  );
 
-    const controlContext = React.useMemo(
-      () => ({
-        helperTextId: hasHelperText ? helperTextId : undefined,
-        invalid: Boolean(errorText),
-      }),
-      [hasHelperText, helperTextId, errorText],
-    );
-
-    const linkedChild =
-      hasHelperText &&
-      React.isValidElement<React.AriaAttributes>(children) &&
-      children.type !== React.Fragment
-        ? React.cloneElement(children, mergeFormFieldAria(children.props, controlContext))
-        : children;
-    const control =
-      React.isValidElement(children) && typeof children.type === 'string' ? (
-        <FormFieldControlReset>{linkedChild}</FormFieldControlReset>
-      ) : (
-        linkedChild
-      );
-
-    const content = (
-      <>
-        {(hasLabelRow || variant === 'horizontal') && (
-          <div data-slot="form-field-label-content" className={formFieldLabelVariants({ variant })}>
-            {hasLabelRow && (
-              <div data-slot="form-field-label-row" className={formFieldLabelRowVariants()}>
-                {hasLabel && (
-                  <FieldLabel {...props}>
-                    {label}
-                    <FieldLabel.RequiredIndicator />
-                    {hasContent(suffix) && (
-                      <>
-                        {' '}
-                        <FieldLabel.Suffix>{suffix}</FieldLabel.Suffix>
-                      </>
-                    )}
-                  </FieldLabel>
-                )}
-                {hasTooltip && (
-                  <FieldLabel.Tooltip aria-label={tooltipAriaLabel}>{tooltip}</FieldLabel.Tooltip>
-                )}
-                {hasAside && <FieldLabel.Aside>{aside}</FieldLabel.Aside>}
-              </div>
-            )}
-            {variant === 'horizontal' && helperTextComponent}
-          </div>
-        )}
-        <div data-slot="form-field-content" className={formFieldContentVariants({ variant })}>
-          <FormFieldControlProvider value={controlContext}>{control}</FormFieldControlProvider>
-          {variant === 'vertical' && helperTextComponent}
-        </div>
-      </>
-    );
-    const combinedClassName = cn(formFieldVariants({ variant }), className);
-
-    if (WrapperComponent === 'fieldset') {
-      return (
-        <fieldset
-          ref={ref as React.Ref<HTMLFieldSetElement>}
+  return (
+    <FormFieldProvider value={field}>
+      <FormFieldControlProvider value={control}>
+        <Root
+          ref={ref as Ref<HTMLDivElement & HTMLFieldSetElement>}
           data-slot="form-field"
-          className={combinedClassName}
+          className={cn(formFieldVariants({ variant }), className)}
+          {...props}
         >
-          {content}
-        </fieldset>
-      );
-    }
-
-    return (
-      <div
-        ref={ref as React.Ref<HTMLDivElement>}
-        data-slot="form-field"
-        className={combinedClassName}
-      >
-        {content}
-      </div>
-    );
-  },
-);
+          {children}
+        </Root>
+      </FormFieldControlProvider>
+    </FormFieldProvider>
+  );
+}) as FormFieldWithSubComponents;
 
 FormField.displayName = 'FormField';
+
+FormField.Label = FormFieldLabel;
+FormField.LabelSuffix = FormFieldLabelSuffix;
+FormField.Tooltip = FormFieldTooltip;
+FormField.Aside = FormFieldAside;
+FormField.Description = FormFieldDescription;
+FormField.Error = FormFieldError;
+
+export {
+  FormField,
+  FormFieldAside,
+  FormFieldDescription,
+  FormFieldError,
+  FormFieldLabel,
+  FormFieldLabelSuffix,
+  FormFieldTooltip,
+};
