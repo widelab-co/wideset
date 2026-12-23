@@ -347,20 +347,29 @@ export const Types: Story = exampleStory(TypesExample, typesSource);
 
 export const RowsPerPage: Story = exampleStory(RowsPerPageExample, rowsPerPageSource);
 
-const withoutLinkNavigation: Decorator = (Story) => (
-  <div role="presentation" onClick={(event) => event.preventDefault()}>
+const withHashLinksInPreview: Decorator = (Story) => (
+  <div
+    role="presentation"
+    onClick={(event) => {
+      const link = (event.target as Element).closest('a');
+      if (!link) return;
+      // Keep: the preview's <base target="_parent"> opens hash links in the whole Storybook.
+      event.preventDefault();
+      if (link.hash) window.location.hash = link.hash;
+    }}
+  >
     <Story />
   </div>
 );
 
 export const PageLinks: Story = {
   ...exampleStory(PageLinksExample, pageLinksSource),
-  decorators: [withoutLinkNavigation],
+  decorators: [withHashLinksInPreview],
 };
 
 export const PageLinksOverflow: Story = {
   ...exampleStory(PageLinksOverflowExample, pageLinksOverflowSource),
-  decorators: [withoutLinkNavigation],
+  decorators: [withHashLinksInPreview],
 };
 
 export const WithTable: Story = {
