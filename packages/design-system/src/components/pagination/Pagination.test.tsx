@@ -168,6 +168,14 @@ describe('Pagination', () => {
       expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
       expect(screen.queryByText('Rows per page')).not.toBeInTheDocument();
     });
+
+    it('opens on the default page once the pages arrive', () => {
+      const { rerender } = render(<Pagination defaultActivePage={5} pagesCount={0} />);
+
+      rerender(<Pagination defaultActivePage={5} pagesCount={20} />);
+
+      expect(screen.getByRole('button', { name: '5', current: 'page' })).toBeInTheDocument();
+    });
   });
 
   describe('Keyboard', () => {
