@@ -2,13 +2,13 @@ import path from 'path';
 import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 
-import { componentSources, UNUSED_CLASSES } from '../../scripts/component-sources';
 import { compileCss } from '../__tests__/compile-css';
 import { componentClassUsage } from '../__tests__/component-classes';
+import { componentSources, UNUSED_CLASSES } from './component-sources';
 
 const root = path.resolve(__dirname, '../..');
 
-const WIDESET = /ws-|wds-|typography-/;
+const WIDESET = /(?:^|[^a-z])(?:ws|wds|typography)-/;
 
 const unescape = (selector: string) =>
   selector
@@ -33,15 +33,19 @@ describe('styles.css', () => {
     const shipped = utilityClasses(compileCss('index.css', '', componentSources));
 
     expect(shipped).toContain('flex');
-    expect(shipped.filter((name) => !WIDESET.test(name) && !usage.has(name))).toEqual([]);
+    expect(
+      shipped.filter((name) => !WIDESET.test(name) && !usage.has(name)),
+      'No component applies these. Add them to UNUSED_CLASSES; if one does, fix appliedClasses instead',
+    ).toEqual([]);
   }, 60_000);
 
-  it('leaves out no class that a component applies', () => {
+  it('keeps every class a component applies', () => {
     const usage = componentClassUsage(root);
-    const applied = UNUSED_CLASSES.filter((name) => usage.has(name)).map(
-      (name) => `${name}: remove it from UNUSED_CLASSES, used in ${usage.get(name)}`,
-    );
+    const applied = UNUSED_CLASSES.filter((name) => usage.has(name));
 
-    expect(applied).toEqual([]);
+    expect(
+      applied.map((name) => `${name}: ${usage.get(name)}`),
+      'Components apply these. Remove them from UNUSED_CLASSES',
+    ).toEqual([]);
   });
 });

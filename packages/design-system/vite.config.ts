@@ -8,7 +8,7 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
-import { componentSources } from './scripts/component-sources';
+import { componentSources } from './src/styles/component-sources';
 
 const require = createRequire(import.meta.url);
 const tailwindcssPlugin = require('@tailwindcss/postcss');
@@ -147,9 +147,6 @@ export default defineConfig(({ mode }) => {
                 });
               }
 
-              // Tailwind v4: @tailwindcss/postcss ignores the JS `content` option.
-              // Inject an @source inline(...) directive so the generated utility classes
-              // are included in the output without writing a temporary file.
               // Opt-in font classes: no component uses them (components inherit the page font),
               // but README and the Storybook docs tell consumers to reach for them.
               utilityClassNames.add('font-ws-sans');
@@ -157,6 +154,9 @@ export default defineConfig(({ mode }) => {
               utilityClassNames.add('font-ws-body');
               utilityClassNames.add('font-ws-mono');
 
+              // Tailwind v4: @tailwindcss/postcss ignores the JS `content` option.
+              // Inject an @source inline(...) directive so the generated utility classes
+              // are included in the output without writing a temporary file.
               const inlineSource =
                 `\n@source inline("${Array.from(utilityClassNames).join(' ')}");\n` +
                 componentSources;

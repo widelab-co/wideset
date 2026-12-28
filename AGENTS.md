@@ -64,6 +64,7 @@ the skills and in the docs is relative to this folder:
 src/components/<kebab-name>/   one folder per component (see structure below)
 src/index.ts                   public entry — a component exists only once exported here
 src/styles/                    theme entry points, generated tokens and hand-maintained utilities
+src/styles/component-sources.ts  what styles.css skips: non-component files, words Tailwind mistakes for classes
 src/styles/tokens/README.md    Figma export, token generation and manual shadow maintenance guide
 src/lib/utils.ts               cn() + tailwind-merge config for custom size tokens
 specs/                         agent-facing usage specs: components by group, foundations, tokens, patterns (specs/README.md)
@@ -71,7 +72,6 @@ src/__tests__/                 active gates: named exports, ref forwarding, buil
 src/blocks/<id>/               starting points: whole screens as consumer code, listed in src/blocks/index.ts (src/blocks/README.md)
 src/app/                       local Vite demo (pnpm --filter @wideset/react dev), not the library entry
 scripts/build-registry.mjs     shadcn registry build (registry.json lists the entry files)
-scripts/component-sources.ts   what styles.css skips: non-component files and words Tailwind mistakes for classes
 .storybook/                    Storybook config; preview.tsx auto-wires on* props as actions
 ```
 

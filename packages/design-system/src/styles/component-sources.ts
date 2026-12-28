@@ -1,5 +1,5 @@
 /**
- * Files whose classes stay out of `styles.css`, relative to `src/styles/`. In the package they would
+ * Files whose classes stay out of `styles.css`, relative to this folder. In the package they would
  * clash with the consumer's own classes. Blocks get their utilities in the registry; Storybook and
  * the docs site compile the classes they use.
  */
@@ -15,14 +15,12 @@ export const NON_COMPONENT_SOURCES = [
   '../stories',
   '../__tests__',
   '../app',
-  '../main.tsx',
-  '../App.tsx',
 ];
 
 /**
  * Words in component code that Tailwind reads as classes but no component applies: props
- * (`container`), HTML tags (`table`), prose in JSDoc (`ring`). Remove a name once a component
- * applies it as a class.
+ * (`container`), HTML tags (`table`), prose (`ring`) and sample classes (`w-[20rem]`) in JSDoc.
+ * Remove a name once a component applies it as a class.
  */
 export const UNUSED_CLASSES = [
   'container',

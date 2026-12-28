@@ -2,10 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import ts from 'typescript';
 
-const CLASS_FILE = /\.variants\.ts$|motion\/recipes\.ts$/;
-const CLASS_ATTRIBUTE = /^class$|className$/i;
-const CLASS_VARIABLE = /class(?:es|name)?$|styles?$/i;
-const CLASS_CALLS = new Set(['cn', 'cva', 'clsx', 'twMerge']);
+const CLASS_NAME = /class(?:es|names?)?$/i;
+const CLASS_LIST_CALL = /^(?:cn|clsx|twMerge)$/;
 const COMPARISONS = new Set([
   ts.SyntaxKind.EqualsEqualsEqualsToken,
   ts.SyntaxKind.ExclamationEqualsEqualsToken,
@@ -16,25 +14,47 @@ const isTextLiteral = (node: ts.Node): node is ts.LiteralLikeNode =>
   ts.isTemplateHead(node) ||
   ts.isTemplateMiddleOrTemplateTail(node);
 
-const holdsClasses = (literal: ts.Node, file: string) => {
-  for (let node = literal.parent; node; node = node.parent) {
-    if (ts.isJsxAttribute(node)) return CLASS_ATTRIBUTE.test(node.name.getText());
+const isDefaultValue = (node: ts.Node): node is ts.BindingElement | ts.ParameterDeclaration =>
+  ts.isBindingElement(node) || ts.isParameter(node);
+
+const nameOf = (node: ts.Node & { name: ts.Node }) => node.name.getText();
+
+const isClassList = (node: ts.Node) =>
+  ts.isCallExpression(node) && CLASS_LIST_CALL.test(node.expression.getText());
+
+const isKeyOfClassList = (key: ts.Node) =>
+  ts.isPropertyAssignment(key.parent) &&
+  key.parent.name === key &&
+  isClassList(key.parent.parent.parent);
+
+const mayHoldClasses = (literal: ts.LiteralLikeNode) => {
+  if (/(?:^|\s)[A-Z]/.test(literal.text)) return false;
+  if (ts.isPropertyAssignment(literal.parent) && literal.parent.name === literal) return false;
+  for (let node: ts.Node = literal.parent; !ts.isSourceFile(node); node = node.parent) {
     if (ts.isBinaryExpression(node) && COMPARISONS.has(node.operatorToken.kind)) return false;
-    if (ts.isCallExpression(node) && CLASS_CALLS.has(node.expression.getText())) return true;
-    if (ts.isVariableDeclaration(node) && CLASS_VARIABLE.test(node.name.getText())) return true;
+    if (isClassList(node)) return true;
+    if (ts.isJsxAttribute(node) || isDefaultValue(node)) return CLASS_NAME.test(nameOf(node));
+    if (ts.isPropertyAssignment(node)) {
+      if (CLASS_NAME.test(nameOf(node))) return true;
+      if (nameOf(node) === 'defaultVariants') return false;
+    }
   }
-  return CLASS_FILE.test(file);
+  return true;
 };
 
-/** The classes `text` applies to elements, with the line of each. A prop value or an identifier is not one. */
+/**
+ * The classes `text` may apply, with the line of each: every word of a string, except where a string
+ * is known not to hold classes (another prop, a comparison, a type, prose).
+ */
 export const appliedClasses = (file: string, text: string) => {
   const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, kind);
   const classes = new Map<string, number>();
 
   const visit = (node: ts.Node) => {
-    if (ts.isTypeNode(node) || ts.isImportDeclaration(node)) return;
-    if (isTextLiteral(node) && holdsClasses(node, file)) {
+    if (ts.isTypeNode(node) || ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return;
+    const isKey = (ts.isIdentifier(node) || ts.isStringLiteral(node)) && isKeyOfClassList(node);
+    if (isKey || (isTextLiteral(node) && mayHoldClasses(node))) {
       const line = source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
       for (const name of node.text.split(/\s+/).filter(Boolean)) {
         if (!classes.has(name)) classes.set(name, line);
@@ -49,9 +69,9 @@ export const appliedClasses = (file: string, text: string) => {
 const isComponentSource = (file: string) =>
   /\.tsx?$/.test(file) &&
   !/\.(?:test|stories)\.tsx?$/.test(file) &&
-  !/[\\/](?:examples|blocks|stories|app|__tests__|__snapshots__)[\\/]/.test(file);
+  !/[\\/](?:examples|blocks|stories|app|styles|__tests__|__snapshots__)[\\/]/.test(file);
 
-/** Every class the shipped components apply, with the places that apply it as `file:line`. */
+/** Every class the shipped components may apply, with the places that apply it as `file:line`. */
 export const componentClassUsage = (root: string) => {
   const usage = new Map<string, string[]>();
   const files = fs
