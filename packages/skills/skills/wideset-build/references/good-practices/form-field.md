@@ -42,7 +42,8 @@
 - `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
   state that holds the message.
 - Wrap a native input or a custom control in `<FormField.Control asChild>`: it gets the field's
-  `id`, the description or error as `aria-describedby`, and `aria-invalid`. Without `asChild`,
+  `id`, the description or error as `aria-describedby`, and `aria-invalid`. Its own
+  `aria-describedby` is kept next to the field's message. Without `asChild`,
   `FormField.Control` is a `div` for your own layout (an input beside a button), and the Wideset
   controls inside connect themselves.
 - Only Wideset controls and `FormField.Control` take the control's place. Any other element
