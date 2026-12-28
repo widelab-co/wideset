@@ -271,6 +271,17 @@ describe('Label and description ids', () => {
     expect(meter).toHaveAttribute('aria-labelledby', 'usage-heading');
   });
 
+  it('keeps a caller aria-label over the Label in the server HTML', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(
+      <LabelledMeter value={40} aria-label="Storage in the Acme workspace" />,
+    );
+    document.createDocumentFragment().append(container);
+    expect(within(container).getByRole('meter')).toHaveAccessibleName(
+      'Storage in the Acme workspace',
+    );
+  });
+
   it('hydrates the server HTML without a mismatch and drops a missing description', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const meter = <LabelledMeter value={40} />;
@@ -338,6 +349,11 @@ describe('Label and description ids', () => {
     render(<LabelledMeter value={40} label="Storage" />);
     const label = screen.getByText('Storage');
     expect(screen.getByRole('meter')).toHaveAttribute('aria-labelledby', label.id);
+  });
+
+  it('keeps a caller aria-label over the Label', () => {
+    render(<LabelledMeter value={40} aria-label="Storage in the Acme workspace" />);
+    expect(screen.getByRole('meter')).toHaveAccessibleName('Storage in the Acme workspace');
   });
 
   it('describes the meter by the Description', () => {

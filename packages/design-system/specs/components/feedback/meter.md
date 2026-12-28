@@ -50,7 +50,8 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
 `max`, `status` and `type` from it:
 
 - `Meter.Header`: the row holding Label and Value (bar).
-- `Meter.Label`: the visible label; names the meter (`aria-labelledby`).
+- `Meter.Label`: the visible label; names the meter (`aria-labelledby`) unless the root has its own
+  `aria-label` or `aria-labelledby`.
 - `Meter.Value`: the percentage; `formatValue(value, max)` or children replace it.
 - `Meter.Track`: the bar and its fill, or the ring, coloured by `status`.
 - `Meter.Description`: helper text coloured by `status`; describes the meter.

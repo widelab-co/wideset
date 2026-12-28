@@ -15,11 +15,11 @@ import { Meter } from './Meter';
 import type { MeterStatus, MeterType } from './Meter.types';
 
 const statuses: MeterStatus[] = ['neutral', 'success', 'warning', 'error'];
-const storageNames: Record<MeterStatus, string> = {
-  neutral: 'Storage',
-  success: 'Storage, target reached',
-  warning: 'Storage, close to the limit',
-  error: 'Storage, over the limit',
+const statusNotes: Record<MeterStatus, string> = {
+  neutral: '',
+  success: ', target reached',
+  warning: ', close to the limit',
+  error: ', over the limit',
 };
 const types: MeterType[] = ['bar', 'circle'];
 
@@ -113,7 +113,7 @@ export const Default: Story = {
           value={value}
           max={max}
           defaultMotion={defaultMotion}
-          aria-label={storageNames[status]}
+          aria-label={`Storage${statusNotes[status]}`}
         >
           <Meter.Value />
           <Meter.Track />
@@ -125,7 +125,7 @@ export const Default: Story = {
             <Meter.Value />
           </Meter.Header>
           <Meter.Track />
-          <Meter.Description>{`${value} of ${max ?? 100} GB used`}</Meter.Description>
+          <Meter.Description>{`${value} of ${max ?? 100} GB used${statusNotes[status]}`}</Meter.Description>
         </Meter>
       )}
     </div>

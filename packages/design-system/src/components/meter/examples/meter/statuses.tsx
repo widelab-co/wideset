@@ -12,7 +12,7 @@ const readings = [
     status: 'warning',
     label: 'API calls',
     value: 92,
-    description: '92,000 of 100,000 calls this month',
+    description: '92,000 of 100,000 calls. Calls stop at the limit.',
   },
   {
     status: 'error',

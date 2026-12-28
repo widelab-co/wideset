@@ -70,7 +70,7 @@ export type MeterWithSubComponents = React.ForwardRefExoticComponent<
 /** The row above the bar holding `Meter.Label` and `Meter.Value` (bar type). */
 export type MeterHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** The visible label; it names the meter through `aria-labelledby`. */
+/** The visible label; it names the meter unless the root has its own `aria-label` or `aria-labelledby`. */
 export type MeterLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
   /** Label content: plain text or rich content such as formatted text. */
   children?: React.ReactNode;

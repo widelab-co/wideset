@@ -14,7 +14,7 @@ const READINGS: Record<string, Reading> = {
   warning: {
     label: 'API calls',
     value: 92,
-    description: '92,000 of 100,000 calls this month',
+    description: '92,000 of 100,000 calls. Calls stop at the limit.',
     standaloneName: 'API calls, close to the monthly limit',
   },
   error: {

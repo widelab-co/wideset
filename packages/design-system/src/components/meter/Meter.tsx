@@ -81,7 +81,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
 
     const partLabelId = hasMounted ? mountedLabelId : labelId;
     const partDescriptionId = hasMounted ? mountedDescriptionId : descriptionId;
-    const labelledBy = props['aria-labelledby'] || partLabelId;
+    const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : partLabelId);
     const describedBy = joinIdRefs(props['aria-describedby'], partDescriptionId);
     const valueText = props['aria-valuetext'] ?? (isOverMax ? `${percent}%` : undefined);
 
