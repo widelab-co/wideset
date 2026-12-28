@@ -158,8 +158,7 @@ export const startConsent = () => {
     if (from instanceof HTMLElement && from !== document.body && !banner.contains(from))
       returnFocusTo = from;
   });
-  // Keep: the browser clicks the focused button again while Enter is held, and focus moves on each
-  // click, so without this a held Enter can reach "Allow analytics".
+  // Keep: the browser clicks the focused button again while Enter is held, which would reopen the banner.
   for (const element of [banner, settings])
     element.addEventListener('keydown', (event) => {
       if (event.repeat && event.key === 'Enter') event.preventDefault();
@@ -172,7 +171,7 @@ export const startConsent = () => {
       ? 'Analytics is currently allowed.'
       : 'Analytics is currently off.';
     banner.hidden = false;
-    allow.focus({ preventScroll: true });
+    banner.focus({ preventScroll: true });
   });
 
   const choose = (analytics: boolean) => {
@@ -191,7 +190,7 @@ export const startConsent = () => {
 
   const cookieStore = (globalThis as { cookieStore?: EventTarget }).cookieStore;
   if (cookieStore) cookieStore.addEventListener('change', recheck);
-  // Keep: browsers without the Cookie Store API (Firefox) get no event when another window
+  // Keep: older browsers without the Cookie Store API get no event when another window
   // withdraws consent, so a visible window reads the cookie again every few seconds.
   else setInterval(() => !document.hidden && recheck(), WITHDRAWAL_CHECK_MS);
   addEventListener('pageshow', (event) => event.persisted && recheck());

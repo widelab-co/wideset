@@ -45,7 +45,7 @@ describe('startConsent', () => {
     const reload = vi.fn();
     vi.stubGlobal('location', { hostname, reload, pathname: '/' });
     document.body.innerHTML =
-      '<div id="cookie-banner" hidden><p data-cookie-choice></p>' +
+      '<div id="cookie-banner" tabindex="-1" hidden><p data-cookie-choice></p>' +
       '<button data-reject-analytics>Reject</button><button data-allow-analytics>Allow</button>' +
       '</div><a href="/docs/introduction">Home</a><input aria-label="Search" />' +
       '<button data-cookie-settings hidden>Cookie settings</button>';
@@ -164,11 +164,11 @@ describe('startConsent', () => {
   });
 
   describe('focus', () => {
-    it('opens on Allow and returns to Cookie settings', () => {
+    it('opens on the banner, not on Allow, and returns to Cookie settings', () => {
       const { banner, choose } = start(false);
       element('[data-cookie-settings]').click();
       expect(banner.hidden).toBe(false);
-      expect(document.activeElement).toBe(element('[data-allow-analytics]'));
+      expect(document.activeElement).toBe(banner);
       choose(false);
       expect(banner.hidden).toBe(true);
       expect(document.activeElement).toBe(element('[data-cookie-settings]'));
