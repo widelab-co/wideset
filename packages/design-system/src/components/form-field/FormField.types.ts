@@ -57,12 +57,14 @@ export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & 
 export type FormFieldControlProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Hand the field's control id, `aria-describedby` and `aria-invalid` to the one child element:
-   * a native input or a custom control. Without it, the part is a `div` that holds controls of
-   * your own layout, and the Wideset controls inside link to the field themselves.
+   * a native input or a custom control. The child's own `id` is kept for the label, and its own
+   * `aria-describedby` is kept next to the field's message. Without it, the part is a `div` that
+   * holds controls of your own layout, and the Wideset controls inside link to the field
+   * themselves.
    */
   asChild?: boolean;
   /** Ref to the rendered `div`, or with `asChild` to the child element. */
-  ref?: Ref<HTMLDivElement>;
+  ref?: Ref<HTMLElement>;
 };
 
 export type FormFieldWithSubComponents = ((props: FormFieldProps) => ReactElement | null) & {

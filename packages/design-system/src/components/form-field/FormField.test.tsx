@@ -1332,4 +1332,62 @@ describe('FormField.Control', () => {
       'control',
     );
   });
+
+  it("keeps the asChild element's own description next to the field's error", () => {
+    render(
+      <FormField invalid>
+        <FormField.Label>Accent colour</FormField.Label>
+        <p id="accent-hint">Shown on buttons.</p>
+        <FormField.Control asChild>
+          <input type="color" aria-describedby="accent-hint" />
+        </FormField.Control>
+        <FormField.Error>Pick a darker colour.</FormField.Error>
+      </FormField>,
+    );
+
+    expect(screen.getByLabelText('Accent colour')).toHaveAccessibleDescription(
+      'Shown on buttons. Pick a darker colour.',
+    );
+  });
+
+  it('marks the asChild element invalid while the field is, even if it sets aria-invalid={false}', () => {
+    render(
+      <FormField invalid>
+        <FormField.Label>Accent colour</FormField.Label>
+        <FormField.Control asChild>
+          <input type="color" aria-invalid={false} />
+        </FormField.Control>
+        <FormField.Error>Pick a darker colour.</FormField.Error>
+      </FormField>,
+    );
+
+    expect(screen.getByLabelText('Accent colour')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it("links the label to the asChild element's own id", () => {
+    render(
+      <FormField>
+        <FormField.Label htmlFor="accent">Accent colour</FormField.Label>
+        <FormField.Control asChild>
+          <input id="accent" type="color" />
+        </FormField.Control>
+      </FormField>,
+    );
+
+    expect(screen.getByLabelText('Accent colour')).toHaveAttribute('id', 'accent');
+  });
+
+  it('passes a ref typed for the child element through asChild', () => {
+    const ref = createRef<HTMLInputElement>();
+    render(
+      <FormField>
+        <FormField.Label>Accent colour</FormField.Label>
+        <FormField.Control asChild ref={ref}>
+          <input type="color" />
+        </FormField.Control>
+      </FormField>,
+    );
+
+    expect(ref.current).toBe(screen.getByLabelText('Accent colour'));
+  });
 });
