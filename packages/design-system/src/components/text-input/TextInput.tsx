@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useFormFieldControlPart } from '../form-field/FormField.context';
 import { TextInputContext } from './TextInput.context';
 import type { TextInputProps, TextInputWithSubComponents } from './TextInput.types';
 import { textInputMotionVariants, textInputVariants } from './TextInput.variants';
@@ -35,6 +36,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     const inputRef = React.useRef<HTMLInputElement>(null);
     const isControlled = value !== undefined;
     const motion = useDefaultMotion(defaultMotion);
+    const controlPart = useFormFieldControlPart();
 
     const [internalValue, setInternalValue] = useState('');
     const currentValue = isControlled ? String(value ?? '') : internalValue;
@@ -60,6 +62,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       >
         <div
           data-slot={dataSlot}
+          {...controlPart}
           className={cn(
             textInputVariants({ size, variant, preset }),
             textInputMotionVariants({ enabled: motion }),

@@ -6,6 +6,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
+import { useFormFieldControlPart } from '../form-field/FormField.context';
 import { ListItem } from '../list-item/ListItem';
 import { Search } from '../search/Search';
 import { SelectContext } from './Select.context';
@@ -75,6 +76,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
   forwardedRef,
 ) {
   const motion = useDefaultMotion(defaultMotion);
+  const controlPart = useFormFieldControlPart();
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string>(defaultValue ?? '');
   const [searchQuery, setSearchQuery] = useState('');
@@ -252,7 +254,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
           name={name}
         >
           {clearable ? (
-            <div data-slot="select-wrapper" className="flex items-center">
+            <div data-slot="select-wrapper" {...controlPart} className="flex items-center">
               {trigger}
               {hasClearButton && (
                 <IconButton

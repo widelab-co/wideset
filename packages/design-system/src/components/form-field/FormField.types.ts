@@ -4,6 +4,7 @@ import type { HTMLAttributes, ReactElement, Ref } from 'react';
 import type { FieldLabelProps, FieldLabelTooltipProps } from '../field-label/FieldLabel.types';
 import type { formFieldVariants } from './FormField.variants';
 import type { FormFieldAside } from './FormFieldAside';
+import type { FormFieldControl } from './FormFieldControl';
 import type { FormFieldDescription } from './FormFieldDescription';
 import type { FormFieldError } from './FormFieldError';
 import type { FormFieldLabel } from './FormFieldLabel';
@@ -24,9 +25,9 @@ export type FormFieldProps = HTMLAttributes<HTMLDivElement | HTMLFieldSetElement
 export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
   /**
    * ID of the control. Leave it out, and the control's `id` too, for a `TextInput`, `Textarea`,
-   * `Select` or `DatePicker`: the first one in the field takes the field's id. Set both or
-   * neither: `htmlFor` alone points at nothing. A label with an `id` (for `aria-labelledby` on
-   * custom content) gets no `for`.
+   * `Select`, `DatePicker` or the element inside `FormField.Control` with `asChild`: the first one
+   * in the field takes the field's id. Set both or neither: `htmlFor` alone points at nothing. A
+   * label with an `id` (for `aria-labelledby` on custom content) gets no `for`.
    */
   htmlFor?: string;
   /** Ref to the `label` element. */
@@ -53,9 +54,21 @@ export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & 
   ref?: Ref<HTMLSpanElement>;
 };
 
+export type FormFieldControlProps = HTMLAttributes<HTMLDivElement> & {
+  /**
+   * Hand the field's control id, `aria-describedby` and `aria-invalid` to the one child element:
+   * a native input or a custom control. Without it, the part is a `div` that holds controls of
+   * your own layout, and the Wideset controls inside link to the field themselves.
+   */
+  asChild?: boolean;
+  /** Ref to the rendered `div`, or with `asChild` to the child element. */
+  ref?: Ref<HTMLDivElement>;
+};
+
 export type FormFieldWithSubComponents = ((props: FormFieldProps) => ReactElement | null) & {
   displayName?: string;
   Label: typeof FormFieldLabel;
+  Control: typeof FormFieldControl;
   LabelSuffix: typeof FormFieldLabelSuffix;
   Tooltip: typeof FormFieldTooltip;
   Aside: typeof FormFieldAside;

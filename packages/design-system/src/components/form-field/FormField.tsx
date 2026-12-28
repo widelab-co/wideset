@@ -10,6 +10,7 @@ import {
 import type { FormFieldProps, FormFieldWithSubComponents } from './FormField.types';
 import { formFieldVariants } from './FormField.variants';
 import { FormFieldAside } from './FormFieldAside';
+import { FormFieldControl } from './FormFieldControl';
 import { FormFieldDescription } from './FormFieldDescription';
 import { FormFieldError } from './FormFieldError';
 import { FormFieldLabel } from './FormFieldLabel';
@@ -59,6 +60,7 @@ const FormField = (({
 FormField.displayName = 'FormField';
 
 FormField.Label = FormFieldLabel;
+FormField.Control = FormFieldControl;
 FormField.LabelSuffix = FormFieldLabelSuffix;
 FormField.Tooltip = FormFieldTooltip;
 FormField.Aside = FormFieldAside;
@@ -68,6 +70,7 @@ FormField.Error = FormFieldError;
 export {
   FormField,
   FormFieldAside,
+  FormFieldControl,
   FormFieldDescription,
   FormFieldError,
   FormFieldLabel,

@@ -2,7 +2,11 @@ import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import type { RadioButtonGroupProps } from './RadioButton.types';
 
 const RadioButtonGroup = React.forwardRef<
@@ -10,6 +14,7 @@ const RadioButtonGroup = React.forwardRef<
   RadioButtonGroupProps
 >(({ orientation = 'vertical', className, children, ...props }, ref) => {
   const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
   return (
     <FormFieldControlReset>
       <RadioGroupPrimitive.Root
@@ -22,6 +27,7 @@ const RadioButtonGroup = React.forwardRef<
           className,
         )}
         data-slot="radio-button-group"
+        {...controlPart}
         {...props}
         {...fieldAria}
       >

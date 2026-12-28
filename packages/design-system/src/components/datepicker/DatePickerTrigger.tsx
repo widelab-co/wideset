@@ -7,6 +7,7 @@ import {
   FormFieldControlReset,
   useFormFieldControl,
   useFormFieldControlId,
+  useFormFieldControlPart,
 } from '../form-field/FormField.context';
 import { TextInput } from '../text-input/TextInput';
 import type { DatePickerTriggerProps } from './DatePicker.types';
@@ -33,6 +34,7 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
     const valueId = React.useId();
     // Keep: a button named from outside no longer reads its content, so the value describes it.
     const id = useFormFieldControlId(props.id);
+    const controlPart = useFormFieldControlPart();
     const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || id);
     const describedBy =
       [ariaDescribedBy, isNamedExternally && value ? valueId : undefined]
@@ -54,6 +56,7 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
         disabled={disabled}
         type="button"
         data-slot="date-picker-trigger"
+        {...controlPart}
         {...props}
         id={id}
         {...fieldAria}

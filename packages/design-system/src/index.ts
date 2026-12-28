@@ -214,6 +214,7 @@ export type { FilterButtonProps } from './components/filter-button/FilterButton.
 export {
   FormField,
   FormFieldAside,
+  FormFieldControl,
   FormFieldDescription,
   FormFieldError,
   FormFieldLabel,
@@ -222,6 +223,7 @@ export {
 } from './components/form-field/FormField';
 export type {
   FormFieldAsideProps,
+  FormFieldControlProps,
   FormFieldDescriptionProps,
   FormFieldErrorProps,
   FormFieldLabelProps,

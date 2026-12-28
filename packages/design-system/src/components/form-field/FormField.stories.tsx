@@ -13,6 +13,8 @@ import { RadioButton } from '../radio-button/RadioButton';
 import { Select } from '../select/Select';
 import { TextInput } from '../text-input/TextInput';
 import { Textarea } from '../textarea/Textarea';
+import CustomControlExample from './examples/form-field/custom-control';
+import customControlSource from './examples/form-field/custom-control?raw';
 import SelfLabelledControlExample from './examples/form-field/self-labelled-control';
 import selfLabelledControlSource from './examples/form-field/self-labelled-control?raw';
 import StatesExample from './examples/form-field/states';
@@ -37,7 +39,7 @@ const meta = {
 </FormField>
 \`\`\`
 
-Use FormField.Error for a validation message. Use FormField.LabelSuffix inside the label, and FormField.Tooltip or FormField.Aside alongside it.`,
+Use FormField.Error for a validation message. Use FormField.LabelSuffix inside the label, and FormField.Tooltip or FormField.Aside alongside it. Wrap a native input or a control of your own in FormField.Control with asChild.`,
       },
     },
   },
@@ -91,6 +93,10 @@ export const States: Story = {
 
 export const SelfLabelledControl: Story = {
   ...exampleStory(SelfLabelledControlExample, selfLabelledControlSource),
+};
+
+export const CustomControl: Story = {
+  ...exampleStory(CustomControlExample, customControlSource),
 };
 
 export const Composition: Story = {
@@ -154,64 +160,60 @@ export const ControlTypes: Story = {
         </FormField>
         <FormField>
           <FormField.Label id="actions-label">Actions</FormField.Label>
-          <div
-            role="group"
-            aria-labelledby="actions-label"
-            aria-describedby="actions-help"
-            className="gap-ws-3 flex flex-wrap items-center"
-          >
-            <Button>Approve</Button>
-            <Button preset="ghost">Reject</Button>
-          </div>
+          <FormField.Control asChild>
+            <div
+              role="group"
+              aria-labelledby="actions-label"
+              className="gap-ws-3 flex flex-wrap items-center"
+            >
+              <Button>Approve</Button>
+              <Button preset="ghost">Reject</Button>
+            </div>
+          </FormField.Control>
           <FormField.Description>
-            <span id="actions-help">
-              FormField can wrap custom content, not only classic inputs.
-            </span>
+            FormField can wrap custom content, not only classic inputs.
           </FormField.Description>
         </FormField>
         <FormField>
           <FormField.Label id="attachments-label">Attachments</FormField.Label>
-          <div
-            role="group"
-            aria-labelledby="attachments-label"
-            aria-describedby="attachments-help"
-            className="gap-ws-7 flex flex-col"
-          >
-            <FileUpload browse onBrowse={() => {}} />
-            <FileItem onRemove={() => {}}>
-              <FileItem.Thumbnail name="project-brief.pdf" />
-              <FileItem.Title>project-brief.pdf</FileItem.Title>
-              <FileItem.Description>2.4MB</FileItem.Description>
-            </FileItem>
-            <FileItem isLoading>
-              <FileItem.Thumbnail name="homepage-mockup.png" />
-              <FileItem.Title>homepage-mockup.png</FileItem.Title>
-              <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
-            </FileItem>
-          </div>
+          <FormField.Control asChild>
+            <div
+              role="group"
+              aria-labelledby="attachments-label"
+              className="gap-ws-7 flex flex-col"
+            >
+              <FileUpload browse onBrowse={() => {}} />
+              <FileItem onRemove={() => {}}>
+                <FileItem.Thumbnail name="project-brief.pdf" />
+                <FileItem.Title>project-brief.pdf</FileItem.Title>
+                <FileItem.Description>2.4MB</FileItem.Description>
+              </FileItem>
+              <FileItem isLoading>
+                <FileItem.Thumbnail name="homepage-mockup.png" />
+                <FileItem.Title>homepage-mockup.png</FileItem.Title>
+                <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
+              </FileItem>
+            </div>
+          </FormField.Control>
           <FormField.Description>
-            <span id="attachments-help">Upload supporting assets as PDF, PNG, or JPG files.</span>
+            Upload supporting assets as PDF, PNG, or JPG files.
           </FormField.Description>
         </FormField>
         <FormField>
           <FormField.Label id="publish-date-label">Publish date</FormField.Label>
-          <div
-            role="group"
-            aria-labelledby="publish-date-label"
-            aria-describedby="publish-date-help"
-          >
-            <Calendar
-              mode="single"
-              selected={selectedDate}
-              onSelect={setSelectedDate}
-              footer={
-                selectedDate ? `Selected: ${selectedDate.toLocaleDateString()}` : 'Pick a date'
-              }
-            />
-          </div>
-          <FormField.Description>
-            <span id="publish-date-help">Choose when this content should go live.</span>
-          </FormField.Description>
+          <FormField.Control asChild>
+            <div role="group" aria-labelledby="publish-date-label">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+                footer={
+                  selectedDate ? `Selected: ${selectedDate.toLocaleDateString()}` : 'Pick a date'
+                }
+              />
+            </div>
+          </FormField.Control>
+          <FormField.Description>Choose when this content should go live.</FormField.Description>
         </FormField>
         <FormField>
           <FormField.Label htmlFor="country-select">Country</FormField.Label>

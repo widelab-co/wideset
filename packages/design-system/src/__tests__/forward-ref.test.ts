@@ -49,6 +49,7 @@ const NOT_YET_FORWARDING = new Set([
   'FileUploadTrigger',
   'FormField',
   'FormFieldAside',
+  'FormFieldControl',
   'FormFieldDescription',
   'FormFieldError',
   'FormFieldLabel',

@@ -86,6 +86,14 @@ export function useFormFieldControl(own: FormFieldControlAria): FormFieldControl
 }
 
 /**
+ * Marks a control's outermost element as the field's control, so the FormField layout places
+ * it in the control column. Empty outside a FormField and inside a group or popup.
+ */
+export function useFormFieldControlPart(): { 'data-form-field-part'?: 'control' } {
+  return React.useContext(FormFieldControlContext) ? { 'data-form-field-part': 'control' } : {};
+}
+
+/**
  * The control's own id, or the id the enclosing FormField's label points at. Only the first
  * control of a field takes the field's id, so a second control never repeats it; a first control
  * with its own `id` keeps that and leaves the field's id unused. When the control holding it

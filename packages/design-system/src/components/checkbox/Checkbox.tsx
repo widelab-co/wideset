@@ -5,7 +5,7 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import { CheckboxContext } from './Checkbox.context';
 import type { CheckboxProps, CheckboxWithVariants } from './Checkbox.types';
 import {
@@ -45,6 +45,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
       [ariaDescribedBy, label && description ? descriptionId : composedDescriptionId]
         .filter(Boolean)
         .join(' ') || undefined;
+    const controlPart = useFormFieldControlPart();
     const fieldAria = useFormFieldControl({
       'aria-describedby': describedBy,
       'aria-invalid': props['aria-invalid'],
@@ -61,6 +62,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
         )}
         disabled={disabled}
         data-slot="checkbox"
+        {...controlPart}
         {...props}
         {...fieldAria}
       >
@@ -89,7 +91,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
         }}
       >
         {label ? (
-          <div className={cn('gap-ws-5 flex w-fit')}>
+          <div {...controlPart} className={cn('gap-ws-5 flex w-fit')}>
             {checkboxElement}
             <div className="gap-ws-3 flex flex-col">
               <Label.Root
@@ -114,7 +116,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
             </div>
           </div>
         ) : children ? (
-          <div className={cn('gap-ws-5 flex w-fit')}>
+          <div {...controlPart} className={cn('gap-ws-5 flex w-fit')}>
             {checkboxElement}
             <div className="gap-ws-3 flex flex-col">{children}</div>
           </div>

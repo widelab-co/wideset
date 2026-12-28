@@ -323,6 +323,7 @@ describe('FormField', () => {
       ['Aside', (props) => <FormField.Aside {...props}>5/10</FormField.Aside>],
       ['Description', (props) => <FormField.Description {...props}>Help</FormField.Description>],
       ['Error', (props) => <FormField.Error {...props}>Fix this.</FormField.Error>],
+      ['Control', (props) => <FormField.Control {...props}>Custom content</FormField.Control>],
     ])('passes className, data-* and aria-* to %s', (name, renderPart) => {
       render(<FormField invalid={name === 'Error'}>{renderPart(rest)}</FormField>);
 
@@ -394,6 +395,15 @@ describe('FormField', () => {
         'Error',
         (ref) => <FormField.Error ref={ref}>Fix this.</FormField.Error>,
         'form-field-error',
+      ],
+      [
+        'Control',
+        (ref) => (
+          <FormField.Control ref={ref as React.Ref<HTMLDivElement>}>
+            Custom content
+          </FormField.Control>
+        ),
+        'form-field-control',
       ],
     ])('passes the ref to %s', (name, renderPart, slot) => {
       const ref = createRef<HTMLElement>();
@@ -1226,5 +1236,100 @@ describe('FormField server render', () => {
     const [first, last] = html.querySelectorAll('input');
     expect(html.querySelector('label')).toHaveAttribute('for', first.id);
     expect(last).not.toHaveAttribute('id');
+  });
+});
+
+describe('FormField.Control', () => {
+  it('marks the part with data-slot and as the field control', () => {
+    render(
+      <FormField>
+        <FormField.Label>Actions</FormField.Label>
+        <FormField.Control data-testid="control">Custom content</FormField.Control>
+      </FormField>,
+    );
+
+    const control = screen.getByTestId('control');
+    expect(control).toHaveAttribute('data-slot', 'form-field-control');
+    expect(control).toHaveAttribute('data-form-field-part', 'control');
+  });
+
+  it('links a native input given through asChild to the label, description and error', () => {
+    const field = (invalid: boolean) => (
+      <FormField invalid={invalid}>
+        <FormField.Label>Accent colour</FormField.Label>
+        <FormField.Control asChild>
+          <input type="color" />
+        </FormField.Control>
+        <FormField.Description>Used for buttons and links.</FormField.Description>
+        <FormField.Error>Pick a darker colour.</FormField.Error>
+      </FormField>
+    );
+    const { rerender } = render(field(false));
+
+    const input = screen.getByLabelText('Accent colour');
+    expect(input).toHaveAccessibleDescription('Used for buttons and links.');
+    expect(input).not.toHaveAttribute('aria-invalid');
+
+    rerender(field(true));
+    expect(input).toHaveAccessibleDescription('Pick a darker colour.');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('keeps the field wiring off the Wideset controls inside an asChild element', () => {
+    render(
+      <FormField>
+        <FormField.Label id="tags-label">Tags</FormField.Label>
+        <FormField.Control asChild>
+          <div role="group" aria-labelledby="tags-label">
+            <TextInput aria-label="New tag" />
+          </div>
+        </FormField.Control>
+        <FormField.Description>Press Enter to add a tag.</FormField.Description>
+      </FormField>,
+    );
+
+    expect(screen.getByRole('group', { name: 'Tags' })).toHaveAccessibleDescription(
+      'Press Enter to add a tag.',
+    );
+    expect(screen.getByRole('textbox', { name: 'New tag' })).not.toHaveAttribute(
+      'aria-describedby',
+    );
+  });
+
+  it('lets the Wideset control inside a plain Control link to the field', () => {
+    render(
+      <FormField>
+        <FormField.Label>Invite by e-mail</FormField.Label>
+        <FormField.Control className="flex">
+          <TextInput />
+          <button type="button">Send</button>
+        </FormField.Control>
+        <FormField.Description>We send one invite per address.</FormField.Description>
+      </FormField>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Invite by e-mail' })).toHaveAccessibleDescription(
+      'We send one invite per address.',
+    );
+  });
+
+  it('places only the Select trigger in the control column, not the hidden select a form adds', () => {
+    const { container } = render(
+      <form>
+        <FormField variant="horizontal">
+          <FormField.Label>Country</FormField.Label>
+          <Select name="country" options={[{ label: 'Poland', value: 'pl' }]} />
+          <FormField.Description>Your billing country.</FormField.Description>
+        </FormField>
+      </form>,
+    );
+
+    const field = container.querySelector('[data-slot="form-field"]');
+    expect(field?.querySelector(':scope > select')).toBeInTheDocument();
+    expect(field?.querySelectorAll(':scope > [data-form-field-part="control"]')).toHaveLength(1);
+    expect(screen.getByRole('combobox', { name: 'Country' })).toHaveAttribute(
+      'data-form-field-part',
+      'control',
+    );
   });
 });

@@ -4,7 +4,11 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useFormFieldControl, useFormFieldControlId } from '../form-field/FormField.context';
+import {
+  useFormFieldControl,
+  useFormFieldControlId,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import { useSelectContext } from './Select.context';
 import type { SelectTriggerProps } from './Select.types';
 import {
@@ -37,6 +41,7 @@ export const SelectTrigger = React.forwardRef<
     const motion = useDefaultMotion(defaultMotion ?? selectMotion);
     const id = useFormFieldControlId(props.id);
     const fieldAria = useFormFieldControl(props);
+    const controlPart = useFormFieldControlPart();
     const triggerClassName = cn(
       selectTriggerVariants({ size, preset, variant }),
       selectTriggerMotionVariants({ enabled: motion }),
@@ -57,6 +62,7 @@ export const SelectTrigger = React.forwardRef<
         <button
           ref={ref}
           data-slot="select-trigger"
+          {...controlPart}
           aria-label={ariaLabel}
           className={triggerClassName}
           data-disabled={props.disabled}
@@ -75,6 +81,7 @@ export const SelectTrigger = React.forwardRef<
       <SelectPrimitive.Trigger
         ref={ref}
         data-slot="select-trigger"
+        {...controlPart}
         aria-label={ariaLabel}
         className={triggerClassName}
         data-disabled={props.disabled}
