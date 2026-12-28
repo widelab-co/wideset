@@ -70,7 +70,7 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
         <Popup.Container align="start" className="w-auto" defaultMotion={motion}>
           <Calendar
             {...calendarProps}
-            selected={parseISODate(currentSelected)}
+            selected={parseISODate(currentSelected, calendarProps.timeZone)}
             onSelect={handleSelect}
             mode="single"
             disabled={disabledDates}

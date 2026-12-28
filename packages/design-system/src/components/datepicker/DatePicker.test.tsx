@@ -142,6 +142,31 @@ describe('DatePicker', () => {
     });
   });
 
+  describe('Time zone', () => {
+    const timeZone = 'Pacific/Pago_Pago';
+
+    it('opens on the selected day in a timeZone west of the browser', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker selected="2025-06-01" timeZone={timeZone} />);
+
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByRole('grid', { name: 'June 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('gridcell', { selected: true })).toHaveTextContent(/^1$/);
+    });
+
+    it('picks the day before the selected one in a timeZone west of the browser', async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<DatePicker selected="2025-06-15" timeZone={timeZone} onSelect={onSelect} />);
+
+      await user.click(screen.getByRole('button'));
+      await user.click(screen.getByRole('button', { name: /June 14th/ }));
+
+      expect(onSelect).toHaveBeenCalledWith('2025-06-14');
+    });
+  });
+
   describe('Snapshots', () => {
     it('should match snapshot', () => {
       const { container } = render(<DatePicker placeholder="Pick a date" className="w-72" />);
