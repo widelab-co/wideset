@@ -10,6 +10,7 @@ parts:
     FormFieldLabelSuffix,
     FormFieldTooltip,
     FormFieldAside,
+    FormFieldControl,
     FormFieldDescription,
     FormFieldError,
   ]
@@ -55,6 +56,7 @@ storybook: form-formfield--default
 | `FormField.Aside`       | A counter or link at the end of the label row.                                                |
 | `FormField.Description` | A hint the user needs before entering a value.                                                |
 | `FormField.Error`       | A message explaining how to fix the value. Shows in place of the description while `invalid`. |
+| `FormField.Control`     | A native input or custom control (`asChild`), or your own layout around Wideset controls.     |
 
 The default `vertical` variant puts the description or error under the control. Use
 `horizontal` on wider forms to place it under the label, beside the control. The horizontal label
@@ -64,8 +66,9 @@ Set the control's `variant="danger"` when you also want its error styling.
 ## Accessibility
 
 - `required` on `FormField.Label` draws a decorative asterisk. Set `required` on the control too.
-- A `TextInput`, `Textarea`, `Select` or `DatePicker` without its own `id` connects to the label
-  automatically. Any other control needs `htmlFor` on `FormField.Label` with the same `id`:
+- A `TextInput`, `Textarea`, `Select`, `DatePicker`, or the element inside
+  `<FormField.Control asChild>`, without its own `id` connects to the label automatically. Any
+  other control needs `htmlFor` on `FormField.Label` with the same `id`:
   set both or neither. A label's `for` doesn't reach `ComboBox`: give the label an `id` and pass
   it to `ComboBox` as `aria-labelledby`.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
@@ -101,8 +104,12 @@ Set the control's `variant="danger"` when you also want its error styling.
   stays within the field when the control opens an overlay.
 - `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
   state that holds the message.
-- With a native input or a custom control, put an `id` on a `span` inside the message and pass
-  it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
+- Wrap a native input or a custom control in `<FormField.Control asChild>`: it gets the field's
+  `id`, the description or error as `aria-describedby`, and `aria-invalid`. Without `asChild`,
+  `FormField.Control` is a `div` for your own layout (an input beside a button), and the Wideset
+  controls inside connect themselves.
+- Only Wideset controls and `FormField.Control` take the control's place. Any other element
+  written directly in the field lands out of place, with no error.
 - Only the first control in a field connects to the label. For several inputs under one label,
   use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
   `aria-label`.

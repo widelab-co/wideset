@@ -22,7 +22,10 @@ export default playground({
       <FormField.Description>{HELPER}</FormField.Description>
     </FormField>
   ),
-  absent: { FormFieldError: 'Only when invalid' },
+  absent: {
+    FormFieldError: 'Only when invalid',
+    FormFieldControl: 'Only around a native input or a control of your own',
+  },
   render: (v, { props }) => (
     <FormField
       className={v.variant === 'horizontal' ? 'w-[26rem] max-w-full' : 'w-[20rem] max-w-full'}

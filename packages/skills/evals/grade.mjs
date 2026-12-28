@@ -256,7 +256,11 @@ export function checkCraft(source) {
         if (!spreads && !attributes.has('invalid'))
           problems.push('FormField.Error without invalid');
         const controls = children.filter((child) => !formFieldPart.test(child.tag));
-        if (controls.length === 1 && !controls[0].attributes.has('variant'))
+        if (
+          controls.length === 1 &&
+          !/^FormField\.?Control$/.test(controls[0].tag) &&
+          !controls[0].attributes.has('variant')
+        )
           problems.push('FormField.Error without variant on its control');
       }
     }

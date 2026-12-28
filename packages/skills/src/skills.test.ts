@@ -742,6 +742,11 @@ describe('eval grader', () => {
           '<FormField><FormField.Label>A</FormField.Label><TextInput variant="danger" /><FormField.Error>{e}</FormField.Error></FormField>',
         ),
       ).toEqual(['FormField.Error without invalid']);
+      expect(
+        checkCraft(
+          '<FormField invalid><FormField.Label>A</FormField.Label><FormField.Control asChild><ColorWheel /></FormField.Control><FormField.Error>{e}</FormField.Error></FormField>',
+        ),
+      ).toEqual([]);
     });
 
     it('flags placeholder content, filler and decoration, but not class names', () => {

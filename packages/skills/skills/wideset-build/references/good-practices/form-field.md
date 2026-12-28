@@ -41,8 +41,12 @@
   stays within the field when the control opens an overlay.
 - `FormField.Error` renders nothing until the field is `invalid`. Set `invalid` from the same
   state that holds the message.
-- With a native input or a custom control, put an `id` on a `span` inside the message and pass
-  it to the control as `aria-describedby`. Set `aria-invalid` on the control too.
+- Wrap a native input or a custom control in `<FormField.Control asChild>`: it gets the field's
+  `id`, the description or error as `aria-describedby`, and `aria-invalid`. Without `asChild`,
+  `FormField.Control` is a `div` for your own layout (an input beside a button), and the Wideset
+  controls inside connect themselves.
+- Only Wideset controls and `FormField.Control` take the control's place. Any other element
+  written directly in the field lands out of place, with no error.
 - Only the first control in a field connects to the label. For several inputs under one label,
   use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
   `aria-label`.
