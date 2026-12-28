@@ -11,14 +11,15 @@
 // added up. A second run on the same day replaces that day's rows.
 // Tab `repository`: the totals on each run date. Tab `npm`: downloads per package and day, for the
 // last year on every run.
-// Tab `registry`: downloads of each shadcn registry item from wideset.co per day, for the last 28
-// days on every run, as Cloudflare deletes them after about a month. The counts are Cloudflare's
-// estimates, and installing one item also downloads the items it depends on. A day Cloudflare
+// Tab `registry`: downloads of each shadcn registry item from wideset.co per day. Installing one
+// item also downloads the items it depends on.
+// Tabs `site_pages` and `site_countries`: page views on every wideset.co host (docs, Storybook, the
+// landing page where Cloudflare proxies it) per day, by page and by visitor country. A page view is
+// an HTML answer to a GET, bots included.
+// The numbers in these three tabs are Cloudflare's estimates, and the same day comes back with other
+// items and counts each time it is asked for. So a run fetches only the days a tab does not have yet
+// and never mixes two answers in one day. Cloudflare deletes days after about a month; a day it
 // refuses, or one left out of the run's time for it, is filled in by a later run.
-// Tabs `site_pages`, `site_countries` and `site_referrers`: page views on every wideset.co host
-// (docs, Storybook, the landing page where Cloudflare proxies it) per day, by page, by visitor
-// country and by referring site, for the last 28 days on every run. A page view is an HTML answer
-// to a GET: Cloudflare's estimate, bots included.
 //
 // The repository is public, and so are its workflow logs: never log the numbers.
 import { createSign } from 'node:crypto';
@@ -64,11 +65,6 @@ export const SITE_COUNTRIES = {
   header: ['date', 'host', 'country', 'views'],
   keyColumns: 3,
 };
-export const SITE_REFERRERS = {
-  title: 'site_referrers',
-  header: ['date', 'host', 'referrer', 'views'],
-  keyColumns: 3,
-};
 const CLOUDFLARE_DAYS = 28;
 const CLOUDFLARE_TIME = 120_000;
 const REGISTRY_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
@@ -110,10 +106,6 @@ const SITE_QUERY = `query ($zone: string!, $since: Time!, $until: Time!) {
       countries: httpRequestsAdaptiveGroups(limit: 10000, filter: ${SITE_FILTER}) {
         count
         dimensions { clientRequestHTTPHost clientCountryName }
-      }
-      referrers: httpRequestsAdaptiveGroups(limit: 10000, filter: ${SITE_FILTER}) {
-        count
-        dimensions { clientRequestHTTPHost clientRefererHost }
       }
     }
   }
@@ -161,6 +153,11 @@ export function lastDays(count, now = new Date()) {
   );
 }
 
+export function missingDays(dates, stored) {
+  const have = new Set(stored.map(([date]) => date));
+  return dates.filter((date) => !have.has(date));
+}
+
 /** One row per registry item; the index `registry.json` is not an item. */
 export function registryRows(date, groups) {
   return groups.flatMap(({ count, dimensions }) => {
@@ -169,8 +166,8 @@ export function registryRows(date, groups) {
   });
 }
 
-/** The rows of the three site tabs for one day; a visit with no referrer is `(direct)`. */
-export function siteRows(date, { pages, countries, referrers }) {
+/** The rows of the two site tabs for one day. */
+export function siteRows(date, { pages, countries }) {
   const rows = (groups, name, empty) =>
     groups.map(({ count, dimensions }) => [
       date,
@@ -181,7 +178,6 @@ export function siteRows(date, { pages, countries, referrers }) {
   return {
     pages: rows(pages, 'clientRequestPath', '/'),
     countries: rows(countries, 'clientCountryName', '(unknown)'),
-    referrers: rows(referrers, 'clientRefererHost', '(direct)'),
   };
 }
 
@@ -370,7 +366,7 @@ async function main() {
   );
   const grids = new Map(tabs.map(({ properties }) => [properties.title, properties]));
 
-  const save = async (tab, fresh, replaced) => {
+  const read = async (tab) => {
     if (!grids.has(tab.title)) {
       const { replies } = await sheets(`add ${tab.title}`, ':batchUpdate', {
         method: 'POST',
@@ -383,6 +379,11 @@ async function main() {
       `read ${tab.title}`,
       `/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE`,
     );
+    return values;
+  };
+
+  const save = async (tab, fresh, replaced) => {
+    const values = await read(tab);
     const merged = [tab.header, ...mergeRows(storedRows(values, tab), fresh, tab, replaced)];
     const { start, rows } = changedRows(values, merged);
     if (rows.length === 0) return;
@@ -477,12 +478,14 @@ async function main() {
     const missedDays = (missed) => {
       if (missed.length > 0) throw new Error(missedMessage(missed));
     };
+    const missingIn = async (tab) =>
+      missingDays(lastDays(CLOUDFLARE_DAYS), storedRows(await read(tab), tab));
     // One day per request: Cloudflare's free plan refuses longer ranges.
     await part('Registry downloads', async () => {
       const fetchDay = async (date) =>
         registryRows(date, (await cloudflare(REGISTRY_QUERY, date)).httpRequestsAdaptiveGroups);
       const { rows, missed } = await collectDays(
-        lastDays(CLOUDFLARE_DAYS),
+        await missingIn(REGISTRY),
         fetchDay,
         CLOUDFLARE_TIME,
       );
@@ -490,23 +493,28 @@ async function main() {
       missedDays(missed);
     });
     await part('Site visits', async () => {
-      const fetchDay = async (date) => [siteRows(date, await cloudflare(SITE_QUERY, date))];
-      const { rows, missed } = await collectDays(
-        lastDays(CLOUDFLARE_DAYS),
-        fetchDay,
-        CLOUDFLARE_TIME,
-      );
-      // Each tab on its own: one that cannot be saved does not stop the other two.
+      // Each tab on its own: one that cannot be read or saved does not stop the other.
       const failed = [];
+      const tabs = [];
       for (const [tab, key] of [
         [SITE_PAGES, 'pages'],
         [SITE_COUNTRIES, 'countries'],
-        [SITE_REFERRERS, 'referrers'],
       ]) {
-        await save(
-          tab,
-          rows.flatMap((row) => row[key]),
-        ).catch((error) => failed.push(`${tab.title}: ${error.message}`));
+        try {
+          tabs.push({ tab, key, missing: new Set(await missingIn(tab)) });
+        } catch (error) {
+          failed.push(`${tab.title}: ${error.message}`);
+        }
+      }
+      const fetchDay = async (date) => [siteRows(date, await cloudflare(SITE_QUERY, date))];
+      const { rows, missed } = await collectDays(
+        lastDays(CLOUDFLARE_DAYS).filter((date) => tabs.some(({ missing }) => missing.has(date))),
+        fetchDay,
+        CLOUDFLARE_TIME,
+      );
+      for (const { tab, key, missing } of tabs) {
+        const fresh = rows.flatMap((row) => row[key]).filter(([date]) => missing.has(date));
+        await save(tab, fresh).catch((error) => failed.push(`${tab.title}: ${error.message}`));
       }
       if (missed.length > 0) failed.push(missedMessage(missed));
       if (failed.length > 0) throw new Error(failed.join('; '));

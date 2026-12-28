@@ -12,6 +12,7 @@ import {
   lastDays,
   mergeRows,
   missedMessage,
+  missingDays,
   npmRows,
   pageRows,
   PAGES,
@@ -70,6 +71,23 @@ describe('lastDays', () => {
   });
 });
 
+describe('missingDays', () => {
+  it('leaves out days the tab already has, so two estimates never mix in one day', () => {
+    const stored = [
+      ['2026-12-01', 'button', 3],
+      ['2026-12-01', 'card', 2],
+      ['2026-12-03', 'button', 1],
+    ];
+    assert.deepEqual(missingDays(['2026-12-01', '2026-12-02', '2026-12-03'], stored), [
+      '2026-12-02',
+    ]);
+  });
+
+  it('gives every day for an empty tab', () => {
+    assert.deepEqual(missingDays(['2026-12-01', '2026-12-02'], []), ['2026-12-01', '2026-12-02']);
+  });
+});
+
 describe('registryRows', () => {
   it('keeps the items and leaves out the index and other files', () => {
     const group = (clientRequestPath, count) => ({ count, dimensions: { clientRequestPath } });
@@ -83,20 +101,22 @@ describe('registryRows', () => {
 });
 
 describe('siteRows', () => {
-  it('names a visit with no referrer direct', () => {
-    const group = (clientRefererHost) => ({
+  it('gives each tab its rows and names a visit from no known country', () => {
+    const group = (dimensions) => ({
       count: 2,
-      dimensions: { clientRequestHTTPHost: 'wideset.co', clientRefererHost },
+      dimensions: { clientRequestHTTPHost: 'wideset.co', ...dimensions },
     });
-    const { referrers } = siteRows('2026-12-01', {
-      pages: [],
-      countries: [],
-      referrers: [group('github.com'), group('')],
+    const day = {
+      pages: [group({ clientRequestPath: '/docs' })],
+      countries: [group({ clientCountryName: 'PL' }), group({ clientCountryName: '' })],
+    };
+    assert.deepEqual(siteRows('2026-12-01', day), {
+      pages: [['2026-12-01', 'wideset.co', '/docs', 2]],
+      countries: [
+        ['2026-12-01', 'wideset.co', 'PL', 2],
+        ['2026-12-01', 'wideset.co', '(unknown)', 2],
+      ],
     });
-    assert.deepEqual(referrers, [
-      ['2026-12-01', 'wideset.co', 'github.com', 2],
-      ['2026-12-01', 'wideset.co', '(direct)', 2],
-    ]);
   });
 });
 
