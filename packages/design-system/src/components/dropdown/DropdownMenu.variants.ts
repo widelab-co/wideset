@@ -17,7 +17,7 @@ export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden select-none
 export const dropdownMenuCheckboxItemVariants = cva('', {
   variants: {
     defaultRow: {
-      true: [dropdownMenuItemClassName, 'justify-start *:data-[slot=list-item-suffix]:ml-auto'],
+      true: [dropdownMenuItemClassName, 'justify-start *:data-[slot=list-item-suffix]:ms-auto'],
     },
   },
 });

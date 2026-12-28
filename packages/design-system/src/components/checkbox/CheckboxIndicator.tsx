@@ -7,6 +7,9 @@ import type { CheckboxIndicatorProps } from './Checkbox.types';
 import {
   checkboxCheckedIndicatorVariants,
   checkboxIndeterminateIndicatorVariants,
+  checkboxIndicatorCheckDisabledVariants,
+  checkboxIndicatorDashDisabledVariants,
+  checkboxIndicatorDisabledVariants,
   checkboxIndicatorMotionVariants,
   checkboxMotionVariants,
   checkboxVariants,
@@ -31,6 +34,7 @@ export const CheckboxIndicator = forwardRef<HTMLSpanElement, CheckboxIndicatorPr
         data-disabled={disabled ? '' : undefined}
         className={cn(
           checkboxVariants({ size, variant }),
+          checkboxIndicatorDisabledVariants({ variant }),
           checkboxMotionVariants({ enabled: motion }),
           'pointer-events-none shrink-0',
           className,
@@ -47,10 +51,17 @@ export const CheckboxIndicator = forwardRef<HTMLSpanElement, CheckboxIndicatorPr
             <RiCheckLine
               aria-hidden="true"
               focusable="false"
-              className={checkboxCheckedIndicatorVariants({ variant })}
+              className={cn(
+                checkboxCheckedIndicatorVariants({ variant }),
+                checkboxIndicatorCheckDisabledVariants({ variant }),
+              )}
             />
             <span
-              className={cn('block', checkboxIndeterminateIndicatorVariants({ size, variant }))}
+              className={cn(
+                'block',
+                checkboxIndeterminateIndicatorVariants({ size, variant }),
+                checkboxIndicatorDashDisabledVariants({ variant }),
+              )}
             />
           </span>
         )}

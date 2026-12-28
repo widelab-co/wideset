@@ -6,10 +6,10 @@ import { boxFillMotion } from '../../motion/recipes';
 export const checkboxVariants = cva(
   cn(
     'group relative flex cursor-pointer border',
-    'radix-disabled:wds-disabled focus-visible:wds-focus-visible',
-    'radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle',
-    'radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled',
-    'radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled',
+    'disabled:wds-disabled focus-visible:wds-focus-visible',
+    'radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle',
+    'radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled',
+    'radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled',
   ),
   {
     variants: {
@@ -20,7 +20,7 @@ export const checkboxVariants = cva(
       variant: {
         primary: cn(
           'outline-ws-dynamic-primary-strong-default',
-          'radix-disabled:text-ws-dynamic-on-primary-disabled',
+          'disabled:text-ws-dynamic-on-primary-disabled',
 
           'radix-state-unchecked:border-ws-static-strong',
           'radix-state-unchecked:bg-ws-static-highlight-base',
@@ -43,7 +43,7 @@ export const checkboxVariants = cva(
         ),
         danger: cn(
           'outline-ws-dynamic-danger-strong-default',
-          'radix-disabled:text-ws-dynamic-on-danger-disabled',
+          'disabled:text-ws-dynamic-on-danger-disabled',
 
           'radix-state-unchecked:border-ws-dynamic-danger-strong-default',
           'radix-state-unchecked:bg-ws-static-highlight-base',
@@ -102,11 +102,11 @@ export const checkboxCheckedIndicatorVariants = cva(
       variant: {
         primary: cn(
           'text-ws-dynamic-on-primary-default',
-          'group-radix-disabled:text-ws-dynamic-on-primary-disabled',
+          'group-disabled:text-ws-dynamic-on-primary-disabled',
         ),
         danger: cn(
           'text-ws-dynamic-on-danger-default',
-          'group-radix-disabled:text-ws-dynamic-on-danger-disabled',
+          'group-disabled:text-ws-dynamic-on-danger-disabled',
         ),
       },
     },
@@ -120,11 +120,11 @@ export const checkboxIndeterminateIndicatorVariants = cva(
       variant: {
         primary: cn(
           'bg-(--ws-dynamic-text-on-primary-default)',
-          'group-radix-disabled:bg-(--ws-dynamic-text-on-primary-disabled)',
+          'group-disabled:bg-(--ws-dynamic-text-on-primary-disabled)',
         ),
         danger: cn(
           'bg-(--ws-dynamic-text-on-danger-default)',
-          'group-radix-disabled:bg-(--ws-dynamic-text-on-danger-disabled)',
+          'group-disabled:bg-(--ws-dynamic-text-on-danger-disabled)',
         ),
       },
       size: {
@@ -134,3 +134,40 @@ export const checkboxIndeterminateIndicatorVariants = cva(
     },
   },
 );
+
+export const checkboxIndicatorDisabledVariants = cva(
+  cn(
+    'radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle',
+    'radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled',
+    'radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled',
+  ),
+  {
+    variants: {
+      variant: {
+        primary: 'radix-disabled:text-ws-dynamic-on-primary-disabled',
+        danger: 'radix-disabled:text-ws-dynamic-on-danger-disabled',
+      },
+    },
+    defaultVariants: { variant: 'primary' },
+  },
+);
+
+export const checkboxIndicatorCheckDisabledVariants = cva('', {
+  variants: {
+    variant: {
+      primary: 'group-radix-disabled:text-ws-dynamic-on-primary-disabled',
+      danger: 'group-radix-disabled:text-ws-dynamic-on-danger-disabled',
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});
+
+export const checkboxIndicatorDashDisabledVariants = cva('', {
+  variants: {
+    variant: {
+      primary: 'group-radix-disabled:bg-(--ws-dynamic-text-on-primary-disabled)',
+      danger: 'group-radix-disabled:bg-(--ws-dynamic-text-on-danger-disabled)',
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});

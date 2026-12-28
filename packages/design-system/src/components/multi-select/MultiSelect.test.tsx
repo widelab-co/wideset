@@ -116,6 +116,30 @@ describe('MultiSelect', () => {
 
       expect(screen.getByText('3 items')).toBeInTheDocument();
     });
+
+    it('changes the value once per pick when the list sits inside a form', async () => {
+      const user = userEvent.setup();
+      const handleValueChange = vi.fn();
+      render(<form aria-label="Shipping" />);
+      const form = screen.getByRole('form', { name: 'Shipping' });
+
+      render(
+        <MultiSelect
+          options={baseOptions}
+          onValueChange={handleValueChange}
+          placeholder="Select countries"
+          portalContainer={form}
+          data-testid="multi-select-trigger"
+        />,
+      );
+
+      await user.click(screen.getByTestId('multi-select-trigger'));
+      const option = await screen.findByRole('menuitemcheckbox', { name: 'Poland' });
+      expect(form).toContainElement(option);
+      await user.click(option);
+
+      expect(handleValueChange.mock.calls).toEqual([[['poland']]]);
+    });
   });
 
   describe('Tag removal', () => {
