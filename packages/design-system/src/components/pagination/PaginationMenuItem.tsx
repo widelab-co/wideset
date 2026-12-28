@@ -1,6 +1,8 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { RiCheckLine } from '@remixicon/react';
+import { useCallback, useContext } from 'react';
 import { dropdownMenuItemClassName } from 'src/components/dropdown/DropdownMenu.variants';
 import { ListItem } from 'src/components/list-item/ListItem';
 import {
@@ -11,7 +13,11 @@ import {
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { usePaginationContext, usePaginationPagesContext } from './Pagination.context';
+import {
+  PaginationPageMenuContext,
+  usePaginationContext,
+  usePaginationPagesContext,
+} from './Pagination.context';
 import type { PaginationMenuItemProps } from './Pagination.types';
 
 const PaginationMenuItem = ({
@@ -27,6 +33,14 @@ const PaginationMenuItem = ({
   const { focusPageWhenActive } = usePaginationPagesContext();
   const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
   const isActive = page === localActivePage;
+  const pageMenu = useContext(PaginationPageMenuContext);
+  const registerCurrentItem = useCallback(
+    (element: HTMLElement | null) => {
+      if (isActive) pageMenu?.registerCurrentItem(element);
+    },
+    [isActive, pageMenu],
+  );
+  const composedRef = useComposedRefs(ref, registerCurrentItem);
   const Comp = asChild ? Slot : 'a';
 
   return (
@@ -46,7 +60,7 @@ const PaginationMenuItem = ({
           className,
         )}
         {...props}
-        ref={ref}
+        ref={composedRef}
       >
         {asChild ? <Slottable>{children}</Slottable> : null}
         <ListItem.Label>{page}</ListItem.Label>

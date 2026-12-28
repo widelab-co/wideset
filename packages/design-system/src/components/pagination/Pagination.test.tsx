@@ -886,7 +886,7 @@ describe('Page links', () => {
 
     screen.getByRole('button', { name: '3 of 5' }).focus();
     await user.keyboard('{Enter}');
-    await waitFor(() => expect(screen.getByRole('menuitem', { name: '1' })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '3' })).toHaveFocus());
     await user.keyboard('{End}{Enter}');
 
     const trigger = screen.getByRole('button', { name: '5 of 5' });
@@ -944,4 +944,21 @@ describe('Page links', () => {
       expect(ref.current).toBe(button);
     },
   );
+
+  it('opens the page menu on the current page', async () => {
+    const user = userEvent.setup();
+    render(<OverflowLinkBar initialPage={15} pagesCount={20} />);
+
+    await user.click(screen.getByRole('button', { name: '15 of 20' }));
+
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '15' })).toHaveFocus());
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: '16' })).toHaveFocus();
+  });
+
+  it('marks page 1 as current when the page is not a number', () => {
+    render(<LinkBar initialPage={Number('abc')} pagesCount={5} />);
+
+    expect(screen.getByRole('link', { name: '1', current: 'page' })).toBeInTheDocument();
+  });
 });

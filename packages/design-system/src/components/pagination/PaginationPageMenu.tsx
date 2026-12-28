@@ -1,5 +1,5 @@
 import { RiArrowDownSLine } from '@remixicon/react';
-import { useId } from 'react';
+import { type FocusEvent, useId, useMemo, useRef } from 'react';
 import { DropdownMenu } from 'src/components/dropdown/DropdownMenu';
 import {
   selectTriggerIconVariants,
@@ -9,7 +9,7 @@ import {
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { usePaginationContext } from './Pagination.context';
+import { PaginationPageMenuContext, usePaginationContext } from './Pagination.context';
 import type { PaginationPageMenuProps } from './Pagination.types';
 import { paginationPageMenuContentClassName } from './Pagination.variants';
 
@@ -25,6 +25,27 @@ const PaginationPageMenu = ({
   const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
   const triggerId = useId();
   const totalId = useId();
+  const currentItem = useRef<HTMLElement | null>(null);
+  const pageMenuContext = useMemo(
+    () => ({
+      registerCurrentItem: (element: HTMLElement | null) => {
+        currentItem.current = element;
+      },
+    }),
+    [],
+  );
+
+  const focusCurrentPage = (event: FocusEvent<HTMLDivElement>) => {
+    const item = currentItem.current;
+    if (event.target !== event.currentTarget || !item) return;
+
+    event.preventDefault();
+    item.focus({ preventScroll: true });
+    const menu = event.currentTarget;
+    const menuBox = menu.getBoundingClientRect();
+    const itemBox = item.getBoundingClientRect();
+    menu.scrollTop += itemBox.top - menuBox.top - (menuBox.height - itemBox.height) / 2;
+  };
 
   return (
     <li
@@ -58,8 +79,11 @@ const PaginationPageMenu = ({
           align="start"
           defaultMotion={motion}
           className={paginationPageMenuContentClassName}
+          onFocus={focusCurrentPage}
         >
-          {children}
+          <PaginationPageMenuContext.Provider value={pageMenuContext}>
+            {children}
+          </PaginationPageMenuContext.Provider>
         </DropdownMenu.Content>
       </DropdownMenu>
       <span id={totalId} className="text-ws-static-base typography-label-sm whitespace-nowrap">

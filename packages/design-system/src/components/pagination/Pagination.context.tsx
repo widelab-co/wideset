@@ -1,6 +1,10 @@
 import { createContext, useContext } from 'react';
 
-import type { PaginationContextValue, PaginationPagesContextValue } from './Pagination.types';
+import type {
+  PaginationContextValue,
+  PaginationPageMenuContextValue,
+  PaginationPagesContextValue,
+} from './Pagination.types';
 
 const PaginationContext = createContext<PaginationContextValue | undefined>(undefined);
 
@@ -26,8 +30,11 @@ const usePaginationPagesContext = () => {
   return context;
 };
 
+const PaginationPageMenuContext = createContext<PaginationPageMenuContextValue | null>(null);
+
 export {
   PaginationContext,
+  PaginationPageMenuContext,
   PaginationPagesContext,
   usePaginationContext,
   usePaginationPagesContext,

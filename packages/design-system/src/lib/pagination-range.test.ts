@@ -18,6 +18,15 @@ describe('clampPage', () => {
   it('returns 1 when pagesCount is 0', () => {
     expect(clampPage(3, 0)).toBe(1);
   });
+
+  it('returns 1 for a value that is not a number', () => {
+    expect(clampPage(Number('abc'), 10)).toBe(1);
+    expect(clampPage(Infinity, 10)).toBe(1);
+  });
+
+  it('rounds a fraction down to a whole page', () => {
+    expect(clampPage(2.5, 10)).toBe(2);
+  });
 });
 
 describe('getPagesToDisplay', () => {

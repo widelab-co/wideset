@@ -695,7 +695,7 @@ export type { Modifier } from './hooks/useModifier';
 export { useModifier } from './hooks/useModifier';
 export { useTheme } from './hooks/useTheme';
 export type { PaginationRangeItem } from './lib/pagination-range';
-export { getPaginationRange } from './lib/pagination-range';
+export { clampPage, getPaginationRange } from './lib/pagination-range';
 export { cn } from './lib/utils';
 export type { MotionProps, MotionProviderProps } from './motion';
 export { MotionProvider, useShake } from './motion';

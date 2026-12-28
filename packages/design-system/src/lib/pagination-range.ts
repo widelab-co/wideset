@@ -1,7 +1,11 @@
+/**
+ * Turns any value into a page that exists: a whole number from 1 to `pagesCount`. A value that is
+ * not a number, such as `Number('abc')` from a URL, becomes page 1.
+ */
 export const clampPage = (value: number, pagesCount: number) => {
-  if (pagesCount <= 0) return 1;
+  if (pagesCount <= 0 || !Number.isFinite(value)) return 1;
 
-  return Math.min(Math.max(1, value), pagesCount);
+  return Math.min(Math.max(1, Math.floor(value)), pagesCount);
 };
 
 export const getPagesToDisplay = (activePage: number, pagesCount: number, maxVisiblePages = 7) => {

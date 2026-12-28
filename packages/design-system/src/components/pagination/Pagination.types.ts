@@ -123,6 +123,10 @@ export type PaginationPagesContextValue = {
   focusPageWhenActive: (page: number) => void;
 };
 
+export type PaginationPageMenuContextValue = {
+  registerCurrentItem: (element: HTMLElement | null) => void;
+};
+
 export type PaginationContextValue = {
   type: PaginationType;
   localActivePage: number;
