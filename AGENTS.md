@@ -71,6 +71,7 @@ src/__tests__/                 active gates: named exports, ref forwarding, buil
 src/blocks/<id>/               starting points: whole screens as consumer code, listed in src/blocks/index.ts (src/blocks/README.md)
 src/app/                       local Vite demo (pnpm --filter @wideset/react dev), not the library entry
 scripts/build-registry.mjs     shadcn registry build (registry.json lists the entry files)
+scripts/component-sources.ts   what styles.css skips: non-component files and words Tailwind mistakes for classes
 .storybook/                    Storybook config; preview.tsx auto-wires on* props as actions
 ```
 
