@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Search } from '../search/Search';
@@ -7,9 +7,25 @@ import type { SelectSearchProps } from './Select.types';
 import { selectSearchVariants } from './Select.variants';
 
 export const SelectSearch = ({ value, onChange, onClear, className }: SelectSearchProps) => {
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  // Keep: Radix focuses the selected option when the content is placed or that option remounts
+  const refocusAfterRadix = () => setTimeout(() => inputRef.current?.focus(), 0);
+
   const searchRef = useCallback((input: HTMLInputElement | null) => {
-    input?.focus();
+    inputRef.current = input;
+    if (input) refocusAfterRadix();
   }, []);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    onChange?.(event);
+    refocusAfterRadix();
+  };
+
+  const handleClear = () => {
+    onClear?.();
+    refocusAfterRadix();
+  };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -33,8 +49,8 @@ export const SelectSearch = ({ value, onChange, onClear, className }: SelectSear
       className={cn(selectSearchVariants(), className)}
       value={value}
       size="sm"
-      onChange={onChange}
-      onClear={onClear}
+      onChange={handleChange}
+      onClear={handleClear}
       onKeyDown={handleKeyDown}
     />
   );
