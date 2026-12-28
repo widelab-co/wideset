@@ -13,7 +13,7 @@ type NavigationProps = Pick<
   'startMonth' | 'endMonth' | 'fromMonth' | 'toMonth' | 'fromYear' | 'toYear' | 'timeZone'
 >;
 
-const toZone = (date: Date | undefined, timeZone?: string) =>
+export const toZone = (date: Date | undefined, timeZone?: string) =>
   date && timeZone ? new TZDate(date, timeZone) : date;
 
 const firstOfMonth = (year: number, month: number, timeZone?: string) =>

@@ -8,7 +8,7 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { CalendarContext, type CalendarContextValue } from './Calendar.context';
 import { useToday } from './Calendar.hooks';
-import { clampMonth, getMonthBounds, getNavigationRange } from './Calendar.logic';
+import { clampMonth, getMonthBounds, getNavigationRange, toZone } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
 import {
   calendarClassNames,
@@ -18,22 +18,27 @@ import {
 import { CalendarFooter } from './CalendarFooter';
 import { CalendarMonthCaption } from './CalendarMonthCaption';
 
-const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
-  if (defaultMonth) return startOfMonth(defaultMonth);
+const getInitialDate = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
+  if (defaultMonth) return defaultMonth;
 
   if (props.mode === 'range' && props.selected?.from instanceof Date) {
-    return startOfMonth(props.selected.from);
+    return props.selected.from;
   }
 
   if (props.mode === 'single' && props.selected instanceof Date) {
-    return startOfMonth(props.selected);
+    return props.selected;
   }
 
   if (props.mode === 'multiple' && props.selected?.length) {
-    return startOfMonth(new Date(Math.min(...props.selected.map((date) => date.getTime()))));
+    return new Date(Math.min(...props.selected.map((date) => date.getTime())));
   }
 
-  return props.today && startOfMonth(props.today);
+  return props.today;
+};
+
+const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
+  const date = toZone(getInitialDate(props, defaultMonth), props.timeZone);
+  return date && startOfMonth(date);
 };
 
 const todayOutsideView = (month: Date) => subMonths(month, 2);

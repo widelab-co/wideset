@@ -5,6 +5,7 @@ import { pl } from 'react-day-picker/locale';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
+import type { CalendarProps } from './Calendar.types';
 
 const disabledOptions = () =>
   screen
@@ -791,6 +792,31 @@ describe('Calendar', () => {
       render(<Calendar mode="single" today={new Date(2024, 0, 10)} />);
 
       expect(screen.getByRole('grid', { name: 'January 2024' })).toBeInTheDocument();
+    });
+
+    it.each<[string, CalendarProps]>([
+      ['selected', { mode: 'single', selected: new Date(2025, 5, 15) }],
+      ['a selected range', { mode: 'range', selected: { from: new Date(2025, 5, 15) } }],
+      ['several selected dates', { mode: 'multiple', selected: [new Date(2025, 5, 15)] }],
+      ['defaultMonth', { mode: 'single', defaultMonth: new Date(2025, 5, 15) }],
+      ['today', { mode: 'single', today: new Date(2025, 5, 15) }],
+    ])('opens on the month of %s in a timeZone west of the browser', (_, props) => {
+      render(<Calendar {...props} timeZone="Pacific/Pago_Pago" />);
+
+      expect(screen.getByRole('grid', { name: 'June 2025' })).toBeInTheDocument();
+    });
+
+    it('opens on the month of several selected dates in a timeZone east of the browser', () => {
+      const timeZone = 'Pacific/Kiritimati';
+      render(
+        <Calendar
+          mode="multiple"
+          timeZone={timeZone}
+          selected={[new TZDate(2025, 5, 1, timeZone), new TZDate(2025, 5, 9, timeZone)]}
+        />,
+      );
+
+      expect(screen.getByRole('grid', { name: 'June 2025' })).toBeInTheDocument();
     });
 
     it('should open on the earliest selected date in multiple mode', () => {
