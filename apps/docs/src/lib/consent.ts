@@ -2,44 +2,20 @@ import { allowTracking, trackManualCopy, trackWebVitals } from './track';
 
 /**
  * Analytics consent, shared with the landing page: wideset.co serves both, and both read the
- * `fs-cc` cookie Finsweet's script writes, so a visitor chooses once. This is the landing page's
- * CookieBanner script; change the two together.
+ * `fs-cc` cookie, so a visitor chooses once. The landing page writes it with Finsweet's script and
+ * the docs write the same format themselves; change the two together.
  *
  * Nothing loads before the visitor allows it, and nothing at all outside production.
  */
 const PRODUCTION_HOSTS = ['wideset.co', 'www.wideset.co'];
 const GTM_ID = 'GTM-KG5BPFDG';
 const WITHDRAWAL_CHECK_MS = 2000;
+const CONSENT_MAX_AGE_S = 180 * 24 * 60 * 60;
 // HubSpot's too: the docs do not load HubSpot, but the landing page on the same domain does.
 const ANALYTICS_COOKIES = ['_ga', 'hubspotutk', '__hstc', '__hssc', '__hssrc'];
 const GA4_PROPERTY_COOKIE_PREFIX = '_ga_';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-type FinsweetConsent = {
-  banner: {
-    displayController: { noTransition: boolean };
-    isReady: () => boolean;
-    open: () => void;
-    close: () => void;
-    on: (event: 'ready' | 'close', listener: () => void) => void;
-  };
-  store: {
-    userHasConfirmed: () => boolean;
-    getConsent: (category: 'analytics') => boolean;
-  };
-  consentController: {
-    updateConsents: (consents: { analytics: boolean }, mode: 'submit') => void;
-    on: (event: 'updateconsents', listener: () => void) => void;
-  };
-};
-
-declare global {
-  interface Window {
-    /** An array until Finsweet's script has loaded and run what is in it. */
-    FsCC?: Pick<((consent: FinsweetConsent) => void)[], 'push'>;
-  }
-}
 
 const cookies = () => document.cookie.split('; ').map((entry) => entry.split(/=(.*)/s));
 
@@ -83,9 +59,21 @@ const storedConsents = (): Consents | undefined => {
   }
 };
 
-/** Drops what would make Finsweet misread the visitor's choice. Runs before its script. */
+const storeChoice = (analytics: boolean) => {
+  const consents = {
+    analytics,
+    essential: true,
+    marketing: false,
+    personalization: false,
+    uncategorized: false,
+  };
+  const value = encodeURIComponent(encodeURIComponent(JSON.stringify({ consents })));
+  document.cookie = `fs-cc=${value}; Max-Age=${CONSENT_MAX_AGE_S}; Path=/`;
+};
+
+/** Drops what would make the landing page's Finsweet script misread the visitor's choice. */
 export const repairConsentCookie = () => {
-  // Finsweet 1.x otherwise clears every readable cookie on the next page load.
+  // Finsweet 1.x otherwise clears every readable cookie when the landing page next loads.
   expire('fs-cc-updated');
   const consents = storedConsents();
   // The landing page's first banner granted every category when it was dismissed.
@@ -139,91 +127,73 @@ export const startConsent = () => {
     ad_personalization: 'denied',
   });
 
-  (window.FsCC ??= []).push(({ banner, store, consentController }) => {
-    const settings = document.querySelector<HTMLElement>('[data-cookie-settings]')!;
-    const allow = document.querySelector<HTMLElement>('[data-allow-analytics]')!;
-    const choice = document.querySelector<HTMLElement>('[data-cookie-choice]')!;
-    const section = document.getElementById('cookie-banner')!;
-    const hasConsent = () => store.userHasConfirmed() && store.getConsent('analytics');
-    let allowed = hasConsent();
-    let returnFocusTo: HTMLElement | null = null;
-    let keyHeld = false;
-    let swallowKeyClick = false;
+  const settings = document.querySelector<HTMLElement>('[data-cookie-settings]')!;
+  const allow = document.querySelector<HTMLElement>('[data-allow-analytics]')!;
+  const reject = document.querySelector<HTMLElement>('[data-reject-analytics]')!;
+  const choice = document.querySelector<HTMLElement>('[data-cookie-choice]')!;
+  const banner = document.getElementById('cookie-banner')!;
+  let allowed = storedConsents()?.analytics === true;
+  let returnFocusTo: HTMLElement | null = null;
 
-    // Withdrawn on another page: this one, open in another tab or brought back by the Back
-    // button, still runs the trackers and knows only the choice it loaded with.
-    const recheck = () => {
-      if (!allowed || storedConsents()?.analytics) return;
-      allowed = false;
-      stopAnalytics();
-    };
-    const stillAllowed = () => {
-      recheck();
-      return allowed;
-    };
+  // Withdrawn on another page: this one, open in another tab or brought back by the Back
+  // button, still runs the trackers and knows only the choice it loaded with.
+  const recheck = () => {
+    if (!allowed || storedConsents()?.analytics) return;
+    allowed = false;
+    stopAnalytics();
+  };
+  const stillAllowed = () => {
+    recheck();
+    return allowed;
+  };
 
-    if (allowed) startAnalytics(stillAllowed);
-    else clearAnalyticsCookies();
+  if (allowed) startAnalytics(stillAllowed);
+  else clearAnalyticsCookies();
 
-    const enableSettings = () => {
-      // With the transition, a choice made while the banner fades in leaves it open.
-      banner.displayController.noTransition = true;
-      settings.hidden = false;
-    };
-    if (banner.isReady()) enableSettings();
-    else banner.on('ready', enableSettings);
+  banner.hidden = storedConsents() !== undefined;
+  settings.hidden = false;
 
-    section.addEventListener('focusin', (event) => {
-      const from = event.relatedTarget;
-      if (from instanceof HTMLElement && from !== document.body && !section.contains(from))
-        returnFocusTo = from;
-    });
-    addEventListener('keydown', () => (keyHeld = true), { capture: true });
-    addEventListener('keyup', () => (keyHeld = swallowKeyClick = false), { capture: true });
-    // Keep: Finsweet closes the banner on Enter's keydown; the browser then clicks whatever has
-    // focus by the keypress, which would be the element focus was just handed back to.
-    addEventListener(
-      'click',
-      (event) => {
-        if (!swallowKeyClick || event.detail !== 0) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      },
-      { capture: true },
-    );
-
-    settings.addEventListener('click', () => {
-      returnFocusTo = settings;
-      choice.hidden = !store.userHasConfirmed();
-      choice.textContent = allowed
-        ? 'Analytics is currently allowed.'
-        : 'Analytics is currently off.';
-      banner.open();
-      allow.focus({ preventScroll: true });
-    });
-    allow.addEventListener('click', () => {
-      consentController.updateConsents({ analytics: true }, 'submit');
-      banner.close();
-    });
-    banner.on('close', () => {
-      const target = returnFocusTo?.isConnected ? returnFocusTo : focusableAfter(section);
-      returnFocusTo = null;
-      swallowKeyClick = keyHeld;
-      target?.focus({ preventScroll: true });
-    });
-    consentController.on('updateconsents', () => {
-      if (hasConsent() === allowed) return;
-      allowed = hasConsent();
-      if (allowed) startAnalytics(stillAllowed);
-      else stopAnalytics();
-    });
-
-    const cookieStore = (globalThis as { cookieStore?: EventTarget }).cookieStore;
-    if (cookieStore) cookieStore.addEventListener('change', recheck);
-    // Keep: browsers without the Cookie Store API (Firefox) get no event when another window
-    // withdraws consent, so a visible window reads the cookie again every few seconds.
-    else setInterval(() => !document.hidden && recheck(), WITHDRAWAL_CHECK_MS);
-    addEventListener('pageshow', (event) => event.persisted && recheck());
-    document.addEventListener('visibilitychange', () => !document.hidden && recheck());
+  banner.addEventListener('focusin', (event) => {
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && from !== document.body && !banner.contains(from))
+      returnFocusTo = from;
   });
+  // Keep: the browser clicks the focused button again while Enter is held, and focus moves on each
+  // click, so without this a held Enter can reach "Allow analytics".
+  for (const element of [banner, settings])
+    element.addEventListener('keydown', (event) => {
+      if (event.repeat && event.key === 'Enter') event.preventDefault();
+    });
+
+  settings.addEventListener('click', () => {
+    returnFocusTo = settings;
+    choice.hidden = storedConsents() === undefined;
+    choice.textContent = allowed
+      ? 'Analytics is currently allowed.'
+      : 'Analytics is currently off.';
+    banner.hidden = false;
+    allow.focus({ preventScroll: true });
+  });
+
+  const choose = (analytics: boolean) => {
+    storeChoice(analytics);
+    const target = returnFocusTo?.isConnected ? returnFocusTo : focusableAfter(banner);
+    returnFocusTo = null;
+    banner.hidden = true;
+    target?.focus({ preventScroll: true });
+    if (analytics === allowed) return;
+    allowed = analytics;
+    if (allowed) startAnalytics(stillAllowed);
+    else stopAnalytics();
+  };
+  allow.addEventListener('click', () => choose(true));
+  reject.addEventListener('click', () => choose(false));
+
+  const cookieStore = (globalThis as { cookieStore?: EventTarget }).cookieStore;
+  if (cookieStore) cookieStore.addEventListener('change', recheck);
+  // Keep: browsers without the Cookie Store API (Firefox) get no event when another window
+  // withdraws consent, so a visible window reads the cookie again every few seconds.
+  else setInterval(() => !document.hidden && recheck(), WITHDRAWAL_CHECK_MS);
+  addEventListener('pageshow', (event) => event.persisted && recheck());
+  document.addEventListener('visibilitychange', () => !document.hidden && recheck());
 };

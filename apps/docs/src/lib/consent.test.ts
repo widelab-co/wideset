@@ -14,7 +14,6 @@ const choice = (analytics: boolean) =>
 beforeEach(() => {
   allowTracking(false);
   window.dataLayer = [];
-  window.FsCC = undefined;
   document.head.innerHTML = '';
   for (const name of ['fs-cc', '_ga']) document.cookie = `${name}=; Max-Age=0; Path=/`;
 });
@@ -41,46 +40,57 @@ describe('repairConsentCookie', () => {
 });
 
 describe('startConsent', () => {
-  /** Runs the page's side against a stand-in for Finsweet's script holding the visitor's choice. */
-  const start = (analytics: boolean, hostname = 'wideset.co') => {
+  const element = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+  const start = (analytics?: boolean, hostname = 'wideset.co') => {
     const reload = vi.fn();
     vi.stubGlobal('location', { hostname, reload, pathname: '/' });
     document.body.innerHTML =
-      '<div id="cookie-banner"><p data-cookie-choice></p><button fs-cc="deny">Reject</button>' +
-      '<button data-allow-analytics>Allow</button></div><a href="/docs/introduction">Home</a>' +
-      '<input aria-label="Search" /><button data-cookie-settings hidden>Cookie settings</button>';
-    choice(analytics);
-    let allowed = analytics;
-    let changed = () => {};
-    const bannerListeners: Record<string, () => void> = {};
-    const banner = {
-      displayController: {},
-      isReady: () => true,
-      on: (event: string, listener: () => void) => {
-        bannerListeners[event] = listener;
-      },
-      open: vi.fn(),
-      close: () => bannerListeners.close?.(),
-    };
+      '<div id="cookie-banner" hidden><p data-cookie-choice></p>' +
+      '<button data-reject-analytics>Reject</button><button data-allow-analytics>Allow</button>' +
+      '</div><a href="/docs/introduction">Home</a><input aria-label="Search" />' +
+      '<button data-cookie-settings hidden>Cookie settings</button>';
+    if (analytics !== undefined) choice(analytics);
     startConsent();
-    const [run] = window.FsCC as unknown as ((consent: unknown) => void)[];
-    run({
-      banner,
-      store: { userHasConfirmed: () => true, getConsent: () => allowed },
-      consentController: {
-        updateConsents: () => {},
-        on: (_: string, listener: () => void) => {
-          changed = listener;
-        },
+    const choose = (value: boolean) =>
+      element(value ? '[data-allow-analytics]' : '[data-reject-analytics]').click();
+    return { choose, reload, banner: element('#cookie-banner') };
+  };
+
+  it('shows the banner until the visitor chooses', () => {
+    const { banner, choose } = start();
+    expect(banner.hidden).toBe(false);
+    choose(false);
+    expect(banner.hidden).toBe(true);
+  });
+
+  it('keeps the banner closed for a visitor who chose before', () => {
+    expect(start(false).banner.hidden).toBe(true);
+  });
+
+  it.each([true, false])('stores analytics: %s where the landing page reads it', (analytics) => {
+    start().choose(analytics);
+    const [, value] = document.cookie.match(/(?:^|; )fs-cc=([^;]*)/)!;
+    expect(JSON.parse(decodeURIComponent(decodeURIComponent(value)))).toEqual({
+      consents: {
+        analytics,
+        essential: true,
+        marketing: false,
+        personalization: false,
+        uncategorized: false,
       },
     });
-    const choose = (value: boolean) => {
-      allowed = value;
-      choice(value);
-      changed();
-    };
-    return { choose, reload, banner };
-  };
+  });
+
+  it('requests nothing before the visitor chooses', () => {
+    start();
+    expect(scripts()).toEqual([]);
+  });
+
+  it('says what the current choice is when reopened', () => {
+    start(true);
+    element('[data-cookie-settings]').click();
+    expect(element('[data-cookie-choice]').textContent).toBe('Analytics is currently allowed.');
+  });
 
   it('loads no tracker after a rejection', () => {
     start(false);
@@ -154,46 +164,41 @@ describe('startConsent', () => {
   });
 
   describe('focus', () => {
-    const element = (selector: string) => document.querySelector<HTMLElement>(selector)!;
-    const pressEnter = (onKeyDown: () => void) => {
-      dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-      onKeyDown();
-      document.activeElement!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }));
-      dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter' }));
-    };
-
-    it('does not reopen the banner when Enter on Reject closes it', () => {
-      const { banner } = start(false);
-      element('[data-cookie-settings]').focus();
+    it('opens on Allow and returns to Cookie settings', () => {
+      const { banner, choose } = start(false);
       element('[data-cookie-settings]').click();
-      element('[fs-cc="deny"]').focus();
-      pressEnter(banner.close);
-      expect(banner.open).toHaveBeenCalledOnce();
+      expect(banner.hidden).toBe(false);
+      expect(document.activeElement).toBe(element('[data-allow-analytics]'));
+      choose(false);
+      expect(banner.hidden).toBe(true);
       expect(document.activeElement).toBe(element('[data-cookie-settings]'));
     });
 
-    it('still opens the banner from Cookie settings after that key press', () => {
-      const { banner } = start(false);
-      element('[data-cookie-settings]').click();
-      pressEnter(banner.close);
-      element('[data-cookie-settings]').dispatchEvent(
-        new MouseEvent('click', { bubbles: true, detail: 0 }),
-      );
-      expect(banner.open).toHaveBeenCalledTimes(2);
-    });
+    it.each(['[data-cookie-settings]', '[data-allow-analytics]', '[data-reject-analytics]'])(
+      'does not click %s again while Enter is held',
+      (selector) => {
+        start(false);
+        const press = (repeat: boolean) =>
+          element(selector).dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }),
+          );
+        expect(press(false)).toBe(true);
+        expect(press(true)).toBe(false);
+      },
+    );
 
-    it('returns focus to where it was before the banner', () => {
-      const { banner } = start(false);
+    it('returns to where it was before the banner', () => {
+      const { choose } = start();
       element('input').focus();
       element('[data-allow-analytics]').focus();
-      banner.close();
+      choose(true);
       expect(document.activeElement).toBe(element('input'));
     });
 
-    it('moves focus past the banner when the page had none', () => {
-      const { banner } = start(false);
-      element('[fs-cc="deny"]').focus();
-      banner.close();
+    it('moves past the banner when the page had none', () => {
+      const { choose } = start();
+      element('[data-reject-analytics]').focus();
+      choose(false);
       expect(document.activeElement).toBe(element('a'));
     });
   });
