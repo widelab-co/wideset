@@ -1,0 +1,50 @@
+name: GitHub traffic
+
+# Saves the repository's visits, clones and traffic sources to a Google Sheet once a day, because
+# GitHub keeps them for 14 days only, with its stars, forks and watchers, the packages' npm
+# downloads, and from Cloudflare the registry's downloads and the site's page views
+# (scripts/github-traffic.mjs).
+# Credentials: RELEASING.md.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-traffic
+
+jobs:
+  save:
+    name: Save to Google Sheets
+    if: github.repository == 'widelab-co/wideset'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The built-in GITHUB_TOKEN cannot read traffic: it needs the Administration permission.
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: Iv23lizNmkjQrPzleZhb # the app `wideset-traffic`; not a secret
+          private-key: ${{ secrets.TRAFFIC_APP_PRIVATE_KEY }}
+          permission-administration: read
+
+      - name: Save traffic
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          TRAFFIC_SHEET_ID: ${{ secrets.TRAFFIC_SHEET_ID }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_ZONE_ID: 8f673be2fbc55a1a92101d4ddcf8a697 # wideset.co; not a secret
+        run: node scripts/github-traffic.mjs

@@ -158,6 +158,23 @@ Repository settings: secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `N
 Actions allowed to create pull requests. Chromatic runs only when the variable `CHROMATIC_APP_ID`
 is set.
 
+`.github/workflows/github-traffic.yaml` saves the repository's visits, clones, traffic sources,
+most visited pages, stars, forks and watchers, and the packages' npm downloads, to a Google Sheet
+every day. It needs three more secrets: `TRAFFIC_APP_PRIVATE_KEY` (a key of the organization's
+GitHub App `wideset-traffic`, **Administration: Read-only**, installed on this repository),
+`GOOGLE_SERVICE_ACCOUNT_KEY` (the JSON key of a Google service account with the Sheets API enabled)
+and `TRAFFIC_SHEET_ID` (a sheet shared with that account as Editor). A fourth one,
+`CLOUDFLARE_ANALYTICS_TOKEN` (a Cloudflare token with **Zone: Analytics: Read** on `wideset.co`), adds
+the `registry` tab, daily downloads of each registry item, and the `site_pages`, `site_countries`
+and `site_referrers` tabs, daily page views on every `wideset.co` host. Without it those tabs are
+skipped.
+
+The analysts check the sheet daily and tell the Widelab dev team if new days stop appearing in the
+`daily` or `npm` tab (both can be a day or two behind). The dev team also watches for failed runs in
+Actions, and fixes them within 14 days; after that GitHub deletes the missing days. Each tab is saved
+on its own, so one can stop while the others go on. Nobody edits the tabs by hand: a run can
+overwrite the edit, and a changed header stops that tab.
+
 Production on `wideset.co`:
 
 - The `production` environment sets `DOCS_URL=https://wideset.co` and
