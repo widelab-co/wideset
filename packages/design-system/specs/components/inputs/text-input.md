@@ -123,7 +123,10 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 - Props split by target: `className` styles the outer frame; every other prop (`id`, `name`,
   `placeholder`, `aria-*`, `data-*`, the `ref`) goes to the `<input>`. A prop set on
-  `TextInput.Input` wins over the same prop on the root.
+  `TextInput.Input` wins over the same prop on the root, except `onChange`: both run, the one on
+  `TextInput.Input` first.
+- In a composed field, `value`, `disabled` and `readOnly` go on `TextInput`, never on
+  `TextInput.Input`: the frame and `TextInput.ClearButton` read them from the root.
 - `onChange` receives the change event, not a string (unlike `ComboBox`).
 - `TextInput.ClearButton`: `onClick` runs before clearing (call `event.preventDefault()` to keep
   the value); `onClear` runs after `onChange` has seen the empty value. Validate in `onChange`.

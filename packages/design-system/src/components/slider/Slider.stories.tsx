@@ -241,26 +241,22 @@ return (
   <div className="flex flex-col gap-ws-9">
     <Slider aria-label="price" min={min} max={max} value={value} onValueChange={setValue} />
     <div className="flex items-center">
-      <TextInput size="sm" className="flex-1">
-        <TextInput.Input
-          aria-label="Minimum value"
-          type="number"
-          min={min}
-          max={value[1]}
-          value={value[0]}
-          onChange={(e) => handleInputChange(0, Number(e.target.value))}
-        />
+      <TextInput
+        size="sm"
+        className="flex-1"
+        value={value[0]}
+        onChange={(e) => handleInputChange(0, Number(e.target.value))}
+      >
+        <TextInput.Input aria-label="Minimum value" type="number" min={min} max={value[1]} />
       </TextInput>
       <span className="bg-ws-static-alpha-strong mx-ws-3 h-ws-1 w-ws-5 shrink-0" />
-      <TextInput size="sm" className="flex-1">
-        <TextInput.Input
-          aria-label="Maximum value"
-          type="number"
-          min={value[0]}
-          max={max}
-          value={value[1]}
-          onChange={(e) => handleInputChange(1, Number(e.target.value))}
-        />
+      <TextInput
+        size="sm"
+        className="flex-1"
+        value={value[1]}
+        onChange={(e) => handleInputChange(1, Number(e.target.value))}
+      >
+        <TextInput.Input aria-label="Maximum value" type="number" min={value[0]} max={max} />
       </TextInput>
     </div>
   </div>
@@ -292,26 +288,22 @@ return (
           }}
         />
         <div className="flex items-center">
-          <TextInput size="sm" className="flex-1">
-            <TextInput.Input
-              aria-label="Minimum value"
-              type="number"
-              min={min}
-              max={value[1]}
-              value={value[0]}
-              onChange={(e) => handleInputChange(0, Number(e.target.value))}
-            />
+          <TextInput
+            size="sm"
+            className="flex-1"
+            value={value[0]}
+            onChange={(e) => handleInputChange(0, Number(e.target.value))}
+          >
+            <TextInput.Input aria-label="Minimum value" type="number" min={min} max={value[1]} />
           </TextInput>
           <span className="bg-ws-static-alpha-strong mx-ws-3 h-ws-1 w-ws-5 shrink-0" />
-          <TextInput size="sm" className="flex-1">
-            <TextInput.Input
-              aria-label="Maximum value"
-              type="number"
-              min={value[0]}
-              max={max}
-              value={value[1]}
-              onChange={(e) => handleInputChange(1, Number(e.target.value))}
-            />
+          <TextInput
+            size="sm"
+            className="flex-1"
+            value={value[1]}
+            onChange={(e) => handleInputChange(1, Number(e.target.value))}
+          >
+            <TextInput.Input aria-label="Maximum value" type="number" min={value[0]} max={max} />
           </TextInput>
         </div>
       </div>

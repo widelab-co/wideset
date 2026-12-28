@@ -8,7 +8,7 @@ import type { TextInputInputProps } from './TextInput.types';
 import { textInputInputVariants } from './TextInput.variants';
 
 export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputProps>(
-  ({ className, ...ownProps }, ref) => {
+  ({ className, onChange, ...ownProps }, ref) => {
     const {
       inputRef,
       forwardedInputRef,
@@ -28,6 +28,11 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
         (variant === 'danger' || undefined),
     });
 
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      onChange?.(event);
+      handleChange(event);
+    };
+
     return (
       <input
         ref={composedRef}
@@ -37,7 +42,7 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
         data-disabled={disabled}
         disabled={disabled}
         value={currentValue}
-        onChange={handleChange}
+        onChange={handleInputChange}
         {...inputProps}
         {...ownProps}
         {...fieldAria}

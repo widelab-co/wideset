@@ -59,6 +59,8 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
             variant={variant}
             disabled={disabled}
             defaultMotion={motion}
+            value={value}
+            readOnly
             className={datePickerTriggerVariants({ preset, variant })}
           >
             {isGhost && (
@@ -71,8 +73,6 @@ const DatePickerTrigger = React.forwardRef<HTMLButtonElement, DatePickerTriggerP
             )}
             <TextInput.Input
               placeholder={placeholder}
-              value={value}
-              readOnly
               tabIndex={-1}
               aria-hidden
               className="cursor-pointer"

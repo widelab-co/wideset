@@ -598,6 +598,67 @@ describe('TextInput', () => {
       expect(input).toBeInTheDocument();
     });
 
+    it('keeps what the user types when only TextInput.Input has an onChange', async () => {
+      const user = userEvent.setup();
+      const seen: string[] = [];
+      render(
+        <TextInput>
+          <TextInput.Input aria-label="Name" onChange={(event) => seen.push(event.target.value)} />
+          <TextInput.Suffix inner>
+            <TextInput.ClearButton />
+          </TextInput.Suffix>
+        </TextInput>,
+      );
+      const input = screen.getByRole('textbox', { name: 'Name' });
+
+      await user.type(input, 'ab');
+
+      expect(input).toHaveValue('ab');
+      expect(seen).toEqual(['a', 'ab']);
+      expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+    });
+
+    it('calls its own onChange, then the one on the root', async () => {
+      const user = userEvent.setup();
+      const calls: string[] = [];
+      const Field = () => {
+        const [value, setValue] = useState('');
+        return (
+          <TextInput
+            value={value}
+            onChange={(event) => {
+              calls.push('root');
+              setValue(event.target.value);
+            }}
+          >
+            <TextInput.Input aria-label="Name" onChange={() => calls.push('input')} />
+          </TextInput>
+        );
+      };
+      render(<Field />);
+      const input = screen.getByRole('textbox', { name: 'Name' });
+
+      await user.type(input, 'a');
+
+      expect(calls).toEqual(['input', 'root']);
+      expect(input).toHaveValue('a');
+    });
+
+    it('rejects the props the root owns, spread ones included', () => {
+      const field = { value: 'Warsaw', onChange: () => {} };
+      const elements = [
+        // @ts-expect-error value belongs to the root
+        <TextInput.Input key="value" value="Warsaw" />,
+        // @ts-expect-error value belongs to the root
+        <TextInput.Input key="spread" {...field} />,
+        // @ts-expect-error disabled belongs to the root
+        <TextInput.Input key="disabled" disabled />,
+        // @ts-expect-error readOnly belongs to the root
+        <TextInput.Input key="readOnly" readOnly />,
+      ];
+      expect(elements).toHaveLength(4);
+    });
+
     it('should apply custom className to TextInput.Input', () => {
       render(
         <TextInput>
