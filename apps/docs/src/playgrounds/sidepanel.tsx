@@ -1,10 +1,8 @@
-import { RiCloseLine } from '@remixicon/react';
-import { Button, IconButton, Sidepanel } from '@wideset/react';
+import { Button, Sidepanel } from '@wideset/react';
 
 import { playground } from '../lib/playground-kit';
 
 const SUMMARY = 'Placed on 12 October. Two items, paid by card, shipping to Warsaw.';
-const CLOSE_CLASS = 'size-ws-forms-sm p-0';
 
 /** The panel surface drawn in place: the real one portals, covers the page and traps focus. */
 const SURFACE =
@@ -20,21 +18,14 @@ const openPanel = (marked: boolean) => (
     className={`${SURFACE} ${marked ? 'w-full' : 'w-[26rem]'}`}
     {...(marked ? { 'data-slot': 'sidepanel-panel' } : {})}
   >
-    <Sidepanel.Actions>
-      <Sidepanel.Close asChild>
-        <IconButton
-          aria-label="Close"
-          icon={RiCloseLine}
-          preset="border"
-          variant="secondary"
-          size="sm"
-          className={CLOSE_CLASS}
-        />
-      </Sidepanel.Close>
-    </Sidepanel.Actions>
     <Sidepanel.Header>
-      <Sidepanel.Title>Order #4821</Sidepanel.Title>
-      <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      <div>
+        <Sidepanel.Title>Order #4821</Sidepanel.Title>
+        <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      </div>
+      <Sidepanel.Actions>
+        <Sidepanel.Close />
+      </Sidepanel.Actions>
     </Sidepanel.Header>
     <Sidepanel.Content>
       <p className="typography-body-md text-ws-static-base">{SUMMARY}</p>
@@ -70,21 +61,14 @@ export default playground({
         </Button>
       </Sidepanel.Trigger>
       <Sidepanel.Panel {...props()}>
-        <Sidepanel.Actions>
-          <Sidepanel.Close asChild>
-            <IconButton
-              aria-label="Close"
-              icon={RiCloseLine}
-              preset="border"
-              variant="secondary"
-              size="sm"
-              className={CLOSE_CLASS}
-            />
-          </Sidepanel.Close>
-        </Sidepanel.Actions>
         <Sidepanel.Header {...props('SidepanelHeaderProps')}>
-          <Sidepanel.Title>Order #4821</Sidepanel.Title>
-          <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+          <div>
+            <Sidepanel.Title>Order #4821</Sidepanel.Title>
+            <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+          </div>
+          <Sidepanel.Actions>
+            <Sidepanel.Close />
+          </Sidepanel.Actions>
         </Sidepanel.Header>
         <Sidepanel.Content>
           <p className="typography-body-md text-ws-static-base">{SUMMARY}</p>
@@ -117,21 +101,14 @@ export default playground({
     <Button variant="secondary" preset="border">View order details</Button>
   </Sidepanel.Trigger>
   <Sidepanel.Panel${attrs()}>
-    <Sidepanel.Actions>
-      <Sidepanel.Close asChild>
-        <IconButton
-          aria-label="Close"
-          icon={RiCloseLine}
-          preset="border"
-          variant="secondary"
-          size="sm"
-          className="${CLOSE_CLASS}"
-        />
-      </Sidepanel.Close>
-    </Sidepanel.Actions>
     <Sidepanel.Header${attrs('SidepanelHeaderProps')}>
-      <Sidepanel.Title>Order #4821</Sidepanel.Title>
-      <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      <div>
+        <Sidepanel.Title>Order #4821</Sidepanel.Title>
+        <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+      </div>
+      <Sidepanel.Actions>
+        <Sidepanel.Close />
+      </Sidepanel.Actions>
     </Sidepanel.Header>
     <Sidepanel.Content>
       <p className="typography-body-md text-ws-static-base">${SUMMARY}</p>

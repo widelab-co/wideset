@@ -5,7 +5,7 @@ import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ListItemProps } from '../list-item/ListItem.types';
-import type { selectContentVariants, selectTriggerVariants } from './Select.variants';
+import type { selectTriggerVariants } from './Select.variants';
 
 /** Props for the Radix Select root, which holds open and value state and renders no DOM. */
 export type SelectRootProps = React.ComponentProps<typeof SelectPrimitive.Root>;
@@ -39,7 +39,7 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<typeof SelectPri
 export type SelectContentProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> &
   MotionProps & {
     /** Controls how the dropdown is positioned relative to the trigger. */
-    position?: VariantProps<typeof selectContentVariants>['position'];
+    position?: 'popper' | 'item-aligned' | null;
     /** Internal flag — set to `false` to render as a `DropdownMenu.Content` instead of the Radix Select portal (used inside Dropdown). */
     shouldUsePrimitive?: boolean;
     /** DOM node to portal the dropdown content into. Defaults to `document.body`. */

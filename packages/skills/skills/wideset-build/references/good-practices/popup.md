@@ -31,7 +31,5 @@
 - Names differ from Modal: `Popup.Container` = surface (`Modal.Content`), `Popup.Content` =
   scrolling body (`Modal.Body`).
 - `Popup.Close` is unstyled (Radix pass-through): use it with `asChild`.
-- Passing your own `onEscapeKeyDown` or `onPointerDownOutside` to `Popup.Container` replaces the
-  built-in handlers, so `persistent` stops working; call `event.preventDefault()` yourself.
 - On `Popup.Content`, `className` styles the scroll wrapper; use `contentClassName` for the
   padded inner box.

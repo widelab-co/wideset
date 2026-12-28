@@ -1,10 +1,12 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
+import { type ComponentRef, forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
-const SidepanelTitle = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof SidepanelPrimitive.Title>
+import type { SidepanelTitleProps } from './Sidepanel.types';
+
+const SidepanelTitle = forwardRef<
+  ComponentRef<typeof SidepanelPrimitive.Title>,
+  SidepanelTitleProps
 >(({ className, ...props }, ref) => (
   <SidepanelPrimitive.Title
     ref={ref}

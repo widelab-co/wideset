@@ -29,7 +29,7 @@ The shared rules behind every screen. Token lists and scales are on the docs sit
 
 ## Icons
 
-- Remix components, always through the `icon` prop, on icon parts too: `<Button.Icon icon={RiAddLine} />`, or the element `icon={<RiAddLine />}` in a Server Component. `Avatar` takes only the element.
+- Remix components, always through the `icon` prop, on icon parts too: `<Button.Icon icon={RiAddLine} />`, or the element `icon={<RiAddLine />}` in a Server Component. `Avatar` takes any node, not the component: pass the element.
 - `Line` by default, `Fill` for a selected or active state. Alone, an icon is `1em` and `currentColor`: size with `text-ws-400` to `text-ws-600`, never `w-5` or a `width` attribute.
 - A decorative icon gets `aria-hidden="true"`; one with no text beside it gets `role="img"` and `aria-label`. If a row of icons needs tooltips to be understood, use labels.
 

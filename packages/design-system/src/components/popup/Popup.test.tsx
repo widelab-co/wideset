@@ -1,7 +1,7 @@
 import { RiCloseLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Button } from '../button/Button';
 import { IconButton } from '../button/IconButton';
@@ -58,12 +58,12 @@ describe('Popup', () => {
     });
   });
 
-  it('closes when the close button is clicked', async () => {
+  it('closes a persistent popup when the close button is clicked', async () => {
     const user = userEvent.setup();
     render(
       <Popup defaultOpen>
         <Popup.Trigger>Open</Popup.Trigger>
-        <Popup.Container>
+        <Popup.Container persistent>
           <Popup.Header>
             <Popup.Title>Popup Title</Popup.Title>
             <Popup.Close asChild>
@@ -112,6 +112,75 @@ describe('Popup', () => {
     await user.click(document.body);
 
     expect(screen.getByText('Persistent Popup')).toBeInTheDocument();
+  });
+
+  it('keeps a persistent popup open when an Escape handler is supplied', async () => {
+    const user = userEvent.setup();
+    const onEscapeKeyDown = vi.fn();
+
+    render(
+      <Popup defaultOpen>
+        <Popup.Container persistent onEscapeKeyDown={onEscapeKeyDown}>
+          <Popup.Title>Persistent Popup</Popup.Title>
+        </Popup.Container>
+      </Popup>,
+    );
+
+    const dialog = await screen.findByRole('dialog', { name: 'Persistent Popup' });
+    await user.keyboard('{Escape}');
+
+    expect(onEscapeKeyDown).toHaveBeenCalledOnce();
+    expect(dialog).toBeInTheDocument();
+  });
+
+  it('keeps a persistent popup open when outside pointer handlers are supplied', async () => {
+    const user = userEvent.setup();
+    const onPointerDownOutside = vi.fn();
+    const onInteractOutside = vi.fn();
+
+    render(
+      <Popup defaultOpen>
+        <Popup.Container
+          persistent
+          onPointerDownOutside={onPointerDownOutside}
+          onInteractOutside={onInteractOutside}
+        >
+          <Popup.Title>Persistent Popup</Popup.Title>
+        </Popup.Container>
+      </Popup>,
+    );
+
+    const dialog = await screen.findByRole('dialog', { name: 'Persistent Popup' });
+    await user.click(document.body);
+
+    expect(onPointerDownOutside).toHaveBeenCalledOnce();
+    expect(onInteractOutside).toHaveBeenCalled();
+    expect(dialog).toBeInTheDocument();
+  });
+
+  it('keeps a persistent non-modal popup open when focus moves outside', async () => {
+    const onFocusOutside = vi.fn();
+
+    render(
+      <>
+        <button type="button">Outside</button>
+        <Popup defaultOpen>
+          <Popup.Container persistent onFocusOutside={onFocusOutside}>
+            <Popup.Title>Persistent Popup</Popup.Title>
+            <button type="button">Inside</button>
+          </Popup.Container>
+        </Popup>
+      </>,
+    );
+
+    const dialog = await screen.findByRole('dialog', { name: 'Persistent Popup' });
+    expect(screen.getByRole('button', { name: 'Inside' })).toHaveFocus();
+    const outside = screen.getByRole('button', { name: 'Outside' });
+    act(() => outside.focus());
+
+    expect(outside).toHaveFocus();
+    expect(onFocusOutside).toHaveBeenCalledOnce();
+    expect(dialog).toBeInTheDocument();
   });
 });
 
