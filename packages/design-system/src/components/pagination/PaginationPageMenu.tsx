@@ -37,11 +37,13 @@ const PaginationPageMenu = ({
 
   const focusCurrentPage = (event: FocusEvent<HTMLDivElement>) => {
     const item = currentItem.current;
-    if (event.target !== event.currentTarget || !item) return;
+    const menu = event.currentTarget;
+    const focusCameFromMenu =
+      event.relatedTarget instanceof Node && menu.contains(event.relatedTarget);
+    if (event.target !== menu || focusCameFromMenu || !item) return;
 
     event.preventDefault();
     item.focus({ preventScroll: true });
-    const menu = event.currentTarget;
     const menuBox = menu.getBoundingClientRect();
     const itemBox = item.getBoundingClientRect();
     menu.scrollTop += itemBox.top - menuBox.top - (menuBox.height - itemBox.height) / 2;

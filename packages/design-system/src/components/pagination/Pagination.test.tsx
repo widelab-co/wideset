@@ -961,4 +961,18 @@ describe('Page links', () => {
 
     expect(screen.getByRole('link', { name: '1', current: 'page' })).toBeInTheDocument();
   });
+
+  it('keeps the page menu where it is when the pointer leaves a page', async () => {
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    render(<OverflowLinkBar initialPage={15} pagesCount={20} />);
+    await user.click(screen.getByRole('button', { name: '15 of 20' }));
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: '15' })).toHaveFocus());
+
+    const otherPage = screen.getByRole('menuitem', { name: '3' });
+    await user.hover(otherPage);
+    expect(otherPage).toHaveFocus();
+    await user.unhover(otherPage);
+
+    expect(screen.getByRole('menuitem', { name: '15' })).not.toHaveFocus();
+  });
 });
