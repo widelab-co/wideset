@@ -2,7 +2,7 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { RiCheckLine } from '@remixicon/react';
-import { useCallback, useContext } from 'react';
+import { type MouseEvent, useCallback, useContext } from 'react';
 import { dropdownMenuItemClassName } from 'src/components/dropdown/DropdownMenu.variants';
 import { ListItem } from 'src/components/list-item/ListItem';
 import {
@@ -27,6 +27,7 @@ const PaginationMenuItem = ({
   className,
   children,
   defaultMotion,
+  onClick,
   ...props
 }: PaginationMenuItemProps) => {
   const { localActivePage, motion: paginationMotion } = usePaginationContext();
@@ -41,14 +42,21 @@ const PaginationMenuItem = ({
     [isActive, pageMenu],
   );
   const composedRef = useComposedRefs(ref, registerCurrentItem);
+  const keepFocusIntent = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    const opensElsewhere =
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.currentTarget.getAttribute('target') === '_blank';
+    focusPageWhenActive(opensElsewhere ? null : page);
+  };
   const Comp = asChild ? Slot : 'a';
 
   return (
-    <DropdownMenuPrimitive.Item
-      asChild
-      textValue={String(page)}
-      onSelect={() => focusPageWhenActive(page)}
-    >
+    <DropdownMenuPrimitive.Item asChild textValue={String(page)}>
       <Comp
         data-slot="pagination-menu-item"
         data-state={isActive ? 'checked' : undefined}
@@ -60,6 +68,7 @@ const PaginationMenuItem = ({
           className,
         )}
         {...props}
+        onClick={keepFocusIntent}
         ref={composedRef}
       >
         {asChild ? <Slottable>{children}</Slottable> : null}

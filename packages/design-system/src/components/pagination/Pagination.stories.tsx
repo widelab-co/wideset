@@ -352,7 +352,9 @@ const withHashLinksInPreview: Decorator = (Story) => (
     role="presentation"
     onClick={(event) => {
       const link = (event.target as Element).closest('a');
-      if (!link) return;
+      const isPlainClick =
+        event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+      if (!link || !isPlainClick) return;
       // Keep: the preview's <base target="_parent"> opens hash links in the whole Storybook.
       event.preventDefault();
       if (link.hash) window.location.hash = link.hash;

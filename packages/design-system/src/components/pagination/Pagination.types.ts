@@ -120,7 +120,7 @@ export type PaginationMenuItemProps = PaginationLinkBaseProps & {
 
 export type PaginationPagesContextValue = {
   registerPageLink: (page: number, element: HTMLElement | null) => void;
-  focusPageWhenActive: (page: number) => void;
+  focusPageWhenActive: (page: number | null) => void;
 };
 
 export type PaginationPageMenuContextValue = {

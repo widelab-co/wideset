@@ -176,6 +176,14 @@ describe('Pagination', () => {
 
       expect(screen.getByRole('button', { name: '5', current: 'page' })).toBeInTheDocument();
     });
+
+    it('keeps the page it showed when more pages load', () => {
+      const { rerender } = render(<Pagination defaultActivePage={5} pagesCount={2} />);
+
+      rerender(<Pagination defaultActivePage={5} pagesCount={20} />);
+
+      expect(screen.getByRole('button', { name: '2', current: 'page' })).toBeInTheDocument();
+    });
   });
 
   describe('Keyboard', () => {
@@ -574,7 +582,7 @@ const RouterLink = ({ ref, href, navigate, onClick, children, ...props }: Router
       ref={ref}
       onClick={(event) => {
         onClick?.(event);
-        if (event.defaultPrevented) return;
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey) return;
         event.preventDefault();
         navigate(href);
       }}
@@ -587,36 +595,51 @@ const RouterLink = ({ ref, href, navigate, onClick, children, ...props }: Router
 function LinkBar({
   initialPage = 1,
   pagesCount = 10,
+  jumpTo,
 }: {
   initialPage?: number;
   pagesCount?: number;
+  jumpTo?: number;
 }) {
   const [page, setPage] = useState(initialPage);
   const navigate = (href: string) => setPage(Number(new URLSearchParams(href).get('page')));
   const link = (target: number) => <RouterLink href={`?page=${target}`} navigate={navigate} />;
 
   return (
-    <Pagination activePage={page} pagesCount={pagesCount}>
-      <Pagination.Pages>
-        <Pagination.Previous asChild>{link(page - 1)}</Pagination.Previous>
-        {getPaginationRange(page, pagesCount, 5).map((item) =>
-          item.type === 'page' ? (
-            <Pagination.Link key={item.page} page={item.page} asChild>
-              {link(item.page)}
-            </Pagination.Link>
-          ) : (
-            <Pagination.Ellipsis key={item.key} pages={item.pages}>
-              {item.pages.map((hiddenPage) => (
-                <Pagination.MenuItem key={hiddenPage} page={hiddenPage} asChild>
-                  {link(hiddenPage)}
-                </Pagination.MenuItem>
-              ))}
-            </Pagination.Ellipsis>
-          ),
-        )}
-        <Pagination.Next asChild>{link(page + 1)}</Pagination.Next>
-      </Pagination.Pages>
-    </Pagination>
+    <>
+      {jumpTo !== undefined && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.currentTarget.blur();
+            setPage(jumpTo);
+          }}
+        >
+          Jump to page {jumpTo}
+        </button>
+      )}
+      <Pagination activePage={page} pagesCount={pagesCount}>
+        <Pagination.Pages>
+          <Pagination.Previous asChild>{link(page - 1)}</Pagination.Previous>
+          {getPaginationRange(page, pagesCount, 5).map((item) =>
+            item.type === 'page' ? (
+              <Pagination.Link key={item.page} page={item.page} asChild>
+                {link(item.page)}
+              </Pagination.Link>
+            ) : (
+              <Pagination.Ellipsis key={item.key} pages={item.pages}>
+                {item.pages.map((hiddenPage) => (
+                  <Pagination.MenuItem key={hiddenPage} page={hiddenPage} asChild>
+                    {link(hiddenPage)}
+                  </Pagination.MenuItem>
+                ))}
+              </Pagination.Ellipsis>
+            ),
+          )}
+          <Pagination.Next asChild>{link(page + 1)}</Pagination.Next>
+        </Pagination.Pages>
+      </Pagination>
+    </>
   );
 }
 
@@ -962,7 +985,7 @@ describe('Page links', () => {
     expect(screen.getByRole('link', { name: '1', current: 'page' })).toBeInTheDocument();
   });
 
-  it('keeps the page menu where it is when the pointer leaves a page', async () => {
+  it("doesn't move focus back to the current page when the pointer leaves a page", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     render(<OverflowLinkBar initialPage={15} pagesCount={20} />);
     await user.click(screen.getByRole('button', { name: '15 of 20' }));
@@ -974,5 +997,21 @@ describe('Page links', () => {
     await user.unhover(otherPage);
 
     expect(screen.getByRole('menuitem', { name: '15' })).not.toHaveFocus();
+  });
+
+  it("doesn't move focus to a page later after it was opened in a new tab", async () => {
+    const user = userEvent.setup();
+    render(<LinkBar jumpTo={7} />);
+
+    await user.click(screen.getByRole('button', { name: 'Select page between 5 and 9' }));
+    const newTabPage = await screen.findByRole('menuitem', { name: '7' });
+    await user.keyboard('{Control>}');
+    await user.click(newTabPage);
+    await user.keyboard('{/Control}');
+    expect(screen.getByRole('link', { name: '1', current: 'page' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Jump to page 7' }));
+
+    expect(screen.getByRole('link', { name: '7', current: 'page' })).not.toHaveFocus();
   });
 });

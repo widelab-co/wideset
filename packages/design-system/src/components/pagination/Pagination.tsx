@@ -46,7 +46,9 @@ const Pagination = ({
   }
 
   const motion = useDefaultMotion(defaultMotion);
-  const [localActivePage, setLocalActivePage] = useState(defaultActivePage);
+  const [localActivePage, setLocalActivePage] = useState(() =>
+    pagesCount === 0 ? defaultActivePage : clampPage(defaultActivePage, pagesCount),
+  );
   const [localItemsPerPage, setLocalItemsPerPage] = useState(itemsPerPage ?? defaultItemsPerPage);
   const isControlled = activePage !== undefined;
   const currentPage = isControlled
