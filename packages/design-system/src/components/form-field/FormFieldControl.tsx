@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
-import { type AriaAttributes, cloneElement, isValidElement, type Ref } from 'react';
+import * as React from 'react';
+import { type AriaAttributes, cloneElement, isValidElement, type ReactNode, type Ref } from 'react';
 
 import {
   FormFieldControlReset,
@@ -13,6 +14,18 @@ type ControlChildProps = { id?: string } & Pick<
   'aria-describedby' | 'aria-invalid'
 >;
 
+type LazyChild = { $$typeof: symbol; _payload: PromiseLike<ReactNode> };
+
+// Keep: React 18 has no use(), and a bundler rejects a named import of it there.
+const use = (React as unknown as Record<string, unknown>)[' use '.trim()] as
+  (<T>(usable: PromiseLike<T>) => T) | undefined;
+
+const isLazyChild = (children: unknown): children is LazyChild =>
+  typeof children === 'object' &&
+  children !== null &&
+  (children as { $$typeof?: unknown }).$$typeof === Symbol.for('react.lazy') &&
+  typeof (children as { _payload?: { then?: unknown } })._payload?.then === 'function';
+
 const FormFieldControlSlot = ({
   id,
   'aria-describedby': ariaDescribedBy,
@@ -21,7 +34,8 @@ const FormFieldControlSlot = ({
   ref,
   ...props
 }: Omit<FormFieldControlProps, 'asChild'>) => {
-  const child = isValidElement<ControlChildProps>(children) ? children : null;
+  const resolved = use && isLazyChild(children) ? use(children._payload) : children;
+  const child = isValidElement<ControlChildProps>(resolved) ? resolved : null;
   const controlId = useFormFieldControlId(id ?? child?.props.id);
   const fieldAria = useFormFieldControl({
     'aria-describedby':
@@ -39,7 +53,7 @@ const FormFieldControlSlot = ({
         {...props}
         {...wiring}
       >
-        {child ? cloneElement(child, wiring) : children}
+        {child ? cloneElement(child, wiring) : resolved}
       </Slot>
     </FormFieldControlReset>
   );

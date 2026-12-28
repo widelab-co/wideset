@@ -1390,4 +1390,27 @@ describe('FormField.Control', () => {
 
     expect(ref.current).toBe(screen.getByLabelText('Accent colour'));
   });
+
+  it("keeps the field's error wiring when a Server Component passes the child as a lazy reference", () => {
+    const input = <input type="color" aria-describedby="accent-hint" aria-invalid={false} />;
+    const payload = Object.assign(Promise.resolve(input), { status: 'fulfilled', value: input });
+    const lazyInput = {
+      $$typeof: Symbol.for('react.lazy'),
+      _payload: payload,
+      _init: (resolved: typeof payload) => resolved.value,
+    } as unknown as React.ReactElement;
+
+    render(
+      <FormField invalid>
+        <FormField.Label>Accent colour</FormField.Label>
+        <p id="accent-hint">Shown on buttons.</p>
+        <FormField.Control asChild>{lazyInput}</FormField.Control>
+        <FormField.Error>Pick a darker colour.</FormField.Error>
+      </FormField>,
+    );
+
+    const control = screen.getByLabelText('Accent colour');
+    expect(control).toHaveAccessibleDescription('Shown on buttons. Pick a darker colour.');
+    expect(control).toHaveAttribute('aria-invalid', 'true');
+  });
 });
