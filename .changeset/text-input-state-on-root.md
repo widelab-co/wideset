@@ -19,4 +19,4 @@
 </TextInput>
 ```
 
-Form library props move with them, because their types include `disabled` or `value`: `<TextInput {...register('email')}>` instead of `<TextInput.Input {...register('email')} />`.
+With react-hook-form, use `Controller` and spread its `field` on `TextInput`. `register()` no longer type-checks on `TextInput.Input`, because its type includes `disabled`; on `TextInput` it type-checks, but default and reset values disappear on the next render.
