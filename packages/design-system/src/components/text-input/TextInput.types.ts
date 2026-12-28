@@ -33,7 +33,8 @@ export type TextInputContextValue = {
   disabled?: boolean;
   /**
    * Current input value — the root's `value` when controlled, its mirror otherwise. A number stays
-   * a number: React then compares by value and keeps a half-typed decimal such as `1.0`.
+   * a number: in a `type="number"` field React then compares by value and keeps a half-typed
+   * decimal such as `1.0`.
    */
   currentValue: NonNullable<InputHTMLAttributes<HTMLInputElement>['value']>;
   /**

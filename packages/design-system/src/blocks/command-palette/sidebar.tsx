@@ -112,7 +112,6 @@ export function WorkspaceSidebar({
                 </DropdownMenu.Content>
               </DropdownMenu>
             </div>
-            {/* Read-only: it is the palette's door, not a field of its own. */}
             <TextInput size="sm" readOnly>
               <TextInput.Prefix inner>
                 <TextInput.Icon icon={RiSearchLine} />

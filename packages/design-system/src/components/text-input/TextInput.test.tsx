@@ -2,9 +2,10 @@ import { RiCalendarLine, RiFileCopyLine, RiSearchLine } from '@remixicon/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { TextInput } from './TextInput';
+import type { TextInputInputProps } from './TextInput.types';
 
 describe('TextInput', () => {
   describe('data-slot', () => {
@@ -680,18 +681,10 @@ describe('TextInput', () => {
     });
 
     it('rejects the props the root owns, spread ones included', () => {
-      const field = { value: 'Warsaw', onChange: () => {} };
-      const elements = [
-        // @ts-expect-error value belongs to the root
-        <TextInput.Input key="value" value="Warsaw" />,
-        // @ts-expect-error value belongs to the root
-        <TextInput.Input key="spread" {...field} />,
-        // @ts-expect-error disabled belongs to the root
-        <TextInput.Input key="disabled" disabled />,
-        // @ts-expect-error readOnly belongs to the root
-        <TextInput.Input key="readOnly" readOnly />,
-      ];
-      expect(elements).toHaveLength(4);
+      expectTypeOf<{ value: string; onChange: () => void }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ disabled: boolean }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ readOnly: boolean }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ onChange: () => void }>().toExtend<TextInputInputProps>();
     });
 
     it('keeps the state of the root when TextInput.Input gets undefined for it', () => {

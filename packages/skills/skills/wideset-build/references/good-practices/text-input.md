@@ -41,9 +41,10 @@
   `TextInput.Input` first.
 - In a composed field, `value`, `disabled` and `readOnly` go on `TextInput`, never on
   `TextInput.Input`: the frame and `TextInput.ClearButton` read them from the root.
-- With react-hook-form, use `Controller` and spread its `field` on `TextInput`. Don't use
-  `register()`: it writes default and reset values straight to the DOM, and `TextInput` replaces
-  them with its own value on the next render.
+- With react-hook-form, use `Controller` and spread its `field` on `TextInput`. Give the field a
+  default value, `''` when it starts empty: with `undefined`, `TextInput` keeps its own value and a
+  reset leaves old text in the field. Don't use `register()`: it writes default and reset values
+  straight to the DOM, and `TextInput` replaces them with its own value on the next render.
   Put your own `onBlur` on `TextInput` too, and call `field.onBlur()` in it: an `onBlur` on
   `TextInput.Input` replaces the one from `field`, and the form never marks the field as touched.
 - `onChange` receives the change event, not a string (unlike `ComboBox`).
