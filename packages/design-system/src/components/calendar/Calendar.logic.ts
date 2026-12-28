@@ -19,6 +19,8 @@ export const toZone = (date: Date | undefined, timeZone?: string) =>
 const firstOfMonth = (year: number, month: number, timeZone?: string) =>
   timeZone ? new TZDate(year, month, 1, timeZone) : new Date(year, month, 1);
 
+export const getMonthIndex = (date: Date) => date.getFullYear() * 12 + date.getMonth();
+
 export const getNavigationRange = ({
   startMonth,
   endMonth,
@@ -40,10 +42,16 @@ export const getMonthBounds = (
   startMonth: Date | undefined,
   endMonth: Date | undefined,
   numberOfMonths = 1,
-): MonthBounds => ({
-  earliestFirstMonth: startMonth && startOfMonth(startMonth),
-  latestFirstMonth: endMonth && subMonths(startOfMonth(endMonth), numberOfMonths - 1),
-});
+): MonthBounds => {
+  const earliest = startMonth && startOfMonth(startMonth);
+  const latest = endMonth && subMonths(startOfMonth(endMonth), numberOfMonths - 1);
+  const isShorterThanView = earliest && latest && isBefore(latest, earliest);
+
+  return {
+    earliestFirstMonth: earliest,
+    latestFirstMonth: isShorterThanView ? earliest : latest,
+  };
+};
 
 export const clampMonth = (
   month: Date,
@@ -51,8 +59,6 @@ export const clampMonth = (
 ): Date => {
   const monthStart = startOfMonth(month);
   if (earliest && isBefore(monthStart, earliest)) return earliest;
-  if (latest && isAfter(monthStart, latest)) {
-    return earliest && isBefore(latest, earliest) ? earliest : latest;
-  }
+  if (latest && isAfter(monthStart, latest)) return latest;
   return month;
 };

@@ -642,6 +642,62 @@ describe('Calendar', () => {
       expect(disabledOptions()).toEqual(['Jan', 'Oct', 'Nov', 'Dec']);
     });
 
+    it.each(['Pacific/Pago_Pago', 'Pacific/Kiritimati'])(
+      'keeps every month of fromYear and toYear enabled for a TZDate in %s without timeZone',
+      async (zone) => {
+        const user = userEvent.setup();
+        render(
+          <Calendar
+            mode="single"
+            defaultMonth={new TZDate(2025, 5, 1, zone)}
+            fromYear={2025}
+            toYear={2025}
+          />,
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+        expect(disabledOptions()).toEqual([]);
+      },
+    );
+
+    it('keeps the only month enabled when the range is shorter than numberOfMonths', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          numberOfMonths={2}
+          startMonth={new Date(2025, 5, 1)}
+          endMonth={new Date(2025, 5, 1)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      expect(screen.getByRole('option', { name: 'Jun' })).not.toHaveAttribute('aria-disabled');
+      await user.keyboard('{Escape}');
+
+      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      expect(screen.getByRole('option', { name: '2025' })).not.toHaveAttribute('aria-disabled');
+    });
+
+    it('moves by keyboard into the last month of toMonth in a timeZone east of the browser', async () => {
+      const timeZone = 'Pacific/Kiritimati';
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          timeZone={timeZone}
+          selected={new TZDate(2025, 4, 31, timeZone)}
+          toMonth={new Date(2025, 4, 31, 20)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: /May 31/ }));
+      await user.keyboard('{ArrowRight}');
+
+      expect(screen.getByRole('grid', { name: 'June 2025' })).toBeInTheDocument();
+    });
+
     it('shows December of toYear in a timeZone west of the browser', async () => {
       const timeZone = 'Pacific/Pago_Pago';
       const user = userEvent.setup();

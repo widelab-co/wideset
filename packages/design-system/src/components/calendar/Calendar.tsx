@@ -187,6 +187,8 @@ const Calendar = ({
         data-slot="calendar"
         data-pending={isPending || undefined}
         {...props}
+        fromMonth={toZone(fromMonth, timeZone)}
+        toMonth={toZone(toMonth, timeZone)}
         today={today ?? todayOutsideView(currentMonth)}
       />
     </CalendarContext.Provider>

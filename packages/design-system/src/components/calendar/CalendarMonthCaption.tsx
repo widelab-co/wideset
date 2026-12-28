@@ -11,7 +11,6 @@ import {
   isBefore,
   isSameMonth,
   min,
-  setMonth,
   startOfMonth,
 } from 'date-fns';
 import { useState } from 'react';
@@ -21,6 +20,7 @@ import { IconButton } from 'src/components/button/IconButton';
 import { Popup } from 'src/components/popup/Popup';
 
 import { useCalendarContext } from './Calendar.context';
+import { getMonthIndex } from './Calendar.logic';
 import type { CalendarMonthCaptionProps } from './Calendar.types';
 import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
@@ -60,10 +60,10 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
 
   const isMonthOutsideBounds = (month: number) => {
-    const candidate = startOfMonth(setMonth(date, month));
+    const candidate = date.getFullYear() * 12 + month;
     return (
-      (earliestMonth !== undefined && isBefore(candidate, earliestMonth)) ||
-      (latestMonth !== undefined && isAfter(candidate, latestMonth))
+      (earliestMonth !== undefined && candidate < getMonthIndex(earliestMonth)) ||
+      (latestMonth !== undefined && candidate > getMonthIndex(latestMonth))
     );
   };
 
