@@ -74,6 +74,7 @@
     "build": "vite build --mode library",
     "build:dev": "tsc && vite build",
     "build:lib": "vite build --mode library",
+    "check:dts": "tsc -p tsconfig.dts-check.json",
     "build:lib:watch": "vite build --mode library --watch",
     "build:registry": "pnpm build:lib && node scripts/build-registry.mjs",
     "build:storybook": "pnpm build:registry && storybook build",

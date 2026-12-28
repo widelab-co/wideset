@@ -17,6 +17,11 @@ import type { IconSource } from '../../types/icon.types';
 import type { Button } from '../button/Button';
 import type { IconButton } from '../button/IconButton';
 import type { textInputInfoVariants, textInputVariants } from './TextInput.variants';
+import type { TextInputButton } from './TextInputButton';
+import type { TextInputClearButton } from './TextInputClearButton';
+import type { TextInputIcon } from './TextInputIcon';
+import type { TextInputIconButton } from './TextInputIconButton';
+import type { TextInputInput } from './TextInputInput';
 import type { TextInputPrefix } from './TextInputPrefix';
 import type { TextInputSuffix } from './TextInputSuffix';
 
@@ -61,11 +66,11 @@ export type TextInputWithSubComponents = ForwardRefExoticComponent<
 > & {
   Prefix: typeof TextInputPrefix;
   Suffix: typeof TextInputSuffix;
-  Input: typeof import('./TextInputInput').TextInputInput;
-  IconButton: typeof import('./TextInputIconButton').TextInputIconButton;
-  Button: typeof import('./TextInputButton').TextInputButton;
-  Icon: typeof import('./TextInputIcon').TextInputIcon;
-  ClearButton: typeof import('./TextInputClearButton').TextInputClearButton;
+  Input: typeof TextInputInput;
+  IconButton: typeof TextInputIconButton;
+  Button: typeof TextInputButton;
+  Icon: typeof TextInputIcon;
+  ClearButton: typeof TextInputClearButton;
 };
 
 /** The native input inside a composed field. */
