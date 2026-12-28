@@ -27,7 +27,7 @@ const MeterDescription = React.forwardRef<HTMLSpanElement, MeterDescriptionProps
         {...props}
         state={meterHelperTextState[status]}
         showIcon={status !== 'neutral'}
-        id={descriptionId}
+        id={hasText ? descriptionId : id}
       >
         {children}
       </HelperText>

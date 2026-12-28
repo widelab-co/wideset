@@ -19,7 +19,7 @@ const MeterLabel = React.forwardRef<HTMLLabelElement, MeterLabelProps>(
     );
 
     return (
-      <FieldLabel ref={ref} data-slot="meter-label" {...props} id={labelId}>
+      <FieldLabel ref={ref} data-slot="meter-label" {...props} id={isNamed ? labelId : id}>
         {children}
       </FieldLabel>
     );

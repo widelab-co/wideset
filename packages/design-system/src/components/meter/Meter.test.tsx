@@ -444,6 +444,20 @@ describe('Label and description ids', () => {
     expect(meter).toHaveAccessibleDescription('Included in your plan');
   });
 
+  it('is named and described by the parts with text when empty ones come first', () => {
+    render(
+      <Meter value={92} status="warning">
+        <Meter.Label />
+        <Meter.Label>API calls</Meter.Label>
+        <Meter.Track />
+        <Meter.Description />
+        <Meter.Description>Calls stop at the limit</Meter.Description>
+      </Meter>,
+    );
+    const meter = screen.getByRole('meter', { name: 'API calls' });
+    expect(meter).toHaveAccessibleDescription('Calls stop at the limit');
+  });
+
   it('does not point aria-describedby at an icon-only Description', () => {
     render(
       <Meter value={92} status="warning" aria-label="API calls">
