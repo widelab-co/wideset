@@ -39,7 +39,7 @@ export type SelectTriggerProps = React.ComponentPropsWithoutRef<typeof SelectPri
 export type SelectContentProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> &
   MotionProps & {
     /** Controls how the dropdown is positioned relative to the trigger. */
-    position?: 'popper' | 'item-aligned' | null;
+    position?: SelectPrimitive.SelectContentProps['position'];
     /** Internal flag — set to `false` to render as a `DropdownMenu.Content` instead of the Radix Select portal (used inside Dropdown). */
     shouldUsePrimitive?: boolean;
     /** DOM node to portal the dropdown content into. Defaults to `document.body`. */
