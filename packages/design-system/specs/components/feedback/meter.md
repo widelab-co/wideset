@@ -77,9 +77,10 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
   goes `neutral` → `success` at or over it. Reaching `max` does not change `status` by itself.
 - Over the range: the fill stops at full and `aria-valuenow` at `max`, while `Meter.Value` and
   `formatValue` get the real amount ("120%"), and `aria-valuetext` defaults to it.
-- A negative, missing or `NaN` `value` renders `0`.
-- `max` must be a number above `0`. Anything else falls back to `100` and warns in the console, so
-  for a quota of 0 show text instead of a meter.
+- `value` must be a finite number. A negative or missing one renders `0`; `NaN` and `Infinity`
+  render `0` and warn in the console.
+- `max` must be a finite number above `0`. Anything else falls back to `100` and warns in the
+  console, so for a quota of 0 or an unlimited one show text instead of a meter.
 
 ## Content
 
@@ -116,16 +117,20 @@ const notes = {
   error: ' Add seats to invite more people.',
 };
 
-<Meter status={status} value={used} max={limit}>
-  <Meter.Header>
-    <Meter.Label>Seats</Meter.Label>
-    <Meter.Value />
-  </Meter.Header>
-  <Meter.Track />
-  <Meter.Description>
-    {used} of {limit} seats assigned.{notes[status]}
-  </Meter.Description>
-</Meter>
+{limit > 0 ? (
+  <Meter status={status} value={used} max={limit}>
+    <Meter.Header>
+      <Meter.Label>Seats</Meter.Label>
+      <Meter.Value />
+    </Meter.Header>
+    <Meter.Track />
+    <Meter.Description>
+      {used} of {limit} seats assigned.{notes[status]}
+    </Meter.Description>
+  </Meter>
+) : (
+  <p>Your plan has no seats.</p>
+)}
 
 // Don't: a meter for a running task
 <Meter value={uploaded} max={total} aria-label="Uploading files" />   // → ProgressBar

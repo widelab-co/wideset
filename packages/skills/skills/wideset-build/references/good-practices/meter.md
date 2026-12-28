@@ -24,16 +24,20 @@ const notes = {
   error: ' Add seats to invite more people.',
 };
 
-<Meter status={status} value={used} max={limit}>
-  <Meter.Header>
-    <Meter.Label>Seats</Meter.Label>
-    <Meter.Value />
-  </Meter.Header>
-  <Meter.Track />
-  <Meter.Description>
-    {used} of {limit} seats assigned.{notes[status]}
-  </Meter.Description>
-</Meter>
+{limit > 0 ? (
+  <Meter status={status} value={used} max={limit}>
+    <Meter.Header>
+      <Meter.Label>Seats</Meter.Label>
+      <Meter.Value />
+    </Meter.Header>
+    <Meter.Track />
+    <Meter.Description>
+      {used} of {limit} seats assigned.{notes[status]}
+    </Meter.Description>
+  </Meter>
+) : (
+  <p>Your plan has no seats.</p>
+)}
 
 // Don't: a meter for a running task
 <Meter value={uploaded} max={total} aria-label="Uploading files" />   // → ProgressBar

@@ -17,13 +17,13 @@ export type MeterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> 
   MotionProps & {
     /**
      * The measured amount. The fill and `aria-valuenow` stop at `max`; `Meter.Value` and the
-     * default `aria-valuetext` show the real amount above it. A negative value renders `0`, a
-     * missing or `NaN` value renders `0`.
+     * default `aria-valuetext` show the real amount above it. A negative or missing value
+     * renders `0`; `NaN` and `Infinity` render `0` and warn in the console.
      */
     value?: number;
     /**
-     * The limit or goal the value is measured against, a number above `0`. Defaults to `100`;
-     * an invalid `max` falls back to it and warns in the console.
+     * The limit or goal the value is measured against, a finite number above `0`. Defaults to
+     * `100`; an invalid `max` falls back to it and warns in the console.
      */
     max?: number;
     /**
