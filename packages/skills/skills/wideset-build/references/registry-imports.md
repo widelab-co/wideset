@@ -276,7 +276,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { useModifier } from '@/hooks/wideset/useModifier';`
 - `import { useTheme } from '@/hooks/wideset/useTheme';`
 - `import { MotionProvider, useShake } from '@/lib/wideset/motion';`
-- `import { getPaginationRange } from '@/lib/wideset/pagination-range';`
+- `import { clampPage, getPaginationRange } from '@/lib/wideset/pagination-range';`
 - `import { cn } from '@/lib/wideset/utils';`
 
 ## Types

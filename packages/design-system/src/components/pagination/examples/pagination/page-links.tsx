@@ -1,5 +1,5 @@
-/** Use page links when each page has its own URL, so results can be shared or opened in a new tab. `getPaginationRange` returns the pages and ellipses to render, the same ones the numbered layout shows. Each part takes your router's link through `asChild`, for example `<Pagination.Link page={3} asChild><Link href="?page=3" /></Pagination.Link>`, and adds the page number itself. The links navigate instead of reporting a page change, so read the page from the URL and pass it as `activePage`: here it comes from the hash, with a router it is your search param. */
-import { getPaginationRange, Pagination } from '@wideset/react';
+/** Use page links when each page has its own URL, so results can be shared or opened in a new tab. `getPaginationRange` returns the pages and ellipses to render, the same ones the numbered layout shows. Each part takes your router's link through `asChild`, for example `<Pagination.Link page={3} asChild><Link href="?page=3" /></Pagination.Link>`, and adds the page number itself. The links navigate instead of reporting a page change, so read the page from the URL, turn it into a page that exists with `clampPage`, and pass it as `activePage` before building any link: here it comes from the hash, with a router it is your search param. */
+import { clampPage, getPaginationRange, Pagination } from '@wideset/react';
 import { useSyncExternalStore } from 'react';
 
 const PAGES_COUNT = 20;
@@ -13,8 +13,8 @@ const subscribeToHash = (onChange: () => void) => {
 };
 
 const readPageFromHash = () => {
-  const page = Number(window.location.hash.match(/^#results-page-(\d+)$/)?.[1]);
-  return page >= 1 && page <= PAGES_COUNT ? page : FIRST_SHOWN_PAGE;
+  const hashPage = window.location.hash.match(/^#results-page-(.*)$/)?.[1];
+  return hashPage === undefined ? FIRST_SHOWN_PAGE : clampPage(Number(hashPage), PAGES_COUNT);
 };
 
 function ResultsPagination({ page }: { page: number }) {

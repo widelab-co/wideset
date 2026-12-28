@@ -65,9 +65,13 @@ Compose only to reorder or restyle the pieces; pick `Numbers` or `Overflow`, nev
 ```
 
 When each page has its own URL, compose links instead of `Numbers`. `getPaginationRange` gives the
-same pages and ellipses; pass your router's link with `asChild` and let the part supply the label:
+same pages and ellipses; pass your router's link with `asChild` and let the part supply the label.
+The URL can hold any value, so turn it into a page that exists with `clampPage` before building a
+link:
 
 ```tsx
+const page = clampPage(Number(searchParams.get('page')), 20);
+
 <Pagination activePage={page} pagesCount={20}>
   <Pagination.Pages>
     <Pagination.Previous asChild>
@@ -92,7 +96,7 @@ same pages and ellipses; pass your router's link with `asChild` and let the part
       <Link href={`?page=${page + 1}`} />
     </Pagination.Next>
   </Pagination.Pages>
-</Pagination>
+</Pagination>;
 ```
 
 With `type="overflow"`, `Pagination.PageMenu` takes the place of the page links:
@@ -129,7 +133,8 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 ## States
 
 - First page disables Prev; last page disables Next.
-- When there are pages, out-of-range pages are clamped to `1…pagesCount`.
+- When there are pages, `activePage` is clamped to `1…pagesCount` and rounded down to a whole
+  page; a value that is not a number shows page 1.
 - At zero pages, Pagination renders nothing, the rows-per-page selector included.
 
 ## Content
@@ -153,7 +158,8 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 - Do recompute `pagesCount` when the page size or the data changes.
 - Do pass `pagesCount={0}` when there are no results, and show your own empty state.
 - Don't put `Pagination.Numbers` and `Pagination.Overflow` in the same bar.
-- Do use page links when the page lives in the URL; derive `activePage` from that URL.
+- Do use page links when the page lives in the URL; derive `activePage` from that URL with
+  `clampPage`, and build every link from that page.
 - Don't put `Pagination.Pages` next to `Numbers` or `Overflow`: it replaces them.
 
 ## Gotchas

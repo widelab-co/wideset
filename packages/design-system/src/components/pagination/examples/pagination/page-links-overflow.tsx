@@ -1,5 +1,5 @@
 /** The compact layout works with page links too: set `type="overflow"` and pick the page from `Pagination.PageMenu`, a menu of links in place of the page select. Like the numbered links, each part takes your router's link with `asChild`. */
-import { Pagination } from '@wideset/react';
+import { clampPage, Pagination } from '@wideset/react';
 import { useSyncExternalStore } from 'react';
 
 const PAGES_COUNT = 20;
@@ -13,8 +13,8 @@ const subscribeToHash = (onChange: () => void) => {
 };
 
 const readPageFromHash = () => {
-  const page = Number(window.location.hash.match(/^#orders-page-(\d+)$/)?.[1]);
-  return page >= 1 && page <= PAGES_COUNT ? page : FIRST_SHOWN_PAGE;
+  const hashPage = window.location.hash.match(/^#orders-page-(.*)$/)?.[1];
+  return hashPage === undefined ? FIRST_SHOWN_PAGE : clampPage(Number(hashPage), PAGES_COUNT);
 };
 
 const pages = Array.from({ length: PAGES_COUNT }, (_, index) => index + 1);

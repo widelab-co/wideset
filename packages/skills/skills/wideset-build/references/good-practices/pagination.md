@@ -17,7 +17,8 @@
 - Do recompute `pagesCount` when the page size or the data changes.
 - Do pass `pagesCount={0}` when there are no results, and show your own empty state.
 - Don't put `Pagination.Numbers` and `Pagination.Overflow` in the same bar.
-- Do use page links when the page lives in the URL; derive `activePage` from that URL.
+- Do use page links when the page lives in the URL; derive `activePage` from that URL with
+  `clampPage`, and build every link from that page.
 - Don't put `Pagination.Pages` next to `Numbers` or `Overflow`: it replaces them.
 
 ## Gotchas
