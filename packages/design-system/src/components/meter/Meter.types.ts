@@ -47,9 +47,9 @@ export type MeterContextValue = {
   status: MeterStatus;
   type: MeterType;
   motion: boolean;
-  /** The id a Label takes unless it has its own; the root points at it from the first render. */
+  /** The id a Label with content takes unless it has its own; the root points at it from the first render. */
   labelId: string;
-  /** The id a Description takes unless it has its own. */
+  /** The id a Description with content takes unless it has its own. */
   descriptionId: string;
   /** Records the id of a mounted Label; returns the cleanup that clears it. */
   registerLabel: (id: string) => () => void;
