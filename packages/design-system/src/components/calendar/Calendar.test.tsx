@@ -6,6 +6,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
 
+const disabledOptions = () =>
+  screen
+    .getAllByRole('option')
+    .filter((option) => option.getAttribute('aria-disabled') === 'true')
+    .map((option) => option.textContent);
+
 describe('Calendar', () => {
   describe('Rendering', () => {
     it('should render days view by default', () => {
@@ -583,11 +589,6 @@ describe('Calendar', () => {
           endMonth={new Date(2025, 11, 1)}
         />,
       );
-      const disabledOptions = () =>
-        screen
-          .getAllByRole('option')
-          .filter((option) => option.getAttribute('aria-disabled') === 'true')
-          .map((option) => option.textContent);
 
       await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
       expect(disabledOptions()).toEqual(['Dec']);
@@ -595,6 +596,68 @@ describe('Calendar', () => {
 
       await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
       expect(disabledOptions()).toEqual(['Jan']);
+    });
+
+    it.each(['Pacific/Pago_Pago', 'Pacific/Kiritimati'])(
+      'keeps the first and last month within the bounds enabled in %s',
+      async (timeZone) => {
+        const user = userEvent.setup();
+        render(
+          <Calendar
+            mode="single"
+            timeZone={timeZone}
+            defaultMonth={new TZDate(2025, 5, 1, timeZone)}
+            startMonth={new TZDate(2025, 2, 1, timeZone)}
+            endMonth={new TZDate(2025, 9, 1, timeZone)}
+          />,
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+        expect(disabledOptions()).toEqual(['Jan', 'Feb', 'Nov', 'Dec']);
+      },
+    );
+
+    it('reads startMonth and endMonth in a timeZone west of the browser', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          timeZone="Pacific/Pago_Pago"
+          defaultMonth={new Date(2025, 2, 1)}
+          startMonth={new Date(2025, 2, 1)}
+          endMonth={new Date(2025, 9, 1)}
+        />,
+      );
+
+      expect(screen.getByRole('grid', { name: 'February 2025' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Previous month' })).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+
+      expect(disabledOptions()).toEqual(['Jan', 'Oct', 'Nov', 'Dec']);
+    });
+
+    it('shows December of toYear in a timeZone west of the browser', async () => {
+      const timeZone = 'Pacific/Pago_Pago';
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          timeZone={timeZone}
+          defaultMonth={new TZDate(2025, 5, 1, timeZone)}
+          fromYear={2025}
+          toYear={2025}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('option', { name: 'Dec' }));
+
+      expect(screen.getByRole('grid', { name: 'December 2025' })).toBeInTheDocument();
     });
 
     it('moves an open year page back within the bounds when endMonth narrows', async () => {

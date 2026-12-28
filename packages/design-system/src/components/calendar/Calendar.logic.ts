@@ -1,4 +1,5 @@
 import { isAfter, isBefore, startOfMonth, subMonths } from 'date-fns';
+import { TZDate } from 'react-day-picker';
 
 import type { CalendarProps } from './Calendar.types';
 
@@ -9,8 +10,14 @@ export type MonthBounds = {
 
 type NavigationProps = Pick<
   CalendarProps,
-  'startMonth' | 'endMonth' | 'fromMonth' | 'toMonth' | 'fromYear' | 'toYear'
+  'startMonth' | 'endMonth' | 'fromMonth' | 'toMonth' | 'fromYear' | 'toYear' | 'timeZone'
 >;
+
+const toZone = (date: Date | undefined, timeZone?: string) =>
+  date && timeZone ? new TZDate(date, timeZone) : date;
+
+const firstOfMonth = (year: number, month: number, timeZone?: string) =>
+  timeZone ? new TZDate(year, month, 1, timeZone) : new Date(year, month, 1);
 
 export const getNavigationRange = ({
   startMonth,
@@ -19,9 +26,14 @@ export const getNavigationRange = ({
   toMonth,
   fromYear,
   toYear,
+  timeZone,
 }: NavigationProps) => ({
-  startMonth: startMonth ?? fromMonth ?? (fromYear ? new Date(fromYear, 0, 1) : undefined),
-  endMonth: endMonth ?? toMonth ?? (toYear ? new Date(toYear, 11, 1) : undefined),
+  startMonth:
+    toZone(startMonth ?? fromMonth, timeZone) ??
+    (fromYear ? firstOfMonth(fromYear, 0, timeZone) : undefined),
+  endMonth:
+    toZone(endMonth ?? toMonth, timeZone) ??
+    (toYear ? firstOfMonth(toYear, 11, timeZone) : undefined),
 });
 
 export const getMonthBounds = (

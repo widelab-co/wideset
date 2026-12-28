@@ -67,6 +67,7 @@ const Calendar = ({
     toMonth,
     fromYear,
     toYear,
+    timeZone,
   } = props;
   const { startMonth, endMonth } = React.useMemo(
     () =>
@@ -77,8 +78,9 @@ const Calendar = ({
         toMonth,
         fromYear,
         toYear,
+        timeZone,
       }),
-    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear],
+    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear, timeZone],
   );
 
   const bounds = React.useMemo(
@@ -126,12 +128,9 @@ const Calendar = ({
 
   const context = React.useMemo<CalendarContextValue>(
     () => ({
-      displayMonth: currentMonth,
       bounds,
       dateLib,
       numberOfMonths: props.numberOfMonths,
-      startMonth,
-      endMonth,
       onMonthChange: handleMonthChange,
       onMonthSelect,
       onYearSelect,
@@ -142,12 +141,9 @@ const Calendar = ({
       motion,
     }),
     [
-      currentMonth,
       bounds,
       dateLib,
       props.numberOfMonths,
-      startMonth,
-      endMonth,
       handleMonthChange,
       onMonthSelect,
       onYearSelect,
