@@ -346,6 +346,11 @@
           "path": "src/components/checkbox/Checkbox.tsx",
           "type": "registry:ui",
           "target": "components/ui/wideset/checkbox/Checkbox.tsx"
+        },
+        {
+          "path": "src/components/checkbox/CheckboxIndicator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wideset/checkbox/CheckboxIndicator.tsx"
         }
       ]
     },

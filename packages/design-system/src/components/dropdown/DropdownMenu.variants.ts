@@ -12,12 +12,12 @@ export const dropdownMenuContentClassName = cn(
   'max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto',
 );
 
-export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden';
+export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden select-none';
 
 export const dropdownMenuCheckboxItemVariants = cva('', {
   variants: {
     defaultRow: {
-      true: [dropdownMenuItemClassName, 'justify-start select-none'],
+      true: [dropdownMenuItemClassName, 'justify-start *:data-[slot=list-item-suffix]:ml-auto'],
     },
   },
 });

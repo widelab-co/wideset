@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { createRef, type ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Checkbox } from '../checkbox/Checkbox';
 import { ListItem } from '../list-item/ListItem';
 import { DropdownMenu } from './DropdownMenu';
 
@@ -487,6 +486,25 @@ describe('DropdownMenu', () => {
         screen.getByRole('menuitemradio', { name: 'Date', checked: true }),
       ).toBeInTheDocument();
     });
+
+    it('returns focus to the trigger after picking an item with the mouse', async () => {
+      const user = userEvent.setup();
+      render(
+        <DropdownMenu>
+          <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+          <DropdownMenu.Content>
+            <DropdownMenu.Item>Rename</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>,
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Open' });
+      await user.click(trigger);
+      await user.click(await screen.findByRole('menuitem', { name: 'Rename' }));
+
+      await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+      expect(trigger).toHaveFocus();
+    });
   });
 
   describe('Figma parts', () => {
@@ -828,53 +846,37 @@ describe('Checkbox rows', () => {
     expect(item.querySelector('[data-slot="checkbox"]')).not.toBeInTheDocument();
   });
 
-  it.each([{ asChild: false }, { asChild: true }])(
-    'selects once per activation inside a form with asChild=$asChild',
-    async ({ asChild }) => {
-      const user = userEvent.setup();
-      const onCheckedChange = vi.fn();
-      const onClick = vi.fn();
-      render(<form aria-label="Preferences" />);
-      const portalContainer = screen.getByRole('form', { name: 'Preferences' });
+  it('draws the checkbox without a nested control, and selects once per activation inside a form', async () => {
+    const user = userEvent.setup();
+    const onCheckedChange = vi.fn();
+    render(<form aria-label="Preferences" />);
+    const portalContainer = screen.getByRole('form', { name: 'Preferences' });
 
-      const menu = (checked: boolean) => (
-        <DropdownMenu defaultOpen>
-          <DropdownMenu.Content portalContainer={portalContainer}>
-            <DropdownMenu.CheckboxItem
-              asChild={asChild}
-              checked={checked}
-              onCheckedChange={onCheckedChange}
-              onClick={onClick}
-              onSelect={(event) => event.preventDefault()}
-            >
-              {asChild ? (
-                <div>
-                  <span aria-hidden="true">
-                    <Checkbox checked={checked} tabIndex={-1} />
-                  </span>
-                  Email updates
-                </div>
-              ) : (
-                'Email updates'
-              )}
-            </DropdownMenu.CheckboxItem>
-          </DropdownMenu.Content>
-        </DropdownMenu>
-      );
+    const menu = (checked: boolean) => (
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content portalContainer={portalContainer}>
+          <DropdownMenu.CheckboxItem
+            checked={checked}
+            onCheckedChange={onCheckedChange}
+            onSelect={(event) => event.preventDefault()}
+          >
+            Email updates
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    );
 
-      const { rerender } = render(menu(false));
-      const item = await screen.findByRole('menuitemcheckbox', { name: 'Email updates' });
-      expect(item.querySelector('input[type="checkbox"]')).toBeInTheDocument();
+    const { rerender } = render(menu(false));
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Email updates' });
+    expect(item.querySelector('button, input')).not.toBeInTheDocument();
 
-      await user.click(item);
-      rerender(menu(true));
-      expect(onCheckedChange.mock.calls).toEqual([[true]]);
+    await user.click(item);
+    rerender(menu(true));
+    expect(onCheckedChange.mock.calls).toEqual([[true]]);
 
-      item.focus();
-      await user.keyboard('{Enter}');
-      rerender(menu(false));
-      expect(onCheckedChange.mock.calls).toEqual([[true], [false]]);
-      expect(onClick).toHaveBeenCalledTimes(2);
-    },
-  );
+    item.focus();
+    await user.keyboard('{Enter}');
+    rerender(menu(false));
+    expect(onCheckedChange.mock.calls).toEqual([[true], [false]]);
+  });
 });
