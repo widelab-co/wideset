@@ -30,7 +30,7 @@ storybook: components-meter--default
 
 ```tsx
 // Bar: header (label + value) above, description below
-<Meter value={64} max={100}>
+<Meter value={64} max={100} aria-valuetext="64 of 100 GB">
   <Meter.Header>
     <Meter.Label>Storage</Meter.Label>
     <Meter.Value formatValue={(value, max) => `${value} of ${max} GB`} />
@@ -58,17 +58,17 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
 
 ## Choosing props
 
-| Prop                | Value               | Use for                                                       |
-| ------------------- | ------------------- | ------------------------------------------------------------- |
-| `type`              | `bar` (default)     | Full width of its container, with label and description.      |
-|                     | `circle`            | Compact ring where a bar does not fit; keeps the ring always. |
-| `status`            | `neutral` (default) | A normal reading.                                             |
-|                     | `warning`           | Close to a limit.                                             |
-|                     | `error`             | Over a limit, or at a hard limit that blocks something.       |
-|                     | `success`           | A goal reached.                                               |
-| `value`, `max`      | numbers             | The amount and the limit or goal; `max` defaults to `100`.    |
-| `Value.formatValue` | function            | Units: `(value, max) => \`${value} of ${max} GB\``.           |
-| `aria-valuetext`    | string              | What a screen reader says, when not the percentage.           |
+| Prop                | Value               | Use for                                                              |
+| ------------------- | ------------------- | -------------------------------------------------------------------- |
+| `type`              | `bar` (default)     | Full width of its container, with label and description.             |
+|                     | `circle`            | Compact ring where a bar does not fit; keeps the ring always.        |
+| `status`            | `neutral` (default) | A normal reading.                                                    |
+|                     | `warning`           | Close to a limit.                                                    |
+|                     | `error`             | Over a limit, or at a hard limit that blocks something.              |
+|                     | `success`           | A goal reached.                                                      |
+| `value`, `max`      | numbers             | The amount and the limit or goal; `max` is above `0`, default `100`. |
+| `Value.formatValue` | function            | Units: `(value, max) => \`${value} of ${max} GB\``.                  |
+| `aria-valuetext`    | string              | What a screen reader says, when not the percentage.                  |
 
 ## States
 
@@ -77,7 +77,9 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
   goes `neutral` → `success` at or over it. Reaching `max` does not change `status` by itself.
 - Over the range: the fill stops at full and `aria-valuenow` at `max`, while `Meter.Value` and
   `formatValue` get the real amount ("120%"), and `aria-valuetext` defaults to it.
-- A negative or missing `value` renders `0`.
+- A negative, missing or `NaN` `value` renders `0`.
+- `max` must be a number above `0`. Anything else falls back to `100` and warns in the console, so
+  for a quota of 0 show text instead of a meter.
 
 ## Content
 
@@ -96,8 +98,8 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
 - Server-rendered HTML already links `Meter.Label` and `Meter.Description`. A part given its own
   `id` is linked only after hydration; to link it in that HTML too, pass the same id as
   `aria-labelledby` or `aria-describedby` on the meter.
-- `Meter.Value` text is visual only. Screen readers hear the percentage; set `aria-valuetext`
-  when the shown value means something else.
+- `Meter.Value` text is visual only. Screen readers hear the percentage; when `formatValue` or
+  children show something else, set the same text as `aria-valuetext` on the meter.
 - Only text goes inside: a meter's children are presentational, so a screen reader may not reach
   a link or a button there. Put "Upgrade" next to the meter.
 - An error description is not an alert: a reading is not an event. If going over a limit must

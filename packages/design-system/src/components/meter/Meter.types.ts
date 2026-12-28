@@ -21,7 +21,10 @@ export type MeterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> 
      * missing or `NaN` value renders `0`.
      */
     value?: number;
-    /** The limit or goal the value is measured against. Defaults to `100`. */
+    /**
+     * The limit or goal the value is measured against, a number above `0`. Defaults to `100`;
+     * an invalid `max` falls back to it and warns in the console.
+     */
     max?: number;
     /**
      * How the application judges the value, by its own thresholds: `neutral` for a normal
@@ -70,7 +73,11 @@ export type MeterWithSubComponents = React.ForwardRefExoticComponent<
 /** The row above the bar holding `Meter.Label` and `Meter.Value` (bar type). */
 export type MeterHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 
-/** The visible label; it names the meter unless the root has its own `aria-label` or `aria-labelledby`. */
+/**
+ * The visible label; it names the meter unless the root has its own `aria-label` or
+ * `aria-labelledby`. A label with its own `id` is linked only after hydration; pass the same id as
+ * the root's `aria-labelledby` to link it in the server HTML too.
+ */
 export type MeterLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
   /** Label content: plain text or rich content such as formatted text. */
   children?: React.ReactNode;
@@ -94,6 +101,8 @@ export type MeterTrackProps = React.HTMLAttributes<HTMLDivElement>;
 /**
  * Helper text below the bar, coloured by the root `status`, with an icon on warning, success and
  * error; it describes the meter. Text only: a screen reader may not reach a link or a button
- * inside a meter, so place it next to the meter.
+ * inside a meter, so place it next to the meter. A description with its own `id` is linked only
+ * after hydration; pass the same id as the root's `aria-describedby` to link it in the server HTML
+ * too.
  */
 export type MeterDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;
