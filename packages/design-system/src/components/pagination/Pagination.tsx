@@ -51,6 +51,10 @@ const Pagination = ({
   );
   const [localItemsPerPage, setLocalItemsPerPage] = useState(itemsPerPage ?? defaultItemsPerPage);
   const isControlled = activePage !== undefined;
+  const shownLocalPage = clampPage(localActivePage, pagesCount);
+  if (!isControlled && pagesCount > 0 && localActivePage !== shownLocalPage) {
+    setLocalActivePage(shownLocalPage);
+  }
   const currentPage = isControlled
     ? clampPage(activePage, pagesCount)
     : clampPage(localActivePage, pagesCount);

@@ -184,6 +184,15 @@ describe('Pagination', () => {
 
       expect(screen.getByRole('button', { name: '2', current: 'page' })).toBeInTheDocument();
     });
+
+    it('keeps the page it showed when pages arrive in steps after none', () => {
+      const { rerender } = render(<Pagination defaultActivePage={5} pagesCount={0} />);
+
+      rerender(<Pagination defaultActivePage={5} pagesCount={2} />);
+      rerender(<Pagination defaultActivePage={5} pagesCount={20} />);
+
+      expect(screen.getByRole('button', { name: '2', current: 'page' })).toBeInTheDocument();
+    });
   });
 
   describe('Keyboard', () => {
