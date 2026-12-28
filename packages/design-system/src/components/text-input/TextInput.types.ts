@@ -31,8 +31,11 @@ export type TextInputContextValue = {
   variant: VariantProps<typeof textInputVariants>['variant'];
   inputRef: RefObject<HTMLInputElement | null>;
   disabled?: boolean;
-  /** Current input value — the root's `value` when controlled, its mirror otherwise. */
-  currentValue: string;
+  /**
+   * Current input value — the root's `value` when controlled, its mirror otherwise. A number stays
+   * a number: React then compares by value and keeps a half-typed decimal such as `1.0`.
+   */
+  currentValue: NonNullable<InputHTMLAttributes<HTMLInputElement>['value']>;
   /**
    * The input's change handler: syncs the uncontrolled mirror, then calls the
    * root's `onChange`. The clear button reaches it through a real `input` event

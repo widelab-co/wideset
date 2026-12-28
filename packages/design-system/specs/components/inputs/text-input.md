@@ -126,7 +126,8 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
   `TextInput.Input` wins over the same prop on the root, except `onChange`: both run, the one on
   `TextInput.Input` first.
 - In a composed field, `value`, `disabled` and `readOnly` go on `TextInput`, never on
-  `TextInput.Input`: the frame and `TextInput.ClearButton` read them from the root.
+  `TextInput.Input`: the frame and `TextInput.ClearButton` read them from the root. Spread form
+  library props there too: `<TextInput {...register('email')}>`.
 - `onChange` receives the change event, not a string (unlike `ComboBox`).
 - `TextInput.ClearButton`: `onClick` runs before clearing (call `event.preventDefault()` to keep
   the value); `onClear` runs after `onChange` has seen the empty value. Validate in `onChange`.

@@ -1,5 +1,5 @@
 import { RiCalendarLine, RiFileCopyLine, RiSearchLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -118,6 +118,41 @@ describe('TextInput', () => {
       const input = screen.getByPlaceholderText('Input');
       await user.click(input);
       expect(handleFocus).toHaveBeenCalled();
+    });
+  });
+
+  describe('Numeric value', () => {
+    const PriceField = ({ initialValue }: { initialValue: number }) => {
+      const [price, setPrice] = useState(initialValue);
+      return (
+        <TextInput
+          type="number"
+          step="any"
+          value={price}
+          onChange={(event) => setPrice(Number(event.target.value))}
+        >
+          <TextInput.Input aria-label="Price" />
+          <TextInput.Suffix inner>
+            <TextInput.ClearButton />
+          </TextInput.Suffix>
+        </TextInput>
+      );
+    };
+
+    it('keeps a trailing zero while the user edits a decimal', () => {
+      render(<PriceField initialValue={1.05} />);
+      const input = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Price' });
+
+      fireEvent.change(input, { target: { value: '1.0' } });
+      expect(input.value).toBe('1.0');
+
+      fireEvent.change(input, { target: { value: '1.07' } });
+      expect(input.value).toBe('1.07');
+    });
+
+    it('shows the clear button for zero', () => {
+      render(<PriceField initialValue={0} />);
+      expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
     });
   });
 
