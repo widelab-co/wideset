@@ -1,5 +1,5 @@
 // TODO(custom): six-digit code entry (one box per digit, auto-advance, paste); Wideset has no code (OTP) input.
-import { TextInput } from '@wideset/react';
+import { FormField, TextInput } from '@wideset/react';
 import { type ClipboardEvent, type KeyboardEvent, useRef, useState } from 'react';
 
 type CodeInputProps = {
@@ -116,10 +116,10 @@ export function CodeInput({
   const indices = digits.map((_, index) => index);
   const half = Math.ceil(length / 2);
   return (
-    <div role="group" aria-labelledby={labelId} className="gap-ws-11 flex">
+    <FormField.Control role="group" aria-labelledby={labelId} className="gap-ws-11 flex">
       <div className="gap-ws-5 flex min-w-0">{indices.slice(0, half).map(box)}</div>
       <div className="gap-ws-5 flex min-w-0">{indices.slice(half).map(box)}</div>
       <input type="hidden" name={name} value={digits.join('')} />
-    </div>
+    </FormField.Control>
   );
 }

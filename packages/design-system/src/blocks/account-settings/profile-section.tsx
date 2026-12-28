@@ -45,7 +45,7 @@ export function ProfileSection({
       <div className="gap-ws-11 flex flex-col">
         <FormField>
           <FormField.Label id="account-photo-label">Photo</FormField.Label>
-          <div
+          <FormField.Control
             role="group"
             aria-labelledby="account-photo-label"
             className="gap-ws-9 flex items-center"
@@ -90,7 +90,7 @@ export function ProfileSection({
                 event.target.value = '';
               }}
             />
-          </div>
+          </FormField.Control>
         </FormField>
 
         <FormField invalid={Boolean(errors.name)}>

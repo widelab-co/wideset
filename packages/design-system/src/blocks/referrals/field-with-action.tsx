@@ -1,5 +1,5 @@
 // TODO(custom): a field with its button beside it under one label; TextInput's own button sits inside the field as ghost text.
-import { TextInput, type TextInputProps } from '@wideset/react';
+import { FormField, TextInput, type TextInputProps } from '@wideset/react';
 import type { ReactNode } from 'react';
 
 type FieldWithActionProps = Omit<TextInputProps, 'size' | 'children'> & {
@@ -12,9 +12,9 @@ type FieldWithActionProps = Omit<TextInputProps, 'size' | 'children'> & {
  */
 export function FieldWithAction({ action, ...input }: FieldWithActionProps) {
   return (
-    <div className="gap-ws-5 flex">
+    <FormField.Control className="gap-ws-5 flex">
       <TextInput size="sm" className="min-w-0 flex-1" {...input} />
       {action}
-    </div>
+    </FormField.Control>
   );
 }

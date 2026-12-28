@@ -178,7 +178,7 @@ export function ExportDialog({
               {datesApply && (
                 <FormField>
                   <FormField.Label htmlFor={`${id}-added`}>Added</FormField.Label>
-                  <div className="gap-ws-5 flex">
+                  <FormField.Control className="gap-ws-5 flex">
                     <DateRangePicker
                       key={cleared}
                       id={`${id}-added`}
@@ -205,13 +205,13 @@ export function ExportDialog({
                         Clear
                       </Button>
                     )}
-                  </div>
+                  </FormField.Control>
                 </FormField>
               )}
 
               <FormField WrapperComponent="fieldset">
                 <FormField.Label id={`${id}-columns`}>Columns</FormField.Label>
-                <div className="gap-ws-7 flex flex-col">
+                <FormField.Control className="gap-ws-7 flex flex-col">
                   <Checkbox
                     label="All columns"
                     checked={
@@ -243,7 +243,7 @@ export function ExportDialog({
                       />
                     ))}
                   </CheckboxGroup>
-                </div>
+                </FormField.Control>
               </FormField>
 
               {/* Radios, not a segmented control: the format is sent with the form, and three

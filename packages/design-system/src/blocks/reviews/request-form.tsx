@@ -75,9 +75,9 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
       </FormField>
       <FormField>
         <FormField.Label id={`${id}-preview-label`}>What the customer sees</FormField.Label>
-        <div role="group" aria-labelledby={`${id}-preview-label`}>
+        <FormField.Control role="group" aria-labelledby={`${id}-preview-label`}>
           <RequestPreview message={message} />
-        </div>
+        </FormField.Control>
       </FormField>
     </form>
   );

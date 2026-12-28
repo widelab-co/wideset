@@ -30,7 +30,7 @@ export function WorkspaceSection({
       <div className="gap-ws-11 flex flex-col">
         <FormField>
           <FormField.Label id="settings-logo-label">Logo</FormField.Label>
-          <div
+          <FormField.Control
             role="group"
             aria-labelledby="settings-logo-label"
             aria-describedby="settings-logo-description"
@@ -87,7 +87,7 @@ export function WorkspaceSection({
                 event.target.value = '';
               }}
             />
-          </div>
+          </FormField.Control>
           <FormField.Description>
             <span id="settings-logo-description">
               On invoices and e-mails to customers. Square, 256 px or more.
