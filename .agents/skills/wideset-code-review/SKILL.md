@@ -100,7 +100,7 @@ beyond a one-line fix), `RELEASING.md` (changesets). On top of them, the Wideset
    `vitest -u`, or deleted snapshot files are findings.
    So is a new test that only asserts a class or attribute the snapshot already pins (the required rest-props and
    `data-slot` checks are not that; existing tests are not removed for it).
-6. **Works where consumers run it.** Wideset supports React 19 (`peerDependencies`) and apps that render on the
+6. **Works where consumers run it.** Wideset supports React 19.2+ (`peerDependencies`) and apps that render on the
    server. So: `document`/`window` only behind a guard or inside an effect, timers and listeners cleaned up on unmount.
    Tests run in jsdom and stay green when this breaks, which is why it is a review question, not a CI question. Also
    check that a component's own ref is merged with the forwarded one (`useComposedRefs`, written after `{...props}`),

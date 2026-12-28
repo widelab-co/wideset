@@ -44,7 +44,7 @@ variables, and a Figma library the code matches.
 
 ## Getting started
 
-Wideset needs **React 19** (`react` and `react-dom` are peer dependencies). Icons come from
+Wideset needs **React 19.2 or later** (`react` and `react-dom` are peer dependencies). Icons come from
 [Remix Icon](https://remixicon.com).
 
 ```bash
