@@ -130,6 +130,8 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 - With react-hook-form, use `Controller` and spread its `field` on `TextInput`. Don't use
   `register()`: it writes default and reset values straight to the DOM, and `TextInput` replaces
   them with its own value on the next render.
+  Put your own `onBlur` on `TextInput` too, and call `field.onBlur()` in it: an `onBlur` on
+  `TextInput.Input` replaces the one from `field`, and the form never marks the field as touched.
 - `onChange` receives the change event, not a string (unlike `ComboBox`).
 - `TextInput.ClearButton`: `onClick` runs before clearing (call `event.preventDefault()` to keep
   the value); `onClear` runs after `onChange` has seen the empty value. Validate in `onChange`.

@@ -694,6 +694,24 @@ describe('TextInput', () => {
       expect(elements).toHaveLength(4);
     });
 
+    it('keeps the state of the root when TextInput.Input gets undefined for it', () => {
+      render(
+        <TextInput value="Warsaw" disabled readOnly>
+          <TextInput.Input
+            aria-label="City"
+            value={undefined}
+            disabled={undefined}
+            readOnly={undefined}
+          />
+        </TextInput>,
+      );
+      const input = screen.getByRole('textbox', { name: 'City' });
+
+      expect(input).toHaveValue('Warsaw');
+      expect(input).toBeDisabled();
+      expect(input).toHaveAttribute('readonly');
+    });
+
     it('should apply custom className to TextInput.Input', () => {
       render(
         <TextInput>

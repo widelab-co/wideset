@@ -40,12 +40,13 @@ export const TextInputInput = React.forwardRef<HTMLInputElement, TextInputInputP
         type="text"
         aria-invalid={variant === 'danger' || undefined}
         data-disabled={disabled}
-        disabled={disabled}
-        value={currentValue}
-        onChange={handleInputChange}
         {...inputProps}
         {...ownProps}
         {...fieldAria}
+        disabled={disabled}
+        readOnly={inputProps?.readOnly}
+        value={currentValue}
+        onChange={handleInputChange}
         className={cn(textInputInputVariants({ size }), className)}
       />
     );
