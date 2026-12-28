@@ -45,7 +45,7 @@ describe('styles.css', () => {
 
     expect(
       applied.map((name) => `${name}: ${usage.get(name)}`),
-      'Components apply these. Remove them from UNUSED_CLASSES',
+      'Remove each class a component applies from UNUSED_CLASSES; if the string is not a class, fix appliedClasses instead',
     ).toEqual([]);
   });
 });

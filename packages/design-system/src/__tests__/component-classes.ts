@@ -4,6 +4,8 @@ import ts from 'typescript';
 
 const CLASS_NAME = /class(?:es|names?)?$/i;
 const CLASS_LIST_CALL = /^(?:cn|clsx|twMerge)$/;
+const VARIANT_CHOICES = new Set(['defaultVariants', 'compoundVariants']);
+const PROSE = /(?:^|\s)[A-Z]/;
 const COMPARISONS = new Set([
   ts.SyntaxKind.EqualsEqualsEqualsToken,
   ts.SyntaxKind.ExclamationEqualsEqualsToken,
@@ -22,24 +24,32 @@ const nameOf = (node: ts.Node & { name: ts.Node }) => node.name.getText();
 const isClassList = (node: ts.Node) =>
   ts.isCallExpression(node) && CLASS_LIST_CALL.test(node.expression.getText());
 
-const isKeyOfClassList = (key: ts.Node) =>
-  ts.isPropertyAssignment(key.parent) &&
-  key.parent.name === key &&
-  isClassList(key.parent.parent.parent);
+const passesValueOn = (node: ts.Node) =>
+  ts.isBinaryExpression(node) ||
+  ts.isConditionalExpression(node) ||
+  ts.isArrayLiteralExpression(node) ||
+  ts.isParenthesizedExpression(node);
+
+const isKeyOfClassList = (key: ts.Node) => {
+  if (!ts.isPropertyAssignment(key.parent) || key.parent.name !== key) return false;
+  let receiver = key.parent.parent.parent;
+  while (passesValueOn(receiver)) receiver = receiver.parent;
+  return isClassList(receiver);
+};
 
 const mayHoldClasses = (literal: ts.LiteralLikeNode) => {
-  if (/(?:^|\s)[A-Z]/.test(literal.text)) return false;
   if (ts.isPropertyAssignment(literal.parent) && literal.parent.name === literal) return false;
+  if (ts.isCaseClause(literal.parent)) return false;
   for (let node: ts.Node = literal.parent; !ts.isSourceFile(node); node = node.parent) {
     if (ts.isBinaryExpression(node) && COMPARISONS.has(node.operatorToken.kind)) return false;
     if (isClassList(node)) return true;
     if (ts.isJsxAttribute(node) || isDefaultValue(node)) return CLASS_NAME.test(nameOf(node));
     if (ts.isPropertyAssignment(node)) {
       if (CLASS_NAME.test(nameOf(node))) return true;
-      if (nameOf(node) === 'defaultVariants') return false;
+      if (VARIANT_CHOICES.has(nameOf(node))) return false;
     }
   }
-  return true;
+  return !PROSE.test(literal.text);
 };
 
 /**
