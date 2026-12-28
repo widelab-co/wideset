@@ -29,7 +29,6 @@ const ComboBoxItem = React.forwardRef<HTMLLIElement, ComboBoxItemProps>(
 
     const disabled = props.disabled ?? contextOption?.disabled;
     const isSelected = props.isSelected ?? context.currentValue === value;
-    const itemVariant = props.variant ?? contextOption?.variant;
     const isItemHighlighted = isHighlighted ?? context.highlightedIndex === optionIndex;
     const itemChildren =
       children ??
@@ -103,7 +102,6 @@ const ComboBoxItem = React.forwardRef<HTMLLIElement, ComboBoxItemProps>(
         {...props}
       >
         <ListItem
-          variant={itemVariant}
           disabled={disabled}
           data-state={isSelected ? 'checked' : undefined}
           data-highlighted={isItemHighlighted || undefined}
@@ -113,9 +111,7 @@ const ComboBoxItem = React.forwardRef<HTMLLIElement, ComboBoxItemProps>(
             !isSelected &&
               isItemHighlighted &&
               !disabled &&
-              (itemVariant === 'danger'
-                ? 'bg-ws-dynamic-danger-alpha-default text-ws-dynamic-danger-default'
-                : 'bg-ws-dynamic-secondary-alpha-hover text-ws-dynamic-secondary-default'),
+              'bg-ws-dynamic-secondary-alpha-hover text-ws-dynamic-secondary-default',
           )}
         >
           <div className="gap-ws-5 flex min-w-0 flex-1 flex-row items-center overflow-hidden">

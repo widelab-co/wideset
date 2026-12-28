@@ -18,7 +18,6 @@ export const SelectOption = React.forwardRef<
   const {
     className,
     children,
-    variant,
     disabled,
     shouldDisplayCheckmark = true,
     shouldUsePrimitive = true,
@@ -45,7 +44,6 @@ export const SelectOption = React.forwardRef<
       asChild
     >
       <SelectOptionBody
-        variant={variant}
         disabled={disabled}
         shouldDisplayCheckmark={shouldDisplayCheckmark}
         className={className}
@@ -60,7 +58,6 @@ export const SelectOption = React.forwardRef<
     <SelectOptionBody
       ref={ref as React.Ref<HTMLDivElement>}
       data-slot="select-option"
-      variant={variant}
       disabled={disabled}
       shouldDisplayCheckmark={shouldDisplayCheckmark}
       className={className}

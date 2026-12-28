@@ -26,7 +26,7 @@ const sampleOptions = [
   { label: 'USA', value: 'usa' },
   { label: 'Germany', value: 'germany' },
   { label: 'Canada', value: 'canada', disabled: true },
-  { label: 'UK', value: 'uk', variant: 'danger' as const },
+  { label: 'UK', value: 'uk' },
 ];
 
 const selectableOptions = sampleOptions.filter((o) => !o.disabled);
@@ -397,42 +397,6 @@ export const Clearable: Story = {
     defaultValue: ['usa', 'germany'],
   },
   render: (args) => <MultiSelect {...args} portalContainer={document.body} />,
-};
-
-export const MixedOptionVariants: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Options can use the `danger` variant to visually flag destructive choices within the list.',
-      },
-    },
-  },
-  argTypes: {
-    options: { table: { disable: true } },
-    value: { table: { disable: true } },
-    onValueChange: { table: { disable: true } },
-  },
-  args: Default.args,
-  render: function Render(args) {
-    const [value, setValue] = useState<string[]>(['archive']);
-    return (
-      <MultiSelect
-        {...args}
-        options={[
-          { label: 'Archive draft', value: 'archive' },
-          { label: 'Notify team', value: 'notify' },
-          { label: 'Delete project', value: 'delete', variant: 'danger' as const },
-        ]}
-        value={value}
-        onValueChange={(nextValue) => {
-          setValue(nextValue);
-          args.onValueChange?.(nextValue);
-        }}
-        portalContainer={document.body}
-      />
-    );
-  },
 };
 
 export const OptionsWithPrefix: Story = {

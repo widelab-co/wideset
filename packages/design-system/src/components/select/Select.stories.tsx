@@ -27,7 +27,7 @@ const sampleOptions: SelectOptionType[] = [
   { label: 'USA', value: 'usa' },
   { label: 'Germany', value: 'germany' },
   { label: 'Canada', value: 'canada', disabled: true },
-  { label: 'UK', value: 'uk', variant: 'danger' },
+  { label: 'UK', value: 'uk' },
 ];
 
 const meta = {
@@ -365,41 +365,6 @@ export const Clearable: Story = {
     ...Default.args,
     clearable: true,
     defaultValue: 'poland',
-  },
-};
-
-export const MixedOptionVariants: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Options can use the `danger` variant to visually flag destructive choices within the list.',
-      },
-    },
-  },
-  argTypes: {
-    options: { table: { disable: true } },
-    value: { table: { disable: true } },
-    onValueChange: { table: { disable: true } },
-  },
-  args: Default.args,
-  render: function Render(args) {
-    const [value, setValue] = useState<string>('');
-    return (
-      <Select
-        {...args}
-        options={[
-          { label: 'Continue editing', value: 'continue' },
-          { label: 'Archive draft', value: 'archive' },
-          { label: 'Delete project', value: 'delete', variant: 'danger' },
-        ]}
-        value={value}
-        onValueChange={(nextValue) => {
-          setValue(nextValue);
-          args.onValueChange?.(nextValue);
-        }}
-      />
-    );
   },
 };
 

@@ -13,6 +13,7 @@ export const MultiSelectOption = ({
   isDisabled,
   onSelect,
   defaultMotion,
+  className,
   ...rest
 }: MultiSelectOptionProps) => {
   const { motion: selectMotion } = useSelectContext();
@@ -43,7 +44,7 @@ export const MultiSelectOption = ({
         data-slot="multi-select-option"
         shouldUsePrimitive={false}
         disabled={isDisabled}
-        variant={option.variant}
+        className={className}
         shouldDisplayCheckmark={false}
         defaultMotion={motion}
       >

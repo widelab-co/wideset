@@ -27,7 +27,7 @@ const sampleOptions: ComboBoxOption[] = [
   { label: 'USA', value: 'usa' },
   { label: 'Germany', value: 'germany' },
   { label: 'Canada', value: 'canada', disabled: true },
-  { label: 'UK', value: 'uk', variant: 'danger' },
+  { label: 'UK', value: 'uk' },
 ];
 
 const meta = {

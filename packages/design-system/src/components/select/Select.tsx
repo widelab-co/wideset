@@ -138,7 +138,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
       value={option.value}
       textValue={option.label}
       disabled={option.disabled}
-      variant={option.variant}
     >
       {option.prefix && <ListItem.Prefix>{option.prefix}</ListItem.Prefix>}
       <ListItem.Label>{option.label}</ListItem.Label>
