@@ -1,6 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
-import { createRef } from 'react';
-import { hydrateRoot } from 'react-dom/client';
+import { Activity, createRef } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -122,9 +122,51 @@ describe('Accessible name warning', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it('does not warn when a hidden Activity is shown again', () => {
+    const Tab = ({ mode }: { mode: 'visible' | 'hidden' }) => (
+      <Activity mode={mode}>
+        <LabelledMeter value={40} />
+      </Activity>
+    );
+    const { rerender } = render(<Tab mode="visible" />);
+    rerender(<Tab mode="hidden" />);
+    rerender(<Tab mode="visible" />);
+    expect(screen.getByRole('meter', { name: 'Storage' })).toBeInTheDocument();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('does not warn when the meter is in an iframe', () => {
+    const iframe = document.body.appendChild(document.createElement('iframe'));
+    const body = iframe.contentDocument!.body;
+    const root = createRoot(body.appendChild(iframe.contentDocument!.createElement('div')));
+    act(() => root.render(<LabelledMeter value={40} />));
+    expect(within(body).getByRole('meter')).toHaveAttribute('aria-labelledby');
+    expect(warn).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    iframe.remove();
+  });
+
+  it('does not warn when the Label is in the same shadow root', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const container = document.createElement('div');
+    host.attachShadow({ mode: 'open' }).append(container);
+    const root = createRoot(container);
+    act(() => root.render(<LabelledMeter value={40} />));
+    expect(warn).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    host.remove();
+  });
+
   it.each([
     ['a Label part', <LabelledMeter key="label" value={40} />],
     ['aria-label', <Meter key="aria-label" value={40} aria-label="Storage" />],
+    [
+      'a Label part with its own id',
+      <Meter key="label-id" value={40}>
+        <Meter.Label id="storage-label">Storage</Meter.Label>
+        <Meter.Track />
+      </Meter>,
+    ],
     [
       'aria-labelledby',
       <>
@@ -132,8 +174,25 @@ describe('Accessible name warning', () => {
         <Meter value={40} aria-labelledby="storage-heading" />
       </>,
     ],
+    [
+      'aria-labelledby on an element named by aria-label',
+      <>
+        <button id="storage-button" type="button" aria-label="Storage" />
+        <Meter value={40} aria-labelledby="storage-button" />
+      </>,
+    ],
+    [
+      'aria-labelledby on an element named by an image inside it',
+      <>
+        <span id="storage-logo">
+          <img src="storage.png" alt="Storage" />
+        </span>
+        <Meter value={40} aria-labelledby="storage-logo" />
+      </>,
+    ],
   ])('does not warn with %s', (_name, element) => {
     render(element);
+    expect(screen.getByRole('meter', { name: 'Storage' })).toBeInTheDocument();
     expect(warn).not.toHaveBeenCalled();
   });
 });

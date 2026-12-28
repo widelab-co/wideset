@@ -93,6 +93,7 @@ export type MeterTrackProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Helper text below the bar, coloured by the root `status`, with an icon on warning, success and
- * error; it describes the meter.
+ * error; it describes the meter. Text only: a screen reader may not reach a link or a button
+ * inside a meter, so place it next to the meter.
  */
 export type MeterDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;

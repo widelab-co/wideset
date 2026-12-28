@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { hasContent } from 'src/logic/helpers';
 
 import { HelperText } from '../helper-text/HelperText';
@@ -13,7 +14,7 @@ const MeterDescription = React.forwardRef<HTMLSpanElement, MeterDescriptionProps
     const descriptionId = id ?? context.descriptionId;
     const hasText = hasContent(children);
 
-    React.useLayoutEffect(
+    useIsomorphicLayoutEffect(
       () => (hasText ? registerDescription(descriptionId) : undefined),
       [hasText, descriptionId, registerDescription],
     );

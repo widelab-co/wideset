@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { hasContent } from 'src/logic/helpers';
 
 import { FieldLabel } from '../field-label/FieldLabel';
@@ -12,7 +13,7 @@ const MeterLabel = React.forwardRef<HTMLLabelElement, MeterLabelProps>(
     const labelId = id ?? context.labelId;
     const isNamed = hasContent(children);
 
-    React.useLayoutEffect(
+    useIsomorphicLayoutEffect(
       () => (isNamed ? registerLabel(labelId) : undefined),
       [isNamed, labelId, registerLabel],
     );

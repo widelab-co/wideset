@@ -19,16 +19,31 @@ export const meterHelperTextState = {
 
 export const measuredValue = (value?: number) => (isFiniteNumber(value) ? Math.max(value, 0) : 0);
 
-const hasText = (element: Element | null | undefined) => Boolean(element?.textContent?.trim());
-
 const hasAttributeText = (element: Element, name: string) =>
   Boolean(element.getAttribute(name)?.trim());
+
+const namingAttributes = ['aria-label', 'alt', 'title'];
+const namingSelector = namingAttributes.map((name) => `[${name}]`).join();
+
+const isNaming = (element: Element) =>
+  namingAttributes.some((name) => hasAttributeText(element, name));
+
+const providesName = (element: Element | null) =>
+  element !== null &&
+  (Boolean(element.textContent?.trim()) ||
+    isNaming(element) ||
+    [...element.querySelectorAll(namingSelector)].some(isNaming));
+
+const findInSameTree = (element: Element, id: string) => {
+  const root = element.getRootNode();
+  return 'getElementById' in root ? (root as Document | ShadowRoot).getElementById(id) : null;
+};
 
 export const hasAccessibleName = (meter: HTMLElement) =>
   hasAttributeText(meter, 'aria-label') ||
   (meter.getAttribute('aria-labelledby') ?? '')
     .split(/\s+/)
-    .some((id) => id && hasText(meter.ownerDocument.getElementById(id))) ||
+    .some((id) => id && providesName(findInSameTree(meter, id))) ||
   hasAttributeText(meter, 'title');
 
 export const joinIdRefs = (...refs: Array<string | undefined>) =>

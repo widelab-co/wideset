@@ -46,7 +46,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const hasMounted = useHasMounted();
 
     useInvalidPropWarnings('Meter', valueProp, maxProp);
-    useUnnamedWarning(meterRef);
+    useUnnamedWarning(meterRef, hasMounted);
     const max = validateMax(maxProp);
     const value = measuredValue(valueProp);
     const percent = toPercent(value, max);

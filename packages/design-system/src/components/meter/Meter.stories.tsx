@@ -45,11 +45,11 @@ The application sets \`status\` by its own thresholds; a value above \`max\` fil
 \`\`\`
 <Meter value={64} max={100}>
   <Meter.Header>
-    <Meter.Label />
+    <Meter.Label>Storage</Meter.Label>
     <Meter.Value />
   </Meter.Header>
   <Meter.Track />
-  <Meter.Description />
+  <Meter.Description>64 of 100 GB used</Meter.Description>
 </Meter>
 \`\`\``,
       },
@@ -105,7 +105,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: ({ type, status = 'neutral', value = 64, max, defaultMotion }) => (
-    <div className="max-w-80">
+    <div className="max-w-[20rem]">
       {type === 'circle' ? (
         <Meter
           type="circle"
@@ -147,6 +147,13 @@ export const Goal: Story = exampleStory(GoalExample, goalSource);
 
 export const OverLimit: Story = exampleStory(OverLimitExample, overLimitSource);
 
+const circleReadings: Record<MeterStatus, number> = {
+  neutral: 40,
+  success: 100,
+  warning: 92,
+  error: 120,
+};
+
 export const CircleStatuses: Story = {
   parameters: {
     docs: {
@@ -164,8 +171,8 @@ export const CircleStatuses: Story = {
           key={status}
           type="circle"
           status={status}
-          value={75}
-          aria-label={`Usage, ${status}`}
+          value={circleReadings[status]}
+          aria-label={`Usage${statusNotes[status]}`}
         >
           <Meter.Value />
           <Meter.Track />

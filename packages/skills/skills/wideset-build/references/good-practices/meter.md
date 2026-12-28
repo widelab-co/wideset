@@ -16,13 +16,23 @@
 ## Do / Don't
 
 ```tsx
-// Do: the app picks the status from its own threshold
-<Meter status={used / limit >= 0.9 ? 'warning' : 'neutral'} value={used} max={limit}>
+// Do: the app picks the status from its own thresholds, and the description explains it
+const status = used >= limit ? 'error' : used / limit >= 0.9 ? 'warning' : 'neutral';
+const notes = {
+  neutral: '',
+  warning: ' Invites stop at the limit.',
+  error: ' Add seats to invite more people.',
+};
+
+<Meter status={status} value={used} max={limit}>
   <Meter.Header>
     <Meter.Label>Seats</Meter.Label>
     <Meter.Value />
   </Meter.Header>
   <Meter.Track />
+  <Meter.Description>
+    {used} of {limit} seats assigned.{notes[status]}
+  </Meter.Description>
 </Meter>
 
 // Don't: a meter for a running task
@@ -30,6 +40,9 @@
 
 // Don't: a coloured circle whose name hides the warning
 <Meter type="circle" status="warning" value={92} aria-label="API calls" />
+
+// Don't: a link or button inside the meter → put it next to the meter
+<Meter.Description>Over your plan. <a href="/plans">Upgrade</a></Meter.Description>
 ```
 
 ## Gotchas

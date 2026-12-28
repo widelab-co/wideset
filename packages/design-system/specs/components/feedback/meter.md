@@ -98,19 +98,31 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
   `aria-labelledby` or `aria-describedby` on the meter.
 - `Meter.Value` text is visual only. Screen readers hear the percentage; set `aria-valuetext`
   when the shown value means something else.
+- Only text goes inside: a meter's children are presentational, so a screen reader may not reach
+  a link or a button there. Put "Upgrade" next to the meter.
 - An error description is not an alert: a reading is not an event. If going over a limit must
   interrupt, show an `InlineAlert` next to it.
 
 ## Do / Don't
 
 ```tsx
-// Do: the app picks the status from its own threshold
-<Meter status={used / limit >= 0.9 ? 'warning' : 'neutral'} value={used} max={limit}>
+// Do: the app picks the status from its own thresholds, and the description explains it
+const status = used >= limit ? 'error' : used / limit >= 0.9 ? 'warning' : 'neutral';
+const notes = {
+  neutral: '',
+  warning: ' Invites stop at the limit.',
+  error: ' Add seats to invite more people.',
+};
+
+<Meter status={status} value={used} max={limit}>
   <Meter.Header>
     <Meter.Label>Seats</Meter.Label>
     <Meter.Value />
   </Meter.Header>
   <Meter.Track />
+  <Meter.Description>
+    {used} of {limit} seats assigned.{notes[status]}
+  </Meter.Description>
 </Meter>
 
 // Don't: a meter for a running task
@@ -118,6 +130,9 @@ The root carries `role="meter"`, the value, `ref`, `className` and `aria-*`. Par
 
 // Don't: a coloured circle whose name hides the warning
 <Meter type="circle" status="warning" value={92} aria-label="API calls" />
+
+// Don't: a link or button inside the meter → put it next to the meter
+<Meter.Description>Over your plan. <a href="/plans">Upgrade</a></Meter.Description>
 ```
 
 ## Gotchas
