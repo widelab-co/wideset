@@ -165,9 +165,10 @@ GitHub App `wideset-traffic`, **Administration: Read-only**, installed on this r
 `GOOGLE_SERVICE_ACCOUNT_KEY` (the JSON key of a Google service account with the Sheets API enabled)
 and `TRAFFIC_SHEET_ID` (a sheet shared with that account as Editor). A fourth one,
 `CLOUDFLARE_ANALYTICS_TOKEN` (a Cloudflare token with **Zone: Analytics: Read** on `wideset.co`), adds
-the `registry` tab, daily downloads of each registry item, and the `site_pages`, `site_countries`
-and `site_referrers` tabs, daily page views on every `wideset.co` host. Without it those tabs are
-skipped.
+the `registry` tab, daily downloads of each registry item, and the `site_pages` and `site_countries`
+tabs, daily page views on every `wideset.co` host. A day already in one of these tabs is not fetched
+again: Cloudflare's estimates change with every request. To fetch a day again within about a month,
+delete all its rows from the tab. Without the token those tabs are skipped.
 
 The analysts check the sheet daily and tell the Widelab dev team if new days stop appearing in the
 `daily` or `npm` tab (both can be a day or two behind). The dev team also watches for failed runs in
