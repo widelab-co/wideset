@@ -93,8 +93,8 @@ describe('Button', () => {
 
         expect(button).toHaveClass('focus-visible:outline-offset-0');
         if (preset === 'border') {
-          expect(button).toHaveClass('focus:not-active:bg-ws-static-inverse-alpha-subtle');
-          expect(button).not.toHaveClass('focus:not-active:bg-ws-static-highlight-subtle');
+          expect(button).toHaveClass('focus-visible:not-active:bg-ws-static-inverse-alpha-subtle');
+          expect(button).not.toHaveClass('focus-visible:not-active:bg-ws-static-highlight-subtle');
         }
       },
     );

@@ -147,7 +147,7 @@ export const sharedButtonCompoundVariants = [
     preset: 'border',
     className: cn(
       'border-ws-dynamic-inverse-default shadow-ws-controls-control text-ws-dynamic-inverse-default outline-ws-dynamic-primary-strong-default focus-visible:outline-offset-0',
-      'focus:not-active:bg-ws-static-inverse-alpha-subtle',
+      'focus-visible:not-active:bg-ws-static-inverse-alpha-subtle',
       'hover:border-ws-dynamic-inverse-hover hover:text-ws-dynamic-inverse-hover',
       'active:border-ws-dynamic-inverse-pressed active:text-ws-dynamic-inverse-pressed',
       'disabled:border-ws-dynamic-inverse-disabled disabled:text-ws-dynamic-inverse-disabled',
