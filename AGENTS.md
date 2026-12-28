@@ -118,7 +118,7 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
   picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
-  A component that renders an element takes `ref` as a prop (React 19; no `forwardRef`): it
+  A component that renders an element takes `ref` as a prop (React 19; ESLint rejects `forwardRef`): it
   destructures `ref` and writes it on that element, so the ref arrives even when the component does
   not spread `...props` onto it: an `asChild` parent (toolbar item, tooltip trigger) registers and
   focuses the element through it. When the component needs its own ref on the same element, merge

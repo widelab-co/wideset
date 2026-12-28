@@ -62,6 +62,7 @@
     "simple-import-sort/imports": "error",
     "simple-import-sort/exports": "error",
     // Setters take the updater form; where a controlled callback can't, disable the line and say why.
+    // Components take ref as a prop: forwardRef is not used.
     "no-restricted-syntax": [
       "error",
       {
@@ -75,6 +76,14 @@
       {
         "selector": "CallExpression[callee.name=/^set[A-Z]/][arguments.length=1] > BinaryExpression.arguments[operator=/^[-+]$/][left.type='Identifier'][right.type='Literal']",
         "message": "Count from the current value with the updater form: setStep((step) => step + 1)."
+      },
+      {
+        "selector": "ImportDeclaration[source.value='react'] > ImportSpecifier[imported.name='forwardRef']",
+        "message": "Take ref as a prop (React 19): ({ ref, ...props }: XProps) => <div ref={ref} {...props} />."
+      },
+      {
+        "selector": "MemberExpression[object.name='React'][property.name='forwardRef']",
+        "message": "Take ref as a prop (React 19): ({ ref, ...props }: XProps) => <div ref={ref} {...props} />."
       }
     ]
   },
