@@ -66,7 +66,6 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
         <FormField.Control asChild>
           <ul
             aria-labelledby={`${id}-photos-label`}
-            aria-describedby={errors.photos ? `${id}-photos-error` : `${id}-photos-description`}
             className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]"
           >
             {photos.map((photo, index) => (
@@ -103,12 +102,8 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
             </li>
           </ul>
         </FormField.Control>
-        <FormField.Description>
-          <span id={`${id}-photos-description`}>PNG or JPG, up to 20 MB each.</span>
-        </FormField.Description>
-        <FormField.Error>
-          <span id={`${id}-photos-error`}>{errors.photos}</span>
-        </FormField.Error>
+        <FormField.Description>PNG or JPG, up to 20 MB each.</FormField.Description>
+        <FormField.Error>{errors.photos}</FormField.Error>
       </FormField>
     </FormSection>
   );

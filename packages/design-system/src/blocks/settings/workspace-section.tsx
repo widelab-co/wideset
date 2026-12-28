@@ -30,68 +30,67 @@ export function WorkspaceSection({
       <div className="gap-ws-11 flex flex-col">
         <FormField>
           <FormField.Label id="settings-logo-label">Logo</FormField.Label>
-          <FormField.Control
-            role="group"
-            aria-labelledby="settings-logo-label"
-            aria-describedby="settings-logo-description"
-            className="gap-ws-9 flex items-center"
-          >
-            {values.logo ? (
-              <Avatar
-                shape="square"
-                size="xl"
-                src={values.logo}
-                alt={`${values.name} logo`}
-                initials={workspace.initials}
-              />
-            ) : (
-              <Avatar
-                shape="square"
-                size="xl"
-                initials={workspace.initials}
-                color={workspace.color}
-              />
-            )}
-            <div className="gap-ws-5 flex">
-              <Button
-                id="settings-logo"
-                size="sm"
-                variant="secondary"
-                preset="border"
-                onClick={() => fileInput.current?.click()}
-              >
-                {values.logo ? 'Change logo' : 'Upload logo'}
-              </Button>
-              {values.logo && (
+          <FormField.Control asChild>
+            <div
+              role="group"
+              aria-labelledby="settings-logo-label"
+              className="gap-ws-9 flex items-center"
+            >
+              {values.logo ? (
+                <Avatar
+                  shape="square"
+                  size="xl"
+                  src={values.logo}
+                  alt={`${values.name} logo`}
+                  initials={workspace.initials}
+                />
+              ) : (
+                <Avatar
+                  shape="square"
+                  size="xl"
+                  initials={workspace.initials}
+                  color={workspace.color}
+                />
+              )}
+              <div className="gap-ws-5 flex">
                 <Button
+                  id="settings-logo"
                   size="sm"
                   variant="secondary"
-                  preset="ghost"
-                  onClick={() => onChange({ logo: null })}
+                  preset="border"
+                  onClick={() => fileInput.current?.click()}
                 >
-                  Remove
+                  {values.logo ? 'Change logo' : 'Upload logo'}
                 </Button>
-              )}
+                {values.logo && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    preset="ghost"
+                    onClick={() => onChange({ logo: null })}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </div>
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/png,image/jpeg,image/svg+xml"
+                hidden
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (!file) return;
+                  const url = URL.createObjectURL(file);
+                  objectUrls.current.push(url);
+                  onChange({ logo: url });
+                  event.target.value = '';
+                }}
+              />
             </div>
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/png,image/jpeg,image/svg+xml"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                const url = URL.createObjectURL(file);
-                objectUrls.current.push(url);
-                onChange({ logo: url });
-                event.target.value = '';
-              }}
-            />
           </FormField.Control>
           <FormField.Description>
-            <span id="settings-logo-description">
-              On invoices and e-mails to customers. Square, 256 px or more.
-            </span>
+            On invoices and e-mails to customers. Square, 256 px or more.
           </FormField.Description>
         </FormField>
 
