@@ -35,7 +35,7 @@ export type SpreadsheetProps = ComponentProps<'div'> &
   };
 
 /** The head of the grid: the column header row, and any row you add under it. */
-export type SpreadsheetHeadProps = ComponentProps<'tbody'>;
+export type SpreadsheetHeadProps = ComponentProps<'thead'>;
 
 /** The body of the grid: one `Spreadsheet.Row` per record. */
 export type SpreadsheetBodyProps = ComponentProps<'tbody'>;

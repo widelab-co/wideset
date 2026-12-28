@@ -5,6 +5,7 @@ import type {
   MouseEvent,
   PropsWithChildren,
   ReactNode,
+  Ref,
   RefAttributes,
 } from 'react';
 
@@ -104,7 +105,11 @@ export type GroupProps = PropsWithChildren<ComponentProps<'div'>> &
   };
 
 /** Trailing button of `Avatar.Group`: an overflow count or an action. Inert without `onClick`. */
-export type MoreProps = ComponentProps<'button'> & Pick<AvatarCommonProps, 'size' | 'shape'>;
+export type MoreProps = Omit<ComponentProps<'button'>, 'ref'> &
+  Pick<AvatarCommonProps, 'size' | 'shape'> & {
+    /** Ref to the rendered element: a `button` when `onClick` is set, otherwise a `span`. */
+    ref?: Ref<HTMLButtonElement | HTMLSpanElement>;
+  };
 
 /** Image content of an avatar, with initials or custom content as the fallback. */
 export type ImageProps = RefAttributes<HTMLImageElement> & {

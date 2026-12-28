@@ -5,6 +5,7 @@ import type {
   FC,
   HTMLAttributes,
   ReactNode,
+  Ref,
   RefAttributes,
 } from 'react';
 
@@ -38,7 +39,9 @@ export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
 };
 
 /** An icon rendered within `ProgressStepper`. */
-export type ProgressStepperIconProps = Omit<ComponentProps<'div'>, 'onClick'> & {
+export type ProgressStepperIconProps = Omit<ComponentProps<'div'>, 'onClick' | 'ref'> & {
+  /** Ref to the rendered element: a `div`, or a `button` when `interactive`. */
+  ref?: Ref<HTMLDivElement | HTMLButtonElement>;
   /** Zero-based step index. */
   step: number;
   /** Layout direction of the component. */
@@ -56,7 +59,12 @@ export type ProgressStepperStepProps = Omit<
   HTMLAttributes<HTMLLIElement> & RefAttributes<HTMLLIElement>,
   'children' | 'onClick'
 > &
-  Omit<ProgressStepperIconProps, 'interactive' | 'title' | 'orientation' | 'stepAriaLabel'> & {
+  Omit<
+    ProgressStepperIconProps,
+    'interactive' | 'title' | 'orientation' | 'stepAriaLabel' | 'ref'
+  > & {
+    /** Ref to the rendered `li`. */
+    ref?: Ref<HTMLLIElement>;
     /** Title displayed for this item. */
     title: string;
     /** Supporting caption displayed below the title. */

@@ -34,7 +34,7 @@ type CreditSummaryProps = {
  * and the line under the figure says where the money went. The row can take focus, for the
  * moment the button that held it is gone.
  */
-export const CreditSummary = function CreditSummary({
+export const CreditSummary = ({
   ref,
   earned,
   redeemed,
@@ -43,7 +43,7 @@ export const CreditSummary = function CreditSummary({
   towardsBonus,
   onRedeem,
   className,
-}: CreditSummaryProps) {
+}: CreditSummaryProps) => {
   const available = earned - redeemed;
   const toGo = programme.bonus.every - towardsBonus;
 

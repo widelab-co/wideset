@@ -11,7 +11,7 @@ type BellButtonProps = Omit<ComponentProps<typeof IconButton>, 'icon' | 'aria-la
 /**
  * The bell in the page bar. While anything is unread it carries a small dot in the brand colour
  * (the unread dot of the rows it opens), and its name says so; how many is the popover's to show.
- * It forwards its ref and props, so `Popup.Trigger asChild` can drive it.
+ * It takes its ref and props, so `Popup.Trigger asChild` can drive it.
  */
 export const BellButton = ({ ref, unread, ...props }: BellButtonProps) => (
   <span className="relative flex">

@@ -76,13 +76,13 @@ export type TableCellProps = React.ComponentProps<'td'> &
   };
 
 /** The table section containing column headings. */
-export type TableHeadProps = React.ComponentProps<'tbody'>;
+export type TableHeadProps = React.ComponentProps<'thead'>;
 
 /** The table section containing the body rows. */
 export type TableBodyProps = React.ComponentProps<'tbody'>;
 
 /** The table section containing summary rows. */
-export type TableFootProps = React.ComponentProps<'tbody'>;
+export type TableFootProps = React.ComponentProps<'tfoot'>;
 
 /**
  * A second line under a cell's label, e.g. a project's summary under its name. Use it in `md`

@@ -8,7 +8,7 @@ type IconActionProps = Omit<IconButtonProps, 'aria-label'> & {
 
 /**
  * An icon-only action with its name in a tooltip, so no icon in a bar or under an answer has to
- * be guessed: a ghost `IconButton` at the bar's 32px unless told otherwise. It forwards its ref
+ * be guessed: a ghost `IconButton` at the bar's 32px unless told otherwise. It takes its ref
  * and props, so it can also be the trigger of a menu.
  */
 export const IconAction = ({ ref, label, side = 'top', ...props }: IconActionProps) => (

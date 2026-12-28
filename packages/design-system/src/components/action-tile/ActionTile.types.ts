@@ -29,7 +29,7 @@ type ActionTileSharedProps = {
  * Button path: no `href`. Renders a `<button>` when given `onClick`, `type` or
  * `asChild`, and a plain `div` when given none of those.
  */
-type ActionTileAsButtonProps = Omit<React.ComponentProps<'button'>, 'type'> &
+type ActionTileAsButtonProps = Omit<React.ComponentProps<'button'>, 'type' | 'ref'> &
   ActionTileSharedProps & {
     href?: never;
     /**
@@ -43,7 +43,7 @@ type ActionTileAsButtonProps = Omit<React.ComponentProps<'button'>, 'type'> &
  * Link path: `href` is required. Renders an `<a>`; native anchor attributes
  * (`target`, `rel`, `download`, …) are accepted, button `type` is not.
  */
-type ActionTileAsLinkProps = Omit<React.ComponentProps<'a'>, 'type'> &
+type ActionTileAsLinkProps = Omit<React.ComponentProps<'a'>, 'type' | 'ref'> &
   ActionTileSharedProps & {
     /** Renders an `<a>` instead of a `<button>` and navigates on activation. */
     href: string;

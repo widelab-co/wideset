@@ -641,13 +641,13 @@ const AFTER_RENDER: Record<string, () => void> = {
   ComboBoxContent: () => fireEvent.click(screen.getByRole('combobox')),
 };
 
-const INSIDE_OWN_SLOT = new Set([
-  'AccordionIcon',
-  'CardContent',
-  'ChipIcon',
-  'SplitButton',
-  'Textarea',
-]);
+const INSIDE_OWN_SLOT: Record<string, string> = {
+  AccordionIcon: 'svg',
+  CardContent: 'div',
+  ChipIcon: 'svg',
+  SplitButton: 'button',
+  Textarea: 'textarea',
+};
 
 const REF_TARGET: Record<string, string> = {
   ComboBox: 'combo-box-trigger',
@@ -739,7 +739,8 @@ describe('ref as a prop', () => {
     (name) => {
       const element = renderWithRef(name) as Element | null;
       expect(element).toBeInstanceOf(Element);
-      if (INSIDE_OWN_SLOT.has(name)) {
+      if (name in INSIDE_OWN_SLOT) {
+        expect(element?.tagName.toLowerCase()).toBe(INSIDE_OWN_SLOT[name]);
         expect(element?.getAttribute('data-slot')).toBeNull();
         expect(element?.parentElement?.closest(`[data-slot="${kebab(name)}"]`)).not.toBeNull();
         return;

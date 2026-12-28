@@ -24,9 +24,9 @@ type ToggleProps = Omit<IconButtonProps, 'aria-label' | 'aria-pressed'> & {
 
 /**
  * A toggle on the bar: quiet when off, a neutral fill when on (Wideset's secondary fill), never a
- * colour, so the bar's only red stays Leave. It forwards its ref so a popup can anchor to it.
+ * colour, so the bar's only red stays Leave. It takes its ref so a popup can anchor to it.
  */
-const Toggle = function Toggle({ ref, label, pressed, ...props }: ToggleProps) {
+const Toggle = ({ ref, label, pressed, ...props }: ToggleProps) => {
   return (
     <IconButton
       ref={ref}

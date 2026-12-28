@@ -1,6 +1,6 @@
 import type * as RadioGroup from '@radix-ui/react-radio-group';
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, FC, ReactNode } from 'react';
+import type { ComponentProps, FC, ReactNode, Ref } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource } from '../../types/icon.types';
@@ -43,7 +43,9 @@ export type SegmentedControlProps = {
 export type SegmentedControlIconProps = {
   /** Remix icon rendered inside the item (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
-} & ComponentProps<'div'>;
+  /** Ref to the rendered `svg`. */
+  ref?: Ref<SVGSVGElement>;
+} & Omit<ComponentProps<'div'>, 'ref'>;
 
 /**
  * Icon-only items (icon set, no children) must provide an accessible name. An item whose only

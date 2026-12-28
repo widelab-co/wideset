@@ -36,8 +36,6 @@ export type TileProps = React.ComponentProps<'div'> &
      * rare case where you own the element (a `<li>`, a `<label>`, ...).
      */
     asChild?: boolean;
-    /** Ref to the rendered element. */
-    ref?: React.Ref<HTMLDivElement>;
   };
 
 /** A selectable tile allowing independent selection. */
@@ -73,23 +71,15 @@ export type TileRadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitiv
 };
 
 /** The primary title text. */
-export type TitleProps = React.ComponentProps<'p'> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type TitleProps = React.ComponentProps<'p'>;
 
 /** Supporting descriptive text. */
-export type DescriptionProps = React.ComponentProps<'p'> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type DescriptionProps = React.ComponentProps<'p'>;
 
 /** An icon rendered within `Tile`. */
 export type IconProps = React.ComponentProps<'div'> & {
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLDivElement>;
 };
 
 /** A decorative selected-state indicator. */

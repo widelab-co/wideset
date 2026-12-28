@@ -13,7 +13,7 @@ type ContextMeterProps = Omit<ButtonProps, 'children'> & {
 /**
  * The context meter among the composer's tools in Code: a small grey ring and the share used,
  * quiet because 29% is nothing to act on. The ring is neutral; the brand colour stays with Send.
- * It is a ghost button that forwards its ref and props, so a `Popup.Trigger asChild` can open
+ * It is a ghost button that takes its ref and props, so a `Popup.Trigger asChild` can open
  * whatever the block has to say about the context: the short summary, or the whole environment.
  */
 export const ContextMeter = ({ ref, share, ...props }: ContextMeterProps) => {

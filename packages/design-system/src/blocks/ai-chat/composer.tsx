@@ -156,8 +156,8 @@ function MoreMenu() {
 
 type MenuItemProps = DropdownMenuItemProps & { icon: RemixiconComponentType; label: string };
 
-/** A menu row with Figma's 20px icon slot (a 16px subtle glyph); forwards its ref for a tooltip. */
-const MenuItem = function MenuItem({ ref, icon: Icon, label, children, ...props }: MenuItemProps) {
+/** A menu row with Figma's 20px icon slot (a 16px subtle glyph); takes its ref for a tooltip. */
+const MenuItem = ({ ref, icon: Icon, label, children, ...props }: MenuItemProps) => {
   return (
     <DropdownMenu.Item ref={ref} {...props}>
       <ListItem.Prefix className="size-ws-11 justify-center">

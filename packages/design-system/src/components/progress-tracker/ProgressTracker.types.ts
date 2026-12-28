@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, FC, ReactNode } from 'react';
+import type { ComponentProps, FC, ReactNode, Ref } from 'react';
 
 import type { TooltipContentProps } from '../tooltip/Tooltip.types';
 import type { progressTrackerStepVariants } from './ProgressTracker.variants';
@@ -15,8 +15,10 @@ export interface ProgressTrackerStep {
 }
 
 /** An individual stage in the progress indicator. */
-export type ProgressTrackerStepProps = Omit<ComponentProps<'div'>, 'children' | 'onClick'> &
+export type ProgressTrackerStepProps = Omit<ComponentProps<'div'>, 'children' | 'onClick' | 'ref'> &
   ProgressTrackerStep & {
+    /** Ref to the rendered element: a `div`, or a `button` when the tracker is `interactive`. */
+    ref?: Ref<HTMLDivElement | HTMLButtonElement>;
     /** @internal Index injected by ProgressTracker — do not set manually. */
     stepIndex?: number;
   };
