@@ -1,6 +1,6 @@
 import { RiArrowRightSLine, RiCheckLine } from '@remixicon/react';
-import { render } from '@testing-library/react';
-import { createRef, type ReactNode } from 'react';
+import { act, render } from '@testing-library/react';
+import { createRef, lazy, type ReactElement, type ReactNode, Suspense } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import type { IconSource } from '../../types/icon.types';
@@ -174,13 +174,21 @@ const html = (node: ReactNode) =>
     'id',
   );
 
+const lazyElement = (element: ReactElement) =>
+  ({
+    $$typeof: Symbol.for('react.lazy'),
+    _payload: Object.assign(Promise.resolve(element), { status: 'fulfilled', value: element }),
+    _init: (payload: { value: ReactElement }) => payload.value,
+  }) as unknown as IconSource;
+
 describe('Icon', () => {
-  describe('component and element give the same DOM', () => {
+  describe('component, element and lazy element give the same DOM', () => {
     it.each(Object.entries(cases))('%s', (_, renderCase) => {
       const fromComponent = html(renderCase(RiCheckLine));
 
       expect(fromComponent).toContain('<svg');
       expect(html(renderCase(<RiCheckLine />))).toBe(fromComponent);
+      expect(html(renderCase(lazyElement(<RiCheckLine />)))).toBe(fromComponent);
     });
   });
 
@@ -222,22 +230,6 @@ describe('Icon', () => {
       expect(svg).toHaveAttribute('focusable', 'false');
     });
 
-    it('renders an element a Server Component sent as a lazy reference', () => {
-      const element = <RiCheckLine className="size-ws-5" />;
-      const lazyElement = {
-        $$typeof: Symbol.for('react.lazy'),
-        _payload: Object.assign(Promise.resolve(element), { status: 'fulfilled', value: element }),
-        _init: (payload: { value: typeof element }) => payload.value,
-      } as unknown as IconSource;
-      const ref = createRef<SVGSVGElement>();
-      const { container } = render(<IconButton icon={lazyElement} aria-label="Confirm" />);
-      render(<Icon ref={ref} icon={lazyElement} data-slot="test-icon" />);
-
-      expect(container.querySelector('svg')).toHaveClass('size-ws-5');
-      expect(ref.current).toBeInstanceOf(SVGSVGElement);
-      expect(ref.current).toHaveAttribute('data-slot', 'test-icon');
-    });
-
     it('passes rest props to the svg', () => {
       const { container } = render(
         <Icon icon={<RiArrowRightSLine />} data-slot="test-icon" aria-hidden="true" />,
@@ -246,6 +238,49 @@ describe('Icon', () => {
 
       expect(svg).toHaveAttribute('data-slot', 'test-icon');
       expect(svg).toHaveAttribute('aria-hidden', 'true');
+    });
+  });
+
+  describe('lazy icons', () => {
+    it('lets a class on a lazy element beat the part class it conflicts with', () => {
+      const { container } = render(
+        <Icon
+          icon={lazyElement(<RiCheckLine className="size-ws-5" />)}
+          className="size-ws-9 shrink-0"
+        />,
+      );
+      const svg = container.querySelector('svg');
+
+      expect(svg).toHaveClass('size-ws-5', 'shrink-0');
+      expect(svg).not.toHaveClass('size-ws-9');
+    });
+
+    it('forwards the ref and rest props to a lazy element', () => {
+      const ref = createRef<SVGSVGElement>();
+      render(<Icon ref={ref} icon={lazyElement(<RiCheckLine />)} data-slot="test-icon" />);
+
+      expect(ref.current).toBeInstanceOf(SVGSVGElement);
+      expect(ref.current).toHaveAttribute('data-slot', 'test-icon');
+    });
+
+    it('renders an icon component loaded with React.lazy once it arrives', async () => {
+      let arrive = () => {};
+      const LazyIcon = lazy(
+        () =>
+          new Promise<{ default: typeof RiCheckLine }>((resolve) => {
+            arrive = () => resolve({ default: RiCheckLine });
+          }),
+      );
+      const { container } = render(
+        <Suspense fallback="Loading">
+          <Icon icon={LazyIcon as unknown as IconSource} className="size-ws-9" />
+        </Suspense>,
+      );
+      expect(container).toHaveTextContent('Loading');
+
+      await act(async () => arrive());
+
+      expect(container.querySelector('svg')).toHaveClass('size-ws-9');
     });
   });
 });
