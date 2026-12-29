@@ -1075,6 +1075,8 @@ describe('stylesheet checks', () => {
     expect(losing("const slash = /[//]/; cn('flex');")).toEqual(['card']);
     expect(losing("const slash = /[ // ]/; cn('flex');")).toEqual(['card']);
     expect(losing('<p>Read // notes <span className="flex" /></p>')).toEqual(['card']);
+    expect(losing('<p>\n  // notes <span className="flex" />\n</p>')).toEqual(['card']);
+    expect(losing('// a flex row\nconst a = 1;')).toEqual([]);
     expect(losing('<p>src/* <b className="flex" /> lib/*</p>; /* end */')).toEqual(['card']);
     expect(losing('cn(`${isOpen ? `flex` : `grid`}`)')).toEqual(['card']);
     expect(losing("<p>Don't</p> // Figma's flex row")).toEqual([]);
