@@ -5,14 +5,14 @@
   copy still has the ones the installed components use.
 */
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
 
 // The items whose classes each stylesheet is compiled from.
 const COVERS = {
-  styles: /^registry:(ui|component)$/,
+  styles: /^registry:(ui|component|lib)$/,
   'block-styles': /^registry:block$/,
 };
 
@@ -35,11 +35,12 @@ const classesIn = (css) =>
   new Set([...css.matchAll(/\.((?:\\.|[\w-])+)/g)].map(([, name]) => name.replace(/\\(.)/g, '$1')));
 
 // Single words are left out: `container` or `table` in a component is a prop or a tag far more
-// often than a class.
+// often than a class. So are keys of arrays: that is how the tailwind-merge config names its groups.
 const classesUsedIn = (source) =>
   source
     .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
+    .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '')
     .split(/[\s'"`]+/)
     .filter((word) => /[-:[]/.test(word));
 
@@ -98,6 +99,17 @@ export async function presentStylesheets({ cwd, srcDir, names, items, base, fetc
       // shadcn's questions name the registry's own file, not the one in the project.
       shadcnName: file.path.replace(/^.*\//, ''),
       registry: item.files[0].content,
+      // Written here and not by shadcn, which would replace the item's dependencies as well.
+      update: () => writeFileSync(join(cwd, path), item.files[0].content),
+      // What `add <names> --overwrite` replaces besides the files of `names`.
+      alsoReplaced: (requested) => {
+        const all = withDependencies(requested, items);
+        return installedItems(
+          cwd,
+          srcDir,
+          items.filter((other) => all.has(other.name) && !requested.includes(other.name)),
+        ).map((other) => other.name);
+      },
       before: readFileSync(join(cwd, path), 'utf8'),
       read: () => readFileSync(join(cwd, path), 'utf8'),
       losingClasses: (from, to) =>

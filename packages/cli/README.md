@@ -25,8 +25,9 @@ In a project that already uses shadcn it keeps your `components.json` and only r
 `add` never replaces a file you changed unless you pass `--overwrite`. In a terminal it asks; in CI,
 in an agent's shell or with `--yes` it keeps your file and installs the rest. All components share one
 compiled stylesheet, `styles/wideset.css`. `add` updates it when you have not edited it and no
-installed component needs the old one. Otherwise it keeps the file, names the components that lack
-classes and prints the command that updates them.
+installed component needs the old one. Otherwise it keeps the file and, when components lack classes,
+names them and prints the command that updates them. That command uses `--overwrite`, which also
+replaces the shared files those components depend on.
 
 Blocks land under `blocks/wideset/<id>/` relative to the project's source directory. Import
 the default export from `@/blocks/wideset/<id>`. Browse the install commands and files in

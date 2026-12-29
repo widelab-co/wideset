@@ -1,7 +1,8 @@
 /*
   wideset init | add | list | skills | info. A thin layer over the shadcn CLI: it writes
   components.json, sets up the `@/*` alias and the stylesheet imports, and passes `@wideset/<name>`
-  addresses to `shadcn add`. It never copies files itself.
+  addresses to `shadcn add`. shadcn copies the files; `add` itself only updates a compiled stylesheet
+  nobody edited (stylesheets.mjs).
 */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -285,26 +286,37 @@ async function init(ctx, { nested = false } = {}) {
 }
 
 // Updates the stylesheets nobody edited, unless an installed component would lose classes by it.
-async function refreshStylesheets(stylesheets, { cwd, log, runShadcn }) {
-  for (const { name, path, registry, before, losingClasses } of stylesheets) {
+function refreshStylesheets(stylesheets, log) {
+  for (const { path, registry, before, losingClasses, update } of stylesheets) {
     if (isSameText(before, registry) || !isUntouched(before)) continue;
     if (losingClasses(before, registry).length) continue;
-    await runShadcn(['add', '--yes', '--overwrite', '--silent', `${NAMESPACE}/${name}`], { cwd });
+    update();
     log(`✔ ${path}: updated to the registry's version\n`);
   }
 }
 
+const shellArg = (value) =>
+  /^[\w@%+=:,./-]+$/.test(value) ? value : `"${value.replace(/["$`]/g, '\\$&')}"`;
+
 // What still looks wrong once shadcn is done, and the one command that fixes it.
-function reportStylesheets(stylesheets, log) {
-  const fix = (names) =>
-    `This replaces the files, your edits included:\n\n  npx wideset add ${names.join(' ')} --overwrite`;
-  for (const { name, path, registry, before, read, losingClasses } of stylesheets) {
+function reportStylesheets(stylesheets, { log, opts }) {
+  const directory = opts.cwd ? ` --cwd ${shellArg(opts.cwd)}` : '';
+  for (const { name, path, registry, before, read, losingClasses, alsoReplaced } of stylesheets) {
+    const fix = (names) => {
+      const dependencies = alsoReplaced(names);
+      return (
+        `  This replaces the files of ${names.join(', ')}` +
+        (dependencies.length ? `, and of ${dependencies.join(', ')}, which they use` : '') +
+        `. Your edits to them are lost:\n\n` +
+        `  npx wideset add ${names.join(' ')} --overwrite${directory}`
+      );
+    };
     const current = read();
     const broken = losingClasses(before, current);
     if (broken.length) {
       log(
         `\n! ${path} was updated and no longer has classes used by ${broken.join(', ')}, ` +
-          `which may look wrong until updated too.\n  ${fix(broken)}`,
+          `which may look wrong until updated too.\n${fix(broken)}`,
       );
     }
     if (isSameText(current, registry)) continue;
@@ -318,8 +330,8 @@ function reportStylesheets(stylesheets, log) {
       `\n! ${path} is out of date: it lacks classes used by ${incomplete.join(', ')}, ` +
         `which may look wrong.\n` +
         (outdated.length
-          ? `  Update it together with ${outdated.join(', ')}, written for the old one. `
-          : '  Update it. ') +
+          ? `  Update it together with ${outdated.join(', ')}, written for the old one.\n`
+          : '') +
         fix([name, ...outdated]),
     );
   }
@@ -370,7 +382,7 @@ async function add(ctx) {
     base,
     fetchImpl,
   });
-  if (!opts.overwrite) await refreshStylesheets(stylesheets, ctx);
+  if (!opts.overwrite) refreshStylesheets(stylesheets, log);
 
   const interactive = ctx.interactive && !opts.yes;
   for (const { path, shadcnName, registry, read } of stylesheets) {
@@ -390,7 +402,7 @@ async function add(ctx) {
     ],
     { cwd, keepFiles: !interactive },
   );
-  reportStylesheets(stylesheets, log);
+  reportStylesheets(stylesheets, ctx);
   return 0;
 }
 

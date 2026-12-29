@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -552,7 +552,15 @@ describe('wideset add and the stylesheet', () => {
   });
   const ITEMS = [
     component('alert', '<div className="flex alert-grid" />'),
-    component('tabs', '<div className="tabs-new" />'),
+    {
+      ...component('tabs', '<div className="tabs-new" />'),
+      registryDependencies: [url('styles'), url('motion')],
+    },
+    {
+      name: 'motion',
+      type: 'registry:lib',
+      files: [{ target: 'lib/wideset/motion.ts', content: "export const fade = 'fade-new';" }],
+    },
     {
       name: 'block-home',
       type: 'registry:block',
@@ -589,7 +597,7 @@ describe('wideset add and the stylesheet', () => {
     return { ok: Boolean(body), status: body ? 200 : 404, json: async () => body };
   }) as unknown as typeof fetch;
 
-  async function add(argv: string[], { interactive = false, answer = 'n' } = {}) {
+  async function add(argv: string[], { interactive = false, answer = 'n', cwd = dir } = {}) {
     const out: string[] = [];
     const calls: { args: string[]; keepFiles?: boolean }[] = [];
     const install = (name: string, overwrite: boolean) => {
@@ -603,7 +611,7 @@ describe('wideset add and the stylesheet', () => {
       }
     };
     const code = await main(['add', ...argv], {
-      cwd: dir,
+      cwd,
       env: {},
       log: (line: string) => out.push(line),
       error: (line: string) => out.push(line),
@@ -629,10 +637,7 @@ describe('wideset add and the stylesheet', () => {
     write(CSS, stamped(OLD));
     const { code, out, calls } = await add(['alert']);
     expect(code).toBe(0);
-    expect(calls.map(({ args }) => args)).toEqual([
-      ['add', '--yes', '--overwrite', '--silent', '@wideset/styles'],
-      ['add', '--yes', '@wideset/alert'],
-    ]);
+    expect(calls.map(({ args }) => args)).toEqual([['add', '--yes', '@wideset/alert']]);
     expect(read(CSS)).toBe(stamped(CURRENT));
     expect(out).toContain(`✔ ${CSS}: updated`);
     expect(out).not.toContain('!');
@@ -709,6 +714,49 @@ describe('wideset add and the stylesheet', () => {
     expect(out).not.toContain('!');
   });
 
+  it('keeps an edited wideset.css when it updates the block stylesheet, which depends on it', async () => {
+    const edited = `${stamped(CURRENT)}.mine{}`;
+    write(CSS, edited);
+    write(BLOCKS_CSS, stamped('.old-block{}'));
+    await add(['block-home']);
+    expect(read(BLOCKS_CSS)).toBe(itemNamed('block-styles').files[0].content);
+    expect(read(CSS)).toBe(edited);
+  });
+
+  it('keeps the old stylesheet when shared code needs it', async () => {
+    write(CSS, stamped('.flex{}.fade-old{}'));
+    write('src/lib/wideset/motion.ts', "export const fade = 'fade-old';");
+    const { out } = await add(['alert']);
+    expect(read(CSS)).toBe(stamped('.flex{}.fade-old{}'));
+    expect(out).toContain('npx wideset add styles motion --overwrite');
+  });
+
+  it('names the installed dependencies the printed command replaces too', async () => {
+    write(CSS, stamped(OLD));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    write('src/lib/wideset/motion.ts', '');
+    const { out } = await add(['alert']);
+    expect(out).toContain('replaces the files of styles, tabs, and of motion, which they use');
+  });
+
+  it('prints a command that works from where this one ran', async () => {
+    write(CSS, OLD);
+    const relative = basename(dir);
+    const cwd = join(dir, '..');
+    const { out } = await add(['alert', '--cwd', relative], { cwd });
+    expect(out).toContain(`npx wideset add styles --overwrite --cwd ${relative}`);
+    const spaced = join(dir, 'my app');
+    mkdirSync(spaced);
+    for (const file of ['package.json', 'components.json']) {
+      writeFileSync(join(spaced, file), read(file));
+    }
+    mkdirSync(join(spaced, 'styles'));
+    writeFileSync(join(spaced, 'styles/wideset.css'), OLD);
+    mkdirSync(join(spaced, ui, 'alert'), { recursive: true });
+    writeFileSync(join(spaced, ui, 'alert/alert.tsx'), '<div className="alert-grid" />');
+    expect((await add(['alert', '--cwd', 'my app'])).out).toContain('--cwd "my app"');
+  });
+
   it("answers shadcn's questions itself unless a person is at the terminal", async () => {
     const keepFiles = async (argv: string[], interactive: boolean) =>
       (await add(argv, { interactive })).calls.at(-1)!.keepFiles;
@@ -745,6 +793,7 @@ describe('stylesheet checks', () => {
     expect(losing('/** Adds hover:p-ws-4 on demand. */')).toEqual([]);
     expect(losing('<li data-slot="list-item" />')).toEqual([]);
     expect(losing('const table = true;')).toEqual([]);
+    expect(losing("const classGroups = { 'list-item': [isWs] };")).toEqual([]);
   });
 });
 
