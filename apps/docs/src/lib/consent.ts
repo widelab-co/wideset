@@ -158,24 +158,26 @@ export const startConsent = () => {
     if (from instanceof HTMLElement && from !== document.body && !banner.contains(from))
       returnFocusTo = from;
   });
-  // Keep: the browser clicks the focused button again while Enter is held, which would reopen the banner.
-  for (const element of [banner, settings])
-    element.addEventListener('keydown', (event) => {
-      if (event.repeat && event.key === 'Enter') event.preventDefault();
-    });
 
   settings.addEventListener('click', () => {
     returnFocusTo = settings;
     choice.hidden = storedConsents() === undefined;
-    choice.textContent = allowed
+    choice.textContent = storedConsents()?.analytics
       ? 'Analytics is currently allowed.'
       : 'Analytics is currently off.';
     banner.hidden = false;
     banner.focus({ preventScroll: true });
   });
 
+  const ignoreHeldEnter = (event: KeyboardEvent) => {
+    if (!event.repeat) document.removeEventListener('keydown', ignoreHeldEnter, true);
+    else if (event.key === 'Enter') event.preventDefault();
+  };
+
   const choose = (analytics: boolean) => {
     storeChoice(analytics);
+    // Keep: while Enter is held, the browser clicks whatever button focus moves to after the choice.
+    document.addEventListener('keydown', ignoreHeldEnter, true);
     const target = returnFocusTo?.isConnected ? returnFocusTo : focusableAfter(banner);
     returnFocusTo = null;
     banner.hidden = true;

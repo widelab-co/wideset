@@ -92,6 +92,13 @@ describe('startConsent', () => {
     expect(element('[data-cookie-choice]').textContent).toBe('Analytics is currently allowed.');
   });
 
+  it('says what was chosen in another tab when reopened', () => {
+    start(false);
+    choice(true);
+    element('[data-cookie-settings]').click();
+    expect(element('[data-cookie-choice]').textContent).toBe('Analytics is currently allowed.');
+  });
+
   it('loads no tracker after a rejection', () => {
     start(false);
     expect(scripts()).toEqual([]);
@@ -174,18 +181,19 @@ describe('startConsent', () => {
       expect(document.activeElement).toBe(element('[data-cookie-settings]'));
     });
 
-    it.each(['[data-cookie-settings]', '[data-allow-analytics]', '[data-reject-analytics]'])(
-      'does not click %s again while Enter is held',
-      (selector) => {
-        start(false);
-        const press = (repeat: boolean) =>
-          element(selector).dispatchEvent(
-            new KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }),
-          );
-        expect(press(false)).toBe(true);
-        expect(press(true)).toBe(false);
-      },
-    );
+    it('ignores a held Enter after a choice until the next key press', () => {
+      const { choose } = start();
+      const press = (repeat: boolean) =>
+        element('input').dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }),
+        );
+      press(false);
+      expect(press(true)).toBe(true);
+      choose(false);
+      expect(press(true)).toBe(false);
+      expect(press(false)).toBe(true);
+      expect(press(true)).toBe(true);
+    });
 
     it('returns to where it was before the banner', () => {
       const { choose } = start();
