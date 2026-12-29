@@ -1,5 +1,6 @@
 import type { VariantProps } from 'class-variance-authority';
 import type {
+  ChangeEventHandler,
   ComponentProps,
   ForwardRefExoticComponent,
   HTMLAttributes,
@@ -30,8 +31,12 @@ export type TextInputContextValue = {
   variant: VariantProps<typeof textInputVariants>['variant'];
   inputRef: RefObject<HTMLInputElement | null>;
   disabled?: boolean;
-  /** Current input value — the root's `value` when controlled, its mirror otherwise. */
-  currentValue: string;
+  /**
+   * Current input value — the root's `value` when controlled, its mirror otherwise. A number stays
+   * a number: in a `type="number"` field React then compares by value and keeps a half-typed
+   * decimal such as `1.0`. `NaN`, which `valueAsNumber` gives for an empty field, becomes `''`.
+   */
+  currentValue: NonNullable<InputHTMLAttributes<HTMLInputElement>['value']>;
   /**
    * The input's change handler: syncs the uncontrolled mirror, then calls the
    * root's `onChange`. The clear button reaches it through a real `input` event
@@ -40,7 +45,10 @@ export type TextInputContextValue = {
   handleChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   motion: boolean;
   /** Input props given to the root; `TextInput.Input` spreads them under its own. */
-  inputProps?: TextInputInputProps;
+  inputProps?: Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    'size' | 'defaultValue' | 'value' | 'onChange'
+  >;
   /** The ref given to the root; `TextInput.Input` attaches it beside `inputRef`. */
   forwardedInputRef?: Ref<HTMLInputElement>;
 };
@@ -56,7 +64,8 @@ export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' 
     className?: string;
     /**
      * Compound subcomponents (`TextInput.Prefix`, `TextInput.Input`, `TextInput.Suffix`, …). When omitted, a default `<input>` is rendered.
-     * Input props and the `ref` given to the root reach `TextInput.Input` too; a prop set on `TextInput.Input` wins. Use one `TextInput.Input` per field.
+     * Input props and the `ref` given to the root reach `TextInput.Input` too; a prop set on `TextInput.Input` wins, except `onChange`, which runs in both places.
+     * `value`, `disabled` and `readOnly` go on the root only. Use one `TextInput.Input` per field.
      */
     children?: ReactNode;
   };
@@ -73,11 +82,22 @@ export type TextInputWithSubComponents = ForwardRefExoticComponent<
   ClearButton: typeof TextInputClearButton;
 };
 
-/** The native input inside a composed field. */
+/**
+ * The native input inside a composed field. The field's state belongs to `TextInput`, where the
+ * frame and `TextInput.ClearButton` read it: set `value`, `disabled` and `readOnly` there.
+ */
 export type TextInputInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  'size' | 'defaultValue'
+  'size' | 'defaultValue' | 'value' | 'disabled' | 'readOnly' | 'onChange'
 > & {
+  /** Set `value` on `TextInput`. */
+  value?: never;
+  /** Set `disabled` on `TextInput`. */
+  disabled?: never;
+  /** Set `readOnly` on `TextInput`. */
+  readOnly?: never;
+  /** Called with the change event before the `onChange` on `TextInput`; both run. */
+  onChange?: ChangeEventHandler<HTMLInputElement>;
   /** Additional CSS classes merged with the rendered element. */
   className?: string;
 };

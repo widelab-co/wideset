@@ -37,7 +37,8 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     const motion = useDefaultMotion(defaultMotion);
 
     const [internalValue, setInternalValue] = useState('');
-    const currentValue = isControlled ? String(value ?? '') : internalValue;
+    const controlledValue = Number.isNaN(value) ? '' : (value ?? '');
+    const currentValue = isControlled ? controlledValue : internalValue;
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (!isControlled) setInternalValue(event.target.value);

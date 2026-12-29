@@ -29,7 +29,7 @@ export const TextInputClearButton = React.forwardRef<HTMLButtonElement, TextInpu
   ) => {
     const { size, disabled, currentValue, inputRef, inputProps, motion } = useTextInputContext();
 
-    if (!currentValue || disabled || inputProps?.readOnly) return null;
+    if (String(currentValue) === '' || disabled || inputProps?.readOnly) return null;
 
     return (
       <IconButton
