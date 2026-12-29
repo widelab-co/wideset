@@ -6,6 +6,7 @@
 type RegistryItem = {
   name: string;
   type: string;
+  dependencies?: string[];
   registryDependencies?: string[];
   files: { target: string; content: string }[];
 };
@@ -33,6 +34,8 @@ export type ManualFiles = {
   own: ManualFile[];
   /** Shared helpers it imports (`utils`, `motion`): other components use them too. */
   shared: ManualFile[];
+  /** The npm packages all of those files import, with their version ranges. */
+  packages: string[];
 };
 
 const toFiles = (item: RegistryItem) =>
@@ -56,19 +59,28 @@ export const installedBlock = (id: string) => {
   };
 };
 
-/** Every source file a component needs: its own, then the shared helpers it imports, each once. */
+/**
+ * Everything a component needs, each once: its own source files, the shared helpers it imports,
+ * and the npm packages both import.
+ */
 export const manualFiles = (id: string): ManualFiles => {
   const seen = new Set<string>();
   const shared: ManualFile[] = [];
+  const packages = new Set(items[id]?.dependencies);
   const visit = (name: string) => {
     if (seen.has(name) || STYLES.has(name) || !items[name]) return;
     seen.add(name);
     shared.push(...toFiles(items[name]));
+    items[name].dependencies?.forEach((dependency) => packages.add(dependency));
     depsOf(items[name]).forEach(visit);
   };
   seen.add(id);
   depsOf(items[id]).forEach(visit);
-  return { own: items[id] ? toFiles(items[id]) : [], shared };
+  return {
+    own: items[id] ? toFiles(items[id]) : [],
+    shared,
+    packages: [...packages].sort(),
+  };
 };
 
 /**
