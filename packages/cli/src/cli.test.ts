@@ -19,6 +19,7 @@ import {
 } from './project.mjs';
 import { registryBase, suggest } from './registry.mjs';
 import { assertSafeArgs, SHADCN_VERSION } from './shadcn.mjs';
+import { isSameCode } from './shared-files.mjs';
 import { isUntouched, itemsLosingClasses } from './stylesheets.mjs';
 
 // Files as `npm create vite@latest -- --template react-ts` writes them (create-vite 9).
@@ -851,6 +852,102 @@ describe('wideset add and the stylesheet', () => {
     const { out } = await add(['alert'], { interactive: true, answer: 'y' });
     expect(out).toContain(`shadcn will ask about styles.css: that is ${CSS}`);
     expect(out).not.toContain('!');
+  });
+});
+
+describe('wideset add and shared files', () => {
+  const url = (name: string) => `${REGISTRY}/${name}.json`;
+  const ICONS = 'src/lib/wideset/icon.types.ts';
+  const BUTTON = 'src/components/ui/wideset/button/Button.tsx';
+  const oldIcons = 'export type IconProps = object;\n';
+  const files = {
+    'icon-types': [ICONS, 'export type IconProps = object;\nexport type IconSource = string;\n'],
+    button: [BUTTON, "import type { IconProps } from '@/lib/wideset/icon.types';\n"],
+    alert: ['src/components/ui/wideset/alert/Alert.tsx', "import { Button } from '../button';\n"],
+    card: ['src/components/ui/wideset/card/Card.tsx', 'export const Card = null;\n'],
+  };
+  const uses: Record<string, string[]> = { button: ['icon-types'], alert: ['button'] };
+  const ITEMS = Object.entries(files).map(([name, [path, content]]) => ({
+    name,
+    type: name === 'icon-types' ? 'registry:lib' : 'registry:ui',
+    registryDependencies: (uses[name] ?? []).map(url),
+    files: [{ target: path.replace('src/', ''), content }],
+  }));
+  const fetchImpl = (async (address: string) => {
+    const name = address.slice(REGISTRY.length + 1).replace(/\.json$/, '');
+    const body = name === 'registry' ? { items: ITEMS } : ITEMS.find((item) => item.name === name);
+    return { ok: true, status: 200, json: async () => body };
+  }) as unknown as typeof fetch;
+
+  async function add(argv: string[]) {
+    const out: string[] = [];
+    const install = (name: string, overwrite: boolean) => {
+      const [path, content] = files[name as keyof typeof files];
+      if (overwrite || !existsSync(join(dir, path))) write(path, content);
+      (uses[name] ?? []).forEach((dependency) => install(dependency, overwrite));
+    };
+    await main(['add', ...argv], {
+      cwd: dir,
+      env: {},
+      log: (line: string) => out.push(line),
+      error: (line: string) => out.push(line),
+      runShadcn: async (args: string[]) =>
+        args
+          .filter((arg) => arg.startsWith('@wideset/'))
+          .forEach((arg) => install(arg.slice('@wideset/'.length), args.includes('--overwrite'))),
+      fetchImpl,
+      interactive: false,
+    });
+    return out.join('\n');
+  }
+
+  beforeEach(() => {
+    write('package.json', '{}');
+    write('components.json', JSON.stringify({ registries: { '@wideset': url('{name}') } }));
+    write('src/main.tsx', '');
+  });
+
+  it('names the kept file a new component uses, with the command that updates it', async () => {
+    write(ICONS, oldIcons);
+    const out = await add(['button']);
+    expect(read(ICONS)).toBe(oldIcons);
+    expect(out).toContain(`the project may not compile:\n\n    ${ICONS}`);
+    expect(out).toContain('npx wideset add icon-types --overwrite');
+  });
+
+  it('has nothing left to report after the command it suggests', async () => {
+    write(ICONS, oldIcons);
+    await add(['button']);
+    expect(await add(['icon-types', '--overwrite'])).not.toContain('!');
+    expect(read(ICONS)).toBe(files['icon-types'][1]);
+  });
+
+  it('leaves out files that only kept files use', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, files.button[1]);
+    expect(await add(['alert'])).not.toContain('!');
+  });
+
+  it('says nothing when the kept files are current or the component does not use them', async () => {
+    write(ICONS, files['icon-types'][1]);
+    expect(await add(['button'])).not.toContain('!');
+    write(ICONS, oldIcons);
+    expect(await add(['card'])).not.toContain('!');
+  });
+
+  it('says nothing when it added no file', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, `${files.button[1]}// mine\n`);
+    expect(await add(['button'])).not.toContain('!');
+  });
+
+  it('ignores the import alias and the formatting of the project', () => {
+    const registry =
+      "import { cn } from '@/lib/wideset/utils';\n\nexport const a = (b) => cn(b);\n";
+    expect(
+      isSameCode(registry, 'import { cn } from "~/lib/wideset/utils"\nexport const a = b => cn(b)'),
+    ).toBe(true);
+    expect(isSameCode(registry, registry.replace('cn(b)', 'cn(b, 1)'))).toBe(false);
   });
 });
 

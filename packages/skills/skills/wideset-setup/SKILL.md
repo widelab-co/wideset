@@ -89,10 +89,12 @@ import '@/styles/wideset.css';
 
 All components share that one compiled file, so a component added later may need a newer copy. `npx wideset add` updates it when that is safe. Otherwise it prints a line about the stylesheet, what a command would replace, and that command:
 
-- `!` means classes are missing. Run the command.
+- `!` about the stylesheet means classes are missing. Run the command.
 - `·` means the file only differs. Run the command only if a component looks wrong: the check cannot see class names put together at runtime.
 
 The command replaces every file of the items it lists, the ones "which they use" included. `styles` is `styles/wideset.css` and `block-styles` is `styles/wideset-blocks.css`. Before you run it, check all of those files for the user's edits (`git log`, `git diff HEAD` and `git status`, so staged and untracked files count too) and ask if there are any. Run it as printed, and read what it prints: it may name more components to update.
+
+Components also share code, such as `lib/wideset/icon.types.ts` or another component. A `!` line that lists such files means `add` kept them, a file it added uses them, and they differ from the registry's version: the project may not compile. Run the same command after the same check for edits, then type-check. If an older component now imports something the new files no longer have, update it with `npx wideset add <component> --overwrite`.
 
 Do not add components with `npx shadcn add` from a script: with no terminal, shadcn stops at its overwrite question and still exits with 0. Never write styles into `wideset.css`; use another stylesheet imported after it.
 

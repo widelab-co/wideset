@@ -118,9 +118,9 @@ function installedItems(cwd, srcDir, items) {
     .filter(({ sources }) => sources.length);
 }
 
-const dependencyName = (address) => address.replace(/^.*\//, '').replace(/\.json$/, '');
+export const dependencyName = (address) => address.replace(/^.*\//, '').replace(/\.json$/, '');
 
-function withDependencies(names, items) {
+export function withDependencies(names, items) {
   const byName = new Map(items.map((item) => [item.name, item]));
   const seen = new Set();
   const visit = (name) => {
@@ -130,6 +130,13 @@ function withDependencies(names, items) {
   };
   names.forEach(visit);
   return seen;
+}
+
+/** The installed items `add <names> --overwrite` replaces besides `names`. */
+export function alsoReplaced(names, { cwd, srcDir, items }) {
+  const all = withDependencies(names, items);
+  const others = items.filter(({ name }) => all.has(name) && !names.includes(name));
+  return installedItems(cwd, srcDir, others).map(({ name }) => name);
 }
 
 /** The stylesheets `names` need that the project already has, each with the registry's version. */
@@ -157,15 +164,6 @@ export async function presentStylesheets({ cwd, srcDir, names, items, base, fetc
       registry: item.files[0].content,
       // Written here and not by shadcn, which would replace the item's dependencies as well.
       update: () => writeFileSync(join(cwd, path), item.files[0].content),
-      // What `add <names> --overwrite` replaces besides the files of `names`.
-      alsoReplaced: (requested) => {
-        const all = withDependencies(requested, items);
-        return installedItems(
-          cwd,
-          srcDir,
-          items.filter((other) => all.has(other.name) && !requested.includes(other.name)),
-        ).map((other) => other.name);
-      },
       before: readFileSync(join(cwd, path), 'utf8'),
       read: () => readFileSync(join(cwd, path), 'utf8'),
       losingClasses: (from, to) =>

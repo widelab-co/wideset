@@ -47,6 +47,10 @@ when a new component needs that, and keeps it when you edited it or when a compo
 have needs the old one. It then prints the command that updates them together. Put your own styles
 in another file, so `add` can keep this one current.
 
+Components also share code, such as `lib/wideset/utils.ts` or another component. `add` keeps the
+copies you have. When a new component uses one that differs from the registry's version, `add` lists
+the file and prints the command that updates it, because the project may not compile.
+
 ### 3. Use them
 
 ```tsx

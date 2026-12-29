@@ -220,11 +220,18 @@ async function staleStylesheet({ app, wideset, read }) {
 
   const edited = `${stamped}\n${older}\n.mine{color:red}\n`;
   writeFileSync(join(app, path), edited);
+  const shared = 'src/lib/wideset/utils.ts';
+  const currentShared = read(shared);
+  const editedShared = `${currentShared}export const mine = true;\n`;
+  writeFileSync(join(app, shared), editedShared);
   const kept = await wideset('add', 'spreadsheet');
   installs('spreadsheet');
   if (read(path) !== edited) throw new Error('add replaced an edited wideset.css');
   if (!kept.includes(`${path} is out of date`) || !kept.includes('wideset add styles'))
     throw new Error('add did not say that the wideset.css it kept is out of date');
+  if (read(shared) !== editedShared) throw new Error('add replaced an edited shared file');
+  if (!kept.includes(shared)) throw new Error('add did not list the shared file it kept');
+  writeFileSync(join(app, shared), currentShared);
 
   await wideset('add', 'styles', '--overwrite');
   if (read(path) !== current) throw new Error('add styles --overwrite did not update wideset.css');

@@ -31,6 +31,10 @@ names them and prints the command that updates them. That command uses `--overwr
 replaces the shared files those components depend on. The check reads class names from the source, so
 it can miss one that is put together at runtime: look over your components after an update.
 
+Components also share code, such as `lib/wideset/icon.types.ts` or another component. When `add`
+keeps such a file, a new component uses it and it differs from the registry's version, `add` lists it:
+it may be from an older release, and the project may not compile. The same command updates it.
+
 Blocks land under `blocks/wideset/<id>/` relative to the project's source directory. Import
 the default export from `@/blocks/wideset/<id>`. Browse the install commands and files in
 [Blocks](https://wideset.co/blocks). `npx wideset add --all` installs the component catalog.
