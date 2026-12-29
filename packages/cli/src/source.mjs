@@ -3,7 +3,13 @@
   ends on its own line and does not start inside a word, so `Don't` in JSX text is not taken for one.
 */
 const COMMENT = /\/\*[\s\S]*?\*\/|(?<![\\:])\/\/.*/;
-export const STRING = /(?<!\w)'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/;
+
+// A template may hold another one in its `${…}`; two levels are enough for our components.
+const TEMPLATE = /`(?:\\.|[^`\\])*`/.source;
+const NESTED = `\`(?:\\\\.|\\$\\{(?:[^\`{}]|\\{[^\`{}]*\\}|${TEMPLATE})*\\}|\\$(?!\\{)|[^\`\\\\$])*\``;
+export const STRING = new RegExp(
+  `(?<!\\w)'(?:\\\\.|[^'\\\\\\n])*'|"(?:\\\\.|[^"\\\\\\n])*"|${NESTED}|${TEMPLATE}`,
+);
 
 const COMMENT_OR_STRING = new RegExp(`(${COMMENT.source})|${STRING.source}`, 'g');
 const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|[^\\s\\w$]`, 'g');
@@ -11,6 +17,12 @@ const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|[^\\s\\w$]`, 'g');
 /** The code without its comments; `//` inside a string stays. */
 export const withoutComments = (code) =>
   code.replace(COMMENT_OR_STRING, (text, comment) => (comment ? ' ' : text));
+
+/** The code with `change` applied to everything but its strings. */
+export const outsideStrings = (code, pattern, change) =>
+  code.replace(new RegExp(`(${STRING.source})|${pattern.source}`, 'g'), (text, string) =>
+    string ? text : change(text),
+  );
 
 /** The strings, words and signs of code without comments. */
 export const tokensOf = (code) => code.match(TOKEN) ?? [];

@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
-import { tokensOf, withoutComments } from './source.mjs';
+import { outsideStrings, tokensOf, withoutComments } from './source.mjs';
 import { dependencyName, withDependencies } from './stylesheets.mjs';
 
 const isCode = ({ target }) => /\.tsx?$/.test(target ?? '');
@@ -36,7 +36,11 @@ function isMeaningful(tokens, index, loopHeads) {
 // What stays the same when shadcn writes the project's import alias and when a formatter runs.
 function formatless(code) {
   const tokens = tokensOf(
-    withoutComments(code).replace(/\b(return|break|continue)[^\S\n]*(?=\n)/g, '$1;'),
+    outsideStrings(
+      withoutComments(code),
+      /\b(?:return|break|continue)(?=[^\S\n]*\n)/,
+      (word) => `${word};`,
+    ),
   );
   const loopHeads = new Set();
   const dropped = new Set();

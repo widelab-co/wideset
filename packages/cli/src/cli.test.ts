@@ -973,6 +973,8 @@ describe('wideset add and shared files', () => {
     ['const b = a; [1].map(run);', 'const b = a[1].map(run);'],
     ['const b = a; (c)();', 'const b = a(c)();'],
     ['while (a); run();', 'while (a) run();'],
+    ['const a = `return\nready`;', 'const a = `return;\nready`;'],
+    ['const a = `${b ? `x  y` : c}`;', 'const a = `${b ? `x y` : c}`;'],
     ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
     ["const a = 'x, y';", "const a = 'x y';"],
     ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
