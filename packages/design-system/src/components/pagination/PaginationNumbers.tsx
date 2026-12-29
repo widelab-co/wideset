@@ -1,12 +1,13 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
-import { forwardRef, useEffect, useMemo, useRef } from 'react';
+import { forwardRef, useMemo, useRef } from 'react';
 import { IconButton } from 'src/components/button/IconButton';
+import { getPagesToDisplay } from 'src/lib/pagination-range';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { usePaginationContext } from './Pagination.context';
-import { getPagesToDisplay } from './Pagination.logic';
+import { usePageFocusAfterPick } from './Pagination.hooks';
 import type { PaginationNumbersProps } from './Pagination.types';
 import { PaginationNumbersItem } from './PaginationNumbersItem';
 
@@ -24,26 +25,11 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
     const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
     const containerRef = useRef<HTMLDivElement>(null);
     const composedRef = useComposedRefs(forwardedRef, containerRef);
-    const pageButtons = useRef(new Map<number, HTMLButtonElement>());
-    const pendingFocusPage = useRef<number | null>(null);
-
-    useEffect(() => {
-      const page = pendingFocusPage.current;
-      pendingFocusPage.current = null;
-      if (page === null || page !== localActivePage) return;
-
-      const button = pageButtons.current.get(page);
-      if (!button) return;
-
-      const { activeElement, body } = button.ownerDocument;
-      const focusIsOnEllipsis =
-        activeElement?.getAttribute('role') === 'combobox' &&
-        containerRef.current?.contains(activeElement);
-
-      if (activeElement === body || focusIsOnEllipsis) {
-        button.focus({ preventScroll: true });
-      }
-    }, [localActivePage]);
+    const { registerPage, focusPageWhenActive, getPageElement } = usePageFocusAfterPick(
+      localActivePage,
+      containerRef,
+      '[role="combobox"]',
+    );
 
     const pagesToDisplay = useMemo(
       () => getPagesToDisplay(localActivePage, pagesCount, maxVisiblePages),
@@ -57,10 +43,10 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
     const buttonSizeClassName = 'size-ws-14 p-0 flex-shrink-0';
 
     const handleEllipsisClose = (event: Event, selectedPage: number) => {
-      pendingFocusPage.current = null;
-      const button = pageButtons.current.get(selectedPage);
+      focusPageWhenActive(null);
+      const button = getPageElement(selectedPage);
       if (button?.getAttribute('aria-current') !== 'page') {
-        pendingFocusPage.current = selectedPage;
+        focusPageWhenActive(selectedPage);
         return;
       }
 
@@ -94,13 +80,7 @@ const PaginationNumbers = forwardRef<HTMLDivElement, PaginationNumbersProps>(
               previousPage={pagesToDisplay[index - 1]}
               isActive={localActivePage === page}
               onChange={onChange}
-              pageButtonRef={(button) => {
-                if (button) {
-                  pageButtons.current.set(page, button);
-                } else {
-                  pageButtons.current.delete(page);
-                }
-              }}
+              pageButtonRef={(button) => registerPage(page, button)}
               onEllipsisClose={handleEllipsisClose}
               buttonSizeClassName={buttonSizeClassName}
               defaultMotion={motion}
