@@ -295,8 +295,12 @@ function refreshStylesheets(stylesheets, log) {
   }
 }
 
-const shellArg = (value) =>
-  /^[\w@%+=:,./-]+$/.test(value) ? value : `"${value.replace(/["$`]/g, '\\$&')}"`;
+// Single quotes keep everything as it is in a POSIX shell; Windows shells take double quotes, and a
+// path there cannot contain one.
+export const shellArg = (value, platform = process.platform) => {
+  if (/^[\w@%+=:,./-]+$/.test(value)) return value;
+  return platform === 'win32' ? `"${value}"` : `'${value.replaceAll("'", "'\\''")}'`;
+};
 
 // What still looks wrong once shadcn is done, and the one command that fixes it.
 function reportStylesheets(stylesheets, { log, opts }) {

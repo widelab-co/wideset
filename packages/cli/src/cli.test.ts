@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -5,7 +6,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { main } from './cli.mjs';
+import { main, shellArg } from './cli.mjs';
 import {
   addAgentsPointer,
   addClaudeImport,
@@ -754,7 +755,7 @@ describe('wideset add and the stylesheet', () => {
     writeFileSync(join(spaced, 'styles/wideset.css'), OLD);
     mkdirSync(join(spaced, ui, 'alert'), { recursive: true });
     writeFileSync(join(spaced, ui, 'alert/alert.tsx'), '<div className="alert-grid" />');
-    expect((await add(['alert', '--cwd', 'my app'])).out).toContain('--cwd "my app"');
+    expect((await add(['alert', '--cwd', 'my app'])).out).toContain(`--cwd ${shellArg('my app')}`);
   });
 
   it("answers shadcn's questions itself unless a person is at the terminal", async () => {
@@ -770,6 +771,33 @@ describe('wideset add and the stylesheet', () => {
     const { out } = await add(['alert'], { interactive: true, answer: 'y' });
     expect(out).toContain(`shadcn will ask about styles.css: that is ${CSS}`);
     expect(out).not.toContain('!');
+  });
+});
+
+describe('shellArg', () => {
+  const paths = [
+    'apps/web',
+    'my app',
+    'apps\\\\web',
+    "it's",
+    'a"b',
+    '$HOME',
+    '`id`',
+    '~/app',
+    'a!b',
+  ];
+
+  it.skipIf(process.platform === 'win32')('reaches the program unchanged through a shell', () => {
+    for (const path of paths) {
+      const printed = execFileSync('sh', ['-c', `printf %s ${shellArg(path)}`], {
+        encoding: 'utf8',
+      });
+      expect(printed).toBe(path);
+    }
+  });
+
+  it('keeps backslashes single on Windows', () => {
+    expect(shellArg('apps\\my web', 'win32')).toBe('"apps\\my web"');
   });
 });
 
