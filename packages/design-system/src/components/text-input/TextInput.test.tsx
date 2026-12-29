@@ -155,6 +155,36 @@ describe('TextInput', () => {
       render(<PriceField initialValue={0} />);
       expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
     });
+
+    it('treats NaN from valueAsNumber as an empty field', async () => {
+      const QuantityField = () => {
+        const [quantity, setQuantity] = useState(5);
+        return (
+          <TextInput
+            type="number"
+            value={quantity}
+            onChange={(event) => setQuantity(event.target.valueAsNumber)}
+          >
+            <TextInput.Input aria-label="Quantity" />
+            <TextInput.Suffix inner>
+              <TextInput.ClearButton />
+            </TextInput.Suffix>
+          </TextInput>
+        );
+      };
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const user = userEvent.setup();
+      render(<QuantityField />);
+      const input = screen.getByRole('spinbutton', { name: 'Quantity' });
+
+      await user.clear(input);
+      const errors = [...consoleError.mock.calls];
+      consoleError.mockRestore();
+
+      expect(errors).toEqual([]);
+      expect(input).toHaveValue(null);
+      expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
+    });
   });
 
   describe('Ref forwarding', () => {

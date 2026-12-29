@@ -34,7 +34,7 @@ export type TextInputContextValue = {
   /**
    * Current input value — the root's `value` when controlled, its mirror otherwise. A number stays
    * a number: in a `type="number"` field React then compares by value and keeps a half-typed
-   * decimal such as `1.0`.
+   * decimal such as `1.0`. `NaN`, which `valueAsNumber` gives for an empty field, becomes `''`.
    */
   currentValue: NonNullable<InputHTMLAttributes<HTMLInputElement>['value']>;
   /**
