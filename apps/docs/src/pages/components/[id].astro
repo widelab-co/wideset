@@ -13,7 +13,7 @@ import { accessibilityContent } from '../../lib/guidance';
 import { kebab } from '../../lib/kebab';
 import { componentMarkdown, describePart } from '../../lib/markdown';
 import { hasPlayground, PLAYGROUNDS } from '../../lib/playground';
-import { manualFiles, projectPaths } from '../../lib/registry';
+import { manualFiles, projectPaths, registryItemOf } from '../../lib/registry';
 import { componentsSidebar } from '../../lib/sidebar';
 
 /**
@@ -38,7 +38,8 @@ export function getStaticPaths() {
 const entry = entryById(Astro.params.id!)!;
 const examples = examplesFor(entry.id);
 const playground = hasPlayground(entry.id);
-const files = manualFiles(entry.id);
+const registryItem = registryItemOf(entry);
+const files = manualFiles(registryItem);
 const parts = partsOf(entry);
 const root = entry.exports[0];
 const A11yNotes = accessibilityContent(entry.id);
@@ -176,7 +177,7 @@ const td = 'px-ws-9 py-ws-8 align-top';
     <section id="installation-manual" class:list={['scroll-mt-ws-21', playground && section]}>
       <SectionHeading id="installation" label="Installation" />
       <div class="mt-ws-9">
-        <Install id={entry.id} files={files} client:idle />
+        <Install registryItem={registryItem} files={files} client:idle />
       </div>
     </section>
 
