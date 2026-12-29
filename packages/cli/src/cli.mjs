@@ -206,14 +206,15 @@ async function init(ctx, { nested = false } = {}) {
   // `add` sets the project up on its way to a component: it must not replace what is there.
   const isKept = (name) =>
     nested && existsSync(join(cwd, project.srcDir === '.' ? '' : project.srcDir, stylesheet(name)));
-  const added = items.filter((name) => !isKept(name)).map((name) => `${NAMESPACE}/${name}`);
+  const kept = items.filter(isKept);
+  const added = items.filter((name) => !kept.includes(name)).map((name) => `${NAMESPACE}/${name}`);
 
   // --silent: the items' own notes say "import it in main.tsx", which the next step does.
   if (!dryRun && added.length) {
     await runShadcn(['add', '--yes', '--overwrite', '--silent', ...added], { cwd });
   }
   if (added.length) say(true, `stylesheets: added ${added.join(' and ')}`);
-  for (const name of items.filter(isKept)) say(false, `${stylesheet(name)}: kept yours`);
+  for (const name of kept) say(false, `${stylesheet(name)}: kept yours`);
 
   const specifiers = items.map((name) => `@/${stylesheet(name)}`);
   if (project.entry) {

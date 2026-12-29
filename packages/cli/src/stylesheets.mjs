@@ -9,6 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
+import { bracketed, STRING, withoutComments } from './source.mjs';
 
 // The items whose classes each stylesheet is compiled from.
 const COVERS = {
@@ -36,31 +37,34 @@ const classesIn = (css) =>
 
 const isCompound = (word) => /[-:[]/.test(word);
 
-const STRING = /(['"`])((?:\\.|(?!\1)[^\\])*)\1/;
-
-/** The code from the bracket at `open` to the one that closes it. */
-function bracketed(code, open) {
-  let depth = 0;
-  for (const { 0: token, index } of code
-    .slice(open)
-    .matchAll(new RegExp(`${STRING.source}|[([{}\\])]`, 'g'))) {
-    if ('([{'.includes(token)) depth += 1;
-    if (')]}'.includes(token)) depth -= 1;
-    if (depth === 0) return code.slice(open, open + index + 1);
-  }
-  return code.slice(open);
-}
-
-// Where our components write classes: `className={…}`, `cn(…)`, `cva(…)`, and objects named
+// Where our components write classes: `className={…}`, `cn(…)`, `clsx(…)`, `cva(…)`, and objects named
 // `…Variants` or `…ClassNames`. In the last two `pills: 'hidden'` is a class, but `preset: 'border'`
 // is not when the file also has `preset: {`: `preset` is a variant and `border` one of its options.
-const CLASS_EXPRESSION = /\bclassName=\{|\bcn\(|\bcva\(|\b\w*(?:Variants|ClassNames)\s*=\s*\{/g;
+const CLASS_EXPRESSION =
+  /\bclassName=\{|\b(?:cn|clsx)\(|\bcva\(|\b\w*(?:Variants|ClassNames)\s*=\s*\{/g;
 const VALUE = /(?:([!=]==?\s*)|([\w$]+):\s*)?(['"`])((?:\\.|(?!\3)[^\\])*)\3/g;
+
+/** The code with every call in it cut down to the name of its function. */
+function withoutCalls(code) {
+  const call = code.search(/[\w$]\(/);
+  if (call < 0) return code;
+  const open = call + 1;
+  return code.slice(0, open) + withoutCalls(code.slice(open + bracketed(code, open).length));
+}
+
+/** `hidden` in `cn({ hidden: !isOpen })`; not in `cn(cardVariants({ hidden: true }))`. */
+function keysInClassLists(code) {
+  return [...code.matchAll(/\b(?:cn|clsx)\(/g)].flatMap(({ 0: opening, index }) => {
+    const list = bracketed(code, index + opening.length - 1);
+    const objects = withoutCalls(list.replace(new RegExp(STRING, 'g'), "''"));
+    return [...objects.matchAll(/[{,]\s*([\w$]+)\s*(?=[:,}])/g)].map(([, key]) => key);
+  });
+}
 
 function wordsInClassExpressions(code) {
   const variants = new Set([...code.matchAll(/([\w$]+):\s*\{/g)].map(([, key]) => key));
   return [...code.matchAll(CLASS_EXPRESSION)].flatMap(({ 0: opening, index }) => {
-    const isMap = !/^(?:className|cn\()/.test(opening);
+    const isMap = !/^(?:className|cn\(|clsx\()/.test(opening);
     const expression = bracketed(code, index + opening.length - 1).replace(
       /([\w$]+):\s*\[[^[\]]*\]/g,
       (list, key) => (variants.has(key) ? '' : list),
@@ -75,8 +79,7 @@ function wordsInClassExpressions(code) {
 // or `table` is a prop or a tag. Keys of arrays are left out: that is how the tailwind-merge config
 // names its groups.
 function classesUsedIn(source, known) {
-  const code = source
-    .replace(/\/\*[\s\S]*?\*\/|(?:^|\s)\/\/.*$/gm, '')
+  const code = withoutComments(source)
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
     .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '');
   const listed = [...code.matchAll(/(className=)?(['"`])([^'"`\n]*)\2/g)]
@@ -90,6 +93,7 @@ function classesUsedIn(source, known) {
     ...code.split(/[\s'"`]+/).filter(isCompound),
     ...listed,
     ...wordsInClassExpressions(code),
+    ...keysInClassLists(code),
   ];
 }
 

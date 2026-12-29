@@ -7,18 +7,52 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
+import { tokensOf } from './source.mjs';
 import { dependencyName, withDependencies } from './stylesheets.mjs';
 
 const isCode = ({ target }) => /\.tsx?$/.test(target ?? '');
 
-// What stays the same when shadcn writes the project's import alias and when a formatter runs.
-const codeOnly = (text) =>
-  text
-    .replace(/(['"])[^'"\s]*\/wideset\//g, '$1wideset/')
-    .replace(/["`]/g, "'")
-    .replace(/[\s;,()]+/g, '');
+// Around the one parameter of an arrow function, a whole expression, or JSX, parentheses change nothing.
+function isFormatting(tokens, open, close) {
+  const [before, first, after] = [tokens[open - 1], tokens[open + 1], tokens[close + 1]];
+  if (after === '=>') return close - open === 2;
+  if (first === '<') return /^(?:=>|return|[=?:&|(,])$/.test(before);
+  const isWhole =
+    after === undefined || /^(?:[;:,)\]}]|(?!(?:as|satisfies|in|of|instanceof)$)\w+)$/.test(after);
+  return isWhole && first !== '{' && /^(?:=>|return|[=?:])$/.test(before);
+}
 
-export const isSameCode = (a, b) => codeOnly(a) === codeOnly(b);
+// What stays the same when shadcn writes the project's import alias and when a formatter runs.
+function formatless(code) {
+  const tokens = tokensOf(code);
+  const dropped = new Set();
+  const open = [];
+  tokens.forEach((token, index) => {
+    const isTrailingComma = token === ',' && [')', ']', '}', '>'].includes(tokens[index + 1]);
+    const isLeadingPipe = token === '|' && ['=', ':', '<', '(', ','].includes(tokens[index - 1]);
+    if (token === ';' || isTrailingComma || isLeadingPipe) dropped.add(index);
+    if (token === '(') open.push(index);
+    if (token !== ')') return;
+    const start = open.pop();
+    if (isFormatting(tokens, start, index)) dropped.add(start).add(index);
+  });
+  return tokens
+    .filter((_, index) => !dropped.has(index))
+    .map((token, index, kept) => {
+      if (token.startsWith('`')) {
+        return token.replace(/\$\{([^}]*)\}/g, (_, inner) => `\${${formatless(inner).join(' ')}}`);
+      }
+      if (!/^['"]./.test(token)) return token;
+      const text = token.slice(1, -1).replace(/\\(['"])/g, '$1');
+      const isImport = /^(?:from|import)$/.test(kept[index - 1]);
+      return JSON.stringify(isImport ? text.replace(/^.*\/wideset\//, 'wideset/') : text);
+    });
+}
+
+export function isSameCode(a, b) {
+  const [left, right] = [formatless(a), formatless(b)];
+  return left.length === right.length && left.every((token, index) => token === right[index]);
+}
 
 /**
  * The files `names` need, as they are before shadcn runs. The function it returns lists, once shadcn

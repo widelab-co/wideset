@@ -739,6 +739,21 @@ describe('wideset add and the stylesheet', () => {
     expect(out).toContain('npx wideset add styles tabs --overwrite');
   });
 
+  it('keeps a stylesheet when an installed component writes its class as an object key', async () => {
+    write(CSS, stamped('.flex{}.hidden{}'));
+    write(`src/${ui}/tabs/tabs.tsx`, 'cn({ hidden: !isOpen })');
+    await add(['alert']);
+    expect(read(CSS)).toBe(stamped('.flex{}.hidden{}'));
+  });
+
+  it('does not call a stylesheet it has just added yours', async () => {
+    write('components.json', '{}');
+    write('tsconfig.json', '{}');
+    const { out } = await add(['alert', '--yes', '--registry', REGISTRY]);
+    expect(out).toContain('stylesheets: added @wideset/preflight and @wideset/styles');
+    expect(out).not.toContain('kept yours');
+  });
+
   it('keeps edited stylesheets when it sets the project up first', async () => {
     const edited = `${stamped(OLD)}.mine{}`;
     write('components.json', '{}');
@@ -949,6 +964,22 @@ describe('wideset add and shared files', () => {
     ).toBe(true);
     expect(isSameCode(registry, registry.replace('cn(b)', 'cn(b, 1)'))).toBe(false);
   });
+
+  it.each([
+    ["export type { Icon, Source } from './a';", "export type { IconSource } from './a';"],
+    ['const a = (b + c) * d;', 'const a = b + c * d;'],
+    ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
+    ["const a = 'x, y';", "const a = 'x y';"],
+    ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
+  ])('tells %s from %s', (a, b) => {
+    expect(isSameCode(a, b)).toBe(false);
+  });
+
+  it('ignores comments and the parentheses and commas a formatter adds', () => {
+    const wide = "const A = (p: 'a' | 'b') => <B c={p} d />; // A";
+    const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
+    expect(isSameCode(wide, narrow)).toBe(true);
+  });
 });
 
 describe('shellArg', () => {
@@ -1015,6 +1046,20 @@ describe('stylesheet checks', () => {
     expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
     expect(losing("const label = 'Clear filter';")).toEqual([]);
     expect(losing('const flex = 1;')).toEqual([]);
+    expect(losing('<div title="Read // notes" className="flex" />')).toEqual(['card']);
+    expect(losing("const all = 'src/**/*.ts'; cn('flex'); const rest = '**/*';")).toEqual(['card']);
+    expect(losing("<p>Don't</p>; // cn('flex')")).toEqual([]);
+  });
+
+  it('counts the keys of an object in cn, but not the options of a call inside it', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses([{ name: 'card', sources: [source] }], '.flex{}.hidden{}', '');
+    expect(losing('cn({ hidden: !isOpen })')).toEqual(['card']);
+    expect(losing("clsx('p-ws-2', { grid: isGrid, flex: isRow })")).toEqual(['card']);
+    expect(losing('cn(isOpen && { flex })')).toEqual(['card']);
+    expect(losing('cn(cardVariants({ hidden: true }), className)')).toEqual([]);
+    expect(losing('cn({ grid: isOpen ? flex : hidden })')).toEqual([]);
+    expect(losing('const state = { hidden: true };')).toEqual([]);
   });
 
   it('counts a lone word in a variant map, but not the name of a variant', () => {
