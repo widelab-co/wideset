@@ -46,15 +46,17 @@ function loneClassesIn(code) {
     .map(([, , , word]) => word);
 }
 
-// A single word is a class only where classes are written: in `className`, `cn` or `cva`, in a map
-// of variants, or beside another class. Elsewhere `container` or `table` is a prop or a tag. Keys of arrays are left out:
-// that is how the tailwind-merge config names its groups.
+// A single word is a class only where classes are written: in `className`, `cn` or `cva`, after `&&`,
+// in a map of variants, or beside another class. Elsewhere `container` or `table` is a prop or a
+// tag. Keys of arrays are left out: that is how the tailwind-merge config names its groups.
 function classesUsedIn(source, known) {
   const code = source
     .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
     .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '');
-  const written = [...code.matchAll(/(className=\{?|\b(?:cn|cva)\(\s*)?(['"`])([^'"`\n]*)\2/g)]
+  const written = [
+    ...code.matchAll(/(className=\{?|\b(?:cn|cva)\(\s*|&&\s*)?(['"`])([^'"`\n]*)\2/g),
+  ]
     .map(([, isClassList, , text]) => ({ isClassList, words: text.split(/\s+/) }))
     .filter(
       ({ isClassList, words }) =>
