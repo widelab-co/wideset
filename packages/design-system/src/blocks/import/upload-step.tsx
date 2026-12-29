@@ -44,7 +44,7 @@ export function UploadStep({ file, onFile, onRemove }: UploadStepProps) {
     >
       <div className="gap-ws-7 flex flex-col">
         {file ? (
-          <FileItem onRemove={onRemove} removeLabel={`Remove ${file.name}`}>
+          <FileItem onRemove={onRemove}>
             <FileItem.Thumbnail name={file.name} />
             <FileItem.Info>
               <FileItem.Title>{file.name}</FileItem.Title>
