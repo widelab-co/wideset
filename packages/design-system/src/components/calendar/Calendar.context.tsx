@@ -7,8 +7,6 @@ import type { CalendarProps } from './Calendar.types';
 export type CalendarContextValue = Pick<
   CalendarProps,
   | 'numberOfMonths'
-  | 'startMonth'
-  | 'endMonth'
   | 'onMonthSelect'
   | 'onYearSelect'
   | 'yearsPerPage'
@@ -16,7 +14,6 @@ export type CalendarContextValue = Pick<
   | 'monthGridLabels'
   | 'yearGridLabels'
 > & {
-  displayMonth: Date;
   bounds: MonthBounds;
   dateLib: DateLib;
   onMonthChange: (month: Date) => void;

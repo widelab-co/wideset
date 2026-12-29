@@ -20,6 +20,7 @@ import { IconButton } from 'src/components/button/IconButton';
 import { Popup } from 'src/components/popup/Popup';
 
 import { useCalendarContext } from './Calendar.context';
+import { getMonthIndex } from './Calendar.logic';
 import type { CalendarMonthCaptionProps } from './Calendar.types';
 import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
@@ -27,7 +28,6 @@ import { CalendarYearGrid } from './CalendarYearGrid';
 
 const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const {
-    displayMonth,
     bounds,
     dateLib,
     numberOfMonths = 1,
@@ -47,7 +47,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isPickerVisible = isMonthPickerOpen || isYearPickerOpen;
   const date = calendarMonth.date;
 
-  const firstMonth = startOfMonth(displayMonth);
+  const firstMonth = startOfMonth(min(months.map((month) => month.date)));
   const isFirstMonth = isSameMonth(date, firstMonth);
   const isLastMonth = isSameMonth(date, addMonths(firstMonth, numberOfMonths - 1));
   const isAtStart =
@@ -55,15 +55,15 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
-  const offset = differenceInCalendarMonths(date, min(months.map((month) => month.date)));
+  const offset = differenceInCalendarMonths(date, firstMonth);
   const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
   const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
 
   const isMonthOutsideBounds = (month: number) => {
-    const candidate = new Date(date.getFullYear(), month, 1);
+    const candidate = date.getFullYear() * 12 + month;
     return (
-      (earliestMonth !== undefined && isBefore(candidate, earliestMonth)) ||
-      (latestMonth !== undefined && isAfter(candidate, latestMonth))
+      (earliestMonth !== undefined && candidate < getMonthIndex(earliestMonth)) ||
+      (latestMonth !== undefined && candidate > getMonthIndex(latestMonth))
     );
   };
 
