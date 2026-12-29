@@ -13,7 +13,7 @@ export type MeterStatus = 'neutral' | 'success' | 'warning' | 'error';
 export type MeterType = NonNullable<VariantProps<typeof gaugeRootVariants>['type']>;
 
 /** Shows a measured amount against a limit or a goal, as a bar or a ring. */
-export type MeterProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> &
+export type MeterProps = Omit<React.ComponentProps<'div'>, 'children'> &
   MotionProps & {
     /**
      * The measured amount. The fill and `aria-valuenow` stop at `max`; `Meter.Value` and the
@@ -60,9 +60,7 @@ export type MeterContextValue = {
   registerDescription: (id: string) => () => void;
 };
 
-export type MeterWithSubComponents = React.ForwardRefExoticComponent<
-  MeterProps & React.RefAttributes<HTMLDivElement>
-> & {
+export type MeterWithSubComponents = React.FC<MeterProps> & {
   Header: typeof MeterHeader;
   Label: typeof MeterLabel;
   Value: typeof MeterValue;
@@ -71,20 +69,20 @@ export type MeterWithSubComponents = React.ForwardRefExoticComponent<
 };
 
 /** The row above the bar holding `Meter.Label` and `Meter.Value` (bar type). */
-export type MeterHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+export type MeterHeaderProps = React.ComponentProps<'div'>;
 
 /**
  * The visible label; it names the meter unless the root has its own `aria-label` or
  * `aria-labelledby`. A label with its own `id` is linked only after hydration; pass the same id as
  * the root's `aria-labelledby` to link it in the server HTML too.
  */
-export type MeterLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
+export type MeterLabelProps = React.ComponentProps<'label'> & {
   /** Label content: plain text or rich content such as formatted text. */
   children?: React.ReactNode;
 };
 
 /** The value as text, the percentage by default ("120%" over the limit). */
-export type MeterValueProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type MeterValueProps = React.ComponentProps<'span'> & {
   /**
    * Builds the text from the real value, which can be above `max`, and `max`, e.g.
    * `(value, max) => \`${value} of ${max} GB\``. Visual only: screen readers hear the percentage,
@@ -96,7 +94,7 @@ export type MeterValueProps = React.HTMLAttributes<HTMLSpanElement> & {
 };
 
 /** The bar's track and fill, or the ring for the circle type, coloured by the root `status`. */
-export type MeterTrackProps = React.HTMLAttributes<HTMLDivElement>;
+export type MeterTrackProps = React.ComponentProps<'div'>;
 
 /**
  * Helper text below the bar, coloured by the root `status`, with an icon on warning, success and
@@ -105,4 +103,4 @@ export type MeterTrackProps = React.HTMLAttributes<HTMLDivElement>;
  * after hydration; pass the same id as the root's `aria-describedby` to link it in the server HTML
  * too.
  */
-export type MeterDescriptionProps = React.HTMLAttributes<HTMLSpanElement>;
+export type MeterDescriptionProps = React.ComponentProps<'span'>;

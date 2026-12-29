@@ -502,6 +502,26 @@ describe('Props', () => {
     expect(ref.current).toBe(screen.getByRole('meter'));
   });
 
+  it('puts the ref of every part on its own element', () => {
+    const slots: Array<string | undefined> = [];
+    const collectSlot = (element: HTMLElement | null) => {
+      if (element) slots.push(element.dataset.slot);
+    };
+    render(
+      <Meter value={40}>
+        <Meter.Header ref={collectSlot}>
+          <Meter.Label ref={collectSlot}>Storage</Meter.Label>
+          <Meter.Value ref={collectSlot} />
+        </Meter.Header>
+        <Meter.Track ref={collectSlot} />
+        <Meter.Description ref={collectSlot}>40 of 100 GB used</Meter.Description>
+      </Meter>,
+    );
+    expect(new Set(slots)).toEqual(
+      new Set(['meter-header', 'meter-label', 'meter-value', 'meter-track', 'meter-description']),
+    );
+  });
+
   it('passes rest props to the root', () => {
     render(
       <Meter
