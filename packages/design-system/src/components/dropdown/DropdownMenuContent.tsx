@@ -1,5 +1,5 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { type ComponentRef, forwardRef, type PointerEvent, useContext, useRef } from 'react';
+import { type ComponentRef, forwardRef, useContext } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -21,8 +21,6 @@ export const DropdownMenuContent = forwardRef<
       className,
       sideOffset = 4,
       collisionPadding = dropdownMenuCollisionPadding,
-      onCloseAutoFocus,
-      onPointerDown,
       portalContainer,
       defaultMotion,
       ...props
@@ -32,20 +30,6 @@ export const DropdownMenuContent = forwardRef<
     const motion = useDefaultMotion(defaultMotion);
     const { container, hasExplicitPortal } = useContext(DropdownMenuPortalContext);
     const panelContainer = hasExplicitPortal ? container : portalContainer;
-    const lastPointerTime = useRef(0);
-
-    const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-      lastPointerTime.current = Date.now();
-      onPointerDown?.(event);
-    };
-
-    const handleCloseAutoFocus = (event: Event) => {
-      if (Date.now() - lastPointerTime.current < 300) {
-        event.preventDefault();
-      }
-
-      onCloseAutoFocus?.(event);
-    };
 
     const content = (
       <DropdownMenuPortalContext.Provider
@@ -56,8 +40,6 @@ export const DropdownMenuContent = forwardRef<
           data-slot="dropdown-menu-content"
           sideOffset={sideOffset}
           collisionPadding={collisionPadding}
-          onCloseAutoFocus={handleCloseAutoFocus}
-          onPointerDown={handlePointerDown}
           className={cn(
             dropdownMenuContentClassName,
             dropdownMenuContentMotionVariants({ enabled: motion }),

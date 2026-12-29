@@ -4,7 +4,6 @@ import type { VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { ListItemProps } from '../list-item/ListItem.types';
 import type { selectTriggerVariants } from './Select.variants';
 
 /** Props for the Radix Select root, which holds open and value state and renders no DOM. */
@@ -50,8 +49,6 @@ export type SelectContentProps = React.ComponentPropsWithoutRef<typeof SelectPri
 
 /** Props shared by both option renderings. */
 type SelectOptionSharedProps = MotionProps & {
-  /** Color variant applied to the option row. `danger` renders red text for destructive choices. */
-  variant?: ListItemProps['variant'];
   /** Whether to show a checkmark indicator on the selected option. */
   shouldDisplayCheckmark?: boolean;
 };
@@ -80,8 +77,6 @@ export type SelectOptionProps = SelectOptionPrimitiveProps | SelectOptionNonPrim
 /** The option row content. */
 export type SelectOptionBodyProps = React.ComponentPropsWithoutRef<'div'> &
   MotionProps & {
-    /** Color variant applied to the list item row. */
-    variant?: SelectOptionProps['variant'];
     /** Whether the option is disabled visually and functionally. */
     disabled?: boolean;
     /** Whether to render the checkmark indicator when the option is selected. */
@@ -155,8 +150,6 @@ export type SelectOptionType<T extends Record<string, unknown> = Record<string, 
   disabled?: boolean;
   /** Optional element (icon, avatar, or text) rendered before the label. */
   prefix?: React.ReactNode;
-  /** Color variant for the option row. `danger` renders red text for destructive choices. */
-  variant?: ListItemProps['variant'];
 } & T;
 
 /** A dropdown selection control for one value. */

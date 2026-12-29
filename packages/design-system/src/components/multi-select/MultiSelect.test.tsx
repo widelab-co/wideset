@@ -116,6 +116,30 @@ describe('MultiSelect', () => {
 
       expect(screen.getByText('3 items')).toBeInTheDocument();
     });
+
+    it('changes the value once per pick when the list sits inside a form', async () => {
+      const user = userEvent.setup();
+      const handleValueChange = vi.fn();
+      render(<form aria-label="Shipping" />);
+      const form = screen.getByRole('form', { name: 'Shipping' });
+
+      render(
+        <MultiSelect
+          options={baseOptions}
+          onValueChange={handleValueChange}
+          placeholder="Select countries"
+          portalContainer={form}
+          data-testid="multi-select-trigger"
+        />,
+      );
+
+      await user.click(screen.getByTestId('multi-select-trigger'));
+      const option = await screen.findByRole('menuitemcheckbox', { name: 'Poland' });
+      expect(form).toContainElement(option);
+      await user.click(option);
+
+      expect(handleValueChange.mock.calls).toEqual([[['poland']]]);
+    });
   });
 
   describe('Tag removal', () => {
@@ -299,6 +323,29 @@ describe('MultiSelect', () => {
 
       expect(screen.getByText('Select countries')).toBeInTheDocument();
     });
+
+    it("puts a composed option's className on its row", async () => {
+      render(
+        <MultiSelect defaultOpen>
+          <MultiSelect.Trigger asChild>
+            <button>Select actions</button>
+          </MultiSelect.Trigger>
+          <MultiSelect.Content shouldUsePrimitive={false}>
+            <MultiSelect.Option
+              option={{ value: 'delete', label: 'Delete project' }}
+              isSelected={false}
+              isDisabled={false}
+              onSelect={() => undefined}
+              className="text-ws-dynamic-danger-default"
+            />
+          </MultiSelect.Content>
+        </MultiSelect>,
+      );
+
+      expect(await screen.findByRole('menuitemcheckbox', { name: 'Delete project' })).toHaveClass(
+        'text-ws-dynamic-danger-default',
+      );
+    });
   });
 });
 
@@ -324,35 +371,6 @@ describe('MultiSelect Keyboard navigation', () => {
       expect(handleValueChange).toHaveBeenCalledWith(['usa']);
       expect(screen.getByText('Poland')).toBeInTheDocument();
     });
-  });
-
-  it('keeps danger option visibly highlighted during keyboard navigation', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <MultiSelect
-        options={[
-          { label: 'Keep', value: 'keep' },
-          { label: 'Delete', value: 'delete', variant: 'danger' },
-        ]}
-        placeholder="Select countries"
-      />,
-    );
-
-    const trigger = screen.getByRole('button', { name: /select countries/i });
-    trigger.focus();
-
-    await user.keyboard('{Enter}{ArrowDown}');
-
-    const dangerItem = screen.getByText('Delete').closest('[role="menuitemcheckbox"]');
-
-    await waitFor(() => {
-      expect(dangerItem).toHaveAttribute('data-highlighted', '');
-    });
-
-    expect(dangerItem).toHaveClass(
-      'data-[highlighted]:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover',
-    );
   });
 
   describe('with search', () => {

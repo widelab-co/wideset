@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { Checkbox } from '../checkbox/Checkbox';
+import { CheckboxIndicator } from '../checkbox/CheckboxIndicator';
 import { DropdownMenu } from '../dropdown/DropdownMenu';
 import { ListItem } from '../list-item/ListItem';
 import { useSelectContext } from '../select/Select.context';
@@ -13,6 +13,7 @@ export const MultiSelectOption = ({
   isDisabled,
   onSelect,
   defaultMotion,
+  className,
   ...rest
 }: MultiSelectOptionProps) => {
   const { motion: selectMotion } = useSelectContext();
@@ -43,18 +44,12 @@ export const MultiSelectOption = ({
         data-slot="multi-select-option"
         shouldUsePrimitive={false}
         disabled={isDisabled}
-        variant={option.variant}
+        className={className}
         shouldDisplayCheckmark={false}
         defaultMotion={motion}
       >
         <ListItem.Prefix>
-          <Checkbox
-            checked={checkedState}
-            disabled={isDisabled}
-            className="pointer-events-none"
-            tabIndex={-1}
-            defaultMotion={motion}
-          />
+          <CheckboxIndicator checked={checkedState} disabled={isDisabled} defaultMotion={motion} />
         </ListItem.Prefix>
         {option.prefix && <ListItem.Prefix>{option.prefix}</ListItem.Prefix>}
         <ListItem.Label>{option.label}</ListItem.Label>

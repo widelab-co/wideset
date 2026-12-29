@@ -1,7 +1,6 @@
 import type React from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
-import type { ListItem } from '../list-item/ListItem';
 import type { Popup } from '../popup/Popup';
 import type { SelectOptionType, SelectProps } from '../select/Select.types';
 import type { TextInput } from '../text-input/TextInput';
@@ -106,8 +105,6 @@ export type ComboBoxItemProps = React.ComponentPropsWithoutRef<'li'> &
     isHighlighted?: boolean;
     /** Disables the item: it cannot be selected and is skipped during keyboard navigation. Defaults to the matching option's `disabled` flag. */
     disabled?: boolean;
-    /** Visual variant of the row. `danger` renders the item in error colors (e.g. destructive actions). Defaults to the matching option's `variant`. */
-    variant?: React.ComponentProps<typeof ListItem>['variant'];
   };
 
 /** The control that opens or toggles the associated content. */

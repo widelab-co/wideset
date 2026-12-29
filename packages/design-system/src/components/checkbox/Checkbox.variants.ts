@@ -134,3 +134,40 @@ export const checkboxIndeterminateIndicatorVariants = cva(
     },
   },
 );
+
+export const checkboxIndicatorDisabledVariants = cva(
+  cn(
+    'radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle',
+    'radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled',
+    'radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled',
+  ),
+  {
+    variants: {
+      variant: {
+        primary: 'radix-disabled:text-ws-dynamic-on-primary-disabled',
+        danger: 'radix-disabled:text-ws-dynamic-on-danger-disabled',
+      },
+    },
+    defaultVariants: { variant: 'primary' },
+  },
+);
+
+export const checkboxIndicatorCheckDisabledVariants = cva('', {
+  variants: {
+    variant: {
+      primary: 'group-radix-disabled:text-ws-dynamic-on-primary-disabled',
+      danger: 'group-radix-disabled:text-ws-dynamic-on-danger-disabled',
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});
+
+export const checkboxIndicatorDashDisabledVariants = cva('', {
+  variants: {
+    variant: {
+      primary: 'group-radix-disabled:bg-(--ws-dynamic-text-on-primary-disabled)',
+      danger: 'group-radix-disabled:bg-(--ws-dynamic-text-on-danger-disabled)',
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});

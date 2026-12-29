@@ -12,7 +12,15 @@ export const dropdownMenuContentClassName = cn(
   'max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto',
 );
 
-export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden';
+export const dropdownMenuItemClassName = 'min-h-ws-14 outline-hidden select-none';
+
+export const dropdownMenuCheckboxItemVariants = cva('', {
+  variants: {
+    defaultRow: {
+      true: [dropdownMenuItemClassName, 'justify-start *:data-[slot=list-item-suffix]:ms-auto'],
+    },
+  },
+});
 
 export const dropdownMenuLabelVariants = cva(
   'typography-label-sm text-ws-dynamic-secondary-default pt-ws-7 pr-ws-5 pb-ws-5 pl-ws-5',

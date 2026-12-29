@@ -10,7 +10,6 @@ import type {
   DropdownMenuSeparatorProps,
   DropdownMenuTriggerProps,
 } from '../dropdown/DropdownMenu.types';
-import type { ListItemProps } from '../list-item/ListItem.types';
 import type { SelectContentProps } from '../select/Select.types';
 import type { selectTriggerVariants } from '../select/Select.variants';
 
@@ -27,8 +26,6 @@ export type MultiSelectOptionType<T extends Record<string, unknown> = Record<str
   disabled?: boolean;
   /** Optional element (icon, avatar, or text) rendered before the label. */
   prefix?: React.ReactNode;
-  /** Color variant for the option row. `danger` renders red text for destructive choices. */
-  variant?: ListItemProps['variant'];
 } & T;
 
 /** A selection control for multiple options. */
@@ -137,6 +134,8 @@ export type MultiSelectOptionProps = {
   isDisabled: boolean;
   /** Called when the option is selected or deselected. */
   onSelect: () => void;
+  /** Classes for the option row, merged after its own. */
+  className?: string;
 } & MotionProps &
   (
     | {

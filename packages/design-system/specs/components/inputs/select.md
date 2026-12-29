@@ -82,18 +82,17 @@ filtering.
 
 ## Choosing props
 
-| Prop             | Value                                              | Use for                                                                     |
-| ---------------- | -------------------------------------------------- | --------------------------------------------------------------------------- |
-| `options`        | `{ value, label, prefix?, disabled?, variant? }[]` | Simple mode. `prefix` is an icon or avatar before the label.                |
-| `preset`         | `border` (default)                                 | A select in a form or on the page.                                          |
-|                  | `ghost`                                            | Inside a surface that has its own frame (toolbar, card header, table cell). |
-| `variant`        | `primary` (default)                                | Every select.                                                               |
-|                  | `danger`                                           | The choice failed validation (required and empty on submit).                |
-| `size`           | `md` (default)                                     | Forms.                                                                      |
-|                  | `sm` / `lg`                                        | Filter bars and dense tables / a short form that is the page's main task.   |
-| `clearable`      | boolean                                            | The field is optional and the user may want to empty it.                    |
-| `hasSearch`      | boolean                                            | Long lists; filters options by label.                                       |
-| option `variant` | `danger`                                           | A destructive choice in the list.                                           |
+| Prop        | Value                                    | Use for                                                                     |
+| ----------- | ---------------------------------------- | --------------------------------------------------------------------------- |
+| `options`   | `{ value, label, prefix?, disabled? }[]` | Simple mode. `prefix` is an icon or avatar before the label.                |
+| `preset`    | `border` (default)                       | A select in a form or on the page.                                          |
+|             | `ghost`                                  | Inside a surface that has its own frame (toolbar, card header, table cell). |
+| `variant`   | `primary` (default)                      | Every select.                                                               |
+|             | `danger`                                 | The choice failed validation (required and empty on submit).                |
+| `size`      | `md` (default)                           | Forms.                                                                      |
+|             | `sm` / `lg`                              | Filter bars and dense tables / a short form that is the page's main task.   |
+| `clearable` | boolean                                  | The field is optional and the user may want to empty it.                    |
+| `hasSearch` | boolean                                  | Long lists; filters options by label.                                       |
 
 State: `value` + `onValueChange` (controlled) or `defaultValue` (uncontrolled), both `string`.
 Open state: `open` / `defaultOpen` / `onOpenChange`.

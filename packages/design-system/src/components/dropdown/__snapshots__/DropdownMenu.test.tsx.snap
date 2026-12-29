@@ -1,5 +1,141 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Checkbox rows > matches the snapshot for all checkbox row states 1`] = `
+<div
+  aria-labelledby="radix-:id-2:"
+  aria-orientation="vertical"
+  class="min-w-ws-28 rounded-ws-container-sm p-ws-3 outline-hidden bg-ws-static-overlay text-ws-dynamic-secondary-default shadow-ws-medium z-ws-popout max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto transition-none ease-(--ws-motion-ease-out) data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-(--ws-motion-duration-quick) data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-(--ws-motion-duration-quick)"
+  data-align="center"
+  data-orientation="vertical"
+  data-radix-menu-content=""
+  data-side="bottom"
+  data-slot="dropdown-menu-content"
+  data-state="open"
+  dir="ltr"
+  id="radix-:id-1:"
+  role="menu"
+  style="outline: none; --radix-dropdown-menu-content-transform-origin: var(--radix-popper-transform-origin); --radix-dropdown-menu-content-available-width: var(--radix-popper-available-width); --radix-dropdown-menu-content-available-height: var(--radix-popper-available-height); --radix-dropdown-menu-trigger-width: var(--radix-popper-anchor-width); --radix-dropdown-menu-trigger-height: var(--radix-popper-anchor-height); animation: none; pointer-events: auto;"
+  tabindex="-1"
+>
+  <div
+    aria-checked="false"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none justify-start *:data-[slot=list-item-suffix]:ms-auto"
+    data-orientation="vertical"
+    data-radix-collection-item=""
+    data-slot="dropdown-menu-checkbox-item"
+    data-state="unchecked"
+    role="menuitemcheckbox"
+    tabindex="-1"
+  >
+    <div
+      aria-hidden="true"
+      class="gap-ws-5 flex shrink-0 items-center"
+      data-slot="list-item-prefix"
+    >
+      <span
+        aria-hidden="true"
+        class="group relative flex cursor-pointer border disabled:wds-disabled focus-visible:wds-focus-visible radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled w-ws-control-md h-ws-control-md rounded-ws-control-md outline-ws-dynamic-primary-strong-default disabled:text-ws-dynamic-on-primary-disabled radix-state-unchecked:border-ws-static-strong radix-state-unchecked:bg-ws-static-highlight-base radix-state-unchecked:hover:border-ws-dynamic-secondary-hover radix-state-unchecked:active:border-ws-dynamic-secondary-pressed radix-state-checked:border-none radix-state-checked:bg-ws-dynamic-primary-default radix-state-checked:hover:bg-ws-dynamic-primary-hover radix-state-checked:hover:text-ws-dynamic-on-primary-hover radix-state-checked:active:bg-ws-dynamic-primary-pressed radix-state-checked:active:text-ws-dynamic-on-primary-pressed radix-state-indeterminate:border-none radix-state-indeterminate:bg-ws-dynamic-primary-default radix-state-indeterminate:hover:bg-ws-dynamic-primary-hover radix-state-indeterminate:hover:text-ws-dynamic-on-primary-hover radix-state-indeterminate:active:bg-ws-dynamic-primary-pressed radix-state-indeterminate:active:text-ws-dynamic-on-primary-pressed radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled radix-disabled:text-ws-dynamic-on-primary-disabled transition-[background-color,border-color] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-smooth-out) pointer-events-none shrink-0"
+        data-slot="checkbox-indicator"
+        data-state="unchecked"
+      />
+    </div>
+    Show archived files
+  </div>
+  <div
+    aria-checked="true"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none justify-start *:data-[slot=list-item-suffix]:ms-auto"
+    data-orientation="vertical"
+    data-radix-collection-item=""
+    data-slot="dropdown-menu-checkbox-item"
+    data-state="checked"
+    role="menuitemcheckbox"
+    tabindex="-1"
+  >
+    <div
+      aria-hidden="true"
+      class="gap-ws-5 flex shrink-0 items-center"
+      data-slot="list-item-prefix"
+    >
+      <span
+        aria-hidden="true"
+        class="group relative flex cursor-pointer border disabled:wds-disabled focus-visible:wds-focus-visible radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled w-ws-control-md h-ws-control-md rounded-ws-control-md outline-ws-dynamic-primary-strong-default disabled:text-ws-dynamic-on-primary-disabled radix-state-unchecked:border-ws-static-strong radix-state-unchecked:bg-ws-static-highlight-base radix-state-unchecked:hover:border-ws-dynamic-secondary-hover radix-state-unchecked:active:border-ws-dynamic-secondary-pressed radix-state-checked:border-none radix-state-checked:bg-ws-dynamic-primary-default radix-state-checked:hover:bg-ws-dynamic-primary-hover radix-state-checked:hover:text-ws-dynamic-on-primary-hover radix-state-checked:active:bg-ws-dynamic-primary-pressed radix-state-checked:active:text-ws-dynamic-on-primary-pressed radix-state-indeterminate:border-none radix-state-indeterminate:bg-ws-dynamic-primary-default radix-state-indeterminate:hover:bg-ws-dynamic-primary-hover radix-state-indeterminate:hover:text-ws-dynamic-on-primary-hover radix-state-indeterminate:active:bg-ws-dynamic-primary-pressed radix-state-indeterminate:active:text-ws-dynamic-on-primary-pressed radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled radix-disabled:text-ws-dynamic-on-primary-disabled transition-[background-color,border-color] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-smooth-out) pointer-events-none shrink-0"
+        data-slot="checkbox-indicator"
+        data-state="checked"
+      >
+        <span
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-in fade-in-0 zoom-in-[0.4] fill-mode-both duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-bounce)"
+        >
+          <svg
+            aria-hidden="true"
+            class="remixicon group-radix-state-indeterminate:hidden group-radix-state-unchecked:hidden size-ws-9 group-radix-disabled:text-ws-dynamic-on-primary-disabled"
+            fill="currentColor"
+            focusable="false"
+            height="24"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"
+            />
+          </svg>
+          <span
+            class="block group-radix-state-checked:hidden group-radix-state-unchecked:hidden h-[2px] group-radix-disabled:bg-(--ws-dynamic-text-on-primary-disabled)"
+          />
+        </span>
+      </span>
+    </div>
+    Email updates
+  </div>
+  <div
+    aria-checked="mixed"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none justify-start *:data-[slot=list-item-suffix]:ms-auto"
+    data-orientation="vertical"
+    data-radix-collection-item=""
+    data-slot="dropdown-menu-checkbox-item"
+    data-state="indeterminate"
+    role="menuitemcheckbox"
+    tabindex="-1"
+  >
+    <div
+      aria-hidden="true"
+      class="gap-ws-5 flex shrink-0 items-center"
+      data-slot="list-item-prefix"
+    >
+      <span
+        aria-hidden="true"
+        class="group relative flex cursor-pointer border disabled:wds-disabled focus-visible:wds-focus-visible radix-state-unchecked:disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:disabled:bg-ws-static-alpha-subtle radix-state-checked:disabled:border-none radix-state-checked:disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:disabled:border-none radix-state-indeterminate:disabled:bg-ws-dynamic-primary-disabled w-ws-control-md h-ws-control-md rounded-ws-control-md outline-ws-dynamic-primary-strong-default disabled:text-ws-dynamic-on-primary-disabled radix-state-unchecked:border-ws-static-strong radix-state-unchecked:bg-ws-static-highlight-base radix-state-unchecked:hover:border-ws-dynamic-secondary-hover radix-state-unchecked:active:border-ws-dynamic-secondary-pressed radix-state-checked:border-none radix-state-checked:bg-ws-dynamic-primary-default radix-state-checked:hover:bg-ws-dynamic-primary-hover radix-state-checked:hover:text-ws-dynamic-on-primary-hover radix-state-checked:active:bg-ws-dynamic-primary-pressed radix-state-checked:active:text-ws-dynamic-on-primary-pressed radix-state-indeterminate:border-none radix-state-indeterminate:bg-ws-dynamic-primary-default radix-state-indeterminate:hover:bg-ws-dynamic-primary-hover radix-state-indeterminate:hover:text-ws-dynamic-on-primary-hover radix-state-indeterminate:active:bg-ws-dynamic-primary-pressed radix-state-indeterminate:active:text-ws-dynamic-on-primary-pressed radix-state-unchecked:radix-disabled:border-ws-dynamic-secondary-disabled radix-state-unchecked:radix-disabled:bg-ws-static-alpha-subtle radix-state-checked:radix-disabled:border-none radix-state-checked:radix-disabled:bg-ws-dynamic-primary-disabled radix-state-indeterminate:radix-disabled:border-none radix-state-indeterminate:radix-disabled:bg-ws-dynamic-primary-disabled radix-disabled:text-ws-dynamic-on-primary-disabled transition-[background-color,border-color] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-smooth-out) pointer-events-none shrink-0"
+        data-slot="checkbox-indicator"
+        data-state="indeterminate"
+      >
+        <span
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-in fade-in-0 zoom-in-[0.4] fill-mode-both duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-bounce)"
+        >
+          <svg
+            aria-hidden="true"
+            class="remixicon group-radix-state-indeterminate:hidden group-radix-state-unchecked:hidden size-ws-9 group-radix-disabled:text-ws-dynamic-on-primary-disabled"
+            fill="currentColor"
+            focusable="false"
+            height="24"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"
+            />
+          </svg>
+          <span
+            class="block group-radix-state-checked:hidden group-radix-state-unchecked:hidden h-[2px] group-radix-disabled:bg-(--ws-dynamic-text-on-primary-disabled)"
+          />
+        </span>
+      </span>
+    </div>
+    Select all categories
+  </div>
+</div>
+`;
+
 exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for basic dropdown 1`] = `
 <div
   aria-labelledby="radix-:id-2:"
@@ -18,7 +154,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for basic drop
   tabindex="-1"
 >
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -33,7 +169,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for basic drop
     </div>
   </div>
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -48,7 +184,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for basic drop
     </div>
   </div>
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -83,7 +219,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
   tabindex="-1"
 >
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-danger-alpha-default text-ws-dynamic-danger-default hover:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover hover:not-aria-disabled:text-ws-dynamic-danger-hover active:not-aria-disabled:bg-ws-dynamic-danger-alpha-pressed active:not-aria-disabled:text-ws-dynamic-danger-pressed focus:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover focus:not-aria-disabled:text-ws-dynamic-danger-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-danger-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-danger-alpha-strong-default data-[state=checked]:not-aria-disabled:text-ws-dynamic-danger-default aria-disabled:text-ws-dynamic-danger-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-danger-alpha-default text-ws-dynamic-danger-default hover:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover hover:not-aria-disabled:text-ws-dynamic-danger-hover active:not-aria-disabled:bg-ws-dynamic-danger-alpha-pressed active:not-aria-disabled:text-ws-dynamic-danger-pressed focus:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover focus:not-aria-disabled:text-ws-dynamic-danger-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-danger-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-danger-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-danger-alpha-strong-default data-[state=checked]:not-aria-disabled:text-ws-dynamic-danger-default aria-disabled:text-ws-dynamic-danger-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -119,7 +255,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
 >
   <div
     aria-disabled="true"
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-disabled=""
     data-orientation="vertical"
     data-radix-collection-item=""
@@ -161,7 +297,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
     Group 1
   </div>
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -196,7 +332,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
   tabindex="-1"
 >
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"
@@ -217,7 +353,7 @@ exports[`DropdownMenu > DropdownMenu Snapshots > matches snapshot for dropdown w
     role="separator"
   />
   <div
-    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden"
+    class="rounded-ws-control-md typography-label-sm gap-ws-5 px-ws-5 py-ws-3 flex cursor-pointer flex-row items-center justify-between focus:outline-none group/list-item aria-disabled:cursor-default aria-disabled:bg-none aria-disabled:select-none bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default hover:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover hover:not-aria-disabled:text-ws-dynamic-secondary-hover active:not-aria-disabled:bg-ws-dynamic-secondary-alpha-pressed active:not-aria-disabled:text-ws-dynamic-secondary-pressed focus:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover focus:not-aria-disabled:text-ws-dynamic-secondary-default data-[highlighted]:not-aria-disabled:bg-ws-dynamic-secondary-alpha-hover data-[highlighted]:not-aria-disabled:text-ws-dynamic-secondary-default data-[state=checked]:not-aria-disabled:bg-ws-dynamic-primary-alpha-strong-default aria-disabled:text-ws-dynamic-secondary-disabled transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) min-h-ws-14 outline-hidden select-none"
     data-orientation="vertical"
     data-radix-collection-item=""
     data-slot="dropdown-menu-item"

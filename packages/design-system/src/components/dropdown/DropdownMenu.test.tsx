@@ -486,6 +486,25 @@ describe('DropdownMenu', () => {
         screen.getByRole('menuitemradio', { name: 'Date', checked: true }),
       ).toBeInTheDocument();
     });
+
+    it('returns focus to the trigger after picking an item with the mouse', async () => {
+      const user = userEvent.setup();
+      render(
+        <DropdownMenu>
+          <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+          <DropdownMenu.Content>
+            <DropdownMenu.Item>Rename</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>,
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Open' });
+      await user.click(trigger);
+      await user.click(await screen.findByRole('menuitem', { name: 'Rename' }));
+
+      await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+      expect(trigger).toHaveFocus();
+    });
   });
 
   describe('Figma parts', () => {
@@ -740,9 +759,11 @@ describe('data-slot', () => {
           <DropdownMenu.Label>Label</DropdownMenu.Label>
           <DropdownMenu.Group>
             <DropdownMenu.Item>Item</DropdownMenu.Item>
-            <DropdownMenu.CheckboxItem checked>
-              Checkbox
-              <DropdownMenu.ItemIndicator>✓</DropdownMenu.ItemIndicator>
+            <DropdownMenu.CheckboxItem asChild checked>
+              <div>
+                Checkbox
+                <DropdownMenu.ItemIndicator>✓</DropdownMenu.ItemIndicator>
+              </div>
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Group>
           <DropdownMenu.Separator />
@@ -787,5 +808,75 @@ describe('data-slot', () => {
       'data-slot',
       'dropdown-menu-sub-content',
     );
+  });
+});
+
+describe('Checkbox rows', () => {
+  it('matches the snapshot for all checkbox row states', async () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem checked={false}>Show archived files</DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem checked>Email updates</DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem checked="indeterminate">
+            Select all categories
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+
+    expect(await screen.findByRole('menu')).toMatchSnapshot();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
+  it('leaves the indicator and styling to the caller with asChild', async () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content>
+          <DropdownMenu.CheckboxItem asChild checked>
+            <div className="custom-row">Show archived files</div>
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>,
+    );
+
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Show archived files' });
+    expect(item).toHaveClass('custom-row');
+    expect(item).not.toHaveClass('min-h-ws-14', 'select-none');
+    expect(item.querySelector('[data-slot="checkbox"]')).not.toBeInTheDocument();
+  });
+
+  it('draws the checkbox without a nested control, and selects once per activation inside a form', async () => {
+    const user = userEvent.setup();
+    const onCheckedChange = vi.fn();
+    render(<form aria-label="Preferences" />);
+    const portalContainer = screen.getByRole('form', { name: 'Preferences' });
+
+    const menu = (checked: boolean) => (
+      <DropdownMenu defaultOpen>
+        <DropdownMenu.Content portalContainer={portalContainer}>
+          <DropdownMenu.CheckboxItem
+            checked={checked}
+            onCheckedChange={onCheckedChange}
+            onSelect={(event) => event.preventDefault()}
+          >
+            Email updates
+          </DropdownMenu.CheckboxItem>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    );
+
+    const { rerender } = render(menu(false));
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Email updates' });
+    expect(item.querySelector('button, input')).not.toBeInTheDocument();
+
+    await user.click(item);
+    rerender(menu(true));
+    expect(onCheckedChange.mock.calls).toEqual([[true]]);
+
+    item.focus();
+    await user.keyboard('{Enter}');
+    rerender(menu(false));
+    expect(onCheckedChange.mock.calls).toEqual([[true], [false]]);
   });
 });

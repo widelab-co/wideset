@@ -1,4 +1,5 @@
 import {
+  dropdownMenuCheckboxItemVariants,
   dropdownMenuContentClassName,
   dropdownMenuContentMotionVariants,
   dropdownMenuRadioItemVariants,
@@ -97,7 +98,10 @@ export const PORTALLED: Record<string, Record<string, PortalledPart>> = {
   'dropdown-menu': {
     'dropdown-menu-content': DROPDOWN_CONTENT,
     'dropdown-menu-sub-content': DROPDOWN_CONTENT,
-    'dropdown-menu-checkbox-item': { classes: [] },
+    'dropdown-menu-checkbox-item': {
+      args: DROPDOWN_ROW,
+      classes: [listItemVariants, listItemMotionVariants, dropdownMenuCheckboxItemVariants],
+    },
     'dropdown-menu-item-indicator': { classes: [] },
     'dropdown-menu-radio-item': {
       args: DROPDOWN_ROW,

@@ -64,3 +64,13 @@ export type CheckboxGroupProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Layout direction of the checkbox group. Defaults to `vertical`. */
   orientation?: 'horizontal' | 'vertical';
 };
+
+/** The look of a checkbox without the control, for a row that is itself the checkbox. */
+export type CheckboxIndicatorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
+  MotionProps &
+  VariantProps<typeof checkboxVariants> & {
+    /** The state to draw. */
+    checked?: boolean | 'indeterminate';
+    /** Draw the disabled look. */
+    disabled?: boolean;
+  };
