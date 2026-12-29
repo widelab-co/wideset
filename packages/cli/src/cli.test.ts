@@ -841,6 +841,20 @@ describe('stylesheet checks', () => {
     expect(losing('const flex = 1;')).toEqual([]);
   });
 
+  it('counts a lone word in a variant map, but not the name of a variant', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses([{ name: 'tabs', sources: [source] }], '.hidden{}.border{}', '');
+    const map = (entry: string, rest = '') =>
+      `cva('p-ws-2', { variants: { preset: { ${entry} } }, ${rest} })`;
+    expect(losing(map("pills: 'hidden'"))).toEqual(['tabs']);
+    expect(losing(map("border: 'border'"))).toEqual(['tabs']);
+    expect(losing(map("border: ''", "defaultVariants: { preset: 'border' }"))).toEqual([]);
+    expect(
+      losing(map("border: ''", "compoundVariants: [{ preset: 'border', class: 'p-ws-4' }]")),
+    ).toEqual([]);
+    expect(losing("const column = { type: 'border' };")).toEqual([]);
+  });
+
   it('finds escaped class names, and skips words in comments, slots and code', () => {
     const losing = (source: string) =>
       itemsLosingClasses(

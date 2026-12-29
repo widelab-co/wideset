@@ -36,8 +36,18 @@ const classesIn = (css) =>
 
 const isCompound = (word) => /[-:[]/.test(word);
 
-// A single word is a class only where classes are written: in `className`, `cn` or `cva`, or beside
-// another class. Elsewhere `container` or `table` is a prop or a tag. Keys of arrays are left out:
+// `pills: 'hidden'` in a file with `cva` is a class. `preset: 'border'` is not when the file also has
+// `preset: {`: there `preset` is a variant and `border` the name of its option.
+function loneClassesIn(code) {
+  if (!/\bcva\b/.test(code)) return [];
+  const variants = new Set([...code.matchAll(/([\w$]+):\s*\{/g)].map(([, key]) => key));
+  return [...code.matchAll(/([\w$]+):\s*(['"`])([a-z]+)\2/g)]
+    .filter(([, key]) => !variants.has(key))
+    .map(([, , , word]) => word);
+}
+
+// A single word is a class only where classes are written: in `className`, `cn` or `cva`, in a map
+// of variants, or beside another class. Elsewhere `container` or `table` is a prop or a tag. Keys of arrays are left out:
 // that is how the tailwind-merge config names its groups.
 function classesUsedIn(source, known) {
   const code = source
@@ -51,7 +61,7 @@ function classesUsedIn(source, known) {
         isClassList || words.some((word) => isCompound(word) && known.has(word)),
     )
     .flatMap(({ words }) => words);
-  return [...code.split(/[\s'"`]+/).filter(isCompound), ...written];
+  return [...code.split(/[\s'"`]+/).filter(isCompound), ...written, ...loneClassesIn(code)];
 }
 
 /** Names of the installed items that use a class `from` has and `to` does not. */
