@@ -9,7 +9,8 @@
     node scripts/cli-smoke.mjs --only vite      # one of: vite, next, next-shadcn
     node scripts/cli-smoke.mjs --keep           # leave the work directory behind
 
-  vite         npm create vite (react-ts): no Tailwind, TypeScript as strict as the template sets it
+  vite         npm create vite (react-ts): no Tailwind, TypeScript as strict as the template sets it;
+               also adds components next to an old and an edited wideset.css
   next         create-next-app with its defaults: App Router, Tailwind, React Server Components
   next-shadcn  the same app after `shadcn init` and `shadcn add button`: init must only register
                the namespace, and both Buttons have to build side by side
@@ -21,6 +22,7 @@
   registry-smoke.mjs, so the CLI fetches exactly the artefact under test.
 */
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -148,6 +150,7 @@ const SCENARIOS = {
     },
     page: ['src/App.tsx', VITE_APP],
     blocks: ['block-calendar', 'block-agent-code'],
+    staleStylesheet: true,
     sourceDir: 'src',
     marker: null,
   },
@@ -194,6 +197,38 @@ const SCENARIOS = {
     skillsOnly: true,
   },
 };
+
+// `add` with no terminal to answer shadcn's questions, next to a stylesheet from another release.
+async function staleStylesheet({ app, wideset, read }) {
+  const path = 'src/styles/wideset.css';
+  const current = read(path);
+  const older = current
+    .slice(current.indexOf('\n') + 1)
+    .replaceAll('.pointer-events-none{', '.was-pointer-events-none{');
+  const hash = createHash('sha256').update(older).digest('hex');
+  const stamped = current.slice(0, current.indexOf('\n')).replace(/[0-9a-f]{64}/, hash);
+  if (`${stamped}\n${older}` === current) throw new Error('could not make an older wideset.css');
+  const installs = (folder) => {
+    if (!existsSync(join(app, 'src/components/ui/wideset', folder)))
+      throw new Error(`wideset add ${folder} installed nothing`);
+  };
+
+  writeFileSync(join(app, path), `${stamped}\n${older}`);
+  await wideset('add', 'accordion');
+  installs('accordion');
+  if (read(path) !== current) throw new Error('add did not update a wideset.css nobody edited');
+
+  const edited = `${stamped}\n${older}\n.mine{color:red}\n`;
+  writeFileSync(join(app, path), edited);
+  const kept = await wideset('add', 'spreadsheet');
+  installs('spreadsheet');
+  if (read(path) !== edited) throw new Error('add replaced an edited wideset.css');
+  if (!kept.includes(`${path} is out of date`) || !kept.includes('wideset add styles'))
+    throw new Error('add did not say that the wideset.css it kept is out of date');
+
+  await wideset('add', 'styles', '--overwrite');
+  if (read(path) !== current) throw new Error('add styles --overwrite did not update wideset.css');
+}
 
 async function scenario(name, { work, tarball, base }) {
   const spec = SCENARIOS[name];
@@ -285,6 +320,7 @@ async function scenario(name, { work, tarball, base }) {
     if (read(entry) !== edited) throw new Error('a second add overwrote a project edit');
   }
   await wideset('add', 'button');
+  if (spec.staleStylesheet) await staleStylesheet({ app, wideset, read });
   // Agent skills: at the project root in every layout, and running it twice changes nothing.
   const own = '# Team rules\n';
   writeFileSync(join(app, 'AGENTS.md'), own);

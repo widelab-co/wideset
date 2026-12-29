@@ -87,6 +87,8 @@ Every component brings `styles/wideset.css`. Import it once in the app entry:
 import '@/styles/wideset.css';
 ```
 
+All components share that one compiled file, so a component added later may need a newer copy. `npx wideset add` updates it, or prints a line starting with `!` and the command to run when it cannot do so safely. Run that command unless the user edited the files it names; then ask first. Do not add components with `npx shadcn add` from a script: with no terminal, shadcn stops at its overwrite question and still exits with 0. Never write styles into `wideset.css`; use another stylesheet imported after it.
+
 Apps without Tailwind also add `@wideset/preflight` and import `@/styles/wideset-preflight.css` first. For your own Tailwind build, add `@wideset/theme` and import `./styles/wideset-theme.css` after `tailwindcss` in the entry CSS.
 
 Shared code comes along with the components that need it. The list of items is `https://wideset.co/r/registry.json`.
