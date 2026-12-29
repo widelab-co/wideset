@@ -26,7 +26,7 @@ export default function FileItemThumbnails() {
   return (
     <div className="gap-ws-5 flex w-[24rem] max-w-full flex-col">
       {files.map((file) => (
-        <FileItem key={file.name} onRemove={remove} removeLabel={`Remove ${file.name}`}>
+        <FileItem key={file.name} onRemove={remove}>
           <FileItem.Thumbnail name={file.name} />
           <FileItem.Info>
             <FileItem.Title>{file.name}</FileItem.Title>
@@ -34,14 +34,14 @@ export default function FileItemThumbnails() {
           </FileItem.Info>
         </FileItem>
       ))}
-      <FileItem onRemove={remove} removeLabel="Remove portrait.jpg">
+      <FileItem onRemove={remove}>
         <FileItem.Thumbnail src={PREVIEW} alt="" />
         <FileItem.Info>
           <FileItem.Title>portrait.jpg</FileItem.Title>
           <FileItem.Description>2.1 MB</FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem onRemove={remove} removeLabel="Remove podcast-episode-12.mp3">
+      <FileItem onRemove={remove}>
         <FileItem.Thumbnail icon={RiMusic2Fill} />
         <FileItem.Info>
           <FileItem.Title>podcast-episode-12.mp3</FileItem.Title>

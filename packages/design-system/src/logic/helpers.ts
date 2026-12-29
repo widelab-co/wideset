@@ -11,8 +11,9 @@ export const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
 /**
- * ProgressBar uses this to keep the default track and skip empty label or description links,
- * including for arrays of empty children. `0` counts as content.
+ * Whether `node` holds anything to render: `null`, `undefined`, booleans and empty strings do
+ * not count, also inside arrays; `0` does. Only the node is read, so a component that renders
+ * nothing still counts.
  */
 export const hasContent = (node: React.ReactNode) =>
   React.Children.toArray(node).some((child) => child !== '');

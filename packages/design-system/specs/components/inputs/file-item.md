@@ -36,7 +36,7 @@ storybook: form-fileupload-fileitem--default
 ## Anatomy
 
 ```tsx
-<FileItem hasError onRemove={() => remove(file.id)} removeLabel="Remove q3-report.pdf">
+<FileItem hasError onRemove={() => remove(file.id)}>
   <FileItem.Thumbnail name="q3-report.pdf" />
   <FileItem.Info>
     <FileItem.Title>q3-report.pdf</FileItem.Title>
@@ -66,7 +66,7 @@ storybook: form-fileupload-fileitem--default
 | `isLoading`   | boolean               | Upload in flight: a spinner replaces the remove button.          |
 | `hasError`    | boolean               | Failed upload: danger tint and warning icon.                     |
 | `onRemove`    | function              | Shows the remove button (hidden while loading).                  |
-| `removeLabel` | string                | Accessible name of the remove button. Defaults to "Remove file". |
+| `removeLabel` | string                | Name of the remove button. Defaults to "Remove", then the title. |
 
 ## States
 
@@ -86,7 +86,8 @@ storybook: form-fileupload-fileitem--default
 
 ## Accessibility
 
-- Pass `removeLabel` with the file name when users need to distinguish remove buttons in a list.
+- The remove button reads "Remove" followed by the `FileItem.Title`, so each row's button is
+  distinct. A `removeLabel` (a translation, say) replaces all of it: put the file name in it.
 - The spinner and the error icon are hidden from screen readers, and nothing is announced when a
   row changes state. Announce finished or failed uploads yourself.
 - Give a `src` preview an empty `alt`; the title already names the file.

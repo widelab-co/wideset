@@ -202,12 +202,7 @@ export const Composition: Story = {
   render: (args) => (
     <div className="gap-ws-5 flex w-96 flex-col">
       {samples.map((sample) => (
-        <FileItem
-          key={sample.name}
-          {...args}
-          onRemove={() => {}}
-          removeLabel={`Remove ${sample.name}`}
-        >
+        <FileItem key={sample.name} {...args} onRemove={() => {}}>
           <FileItem.Thumbnail name={sample.name} />
           <FileItem.Info>
             <FileItem.Title>{sample.name}</FileItem.Title>
@@ -215,14 +210,14 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
       ))}
-      <FileItem {...args} onRemove={() => {}} removeLabel="Remove photo-with-preview.jpg">
+      <FileItem {...args} onRemove={() => {}}>
         <FileItem.Thumbnail src={PHOTO} alt="" />
         <FileItem.Info>
           <FileItem.Title>photo-with-preview.jpg</FileItem.Title>
           <FileItem.Description>3.4 MB{'Preview via src'}</FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem {...args} onRemove={() => {}} removeLabel="Remove track.mp3">
+      <FileItem {...args} onRemove={() => {}}>
         <FileItem.Thumbnail icon={RiMusic2Fill} />
         <FileItem.Info>
           <FileItem.Title>track.mp3</FileItem.Title>

@@ -45,7 +45,7 @@ const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
   />
   <div className="gap-ws-5 flex flex-col">
     {files.map((file) => (
-      <FileItem key={file.id} onRemove={() => remove(file.id)} removeLabel={`Remove ${file.name}`}>
+      <FileItem key={file.id} onRemove={() => remove(file.id)}>
         <FileItem.Thumbnail name={file.name} />
         <FileItem.Info>
           <FileItem.Title>{file.name}</FileItem.Title>

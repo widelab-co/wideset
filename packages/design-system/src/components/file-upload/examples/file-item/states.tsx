@@ -20,14 +20,14 @@ export default function FileItemStates() {
           </FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem onRemove={remove} removeLabel="Remove q3-report.pdf">
+      <FileItem onRemove={remove}>
         <FileItem.Thumbnail name="q3-report.pdf" />
         <FileItem.Info>
           <FileItem.Title>q3-report.pdf</FileItem.Title>
           <FileItem.Description>1.2 MB</FileItem.Description>
         </FileItem.Info>
       </FileItem>
-      <FileItem hasError onRemove={remove} removeLabel="Remove assets.zip">
+      <FileItem hasError onRemove={remove}>
         <FileItem.Thumbnail name="assets.zip" />
         <FileItem.Info>
           <FileItem.Title>assets.zip</FileItem.Title>

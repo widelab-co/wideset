@@ -249,7 +249,6 @@ export const WithReactDropzone: Story = {
                 isLoading={file.uploading}
                 hasError={!!file.error}
                 onRemove={() => onRemove(file.id)}
-                removeLabel={`Remove ${file.name}`}
               >
                 {file.previewUrl ? (
                   <FileItem.Thumbnail src={file.previewUrl} alt="" />
@@ -337,7 +336,7 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
 
-        <FileItem onRemove={() => {}} removeLabel="Remove photo.jpg">
+        <FileItem onRemove={() => {}}>
           <FileItem.Thumbnail name="photo.jpg" />
           <FileItem.Info>
             <FileItem.Title>photo.jpg</FileItem.Title>
@@ -345,7 +344,7 @@ export const Composition: Story = {
           </FileItem.Info>
         </FileItem>
 
-        <FileItem hasError onRemove={() => {}} removeLabel="Remove archive.zip">
+        <FileItem hasError onRemove={() => {}}>
           <FileItem.Thumbnail name="archive.zip" />
           <FileItem.Info>
             <FileItem.Title>archive.zip</FileItem.Title>
