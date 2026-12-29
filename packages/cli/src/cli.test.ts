@@ -836,6 +836,8 @@ describe('stylesheet checks', () => {
     expect(losing("cn('flex', className)")).toEqual(['card']);
     expect(losing("cva('flex')")).toEqual(['card']);
     expect(losing("const base = 'gap-ws-2 flex';")).toEqual(['card']);
+    expect(losing("cn(className, isOpen && 'flex')")).toEqual(['card']);
+    expect(losing("<table role={isGrid ? 'flex' : undefined} />")).toEqual([]);
     expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
     expect(losing("const label = 'Clear filter';")).toEqual([]);
     expect(losing('const flex = 1;')).toEqual([]);
