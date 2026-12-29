@@ -9,7 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
-import { bracketed, STRING, withoutComments } from './source.mjs';
+import { bracketed, STRING, withoutTrailingComments } from './source.mjs';
 
 // The items whose classes each stylesheet is compiled from.
 const COVERS = {
@@ -42,7 +42,7 @@ const isCompound = (word) => /[-:[]/.test(word);
 // is not when the file also has `preset: {`: `preset` is a variant and `border` one of its options.
 const CLASS_EXPRESSION =
   /\bclassName=\{|\b(?:cn|clsx)\(|\bcva\(|\b\w*(?:Variants|ClassNames)\s*=\s*\{/g;
-const VALUE = /(?:([!=]==?\s*)|([\w$]+):\s*)?(['"`])((?:\\.|(?!\3)[^\\])*)\3/g;
+const VALUE = new RegExp(`(?:([!=]==?\\s*)|([\\w$]+):\\s*)?(${STRING.source})`, 'g');
 
 /** The code with every call in it cut down to the name of its function. */
 function withoutCalls(code) {
@@ -71,7 +71,7 @@ function wordsInClassExpressions(code) {
     );
     return [...expression.matchAll(VALUE)]
       .filter(([, isCompared, key]) => !isCompared && (!key || (isMap && !variants.has(key))))
-      .flatMap(([, , , , text]) => text.split(/[\s'"`]+/));
+      .flatMap(([, , , text]) => text.split(/[\s'"`]+/));
   });
 }
 
@@ -79,7 +79,7 @@ function wordsInClassExpressions(code) {
 // or `table` is a prop or a tag. Keys of arrays are left out: that is how the tailwind-merge config
 // names its groups.
 function classesUsedIn(source, known) {
-  const code = withoutComments(source)
+  const code = withoutTrailingComments(source)
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
     .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '');
   const listed = [...code.matchAll(/(className=)?(['"`])([^'"`\n]*)\2/g)]

@@ -973,6 +973,10 @@ describe('wideset add and shared files', () => {
     ['const b = a; [1].map(run);', 'const b = a[1].map(run);'],
     ['const b = a; (c)();', 'const b = a(c)();'],
     ['while (a); run();', 'while (a) run();'],
+    ['for (a;;) run();', 'for (;a;) run();'],
+    ['for (;;a) run();', 'for (a;;) run();'],
+    ['const a = /[//]/; export const b = 1;', 'const a = /[//]/; export const c = 1;'],
+    ['const a = /[ // ]/; export const b = 1;', 'const a = /[ // ]/; export const c = 1;'],
     ['const a = `return\nready`;', 'const a = `return;\nready`;'],
     ['const a = `${b ? `x  y` : c}`;', 'const a = `${b ? `x y` : c}`;'],
     ['const a = `\\${b  c}`;', 'const a = `\\${b c}`;'],
@@ -986,7 +990,7 @@ describe('wideset add and shared files', () => {
   });
 
   it('ignores comments and the parentheses and commas a formatter adds', () => {
-    const wide = "const A = (p: 'a' | 'b') => <B c={p} d />; // A";
+    const wide = "// A\nconst A = (p: 'a' | 'b') => <B c={p} d />;";
     const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
     expect(isSameCode(wide, narrow)).toBe(true);
   });
@@ -1068,7 +1072,13 @@ describe('stylesheet checks', () => {
     expect(losing('const flex = 1;')).toEqual([]);
     expect(losing('<div title="Read // notes" className="flex" />')).toEqual(['card']);
     expect(losing("const all = 'src/**/*.ts'; cn('flex'); const rest = '**/*';")).toEqual(['card']);
-    expect(losing("<p>Don't</p>; // cn('flex')")).toEqual([]);
+    expect(losing("const slash = /[//]/; cn('flex');")).toEqual(['card']);
+    expect(losing("const slash = /[ // ]/; cn('flex');")).toEqual(['card']);
+    expect(losing('<p>Read // notes <span className="flex" /></p>')).toEqual(['card']);
+    expect(losing('<p>src/* <b className="flex" /> lib/*</p>; /* end */')).toEqual(['card']);
+    expect(losing('cn(`${isOpen ? `flex` : `grid`}`)')).toEqual(['card']);
+    expect(losing("<p>Don't</p> // Figma's flex row")).toEqual([]);
+    expect(losing("/**\n * @example cn('flex')\n */\n{/* cn('flex') */}")).toEqual([]);
   });
 
   it('counts the keys of an object in cn, but not the options of a call inside it', () => {

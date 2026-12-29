@@ -54,7 +54,8 @@ function formatless(code) {
   tokens.forEach((token, index) => {
     const isTrailingComma = token === ',' && [')', ']', '}', '>'].includes(tokens[index + 1]);
     const isLeadingPipe = token === '|' && ['=', ':', '<', '(', ','].includes(tokens[index - 1]);
-    const isOptional = token === ';' && !isMeaningful(tokens, index, loopHeads);
+    const isInLoopHead = tokens[open.at(-1) - 1] === 'for';
+    const isOptional = token === ';' && !isInLoopHead && !isMeaningful(tokens, index, loopHeads);
     if (isOptional || isTrailingComma || isLeadingPipe) dropped.add(index);
     if (token === '(') open.push(index);
     if (token !== ')') return;
