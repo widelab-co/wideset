@@ -72,7 +72,7 @@ export type MeterWithSubComponents = React.FC<MeterProps> & {
 export type MeterHeaderProps = React.ComponentProps<'div'>;
 
 /**
- * The visible label; it names the meter unless the root has its own `aria-label` or
+ * The visible label, one per meter; it names the meter unless the root has its own `aria-label` or
  * `aria-labelledby`. A label with its own `id` is linked only after hydration; pass the same id as
  * the root's `aria-labelledby` to link it in the server HTML too.
  */
@@ -97,10 +97,10 @@ export type MeterValueProps = React.ComponentProps<'span'> & {
 export type MeterTrackProps = React.ComponentProps<'div'>;
 
 /**
- * Helper text below the bar, coloured by the root `status`, with an icon on warning, success and
- * error; it describes the meter. Text only: a screen reader may not reach a link or a button
- * inside a meter, so place it next to the meter. A description with its own `id` is linked only
- * after hydration; pass the same id as the root's `aria-describedby` to link it in the server HTML
- * too.
+ * Helper text below the bar, one per meter, coloured by the root `status`, with an icon on warning,
+ * success and error; it describes the meter. Text only: a screen reader may not reach a link or a
+ * button inside a meter, so place it next to the meter. A description with its own `id` is linked
+ * only after hydration; pass the same id as the root's `aria-describedby` to link it in the server
+ * HTML too.
  */
 export type MeterDescriptionProps = React.ComponentProps<'span'>;

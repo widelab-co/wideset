@@ -53,5 +53,7 @@ const notes = {
 
 - `status` is not computed from `value`; nothing turns amber or green on its own.
 - Header, Label and Description are for the bar; the circle composes Value and Track only.
+- One Label and one Description per meter: they take a generated `id` each, so a second one with
+  text repeats it.
 - Children replace the default track: once you pass any, include `Meter.Track` yourself.
 - `className` and `ref` go to the root; constrain the container's width, not the bar.
