@@ -54,16 +54,10 @@ type ActionTileAsLinkProps = Omit<React.ComponentProps<'a'>, 'type' | 'ref'> &
 export type ActionTileProps = ActionTileAsButtonProps | ActionTileAsLinkProps;
 
 /** The primary title text. */
-export type TitleProps = React.ComponentProps<'p'> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type TitleProps = React.ComponentProps<'p'>;
 
 /** Supporting descriptive text. */
-export type DescriptionProps = React.ComponentProps<'p'> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type DescriptionProps = React.ComponentProps<'p'>;
 
 /** The square icon badge rendered by `ActionTile.Entity`. */
 export type EntityProps = React.ComponentProps<'div'> & {
