@@ -34,24 +34,35 @@ export function isUntouched(css) {
 const classesIn = (css) =>
   new Set([...css.matchAll(/\.((?:\\.|[\w-])+)/g)].map(([, name]) => name.replace(/\\(.)/g, '$1')));
 
-// Single words are left out: `container` or `table` in a component is a prop or a tag far more
-// often than a class. So are keys of arrays: that is how the tailwind-merge config names its groups.
-const classesUsedIn = (source) =>
-  source
+const isCompound = (word) => /[-:[]/.test(word);
+
+// A single word is a class only where classes are written: in `className`, `cn` or `cva`, or beside
+// another class. Elsewhere `container` or `table` is a prop or a tag. Keys of arrays are left out:
+// that is how the tailwind-merge config names its groups.
+function classesUsedIn(source, known) {
+  const code = source
     .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
-    .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '')
-    .split(/[\s'"`]+/)
-    .filter((word) => /[-:[]/.test(word));
+    .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '');
+  const written = [...code.matchAll(/(className=\{?|\b(?:cn|cva)\(\s*)?(['"`])([^'"`\n]*)\2/g)]
+    .map(([, isClassList, , text]) => ({ isClassList, words: text.split(/\s+/) }))
+    .filter(
+      ({ isClassList, words }) =>
+        isClassList || words.some((word) => isCompound(word) && known.has(word)),
+    )
+    .flatMap(({ words }) => words);
+  return [...code.split(/[\s'"`]+/).filter(isCompound), ...written];
+}
 
 /** Names of the installed items that use a class `from` has and `to` does not. */
 export function itemsLosingClasses(installed, from, to) {
+  const known = classesIn(from);
   const kept = classesIn(to);
-  const lost = new Set([...classesIn(from)].filter((name) => !kept.has(name)));
+  const lost = new Set([...known].filter((name) => !kept.has(name)));
   if (!lost.size) return [];
   return installed
     .filter(({ sources }) =>
-      sources.some((source) => classesUsedIn(source).some((name) => lost.has(name))),
+      sources.some((source) => classesUsedIn(source, known).some((name) => lost.has(name))),
     )
     .map(({ name }) => name);
 }
@@ -85,15 +96,21 @@ function withDependencies(names, items) {
 /** The stylesheets `names` need that the project already has, each with the registry's version. */
 export async function presentStylesheets({ cwd, srcDir, names, items, base, fetchImpl }) {
   const needed = withDependencies(names, items);
-  const found = [];
-  for (const name of Object.keys(COVERS).filter((item) => needed.has(item))) {
-    const file = items.find((item) => item.name === name)?.files?.[0];
-    if (!file) continue;
-    const { target } = file;
-    const path = srcDir === '.' ? target : `${srcDir}/${target}`;
-    if (!existsSync(join(cwd, path))) continue;
-    const item = await fetchItem(base, name, fetchImpl);
-    found.push({
+  const present = Object.keys(COVERS)
+    .filter((name) => needed.has(name))
+    .map((name) => ({ name, file: items.find((item) => item.name === name)?.files?.[0] }))
+    .filter(({ file }) => file)
+    .map(({ name, file }) => ({
+      name,
+      file,
+      path: srcDir === '.' ? file.target : `${srcDir}/${file.target}`,
+    }))
+    .filter(({ path }) => existsSync(join(cwd, path)));
+  const fetched = await Promise.all(present.map(({ name }) => fetchItem(base, name, fetchImpl)));
+  // The files are read only after every request: an edit saved meanwhile must not be missed.
+  return present.map(({ name, file, path }, index) => {
+    const item = fetched[index];
+    return {
       name,
       path,
       // shadcn's questions name the registry's own file, not the one in the project.
@@ -122,7 +139,6 @@ export async function presentStylesheets({ cwd, srcDir, names, items, base, fetc
           from,
           to,
         ),
-    });
-  }
-  return found;
+    };
+  });
 }

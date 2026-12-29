@@ -22,8 +22,9 @@ has a `components.json` is left alone.
 In a project that already uses shadcn it keeps your `components.json` and only registers the
 `@wideset` namespace. Files land in `components/ui/wideset/`, `lib/wideset/` and `hooks/wideset/`.
 
-`add` never replaces a file you changed unless you pass `--overwrite`. In a terminal it asks; in CI,
-in an agent's shell or with `--yes` it keeps your file and installs the rest. All components share one
+`add` never replaces a file you changed without your consent. In a terminal it asks, and answering `y`
+replaces the file, your edits included. In CI, in an agent's shell or with `--yes` it keeps your file
+and installs the rest. `--overwrite` replaces every file without asking. All components share one
 compiled stylesheet, `styles/wideset.css`. `add` updates it when you have not edited it and no
 installed component needs the old one. Otherwise it keeps the file and, when components lack classes,
 names them and prints the command that updates them. That command uses `--overwrite`, which also

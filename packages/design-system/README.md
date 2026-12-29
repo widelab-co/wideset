@@ -210,8 +210,9 @@ npx shadcn@latest add @wideset/button @wideset/select
 import '@/styles/wideset.css';
 ```
 
-When you add components later, answer yes if shadcn asks to overwrite `styles.css`: a new component
-may use classes your copy does not have.
+When you add components later, shadcn may ask to overwrite `styles.css`, which is `styles/wideset.css`.
+A new component may use classes your copy does not have, so answer yes. That replaces the whole file:
+if you edited it, move your styles to another stylesheet first.
 
 Apps without Tailwind also add `@wideset/preflight` and import it first. Tailwind v4 apps can add `@wideset/theme` so their
 own build compiles the `ws` utility classes from the installed sources — it ships tokens and
