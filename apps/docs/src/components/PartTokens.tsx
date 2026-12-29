@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import { type TokenClass, tokenClasses } from '../lib/tokenClasses';
+import { useCopy } from './useCopy';
 
 /** The most telling first: colour, radius, size, padding, type; the rest after. */
 const ORDER = [
@@ -185,16 +186,7 @@ const PartTokens = ({ part, element, el }: { part: string; element?: string; el:
     setValues(next);
   }, [source, rows, theme]);
 
-  const [copied, setCopied] = useState<string | null>(null);
-  const copy = async (className: string) => {
-    try {
-      await navigator.clipboard.writeText(className);
-      setCopied(className);
-      setTimeout(() => setCopied((was) => (was === className ? null : was)), 1200);
-    } catch {
-      // clipboard unavailable
-    }
-  };
+  const { copied, copy } = useCopy();
   const quiet = 'typography-caption-md text-ws-static-subtle';
   return (
     <div className="flex max-h-[22rem] w-max max-w-[18.75rem] min-w-[15rem] flex-col gap-ws-4 overflow-y-auto px-ws-7 py-ws-6">

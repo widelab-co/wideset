@@ -3,7 +3,9 @@ import { ListItem, Select, Sidebar, TextInput } from '@wideset/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { ManualFile } from '../lib/registry';
+import { trackFile } from '../lib/track';
 import { Code } from './parts';
+import { useTrackSearch } from './useTrackSearch';
 
 /** More files than this, and the list gets a filter. */
 const FILTER_FROM = 12;
@@ -111,12 +113,18 @@ const RegistryCode = ({
     if (name === current) return;
     history.pushState(null, '', addressOf(name, first));
     setCurrent(name);
+    trackFile(name);
   };
   const file = files.find((item) => item.name === current) ?? files[0];
   const needle = query.trim().toLowerCase();
   const groups = groupsOf(
     files.filter((item) => item.name.toLowerCase().includes(needle)),
     entry,
+  );
+  useTrackSearch(
+    query,
+    groups.reduce((count, group) => count + group.files.length, 0),
+    'files',
   );
 
   if (files.length === 1)
