@@ -81,7 +81,10 @@ const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
         ? internalPreset
         : undefined;
     const committedRange: DateRange | undefined = range
-      ? { from: parseISODate(range.from), to: parseISODate(range.to) }
+      ? {
+          from: parseISODate(range.from, calendarProps.timeZone),
+          to: parseISODate(range.to, calendarProps.timeZone),
+        }
       : undefined;
     const calendarRange = draft === undefined ? committedRange : (draft ?? undefined);
 
