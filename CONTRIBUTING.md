@@ -36,8 +36,8 @@ CI runs lint, Prettier, typecheck, build, tests and a Storybook build on every P
 ## Workflow
 
 1. Fork the repository and branch from `develop`: `<type>/<description>`, e.g.
-   `fix/select-aria-label`. `type` is `feature`, `fix` or `chore`. Never target `main`. Merge
-   `develop` in before you generate or restyle screens: tokens and type scales change there, and
+   `fix/select-aria-label`. `type` is `feature`, `fix` or `chore`. Never target `main`. Rebase
+   on `develop` before you generate or restyle screens: tokens and type scales change there, and
    screens tuned against an old one have to be migrated afterwards.
 2. If you changed a file that ships (`packages/design-system/src/` or `packages/cli/src/`, minus stories, tests,
    snapshots, Figma specs and docs pages; `packages/cli/package.json`; or the consumer skills in
@@ -52,8 +52,10 @@ CI runs lint, Prettier, typecheck, build, tests and a Storybook build on every P
 4. Open the PR against `develop`. Write **Why** in one or two sentences and go through the
    checklist; [CodeRabbit](https://coderabbit.ai) writes the rest of the description and reviews
    the PR within minutes.
-5. Fix or answer every CodeRabbit comment and resolve its threads, then mark the PR ready for
-   review. GitHub assigns one maintainer from [CODEOWNERS](.github/CODEOWNERS).
+5. Fix or answer every CodeRabbit comment and resolve its threads. Rebase on the latest `develop`
+   (a stacked PR: on its parent branch), push with `git push --force-with-lease`, then mark the PR
+   ready for review. After that, merge `develop` in only when there is a conflict or something
+   breaks. GitHub assigns one maintainer from [CODEOWNERS](.github/CODEOWNERS).
 
 ## Review and merge
 

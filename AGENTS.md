@@ -253,9 +253,11 @@ design can bind it.
 ## Pull requests and releases
 
 - Branch from `develop`, name it `<type>/<description>` (`feature/…`, `fix/…`, `chore/…`).
-- Before asking for review, rebase on the latest `develop`; never merge `develop` into the branch.
+- Before the first review, rebase on the latest `develop` (a stacked PR: on its parent branch) and
+  push with `git push --force-with-lease`. Once review has started, don't rebase: merge `develop` in,
+  and only when there is a conflict or something breaks.
   When generated files conflict, regenerate them instead of merging by hand: snapshots with
-  `pnpm --filter @wideset/react exec vitest run -u <test file>` (then read the diff), skills copies
+  `pnpm --filter @wideset/react exec vitest run <test file> -u` (then read the diff), skills copies
   with `pnpm build:skills`. Then rerun `pnpm typecheck && pnpm test`.
 - Commits: conventional style, e.g. `feat(button): …`, `fix(modal): …`, `docs: …`, `chore(ci): …`.
 - A change to a file that ships (`src/` or `packages/cli/src/`, minus stories, tests, snapshots, Figma specs
