@@ -14,7 +14,7 @@ const TreeViewGroup = React.forwardRef<HTMLUListElement, TreeViewGroupProps>(
     if (!expanded) return null;
 
     return (
-      <TreeViewLevelContext.Provider value={level + 1}>
+      <TreeViewLevelContext value={level + 1}>
         <ul
           ref={ref}
           role="group"
@@ -24,7 +24,7 @@ const TreeViewGroup = React.forwardRef<HTMLUListElement, TreeViewGroupProps>(
         >
           {children}
         </ul>
-      </TreeViewLevelContext.Provider>
+      </TreeViewLevelContext>
     );
   },
 );

@@ -1,6 +1,6 @@
 import { RiSideBarLine } from '@remixicon/react';
 import { AppShell, Breadcrumbs, cn, IconButton, ToastProvider, useToast } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useState, useSyncExternalStore } from 'react';
+import { type SyntheticEvent, useEffect, useId, useState, useSyncExternalStore } from 'react';
 
 import { AppearanceSection } from './appearance-section';
 import { DangerZone } from './danger-zone';
@@ -99,7 +99,7 @@ function AccountPage({
     });
   };
 
-  const save = (event: FormEvent<HTMLFormElement>) => {
+  const save = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validate(draft);
     setErrors(found);

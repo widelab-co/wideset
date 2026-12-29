@@ -65,7 +65,7 @@ export const Thumbnail = forwardRef<HTMLDivElement, ThumbnailProps>(
     };
 
     return (
-      <ThumbnailContext.Provider value={{ size }}>
+      <ThumbnailContext value={{ size }}>
         <div
           ref={ref}
           data-slot="thumbnail"
@@ -74,7 +74,7 @@ export const Thumbnail = forwardRef<HTMLDivElement, ThumbnailProps>(
         >
           {renderContent()}
         </div>
-      </ThumbnailContext.Provider>
+      </ThumbnailContext>
     );
   },
 ) as ThumbnailWithSubComponents;

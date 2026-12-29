@@ -98,7 +98,7 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
     );
 
     return (
-      <SwitchContext.Provider
+      <SwitchContext
         value={{
           disabled,
           id: switchId,
@@ -125,7 +125,7 @@ const Switch = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>,
             {children && <div className="gap-ws-3 flex flex-col">{children}</div>}
           </div>
         )}
-      </SwitchContext.Provider>
+      </SwitchContext>
     );
   },
 ) as SwitchWithVariants;

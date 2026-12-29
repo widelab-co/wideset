@@ -45,7 +45,7 @@ export const Spreadsheet = React.forwardRef<HTMLDivElement, SpreadsheetProps>(
     useSpreadsheetControls(tableRef);
 
     return (
-      <SpreadsheetContext.Provider value={context}>
+      <SpreadsheetContext value={context}>
         <div
           ref={composedRef}
           data-slot="spreadsheet"
@@ -69,7 +69,7 @@ export const Spreadsheet = React.forwardRef<HTMLDivElement, SpreadsheetProps>(
             {children}
           </table>
         </div>
-      </SpreadsheetContext.Provider>
+      </SpreadsheetContext>
     );
   },
 ) as SpreadsheetWithSubComponents;

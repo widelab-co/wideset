@@ -1,6 +1,6 @@
 import { RiEyeLine, RiEyeOffLine } from '@remixicon/react';
 import { Button, Checkbox, FormField, TextInput, TextLink } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { MIN_PASSWORD_LENGTH, ROUTES } from './data';
 
@@ -21,7 +21,7 @@ export function SignUpForm() {
   const clear = (field: Field) =>
     setErrors((all) => (all[field] ? { ...all, [field]: undefined } : all));
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const email = String(data.get('email') ?? '').trim();

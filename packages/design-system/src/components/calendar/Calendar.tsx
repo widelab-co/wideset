@@ -160,7 +160,7 @@ const Calendar = ({
   );
 
   return (
-    <CalendarContext.Provider value={context}>
+    <CalendarContext value={context}>
       <DayPicker
         key={props.autoFocus && !today ? 'awaiting-today' : 'today'}
         month={currentMonth}
@@ -188,7 +188,7 @@ const Calendar = ({
         {...props}
         today={today ?? todayOutsideView(currentMonth)}
       />
-    </CalendarContext.Provider>
+    </CalendarContext>
   );
 };
 Calendar.displayName = 'Calendar';

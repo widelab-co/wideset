@@ -1,6 +1,6 @@
 import { RiSendPlaneLine } from '@remixicon/react';
 import { TextInput } from '@wideset/react';
-import { type FormEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
 import { maya } from './data';
 import { formatClock } from './format';
@@ -19,7 +19,7 @@ type CommentFieldProps = {
 export function CommentField({ at, onComment }: CommentFieldProps) {
   const [text, setText] = useState('');
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!text.trim()) return;
     onComment(text.trim());

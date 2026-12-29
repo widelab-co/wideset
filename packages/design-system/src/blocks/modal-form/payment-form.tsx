@@ -1,5 +1,5 @@
 import { Checkbox, FormField, Select, TextInput, TextLink } from '@wideset/react';
-import { type ChangeEvent, type FormEvent, useState } from 'react';
+import { type ChangeEvent, type SyntheticEvent, useState } from 'react';
 
 import { CardBrand } from './card-brand';
 import { COUNTRIES, PRODUCT, ROUTES } from './data';
@@ -60,7 +60,7 @@ export function PaymentForm({ id, onSubmit }: PaymentFormProps) {
     setErrors((all) => ({ ...all, [field]: undefined }));
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const empty = (Object.keys(REQUIRED) as Field[]).filter((field) => !filled(values[field]));
     setErrors(Object.fromEntries(empty.map((field) => [field, REQUIRED[field]])));

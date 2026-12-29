@@ -878,7 +878,7 @@ const Themes = () => {
   };
 
   return (
-    <Scope.Provider
+    <Scope
       value={{
         mode: theme.mode,
         pageDark,
@@ -1030,7 +1030,7 @@ const Themes = () => {
           </ThemeCard>
         </div>
       </div>
-    </Scope.Provider>
+    </Scope>
   );
 };
 

@@ -56,9 +56,7 @@ const ToastContainer = ({
           return (
             <div
               key={toast.id}
-              ref={(node) => {
-                node?.toggleAttribute('inert', isHidden);
-              }}
+              inert={isHidden}
               className={toastStackItemMotionVariants({
                 enabled: motion,
                 stacked,

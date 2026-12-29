@@ -35,7 +35,7 @@ const NavigationBarItem = React.forwardRef<HTMLAnchorElement, NavigationBarItemP
     const Comp = asChild ? Slot : 'a';
 
     return (
-      <NavigationBarItemContext.Provider value={context}>
+      <NavigationBarItemContext value={context}>
         <Comp
           ref={ref}
           data-slot="navigation-bar-item"
@@ -52,7 +52,7 @@ const NavigationBarItem = React.forwardRef<HTMLAnchorElement, NavigationBarItemP
           onClickCapture={disabled ? blockClick : onClickCapture}
           {...props}
         />
-      </NavigationBarItemContext.Provider>
+      </NavigationBarItemContext>
     );
   },
 );

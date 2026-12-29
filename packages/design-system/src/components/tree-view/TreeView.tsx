@@ -145,7 +145,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
     );
 
     return (
-      <TreeViewContext.Provider value={context}>
+      <TreeViewContext value={context}>
         <ul
           ref={composedRef}
           role="tree"
@@ -160,7 +160,7 @@ const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
         >
           {children}
         </ul>
-      </TreeViewContext.Provider>
+      </TreeViewContext>
     );
   },
 ) as TreeViewWithSubComponents;

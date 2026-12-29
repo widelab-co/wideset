@@ -54,7 +54,7 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
     };
 
     return (
-      <SegmentedControlContext.Provider value={{ size, variant, motion }}>
+      <SegmentedControlContext value={{ size, variant, motion }}>
         <FormFieldControlReset>
           <RadioGroup.Root
             ref={composedRef}
@@ -85,7 +85,7 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
             )}
           </RadioGroup.Root>
         </FormFieldControlReset>
-      </SegmentedControlContext.Provider>
+      </SegmentedControlContext>
     );
   },
 ) as SegmentedControlWithSubComponents;

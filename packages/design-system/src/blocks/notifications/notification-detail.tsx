@@ -5,7 +5,7 @@ import {
   RiNotificationOffLine,
 } from '@remixicon/react';
 import { Button, IconButton, InlineAlert, StatusBadge, Textarea, Tooltip } from '@wideset/react';
-import { type FormEvent, type ReactNode, useId, useState } from 'react';
+import { type ReactNode, type SyntheticEvent, useId, useState } from 'react';
 
 import { CommentThread } from './comment-thread';
 import { type Message, type Notification, stageColor } from './data';
@@ -45,7 +45,7 @@ function Action({
 /** Answers the thread in place; the reply joins it. */
 function ReplyForm({ to, onReply }: { to: string; onReply: (text: string) => void }) {
   const [draft, setDraft] = useState('');
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     const text = draft.trim();
     if (!text) return;
