@@ -253,6 +253,10 @@ design can bind it.
 ## Pull requests and releases
 
 - Branch from `develop`, name it `<type>/<description>` (`feature/…`, `fix/…`, `chore/…`).
+- Before asking for review, rebase on the latest `develop`; never merge `develop` into the branch.
+  When generated files conflict, regenerate them instead of merging by hand: snapshots with
+  `pnpm --filter @wideset/react exec vitest run -u <test file>` (then read the diff), skills copies
+  with `pnpm build:skills`. Then rerun `pnpm typecheck && pnpm test`.
 - Commits: conventional style, e.g. `feat(button): …`, `fix(modal): …`, `docs: …`, `chore(ci): …`.
 - A change to a file that ships (`src/` or `packages/cli/src/`, minus stories, tests, snapshots, Figma specs
   (`*.figma-spec.json`) and `.mdx`/`.md`; plus `packages/cli/package.json`, which pins shadcn) needs a changeset (`pnpm changeset`, one consumer-facing
