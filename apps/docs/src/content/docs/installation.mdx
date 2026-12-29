@@ -83,9 +83,10 @@ for you.
 
 When you add a component later, shadcn asks whether to overwrite `styles.css`. That is
 `styles/wideset.css`: answer yes, or the new component may miss some of its classes. That replaces
-the whole file, so if you edited it, move your styles to another stylesheet first. With no
-terminal to answer in, shadcn stops at that question without an error, so scripts and agents should
-use `npx wideset add`.
+the whole file, so if you edited it, move your styles to another stylesheet first. It can also drop
+classes that older components in your project still use, so add those again with `--overwrite`.
+`npx wideset add` checks both for you. With no terminal to answer in, shadcn stops at that question
+without an error, so scripts and agents should use `npx wideset add`.
 
 An app without Tailwind also needs the browser reset. Add it and import it first:
 

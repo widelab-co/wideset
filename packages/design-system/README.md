@@ -212,7 +212,9 @@ import '@/styles/wideset.css';
 
 When you add components later, shadcn may ask to overwrite `styles.css`, which is `styles/wideset.css`.
 A new component may use classes your copy does not have, so answer yes. That replaces the whole file:
-if you edited it, move your styles to another stylesheet first.
+if you edited it, move your styles to another stylesheet first. It can also drop classes that older
+components in your project still use, so add those again with `--overwrite`. `npx wideset add` checks
+both for you.
 
 Apps without Tailwind also add `@wideset/preflight` and import it first. Tailwind v4 apps can add `@wideset/theme` so their
 own build compiles the `ws` utility classes from the installed sources — it ships tokens and

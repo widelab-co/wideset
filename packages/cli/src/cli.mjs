@@ -200,18 +200,21 @@ async function init(ctx, { nested = false } = {}) {
   // 4. Stylesheets. Apps without Tailwind get Tailwind's reset too; with Tailwind they have it.
   const items = project.hasTailwind ? ['styles'] : ['preflight', 'styles'];
 
-  // --silent: the items' own notes say "import it in main.tsx", which the next step does.
-  if (!dryRun) {
-    await runShadcn(
-      ['add', '--yes', '--overwrite', '--silent', ...items.map((name) => `${NAMESPACE}/${name}`)],
-      { cwd },
-    );
-  }
-  say(true, `stylesheets: added ${items.map((name) => `${NAMESPACE}/${name}`).join(' and ')}`);
+  const stylesheet = (name) =>
+    name === 'styles' ? 'styles/wideset.css' : 'styles/wideset-preflight.css';
+  // `add` sets the project up on its way to a component: it must not replace what is there.
+  const isKept = (name) =>
+    nested && existsSync(join(cwd, project.srcDir === '.' ? '' : project.srcDir, stylesheet(name)));
+  const added = items.filter((name) => !isKept(name)).map((name) => `${NAMESPACE}/${name}`);
 
-  const specifiers = items.map((name) =>
-    name === 'styles' ? '@/styles/wideset.css' : '@/styles/wideset-preflight.css',
-  );
+  // --silent: the items' own notes say "import it in main.tsx", which the next step does.
+  if (!dryRun && added.length) {
+    await runShadcn(['add', '--yes', '--overwrite', '--silent', ...added], { cwd });
+  }
+  if (added.length) say(true, `stylesheets: added ${added.join(' and ')}`);
+  for (const name of items.filter(isKept)) say(false, `${stylesheet(name)}: kept yours`);
+
+  const specifiers = items.map((name) => `@/${stylesheet(name)}`);
   if (project.entry) {
     const css = addStyleImports(readFileSync(join(cwd, project.entry), 'utf8'), specifiers);
     if (css.changed) write(project.entry, css.text);
@@ -295,24 +298,32 @@ function refreshStylesheets(stylesheets, log) {
   }
 }
 
-// Single quotes keep everything as it is in a POSIX shell; Windows shells take double quotes, and a
-// path there cannot contain one.
-export const shellArg = (value, platform = process.platform) => {
-  if (/^[\w@%+=:,./-]+$/.test(value)) return value;
-  return platform === 'win32' ? `"${value}"` : `'${value.replaceAll("'", "'\\''")}'`;
-};
+/**
+ * `value` as one argument of a command to paste, or null when no quoting is safe. Single quotes keep
+ * everything as it is in a POSIX shell. On Windows a last backslash would escape the closing quote,
+ * and cmd and PowerShell expand `%x%` and `$x` inside double quotes too.
+ */
+export function shellArg(value, platform = process.platform) {
+  const isWindows = platform === 'win32';
+  if (isWindows && /[%$`]/.test(value)) return null;
+  const path = isWindows ? value.replaceAll('\\', '/') : value;
+  if (/^[\w+=:./-]+$/.test(path)) return path;
+  return isWindows ? `"${path}"` : `'${path.replaceAll("'", "'\\''")}'`;
+}
 
 // What still looks wrong once shadcn is done, and the one command that fixes it.
 function reportStylesheets(stylesheets, { log, opts }) {
-  const directory = opts.cwd ? ` --cwd ${shellArg(opts.cwd)}` : '';
+  const directory = opts.cwd && shellArg(opts.cwd);
   for (const { name, path, registry, before, read, losingClasses, alsoReplaced } of stylesheets) {
     const fix = (names) => {
       const dependencies = alsoReplaced(names);
       return (
         `  This replaces the files of ${names.join(', ')}` +
         (dependencies.length ? `, and of ${dependencies.join(', ')}, which they use` : '') +
-        `. Your edits to them are lost:\n\n` +
-        `  npx wideset add ${names.join(' ')} --overwrite${directory}`
+        `. Your edits to them are lost` +
+        (directory === null ? `. Run it in ${opts.cwd}` : '') +
+        `:\n\n  npx wideset add ${names.join(' ')} --overwrite` +
+        (directory ? ` --cwd ${directory}` : '')
       );
     };
     const current = read();
@@ -325,14 +336,13 @@ function reportStylesheets(stylesheets, { log, opts }) {
     }
     if (isSameText(current, registry)) continue;
     const incomplete = losingClasses(registry, current);
-    if (!incomplete.length) {
-      log(`\n· ${path}: differs from the registry's version, left as it is`);
-      continue;
-    }
     const outdated = losingClasses(current, registry);
     log(
-      `\n! ${path} is out of date: it lacks classes used by ${incomplete.join(', ')}, ` +
-        `which may look wrong.\n` +
+      (incomplete.length
+        ? `\n! ${path} is out of date: it lacks classes used by ${incomplete.join(', ')}, ` +
+          `which may look wrong.\n`
+        : `\n· ${path}: differs from the registry's version, left as it is. ` +
+          `No missing class was found; if a component looks wrong, update it.\n`) +
         (outdated.length
           ? `  Update it together with ${outdated.join(', ')}, written for the old one.\n`
           : '') +
