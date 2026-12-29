@@ -1,6 +1,6 @@
 import type * as RadixAccordion from '@radix-ui/react-accordion';
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, HTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
@@ -38,10 +38,10 @@ export type AccordionTriggerProps = ComponentProps<typeof RadixAccordion.Trigger
 export type AccordionContentProps = ComponentProps<typeof RadixAccordion.Content>;
 
 /** Props for `Accordion.Title` — the trigger's main text. */
-export type AccordionTitleProps = HTMLAttributes<HTMLDivElement>;
+export type AccordionTitleProps = ComponentProps<'div'>;
 
 /** Props for `Accordion.Caption` — secondary text rendered under the title. */
-export type AccordionCaptionProps = HTMLAttributes<HTMLDivElement>;
+export type AccordionCaptionProps = ComponentProps<'div'>;
 
 /** An icon rendered within `Accordion`. */
 export type AccordionIconProps = RemixiconProps & {
@@ -57,9 +57,7 @@ export type AccordionProps = ComponentProps<typeof RadixAccordion.Root> &
     headingLevel?: 2 | 3 | 4 | 5 | 6;
   };
 
-export type AccordionWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<AccordionProps> & React.RefAttributes<HTMLDivElement>
-> & {
+export type AccordionWithSubComponents = React.FC<AccordionProps> & {
   displayName?: string;
   Item: typeof AccordionItem;
   Content: typeof AccordionContent;

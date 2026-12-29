@@ -119,7 +119,7 @@ function resolveLocal(fromFile, spec, root) {
 
 // Components, contexts and hooks run in the browser. Variants, types, logic and cn() do not touch
 // React at runtime and stay importable from a Server Component (`buttonVariants()`, `cn()`).
-const REACT_RUNTIME = /\b(createContext|forwardRef|use[A-Z]\w*)\s*[(<]/;
+const REACT_RUNTIME = /\b(createContext|use[A-Z]\w*)\s*[(<]/;
 export function needsClientDirective(file, source) {
   if (/\.(types|variants)\.ts$/.test(file)) return false;
   return file.endsWith('.tsx') || REACT_RUNTIME.test(source);

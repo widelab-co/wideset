@@ -1,12 +1,12 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from 'react';
+import type { ComponentProps, MouseEventHandler, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ButtonIconProps } from './Button.types';
 import type { iconButtonVariants } from './IconButton.variants';
 
 /** An icon-only action button; provide an accessible name. */
-export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+export type IconButtonProps = ComponentProps<'button'> &
   MotionProps &
   VariantProps<typeof iconButtonVariants> & {
     /** Accessible action name. Provide this or `aria-labelledby`. */

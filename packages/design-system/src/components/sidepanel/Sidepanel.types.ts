@@ -1,6 +1,6 @@
 import type * as SidepanelPrimitive from '@radix-ui/react-dialog';
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentPropsWithoutRef, HTMLAttributes, ReactElement } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { sidepanelPanelVariants } from './Sidepanel.variants';
@@ -8,41 +8,40 @@ import type { sidepanelPanelVariants } from './Sidepanel.variants';
 export type SidepanelProps = SidepanelPrimitive.DialogProps;
 
 /** Props for the Sidepanel panel surface. Controls which edge it slides in from and its size. */
-export type SidepanelPanelProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Content> &
+export type SidepanelPanelProps = ComponentProps<typeof SidepanelPrimitive.Content> &
   VariantProps<typeof sidepanelPanelVariants> &
   MotionProps & {
     /** DOM container for the panel and its scrim. Defaults to `document.body`. */
-    portalContainer?: ComponentPropsWithoutRef<typeof SidepanelPrimitive.Portal>['container'];
+    portalContainer?: ComponentProps<typeof SidepanelPrimitive.Portal>['container'];
   };
 
 /** The backdrop behind the dialog surface. */
-export type SidepanelOverlayProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Overlay> &
-  MotionProps;
+export type SidepanelOverlayProps = ComponentProps<typeof SidepanelPrimitive.Overlay> & MotionProps;
 
 /** Props for the Sidepanel scrollable content area. */
-export type SidepanelContentProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SidepanelContentProps = React.ComponentProps<'div'> & {
   /** Additional className applied to the ScrollArea wrapper (outer element). */
   wrapperClassName?: string;
 };
 
 /** Props for the Sidepanel header. */
-export type SidepanelHeaderProps = HTMLAttributes<HTMLDivElement> & {
+export type SidepanelHeaderProps = ComponentProps<'div'> & {
   /** Draws the divider separating the header from the content. Defaults to `true`. */
   divider?: boolean;
 };
 
 /** Props for the Sidepanel footer. */
-export type SidepanelFooterProps = HTMLAttributes<HTMLDivElement> & {
+export type SidepanelFooterProps = ComponentProps<'div'> & {
   /** Draws the divider separating the footer from the content. Defaults to `true`. */
   divider?: boolean;
 };
 
 /** Props for `Sidepanel.Trigger` — the Radix Dialog trigger. */
-export type SidepanelTriggerProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Trigger>;
+export type SidepanelTriggerProps = ComponentProps<typeof SidepanelPrimitive.Trigger>;
 
 /** A styled close icon button or a caller-provided control. */
 export type SidepanelCloseProps = Omit<
-  ComponentPropsWithoutRef<typeof SidepanelPrimitive.Close>,
+  ComponentProps<typeof SidepanelPrimitive.Close>,
   'asChild' | 'children'
 > &
   (
@@ -56,12 +55,10 @@ export type SidepanelCloseProps = Omit<
   );
 
 /** Props for `Sidepanel.Title`. */
-export type SidepanelTitleProps = ComponentPropsWithoutRef<typeof SidepanelPrimitive.Title>;
+export type SidepanelTitleProps = ComponentProps<typeof SidepanelPrimitive.Title>;
 
 /** Props for `Sidepanel.Description`. */
-export type SidepanelDescriptionProps = ComponentPropsWithoutRef<
-  typeof SidepanelPrimitive.Description
->;
+export type SidepanelDescriptionProps = ComponentProps<typeof SidepanelPrimitive.Description>;
 
 /** Props for the action group inside `Sidepanel.Header`. */
-export type SidepanelActionsProps = HTMLAttributes<HTMLDivElement>;
+export type SidepanelActionsProps = ComponentProps<'div'>;

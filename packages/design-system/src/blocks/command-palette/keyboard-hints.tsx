@@ -1,6 +1,6 @@
 import type { RemixiconComponentType } from '@remixicon/react';
 import { Button, IconButton } from '@wideset/react';
-import { forwardRef, type MouseEvent, type ReactNode } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 
 /** One hint: the keys, then what they do. */
 export function Hint({ keys, children }: { keys: ReactNode; children: string }) {
@@ -18,37 +18,36 @@ type KeyButtonProps = (
   | { icon: RemixiconComponentType; name: string; children?: never }
   | { icon?: never; name?: never; children: string }
 ) & {
+  ref?: Ref<HTMLButtonElement>;
   onClick?: () => void;
 };
 
-export const KeyButton = forwardRef<HTMLButtonElement, KeyButtonProps>(
-  ({ icon, name, children, onClick, ...props }, ref) =>
-    icon ? (
-      <IconButton
-        ref={ref}
-        icon={icon}
-        aria-label={name}
-        size="xs"
-        variant="secondary"
-        preset="border"
-        tabIndex={-1}
-        onMouseDown={keepFocus}
-        onClick={onClick}
-        {...props}
-      />
-    ) : (
-      <Button
-        ref={ref}
-        size="xs"
-        variant="secondary"
-        preset="border"
-        tabIndex={-1}
-        onMouseDown={keepFocus}
-        onClick={onClick}
-        {...props}
-      >
-        {children}
-      </Button>
-    ),
-);
+export const KeyButton = ({ ref, icon, name, children, onClick, ...props }: KeyButtonProps) =>
+  icon ? (
+    <IconButton
+      ref={ref}
+      icon={icon}
+      aria-label={name}
+      size="xs"
+      variant="secondary"
+      preset="border"
+      tabIndex={-1}
+      onMouseDown={keepFocus}
+      onClick={onClick}
+      {...props}
+    />
+  ) : (
+    <Button
+      ref={ref}
+      size="xs"
+      variant="secondary"
+      preset="border"
+      tabIndex={-1}
+      onMouseDown={keepFocus}
+      onClick={onClick}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
 KeyButton.displayName = 'KeyButton';

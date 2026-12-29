@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -6,7 +5,7 @@ import { useChipContext } from './Chip.context';
 import type { ChipIconProps } from './Chip.types';
 import { chipIconSlotVariants, chipIconVariants } from './Chip.variants';
 
-const ChipIcon = forwardRef<SVGSVGElement, ChipIconProps>(({ className, icon, ...props }, ref) => {
+const ChipIcon = ({ ref, className, icon, ...props }: ChipIconProps) => {
   const { size, variant, style } = useChipContext();
 
   return (
@@ -21,7 +20,7 @@ const ChipIcon = forwardRef<SVGSVGElement, ChipIconProps>(({ className, icon, ..
       />
     </span>
   );
-});
+};
 
 ChipIcon.displayName = 'Chip.Icon';
 

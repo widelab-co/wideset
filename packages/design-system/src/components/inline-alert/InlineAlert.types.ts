@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 
 import type { ButtonProps } from '../button/Button.types';
 import type { inlineAlertVariants } from './InlineAlert.variants';
@@ -19,10 +13,7 @@ export type InlineAlertOrientation = NonNullable<
 >;
 
 /** Persistent feedback within a page section. */
-export type InlineAlertProps = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'children' | 'className' | 'title'
-> &
+export type InlineAlertProps = Omit<ComponentProps<'div'>, 'children' | 'className' | 'title'> &
   VariantProps<typeof inlineAlertVariants> & {
     /** Additional CSS classes merged with the alert root element. */
     className?: string;
@@ -39,13 +30,13 @@ export type InlineAlertProps = Omit<
   };
 
 /** The primary title text. */
-export type InlineAlertTitleProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+export type InlineAlertTitleProps = Omit<ComponentProps<'span'>, 'children'> & {
   /** Short heading content rendered above or before the alert message. Renders nothing when empty. */
   children: ReactNode;
 };
 
 /** The message displayed inside the feedback surface. */
-export type InlineAlertMessageProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+export type InlineAlertMessageProps = Omit<ComponentProps<'span'>, 'children'> & {
   /** Main inline message content. Renders nothing when empty. */
   children: ReactNode;
 };
@@ -57,16 +48,8 @@ export type InlineAlertMessageProps = Omit<HTMLAttributes<HTMLSpanElement>, 'chi
  */
 export interface InlineAlertActionProps extends ButtonProps {}
 
-export type InlineAlertWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<InlineAlertProps> & RefAttributes<HTMLDivElement>
-> & {
-  Title: ForwardRefExoticComponent<
-    PropsWithoutRef<InlineAlertTitleProps> & RefAttributes<HTMLSpanElement>
-  >;
-  Message: ForwardRefExoticComponent<
-    PropsWithoutRef<InlineAlertMessageProps> & RefAttributes<HTMLSpanElement>
-  >;
-  Action: ForwardRefExoticComponent<
-    PropsWithoutRef<InlineAlertActionProps> & RefAttributes<HTMLButtonElement>
-  >;
+export type InlineAlertWithSubComponents = FC<InlineAlertProps> & {
+  Title: FC<InlineAlertTitleProps>;
+  Message: FC<InlineAlertMessageProps>;
+  Action: FC<InlineAlertActionProps>;
 };

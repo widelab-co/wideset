@@ -2,11 +2,8 @@ import type { VariantProps } from 'class-variance-authority';
 import type {
   ChangeEventHandler,
   ComponentProps,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  InputHTMLAttributes,
+  FC,
   MouseEventHandler,
-  PropsWithoutRef,
   ReactNode,
   Ref,
   RefAttributes,
@@ -36,7 +33,7 @@ export type TextInputContextValue = {
    * a number: in a `type="number"` field React then compares by value and keeps a half-typed
    * decimal such as `1.0`. `NaN`, which `valueAsNumber` gives for an empty field, becomes `''`.
    */
-  currentValue: NonNullable<InputHTMLAttributes<HTMLInputElement>['value']>;
+  currentValue: NonNullable<ComponentProps<'input'>['value']>;
   /**
    * The input's change handler: syncs the uncontrolled mirror, then calls the
    * root's `onChange`. The clear button reaches it through a real `input` event
@@ -46,8 +43,8 @@ export type TextInputContextValue = {
   motion: boolean;
   /** Input props given to the root; `TextInput.Input` spreads them under its own. */
   inputProps?: Omit<
-    InputHTMLAttributes<HTMLInputElement>,
-    'size' | 'defaultValue' | 'value' | 'onChange'
+    ComponentProps<'input'>,
+    'ref' | 'size' | 'defaultValue' | 'value' | 'onChange'
   >;
   /** The ref given to the root; `TextInput.Input` attaches it beside `inputRef`. */
   forwardedInputRef?: Ref<HTMLInputElement>;
@@ -57,7 +54,7 @@ export type TextInputContextValue = {
  * `defaultValue` is omitted: without `value` the field keeps its own value,
  * starting empty. To start with a value, control it with `value` + `onChange`.
  */
-export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'defaultValue'> &
+export type TextInputProps = Omit<ComponentProps<'input'>, 'size' | 'defaultValue'> &
   MotionProps &
   VariantProps<typeof textInputVariants> & {
     /** Layout/context overrides for the outer container. Visual styling goes through `variant`, `preset` and `size`. */
@@ -70,9 +67,7 @@ export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' 
     children?: ReactNode;
   };
 
-export type TextInputWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<TextInputProps> & RefAttributes<HTMLInputElement>
-> & {
+export type TextInputWithSubComponents = FC<TextInputProps> & {
   Prefix: typeof TextInputPrefix;
   Suffix: typeof TextInputSuffix;
   Input: typeof TextInputInput;
@@ -87,7 +82,7 @@ export type TextInputWithSubComponents = ForwardRefExoticComponent<
  * frame and `TextInput.ClearButton` read it: set `value`, `disabled` and `readOnly` there.
  */
 export type TextInputInputProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentProps<'input'>,
   'size' | 'defaultValue' | 'value' | 'disabled' | 'readOnly' | 'onChange'
 > & {
   /** Set `value` on `TextInput`. */
@@ -102,7 +97,7 @@ export type TextInputInputProps = Omit<
   className?: string;
 };
 
-export type TextInputInfoProps = HTMLAttributes<HTMLDivElement> &
+export type TextInputInfoProps = ComponentProps<'div'> &
   VariantProps<typeof textInputInfoVariants> & {
     position: 'prefix' | 'suffix';
     /**
@@ -124,7 +119,7 @@ export type TextInputIconButtonProps = ComponentProps<typeof IconButton>;
 export type TextInputButtonProps = ComponentProps<typeof Button>;
 
 /** An icon rendered within `TextInput`. */
-export type TextInputIconProps = {
+export type TextInputIconProps = RefAttributes<SVGSVGElement> & {
   /** The icon to render inside a `TextInput.Prefix` / `TextInput.Suffix`. Sized automatically from the input's `size`. */
   icon: IconSource;
   /** Layout/context overrides for the icon. */

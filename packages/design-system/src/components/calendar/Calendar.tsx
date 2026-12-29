@@ -17,6 +17,7 @@ import {
 } from './Calendar.variants';
 import { CalendarFooter } from './CalendarFooter';
 import { CalendarMonthCaption } from './CalendarMonthCaption';
+import { CalendarRoot } from './CalendarRoot';
 
 const getInitialDate = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
   if (defaultMonth) return defaultMonth;
@@ -44,6 +45,7 @@ const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | unde
 const todayOutsideView = (month: Date) => subMonths(month, 2);
 
 const Calendar = ({
+  ref,
   className,
   classNames,
   showOutsideDays = false,
@@ -144,6 +146,7 @@ const Calendar = ({
       monthGridLabels,
       yearGridLabels,
       motion,
+      ref,
     }),
     [
       bounds,
@@ -157,6 +160,7 @@ const Calendar = ({
       monthGridLabels,
       yearGridLabels,
       motion,
+      ref,
     ],
   );
 
@@ -181,6 +185,7 @@ const Calendar = ({
         )}
         components={{
           MonthCaption: CalendarMonthCaption,
+          Root: CalendarRoot,
           ...components,
         }}
         footer={footer && <CalendarFooter footer={footer} />}

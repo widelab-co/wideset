@@ -1,5 +1,4 @@
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { TileCheckboxProps } from './Tile.types';
@@ -17,10 +16,15 @@ import { TileBody } from './TileBody';
  * Put a `Tile.Indicator` inside for the visual, never a real `Switch` or
  * `Checkbox`, which would nest one control inside another.
  */
-const TileCheckbox = React.forwardRef<
-  React.ComponentRef<typeof CheckboxPrimitive.Root>,
-  TileCheckboxProps
->(({ className, children, description, icon, title, ...props }, ref) => (
+const TileCheckbox = ({
+  ref,
+  className,
+  children,
+  description,
+  icon,
+  title,
+  ...props
+}: TileCheckboxProps) => (
   <CheckboxPrimitive.Root
     ref={ref}
     data-slot="tile-checkbox"
@@ -31,7 +35,7 @@ const TileCheckbox = React.forwardRef<
       {children}
     </TileBody>
   </CheckboxPrimitive.Root>
-));
+);
 
 TileCheckbox.displayName = 'Tile.Checkbox';
 

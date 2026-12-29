@@ -1,19 +1,11 @@
-import type {
-  ButtonHTMLAttributes,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  LabelHTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 
 import type { FieldLabelAside } from './FieldLabelAside';
 import type { FieldLabelRequiredIndicator } from './FieldLabelRequiredIndicator';
 import type { FieldLabelSuffix } from './FieldLabelSuffix';
 import type { FieldLabelTooltip } from './FieldLabelTooltip';
 
-export type FieldLabelProps = LabelHTMLAttributes<HTMLLabelElement> & {
+export type FieldLabelProps = ComponentProps<'label'> & {
   children?: ReactNode;
   /** Shows `FieldLabel.RequiredIndicator`. Set `required` on the control as well. */
   required?: boolean;
@@ -22,22 +14,20 @@ export type FieldLabelProps = LabelHTMLAttributes<HTMLLabelElement> & {
 export type FieldLabelContextValue = { required: boolean };
 
 /** Draws `*` (`aria-hidden`) when the label is `required`; nothing otherwise. */
-export type FieldLabelRequiredIndicatorProps = HTMLAttributes<HTMLSpanElement>;
+export type FieldLabelRequiredIndicatorProps = ComponentProps<'span'>;
 
-export type FieldLabelSuffixProps = HTMLAttributes<HTMLSpanElement>;
+export type FieldLabelSuffixProps = ComponentProps<'span'>;
 
-export type FieldLabelTooltipProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
+export type FieldLabelTooltipProps = Omit<ComponentProps<'button'>, 'children'> & {
   /** Tooltip content. */
   children?: ReactNode;
   /** Defaults to `'More information'`. */
   'aria-label'?: string;
 };
 
-export type FieldLabelAsideProps = HTMLAttributes<HTMLDivElement>;
+export type FieldLabelAsideProps = ComponentProps<'div'>;
 
-export type FieldLabelWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<FieldLabelProps> & RefAttributes<HTMLLabelElement>
-> & {
+export type FieldLabelWithSubComponents = FC<FieldLabelProps> & {
   RequiredIndicator: typeof FieldLabelRequiredIndicator;
   Suffix: typeof FieldLabelSuffix;
   Tooltip: typeof FieldLabelTooltip;

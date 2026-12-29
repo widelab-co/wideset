@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { AriaAttributes } from 'react';
+import type { AriaAttributes, RefAttributes } from 'react';
 import type { Matcher, PropsBase, PropsSingle } from 'react-day-picker';
 
 import type { MotionProps } from '../../motion/Motion.types';
@@ -11,7 +11,8 @@ type DatePickerVariants = Pick<
 >;
 
 /** A single date picker with an anchored calendar. */
-export type DatePickerProps = DatePickerVariants &
+export type DatePickerProps = RefAttributes<HTMLButtonElement> &
+  DatePickerVariants &
   MotionProps &
   Omit<
     PropsBase,
@@ -49,6 +50,7 @@ export type DatePickerProps = DatePickerVariants &
 /** The control that opens or toggles the associated content. */
 export type DatePickerTriggerProps = Pick<
   DatePickerProps,
+  | 'ref'
   | 'className'
   | 'id'
   | 'aria-label'

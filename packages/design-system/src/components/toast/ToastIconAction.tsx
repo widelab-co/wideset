@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -12,23 +11,21 @@ import { toastDismissVariants } from './Toast.variants';
  * X). Styled identically to the dismiss button; forwards its ref and props so
  * it can host `DropdownMenu.Trigger asChild`.
  */
-const ToastIconAction = forwardRef<HTMLButtonElement, ToastIconActionProps>(
-  ({ className, ...props }, ref) => {
-    const { status, variant } = useToastState();
+const ToastIconAction = ({ ref, className, ...props }: ToastIconActionProps) => {
+  const { status, variant } = useToastState();
 
-    return (
-      <IconButton
-        ref={ref}
-        data-slot="toast-icon-action"
-        preset="ghost"
-        variant={variant === 'expanded' ? 'secondary' : 'inverse'}
-        size="sm"
-        className={cn(toastDismissVariants({ status, variant }), className)}
-        {...props}
-      />
-    );
-  },
-);
+  return (
+    <IconButton
+      ref={ref}
+      data-slot="toast-icon-action"
+      preset="ghost"
+      variant={variant === 'expanded' ? 'secondary' : 'inverse'}
+      size="sm"
+      className={cn(toastDismissVariants({ status, variant }), className)}
+      {...props}
+    />
+  );
+};
 
 ToastIconAction.displayName = 'Toast.IconAction';
 

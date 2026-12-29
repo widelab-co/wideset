@@ -3,10 +3,14 @@ import { cn } from 'src/lib/utils';
 
 import { useRadioButtonContext } from './RadioButton.context';
 
-export const RadioButtonDescription = React.forwardRef<
-  HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement>
->(({ children, className, id, onClick, ...props }, ref) => {
+export const RadioButtonDescription = ({
+  ref,
+  children,
+  className,
+  id,
+  onClick,
+  ...props
+}: React.ComponentProps<'span'>) => {
   const { disabled, id: radioId, registerDescription } = useRadioButtonContext();
   const fallbackId = React.useId();
   const descriptionId = id ?? `${fallbackId}-description`;
@@ -38,6 +42,6 @@ export const RadioButtonDescription = React.forwardRef<
       {children}
     </span>
   );
-});
+};
 
 RadioButtonDescription.displayName = 'RadioButton.Description';

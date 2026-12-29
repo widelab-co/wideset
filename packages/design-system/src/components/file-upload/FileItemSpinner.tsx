@@ -1,11 +1,11 @@
-import type { SVGProps } from 'react';
+import type { ComponentProps } from 'react';
 
 /**
  * Two-tone loading spinner: a 40%-opacity ring with a solid quarter arc on top.
  * Kept local because Remix Icon has no two-tone loader — every `Ri*` spinner is
  * a single flat shape, which reads very differently once it is animating.
  */
-const FileItemSpinner = (props: SVGProps<SVGSVGElement>) => (
+const FileItemSpinner = (props: ComponentProps<'svg'>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="1em"

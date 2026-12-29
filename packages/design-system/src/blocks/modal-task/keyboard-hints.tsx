@@ -5,7 +5,7 @@ import {
   RiArrowUpLine,
 } from '@remixicon/react';
 import { Button, IconButton, Modal } from '@wideset/react';
-import { forwardRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactNode, Ref } from 'react';
 
 type Step = 1 | -1;
 
@@ -75,39 +75,38 @@ type KeyButtonProps = (
   | { icon: RemixiconComponentType; name: string; children?: never }
   | { icon?: never; name?: never; children: string }
 ) & {
+  ref?: Ref<HTMLButtonElement>;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-const KeyButton = forwardRef<HTMLButtonElement, KeyButtonProps>(
-  ({ icon, name, children, onClick, ...props }, ref) =>
-    icon ? (
-      <IconButton
-        ref={ref}
-        icon={icon}
-        aria-label={name}
-        size="xs"
-        variant="secondary"
-        preset="border"
-        tabIndex={-1}
-        onMouseDown={keepFocus}
-        onClick={onClick}
-        {...props}
-      />
-    ) : (
-      <Button
-        ref={ref}
-        size="xs"
-        variant="secondary"
-        preset="border"
-        tabIndex={-1}
-        onMouseDown={keepFocus}
-        onClick={onClick}
-        {...props}
-      >
-        {children}
-      </Button>
-    ),
-);
+const KeyButton = ({ ref, icon, name, children, onClick, ...props }: KeyButtonProps) =>
+  icon ? (
+    <IconButton
+      ref={ref}
+      icon={icon}
+      aria-label={name}
+      size="xs"
+      variant="secondary"
+      preset="border"
+      tabIndex={-1}
+      onMouseDown={keepFocus}
+      onClick={onClick}
+      {...props}
+    />
+  ) : (
+    <Button
+      ref={ref}
+      size="xs"
+      variant="secondary"
+      preset="border"
+      tabIndex={-1}
+      onMouseDown={keepFocus}
+      onClick={onClick}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
 KeyButton.displayName = 'KeyButton';
 
 /** Places where the arrows already mean something: a list, a choice, tabs, a menu, a number. */

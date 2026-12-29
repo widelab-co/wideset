@@ -36,22 +36,29 @@ function labelBareText(children: React.ReactNode) {
   return out;
 }
 
-const StatusBadge = React.forwardRef<HTMLDivElement, StatusBadgeProps>(
-  ({ children, color, size, className, emphasis, shape, ...props }, ref) => {
-    return (
-      <StatusBadgeContext value={{ size }}>
-        <div
-          ref={ref}
-          data-slot="status-badge"
-          className={cn(statusBadgeVariants({ color, size, emphasis, shape }), className)}
-          {...props}
-        >
-          {labelBareText(children)}
-        </div>
-      </StatusBadgeContext>
-    );
-  },
-) as StatusBadgeWithSubComponents;
+const StatusBadge = (({
+  ref,
+  children,
+  color,
+  size,
+  className,
+  emphasis,
+  shape,
+  ...props
+}: StatusBadgeProps) => {
+  return (
+    <StatusBadgeContext value={{ size }}>
+      <div
+        ref={ref}
+        data-slot="status-badge"
+        className={cn(statusBadgeVariants({ color, size, emphasis, shape }), className)}
+        {...props}
+      >
+        {labelBareText(children)}
+      </div>
+    </StatusBadgeContext>
+  );
+}) as StatusBadgeWithSubComponents;
 
 StatusBadge.displayName = 'StatusBadge';
 StatusBadge.Icon = StatusBadgeIcon;
