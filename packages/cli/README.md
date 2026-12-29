@@ -28,7 +28,8 @@ and installs the rest. `--overwrite` replaces every file without asking. All com
 compiled stylesheet, `styles/wideset.css`. `add` updates it when you have not edited it and no
 installed component needs the old one. Otherwise it keeps the file and, when components lack classes,
 names them and prints the command that updates them. That command uses `--overwrite`, which also
-replaces the shared files those components depend on.
+replaces the shared files those components depend on. The check reads class names from the source, so
+it can miss one that is put together at runtime: look over your components after an update.
 
 Blocks land under `blocks/wideset/<id>/` relative to the project's source directory. Import
 the default export from `@/blocks/wideset/<id>`. Browse the install commands and files in

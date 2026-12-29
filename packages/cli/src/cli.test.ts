@@ -586,6 +586,16 @@ describe('wideset add and the stylesheet', () => {
       ],
     },
     {
+      name: 'preflight',
+      type: 'registry:item',
+      files: [{ target: 'styles/wideset-preflight.css', content: '*{}' }],
+    },
+    {
+      name: 'font',
+      type: 'registry:item',
+      files: [{ target: 'styles/wideset-font.css', content: '' }],
+    },
+    {
       name: 'utils',
       type: 'registry:lib',
       files: [{ target: 'lib/wideset/utils.ts', content: '' }],
@@ -604,14 +614,17 @@ describe('wideset add and the stylesheet', () => {
   ) {
     const out: string[] = [];
     const calls: { args: string[]; keepFiles?: boolean }[] = [];
-    const install = (name: string, overwrite: boolean) => {
+    const install = (project: string, name: string, overwrite: boolean) => {
       const item = itemNamed(name);
+      const srcDir = existsSync(join(project, 'src')) ? 'src' : '.';
       for (const { target, content } of item.files) {
-        const isNew = !existsSync(join(dir, 'src', target));
-        if (isNew || overwrite || answer === 'y') write(`src/${target}`, content);
+        const file = join(project, srcDir, target);
+        if (existsSync(file) && !overwrite && answer !== 'y') continue;
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, content);
       }
       for (const dependency of 'registryDependencies' in item ? item.registryDependencies! : []) {
-        install(dependency.slice(REGISTRY.length + 1).replace(/\.json$/, ''), overwrite);
+        install(project, dependency.slice(REGISTRY.length + 1).replace(/\.json$/, ''), overwrite);
       }
     };
     const code = await main(['add', ...argv], {
@@ -619,11 +632,16 @@ describe('wideset add and the stylesheet', () => {
       env: {},
       log: (line: string) => out.push(line),
       error: (line: string) => out.push(line),
-      runShadcn: async (args: string[], { keepFiles }: { keepFiles?: boolean }) => {
+      runShadcn: async (
+        args: string[],
+        { cwd: project, keepFiles }: { cwd: string; keepFiles?: boolean },
+      ) => {
         calls.push({ args, keepFiles });
         args
           .filter((arg) => arg.startsWith('@wideset/'))
-          .forEach((arg) => install(arg.slice('@wideset/'.length), args.includes('--overwrite')));
+          .forEach((arg) =>
+            install(project, arg.slice('@wideset/'.length), args.includes('--overwrite')),
+          );
       },
       fetchImpl,
       interactive,
@@ -703,6 +721,52 @@ describe('wideset add and the stylesheet', () => {
     expect(out).not.toContain('!');
   });
 
+  it('prints the command for a stylesheet that only differs, with all it replaces', async () => {
+    write(CSS, stamped(CURRENT));
+    write(BLOCKS_CSS, `${stamped('.md\\:grid{}')}.mine{}`);
+    const { out } = await add(['block-home']);
+    expect(out).toContain(`· ${BLOCKS_CSS}: differs from the registry's version`);
+    expect(out).toContain('replaces the files of block-styles, and of styles, which they use');
+    expect(out).toContain('npx wideset add block-styles --overwrite');
+  });
+
+  it('adds the components that need the old stylesheet to that command', async () => {
+    write(CSS, stamped('.flex{}.tabs-old{}.alert-grid{}'));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    const { out } = await add(['alert']);
+    expect(out).toContain(`· ${CSS}`);
+    expect(out).toContain('npx wideset add styles tabs --overwrite');
+  });
+
+  it('keeps edited stylesheets when it sets the project up first', async () => {
+    const edited = `${stamped(OLD)}.mine{}`;
+    write('components.json', '{}');
+    write('tsconfig.json', '{}');
+    write(CSS, edited);
+    write('src/styles/wideset-preflight.css', '*{}.mine{}');
+    const { code, out } = await add(['alert', '--yes', '--registry', REGISTRY]);
+    expect(code).toBe(0);
+    expect(read(CSS)).toBe(edited);
+    expect(read('src/styles/wideset-preflight.css')).toBe('*{}.mine{}');
+    expect(out).toContain('npx wideset add styles --overwrite');
+  });
+
+  it('names the directory when a Windows shell cannot take it as an argument', async () => {
+    write(CSS, OLD);
+    const { platform } = process;
+    const cwd = join(dir, '..');
+    const named = `${basename(dir)}/$x/..`;
+    mkdirSync(join(dir, '$x'));
+    Object.defineProperty(process, 'platform', { value: 'win32' });
+    try {
+      const { out } = await add(['alert', '--cwd', named], { cwd });
+      expect(out).toContain(`Run it in ${named}`);
+      expect(out).toMatch(/npx wideset add styles --overwrite$/m);
+    } finally {
+      Object.defineProperty(process, 'platform', { value: platform });
+    }
+  });
+
   it('leaves the stylesheet alone for an item that does not use it', async () => {
     write(CSS, stamped(OLD));
     const { out } = await add(['utils']);
@@ -768,9 +832,10 @@ describe('wideset add and the stylesheet', () => {
     }
     mkdirSync(join(spaced, 'styles'));
     writeFileSync(join(spaced, 'styles/wideset.css'), OLD);
-    mkdirSync(join(spaced, ui, 'alert'), { recursive: true });
-    writeFileSync(join(spaced, ui, 'alert/alert.tsx'), '<div className="alert-grid" />');
-    expect((await add(['alert', '--cwd', 'my app'])).out).toContain(`--cwd ${shellArg('my app')}`);
+    const { out: inSpaced } = await add(['tabs', '--cwd', 'my app']);
+    expect(inSpaced).toContain(`--cwd ${shellArg('my app')}`);
+    expect(existsSync(join(spaced, ui, 'tabs/tabs.tsx'))).toBe(true);
+    expect(existsSync(join(dir, 'src', ui, 'tabs/tabs.tsx'))).toBe(false);
   });
 
   it("answers shadcn's questions itself unless a person is at the terminal", async () => {
@@ -811,8 +876,14 @@ describe('shellArg', () => {
     }
   });
 
-  it('keeps backslashes single on Windows', () => {
-    expect(shellArg('apps\\my web', 'win32')).toBe('"apps\\my web"');
+  it('uses forward slashes on Windows, where a last backslash would escape the quote', () => {
+    expect(shellArg('apps\\web', 'win32')).toBe('apps/web');
+    expect(shellArg('apps\\my web\\', 'win32')).toBe('"apps/my web/"');
+    expect(shellArg('C:\\', 'win32')).toBe('C:/');
+  });
+
+  it('gives up on a Windows path that cmd or PowerShell would expand even in quotes', () => {
+    for (const path of ['%TEMP%', 'my $app', 'a`b']) expect(shellArg(path, 'win32')).toBeNull();
   });
 });
 
@@ -837,7 +908,13 @@ describe('stylesheet checks', () => {
     expect(losing("cva('flex')")).toEqual(['card']);
     expect(losing("const base = 'gap-ws-2 flex';")).toEqual(['card']);
     expect(losing("cn(className, isOpen && 'flex')")).toEqual(['card']);
+    expect(losing("cn(className, 'flex')")).toEqual(['card']);
+    expect(losing("cn(isOpen ? 'flex' : 'gap-ws-2')")).toEqual(['card']);
+    expect(losing("<div className={isOpen ? 'gap-ws-2' : 'flex'} />")).toEqual(['card']);
     expect(losing("<table role={isGrid ? 'flex' : undefined} />")).toEqual([]);
+    expect(losing("cn(layout === 'flex' && 'gap-ws-2')")).toEqual([]);
+    expect(losing("cn(isOpen // Figma's flex row\n ? 'p-ws-2' : 'p-ws-4')")).toEqual([]);
+    expect(losing("cn(cardVariants({ layout: 'flex' }))")).toEqual([]);
     expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
     expect(losing("const label = 'Clear filter';")).toEqual([]);
     expect(losing('const flex = 1;')).toEqual([]);
@@ -854,7 +931,11 @@ describe('stylesheet checks', () => {
     expect(
       losing(map("border: ''", "compoundVariants: [{ preset: 'border', class: 'p-ws-4' }]")),
     ).toEqual([]);
-    expect(losing("const column = { type: 'border' };")).toEqual([]);
+    expect(losing("export const tabsClassNames = { chevron: 'hidden' };")).toEqual(['tabs']);
+    expect(losing("cva('p-ws-2'); const data = { type: 'hidden' };")).toEqual([]);
+    expect(
+      losing(map("border: ''", "compoundVariants: [{ preset: ['border'], class: 'p-ws-4' }]")),
+    ).toEqual([]);
   });
 
   it('finds escaped class names, and skips words in comments, slots and code', () => {
