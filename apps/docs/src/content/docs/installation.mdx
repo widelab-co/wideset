@@ -82,7 +82,8 @@ Then import `@/styles/wideset.css` once at your app's entry point. `wideset init
 for you.
 
 When you add a component later, shadcn asks whether to overwrite `styles.css`. That is
-`styles/wideset.css`: answer yes, or the new component may miss some of its classes. With no
+`styles/wideset.css`: answer yes, or the new component may miss some of its classes. That replaces
+the whole file, so if you edited it, move your styles to another stylesheet first. With no
 terminal to answer in, shadcn stops at that question without an error, so scripts and agents should
 use `npx wideset add`.
 

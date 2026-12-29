@@ -598,7 +598,10 @@ describe('wideset add and the stylesheet', () => {
     return { ok: Boolean(body), status: body ? 200 : 404, json: async () => body };
   }) as unknown as typeof fetch;
 
-  async function add(argv: string[], { interactive = false, answer = 'n', cwd = dir } = {}) {
+  async function add(
+    argv: string[],
+    { interactive = false, answer = 'n', cwd = dir, fetchImpl = registryFetch } = {},
+  ) {
     const out: string[] = [];
     const calls: { args: string[]; keepFiles?: boolean }[] = [];
     const install = (name: string, overwrite: boolean) => {
@@ -622,7 +625,7 @@ describe('wideset add and the stylesheet', () => {
           .filter((arg) => arg.startsWith('@wideset/'))
           .forEach((arg) => install(arg.slice('@wideset/'.length), args.includes('--overwrite')));
       },
-      fetchImpl: registryFetch,
+      fetchImpl,
       interactive,
     });
     return { code, out: out.join('\n'), calls };
@@ -724,6 +727,18 @@ describe('wideset add and the stylesheet', () => {
     expect(read(CSS)).toBe(edited);
   });
 
+  it('keeps an edit saved while it reads the registry', async () => {
+    write(CSS, stamped('.old{}'));
+    write(BLOCKS_CSS, stamped('.old-block{}'));
+    const edited = `${stamped('.old{}')}.mine{}`;
+    const fetchImpl = (async (address: string) => {
+      if (address.endsWith('/block-styles.json')) write(CSS, edited);
+      return registryFetch(address);
+    }) as unknown as typeof fetch;
+    await add(['block-home'], { fetchImpl });
+    expect(read(CSS)).toBe(edited);
+  });
+
   it('keeps the old stylesheet when shared code needs it', async () => {
     write(CSS, stamped('.flex{}.fade-old{}'));
     write('src/lib/wideset/motion.ts', "export const fade = 'fade-old';");
@@ -810,7 +825,23 @@ describe('stylesheet checks', () => {
     expect(isUntouched(css)).toBe(false);
   });
 
-  it('finds escaped class names, and skips words in comments, slots and single words', () => {
+  it('counts a single word as a class only where classes are written', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses(
+        [{ name: 'card', sources: [source] }],
+        '.flex{}.gap-ws-2{}.container{}.filter{}',
+        '.gap-ws-2{}',
+      );
+    expect(losing('<div className="flex" />')).toEqual(['card']);
+    expect(losing("cn('flex', className)")).toEqual(['card']);
+    expect(losing("cva('flex')")).toEqual(['card']);
+    expect(losing("const base = 'gap-ws-2 flex';")).toEqual(['card']);
+    expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
+    expect(losing("const label = 'Clear filter';")).toEqual([]);
+    expect(losing('const flex = 1;')).toEqual([]);
+  });
+
+  it('finds escaped class names, and skips words in comments, slots and code', () => {
     const losing = (source: string) =>
       itemsLosingClasses(
         [{ name: 'card', sources: [source] }],
