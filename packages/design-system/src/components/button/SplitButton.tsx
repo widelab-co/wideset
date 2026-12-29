@@ -60,7 +60,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
   );
 
   return (
-    <ButtonContext.Provider value={{ size, preset }}>
+    <ButtonContext value={{ size, preset }}>
       <DropdownMenu open={open} defaultOpen={defaultOpen} onOpenChange={handleOpenChange}>
         <div data-slot="split-button" className={splitButtonWrapperVariants({ className })}>
           <button
@@ -96,7 +96,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
           </DropdownMenu.Content>
         )}
       </DropdownMenu>
-    </ButtonContext.Provider>
+    </ButtonContext>
   );
 }) as SplitButtonWithSubComponents;
 

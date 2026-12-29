@@ -18,7 +18,7 @@ export const DropdownMenuSubContent = forwardRef<
   const { container, hasExplicitPortal } = useContext(DropdownMenuPortalContext);
 
   const content = (
-    <DropdownMenuPortalContext.Provider value={{ container, hasExplicitPortal: false }}>
+    <DropdownMenuPortalContext value={{ container, hasExplicitPortal: false }}>
       <DropdownMenuPrimitive.SubContent
         ref={ref}
         data-slot="dropdown-menu-sub-content"
@@ -30,7 +30,7 @@ export const DropdownMenuSubContent = forwardRef<
         )}
         {...props}
       />
-    </DropdownMenuPortalContext.Provider>
+    </DropdownMenuPortalContext>
   );
 
   return hasExplicitPortal ? (

@@ -39,7 +39,7 @@ function labelBareText(children: React.ReactNode) {
 const StatusBadge = React.forwardRef<HTMLDivElement, StatusBadgeProps>(
   ({ children, color, size, className, emphasis, shape, ...props }, ref) => {
     return (
-      <StatusBadgeContext.Provider value={{ size }}>
+      <StatusBadgeContext value={{ size }}>
         <div
           ref={ref}
           data-slot="status-badge"
@@ -48,7 +48,7 @@ const StatusBadge = React.forwardRef<HTMLDivElement, StatusBadgeProps>(
         >
           {labelBareText(children)}
         </div>
-      </StatusBadgeContext.Provider>
+      </StatusBadgeContext>
     );
   },
 ) as StatusBadgeWithSubComponents;

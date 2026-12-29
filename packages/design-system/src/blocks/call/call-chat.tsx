@@ -1,7 +1,7 @@
 // TODO(custom): messages written during a call (avatar, name, time, text); Wideset has no message component.
 import { RiSendPlaneLine } from '@remixicon/react';
 import { TextInput } from '@wideset/react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 import type { ChatMessage, Participant } from './data';
 import { formatTime } from './format';
@@ -26,7 +26,7 @@ export function CallChat({ messages, people, onSend }: CallChatProps) {
     if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
   }, [messages.length]);
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!draft.trim()) return;
     onSend(draft.trim());

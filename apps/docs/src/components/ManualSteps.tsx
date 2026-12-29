@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { fileTree, type Folder } from '../lib/fileTree';
 import type { CodeLang } from '../lib/highlight';
 import type { ManualFile, ManualFiles } from '../lib/registry';
+import { trackTab } from '../lib/track';
 import { CodeBlock } from './CodeBlock';
 import TabRow from './TabRow';
 
@@ -140,7 +141,12 @@ export const ManualSteps = ({ files }: { files: ManualFiles }) => (
       </Step>
     )}
     <Step title="Copy component files">
-      <Tabs defaultValue={files.own[0]?.path} size="sm" divider={false}>
+      <Tabs
+        defaultValue={files.own[0]?.path}
+        onValueChange={(path) => trackTab(nameOf(path))}
+        size="sm"
+        divider={false}
+      >
         <TabRow>
           <Tabs.List aria-label="Component files">
             {files.own.map((file) => (

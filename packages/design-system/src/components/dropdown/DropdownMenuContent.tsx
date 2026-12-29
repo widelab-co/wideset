@@ -48,9 +48,7 @@ export const DropdownMenuContent = forwardRef<
     };
 
     const content = (
-      <DropdownMenuPortalContext.Provider
-        value={{ container: panelContainer, hasExplicitPortal: false }}
-      >
+      <DropdownMenuPortalContext value={{ container: panelContainer, hasExplicitPortal: false }}>
         <DropdownMenuPrimitive.Content
           ref={ref}
           data-slot="dropdown-menu-content"
@@ -65,11 +63,11 @@ export const DropdownMenuContent = forwardRef<
           )}
           {...props}
         />
-      </DropdownMenuPortalContext.Provider>
+      </DropdownMenuPortalContext>
     );
 
     return (
-      <DropdownMenuContext.Provider value={{ motion }}>
+      <DropdownMenuContext value={{ motion }}>
         <FormFieldControlReset>
           {hasExplicitPortal ? (
             content
@@ -82,7 +80,7 @@ export const DropdownMenuContent = forwardRef<
             </DropdownMenuPrimitive.Portal>
           )}
         </FormFieldControlReset>
-      </DropdownMenuContext.Provider>
+      </DropdownMenuContext>
     );
   },
 );

@@ -22,7 +22,7 @@ const Tag = forwardRef<HTMLDivElement, TagProps>(
     ref,
   ) => {
     return (
-      <TagContext.Provider value={{ size, color }}>
+      <TagContext value={{ size, color }}>
         <div
           className={cn(
             tagVariants({
@@ -41,7 +41,7 @@ const Tag = forwardRef<HTMLDivElement, TagProps>(
         >
           {truncate ? <span className="min-w-0 flex-1 truncate">{children}</span> : children}
         </div>
-      </TagContext.Provider>
+      </TagContext>
     );
   },
 ) as TagWithSubComponents;

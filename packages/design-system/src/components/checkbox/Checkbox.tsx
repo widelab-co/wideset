@@ -80,7 +80,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
       </CheckboxPrimitive.Root>
     );
     return (
-      <CheckboxContext.Provider
+      <CheckboxContext
         value={{
           disabled,
           id: checkboxId,
@@ -121,7 +121,7 @@ const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Ro
         ) : (
           checkboxElement
         )}
-      </CheckboxContext.Provider>
+      </CheckboxContext>
     );
   },
 ) as CheckboxWithVariants;

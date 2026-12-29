@@ -32,7 +32,7 @@ const TableRoot = ({
   const effectiveHasBackground = hasBackground ?? (isSticky ? true : undefined);
 
   return (
-    <TableContext.Provider
+    <TableContext
       value={{
         align,
         flushMargin,
@@ -64,7 +64,7 @@ const TableRoot = ({
       >
         {children}
       </table>
-    </TableContext.Provider>
+    </TableContext>
   );
 };
 

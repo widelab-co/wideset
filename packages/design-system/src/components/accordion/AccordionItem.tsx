@@ -11,7 +11,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
     const { contained } = useAccordionContext();
 
     return (
-      <AccordionItemContext.Provider value={{ disabled }}>
+      <AccordionItemContext value={{ disabled }}>
         <RadixAccordion.Item
           ref={ref}
           disabled={disabled}
@@ -33,7 +33,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
         >
           {children}
         </RadixAccordion.Item>
-      </AccordionItemContext.Provider>
+      </AccordionItemContext>
     );
   },
 );

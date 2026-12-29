@@ -8,7 +8,7 @@ import {
   Select,
   TextInput,
 } from '@wideset/react';
-import type { FormEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 
 import { recipientLabel, recipients, ROUTES, samplePayment, today } from './data';
 import { formatAmount, formatUsd } from './format';
@@ -39,7 +39,7 @@ type PaymentFormProps = {
 export function PaymentForm({ id, values, errors, onChange, onSubmit }: PaymentFormProps) {
   const amount = parseAmount(values.amount);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit();
   };

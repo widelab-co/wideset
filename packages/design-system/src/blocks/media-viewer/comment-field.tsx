@@ -1,6 +1,6 @@
 import { RiSendPlaneLine } from '@remixicon/react';
 import { TextInput } from '@wideset/react';
-import { type FormEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
 import { PEOPLE } from './data';
 import { PersonAvatar } from './person-avatar';
@@ -13,7 +13,7 @@ export function CommentField({ onComment }: { onComment: (text: string) => void 
   const [text, setText] = useState('');
   const me = PEOPLE.maya;
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!text.trim()) return;
     onComment(text.trim());

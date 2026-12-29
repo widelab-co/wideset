@@ -1,5 +1,5 @@
 import { Button, FormField, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -12,7 +12,7 @@ export function InviteColleague({ onInvite }: { onInvite: (email: string) => voi
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string>();
 
-  const submit = (formEvent: FormEvent) => {
+  const submit = (formEvent: SyntheticEvent) => {
     formEvent.preventDefault();
     const value = email.trim();
     if (!value) return setError('Enter their e-mail address.');

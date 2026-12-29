@@ -35,7 +35,7 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
     );
 
     return (
-      <SidebarGroupContext.Provider value={contextValue}>
+      <SidebarGroupContext value={contextValue}>
         <div
           ref={ref}
           data-slot="sidebar-group"
@@ -46,7 +46,7 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
         >
           {children}
         </div>
-      </SidebarGroupContext.Provider>
+      </SidebarGroupContext>
     );
   },
 );

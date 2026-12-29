@@ -28,7 +28,7 @@ const Button = React.forwardRef(
     const motion = useDefaultMotion(defaultMotion);
 
     return (
-      <ButtonContext.Provider value={{ size, preset }}>
+      <ButtonContext value={{ size, preset }}>
         <Comp
           className={cn(
             buttonVariants({ preset, size, variant }),
@@ -43,7 +43,7 @@ const Button = React.forwardRef(
         >
           {children}
         </Comp>
-      </ButtonContext.Provider>
+      </ButtonContext>
     );
   },
 ) as ButtonWithSubComponents;

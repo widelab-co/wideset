@@ -31,7 +31,7 @@ const AppShellTrigger = React.forwardRef<HTMLButtonElement, AppShellTriggerProps
       if (hasMounted) return null;
 
       return (
-        <ButtonContext.Provider value={{ size: 'sm', preset: 'ghost' }}>
+        <ButtonContext value={{ size: 'sm', preset: 'ghost' }}>
           <span
             aria-hidden
             data-slot="app-shell-trigger-placeholder"
@@ -46,7 +46,7 @@ const AppShellTrigger = React.forwardRef<HTMLButtonElement, AppShellTriggerProps
           >
             <ButtonIcon icon={RiSideBarLine} className="text-ws-static-subtle size-ws-9" />
           </span>
-        </ButtonContext.Provider>
+        </ButtonContext>
       );
     }
 

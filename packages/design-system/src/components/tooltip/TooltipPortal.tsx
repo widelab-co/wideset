@@ -4,9 +4,9 @@ import type { TooltipPortalProps } from './Tooltip.types';
 import { TooltipPortalContext } from './TooltipContext';
 
 export const TooltipPortal = (props: TooltipPortalProps) => (
-  <TooltipPortalContext.Provider value>
+  <TooltipPortalContext value>
     <TooltipPrimitive.Portal {...props} />
-  </TooltipPortalContext.Provider>
+  </TooltipPortalContext>
 );
 
 TooltipPortal.displayName = 'Tooltip.Portal';

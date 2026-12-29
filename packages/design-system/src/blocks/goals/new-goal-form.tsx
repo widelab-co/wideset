@@ -1,5 +1,5 @@
 import { DatePicker, FormField, Select, TextInput } from '@wideset/react';
-import { type FormEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
 import { type Goal, type Measure, MEASURES, people, QUARTER, TODAY } from './data';
 import { formatCount } from './format';
@@ -64,7 +64,7 @@ export function NewGoalForm({ id, onAdd }: NewGoalFormProps) {
     }));
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const target = parseTarget(values.target);
     const owner = people.find((person) => person.id === values.owner);

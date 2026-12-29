@@ -1,5 +1,5 @@
 import { Button, FormField, Modal, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 type NameDialogProps = {
   title: string;
@@ -36,7 +36,7 @@ export function NameDialog({
   const [name, setName] = useState(initial);
   const [error, setError] = useState<string>();
 
-  const save = (event: FormEvent) => {
+  const save = (event: SyntheticEvent) => {
     event.preventDefault();
     const value = name.trim();
     if (!value) return setError('Enter a name.');

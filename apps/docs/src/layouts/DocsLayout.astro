@@ -4,6 +4,8 @@ import '@wideset/react/styles';
 import '../styles/docs.css';
 import '../generated/light-scope.css';
 
+import CookieBanner from '../components/CookieBanner.astro';
+import Footer from '../components/Footer.astro';
 import type { SearchItem } from '../components/SearchPalette';
 import { type NavGroup, ProseCopy, SideNav, TopNav } from '../components/parts';
 import { ENTRIES } from '../lib/blocks';
@@ -102,6 +104,8 @@ const searchItems: SearchItem[] = [
     </script>
   </head>
   <body class="docs bg-ws-static-foreground">
+    {/* First in the tab order: fixed to a corner, it would otherwise come after the whole page. */}
+    <CookieBanner />
     <header class="border-ws-static-subtle bg-ws-static-foreground sticky top-0 z-30 flex h-ws-19 items-center border-b px-ws-9 sm:px-ws-14">
       {/* The app icon of the website's navbar, at 2x. */}
       <a
@@ -116,10 +120,11 @@ const searchItems: SearchItem[] = [
     <div
       id="docs-page"
       class:list={[
-        'px-ws-9 sm:px-ws-14',
+        // At least the window under the bar, so a short page's footer sits at the bottom.
+        'flex min-h-[calc(100dvh-3.5rem)] flex-col px-ws-9 sm:px-ws-14',
         !full && 'mx-auto max-w-[95rem]',
         // The left column is the sidebar; a page without rows has none (Themes, a block).
-        nav && 'lg:grid lg:gap-ws-14',
+        nav && 'lg:grid lg:grid-rows-[1fr_auto] lg:gap-x-ws-14',
         nav &&
           // A reading page keeps the rail's column even without a rail, so its content sits at
           // the same x on every such page: the sidebar at the container's left edge, the rail at
@@ -135,12 +140,12 @@ const searchItems: SearchItem[] = [
         // Pulled left by the rows' own padding, so their text sits on the logo's edge.
         <aside
           id="docs-nav"
-          class="docs-nav sticky top-ws-19 -ml-ws-9 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto lg:block"
+          class="docs-nav sticky top-ws-19 row-span-2 -ml-ws-9 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto lg:block"
         >
           <SideNav groups={nav} current={current} placeholder={search} client:load />
         </aside>
       )}
-      <main class="min-w-0 pt-ws-14 pb-ws-23">
+      <main class="min-w-0 flex-1 pt-ws-14 pb-ws-23">
         <div class:list={[!broad && 'mx-auto w-full max-w-[47.5rem]']}>
           <slot />
         </div>
@@ -150,6 +155,7 @@ const searchItems: SearchItem[] = [
           <slot name="rail" />
         </aside>
       )}
+      <Footer />
     </div>
     {/* A narrow window: the pages and the page's own list, opened by the bar's menu button. */}
     <div
