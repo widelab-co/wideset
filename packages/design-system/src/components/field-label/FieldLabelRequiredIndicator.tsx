@@ -1,13 +1,14 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useFieldLabelContext } from './FieldLabel.context';
 import type { FieldLabelRequiredIndicatorProps } from './FieldLabel.types';
 
-export const FieldLabelRequiredIndicator = React.forwardRef<
-  HTMLSpanElement,
-  FieldLabelRequiredIndicatorProps
->(({ className, children = '*', ...props }, ref) => {
+export const FieldLabelRequiredIndicator = ({
+  ref,
+  className,
+  children = '*',
+  ...props
+}: FieldLabelRequiredIndicatorProps) => {
   const { required } = useFieldLabelContext();
   if (!required) return null;
 
@@ -22,6 +23,6 @@ export const FieldLabelRequiredIndicator = React.forwardRef<
       {children}
     </span>
   );
-});
+};
 
 FieldLabelRequiredIndicator.displayName = 'FieldLabel.RequiredIndicator';

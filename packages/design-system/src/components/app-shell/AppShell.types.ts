@@ -13,7 +13,7 @@ import type { AppShellTrigger } from './AppShellTrigger';
 export type AppShellDirection = NonNullable<VariantProps<typeof appShellVariants>['direction']>;
 
 /** Props for the full-height row that holds the `Sidebar` and `AppShell.Main`. */
-export type AppShellProps = React.HTMLAttributes<HTMLDivElement> & {
+export type AppShellProps = React.ComponentProps<'div'> & {
   /**
    * The app's visual direction, chosen once for the whole app. A `Sidebar` inside takes the
    * matching surface on its own; its `surface` prop overrides it.
@@ -34,28 +34,30 @@ export type AppShellProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 /** Props for the page area: a `<main>` styled for the shell's direction. */
-export type AppShellMainProps = React.HTMLAttributes<HTMLElement> & {
-  /**
-   * The page: an optional `AppShell.Header` first, then the page's title and content. `AppShell.Main`
-   * is its only scroll container.
-   */
-  children?: React.ReactNode;
-};
+export type AppShellMainProps = React.HTMLAttributes<HTMLElement> &
+  React.RefAttributes<HTMLElement> & {
+    /**
+     * The page: an optional `AppShell.Header` first, then the page's title and content. `AppShell.Main`
+     * is its only scroll container.
+     */
+    children?: React.ReactNode;
+  };
 
 /**
  * Props for the slim bar at the top of the page: the sidebar's toggle, where you are, and the
  * page's small tools. It stays put while the page scrolls under it.
  */
-export type AppShellHeaderProps = React.HTMLAttributes<HTMLElement> & {
-  /**
-   * `AppShell.Trigger`, then `Breadcrumbs`, then `AppShell.Actions`. Loose text in
-   * the bar takes the crumbs' size and colour (12px, subtle) on its own.
-   */
-  children?: React.ReactNode;
-};
+export type AppShellHeaderProps = React.HTMLAttributes<HTMLElement> &
+  React.RefAttributes<HTMLElement> & {
+    /**
+     * `AppShell.Trigger`, then `Breadcrumbs`, then `AppShell.Actions`. Loose text in
+     * the bar takes the crumbs' size and colour (12px, subtle) on its own.
+     */
+    children?: React.ReactNode;
+  };
 
 /** Props for the group at the far end of `AppShell.Header`. */
-export type AppShellActionsProps = React.HTMLAttributes<HTMLDivElement> & {
+export type AppShellActionsProps = React.ComponentProps<'div'> & {
   /** Small tools for the page: `sm` buttons and icon buttons, an avatar group, a status. */
   children?: React.ReactNode;
 };
@@ -65,10 +67,7 @@ export type AppShellActionsProps = React.HTMLAttributes<HTMLDivElement> & {
  * The `Sidebar` keeps the state: use its `collapsed`, `defaultCollapsed` and `onCollapsedChange`.
  * Renders nothing in a shell without a `Sidebar`.
  */
-export type AppShellTriggerProps = Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'children'
-> & {
+export type AppShellTriggerProps = Omit<React.ComponentProps<'button'>, 'children'> & {
   /** Accessible label used when the sidebar is collapsed (the button expands it). Ignored when `aria-label` is set. @default 'Expand sidebar' */
   expandLabel?: string;
   /** Accessible label used when the sidebar is expanded (the button collapses it). Ignored when `aria-label` is set. @default 'Collapse sidebar' */
@@ -81,9 +80,7 @@ export type AppShellContextValue = {
   sidebar: SidebarContextValue | null;
 };
 
-export type AppShellWithSubComponents = React.ForwardRefExoticComponent<
-  AppShellProps & React.RefAttributes<HTMLDivElement>
-> & {
+export type AppShellWithSubComponents = React.FC<AppShellProps> & {
   Main: typeof AppShellMain;
   Header: typeof AppShellHeader;
   Actions: typeof AppShellActions;

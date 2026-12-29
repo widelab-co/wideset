@@ -112,18 +112,16 @@ export function WorkspaceSidebar({
                 </DropdownMenu.Content>
               </DropdownMenu>
             </div>
-            <TextInput size="sm">
+            <TextInput size="sm" readOnly>
               <TextInput.Prefix inner>
                 <TextInput.Icon icon={RiSearchLine} />
               </TextInput.Prefix>
-              {/* Read-only: it is the palette's door, not a field of its own. */}
               <TextInput.Input
                 type="search"
                 placeholder="Search"
                 aria-label="Search"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Control+K Meta+K"
-                readOnly
                 onClick={onSearch}
                 onKeyDown={(event) => event.key === 'Enter' && onSearch()}
               />

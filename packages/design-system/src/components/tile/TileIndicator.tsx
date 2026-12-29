@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { IndicatorProps } from './Tile.types';
@@ -15,18 +14,16 @@ import { tileIndicatorThumbVariants, tileIndicatorTrackVariants } from './Tile.v
  * `Checkbox.Indicator`: it looks like the control and is not one. It is
  * `aria-hidden` because the tile already announces its own checked state.
  */
-const TileIndicator = React.forwardRef<HTMLDivElement, IndicatorProps>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className={cn(tileIndicatorTrackVariants(), className)}
-      data-slot="tile-indicator"
-      {...props}
-    >
-      <span className={tileIndicatorThumbVariants()} />
-    </div>
-  ),
+const TileIndicator = ({ ref, className, ...props }: IndicatorProps) => (
+  <div
+    ref={ref}
+    aria-hidden="true"
+    className={cn(tileIndicatorTrackVariants(), className)}
+    data-slot="tile-indicator"
+    {...props}
+  >
+    <span className={tileIndicatorThumbVariants()} />
+  </div>
 );
 
 TileIndicator.displayName = 'Tile.Indicator';

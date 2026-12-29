@@ -1,16 +1,12 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
-import { type ComponentRef, forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
 import type { SidepanelCloseProps } from './Sidepanel.types';
 import { sidepanelCloseClassName } from './Sidepanel.variants';
 
-const SidepanelClose = forwardRef<
-  ComponentRef<typeof SidepanelPrimitive.Close>,
-  SidepanelCloseProps
->(({ asChild, className, children, ...props }, ref) =>
+const SidepanelClose = ({ ref, asChild, className, children, ...props }: SidepanelCloseProps) =>
   asChild ? (
     <SidepanelPrimitive.Close
       ref={ref}
@@ -34,8 +30,7 @@ const SidepanelClose = forwardRef<
         aria-label={props['aria-label'] ?? 'Close sidepanel'}
       />
     </SidepanelPrimitive.Close>
-  ),
-);
+  );
 SidepanelClose.displayName = 'Sidepanel.Close';
 
 export { SidepanelClose };

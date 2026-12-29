@@ -1,6 +1,5 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { RiArrowRightSLine } from '@remixicon/react';
-import { type ComponentRef, forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { ListItem } from '../list-item/ListItem';
@@ -12,10 +11,13 @@ import {
   dropdownMenuSubTriggerVariants,
 } from './DropdownMenu.variants';
 
-export const DropdownMenuSubTrigger = forwardRef<
-  ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>,
-  DropdownMenuSubTriggerProps
->(({ asChild, className, children, ...props }, ref) => {
+export const DropdownMenuSubTrigger = ({
+  ref,
+  asChild,
+  className,
+  children,
+  ...props
+}: DropdownMenuSubTriggerProps) => {
   const { motion } = useDropdownMenuContext();
 
   return (
@@ -42,6 +44,6 @@ export const DropdownMenuSubTrigger = forwardRef<
       )}
     </DropdownMenuPrimitive.SubTrigger>
   );
-});
+};
 
 DropdownMenuSubTrigger.displayName = 'DropdownMenu.SubTrigger';
