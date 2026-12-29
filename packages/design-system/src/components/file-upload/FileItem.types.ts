@@ -32,7 +32,10 @@ export type FileItemProps = ComponentProps<'div'> &
     hasError?: boolean;
     /** Shows the remove button (hidden while loading). */
     onRemove?: () => void;
-    /** Accessible label for the remove button. Defaults to `Remove file`. */
+    /**
+     * Accessible label for the remove button. Without it the button reads `Remove` followed by
+     * the `FileItem.Title`, or `Remove` alone when there is no title.
+     */
     removeLabel?: string;
   };
 
@@ -48,7 +51,8 @@ export type FileItemThumbnailProps = ThumbnailProps & {
 };
 
 /** The primary title text. */
-export type FileItemTitleProps = HTMLAttributes<HTMLSpanElement>;
+/** The id is set by `FileItem`, which names the remove button after the title. */
+export type FileItemTitleProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
 
 /** Several children are separated by a thin vertical rule — `1.2 MB | 2 seconds left`. */
 export type FileItemDescriptionProps = HTMLAttributes<HTMLSpanElement>;

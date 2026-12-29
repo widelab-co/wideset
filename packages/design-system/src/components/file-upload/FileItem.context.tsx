@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-type FileItemContextValue = { hasError: boolean };
+type FileItemContextValue = { hasError: boolean; titleId: string };
 
 export const FileItemContext = createContext<FileItemContextValue | null>(null);
 

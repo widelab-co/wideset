@@ -140,11 +140,11 @@ describe('FileItem', () => {
   });
 
   describe('remove', () => {
-    it('calls onRemove from the default Remove file button', () => {
+    it('calls onRemove from the remove button named after the title', () => {
       const onRemove = vi.fn();
       render(<Basic onRemove={onRemove} />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Remove file' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Remove document.pdf' }));
       expect(onRemove).toHaveBeenCalledOnce();
     });
 
@@ -152,6 +152,16 @@ describe('FileItem', () => {
       render(<Basic onRemove={() => {}} removeLabel="Delete file" />);
 
       expect(screen.getByRole('button', { name: 'Delete file' })).toBeInTheDocument();
+    });
+
+    it('names the remove button Remove when there is no title', () => {
+      render(
+        <FileItem onRemove={() => {}}>
+          <FileItem.Thumbnail name="document.pdf" />
+        </FileItem>,
+      );
+
+      expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
     });
   });
 

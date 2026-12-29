@@ -1,5 +1,5 @@
 import { RiDeleteBinLine, RiErrorWarningFill } from '@remixicon/react';
-import { forwardRef, useMemo } from 'react';
+import { forwardRef, useId, useMemo } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -39,7 +39,9 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
     const loading = !hasError && isLoading;
     const state = hasError ? 'error' : loading ? 'uploading' : 'success';
     const showRemove = !loading && !!onRemove;
-    const context = useMemo(() => ({ hasError }), [hasError]);
+    const titleId = useId();
+    const removeId = useId();
+    const context = useMemo(() => ({ hasError, titleId }), [hasError, titleId]);
 
     return (
       <FileItemContext.Provider value={context}>
@@ -81,7 +83,9 @@ const FileItem = forwardRef<HTMLDivElement, FileItemProps>(
                     size="sm"
                     onClick={onRemove}
                     defaultMotion={motion}
-                    aria-label={removeLabel ?? 'Remove file'}
+                    id={removeId}
+                    aria-label={removeLabel ?? 'Remove'}
+                    aria-labelledby={removeLabel ? undefined : `${removeId} ${titleId}`}
                   />
                 )}
               </div>
