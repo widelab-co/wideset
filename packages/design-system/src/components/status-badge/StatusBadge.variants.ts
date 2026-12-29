@@ -16,9 +16,9 @@ export const statusBadgeVariants = cva(
         neutral: 'bg-ws-semantic-inverse-neutral text-ws-semantic-on-inverse-neutral',
       },
       size: {
-        sm: 'typography-caption-strong-md h-ws-11 min-w-ws-11 gap-ws-2 px-ws-4 has-[>svg:only-child]:w-ws-11 has-[>svg:only-child]:px-0',
-        md: 'typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0',
-        lg: 'typography-label-strong-sm h-ws-13 min-w-ws-14 gap-ws-3 px-ws-6 has-[>svg:only-child]:w-ws-13 has-[>svg:only-child]:min-w-ws-13 has-[>svg:only-child]:px-0',
+        sm: 'typography-caption-strong-md h-ws-11 min-w-ws-11 gap-ws-2 px-ws-4 has-[>svg:only-child]:px-[calc((var(--spacing-ws-11)-var(--spacing-ws-7))/2)]',
+        md: 'typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)]',
+        lg: 'typography-label-strong-sm h-ws-13 min-w-ws-14 gap-ws-3 px-ws-6 has-[>svg:only-child]:min-w-ws-13 has-[>svg:only-child]:px-[calc((var(--spacing-ws-13)-var(--spacing-ws-9))/2)]',
       },
       shape: {
         square: '',
