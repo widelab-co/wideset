@@ -169,7 +169,8 @@ export const ManualSteps = ({ files }: { files: ManualFiles }) => (
     <Step title="Update the stylesheet">
       <p className="mb-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
         Adds <code className="font-mono typography-body-sm">styles/wideset.css</code>, or updates an
-        older copy that lacks the classes this component uses.
+        older copy. If you may have edited yours, it asks first or prints the command that replaces
+        it, your edits included.
       </p>
       <CodeBlock code="npx wideset add styles" lang="bash" prompt />
       <p className="mt-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
