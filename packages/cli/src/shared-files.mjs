@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
-import { tokensOf } from './source.mjs';
+import { tokensOf, withoutComments } from './source.mjs';
 import { dependencyName, withDependencies } from './stylesheets.mjs';
 
 const isCode = ({ target }) => /\.tsx?$/.test(target ?? '');
@@ -22,18 +22,34 @@ function isFormatting(tokens, open, close) {
   return isWhole && first !== '{' && /^(?:=>|return|[=?:])$/.test(before);
 }
 
+// Without the semicolon at `index` the code would mean something else: `return; run()`, `a; [1]` or
+// `while (a); run()`. A formatter that leaves semicolons out keeps these, or ends the line instead.
+function isMeaningful(tokens, index, loopHeads) {
+  const [previous, next = '}'] = [tokens[index - 1], tokens[index + 1]];
+  if (previous === ';' || previous === '}') return false;
+  if (/^[([`+/<-]/.test(next)) return true;
+  return (
+    next !== '}' && (/^(?:return|break|continue|else)$/.test(previous) || loopHeads.has(index - 1))
+  );
+}
+
 // What stays the same when shadcn writes the project's import alias and when a formatter runs.
 function formatless(code) {
-  const tokens = tokensOf(code);
+  const tokens = tokensOf(
+    withoutComments(code).replace(/\b(return|break|continue)[^\S\n]*(?=\n)/g, '$1;'),
+  );
+  const loopHeads = new Set();
   const dropped = new Set();
   const open = [];
   tokens.forEach((token, index) => {
     const isTrailingComma = token === ',' && [')', ']', '}', '>'].includes(tokens[index + 1]);
     const isLeadingPipe = token === '|' && ['=', ':', '<', '(', ','].includes(tokens[index - 1]);
-    if (token === ';' || isTrailingComma || isLeadingPipe) dropped.add(index);
+    const isOptional = token === ';' && !isMeaningful(tokens, index, loopHeads);
+    if (isOptional || isTrailingComma || isLeadingPipe) dropped.add(index);
     if (token === '(') open.push(index);
     if (token !== ')') return;
     const start = open.pop();
+    if (/^(?:if|while|for)$/.test(tokens[start - 1])) loopHeads.add(index);
     if (isFormatting(tokens, start, index)) dropped.add(start).add(index);
   });
   return tokens

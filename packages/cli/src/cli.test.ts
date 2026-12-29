@@ -968,6 +968,11 @@ describe('wideset add and shared files', () => {
   it.each([
     ["export type { Icon, Source } from './a';", "export type { IconSource } from './a';"],
     ['const a = (b + c) * d;', 'const a = b + c * d;'],
+    ['if (a) return; run();', 'if (a) return run();'],
+    ['if (a) return\nrun()', 'if (a) return run()'],
+    ['const b = a; [1].map(run);', 'const b = a[1].map(run);'],
+    ['const b = a; (c)();', 'const b = a(c)();'],
+    ['while (a); run();', 'while (a) run();'],
     ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
     ["const a = 'x, y';", "const a = 'x y';"],
     ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
@@ -979,6 +984,12 @@ describe('wideset add and shared files', () => {
     const wide = "const A = (p: 'a' | 'b') => <B c={p} d />; // A";
     const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
     expect(isSameCode(wide, narrow)).toBe(true);
+  });
+
+  it('ignores the semicolons a formatter leaves out', () => {
+    const semicolons = 'if (a) return;\n(b)();\n[1].map(run);\nif (b) { return; }\n(c)();\n';
+    const none = 'if (a) return\n;(b)()\n;[1].map(run)\nif (b) {\n  return\n}\n;(c)()\n';
+    expect(isSameCode(semicolons, none)).toBe(true);
   });
 });
 

@@ -12,8 +12,8 @@ const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|[^\\s\\w$]`, 'g');
 export const withoutComments = (code) =>
   code.replace(COMMENT_OR_STRING, (text, comment) => (comment ? ' ' : text));
 
-/** The code without its comments and whitespace, as a list of strings, words and signs. */
-export const tokensOf = (code) => withoutComments(code).match(TOKEN) ?? [];
+/** The strings, words and signs of code without comments. */
+export const tokensOf = (code) => code.match(TOKEN) ?? [];
 
 /** The code from the bracket at `open` to the one that closes it. */
 export function bracketed(code, open) {
