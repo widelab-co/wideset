@@ -3,12 +3,12 @@ import path from 'path';
 
 const root = path.resolve(__dirname, '../..');
 
-export const compileCss = (entry: string, inline = '') => {
+export const compileCss = (entry: string, inline = '', sources = '') => {
   const script = `
     const { default: postcss } = await import('postcss');
     const fs = await import('fs');
     const { createRequire } = await import('module');
-    const [root, entry, inline] = process.argv.slice(1);
+    const [root, entry, inline, sources] = process.argv.slice(1);
     const from = root + '/src/styles/' + entry;
     const require = createRequire(root + '/postcss.config.cjs');
     const { plugins } = require('./postcss.config.cjs');
@@ -17,12 +17,13 @@ export const compileCss = (entry: string, inline = '') => {
     if (inline) {
       source.append(postcss.atRule({ name: 'source', params: 'inline("' + inline + '")' }));
     }
+    source.append(sources);
     const { css } = await processor.process(source, { from });
     process.stdout.write(css);
   `;
   return execFileSync(
     process.execPath,
-    ['--input-type=module', '-e', script, root, entry, inline],
+    ['--input-type=module', '-e', script, root, entry, inline, sources],
     {
       cwd: root,
       maxBuffer: 64 * 1024 * 1024,
