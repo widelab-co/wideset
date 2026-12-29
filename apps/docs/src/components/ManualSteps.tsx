@@ -158,22 +158,30 @@ export const ManualSteps = ({ files }: { files: ManualFiles }) => (
       </Tabs>
     </Step>
     {files.shared.length > 0 && (
-      <Step title="Make sure you have the required dependencies">
+      <Step title="Copy the shared files">
         <p className="mb-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
-          Shared files the component imports. Copy any you do not have yet; other components use
-          them too. Pick a file to see its code.
+          The component imports these, and other components use them too. Copy any you do not have
+          yet. Pick a file to see its code.
         </p>
         <SharedFiles files={files.shared} />
       </Step>
     )}
     <Step title="Update the stylesheet">
       <p className="mb-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
-        The classes this component uses are compiled into{' '}
-        <code className="font-mono typography-body-sm">styles/wideset.css</code>. An older copy may
-        lack some of them. This command adds the file or updates it. If you edited yours, it tells
-        you before anything is replaced.
+        Adds <code className="font-mono typography-body-sm">styles/wideset.css</code>, or updates an
+        older copy that lacks the classes this component uses.
       </p>
       <CodeBlock code="npx wideset add styles" lang="bash" prompt />
+      <p className="mt-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
+        Something still looks wrong?{' '}
+        <a
+          href="/docs/installation#update-a-component"
+          className="text-ws-static-strong underline underline-offset-2"
+        >
+          Update a component
+        </a>
+        .
+      </p>
     </Step>
     <Step
       title="Make sure the import paths match your project setup, if they have been changed from default"
