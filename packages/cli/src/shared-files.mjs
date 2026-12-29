@@ -33,6 +33,12 @@ function isMeaningful(tokens, index, loopHeads) {
   );
 }
 
+// The text of a template stays as written, and so does a `${…}` with anything but plain code and strings.
+const formatlessTemplate = (template) =>
+  template.replace(/\\[\s\S]|\$\{((?:'[^'\\\n]*'|"[^"\\\n]*"|[^`'"{}\\])*)\}/g, (text, code) =>
+    code === undefined ? text : `\${${formatless(code).join(' ')}}`,
+  );
+
 // What stays the same when shadcn writes the project's import alias and when a formatter runs.
 function formatless(code) {
   const tokens = tokensOf(
@@ -59,9 +65,7 @@ function formatless(code) {
   return tokens
     .filter((_, index) => !dropped.has(index))
     .map((token, index, kept) => {
-      if (token.startsWith('`')) {
-        return token.replace(/\$\{([^}]*)\}/g, (_, inner) => `\${${formatless(inner).join(' ')}}`);
-      }
+      if (token.startsWith('`')) return formatlessTemplate(token);
       if (!/^['"]./.test(token)) return token;
       const text = token.slice(1, -1).replace(/\\(['"])/g, '$1');
       const isImport = /^(?:from|import)$/.test(kept[index - 1]);

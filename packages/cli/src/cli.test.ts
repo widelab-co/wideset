@@ -975,6 +975,9 @@ describe('wideset add and shared files', () => {
     ['while (a); run();', 'while (a) run();'],
     ['const a = `return\nready`;', 'const a = `return;\nready`;'],
     ['const a = `${b ? `x  y` : c}`;', 'const a = `${b ? `x y` : c}`;'],
+    ['const a = `\\${b  c}`;', 'const a = `\\${b c}`;'],
+    ["const a = `${'b  }'}`;", "const a = `${'b }'}`;"],
+    ['const a = `${`b  }`}`;', 'const a = `${`b }`}`;'],
     ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
     ["const a = 'x, y';", "const a = 'x y';"],
     ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
@@ -986,6 +989,10 @@ describe('wideset add and shared files', () => {
     const wide = "const A = (p: 'a' | 'b') => <B c={p} d />; // A";
     const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
     expect(isSameCode(wide, narrow)).toBe(true);
+  });
+
+  it('ignores the formatting of code inside a template', () => {
+    expect(isSameCode("`a ${b ? 'c' : d}`", '`a ${\n  b ? "c" : d\n}`')).toBe(true);
   });
 
   it('ignores the semicolons a formatter leaves out', () => {
