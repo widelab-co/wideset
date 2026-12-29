@@ -17,7 +17,7 @@ import { progressTrackerStepVariants } from './ProgressTracker.variants';
  */
 type ProgressTrackerStep = ProgressTrackerStepData;
 
-const ProgressTrackerStep = ({
+const ProgressTrackerStep: React.FC<ProgressTrackerStepProps> = ({
   ref,
   className,
   status,
