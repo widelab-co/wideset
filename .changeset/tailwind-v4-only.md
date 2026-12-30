@@ -1,6 +1,5 @@
 ---
 'wideset': minor
-'@wideset/skills': patch
 ---
 
-Wideset works with Tailwind CSS v4 or without Tailwind, and now says so when a project uses Tailwind v3. There the build fails, or components lose their styles without an error. `wideset init` stops with a message before it changes anything, and `wideset add` warns in a project that is already set up. `wideset info` also finds packages installed at the root of a monorepo. The `wideset-setup` skill tells agents to ask before upgrading.
+`wideset init` stops and `wideset add` warns when the app's own `package.json` lists `tailwindcss` and it is v3, which Wideset does not support; `wideset info` also finds packages installed at a monorepo root.

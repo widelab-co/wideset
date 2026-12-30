@@ -4,7 +4,8 @@ The [Wideset](https://github.com/widelab-co/wideset) CLI. It copies Wideset comp
 React project as source you own, and adds the Wideset agent skills and rules. It is a thin layer
 over the [shadcn CLI](https://ui.shadcn.com/docs/cli) and works in Vite and Next.js projects with
 TypeScript, with Tailwind CSS v4 or without Tailwind. On Tailwind v3, which Wideset does not support,
-`init` stops before it changes anything.
+`init` stops before it changes anything, as long as the app lists `tailwindcss` in its own
+`package.json`.
 
 ```bash
 npx wideset init                 # once: components.json, @/* alias, stylesheet import

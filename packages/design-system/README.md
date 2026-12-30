@@ -150,7 +150,8 @@ export default function RootLayout({ children }) {
 Every component is published as a [shadcn registry](https://ui.shadcn.com/docs/registry) item, and
 the `wideset` CLI installs them. The source lands in your repo, fully editable, though no automatic
 updates. Works in Vite and Next.js projects with TypeScript, with Tailwind CSS v4 or without
-Tailwind. On Tailwind v3, `init` stops before it changes anything.
+Tailwind. On Tailwind v3, `init` stops before it changes anything, as long as the app lists
+`tailwindcss` in its own `package.json`.
 
 ```bash
 npx wideset init              # once: components.json, @/* alias, stylesheet import
