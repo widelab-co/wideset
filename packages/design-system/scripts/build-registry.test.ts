@@ -317,10 +317,9 @@ describe('registry build', () => {
     }
   });
 
-  it('ships no component with a lint directive for a rule a consumer may lack the plugin of', () => {
-    const directive = /eslint-(?:disable|enable)[^\n]*?[\w-]+\/[\w-]+/;
+  it('ships no file with a lint directive, an error where the plugin of its rule is missing', () => {
+    const directive = /\beslint-(?:disable|enable)|\/\*\s*eslint\s/;
     const offenders = items
-      .filter((item) => item.type !== 'registry:block')
       .flatMap((item) => item.files)
       .filter((file) => directive.test(file.content))
       .map((file) => file.path);

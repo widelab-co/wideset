@@ -22,7 +22,6 @@ export function StepDetail({ detail }: { detail: Detail }) {
     <div
       role="region"
       aria-label={NAME[detail.kind]}
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region must be reachable by keyboard
       tabIndex={0}
       className="border-ws-static-base rounded-ws-container-sm ml-ws-12 mt-ws-2 mb-ws-3 focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default ws-scrollbar max-h-[15rem] overflow-auto border"
     >

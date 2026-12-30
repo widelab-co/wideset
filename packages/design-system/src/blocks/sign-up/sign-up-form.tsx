@@ -69,7 +69,6 @@ export function SignUpForm() {
           required
           variant={errors.name ? 'danger' : 'primary'}
           onChange={() => clear('name')}
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
       </FormField>

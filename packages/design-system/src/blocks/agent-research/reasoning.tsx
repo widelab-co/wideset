@@ -28,9 +28,9 @@ export function Reasoning({ block, defaultOpen, live }: ReasoningProps) {
 
   // Done thinking: the text folds away by itself, unless the view keeps reasoning open.
   const folds = !running && !defaultOpen;
-  const [folded, setFolded] = useState(folds);
-  if (folds !== folded) {
-    setFolded(folds);
+  const [lastFolds, setLastFolds] = useState(folds);
+  if (folds !== lastFolds) {
+    setLastFolds(folds);
     if (folds) setOpen(false);
   }
 

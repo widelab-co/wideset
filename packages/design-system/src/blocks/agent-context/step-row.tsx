@@ -68,9 +68,9 @@ export function StepRow({ step, defaultOpen, live, nested = false, card, onAnswe
   const result = resultOf(step);
 
   // The run has come to stand at this step: it opens.
-  const [held, setHeld] = useState(holding);
-  if (holding !== held) {
-    setHeld(holding);
+  const [lastHolding, setLastHolding] = useState(holding);
+  if (holding !== lastHolding) {
+    setLastHolding(holding);
     if (holding) setOpen(true);
   }
 

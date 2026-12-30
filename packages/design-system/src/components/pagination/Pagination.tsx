@@ -42,7 +42,7 @@ const Pagination = ({
   const [localActivePage, setLocalActivePage] = useState(clampPage(defaultActivePage, pagesCount));
   const [internalItemsPerPage, setInternalItemsPerPage] = useState(defaultItemsPerPage);
   const isItemsPerPageControlled = itemsPerPage !== undefined;
-  const localItemsPerPage = isItemsPerPageControlled ? itemsPerPage : internalItemsPerPage;
+  const currentItemsPerPage = isItemsPerPageControlled ? itemsPerPage : internalItemsPerPage;
   const isControlled = activePage !== undefined;
   const currentPage = isControlled
     ? clampPage(activePage, pagesCount)
@@ -80,7 +80,7 @@ const Pagination = ({
     () => ({
       localActivePage: currentPage,
       pagesCount,
-      localItemsPerPage,
+      localItemsPerPage: currentItemsPerPage,
       rowsPerPageLabel,
       prevLabel,
       nextLabel,
@@ -99,7 +99,7 @@ const Pagination = ({
     [
       currentPage,
       pagesCount,
-      localItemsPerPage,
+      currentItemsPerPage,
       rowsPerPageLabel,
       prevLabel,
       nextLabel,

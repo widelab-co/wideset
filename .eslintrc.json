@@ -63,7 +63,7 @@
     "unused-imports/no-unused-vars": "warn",
     "simple-import-sort/imports": "error",
     "simple-import-sort/exports": "error",
-    // Setters take the updater form; where a controlled callback can't, disable the line and say why.
+    // Setters take the updater form. A function that also calls onChange is not a setter: name it change….
     // Components take ref as a prop: forwardRef is not used.
     "no-restricted-syntax": [
       "error",
@@ -91,8 +91,8 @@
   },
   "overrides": [
     {
-      // The registry copies these files into the consumer's project. create-next-app lints with
-      // this whole set, the React Compiler's rules included, and every finding is an error there.
+      // The registry copies these files into the consumer's project, and create-next-app lints with
+      // this whole set, the React Compiler's rules included.
       "files": ["packages/design-system/src/**/*.{ts,tsx}"],
       "extends": ["plugin:react-hooks/recommended"],
       "rules": {
@@ -207,12 +207,76 @@
       }
     },
     {
+      // Exceptions to a plugin's rules, from here on, are written here and not in the file: the
+      // registry ships the file, and a directive naming a rule the consumer's ESLint has no plugin
+      // for is an error there.
       // Pressing the description presses its radio button, which has the keyboard and the role.
-      // Written here, not in the file: the registry ships the file, and a directive naming a rule
-      // the consumer's ESLint has no plugin for is an error there.
       "files": ["packages/design-system/src/components/radio-button/RadioButtonDescription.tsx"],
       "rules": {
         "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-static-element-interactions": "off"
+      }
+    },
+    {
+      // The screen, or the press that brought the field up, has one task, and it starts in the field.
+      "files": [
+        "packages/design-system/src/blocks/accept-invite/invite-form.tsx",
+        "packages/design-system/src/blocks/forgot-password/reset-form.tsx",
+        "packages/design-system/src/blocks/move-dialog/folder-tree.tsx",
+        "packages/design-system/src/blocks/new-password/new-password-form.tsx",
+        "packages/design-system/src/blocks/sign-in-card/sign-in-form.tsx",
+        "packages/design-system/src/blocks/sign-in/sign-in-form.tsx",
+        "packages/design-system/src/blocks/sign-up/sign-up-form.tsx",
+        "packages/design-system/src/blocks/two-factor/code-input.tsx",
+        "packages/design-system/src/blocks/two-factor/two-factor-form.tsx",
+        "packages/design-system/src/blocks/verify-email/code-input.tsx",
+        "packages/design-system/src/blocks/verify-email/verify-form.tsx",
+        "packages/design-system/src/blocks/workflow-builder/workflow-name.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/no-autofocus": "off"
+      }
+    },
+    {
+      // A region that scrolls takes the keyboard's focus, to be scrolled with the arrows.
+      "files": [
+        "packages/design-system/src/blocks/agent-*/step-detail.tsx",
+        "packages/design-system/src/blocks/agent-code/files-code.tsx",
+        "packages/design-system/src/blocks/media-viewer/media-viewer.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/no-noninteractive-tabindex": "off"
+      }
+    },
+    {
+      // The dialog handles its own keys (Escape, the arrows, Tab) on itself, as Radix's dialogs do.
+      "files": ["packages/design-system/src/blocks/media-viewer/media-viewer.tsx"],
+      "rules": {
+        "jsx-a11y/no-noninteractive-element-interactions": "off"
+      }
+    },
+    {
+      // IconButton slots its icon into the anchor and names it by its label.
+      "files": [
+        "packages/design-system/src/blocks/agent-code/checks-pr-header.tsx",
+        "packages/design-system/src/blocks/agent-code/preview-toolbar.tsx",
+        "packages/design-system/src/blocks/event-detail/host-list.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/anchor-has-content": "off"
+      }
+    },
+    {
+      // The search field holds the focus, and its keys move through the options and open the active one.
+      "files": [
+        "packages/design-system/src/blocks/command-palette/command-palette.tsx",
+        "packages/design-system/src/blocks/command-palette/command-row.tsx",
+        "packages/design-system/src/blocks/help-center/search-result.tsx",
+        "packages/design-system/src/blocks/modal-search/search-result.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/interactive-supports-focus": "off",
         "jsx-a11y/no-static-element-interactions": "off"
       }
     },

@@ -1,11 +1,12 @@
 import { RiCheckboxBlankCircleLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { RemixiconProps } from '../../types/icon.types';
 import { ComboBox } from './ComboBox';
+import { useCreateComboBoxContextValue } from './ComboBox.context';
 
 const options = [
   { label: 'Poland', value: 'poland' },
@@ -446,6 +447,17 @@ describe('ComboBox', () => {
       await user.keyboard('{Escape}');
 
       expect(activeOption(await openInput(user))).toBe('USA');
+    });
+
+    it('should keep the highlight in place while the list closes', () => {
+      const { result } = renderHook(() =>
+        useCreateComboBoxContextValue({ options, defaultOpen: true }),
+      );
+      act(() => result.current.onItemMouseEnter(2));
+
+      act(() => result.current.onOpenChange(false));
+
+      expect(result.current.highlightedIndex).toBe(2);
     });
   });
 

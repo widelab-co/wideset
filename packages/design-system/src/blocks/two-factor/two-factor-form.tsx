@@ -86,7 +86,6 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
             length={CODE_LENGTH}
             invalid={Boolean(error)}
             onChange={() => setError(undefined)}
-            // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
             autoFocus
           />
         </FormField>
@@ -102,7 +101,6 @@ export function TwoFactorForm({ onVerified }: { onVerified: (trusted: boolean) =
             required
             variant={error ? 'danger' : 'primary'}
             onChange={() => setError(undefined)}
-            // eslint-disable-next-line jsx-a11y/no-autofocus -- the person asked for this field
             autoFocus
           />
         </FormField>

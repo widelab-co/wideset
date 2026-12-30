@@ -31,9 +31,9 @@ export default function Lesson() {
 
   // The quiz follows the video, the way a course does.
   const { ended } = playback;
-  const [followed, setFollowed] = useState(false);
-  if (ended !== followed) {
-    setFollowed(ended);
+  const [lastEnded, setLastEnded] = useState(false);
+  if (ended !== lastEnded) {
+    setLastEnded(ended);
     if (ended && !completed) setStage('quiz');
   }
 

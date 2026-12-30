@@ -116,7 +116,6 @@ export function PreviewToolbar({
           </Tooltip.Content>
         </Tooltip>
         <BarAction asChild icon={RiExternalLinkLine} label="Open in a new window">
-          {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton slots its icon into the anchor, which BarAction names by its label */}
           <a href={`http://${current}`} target="_blank" rel="noreferrer" />
         </BarAction>
       </div>

@@ -58,10 +58,10 @@ export function useCreateComboBoxContextValue({
 
   const [movedTo, setMovedTo] = useState<string>();
   const highlightScope = isOpen ? `${search}/${currentValue}` : undefined;
-  const [movedInScope, setMovedInScope] = useState(highlightScope);
-  if (highlightScope !== movedInScope) {
-    setMovedInScope(highlightScope);
-    setMovedTo(undefined);
+  const [lastHighlightScope, setLastHighlightScope] = useState(highlightScope);
+  if (highlightScope !== lastHighlightScope) {
+    setLastHighlightScope(highlightScope);
+    if (isOpen) setMovedTo(undefined);
   }
   const highlightedIndex = getHighlightedIndex(filteredOptions, movedTo, currentValue);
 

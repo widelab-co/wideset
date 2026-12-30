@@ -115,7 +115,6 @@ function NewFolderField({
             </TextInput.Prefix>
             <TextInput.Input
               // A field that appears because it was asked for takes the focus.
-              // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               placeholder="Folder name"
               aria-label="New folder name"

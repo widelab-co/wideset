@@ -40,7 +40,6 @@ export function WorkflowName({
     return (
       <input
         // The field appears because the pencil was pressed: the focus belongs in it.
-        // eslint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
         aria-label="Workflow name"
         value={draft}

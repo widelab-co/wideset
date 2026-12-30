@@ -157,8 +157,11 @@ export const duplicateChoices: { value: Duplicates; label: string; description: 
   },
 ];
 
+/** How many rows an import adds, updates and leaves out. */
+export type Outcome = { added: number; updated: number; skipped: number };
+
 /** What an import does with each kind of row, for the figures and the button. */
-export function outcome(duplicates: Duplicates) {
+export function outcome(duplicates: Duplicates): Outcome {
   const { fresh, existing, invalid } = counts;
   return {
     added: duplicates === 'create' ? fresh + existing : fresh,

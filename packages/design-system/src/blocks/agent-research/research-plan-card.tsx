@@ -39,11 +39,12 @@ export function PlanCard({ steps, live, defaultOpen, locked, onChange }: PlanCar
   const editing = draft !== null;
 
   // Open for as long as the run follows it; folded once the run is over.
-  const follows = live || defaultOpen;
-  const [followed, setFollowed] = useState(follows);
-  if (follows !== followed) {
-    setFollowed(follows);
-    setOpen(follows);
+  const [lastLive, setLastLive] = useState(live);
+  const [lastDefaultOpen, setLastDefaultOpen] = useState(defaultOpen);
+  if (live !== lastLive || defaultOpen !== lastDefaultOpen) {
+    setLastLive(live);
+    setLastDefaultOpen(defaultOpen);
+    setOpen(live || defaultOpen);
   }
 
   // Locked while the card was being edited (a message was sent meanwhile): the edit ends.

@@ -1,7 +1,7 @@
 import * as Label from '@radix-ui/react-label';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import React from 'react';
-import { useHasMounted } from 'src/hooks/useHasMounted';
+import { useHydrated } from 'src/hooks/useHydrated';
 import { usePartIds } from 'src/hooks/usePartIds';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
@@ -38,7 +38,7 @@ const Switch = (({
   const switchId = id || fallbackId;
   const descriptionId = `${switchId}-description`;
   const [registeredDescriptionIds, registerDescription] = usePartIds();
-  const hasMounted = useHasMounted();
+  const hydrated = useHydrated();
   const extraDescriptions = registeredDescriptionIds.length > 1;
 
   React.useEffect(() => {
@@ -46,7 +46,7 @@ const Switch = (({
       console.warn('Switch: render one `Switch.Description` per switch; only one is announced.');
     }
   }, [extraDescriptions]);
-  const partDescriptionId = hasMounted
+  const partDescriptionId = hydrated
     ? registeredDescriptionIds[0]
     : !label && hasContent(children)
       ? descriptionId

@@ -36,7 +36,6 @@ export function HostList({ hosts }: { hosts: Host[] }) {
             size="sm"
             aria-label={`E-mail ${host.name}`}
           >
-            {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton slots its icon into the anchor, which is named by its label */}
             <a href={`mailto:${host.email}`} />
           </IconButton>
         </li>

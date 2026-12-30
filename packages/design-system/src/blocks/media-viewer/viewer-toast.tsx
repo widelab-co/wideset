@@ -40,12 +40,12 @@ export function ViewerToast({
     }
     onDismiss();
   };
-  const timeOut = useEffectEvent(dismiss);
+  const dismissOnTimeout = useEffectEvent(dismiss);
 
   const paused = hovered || focused;
   useEffect(() => {
     if (paused) return;
-    const timer = setTimeout(() => timeOut(), DURATION);
+    const timer = setTimeout(() => dismissOnTimeout(), DURATION);
     return () => clearTimeout(timer);
   }, [toast.key, paused]);
 

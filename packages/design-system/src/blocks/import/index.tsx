@@ -17,6 +17,7 @@ import {
   CUSTOMERS_BEFORE,
   type Duplicates,
   file,
+  type Outcome,
   outcome,
   type PastImport,
   pastImports,
@@ -59,7 +60,7 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
   const [chosen, setChosen] = useState<File>();
   const [mapping, setMapping] = useState<Mapping>(initialMapping);
   const [duplicates, setDuplicates] = useState<Duplicates>('update');
-  const [importing, setImporting] = useState(false);
+  const [importing, setImporting] = useState<Outcome>();
   const [imports, setImports] = useState<PastImport[]>(pastImports);
   const [exportOpen, setExportOpen] = useState(false);
 
@@ -77,8 +78,8 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
     setStep(UPLOAD);
   }
 
-  const finishImport = useEffectEvent(() => {
-    setImporting(false);
+  const finishImport = useEffectEvent((result: Outcome) => {
+    setImporting(undefined);
     setImports((imports) => [
       { id: `q4-${imports.length}`, file: file.name, date: TODAY, by: account.name, ...result },
       ...imports,
@@ -93,7 +94,7 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
   // screen.
   useEffect(() => {
     if (!importing) return;
-    const id = window.setTimeout(() => finishImport(), 900);
+    const id = window.setTimeout(() => finishImport(importing), 900);
     return () => window.clearTimeout(id);
   }, [importing]);
 
@@ -123,8 +124,8 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
               label: importing
                 ? 'Importing…'
                 : `Import ${customers(result.added + result.updated)}`,
-              disabled: importing,
-              onClick: () => setImporting(true),
+              disabled: importing !== undefined,
+              onClick: () => setImporting(result),
             }
           : null;
 
@@ -182,7 +183,7 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
                     aria-label="Import steps"
                     steps={STEPS}
                     activeStep={step === DONE ? STEPS.length : step}
-                    disabled={step === DONE || importing}
+                    disabled={step === DONE || importing !== undefined}
                     onStepChange={(index) => index < step && setStep(index)}
                   />
                 </Card.Header>
@@ -218,7 +219,7 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
                         size="sm"
                         variant="secondary"
                         preset="border"
-                        disabled={importing}
+                        disabled={importing !== undefined}
                         onClick={() => setStep((step) => Math.max(UPLOAD, step - 1))}
                       >
                         Back

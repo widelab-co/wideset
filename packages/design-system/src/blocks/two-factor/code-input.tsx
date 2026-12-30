@@ -103,7 +103,6 @@ export function CodeInput({
       onFocus={(event) => event.target.select()}
       inputMode="numeric"
       autoComplete={index === 0 ? 'one-time-code' : 'off'}
-      // eslint-disable-next-line jsx-a11y/no-autofocus -- passed on from the form, which owns the decision
       autoFocus={autoFocus && index === 0}
       aria-label={`Digit ${index + 1} of ${length}`}
       aria-describedby={describedBy}

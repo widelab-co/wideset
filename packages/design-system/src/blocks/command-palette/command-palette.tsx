@@ -105,7 +105,6 @@ function PaletteBody({ commands, recent, suggested, onRun }: PaletteBodyProps) {
 
   return (
     // The keys belong to the field; the wrapper only listens for them as they bubble up.
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div onKeyDown={onKeyDown} className="flex min-h-0 flex-col">
       {/* No line under the field: the space and the first group's label part it from the list.
           Field and rows share a 12px inset, so the active row is as wide as the field. */}

@@ -178,9 +178,9 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   imports); only `.ts`/`.tsx` files ship, so binaries go in `Component.assets.ts` as data URLs;
   every npm import must be in `dependencies`, not `devDependencies`; stories, examples, tests and
   Figma specs (`*.figma-spec.json`) must not be reachable from an entry file; types are imported
-  with `import type`. The files are linted in the consumer's project too: an exception to a
-  plugin's rule goes in an override in `.eslintrc.json`, never in an `eslint-disable` in a
-  component, which is an error wherever that plugin is missing.
+  with `import type`. The files, blocks included, are linted in the consumer's project too:
+  an exception to a lint rule goes in an override in `.eslintrc.json`, never in an `eslint-disable`
+  in a shipped file, which is an error wherever the rule's plugin is missing.
 - **Accessibility.** Native elements first; correct `role` otherwise; keyboard support; visible
   focus; `aria-label` on icon-only controls; `useId` for aria relationships; `disabled` vs
   `aria-disabled` chosen deliberately.

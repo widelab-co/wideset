@@ -40,7 +40,6 @@ export function SearchResultRow({
   const photo = result.kind === 'person' ? PHOTOS[result.title] : undefined;
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- the search field holds the focus and its keys open the active option
     <li
       id={id}
       role="option"
