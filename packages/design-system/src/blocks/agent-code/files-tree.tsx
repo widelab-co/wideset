@@ -75,10 +75,14 @@ export function FilesTree({ files, active, onOpen, reveal }: FilesTreeProps) {
 
   // A folder picked in the open file's path: the filter goes, the folders above it open and its
   // row takes the focus, which also brings it into view.
-  useEffect(() => {
-    if (!reveal) return;
+  const [unfolded, setUnfolded] = useState<Reveal>();
+  if (reveal && reveal !== unfolded) {
+    setUnfolded(reveal);
     setQuery('');
     setFolded((paths) => paths.filter((path) => !`${reveal.path}/`.startsWith(`${path}/`)));
+  }
+  useEffect(() => {
+    if (!reveal) return;
     const frame = requestAnimationFrame(() =>
       document.getElementById(`${id}-${reveal.path}`)?.focus(),
     );

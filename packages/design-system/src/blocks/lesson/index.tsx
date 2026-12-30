@@ -1,6 +1,6 @@
 import { RiArrowRightLine, RiSideBarLine } from '@remixicon/react';
 import { AppShell, Breadcrumbs, Button, cn, IconButton } from '@wideset/react';
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { CourseOutline } from './course-outline';
 import { allLessons, course, lesson, nextLesson, quiz } from './data';
@@ -31,9 +31,11 @@ export default function Lesson() {
 
   // The quiz follows the video, the way a course does.
   const { ended } = playback;
-  useEffect(() => {
+  const [followed, setFollowed] = useState(false);
+  if (ended !== followed) {
+    setFollowed(ended);
     if (ended && !completed) setStage('quiz');
-  }, [ended, completed]);
+  }
 
   const done = allLessons.filter((item) => item.state === 'done').length + (completed ? 1 : 0);
   const watch = () => setStage('video');

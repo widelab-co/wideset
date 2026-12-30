@@ -27,8 +27,6 @@ const RADIUS = (SIZE - RING) / 2;
 
 /** Holdings by asset: a donut and its legend. */
 export function Distribution({ className }: { className?: string }) {
-  let offset = 0;
-
   return (
     <section aria-labelledby="distribution-title" className={cn('flex flex-col', className)}>
       <h2 id="distribution-title" className="typography-subtitle-xs text-ws-static-base">
@@ -40,9 +38,8 @@ export function Distribution({ className }: { className?: string }) {
         aria-hidden
         className="mt-ws-19 size-[10.875rem] shrink-0 self-center"
       >
-        {DISTRIBUTION.map((item) => {
-          const start = offset;
-          offset += item.share;
+        {DISTRIBUTION.map((item, index) => {
+          const start = DISTRIBUTION.slice(0, index).reduce((sum, { share }) => sum + share, 0);
           return (
             <circle
               key={item.name}

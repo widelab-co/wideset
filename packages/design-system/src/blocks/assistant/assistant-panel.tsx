@@ -44,10 +44,13 @@ export function AssistantPanel({ onApply }: AssistantPanelProps) {
     (turn) => turn.role === 'assistant' && turn.change?.status === 'pending',
   );
 
+  if (streaming && streamed && streaming.shown >= piecesOf(streamed.text).length) {
+    setStreaming(null);
+  }
+
   // Grows the streaming answer one step at a time until it is all there.
   useEffect(() => {
     if (!streaming || !streamed) return;
-    if (streaming.shown >= piecesOf(streamed.text).length) return setStreaming(null);
     const id = window.setTimeout(
       () => setStreaming({ id: streaming.id, shown: streaming.shown + STEP }),
       TICK,

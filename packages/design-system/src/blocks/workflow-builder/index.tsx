@@ -44,13 +44,11 @@ function WorkflowEditor({ sidebarToggle }: { sidebarToggle: ReactNode }) {
   const [confirming, setConfirming] = useState(false);
   const switchRef = useRef<HTMLButtonElement>(null);
   // A step to move the focus to once it is on screen (after a delete or its undo).
-  const [focusId, setFocusId] = useState<string>();
+  const [toFocus, setToFocus] = useState<{ id: string }>();
 
   useEffect(() => {
-    if (!focusId) return;
-    document.getElementById(`step-${focusId}`)?.focus();
-    setFocusId(undefined);
-  }, [focusId]);
+    if (toFocus) document.getElementById(`step-${toFocus.id}`)?.focus();
+  }, [toFocus]);
 
   const steps = allSteps(flow);
   const selected = steps.find((step) => step.id === selectedId) ?? flow[0];
@@ -69,7 +67,7 @@ function WorkflowEditor({ sidebarToggle }: { sidebarToggle: ReactNode }) {
     const above = stepAbove(flow, step.id) ?? flow[0];
     setFlow(removeStep(flow, step.id));
     setSelectedId(above.id);
-    setFocusId(above.id);
+    setToFocus({ id: above.id });
 
     const inside = allSteps([step]).length - 1;
     const id = showToast({
@@ -88,7 +86,7 @@ function WorkflowEditor({ sidebarToggle }: { sidebarToggle: ReactNode }) {
                 : restoreStep(current, at.key, at.index, step),
             );
             setSelectedId(step.id);
-            setFocusId(step.id);
+            setToFocus({ id: step.id });
             dismissToast(id);
           }}
         >

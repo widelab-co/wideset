@@ -112,7 +112,7 @@ export function useSession({
       setPlayed(id);
       play(id, from);
     },
-    [play],
+    [play, setPlayed],
   );
   const halt = () => {
     busy.current = false;

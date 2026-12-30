@@ -10,7 +10,7 @@ import {
   ToastProvider,
   useToast,
 } from '@wideset/react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useState } from 'react';
 
 import {
   account,
@@ -77,25 +77,25 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
     setStep(UPLOAD);
   }
 
-  // Cleared on unmount, so the stand-in request never lands on a closed screen.
-  const timer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const finishImport = useEffectEvent(() => {
+    setImporting(false);
+    setImports((imports) => [
+      { id: `q4-${imports.length}`, file: file.name, date: TODAY, by: account.name, ...result },
+      ...imports,
+    ]);
+    setStep(DONE);
+    // The steps' content is replaced by the result: take focus to its heading.
+    requestAnimationFrame(() => document.getElementById(resultId)?.focus());
+  });
 
   // A timeout stands in for the import; a real one runs on the server and the page can be left
-  // while it does, as the help article says.
-  function runImport() {
-    setImporting(true);
-    timer.current = window.setTimeout(() => {
-      setImporting(false);
-      setImports((imports) => [
-        { id: `q4-${imports.length}`, file: file.name, date: TODAY, by: account.name, ...result },
-        ...imports,
-      ]);
-      setStep(DONE);
-      // The steps' content is replaced by the result: take focus to its heading.
-      requestAnimationFrame(() => document.getElementById(resultId)?.focus());
-    }, 900);
-  }
+  // while it does, as the help article says. Cleared on unmount, so it never lands on a closed
+  // screen.
+  useEffect(() => {
+    if (!importing) return;
+    const id = window.setTimeout(() => finishImport(), 900);
+    return () => window.clearTimeout(id);
+  }, [importing]);
 
   // What the step's card ends in: what is left to do, then Back and the way on, the filled button.
   const footer =
@@ -124,7 +124,7 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
                 ? 'Importing…'
                 : `Import ${customers(result.added + result.updated)}`,
               disabled: importing,
-              onClick: runImport,
+              onClick: () => setImporting(true),
             }
           : null;
 

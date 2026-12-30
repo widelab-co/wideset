@@ -1,6 +1,6 @@
 import { RiSideBarLine } from '@remixicon/react';
 import { AppShell, Breadcrumbs, IconButton, Toast, ToastProvider, useToast } from '@wideset/react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 
 import { Conversation } from './conversation';
 import { ConversationList } from './conversation-list';
@@ -61,21 +61,20 @@ function Page({ sidebarId, collapsed, onToggleSidebar }: PageProps) {
 
   // The arrow keys move through the list while focus is on the page or in the list; the fields,
   // the thread and the menus keep their own keys.
-  const move = useRef<(step: number) => void>(() => {});
-  move.current = (step) => {
+  const move = useEffectEvent((step: number) => {
     const index = shown.findIndex((item) => item.id === selectedId);
     const next = shown[Math.min(Math.max(index + step, 0), shown.length - 1)];
     if (!next || next.id === selectedId) return;
     select(next.id);
     rows.current.get(next.id)?.focus();
-  };
+  });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       const target = event.target as Node;
       if (target !== document.body && !list.current?.contains(target)) return;
       event.preventDefault();
-      move.current(event.key === 'ArrowDown' ? 1 : -1);
+      move(event.key === 'ArrowDown' ? 1 : -1);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

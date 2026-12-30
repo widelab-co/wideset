@@ -245,7 +245,6 @@ export function FolderTree({
             )}
           >
             {/* The keyboard opens and closes with Right and Left; the chevron is for the pointer. */}
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <span
               aria-hidden="true"
               onClick={(event) => {

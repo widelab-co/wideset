@@ -44,11 +44,12 @@ export function ChangesPane({ reveal, threads, onThreadsChange, onAsk }: Changes
   /** The `reveal` already scrolled to, so folding a file later does not scroll again. */
   const revealed = useRef<number>(undefined);
 
-  useEffect(() => {
-    if (!reveal) return;
+  const [opened, setOpened] = useState<Reveal>();
+  if (reveal && reveal !== opened) {
+    setOpened(reveal);
     setQuery('');
     setOpen((current) => [...new Set([...current, reveal.path])]);
-  }, [reveal]);
+  }
 
   useEffect(() => {
     if (!reveal || revealed.current === reveal.key || query || !open.includes(reveal.path)) return;

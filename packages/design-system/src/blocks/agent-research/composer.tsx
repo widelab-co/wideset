@@ -72,9 +72,7 @@ export function Composer({
   // Send and Stop trade places with a short grow-in, but only once a run has begun: on opening,
   // Send is simply there.
   const [swapped, setSwapped] = useState(false);
-  useEffect(() => {
-    if (running) setSwapped(true);
-  }, [running]);
+  if (running && !swapped) setSwapped(true);
 
   // Words put in from outside are there to be finished: the cursor waits in the field, once
   // whatever was pressed to put them there has given the focus up.
