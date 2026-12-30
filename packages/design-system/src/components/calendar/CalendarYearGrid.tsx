@@ -31,7 +31,7 @@ const CalendarYearGrid = ({
   maxYear,
   formatYear = String,
   onYearSelect,
-  title = 'Select year',
+  title,
   ariaLabel = 'Year selection',
   prevYearsAriaLabel = 'Previous years',
   nextYearsAriaLabel = 'Next years',

@@ -75,9 +75,13 @@ const [day, setDay] = useState<Date | undefined>();
 ## Accessibility
 
 - Arrow keys move between days; disabled days are skipped.
-- The navigation and picker buttons carry English names by default; override them with
-  `monthCaptionAriaLabels` (`prevMonth`, `nextMonth`, `prevYear`, `nextYear`, `selectMonth`,
-  `selectYear`) in other languages.
+- The month and year buttons are named by the text they show ("December", "2026"). `selectMonth`
+  and `selectYear` in `monthCaptionAriaLabels` describe what they do, and the `title` in
+  `monthGridLabels` and `yearGridLabels` names the popup each one opens.
+- The navigation buttons are icon-only and named by `prevMonth`, `nextMonth`, `prevYear` and
+  `nextYear` in `monthCaptionAriaLabels`. All of these labels are English by default: translate
+  them in other languages.
+- When the month shown changes, the header announces it to screen readers in `locale`.
 - Arrows, months and years outside `startMonth`–`endMonth` are `aria-disabled`, not `disabled`:
   they keep focus when a bound is reached and are announced as unavailable.
 

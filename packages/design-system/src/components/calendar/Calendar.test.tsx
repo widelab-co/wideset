@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TZDate } from 'react-day-picker';
 import { pl } from 'react-day-picker/locale';
@@ -46,10 +46,10 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByLabelText('Select month'));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
 
-      expect(screen.getByRole('listbox', { name: 'Month selection' })).toBeInTheDocument();
-      expect(screen.getByText('Select month')).toBeInTheDocument();
+      const listbox = screen.getByRole('listbox', { name: 'Month selection' });
+      expect(within(listbox).getByText('Select month')).toBeInTheDocument();
 
       const monthOptions = screen.getAllByRole('option');
       expect(monthOptions).toHaveLength(12);
@@ -61,7 +61,7 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} onMonthSelect={onMonthSelect} />);
 
-      await user.click(screen.getByLabelText('Select month'));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       await user.click(screen.getByRole('option', { name: 'Mar' }));
 
       expect(onMonthSelect).toHaveBeenCalledWith(2);
@@ -72,7 +72,7 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByLabelText('Select month'));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       await user.click(screen.getByRole('option', { name: 'Mar' }));
 
       expect(screen.queryByRole('listbox', { name: 'Month selection' })).not.toBeInTheDocument();
@@ -83,10 +83,10 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByLabelText('Select year'));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
-      expect(screen.getByRole('listbox', { name: 'Year selection' })).toBeInTheDocument();
-      expect(screen.getByText('Select year')).toBeInTheDocument();
+      const listbox = screen.getByRole('listbox', { name: 'Year selection' });
+      expect(within(listbox).getByText('Select year')).toBeInTheDocument();
     });
 
     it('should call onYearSelect when a year is clicked', async () => {
@@ -95,7 +95,7 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} onYearSelect={onYearSelect} />);
 
-      await user.click(screen.getByLabelText('Select year'));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       const yearButtons = screen.getAllByRole('option');
       await user.click(yearButtons[0]);
@@ -108,7 +108,7 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByLabelText('Select year'));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       const yearsBefore = screen.getAllByRole('option').map((btn) => btn.textContent);
 
@@ -124,13 +124,13 @@ describe('Calendar', () => {
 
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByLabelText('Select month'));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       expect(screen.getByRole('listbox', { name: 'Month selection' })).toBeInTheDocument();
 
       await user.click(document.body);
       expect(screen.queryByRole('listbox', { name: 'Month selection' })).not.toBeInTheDocument();
 
-      await user.click(screen.getByLabelText('Select year'));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       expect(screen.getByRole('listbox', { name: 'Year selection' })).toBeInTheDocument();
     });
   });
@@ -140,10 +140,75 @@ describe('Calendar', () => {
       const user = userEvent.setup();
       const { rerender } = render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       rerender(<Calendar mode="single" month={new Date(2025, 0, 1)} footer="Pick a date" />);
 
       expect(screen.getByRole('listbox', { name: 'Month selection' })).toBeInTheDocument();
+    });
+
+    it('names the month and year buttons by the text they show', () => {
+      render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
+
+      expect(screen.getByRole('button', { name: 'January' })).toHaveAccessibleDescription(
+        'Select month',
+      );
+      expect(screen.getByRole('button', { name: '2025' })).toHaveAccessibleDescription(
+        'Select year',
+      );
+    });
+
+    it('describes the month and year buttons with monthCaptionAriaLabels', () => {
+      render(
+        <Calendar
+          mode="single"
+          month={new Date(2025, 0, 1)}
+          locale={pl}
+          monthCaptionAriaLabels={{ selectMonth: 'Wybierz miesiąc', selectYear: 'Wybierz rok' }}
+        />,
+      );
+
+      expect(screen.getByRole('button', { name: 'styczeń' })).toHaveAccessibleDescription(
+        'Wybierz miesiąc',
+      );
+      expect(screen.getByRole('button', { name: '2025' })).toHaveAccessibleDescription(
+        'Wybierz rok',
+      );
+    });
+
+    it('gives each header its own month button name', () => {
+      render(<Calendar mode="single" numberOfMonths={2} month={new Date(2025, 0, 1)} />);
+
+      expect(screen.getByRole('button', { name: 'January' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'February' })).toBeInTheDocument();
+    });
+
+    it('announces the month shown after navigation', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" defaultMonth={new Date(2025, 0, 1)} />);
+      const status = screen.getByRole('status');
+      expect(status).toHaveTextContent('January 2025');
+
+      await user.click(screen.getByRole('button', { name: 'Next month' }));
+
+      expect(status).toHaveTextContent('February 2025');
+    });
+
+    it('names the month and year popups by their titles', async () => {
+      const user = userEvent.setup();
+      render(
+        <Calendar
+          mode="single"
+          month={new Date(2025, 0, 1)}
+          yearGridLabels={{ title: 'Pick a year' }}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'January' }));
+      expect(screen.getByRole('dialog', { name: 'Select month' })).toBeInTheDocument();
+      await user.keyboard('{Escape}');
+
+      await user.click(screen.getByRole('button', { name: '2025' }));
+      expect(screen.getByRole('dialog', { name: 'Pick a year' })).toBeInTheDocument();
     });
   });
 
@@ -151,14 +216,16 @@ describe('Calendar', () => {
     it('names the month in the header in the locale', () => {
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} locale={pl} />);
 
-      expect(screen.getByRole('button', { name: 'Select month' })).toHaveTextContent('styczeń');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent(
+        'styczeń',
+      );
     });
 
     it('names the months in the month grid in the locale', async () => {
       const user = userEvent.setup();
       render(<Calendar mode="single" month={new Date(2025, 0, 1)} locale={pl} />);
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
 
       expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
         'sty',
@@ -188,8 +255,8 @@ describe('Calendar', () => {
         />,
       );
 
-      expect(screen.getByRole('button', { name: 'Select month' })).toHaveTextContent('M1');
-      expect(screen.getByRole('button', { name: 'Select year' })).toHaveTextContent('Y2025');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('M1');
+      expect(screen.getByRole('button', { description: 'Select year' })).toHaveTextContent('Y2025');
     });
 
     it('names the years in the year grid with formatYearDropdown', async () => {
@@ -203,7 +270,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
         'Y2024',
@@ -225,7 +292,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
 
       expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(months);
     });
@@ -314,7 +381,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
 
       const disabled = screen
         .getAllByRole('option')
@@ -334,7 +401,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       const enabled = screen
         .getAllByRole('option')
@@ -354,7 +421,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       expect(screen.getByRole('button', { name: 'Previous years' })).toHaveAttribute(
         'aria-disabled',
@@ -426,7 +493,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
 
       const enabled = screen
         .getAllByRole('option')
@@ -445,11 +512,11 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       await user.click(screen.getByRole('option', { name: '2020' }));
 
       expect(screen.getByRole('grid', { name: 'June 2020' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Select month' })).toHaveTextContent('June');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('June');
     });
 
     it('keeps the next-month arrow focused and focusable once it reaches endMonth', async () => {
@@ -500,7 +567,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       screen.getByRole('option', { name: 'Dec' }).focus();
       await user.keyboard('{Enter}');
 
@@ -511,7 +578,7 @@ describe('Calendar', () => {
       const user = userEvent.setup();
       render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getAllByRole('button', { description: 'Select month' })[1]);
       await user.click(screen.getByRole('option', { name: 'Sep' }));
 
       expect(screen.getByRole('grid', { name: 'August 2025' })).toBeInTheDocument();
@@ -529,7 +596,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getAllByRole('button', { description: 'Select month' })[1]);
       await user.click(screen.getByRole('option', { name: 'Sep' }));
 
       expect(screen.getByRole('grid', { name: 'September 2025' })).toBeInTheDocument();
@@ -540,7 +607,7 @@ describe('Calendar', () => {
       const user = userEvent.setup();
       render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 5, 1)} />);
 
-      await user.click(screen.getAllByRole('button', { name: 'Select year' })[1]);
+      await user.click(screen.getAllByRole('button', { description: 'Select year' })[1]);
       await user.click(screen.getByRole('option', { name: '2027' }));
 
       expect(screen.getByRole('grid', { name: 'June 2027' })).toBeInTheDocument();
@@ -553,9 +620,9 @@ describe('Calendar', () => {
       const user = userEvent.setup();
       render(<Calendar mode="single" timeZone="Pacific/Pago_Pago" />);
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       await user.click(screen.getByRole('option', { name: '2027' }));
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       await user.click(screen.getByRole('option', { name: '2028' }));
 
       expect(screen.getByRole('grid', { name: 'December 2028' })).toBeInTheDocument();
@@ -572,7 +639,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getAllByRole('button', { description: 'Select month' })[1]);
       await user.click(screen.getByRole('option', { name: 'Feb' }));
 
       expect(screen.getByRole('grid', { name: 'January 2026' })).toBeInTheDocument();
@@ -591,11 +658,11 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[0]);
+      await user.click(screen.getAllByRole('button', { description: 'Select month' })[0]);
       expect(disabledOptions()).toEqual(['Dec']);
       await user.keyboard('{Escape}');
 
-      await user.click(screen.getAllByRole('button', { name: 'Select month' })[1]);
+      await user.click(screen.getAllByRole('button', { description: 'Select month' })[1]);
       expect(disabledOptions()).toEqual(['Jan']);
     });
 
@@ -613,7 +680,7 @@ describe('Calendar', () => {
           />,
         );
 
-        await user.click(screen.getByRole('button', { name: 'Select month' }));
+        await user.click(screen.getByRole('button', { description: 'Select month' }));
 
         expect(disabledOptions()).toEqual(['Jan', 'Feb', 'Nov', 'Dec']);
       },
@@ -637,7 +704,7 @@ describe('Calendar', () => {
         'true',
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
 
       expect(disabledOptions()).toEqual(['Jan', 'Oct', 'Nov', 'Dec']);
     });
@@ -655,7 +722,7 @@ describe('Calendar', () => {
           />,
         );
 
-        await user.click(screen.getByRole('button', { name: 'Select month' }));
+        await user.click(screen.getByRole('button', { description: 'Select month' }));
 
         expect(disabledOptions()).toEqual([]);
       },
@@ -672,11 +739,11 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       expect(screen.getByRole('option', { name: 'Jun' })).not.toHaveAttribute('aria-disabled');
       await user.keyboard('{Escape}');
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       expect(screen.getByRole('option', { name: '2025' })).not.toHaveAttribute('aria-disabled');
     });
 
@@ -711,7 +778,7 @@ describe('Calendar', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Select month' }));
+      await user.click(screen.getByRole('button', { description: 'Select month' }));
       await user.click(screen.getByRole('option', { name: 'Dec' }));
 
       expect(screen.getByRole('grid', { name: 'December 2025' })).toBeInTheDocument();
@@ -726,7 +793,7 @@ describe('Calendar', () => {
       } as const;
       const { rerender } = render(<Calendar {...props} endMonth={new Date(2100, 11, 1)} />);
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       await user.click(screen.getByTestId('next-year-button'));
       await user.click(screen.getByTestId('next-year-button'));
       rerender(<Calendar {...props} endMonth={new Date(2030, 11, 1)} />);
@@ -744,7 +811,7 @@ describe('Calendar', () => {
       } as const;
       const { rerender } = render(<Calendar {...props} endMonth={new Date(2100, 11, 1)} />);
 
-      await user.click(screen.getByRole('button', { name: 'Select year' }));
+      await user.click(screen.getByRole('button', { description: 'Select year' }));
       await user.click(screen.getByTestId('next-year-button'));
       await user.click(screen.getByTestId('next-year-button'));
       rerender(<Calendar {...props} endMonth={new Date(2030, 11, 1)} />);
@@ -790,7 +857,7 @@ describe('Calendar', () => {
 
       await user.click(screen.getByLabelText('Next month'));
 
-      expect(screen.getByLabelText('Select month')).toHaveTextContent('Feb');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('Feb');
     });
 
     it('should not update displayed month internally when controlled', async () => {
@@ -803,14 +870,14 @@ describe('Calendar', () => {
 
       expect(onMonthChange).toHaveBeenCalledTimes(1);
       expect(onMonthChange.mock.calls[0][0].getMonth()).toBe(1);
-      expect(screen.getByLabelText('Select month')).toHaveTextContent('Jan');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('Jan');
     });
 
     it('should open on defaultMonth when uncontrolled', () => {
       render(<Calendar mode="single" defaultMonth={new Date(2025, 4, 15)} />);
 
-      expect(screen.getByLabelText('Select month')).toHaveTextContent('May');
-      expect(screen.getByLabelText('Select year')).toHaveTextContent('2025');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('May');
+      expect(screen.getByRole('button', { description: 'Select year' })).toHaveTextContent('2025');
     });
 
     it('should navigate from defaultMonth when uncontrolled', async () => {
@@ -828,7 +895,7 @@ describe('Calendar', () => {
       await user.click(screen.getByLabelText('Next month'));
 
       expect(onMonthChange).toHaveBeenCalledTimes(1);
-      expect(screen.getByLabelText('Select month')).toHaveTextContent('Jun');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('Jun');
     });
 
     it('should prefer month over defaultMonth when controlled', () => {
@@ -841,7 +908,7 @@ describe('Calendar', () => {
         />,
       );
 
-      expect(screen.getByLabelText('Select month')).toHaveTextContent('Jan');
+      expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent('Jan');
     });
 
     it('should open on the month of today when nothing is selected', () => {
@@ -956,7 +1023,7 @@ describe('data-slot', () => {
     expect(container.querySelector('[data-slot="calendar-month-caption"]')).toBeInTheDocument();
     expect(screen.getByText('Pick a date')).toHaveAttribute('data-slot', 'calendar-footer');
 
-    await user.click(screen.getByLabelText('Select month'));
+    await user.click(screen.getByRole('button', { description: 'Select month' }));
     expect(screen.getByRole('listbox', { name: 'Month selection' })).toHaveAttribute(
       'data-slot',
       'calendar-month-grid',
@@ -967,7 +1034,7 @@ describe('data-slot', () => {
     const user = userEvent.setup();
     render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
 
-    await user.click(screen.getByLabelText('Select year'));
+    await user.click(screen.getByRole('button', { description: 'Select year' }));
     expect(screen.getByRole('listbox')).toHaveAttribute('data-slot', 'calendar-year-grid');
   });
 });
