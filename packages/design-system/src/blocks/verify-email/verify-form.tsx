@@ -4,10 +4,7 @@ import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 import { CodeInput } from './code-input';
 import { CODE_LENGTH, DEMO_CODE, RESEND_COOLDOWN, ROUTES, SENT_TO } from './data';
 import { TextButton } from './text-button';
-import { useCooldown } from './use-cooldown';
-
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+import { clock, useCooldown } from './use-cooldown';
 
 /**
  * Verifying the address given at sign-up: where the code went, with a way to correct it, the code

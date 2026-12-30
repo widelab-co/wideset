@@ -24,3 +24,7 @@ export function useCooldown(seconds: number) {
   };
   return [left, restart] as const;
 }
+
+/** Seconds as minutes and seconds, `0:30`. */
+export const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;

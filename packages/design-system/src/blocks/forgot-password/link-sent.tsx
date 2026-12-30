@@ -3,10 +3,7 @@ import { useEffect, useId, useRef } from 'react';
 
 import { LINK_LIFETIME, RESEND_COOLDOWN, ROUTES } from './data';
 import { TextButton } from './text-button';
-import { useCooldown } from './use-cooldown';
-
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+import { clock, useCooldown } from './use-cooldown';
 
 type LinkSentProps = {
   email: string;
