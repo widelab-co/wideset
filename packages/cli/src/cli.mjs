@@ -1,7 +1,8 @@
 /*
   wideset init | add | list | skills | info. A thin layer over the shadcn CLI: it writes
   components.json, sets up the `@/*` alias and the stylesheet imports, and passes `@wideset/<name>`
-  addresses to `shadcn add`. It never copies files itself.
+  addresses to `shadcn add`. shadcn copies the files; `add` itself only updates a compiled stylesheet
+  nobody edited (stylesheets.mjs).
 */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -30,6 +31,8 @@ import {
   suggest,
 } from './registry.mjs';
 import { runShadcn as defaultRunShadcn } from './shadcn.mjs';
+import { presentSharedFiles } from './shared-files.mjs';
+import { alsoReplaced, isSameText, isUntouched, presentStylesheets } from './stylesheets.mjs';
 
 const { version: VERSION } = createRequire(import.meta.url)('../package.json');
 
@@ -45,6 +48,7 @@ Usage
 
 Options
   --overwrite         add: replace files that already exist (your edits to them are lost)
+  -y, --yes           add: ask nothing and keep the files you changed (the default without a terminal)
   --dry-run           init, skills: print what would change, change nothing
   --no-font           init, add: keep the project's own font instead of adding Inter
   --claude            skills: also install for Claude Code, even with no CLAUDE.md or .claude/
@@ -60,6 +64,7 @@ function parseArgs(argv) {
   const opts = {
     positional: [],
     overwrite: false,
+    yes: false,
     all: false,
     dryRun: false,
     font: true,
@@ -78,6 +83,7 @@ function parseArgs(argv) {
     if (arg === '-h' || arg === '--help') opts.help = true;
     else if (arg === '-v' || arg === '--version') opts.version = true;
     else if (arg === '--overwrite' || arg === '-o') opts.overwrite = true;
+    else if (arg === '--yes' || arg === '-y') opts.yes = true;
     else if (arg === '--all' || arg === '-a') opts.all = true;
     else if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--no-font') opts.font = false;
@@ -195,18 +201,22 @@ async function init(ctx, { nested = false } = {}) {
   // 4. Stylesheets. Apps without Tailwind get Tailwind's reset too; with Tailwind they have it.
   const items = project.hasTailwind ? ['styles'] : ['preflight', 'styles'];
 
-  // --silent: the items' own notes say "import it in main.tsx", which the next step does.
-  if (!dryRun) {
-    await runShadcn(
-      ['add', '--yes', '--overwrite', '--silent', ...items.map((name) => `${NAMESPACE}/${name}`)],
-      { cwd },
-    );
-  }
-  say(true, `stylesheets: added ${items.map((name) => `${NAMESPACE}/${name}`).join(' and ')}`);
+  const stylesheet = (name) =>
+    name === 'styles' ? 'styles/wideset.css' : 'styles/wideset-preflight.css';
+  // `add` sets the project up on its way to a component: it must not replace what is there.
+  const isKept = (name) =>
+    nested && existsSync(join(cwd, project.srcDir === '.' ? '' : project.srcDir, stylesheet(name)));
+  const kept = items.filter(isKept);
+  const added = items.filter((name) => !kept.includes(name)).map((name) => `${NAMESPACE}/${name}`);
 
-  const specifiers = items.map((name) =>
-    name === 'styles' ? '@/styles/wideset.css' : '@/styles/wideset-preflight.css',
-  );
+  // --silent: the items' own notes say "import it in main.tsx", which the next step does.
+  if (!dryRun && added.length) {
+    await runShadcn(['add', '--yes', '--overwrite', '--silent', ...added], { cwd });
+  }
+  if (added.length) say(true, `stylesheets: added ${added.join(' and ')}`);
+  for (const name of kept) say(false, `${stylesheet(name)}: kept yours`);
+
+  const specifiers = items.map((name) => `@/${stylesheet(name)}`);
   if (project.entry) {
     const css = addStyleImports(readFileSync(join(cwd, project.entry), 'utf8'), specifiers);
     if (css.changed) write(project.entry, css.text);
@@ -280,6 +290,88 @@ async function init(ctx, { nested = false } = {}) {
   return 0;
 }
 
+// Updates the stylesheets nobody edited, unless an installed component would lose classes by it.
+function refreshStylesheets(stylesheets, log) {
+  for (const { path, registry, before, losingClasses, update } of stylesheets) {
+    if (isSameText(before, registry) || !isUntouched(before)) continue;
+    if (losingClasses(before, registry).length) continue;
+    update();
+    log(`✔ ${path}: updated to the registry's version\n`);
+  }
+}
+
+/**
+ * `value` as one argument of a command to paste, or null when no quoting is safe. Single quotes keep
+ * everything as it is in a POSIX shell. On Windows a last backslash would escape the closing quote,
+ * and cmd and PowerShell expand `%x%` and `$x` inside double quotes too.
+ */
+export function shellArg(value, platform = process.platform) {
+  const isWindows = platform === 'win32';
+  if (isWindows && /[%$`]/.test(value)) return null;
+  const path = isWindows ? value.replaceAll('\\', '/') : value;
+  if (/^[\w+=:./-]+$/.test(path)) return path;
+  return isWindows ? `"${path}"` : `'${path.replaceAll("'", "'\\''")}'`;
+}
+
+const listed = (paths, limit = 10) =>
+  [...paths.slice(0, limit), ...(paths.length > limit ? [`and ${paths.length - limit} more`] : [])]
+    .map((line) => `    ${line}\n`)
+    .join('');
+
+// What may still be wrong once shadcn is done, and the one command that fixes all of it.
+function report({ stylesheets, outdatedFiles, alsoReplaced }, { log, opts }) {
+  const update = new Set();
+  const add = (names) => names.forEach((name) => update.add(name));
+
+  for (const { name, path, registry, before, read, losingClasses } of stylesheets) {
+    const current = read();
+    const broken = losingClasses(before, current);
+    if (broken.length) {
+      log(
+        `\n! ${path} was updated and no longer has classes used by ${broken.join(', ')}, ` +
+          `which may look wrong until updated too.`,
+      );
+      add(broken);
+    }
+    if (isSameText(current, registry)) continue;
+    const incomplete = losingClasses(registry, current);
+    const outdated = losingClasses(current, registry);
+    log(
+      (incomplete.length
+        ? `\n! ${path} is out of date: it lacks classes used by ${incomplete.join(', ')}, ` +
+          `which may look wrong.`
+        : `\n· ${path}: differs from the registry's version, left as it is. ` +
+          `No missing class was found; if a component looks wrong, update it.`) +
+        (outdated.length
+          ? `\n  Update it together with ${outdated.join(', ')}, written for the old one.`
+          : ''),
+    );
+    add([name, ...outdated]);
+  }
+
+  if (outdatedFiles.length) {
+    log(
+      `\n! The files just added use these, which were kept and differ from the registry's version.\n` +
+        `  They may be out of date, and the project may not compile:\n\n` +
+        listed(outdatedFiles.flatMap(({ paths }) => paths)).trimEnd(),
+    );
+    add(outdatedFiles.map(({ name }) => name));
+  }
+
+  if (!update.size) return;
+  const names = [...update];
+  const dependencies = alsoReplaced(names);
+  const directory = opts.cwd && shellArg(opts.cwd);
+  log(
+    `\n  This replaces the files of ${names.join(', ')}` +
+      (dependencies.length ? `, and of ${dependencies.join(', ')}, which they use` : '') +
+      `. Your edits to them are lost` +
+      (directory === null ? `. Run it in ${opts.cwd}` : '') +
+      `:\n\n  npx wideset add ${names.join(' ')} --overwrite` +
+      (directory ? ` --cwd ${directory}` : ''),
+  );
+}
+
 async function add(ctx) {
   const { cwd, opts, log, runShadcn, fetchImpl } = ctx;
   const names = opts.positional.map((name) => name.replace(new RegExp(`^${NAMESPACE}/`), ''));
@@ -315,6 +407,22 @@ async function add(ctx) {
   log(
     `Adding ${selected.length === 1 ? selected[0] : `${selected.length} ${opts.all ? 'components' : 'items'}`}\n`,
   );
+
+  const { srcDir } = detectProject(cwd);
+  const request = { cwd, srcDir, names: selected, items: index.items, base, fetchImpl };
+  const findOutdatedFiles = await presentSharedFiles(request);
+  const stylesheets = await presentStylesheets(request);
+  if (!opts.overwrite) refreshStylesheets(stylesheets, log);
+
+  const interactive = ctx.interactive && !opts.yes;
+  for (const { path, shadcnName, registry, read } of stylesheets) {
+    if (interactive && !opts.overwrite && !isSameText(read(), registry)) {
+      log(
+        `shadcn will ask about ${shadcnName}: that is ${path}, which is out of date or edited.\n` +
+          'Answer y to replace it (your edits to it are lost), n to keep it.\n',
+      );
+    }
+  }
   await runShadcn(
     [
       'add',
@@ -322,7 +430,15 @@ async function add(ctx) {
       ...(opts.overwrite ? ['--overwrite'] : []),
       ...selected.map((name) => `${NAMESPACE}/${name}`),
     ],
-    { cwd },
+    { cwd, keepFiles: !interactive },
+  );
+  report(
+    {
+      stylesheets,
+      outdatedFiles: findOutdatedFiles(),
+      alsoReplaced: (names) => alsoReplaced(names, request),
+    },
+    ctx,
   );
   return 0;
 }
@@ -428,6 +544,7 @@ export async function main(
     runShadcn = defaultRunShadcn,
     fetchImpl = globalThis.fetch,
     columns = process.stdout.columns,
+    interactive = Boolean(process.stdin.isTTY) && !env.CI,
   } = {},
 ) {
   try {
@@ -451,6 +568,7 @@ export async function main(
       runShadcn,
       fetchImpl,
       columns,
+      interactive,
     });
   } catch (err) {
     if (err instanceof CliError) {

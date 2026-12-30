@@ -22,6 +22,7 @@
   needsClientDirective); lib items, variants and types are not.
 */
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
@@ -38,6 +39,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 import {
+  BLOCK_STYLES,
   blockEntries,
   blockStyleImport,
   blockStyles,
@@ -61,7 +63,17 @@ const FORBIDDEN = [
   /^src[\\/]stories[\\/]/,
 ];
 const SHIPPABLE = /\.(ts|tsx)$/;
+const COMPILED_STYLES = new Set(['styles', BLOCK_STYLES]);
 const IMPLICIT_UI_DEPS = ['utils', 'styles'];
+
+/**
+ * Marks a compiled stylesheet with the hash of its content, so `wideset add`
+ * (packages/cli/src/stylesheets.mjs) can tell a copy nobody edited, which it may update, from one
+ * with the consumer's own changes.
+ * @param {string} css
+ */
+export const stampStylesheet = (css) =>
+  `/* wideset:sha256-${createHash('sha256').update(css).digest('hex')} Generated: keep your own styles in another file. */\n${css}`;
 
 /**
  * The registry is served by the docs site (`wideset.co/r`); each deployment sets
@@ -404,7 +416,7 @@ export async function buildRegistry({ root = ROOT, out, base, version, commit } 
           path: toPosix(relative(root, abs)),
           type: f.type,
           target: f.target,
-          content: f.content,
+          content: COMPILED_STYLES.has(item.name) ? stampStylesheet(f.content) : f.content,
         })),
       ...(item.docs ? { docs: item.docs } : {}),
       meta: { version, commit },

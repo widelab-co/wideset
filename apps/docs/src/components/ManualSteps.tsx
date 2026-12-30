@@ -104,7 +104,7 @@ const Step = ({
   </li>
 );
 
-/** The manual way: the component's files, the shared helpers, then the import paths. */
+/** The manual way: the component's files, the shared helpers, the stylesheet, then the import paths. */
 export const ManualSteps = ({ files }: { files: ManualFiles }) => (
   <ol>
     <Step n={1} title="Copy component files">
@@ -143,8 +143,17 @@ export const ManualSteps = ({ files }: { files: ManualFiles }) => (
         </ul>
       </Step>
     )}
+    <Step n={files.shared.length > 0 ? 3 : 2} title="Update the stylesheet">
+      <p className="mb-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
+        The classes this component uses are compiled into{' '}
+        <code className="font-mono typography-body-sm">styles/wideset.css</code>. An older copy may
+        lack some of them. This command adds the file or updates it. If you edited yours, it tells
+        you before anything is replaced.
+      </p>
+      <CodeBlock code="npx wideset add styles" lang="bash" prompt />
+    </Step>
     <Step
-      n={files.shared.length > 0 ? 3 : 2}
+      n={files.shared.length > 0 ? 4 : 3}
       title="Make sure the import paths match your project setup, if they have been changed from default"
       last
     />

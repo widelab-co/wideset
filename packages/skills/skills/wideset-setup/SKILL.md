@@ -87,6 +87,17 @@ Every component brings `styles/wideset.css`. Import it once in the app entry:
 import '@/styles/wideset.css';
 ```
 
+All components share that one compiled file, so a component added later may need a newer copy. `npx wideset add` updates it when that is safe. Otherwise it prints a line about the stylesheet, what a command would replace, and that command:
+
+- `!` about the stylesheet means classes are missing. Run the command.
+- `·` means the file only differs. Run the command only if a component looks wrong: the check cannot see class names put together at runtime.
+
+The command replaces every file of the items it lists, the ones "which they use" included. `styles` is `styles/wideset.css` and `block-styles` is `styles/wideset-blocks.css`. Before you run it, check all of those files for the user's edits (`git log`, `git diff HEAD` and `git status`, so staged and untracked files count too) and ask if there are any. Run it as printed, and read what it prints: it may name more components to update.
+
+Components also share code, such as `lib/wideset/icon.types.ts` or another component. A `!` line that lists such files means `add` kept them, a file it added uses them, and they differ from the registry's version: the project may not compile. Run the same command after the same check for edits, then type-check. If an older component now imports something the new files no longer have, update it with `npx wideset add <component> --overwrite`, and repeat `--cwd` if you used it. That also replaces the files the component depends on, and nothing lists them beforehand: check `components/ui/wideset`, `blocks/wideset`, `lib/wideset`, `hooks/wideset` and `styles` for the user's edits first, and ask if there are any.
+
+Do not add components with `npx shadcn add` from a script: with no terminal, shadcn stops at its overwrite question and still exits with 0. Never write styles into `wideset.css`; use another stylesheet imported after it.
+
 Apps without Tailwind also add `@wideset/preflight` and import `@/styles/wideset-preflight.css` first. For your own Tailwind build, add `@wideset/theme` and import `./styles/wideset-theme.css` after `tailwindcss` in the entry CSS.
 
 Shared code comes along with the components that need it. The list of items is `https://wideset.co/r/registry.json`.
