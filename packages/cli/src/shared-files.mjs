@@ -12,10 +12,23 @@ import { dependencyName, withDependencies } from './stylesheets.mjs';
 
 const isCode = ({ target }) => /\.tsx?$/.test(target ?? '');
 
+// `(run(), 2)` is one value and needs its parentheses. In JSX, a comma that does not follow a tag is text.
+function isSequence(tokens, open, close) {
+  const isJsx = tokens[open + 1] === '<';
+  const end = tokens[close - 1] === ',' ? close - 1 : close;
+  let depth = 0;
+  return tokens.slice(open + 1, end).some((token, index) => {
+    if ('([{'.includes(token)) depth += 1;
+    if (')]}'.includes(token)) depth -= 1;
+    return token === ',' && depth === 0 && (!isJsx || tokens[open + index] === '>');
+  });
+}
+
 // Around the one parameter of an arrow function, a whole expression, or JSX, parentheses change nothing.
 function isFormatting(tokens, open, close) {
   const [before, first, after] = [tokens[open - 1], tokens[open + 1], tokens[close + 1]];
   if (after === '=>') return close - open === 2;
+  if (isSequence(tokens, open, close)) return false;
   if (first === '<') return /^(?:=>|return|[=?:&|(,])$/.test(before);
   const isWhole =
     after === undefined || /^(?:[;:,)\]}]|(?!(?:as|satisfies|in|of|instanceof)$)\w+)$/.test(after);
@@ -24,12 +37,14 @@ function isFormatting(tokens, open, close) {
 
 // Without the semicolon at `index` the code would mean something else: `return; run()`, `a; [1]` or
 // `while (a); run()`. A formatter that leaves semicolons out keeps these, or ends the line instead.
-function isMeaningful(tokens, index, loopHeads) {
+// After the `}` of a block it means nothing; after that of an object or a function it may.
+function isMeaningful(tokens, index, heads, blockEnds) {
   const [previous, next = '}'] = [tokens[index - 1], tokens[index + 1]];
-  if (previous === ';' || previous === '}') return false;
+  if (previous === ';' || blockEnds.has(index - 1)) return false;
   if (/^[([`+/<-]/.test(next)) return true;
   return (
-    next !== '}' && (/^(?:return|break|continue|else)$/.test(previous) || loopHeads.has(index - 1))
+    next !== '}' &&
+    (/^(?:return|break|continue|yield|else)$/.test(previous) || heads.has(index - 1))
   );
 }
 
@@ -44,23 +59,35 @@ function formatless(code) {
   const tokens = tokensOf(
     outsideStrings(
       withoutComments(code),
-      /\b(?:return|break|continue)(?=[^\S\n]*\n)/,
-      (word) => `${word};`,
+      /\b(?:return|break|continue|yield)(?=[^\S\n]*\n)|\n\s*(?=\+\+|--)/,
+      (text) => `${text};`,
     ),
   );
-  const loopHeads = new Set();
+  const heads = new Set();
+  const blockEnds = new Set();
   const dropped = new Set();
   const open = [];
+  const openBraces = [];
   tokens.forEach((token, index) => {
-    const isTrailingComma = token === ',' && [')', ']', '}', '>'].includes(tokens[index + 1]);
+    const isTrailingComma =
+      token === ',' &&
+      tokens[index - 1] !== '[' &&
+      [')', ']', '}', '>'].includes(tokens[index + 1]);
     const isLeadingPipe = token === '|' && ['=', ':', '<', '(', ','].includes(tokens[index - 1]);
     const isInLoopHead = tokens[open.at(-1) - 1] === 'for';
-    const isOptional = token === ';' && !isInLoopHead && !isMeaningful(tokens, index, loopHeads);
+    const isOptional =
+      token === ';' && !isInLoopHead && !isMeaningful(tokens, index, heads, blockEnds);
     if (isOptional || isTrailingComma || isLeadingPipe) dropped.add(index);
     if (token === '(') open.push(index);
+    if (token === '{') openBraces.push(index);
+    if (token === '}') {
+      const before = openBraces.pop() - 1;
+      if (heads.has(before) || /^(?:else|do|try|catch|finally)$/.test(tokens[before]))
+        blockEnds.add(index);
+    }
     if (token !== ')') return;
     const start = open.pop();
-    if (/^(?:if|while|for)$/.test(tokens[start - 1])) loopHeads.add(index);
+    if (/^(?:if|while|for|switch|catch)$/.test(tokens[start - 1])) heads.add(index);
     if (isFormatting(tokens, start, index)) dropped.add(start).add(index);
   });
   return tokens

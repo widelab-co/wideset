@@ -21,7 +21,7 @@ const removing = (comment) => {
   const pattern = new RegExp(`(${comment})|${STRING.source}`, 'gm');
   return (code) => code.replace(pattern, (text, found) => (found === undefined ? text : ' '));
 };
-const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|[^\\s\\w$]`, 'g');
+const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|\\+\\+|--|[^\\s\\w$]`, 'g');
 
 /** The code without block comments and without `//` comments on their own line. */
 export const withoutComments = removing(`${BLOCK_COMMENT}|${OWN_LINE_COMMENT}`);
