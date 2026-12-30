@@ -317,6 +317,16 @@ describe('registry build', () => {
     }
   });
 
+  it('ships no component with a lint directive for a rule a consumer may lack the plugin of', () => {
+    const directive = /eslint-(?:disable|enable)[^\n]*?[\w-]+\/[\w-]+/;
+    const offenders = items
+      .filter((item) => item.type !== 'registry:block')
+      .flatMap((item) => item.files)
+      .filter((file) => directive.test(file.content))
+      .map((file) => file.path);
+    expect(offenders).toEqual([]);
+  });
+
   it('leaves no src/ specifier in shipped code', () => {
     for (const item of items) {
       for (const file of item.files.filter((file) => /\.tsx?$/.test(file.path))) {
