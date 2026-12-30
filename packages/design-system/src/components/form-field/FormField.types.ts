@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import type { FieldLabelProps } from '../field-label/FieldLabel.types';
 import type { formFieldVariants } from './FormField.variants';
@@ -31,4 +31,7 @@ export type FormFieldProps = VariantProps<typeof formFieldVariants> & {
   tooltipAriaLabel?: string;
   /** Quiet content at the far end of the label row, such as a counter or a link. */
   aside?: ReactNode;
-} & Omit<FieldLabelProps, 'children' | 'className'>;
+} & Omit<FieldLabelProps, 'children' | 'className' | 'ref'> & {
+    /** Ref to the rendered element: the `div`, or the `fieldset` when `WrapperComponent` is `fieldset`. */
+    ref?: Ref<HTMLDivElement | HTMLFieldSetElement>;
+  };

@@ -1,5 +1,4 @@
 import { RiCheckLine } from '@remixicon/react';
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -16,48 +15,44 @@ import { ListItemLabel } from './ListItemLabel';
 import { ListItemPrefix } from './ListItemPrefix';
 import { ListItemSuffix } from './ListItemSuffix';
 
-const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
-  (
-    {
-      children,
-      className,
-      variant = 'primary',
-      disabled,
-      shouldDisplayCheckmark = true,
-      defaultMotion,
-      ...props
-    },
-    ref,
-  ) => {
-    const motion = useDefaultMotion(defaultMotion);
-    const isDisabled = disabled || props['data-disabled'];
+const ListItem = (({
+  ref,
+  children,
+  className,
+  variant = 'primary',
+  disabled,
+  shouldDisplayCheckmark = true,
+  defaultMotion,
+  ...props
+}: ListItemProps) => {
+  const motion = useDefaultMotion(defaultMotion);
+  const isDisabled = disabled || props['data-disabled'];
 
-    return (
-      <ListItemContext value={{ variant, disabled: isDisabled }}>
-        <div
-          className={cn(
-            listItemVariants({ variant }),
-            listItemMotionVariants({ enabled: motion }),
-            className,
-          )}
-          ref={ref}
-          aria-disabled={isDisabled}
-          data-slot="list-item"
-          {...props}
-        >
-          {children}
-          {shouldDisplayCheckmark && props['data-state'] === 'checked' && (
-            <RiCheckLine
-              aria-hidden="true"
-              focusable="false"
-              className={listItemCheckVariants({ variant })}
-            />
-          )}
-        </div>
-      </ListItemContext>
-    );
-  },
-) as ListItemWithSubComponents;
+  return (
+    <ListItemContext value={{ variant, disabled: isDisabled }}>
+      <div
+        className={cn(
+          listItemVariants({ variant }),
+          listItemMotionVariants({ enabled: motion }),
+          className,
+        )}
+        ref={ref}
+        aria-disabled={isDisabled}
+        data-slot="list-item"
+        {...props}
+      >
+        {children}
+        {shouldDisplayCheckmark && props['data-state'] === 'checked' && (
+          <RiCheckLine
+            aria-hidden="true"
+            focusable="false"
+            className={listItemCheckVariants({ variant })}
+          />
+        )}
+      </div>
+    </ListItemContext>
+  );
+}) as ListItemWithSubComponents;
 
 ListItem.displayName = 'ListItem';
 

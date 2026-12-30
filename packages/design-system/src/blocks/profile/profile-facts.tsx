@@ -1,5 +1,5 @@
 // TODO(custom): a line of figures, two of which open a list; Wideset has no stat or inline figure button.
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import type { ComponentProps } from 'react';
 
 import { me, openDeals, profile } from './data';
 import { formatOrdinal, formatShare } from './format';
@@ -15,15 +15,13 @@ function Figure({ value, label }: { value: string | number; label: string }) {
 }
 
 /** A figure that opens the people it counts: plain text until hovered, then underlined. */
-const FigureButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>(
-  (props, ref) => (
-    <button
-      ref={ref}
-      type="button"
-      className="rounded-ws-control-sm focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default cursor-pointer decoration-from-font hover:underline"
-      {...props}
-    />
-  ),
+const FigureButton = ({ ref, ...props }: ComponentProps<'button'>) => (
+  <button
+    ref={ref}
+    type="button"
+    className="rounded-ws-control-sm focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default cursor-pointer decoration-from-font hover:underline"
+    {...props}
+  />
 );
 FigureButton.displayName = 'FigureButton';
 

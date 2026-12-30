@@ -6,7 +6,7 @@ import type { IconSource } from '../../types/icon.types';
 import type { sidebarVariants } from './Sidebar.variants';
 
 /** Props for the root Sidebar container. Supports both controlled and uncontrolled collapsed state. */
-export type SidebarProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SidebarProps = React.ComponentProps<'div'> & {
   /** Whether the sidebar starts collapsed in uncontrolled mode. Has no effect when `collapsed` is provided. */
   defaultCollapsed?: boolean;
   /** Controls the collapsed state. When provided, the sidebar is in controlled mode. */
@@ -26,19 +26,19 @@ export type SidebarProps = React.HTMLAttributes<HTMLDivElement> & {
 } & MotionProps;
 
 /** Props for the Sidebar header — the title/branding row. Never scrolls; hidden when empty. */
-export type SidebarHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+export type SidebarHeaderProps = React.ComponentProps<'div'>;
 
 /** Props for the sidebar's bottom area (invite, account). Pinned to the bottom, never scrolls. */
-export type SidebarFooterProps = React.HTMLAttributes<HTMLDivElement>;
+export type SidebarFooterProps = React.ComponentProps<'div'>;
 
 /** Props for a Sidebar section. Its content stays mounted in both modes; the parts inside adapt. */
-export type SidebarSectionProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SidebarSectionProps = React.ComponentProps<'div'> & {
   /** Makes the section fill the remaining height and scroll its overflow inside a `ScrollArea`. */
   scrollable?: boolean;
 };
 
 /** Props for the title of a group of items. Collapsed, it keeps its height and its text stays available to screen readers. */
-export type SidebarSectionHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SidebarSectionHeaderProps = React.ComponentProps<'div'> & {
   /**
    * Makes the header the toggle of the `Sidebar.Group` it heads (Figma Sidebar Item
    * `Type=Folder`): the title becomes a button with a chevron right after it that folds the group's
@@ -49,7 +49,7 @@ export type SidebarSectionHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 /** Props for a collapsible group: a head row (an item or a collapsible section header) and the rows it folds. */
-export type SidebarGroupProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SidebarGroupProps = React.ComponentProps<'div'> & {
   /** Whether the group starts open in uncontrolled mode. Has no effect when `open` is provided. */
   defaultOpen?: boolean;
   /** Controls the open state. When provided, the group is in controlled mode. */
@@ -63,10 +63,7 @@ export type SidebarGroupProps = React.HTMLAttributes<HTMLDivElement> & {
  * the item's link, as a direct DOM child of the group. A custom component can return the button
  * directly. Hidden when the sidebar is collapsed.
  */
-export type SidebarGroupTriggerProps = Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'children'
-> & {
+export type SidebarGroupTriggerProps = Omit<React.ComponentProps<'button'>, 'children'> & {
   /** Accessible label while the group is closed. Name the group: `'Show Button components'`. Defaults to `'Expand group'`. Ignored when `aria-label` is set. */
   expandLabel?: string;
   /** Accessible label while the group is open. Defaults to `'Collapse group'`. Ignored when `aria-label` is set. */
@@ -74,7 +71,7 @@ export type SidebarGroupTriggerProps = Omit<
 };
 
 /** Props for the rows a `Sidebar.Group` folds. The group manages the ID and hidden state. */
-export type SidebarGroupContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'id' | 'hidden'>;
+export type SidebarGroupContentProps = Omit<React.ComponentProps<'div'>, 'id' | 'hidden'>;
 
 /** Props for content that exists only when the sidebar is expanded, e.g. the product name. */
 export type SidebarExpandedProps = {
@@ -89,7 +86,7 @@ export type SidebarCollapsedProps = {
 };
 
 /** Shared options for a navigation item. */
-type SidebarItemBaseProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & {
+type SidebarItemBaseProps = Omit<React.ComponentProps<'a'>, 'children'> & {
   /** Leading icon. Rendered on its own when the sidebar is collapsed. */
   icon?: IconSource;
   /** Row label. Hidden when the sidebar is collapsed, where it falls back to `aria-label`. */
@@ -134,7 +131,7 @@ export type SidebarItemProps = SidebarItemBaseProps &
   );
 
 /** Props for the Sidebar toggle trigger button. */
-export type SidebarTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type SidebarTriggerProps = React.ComponentProps<'button'> & {
   /** Merges props onto the immediate child element instead of rendering the default icon button. */
   asChild?: boolean;
   /** Accessible label used when the sidebar is collapsed (button expands it). Defaults to `'Expand sidebar'`. Ignored when `aria-label` is set explicitly. */

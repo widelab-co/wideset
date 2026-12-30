@@ -1,7 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { entries } from './catalog';
-import { manualFiles } from './registry';
+import { entries, entryById } from './catalog';
+import { componentMarkdown } from './markdown';
+import { manualFiles, registryItemOf } from './registry';
+
+/** The page's other sections: Markdown only Astro compiles, and a render of every playground. */
+vi.mock('./guidance', () => ({ guidanceMarkdown: () => '' }));
+vi.mock('./tokenUsage', () => ({ tokenUsage: () => ({ components: {} }) }));
 
 const PEERS = new Set(['react', 'react-dom']);
 const nameOf = (dependency: string) => dependency.replace(/(?<=.)@.*$/, '');
@@ -17,13 +22,44 @@ const importedPackages = (code: string) =>
     )
     .filter((name) => !PEERS.has(name));
 
-describe('manualFiles', () => {
-  it.each(entries.map((entry) => entry.id))('%s lists every package its files import', (id) => {
-    const { own, shared, packages } = manualFiles(id);
-    const listed = packages.map(nameOf);
-    const imported = new Set([...own, ...shared].flatMap((file) => importedPackages(file.content)));
-    expect([...imported].filter((name) => !listed.includes(name))).toEqual([]);
+describe('the registry item of a component page', () => {
+  it.each(entries.map((entry) => [entry.id, entry] as const))(
+    '%s installs its component by CLI and by hand',
+    (_, entry) => {
+      const item = registryItemOf(entry);
+      const component = entry.sourceFiles[0].split('/').pop();
+      const files = manualFiles(item).own.map((file) => file.path.split('/').pop());
+      expect(files).toContain(component);
+      expect(componentMarkdown(entry)).toContain(`npx wideset add ${item}\n`);
+    },
+  );
+
+  it.each([
+    ['checkbox-group', 'checkbox'],
+    ['radio-button-group', 'radio-button'],
+    ['icon-button', 'icon-button'],
+  ])('%s is installed by the %s item', (page, item) => {
+    expect(registryItemOf(entryById(page)!)).toBe(item);
   });
+
+  it('refuses a component no item ships', () => {
+    const page = { id: 'missing', sourceFiles: ['src/components/missing/Missing.tsx'] };
+    expect(() => registryItemOf(page)).toThrow('No registry item ships');
+  });
+});
+
+describe('the npm packages of a component page', () => {
+  it.each(entries.map((entry) => [entry.id, entry] as const))(
+    '%s lists every package its files import',
+    (_, entry) => {
+      const { own, shared, packages } = manualFiles(registryItemOf(entry));
+      const listed = packages.map(nameOf);
+      const imported = new Set(
+        [...own, ...shared].flatMap((file) => importedPackages(file.content)),
+      );
+      expect([...imported].filter((name) => !listed.includes(name))).toEqual([]);
+    },
+  );
 
   it('lists each package once, with the version range the CLI installs', () => {
     const { packages } = manualFiles('inline-alert');

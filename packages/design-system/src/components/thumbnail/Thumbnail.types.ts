@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  ImgHTMLAttributes,
-  PropsWithoutRef,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
 import type { thumbnailVariants } from './Thumbnail.variants';
@@ -89,9 +83,7 @@ export type ThumbnailContent =
   | ThumbnailTextContent
   | ThumbnailFileContent;
 
-export type ThumbnailProps = HTMLAttributes<HTMLDivElement> &
-  ThumbnailCommonProps &
-  ThumbnailContent;
+export type ThumbnailProps = ComponentProps<'div'> & ThumbnailCommonProps & ThumbnailContent;
 
 export type ThumbnailIconProps = RemixiconProps &
   ThumbnailCommonProps & {
@@ -99,15 +91,13 @@ export type ThumbnailIconProps = RemixiconProps &
     icon: IconSource;
   };
 
-export type ThumbnailImageProps = ImgHTMLAttributes<HTMLImageElement> &
+export type ThumbnailImageProps = ComponentProps<'img'> &
   ThumbnailCommonProps & {
     src: string;
     alt: string;
   };
 
-export type ThumbnailWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ThumbnailProps> & RefAttributes<HTMLDivElement>
-> & {
+export type ThumbnailWithSubComponents = FC<ThumbnailProps> & {
   Icon: typeof ThumbnailIcon;
   Image: typeof ThumbnailImage;
 };

@@ -290,6 +290,25 @@ describe('DateRangePicker', () => {
     });
   });
 
+  describe('Time zone', () => {
+    it('highlights the selected range in a timeZone west of the browser', async () => {
+      const user = userEvent.setup();
+      render(
+        <DateRangePicker
+          selected={{ from: '2025-06-01', to: '2025-06-03' }}
+          timeZone="Pacific/Pago_Pago"
+        />,
+      );
+
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByRole('grid', { name: 'June 2025' })).toBeInTheDocument();
+      expect(
+        screen.getAllByRole('gridcell', { selected: true }).map((day) => day.textContent),
+      ).toEqual(['1', '2', '3']);
+    });
+  });
+
   describe('Re-editing a range', () => {
     it('should start a new uncontrolled range instead of moving an edge of the old one', async () => {
       const user = userEvent.setup();

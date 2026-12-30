@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode, Ref } from 'react';
 
 import type { TooltipContentProps } from '../tooltip/Tooltip.types';
 import type { progressTrackerStepVariants } from './ProgressTracker.variants';
@@ -21,17 +15,16 @@ export interface ProgressTrackerStep {
 }
 
 /** An individual stage in the progress indicator. */
-export type ProgressTrackerStepProps = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'children' | 'onClick'
-> &
+export type ProgressTrackerStepProps = Omit<ComponentProps<'div'>, 'children' | 'onClick' | 'ref'> &
   ProgressTrackerStep & {
+    /** Ref to the rendered element: a `div`, or a `button` when the tracker is `interactive`. */
+    ref?: Ref<HTMLDivElement | HTMLButtonElement>;
     /** @internal Index injected by ProgressTracker — do not set manually. */
     stepIndex?: number;
   };
 
 /** A compact row of progress segments with optional tooltips. */
-export type ProgressTrackerProps = HTMLAttributes<HTMLDivElement> & {
+export type ProgressTrackerProps = ComponentProps<'div'> & {
   /** Array-driven step definitions. Each entry may have an optional `status` override and `tooltip`. Mutually exclusive with `children`. */
   steps?: ProgressTrackerStep[];
   /** Compose steps manually using `ProgressTracker.Step`. Takes precedence over `steps`. */
@@ -53,8 +46,6 @@ export type ProgressTrackerContextValue = {
   stepAriaLabel: (stepIndex: number) => string;
 };
 
-export type ProgressTrackerWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<ProgressTrackerProps> & RefAttributes<HTMLDivElement>
-> & {
+export type ProgressTrackerWithSubComponents = FC<ProgressTrackerProps> & {
   Step: typeof ProgressTrackerStepComponent;
 };

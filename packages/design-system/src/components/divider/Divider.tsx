@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { DividerLineProps, DividerProps } from './Divider.types';
@@ -30,30 +29,37 @@ const DividerLine = ({ lineStyle, emphasis, weight }: DividerLineProps) => {
   return <div className={dividerLineVariants({ emphasis, weight })} />;
 };
 
-export const Divider = forwardRef<HTMLDivElement, DividerProps>(
-  ({ className, text, lineStyle, emphasis, weight, textAlign = 'center', ...props }, ref) => {
-    const dividerLine = <DividerLine lineStyle={lineStyle} emphasis={emphasis} weight={weight} />;
+export const Divider = ({
+  ref,
+  className,
+  text,
+  lineStyle,
+  emphasis,
+  weight,
+  textAlign = 'center',
+  ...props
+}: DividerProps) => {
+  const dividerLine = <DividerLine lineStyle={lineStyle} emphasis={emphasis} weight={weight} />;
 
-    return (
-      <div
-        ref={ref}
-        className={cn(dividerVariants({ withText: Boolean(text) }), className)}
-        role="separator"
-        data-slot="divider"
-        {...props}
-      >
-        {text ? (
-          <>
-            {textAlign !== 'left' && dividerLine}
-            <span className={cn(dividerTextVariants({ textAlign }))}>{text}</span>
-            {textAlign !== 'right' && dividerLine}
-          </>
-        ) : (
-          dividerLine
-        )}
-      </div>
-    );
-  },
-);
+  return (
+    <div
+      ref={ref}
+      className={cn(dividerVariants({ withText: Boolean(text) }), className)}
+      role="separator"
+      data-slot="divider"
+      {...props}
+    >
+      {text ? (
+        <>
+          {textAlign !== 'left' && dividerLine}
+          <span className={cn(dividerTextVariants({ textAlign }))}>{text}</span>
+          {textAlign !== 'right' && dividerLine}
+        </>
+      ) : (
+        dividerLine
+      )}
+    </div>
+  );
+};
 
 Divider.displayName = 'Divider';

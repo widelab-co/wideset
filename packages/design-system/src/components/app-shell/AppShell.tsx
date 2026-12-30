@@ -11,32 +11,30 @@ import { AppShellHeader } from './AppShellHeader';
 import { AppShellMain } from './AppShellMain';
 import { AppShellTrigger } from './AppShellTrigger';
 
-const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
-  ({ direction = 'inset', className, children, ...props }, ref) => {
-    const [sidebar, registerSidebar] = React.useState<SidebarContextValue | null>(null);
-    const contextValue = React.useMemo(() => ({ direction, sidebar }), [direction, sidebar]);
-    const sidebarHost = React.useMemo(
-      () => ({ surface: appShellSidebarSurface[direction], register: registerSidebar }),
-      [direction],
-    );
+const AppShell = (({ ref, direction = 'inset', className, children, ...props }: AppShellProps) => {
+  const [sidebar, registerSidebar] = React.useState<SidebarContextValue | null>(null);
+  const contextValue = React.useMemo(() => ({ direction, sidebar }), [direction, sidebar]);
+  const sidebarHost = React.useMemo(
+    () => ({ surface: appShellSidebarSurface[direction], register: registerSidebar }),
+    [direction],
+  );
 
-    return (
-      <AppShellContext value={contextValue}>
-        <SidebarHostContext value={sidebarHost}>
-          <div
-            ref={ref}
-            data-slot="app-shell"
-            data-direction={direction}
-            className={cn(appShellVariants({ direction }), className)}
-            {...props}
-          >
-            {children}
-          </div>
-        </SidebarHostContext>
-      </AppShellContext>
-    );
-  },
-) as AppShellWithSubComponents;
+  return (
+    <AppShellContext value={contextValue}>
+      <SidebarHostContext value={sidebarHost}>
+        <div
+          ref={ref}
+          data-slot="app-shell"
+          data-direction={direction}
+          className={cn(appShellVariants({ direction }), className)}
+          {...props}
+        >
+          {children}
+        </div>
+      </SidebarHostContext>
+    </AppShellContext>
+  );
+}) as AppShellWithSubComponents;
 
 AppShell.displayName = 'AppShell';
 AppShell.Main = AppShellMain;

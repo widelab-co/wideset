@@ -237,7 +237,7 @@ const METHODS = [
  * its body is the command or the files to copy. The choice lives in the card, so the page's flow
  * holds no second row of tabs.
  */
-export const Install = ({ id, files }: { id: string; files: ManualFiles }) => {
+export const Install = ({ registryItem, files }: { registryItem: string; files: ManualFiles }) => {
   const [method, setMethod] = useState('cli');
   const [runner, setRunner] = useState('pnpm');
   // `#installation-manual` (where an old `?tab=code` link lands) opens the files.
@@ -263,7 +263,7 @@ export const Install = ({ id, files }: { id: string; files: ManualFiles }) => {
     <>
       <Code
         lang="bash"
-        code={`${run} wideset add ${id}`}
+        code={`${run} wideset add ${registryItem}`}
         rule
         header={
           <div className="docs-scroll docs-focus-room flex min-w-0 flex-1 items-center justify-between gap-ws-7 overflow-x-auto">

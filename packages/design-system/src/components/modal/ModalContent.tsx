@@ -1,5 +1,4 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -10,10 +9,7 @@ import { modalContainerMotionVariants, modalContainerVariants } from './Modal.va
 import { ModalClose } from './ModalClose';
 import { ModalOverlay } from './ModalOverlay';
 
-const ModalContent = React.forwardRef<
-  React.ComponentRef<typeof ModalPrimitive.Content>,
-  ModalContentProps
->((props, ref) => {
+const ModalContent = ({ ref, ...props }: ModalContentProps) => {
   const hasAriaDescribedBy = Object.hasOwn(props, 'aria-describedby');
 
   const {
@@ -69,7 +65,7 @@ const ModalContent = React.forwardRef<
       </ModalPrimitive.Portal>
     </FormFieldControlReset>
   );
-});
+};
 ModalContent.displayName = 'Modal.Content';
 
 export { ModalContent };
