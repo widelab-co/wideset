@@ -8,7 +8,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Activity, type ComponentType, StrictMode, useState } from 'react';
+import { Activity, type ComponentType, type ReactElement, StrictMode, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
@@ -111,6 +111,21 @@ afterEach(() => {
   cleanup();
 });
 
+const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+const leaveAndComeBack = (
+  element: ReactElement,
+  { shown, away, back }: { shown: number; away: number; back: number },
+) => {
+  const screenIn = (mode: 'visible' | 'hidden') => <Activity mode={mode}>{element}</Activity>;
+  const { rerender } = render(screenIn('visible'));
+  advance(shown);
+  rerender(screenIn('hidden'));
+  advance(away);
+  rerender(screenIn('visible'));
+  advance(back);
+};
+
 describe('Manifest', () => {
   it('lists every block folder in the manifest, and nothing else', () => {
     expect(entries.map(([id]) => id).sort()).toEqual(listed.map((block) => block.id).sort());
@@ -157,7 +172,6 @@ describe('Rendering', () => {
 
 describe('Resend cooldown', () => {
   const blockOf = (id: string) => entries.find(([entry]) => entry === id)![1].default;
-  const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -168,45 +182,37 @@ describe('Resend cooldown', () => {
     vi.useRealTimers();
   });
 
-  it.each([
+  describe.each([
     ['check-email', 'resend it'],
     ['verify-email', 'resend the code'],
-  ])('%s offers to resend once the wait is over, then waits again', (id, name) => {
+  ])('%s', (id, name) => {
     const Block = blockOf(id);
-    render(<Block />);
-    expect(screen.getByText('0:30')).toBeInTheDocument();
 
-    advance(29_000);
-    expect(screen.getByText('0:01')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name })).toBeNull();
+    it('offers to resend once the wait is over', () => {
+      render(<Block />);
+      advance(29_000);
+      expect(screen.getByText('0:01')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name })).toBeNull();
 
-    advance(1000);
-    fireEvent.click(screen.getByRole('button', { name }));
-    expect(screen.getByText('0:30')).toBeInTheDocument();
-
-    advance(5000);
-    expect(screen.getByText('0:25')).toBeInTheDocument();
-  });
-
-  it.each(['check-email', 'verify-email'])(
-    '%s keeps counting to the same deadline while the screen is hidden',
-    (id) => {
-      const Block = blockOf(id);
-      const screenIn = (mode: 'visible' | 'hidden') => (
-        <Activity mode={mode}>
-          <Block />
-        </Activity>
-      );
-      const { rerender } = render(screenIn('visible'));
-      advance(10_000);
-      rerender(screenIn('hidden'));
-      advance(10_000);
-      rerender(screenIn('visible'));
       advance(1000);
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    });
 
+    it('starts the wait over after resending', () => {
+      render(<Block />);
+      advance(30_000);
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(screen.getByText('0:30')).toBeInTheDocument();
+
+      advance(5000);
+      expect(screen.getByText('0:25')).toBeInTheDocument();
+    });
+
+    it('keeps counting to the same deadline while the screen is hidden', () => {
+      leaveAndComeBack(<Block />, { shown: 10_000, away: 10_000, back: 1000 });
       expect(screen.getByText('0:09')).toBeInTheDocument();
-    },
-  );
+    });
+  });
 });
 
 const markButtonsVisible = (container: HTMLElement) => {
@@ -486,6 +492,21 @@ describe('Agent code', () => {
       expect(panel).toHaveAttribute('role', 'tabpanel');
     }
     expect(getByRole('tabpanel', { name: 'Changes' })).toBeVisible();
+  });
+
+  it('keeps counting the running tasks from when the pane opened while the screen is hidden', async () => {
+    const { default: AgentCode } = await import('../blocks/agent-code');
+    const { TASKS } = await import('../blocks/agent-code/tasks-data');
+    const { formatDuration } = await import('../blocks/agent-code/format');
+    const running = TASKS.find((task) => task.state === 'running')!;
+    vi.useFakeTimers();
+    try {
+      leaveAndComeBack(<AgentCode pane="tasks" />, { shown: 10_000, away: 10_000, back: 1000 });
+      expect(screen.getByText(formatDuration(running.seconds! + 21))).toBeInTheDocument();
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+    }
   });
 
   it('starts a new session in the repository it was started from', async () => {
