@@ -94,7 +94,7 @@ Open state: `open` / `defaultOpen` / `onOpenChange`; `modal` blocks the page whi
 
 ## Accessibility
 
-- Name it: `FormField.Label htmlFor` + `id` on MultiSelect (it lands on the trigger), or `aria-label`.
+- Name it with `FormField.Label`, which links to it without an `id`, or with `aria-label`.
 - Options are menu checkbox items: Space or Enter toggles, arrows move, the menu stays open.
 
 ## Do / Don't
