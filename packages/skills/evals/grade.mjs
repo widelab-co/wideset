@@ -499,6 +499,7 @@ export const TRAPS = {
             problems.push('FormField.Label htmlFor without a matching id on Select.Trigger');
           if (
             !htmlFor &&
+            (!label || label.attributes.has('id')) &&
             !trigger.attributes.has('aria-label') &&
             !trigger.attributes.has('aria-labelledby')
           )
