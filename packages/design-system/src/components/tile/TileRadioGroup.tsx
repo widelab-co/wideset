@@ -3,6 +3,11 @@ import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { FieldLabel } from '../field-label/FieldLabel';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import type { TileRadioGroupProps } from './Tile.types';
 
 /**
@@ -28,24 +33,30 @@ const TileRadioGroup = ({
   ...props
 }: TileRadioGroupProps) => {
   const labelId = React.useId();
+  const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
   const isLabelled = !!props['aria-label'] || !!props['aria-labelledby'];
 
   const group = (
-    <RadioGroupPrimitive.Root
-      ref={ref}
-      orientation={orientation}
-      required={required}
-      aria-labelledby={label && !isLabelled ? labelId : undefined}
-      className={cn('gap-ws-5 flex', orientation === 'vertical' && 'flex-col', className)}
-      data-slot="tile-radio-group"
-      {...props}
-    />
+    <FormFieldControlReset>
+      <RadioGroupPrimitive.Root
+        ref={ref}
+        orientation={orientation}
+        required={required}
+        aria-labelledby={label && !isLabelled ? labelId : undefined}
+        className={cn('gap-ws-5 flex', orientation === 'vertical' && 'flex-col', className)}
+        data-slot="tile-radio-group"
+        {...controlPart}
+        {...props}
+        {...fieldAria}
+      />
+    </FormFieldControlReset>
   );
 
   if (!label) return group;
 
   return (
-    <div className="gap-ws-5 flex flex-col">
+    <div {...controlPart} className="gap-ws-5 flex flex-col">
       <FieldLabel id={labelId} required={required}>
         {label}
         <FieldLabel.RequiredIndicator />

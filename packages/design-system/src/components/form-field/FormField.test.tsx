@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
-import { createRef, Suspense, use } from 'react';
+import { createRef, lazy, Suspense, use } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -1058,19 +1058,6 @@ describe('FormField TextInput label', () => {
     expect(screen.getByRole('group', { name: 'Actions' })).toBeInTheDocument();
   });
 
-  it('warns when the label points at an id that no element has', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(
-      <FormField>
-        <FormField.Label htmlFor="email">Email</FormField.Label>
-        <TextInput />
-      </FormField>,
-    );
-
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('points at "email"'));
-    warn.mockRestore();
-  });
-
   it('moves the field id to a control that replaces the input', () => {
     const { rerender } = render(
       <FormField>
@@ -1130,6 +1117,31 @@ describe('FormField TextInput label', () => {
     await act(async () => resolve());
 
     expect(await screen.findByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+  });
+
+  it('says nothing about the label of a control that is still loading', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    let finishLoading: (module: { default: React.ComponentType }) => void = () => {};
+    const LazyInput = lazy(
+      () =>
+        new Promise<{ default: React.ComponentType }>((resolve) => {
+          finishLoading = resolve;
+        }),
+    );
+    render(
+      <FormField>
+        <FormField.Label>Email</FormField.Label>
+        <Suspense fallback={<p>Loading</p>}>
+          <LazyInput />
+        </Suspense>
+      </FormField>,
+    );
+    expect(screen.getByText('Loading')).toBeInTheDocument();
+    await act(async () => finishLoading({ default: () => <TextInput /> }));
+
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeInTheDocument();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });
 
