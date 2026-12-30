@@ -14,6 +14,7 @@ export const STRING = new RegExp(
 // after a brace is taken for a comment, and so is `//` at the start of a line.
 const BLOCK_COMMENT = /(?<=^[^\S\n]*|\{[^\S\n]*)\/\*[\s\S]*?\*\//.source;
 const OWN_LINE_COMMENT = /^[^\S\n]*\/\/.*/.source;
+const LINE_COMMENT = /(?<=^|\s)\/\/.*$/.source;
 const COMMENT_WITHOUT_STRINGS = `(?<=^|\\s)//(?:(?!${STRING.source}).)*$`;
 
 const removing = (comment) => {
@@ -25,8 +26,12 @@ const TOKEN = new RegExp(`${STRING.source}|[\\w$]+|=>|[^\\s\\w$]`, 'g');
 /** The code without block comments and without `//` comments on their own line. */
 export const withoutComments = removing(`${BLOCK_COMMENT}|${OWN_LINE_COMMENT}`);
 
-/** The code without block comments and `//` comments; one with a string in it stays, it may be code. */
-export const withoutPlainComments = removing(`${BLOCK_COMMENT}|${COMMENT_WITHOUT_STRINGS}`);
+const READINGS = [COMMENT_WITHOUT_STRINGS, LINE_COMMENT].map((comment) =>
+  removing(`${BLOCK_COMMENT}|${comment}`),
+);
+
+/** The code without comments, read twice: a `//` with a string after it may be code or a comment. */
+export const readingsOf = (code) => READINGS.map((read) => read(code));
 
 /** The code with `change` applied to everything but its strings. */
 export const outsideStrings = (code, pattern, change) =>

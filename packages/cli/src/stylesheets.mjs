@@ -9,7 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fetchItem } from './registry.mjs';
-import { bracketed, STRING, withoutPlainComments } from './source.mjs';
+import { bracketed, readingsOf, STRING } from './source.mjs';
 
 // The items whose classes each stylesheet is compiled from.
 const COVERS = {
@@ -79,7 +79,7 @@ function wordsInClassExpressions(code) {
 // or `table` is a prop or a tag. Keys of arrays are left out: that is how the tailwind-merge config
 // names its groups.
 function classesUsedIn(source, known) {
-  const code = withoutPlainComments(source)
+  const code = source
     .replace(/data-slot(?:=|['"]:\s*)['"][^'"]*['"]/g, '')
     .replace(/['"][^'"\n]*['"]:\s*(?=\[)/g, '');
   const listed = [...code.matchAll(/(className=)?(['"`])([^'"`\n]*)\2/g)]
@@ -105,7 +105,9 @@ export function itemsLosingClasses(installed, from, to) {
   if (!lost.size) return [];
   return installed
     .filter(({ sources }) =>
-      sources.some((source) => classesUsedIn(source, known).some((name) => lost.has(name))),
+      sources
+        .flatMap(readingsOf)
+        .some((source) => classesUsedIn(source, known).some((name) => lost.has(name))),
     )
     .map(({ name }) => name);
 }
