@@ -176,7 +176,14 @@ export const ManualSteps = ({ files }: { files: ManualFiles }) => (
       <p className="mb-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
         Adds <code className="font-mono typography-body-sm">styles/wideset.css</code>, or updates an
         older copy when that is safe. Otherwise it asks first or prints the command that replaces
-        it, your edits included.
+        it, your edits included. In a project not set up for Wideset yet, it runs{' '}
+        <a
+          href="/docs/installation#1-run-init"
+          className="text-ws-static-strong underline underline-offset-2"
+        >
+          <code className="font-mono typography-body-sm">wideset init</code>
+        </a>{' '}
+        first, which also changes your config files and app entry.
       </p>
       <CodeBlock code="npx wideset add styles" lang="bash" prompt />
       <p className="mt-ws-7 typography-body-md leading-ws-600 text-ws-static-subtle">
