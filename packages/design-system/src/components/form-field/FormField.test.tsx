@@ -110,7 +110,9 @@ describe('FormField', () => {
       </FormField>,
     );
 
-    expect(container.firstChild).toHaveClass('flex-wrap');
+    expect(container.firstChild).toHaveClass(
+      'grid-cols-[minmax(0,max-content)_auto_minmax(0,1fr)]',
+    );
 
     rerender(
       <FormField variant="horizontal">
