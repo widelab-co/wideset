@@ -980,9 +980,15 @@ describe('wideset add and shared files', () => {
     ['a++ + b;', 'a + ++b;'],
     ['a-- - b;', 'a - --b;'],
     ['a++\nb', 'a\n++b'],
+    ['if (a); ++b;', 'if (a) ++b;'],
+    ['const b = async function () {}; (c)();', 'const b = async function () {}(c)();'],
+    ['const b = class {}; [1].map(run);', 'const b = class {} [1].map(run);'],
+    ['type A = {}; [1].map(run);', 'type A = {} [1].map(run);'],
     ['run(() => (a(), 2));', 'run(() => a(), 2);'],
     ['run(b ? c : (a, 2));', 'run(b ? c : a, 2);'],
     ['run(() => (<A />, 2));', 'run(() => <A />, 2);'],
+    ['run(() => (<A>b</A>, 2));', 'run(() => <A>b</A>, 2);'],
+    ['run(() => (<></>, 2));', 'run(() => <></>, 2);'],
     ['const a = [,];', 'const a = [];'],
     ['for (a;;) run();', 'for (;a;) run();'],
     ['for (;;a) run();', 'for (a;;) run();'],
@@ -998,6 +1004,25 @@ describe('wideset add and shared files', () => {
     ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
   ])('tells %s from %s', (a, b) => {
     expect(isSameCode(a, b)).toBe(false);
+  });
+
+  it.each([
+    ['a = () => <p><b>Hi</b>, you</p>;', 'a = () => (\n  <p>\n    <b>Hi</b>, you\n  </p>\n);'],
+    ['a = () => <><B />, c</>;', 'a = () => (\n  <>\n    <B />, c\n  </>\n);'],
+    ['const a = b +\n++c;', 'const a = b + ++c;'],
+    ['if (a)\n  ++b;', 'if (a) ++b;'],
+    ['if (a) b();\nelse\n  --c;', 'if (a) b();\nelse --c;'],
+    ['a;\n++b;', 'a; ++b;'],
+    ['a\n++b', 'a;\n++b;'],
+    ['export function f() {}; [1].map(run);', 'export function f() {}\n[1].map(run);'],
+    ['async function* f(): A<{ b: 1 }> {}; (c)();', 'async function* f(): A<{ b: 1 }> {}\n(c)();'],
+    ['const a = b\nfunction f() {}\n;[1].map(run)', 'const a = b;\nfunction f() {}\n[1].map(run);'],
+    ['export default class extends A {}; (b)();', 'export default class extends A {}\n(b)();'],
+    ['interface A {}; [1].map(run);', 'interface A {}\n[1].map(run);'],
+    ['a.catch(() => {});\nrun();', 'a.catch(() => {})\nrun()'],
+    ["const a = Symbol.for('b');\nrun();", "const a = Symbol.for('b')\nrun()"],
+  ])('takes %s for %s', (a, b) => {
+    expect(isSameCode(a, b)).toBe(true);
   });
 
   it('ignores comments and the parentheses and commas a formatter adds', () => {
