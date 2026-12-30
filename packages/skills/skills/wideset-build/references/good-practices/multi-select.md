@@ -24,8 +24,8 @@
 
 ## Gotchas
 
-- MultiSelect is built on `DropdownMenu`, not on a form element. `name` lands on the trigger
-  button; the selected values are not submitted with a native form. Read them from state.
+- With `name`, a native form submits one entry per selected value; read them with
+  `formData.getAll(name)`.
 - `onValueChange` receives the whole new array, not the toggled value.
 - In simple mode, `ref` goes to the trigger button, so `asChild` wrappers (a toolbar item, a
   tooltip trigger) can register and focus it. In composed mode, put the `ref` on

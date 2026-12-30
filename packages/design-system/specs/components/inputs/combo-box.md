@@ -3,7 +3,16 @@ name: ComboBox
 import: import { ComboBox } from '@wideset/react'
 group: inputs
 status: stable
-parts: [ComboBox, ComboBoxTrigger, ComboBoxContent, ComboBoxItem, ComboBoxPrefix, ComboBoxIcon]
+parts:
+  [
+    ComboBox,
+    ComboBoxTrigger,
+    ComboBoxContent,
+    ComboBoxItem,
+    ComboBoxEmpty,
+    ComboBoxPrefix,
+    ComboBoxIcon,
+  ]
 related: [Select, MultiSelect, TextInput, FormField]
 docs: https://wideset.co/components/combo-box
 storybook: form-combobox--default
@@ -11,14 +20,14 @@ storybook: form-combobox--default
 
 # ComboBox
 
-> One value, typed: the user filters a list by typing and picks a match, or keeps their own text.
+> One value, typed: the user filters a list by typing and picks a match.
 
 ## When to use
 
 - A long list the user knows by name (cities, customers, projects): typing is faster than
   scrolling.
-- Suggestions where a value outside the list is allowed (a new tag, a free-text city).
-- With `disallowCustomValue`: a long list where only existing options are valid, chosen by typing.
+- With `allowCustomValue`: suggestions where a value outside the list is allowed (a new tag, a
+  free-text city).
 
 ## When not to use
 
@@ -55,24 +64,27 @@ Composed mode; the root still owns state and filtering:
     </ComboBox.Prefix>
   </ComboBox.Trigger>
   <ComboBox.Content>{(option) => <ComboBox.Item value={option.value} />}</ComboBox.Content>
+  <ComboBox.Empty>No countries found</ComboBox.Empty>
 </ComboBox>
 ```
 
 `ComboBox.Content` takes a render function called once per filtered option. `ComboBox.Item`
 reads its label, prefix and disabled state from the option with the same `value`.
+`ComboBox.Empty` sits next to `ComboBox.Content` and takes its place when nothing matches.
 `ComboBox.Prefix` and `ComboBox.Icon` are `TextInput.Prefix` and `TextInput.Icon`.
 
 ## Choosing props
 
-| Prop                  | Value                          | Use for                                                               |
-| --------------------- | ------------------------------ | --------------------------------------------------------------------- |
-| `disallowCustomValue` | omitted (default)              | Typed text becomes the value when no option is picked.                |
-|                       | `true`                         | Only options count; typing just filters, clearing the text deselects. |
-| `clearable`           | boolean                        | Optional fields; clears the selection or typed text.                  |
-| option `prefix`       | icon, avatar, text             | Repeated in the closed field for the chosen option.                   |
-| `preset`              | `border` (default) / `ghost`   | Form / inside a framed surface (toolbar, inline editor).              |
-| `variant`             | `primary` (default) / `danger` | Normal / failed validation.                                           |
-| `size`                | `md` (default) / `sm` / `lg`   | Forms / filter bars and dense tables / main-task form.                |
+| Prop               | Value                          | Use for                                                               |
+| ------------------ | ------------------------------ | --------------------------------------------------------------------- |
+| `allowCustomValue` | omitted (default)              | Only options count; typing just filters, clearing the text deselects. |
+|                    | `true`                         | Typed text becomes the value when no option is picked.                |
+| `filter`           | `(option, search) => boolean`  | Matching other than "the label contains the text".                    |
+| `clearable`        | boolean                        | Optional fields; clears the selection or typed text.                  |
+| option `prefix`    | icon, avatar, text             | Repeated in the closed field for the chosen option.                   |
+| `preset`           | `border` (default) / `ghost`   | Form / inside a framed surface (toolbar, inline editor).              |
+| `variant`          | `primary` (default) / `danger` | Normal / failed validation.                                           |
+| `size`             | `md` (default) / `sm` / `lg`   | Forms / filter bars and dense tables / main-task form.                |
 
 State: `value` + `onChange` (controlled) or `defaultValue` (uncontrolled, read on first render
 only). `onChange` gets the next string in both modes.
@@ -80,7 +92,8 @@ only). `onChange` gets the next string in both modes.
 ## States
 
 - Typing filters the list and highlights the matching part of each label.
-- No match: the list closes; there is no "no results" row.
+- No match: a "No results found" message (`noResultsLabel`) takes the list's place. With
+  `allowCustomValue` there is no message: the typed text is the value.
 - Disabled: cannot be opened, typed into or cleared; skipped by Tab.
 - Danger: set it after blur or submit (for example free text that matches no city when one is
   required); the reason goes in `FormField`'s `errorText`.
@@ -114,14 +127,17 @@ only). `onChange` gets the next string in both modes.
 ## Gotchas
 
 - `onChange` receives a string, not an event, and not `onValueChange` as on Select.
-- With custom values allowed, `onChange` fires on every keystroke with the partial text. Validate
+- A `value` that matches no option shows the placeholder unless `allowCustomValue` is set.
+- `filter` decides what matches; for options already filtered on a server, return `true`.
+- With `allowCustomValue`, `onChange` fires on every keystroke with the partial text. Validate
   on blur or submit, not in `onChange`.
 - Every `ComboBox.Item` `value` needs a matching `options` entry; without one the item has no
   label and a click only closes the list, it selects nothing.
-- In simple mode, children that are not `ComboBox.Trigger` / `ComboBox.Content` render inside the
-  trigger (a `ComboBox.Prefix`). Once you render `ComboBox.Trigger`, put `size`, `preset`,
-  `variant`, `placeholder`, `className` and `aria-*` on it, not on the root, and set `hasPrefix`
-  when it holds a `ComboBox.Prefix` (simple mode detects it).
+- In simple mode the only child is a `ComboBox.Prefix`, which the root draws inside the default
+  trigger; any other children switch to composed mode. A `ComboBox.Trigger` takes `ref`, `size`,
+  `preset`, `variant`, `placeholder`, `className` and `aria-*` from the root; the same prop on
+  the trigger wins. Set `hasPrefix` on it when it holds a `ComboBox.Prefix` (simple mode detects
+  it).
 - No `name`: nothing is submitted with a native form. Read the value from state.
 - The trigger has a fixed default width; `className="w-full"` fills a form column.
 

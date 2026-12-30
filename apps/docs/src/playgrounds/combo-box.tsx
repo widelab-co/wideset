@@ -17,8 +17,8 @@ const PLACEHOLDER = 'Select a city';
 
 export default playground({
   from: 'ComboBoxProps',
-  // Restricting the value to the options changes typing, not anything on the stage.
-  hide: ['disallowCustomValue'],
+  // These change typing, not anything on the stage.
+  hide: ['allowCustomValue', 'disallowCustomValue', 'filter', 'noResultsLabel'],
   labels: { clearable: 'Clear button' },
   group: { clearable: 'Content' },
   // The size is inherited from another component's variants, so the types cannot see its default.
@@ -44,9 +44,10 @@ export default playground({
     ];
     return `<ComboBox\n${lines.map((line) => `  ${line}`).join('\n')}\n/>`;
   },
-  // Parts the picture cannot draw. Only while typing: the highlighted match in an option's label.
+  // Parts the picture cannot draw: they show only while typing.
   absent: {
     ComboBoxHighlightedLabel: 'Only while typing',
+    ComboBoxEmpty: 'Only when nothing matches',
   },
   // The list drawn open under the trigger, in place: the real one portals to the body and
   // only mounts while open. The root renders no element of its own.

@@ -59,6 +59,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import { ChipLabel } from '@/components/ui/wideset/chip/ChipLabel';`
 - `import { ComboBox } from '@/components/ui/wideset/combo-box/ComboBox';`
 - `import { ComboBoxContent } from '@/components/ui/wideset/combo-box/ComboBoxContent';`
+- `import { ComboBoxEmpty } from '@/components/ui/wideset/combo-box/ComboBoxEmpty';`
 - `import { ComboBoxIcon } from '@/components/ui/wideset/combo-box/ComboBoxIcon';`
 - `import { ComboBoxItem } from '@/components/ui/wideset/combo-box/ComboBoxItem';`
 - `import { ComboBoxPrefix } from '@/components/ui/wideset/combo-box/ComboBoxPrefix';`
@@ -288,7 +289,7 @@ A member such as `Card.Header` comes with `Card`; its named form, `CardHeader`, 
 - `import type { CardActionProps, CardContentProps, CardDescriptionProps, CardFooterProps, CardHeaderProps, CardMediaProps, CardProps, CardTitleProps } from '@/components/ui/wideset/card/Card.types';`
 - `import type { CheckboxGroupProps, CheckboxProps } from '@/components/ui/wideset/checkbox/Checkbox.types';`
 - `import type { ChipActionProps, ChipIconButtonProps, ChipIconProps, ChipLabelProps, ChipProps } from '@/components/ui/wideset/chip/Chip.types';`
-- `import type { ComboBoxContentProps, ComboBoxContextValue, ComboBoxHighlightedLabelProps, ComboBoxIconProps, ComboBoxItemProps, ComboBoxOption, ComboBoxPrefixProps, ComboBoxProps, ComboBoxTriggerProps } from '@/components/ui/wideset/combo-box/ComboBox.types';`
+- `import type { ComboBoxContentProps, ComboBoxContextValue, ComboBoxEmptyProps, ComboBoxFilter, ComboBoxHighlightedLabelProps, ComboBoxIconProps, ComboBoxItemProps, ComboBoxOption, ComboBoxPrefixProps, ComboBoxProps, ComboBoxTriggerProps } from '@/components/ui/wideset/combo-box/ComboBox.types';`
 - `import type { CountProps } from '@/components/ui/wideset/count/Count.types';`
 - `import type { DatePickerProps } from '@/components/ui/wideset/datepicker/DatePicker.types';`
 - `import type { DateRangePickerProps, DateRangePreset, DateRangeValue } from '@/components/ui/wideset/daterangepicker/DateRangePicker.types';`

@@ -13,9 +13,20 @@ import {
 } from 'react';
 
 import type { SelectOptionType } from '../select/Select.types';
-import type { ComboBoxContextValue, ComboBoxRootProps } from './ComboBox.types';
+import type {
+  ComboBoxContextValue,
+  ComboBoxFilter,
+  ComboBoxRootProps,
+  ComboBoxTriggerProps,
+} from './ComboBox.types';
 
 export const ComboBoxContext = createContext<ComboBoxContextValue | undefined>(undefined);
+
+/** Trigger props set on `ComboBox`; `null` inside a trigger or the list. */
+export const ComboBoxRootPropsContext = createContext<ComboBoxTriggerProps | null>(null);
+
+const labelContains: ComboBoxFilter = (option, search) =>
+  option.label.toLowerCase().includes(search.toLowerCase());
 
 export function useCreateComboBoxContextValue({
   options = [],
@@ -23,6 +34,7 @@ export function useCreateComboBoxContextValue({
   defaultValue,
   clearable,
   disallowCustomValue,
+  filter = labelContains,
   disabled,
   open,
   defaultOpen,
@@ -50,11 +62,8 @@ export function useCreateComboBoxContextValue({
   );
 
   const filteredOptions = useMemo(
-    () =>
-      search
-        ? options.filter((option) => option.label.toLowerCase().includes(search.toLowerCase()))
-        : options,
-    [options, search],
+    () => (search ? options.filter((option) => filter(option, search)) : options),
+    [filter, options, search],
   );
 
   const getFirstEnabledIndex = useCallback(

@@ -1,6 +1,7 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import type React from 'react';
-import { useRef } from 'react';
+import { useContext, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -17,40 +18,47 @@ import {
 } from '../select/Select.variants';
 import { TextInput } from '../text-input/TextInput';
 import { TextInputContext } from '../text-input/TextInput.context';
-import { useComboBoxContext } from './ComboBox.context';
+import { ComboBoxRootPropsContext, useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxTriggerProps } from './ComboBox.types';
 import { comboBoxTriggerMotionVariants } from './ComboBox.variants';
 import { comboBoxClearButtonVariants } from './ComboBoxTrigger.variants';
 
-const ComboBoxTrigger = ({
-  ref,
-  children,
-  className,
-  size,
-  variant,
-  preset,
-  disabled,
-  hasPrefix,
-  open,
-  inputRef,
-  inputValue,
-  displayedLabel,
-  placeholder,
-  hasClearButton,
-  clearSelectionAriaLabel = 'Clear selection',
-  onInputChange,
-  onInputKeyDown,
-  onInputBlur,
-  onClick,
-  onKeyDown,
-  defaultMotion,
-  id,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  'aria-describedby': ariaDescribedBy,
-  'aria-invalid': ariaInvalid,
-  ...props
-}: ComboBoxTriggerProps) => {
+const ComboBoxTrigger = ({ ref, ...triggerProps }: ComboBoxTriggerProps) => {
+  const rootProps = useContext(ComboBoxRootPropsContext);
+  const composedRef = useComposedRefs(rootProps?.ref, ref);
+  const {
+    children,
+    className,
+    size,
+    variant,
+    preset,
+    disabled,
+    hasPrefix,
+    open,
+    inputRef,
+    inputValue,
+    displayedLabel,
+    placeholder,
+    hasClearButton,
+    clearSelectionAriaLabel = 'Clear selection',
+    onInputChange,
+    onInputKeyDown,
+    onInputBlur,
+    onClick,
+    onKeyDown,
+    defaultMotion,
+    id,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid,
+    ...props
+  } = {
+    ...rootProps,
+    ...triggerProps,
+    className: cn(rootProps?.className, triggerProps.className),
+    ref: composedRef,
+  };
   const context = useComboBoxContext();
   const motion = useDefaultMotion(defaultMotion ?? context.motion);
   const internalInputRef = useRef<HTMLInputElement>(null);
@@ -131,7 +139,6 @@ const ComboBoxTrigger = ({
     >
       <Popup.Trigger asChild>
         <div
-          ref={ref}
           id={id}
           data-slot="combo-box-trigger"
           role={isOpen ? undefined : 'combobox'}
@@ -154,7 +161,7 @@ const ComboBoxTrigger = ({
           )}
           {...props}
         >
-          {children}
+          <ComboBoxRootPropsContext value={null}>{children}</ComboBoxRootPropsContext>
           {isOpen ? (
             <TextInput.Input
               onKeyDown={handleInputKeyDown}

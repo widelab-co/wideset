@@ -1,3 +1,4 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { RiArrowDownSLine } from '@remixicon/react';
 import { cn } from 'src/lib/utils';
@@ -12,21 +13,27 @@ import {
   selectTriggerVariants,
 } from './Select.variants';
 
-export const SelectTrigger = ({
-  ref,
-  className,
-  children,
-  size,
-  preset,
-  variant = 'primary',
-  hideArrow,
-  placeholder,
-  shouldUsePrimitive = true,
-  defaultMotion,
-  'aria-label': ariaLabel,
-  ...props
-}: SelectTriggerProps) => {
-  const { motion: selectMotion } = useSelectContext();
+export const SelectTrigger = ({ ref, ...ownProps }: SelectTriggerProps) => {
+  const { motion: selectMotion, triggerProps: rootProps } = useSelectContext();
+  const composedRef = useComposedRefs(rootProps?.ref, ref);
+  const {
+    className,
+    children,
+    size,
+    preset,
+    variant = 'primary',
+    hideArrow,
+    placeholder,
+    shouldUsePrimitive = true,
+    defaultMotion,
+    'aria-label': ariaLabel,
+    ...props
+  } = {
+    ...rootProps,
+    ...ownProps,
+    className: cn(rootProps?.className, ownProps.className),
+    ref: composedRef,
+  };
   const motion = useDefaultMotion(defaultMotion ?? selectMotion);
   const fieldAria = useFormFieldControl(props);
   const triggerClassName = cn(
@@ -47,7 +54,6 @@ export const SelectTrigger = ({
   if (!shouldUsePrimitive) {
     return (
       <button
-        ref={ref}
         data-slot="select-trigger"
         aria-label={ariaLabel}
         className={triggerClassName}
@@ -64,7 +70,6 @@ export const SelectTrigger = ({
 
   return (
     <SelectPrimitive.Trigger
-      ref={ref}
       data-slot="select-trigger"
       aria-label={ariaLabel}
       className={triggerClassName}

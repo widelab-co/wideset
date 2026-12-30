@@ -1005,3 +1005,31 @@ describe('MultiSelect data-slot', () => {
     });
   });
 });
+
+describe('MultiSelect in a native form', () => {
+  const submitted = () =>
+    new FormData(screen.getByTestId<HTMLFormElement>('form')).getAll('countries');
+
+  it('submits one entry per selected value', async () => {
+    const user = userEvent.setup();
+    render(
+      <form data-testid="form">
+        <MultiSelect name="countries" options={baseOptions} defaultValue={['poland', 'usa']} />
+      </form>,
+    );
+    expect(submitted()).toEqual(['poland', 'usa']);
+
+    await user.click(screen.getByRole('button', { name: /Poland/ }));
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Poland' }));
+    expect(submitted()).toEqual(['usa']);
+  });
+
+  it('submits nothing when disabled', () => {
+    render(
+      <form data-testid="form">
+        <MultiSelect name="countries" options={baseOptions} defaultValue={['poland']} disabled />
+      </form>,
+    );
+    expect(submitted()).toEqual([]);
+  });
+});

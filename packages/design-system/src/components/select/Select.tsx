@@ -187,14 +187,23 @@ export const Select = function Select({
     </SelectTrigger>
   );
 
-  const isComposable = React.Children.toArray(children).some(
-    (child) =>
-      React.isValidElement(child) && (child.type === SelectTrigger || child.type === SelectContent),
-  );
+  const rootTriggerProps = {
+    ref: forwardedRef,
+    id,
+    className,
+    placeholder,
+    variant,
+    size,
+    preset,
+    hideArrow,
+    disabled,
+    ...triggerProps,
+  };
+  const isComposed = React.Children.toArray(children).length > 0;
 
   return (
-    <SelectContext value={{ motion }}>
-      {isComposable ? (
+    <SelectContext value={{ motion, triggerProps: isComposed ? rootTriggerProps : undefined }}>
+      {isComposed ? (
         <SelectPrimitive.Root
           onValueChange={handleValueChange}
           value={currentValue}

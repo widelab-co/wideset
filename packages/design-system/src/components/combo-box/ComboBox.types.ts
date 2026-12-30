@@ -8,6 +8,7 @@ import type { TextInput } from '../text-input/TextInput';
 import type { TextInputIconProps, TextInputProps } from '../text-input/TextInput.types';
 import type { TextInputPrefixProps } from '../text-input/TextInputPrefix';
 import type { ComboBoxContent } from './ComboBoxContent';
+import type { ComboBoxEmpty } from './ComboBoxEmpty';
 import type { ComboBoxItem } from './ComboBoxItem';
 import type { ComboBoxTrigger } from './ComboBoxTrigger';
 
@@ -37,8 +38,14 @@ export type ComboBoxProps = Omit<
     onClear?: () => void;
     /** Disables the combobox: it cannot be opened, typed into, or cleared, and is removed from the tab order. */
     disabled?: boolean;
-    /** Restricts the value to existing options. When enabled, typed text only filters the list instead of becoming a custom value; clearing the input deselects. */
+    /** Lets typed text that matches no option become the value. Without it, typing only filters the list and clearing the input deselects. */
+    allowCustomValue?: boolean;
+    /** @deprecated This is the default now. Use `allowCustomValue` to accept typed text. */
     disallowCustomValue?: boolean;
+    /** Decides which options stay in the list for the typed text. By default an option stays when its label contains the text. */
+    filter?: ComboBoxFilter;
+    /** Text shown when no option matches and custom values are not allowed. Defaults to `'No results found'`. */
+    noResultsLabel?: string;
     /** Controlled selected value. Matches an option `value`, or any custom string when custom values are allowed. */
     value?: string;
     /** Initial value for uncontrolled usage. Seeds the selection on first render only; ignored afterwards. */
@@ -53,11 +60,21 @@ export type ComboBoxWithSubComponents = React.FC<ComboBoxProps> & {
   Trigger: typeof ComboBoxTrigger;
   Content: typeof ComboBoxContent;
   Item: typeof ComboBoxItem;
+  Empty: typeof ComboBoxEmpty;
   Prefix: typeof TextInput.Prefix;
   Icon: typeof TextInput.Icon;
 };
 
 export type ComboBoxOption = SelectOptionType;
+
+/** Returns `true` to keep the option in the list for the typed text. */
+export type ComboBoxFilter = (option: ComboBoxOption, search: string) => boolean;
+
+/** The surface shared by the option list and the empty message. */
+export type ComboBoxPopupProps = React.ComponentProps<typeof Popup.Container> & MotionProps;
+
+/** Shown in place of the list when no option matches. */
+export type ComboBoxEmptyProps = React.ComponentProps<'div'> & MotionProps;
 
 /** The content surface rendered within `ComboBox`. */
 export type ComboBoxContentProps = Omit<React.ComponentProps<'div'>, 'children'> &
@@ -87,6 +104,8 @@ export type ComboBoxRootProps = React.ComponentProps<typeof Popup> &
     clearable?: boolean;
     /** Restricts selection to the supplied options; typed text filters the list. */
     disallowCustomValue?: boolean;
+    /** Decides which options stay in the list for the typed text. */
+    filter?: ComboBoxFilter;
     /** Disables interaction with the control. */
     disabled?: boolean;
     /** Called with the next value in both controlled and uncontrolled usage. */

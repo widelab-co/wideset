@@ -72,7 +72,7 @@ export type MultiSelectProps = {
   placeholder?: string;
   /** HTML `id` attribute for the trigger element, useful for form label association. */
   id?: string;
-  /** HTML `name` attribute forwarded for form submission. */
+  /** Name the selected values are submitted under in a native form, one entry per value. */
   name?: string;
   /** Additional CSS classes applied to the trigger element. */
   className?: string;

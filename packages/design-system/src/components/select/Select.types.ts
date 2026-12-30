@@ -12,6 +12,8 @@ export type SelectRootProps = React.ComponentProps<typeof SelectPrimitive.Root>;
 
 export type SelectContextValue = {
   motion?: boolean;
+  /** Trigger props set on `Select`, for a composed `Select.Trigger`. */
+  triggerProps?: SelectTriggerProps;
 };
 
 /** The control that opens or toggles the associated content. */

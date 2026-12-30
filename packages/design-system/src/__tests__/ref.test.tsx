@@ -42,6 +42,7 @@ import {
   Tabs,
   TextInput,
   Tile,
+  TimePicker,
   Toast,
   Tooltip,
   TreeView,
@@ -140,12 +141,19 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
       <Checkbox.Label ref={ref}>Updates</Checkbox.Label>
     </Checkbox>
   ),
+  ComboBox: (ref) => <ComboBox ref={ref} options={OPTIONS} aria-label="City" />,
   ComboBoxContent: (ref) => (
     <ComboBox options={OPTIONS}>
       <ComboBox.Trigger aria-label="City" />
       <ComboBox.Content ref={ref}>
         {(option) => <ComboBox.Item value={option.value} />}
       </ComboBox.Content>
+    </ComboBox>
+  ),
+  ComboBoxEmpty: (ref) => (
+    <ComboBox options={[]}>
+      <ComboBox.Trigger aria-label="City" />
+      <ComboBox.Empty ref={ref} />
     </ComboBox>
   ),
   ComboBoxIcon: (ref) => (
@@ -389,6 +397,7 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
       </RadioButton>
     </RadioButton.Group>
   ),
+  Select: (ref) => <Select ref={ref} options={OPTIONS} aria-label="Team" />,
   SelectContent: (ref) => (
     <Select defaultOpen defaultValue="a">
       <Select.Trigger aria-label="Country" />
@@ -564,6 +573,7 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
       <TextInput.Input ref={ref} aria-label="Search" />
     </TextInput>
   ),
+  TimePicker: (ref) => <TimePicker ref={ref} aria-label="Start" />,
   TileRadio: (ref) => (
     <Tile.RadioGroup aria-label="Plan" defaultValue="a">
       <Tile.Radio ref={ref} value="a" icon={RiCheckLine} title="Starter" />
@@ -639,6 +649,7 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
 
 const AFTER_RENDER: Record<string, () => void> = {
   ComboBoxContent: () => fireEvent.click(screen.getByRole('combobox')),
+  ComboBoxEmpty: () => fireEvent.click(screen.getByRole('combobox')),
 };
 
 const INSIDE_OWN_SLOT: Record<string, string> = {

@@ -135,6 +135,8 @@ export { ComboBox } from './components/combo-box/ComboBox';
 export type {
   ComboBoxContentProps,
   ComboBoxContextValue,
+  ComboBoxEmptyProps,
+  ComboBoxFilter,
   ComboBoxHighlightedLabelProps,
   ComboBoxIconProps,
   ComboBoxItemProps,
@@ -144,6 +146,7 @@ export type {
   ComboBoxTriggerProps,
 } from './components/combo-box/ComboBox.types';
 export { ComboBoxContent } from './components/combo-box/ComboBoxContent';
+export { ComboBoxEmpty } from './components/combo-box/ComboBoxEmpty';
 export { ComboBoxIcon } from './components/combo-box/ComboBoxIcon';
 export { ComboBoxItem } from './components/combo-box/ComboBoxItem';
 export { ComboBoxPrefix } from './components/combo-box/ComboBoxPrefix';

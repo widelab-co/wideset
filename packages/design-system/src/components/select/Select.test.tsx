@@ -1335,3 +1335,26 @@ describe('Select Snapshots', () => {
     });
   });
 });
+
+describe('Select composed trigger', () => {
+  it('takes ref, props and disabled from the root, and its own props win', () => {
+    const rootRef = createRef<HTMLButtonElement>();
+    const triggerRef = createRef<HTMLButtonElement>();
+    render(
+      <Select ref={rootRef} disabled aria-label="Country" className="from-root" placeholder="Root">
+        <Select.Trigger ref={triggerRef} placeholder="Trigger" />
+        <Select.Content>
+          <Select.Option value="poland">Poland</Select.Option>
+        </Select.Content>
+      </Select>,
+    );
+
+    const trigger = screen.getByRole('combobox', { name: 'Country' });
+    expect(rootRef.current).toBe(trigger);
+    expect(triggerRef.current).toBe(trigger);
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveAttribute('data-disabled', 'true');
+    expect(trigger).toHaveClass('from-root');
+    expect(trigger).toHaveTextContent('Trigger');
+  });
+});

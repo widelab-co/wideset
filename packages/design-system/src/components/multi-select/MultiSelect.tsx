@@ -2,7 +2,6 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
-  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   useCallback,
@@ -267,18 +266,21 @@ export const MultiSelect = function MultiSelect({
     handleValueRemove(selectedValues[selectedValues.length - 1]);
   };
 
-  const isComposable = Children.toArray(children).some(
-    (child) =>
-      isValidElement(child) &&
-      (child.type === MultiSelectTrigger ||
-        child.type === MultiSelectContent ||
-        child.type === DropdownMenu.Trigger ||
-        child.type === SelectContent),
-  );
+  const formValues = name && !disabled ? selectedValues : [];
+  const isComposed = Children.toArray(children).length > 0;
 
   return (
     <SelectContext value={{ motion }}>
-      {isComposable ? (
+      {formValues.map((formValue) => (
+        <input
+          key={formValue}
+          type="hidden"
+          name={name}
+          value={formValue}
+          form={triggerProps.form}
+        />
+      ))}
+      {isComposed ? (
         <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
           {children}
         </DropdownMenu>
@@ -289,7 +291,6 @@ export const MultiSelect = function MultiSelect({
               <SelectTrigger
                 data-slot="multi-select-trigger"
                 id={id}
-                name={name}
                 type="button"
                 disabled={disabled}
                 className={cn(multiSelectTriggerVariants({ size, tagsGrow }), className)}
