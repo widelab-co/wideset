@@ -19,6 +19,7 @@ import {
 import { EmptyState } from './empty-state';
 import { PageHeader } from './page-header';
 import { IntegrationsSidebar } from './sidebar';
+import { dayOf } from './time-zone';
 
 type Filter = Category | 'all';
 
@@ -73,7 +74,7 @@ export default function Integrations({ direction = 'flat' }: { direction?: Direc
         status: 'active',
         lastSync: NOW,
         connectedBy: ACCOUNT.name,
-        connectedOn: NOW.slice(0, 10),
+        connectedOn: dayOf(NOW),
       },
       ...all,
     ]);

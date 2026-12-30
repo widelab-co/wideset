@@ -46,7 +46,7 @@ export function formatDay(iso: string, today: string) {
 export const GROUPS = ['Today', 'Yesterday', 'Earlier'] as const;
 export type Group = (typeof GROUPS)[number];
 
-/** Which day group a local date and time falls in, counted from `today`. */
+/** Which day group a moment falls in, counted from `today`. */
 export function groupOf(iso: string, today: string): Group {
   const away = daysBetween(iso, today);
   return away <= 0 ? 'Today' : away === 1 ? 'Yesterday' : 'Earlier';

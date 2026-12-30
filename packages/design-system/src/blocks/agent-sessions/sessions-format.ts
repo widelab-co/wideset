@@ -1,5 +1,4 @@
-// One time zone for the whole screen; swap it for the user's.
-const ZONE = 'UTC';
+import { daysBetween, ZONE } from './time-zone';
 
 const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: ZONE });
@@ -11,7 +10,7 @@ export const formatAgo = (iso: string, now: string) => {
   if (minutes === 0) return 'Just now';
   if (minutes > -60) return relative.format(minutes, 'minute');
   if (minutes > -24 * 60) return relative.format(Math.round(minutes / 60), 'hour');
-  return relative.format(Math.round(minutes / (24 * 60)), 'day');
+  return relative.format(-daysBetween(iso, now), 'day');
 };
 
 /** The full date and time, for the title of a relative one. */

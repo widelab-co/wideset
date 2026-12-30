@@ -1,14 +1,14 @@
 import { NOW } from './data';
+import { daysBetween, ZONE } from './time-zone';
 
-const DAY = 24 * 60 * 60 * 1000;
 const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 const date = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
-  timeZone: 'UTC',
+  timeZone: ZONE,
 });
-const time = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: 'UTC' });
+const time = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: ZONE });
 
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -30,9 +30,11 @@ export function formatLastActive(iso: string) {
         : relative.format(-Math.round(minutes / 60), 'hour'),
     );
   }
-  const days = Math.round((NOW.getTime() - new Date(iso).getTime()) / DAY);
+  const days = daysBetween(iso, NOW);
   return days >= 7 ? formatDate(iso) : capitalise(relative.format(-days, 'day'));
 }
+
+const DATE_TIME_SEPARATOR: Record<string, string> = { 'ja-JP': ' ' };
 
 /**
  * How a date and an amount read in a format and time zone: "Nov 10, 2026, 2:30 PM and
@@ -42,5 +44,5 @@ export function formatExample(locale: string, timeZone: string) {
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone }).format(NOW);
   const clock = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone }).format(NOW);
   const amount = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(1560);
-  return { when: `${day}, ${clock}`, amount };
+  return { when: `${day}${DATE_TIME_SEPARATOR[locale] ?? ', '}${clock}`, amount };
 }

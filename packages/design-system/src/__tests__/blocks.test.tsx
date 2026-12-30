@@ -27,6 +27,11 @@ const AUTH_BLOCKS = [
   'signed-out',
   'choose-workspace',
 ];
+const timeZoneSources = import.meta.glob<string>('../blocks/*/time-zone.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const agentSources = import.meta.glob<string>('../blocks/agent-*/*.{ts,tsx}', {
   query: '?raw',
   import: 'default',
@@ -83,11 +88,6 @@ const AGENT_KIT = [
   'menu-sub.tsx',
   'menu-choice.tsx',
 ];
-const timeZoneSources = import.meta.glob<string>('../blocks/*/time-zone.ts', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
 const AGENT_CODE_KIT = ['changes-counts.tsx'];
 
 const SHARED = {
@@ -132,9 +132,9 @@ describe('Shared copies', () => {
   );
 
   it('keeps time-zone.ts identical in every block that carries it', () => {
-    const [first, ...copies] = Object.values(timeZoneSources);
-    expect(copies).not.toHaveLength(0);
-    expect(new Set([first, ...copies]).size).toBe(1);
+    const copies = Object.values(timeZoneSources);
+    expect(copies.length).toBeGreaterThan(1);
+    expect(new Set(copies).size).toBe(1);
   });
 
   it.each([

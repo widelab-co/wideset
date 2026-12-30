@@ -20,5 +20,5 @@ const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZON
 export const formatUsd = (value: number) => usd.format(value);
 /** Dec 15, 2026. */
 export const formatDate = (iso: string) => date.format(new Date(iso));
-/** 10:42 AM, from a local date and time (`2026-11-10T10:42:00`). */
+/** 10:42 AM, from a moment (`2026-11-10T10:42:00Z`). */
 export const formatTime = (iso: string) => time.format(new Date(iso));

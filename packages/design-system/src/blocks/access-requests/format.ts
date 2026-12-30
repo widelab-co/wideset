@@ -17,11 +17,11 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 export function formatRelative(iso: string) {
   const then = new Date(iso);
   const days = daysBetween(iso, NOW);
-  if (days >= 7) return date.format(then);
-  if (days > 0) return capitalise(relative.format(-days, 'day'));
   const minutes = Math.round((NOW.getTime() - then.getTime()) / 60000);
   if (minutes < 1) return 'Just now';
   if (minutes < 60) return capitalise(relative.format(-minutes, 'minute'));
+  if (days >= 7) return date.format(then);
+  if (days > 0) return capitalise(relative.format(-days, 'day'));
   return capitalise(relative.format(-Math.round(minutes / 60), 'hour'));
 }
 

@@ -26,12 +26,12 @@ export function formatActivity(iso: string) {
   const days = daysBetween(iso, NOW);
   const minutes = Math.round((NOW.getTime() - date.getTime()) / 60000);
   const text =
-    days >= 7
-      ? dayMonth.format(date)
-      : days > 0
-        ? relative.format(-days, 'day')
-        : minutes < 60
-          ? relative.format(-minutes, 'minute')
+    minutes < 60
+      ? relative.format(-minutes, 'minute')
+      : days >= 7
+        ? dayMonth.format(date)
+        : days > 0
+          ? relative.format(-days, 'day')
           : relative.format(-Math.floor(minutes / 60), 'hour');
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

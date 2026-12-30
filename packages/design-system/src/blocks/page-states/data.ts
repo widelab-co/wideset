@@ -62,7 +62,7 @@ export const helpLink: NavLink = { id: 'help', label: 'Help and support', icon: 
 /** The customer the page is about. */
 export const customer = { name: 'Halcyon Freight' };
 
-/** The last time the page heard from the server, in the viewer's own time. */
+/** The last time the page heard from the server. */
 export const lastSynced = '2026-11-10T10:42:00Z';
 
 export type Deal = {

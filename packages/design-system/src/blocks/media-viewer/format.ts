@@ -1,16 +1,16 @@
 import { NOW } from './data';
+import { daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
-const DAY = 24 * 60 * 60 * 1000;
 
-const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZONE });
 const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   month: 'short',
   day: 'numeric',
-  timeZone: 'UTC',
+  timeZone: ZONE,
 });
-const fullDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: 'UTC' });
+const fullDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: ZONE });
 const number = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 const usd = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
@@ -21,12 +21,9 @@ const usd = new Intl.NumberFormat(LOCALE, {
 });
 const percent = new Intl.NumberFormat(LOCALE, { style: 'percent' });
 
-const daysAgo = (iso: string) =>
-  Math.round((Date.parse(NOW.slice(0, 10)) - Date.parse(iso.slice(0, 10))) / DAY);
-
 /** "Today, 9:12 AM", "Yesterday", "Nov 6": as near as it is. */
 export const formatModified = (iso: string) => {
-  const days = daysAgo(iso);
+  const days = daysBetween(iso, NOW);
   if (days === 0) return `Today, ${time.format(new Date(iso))}`;
   if (days === 1) return 'Yesterday';
   return dayThisYear.format(new Date(iso));
