@@ -36,9 +36,10 @@ CI runs lint, Prettier, typecheck, build, tests and a Storybook build on every P
 ## Workflow
 
 1. Fork the repository and branch from `develop`: `<type>/<description>`, e.g.
-   `fix/select-aria-label`. `type` is `feature`, `fix` or `chore`. Never target `main`. Rebase
-   on `develop` before you generate or restyle screens: tokens and type scales change there, and
-   screens tuned against an old one have to be migrated afterwards.
+   `fix/select-aria-label`. `type` is `feature`, `fix` or `chore`. Never target `main`. Before
+   you generate or restyle screens, rebase on the latest `develop` (a stacked PR: on its parent
+   branch), unless a maintainer's review has started (step 5): tokens and type scales change there,
+   and screens tuned against an old one have to be migrated afterwards.
 2. If you changed a file that ships (`packages/design-system/src/` or `packages/cli/src/`, minus stories, tests,
    snapshots, Figma specs and docs pages; `packages/cli/package.json`; or the consumer skills in
    `packages/skills`), add a changeset: `pnpm changeset`. One consumer-facing line, correct semver
@@ -54,8 +55,9 @@ CI runs lint, Prettier, typecheck, build, tests and a Storybook build on every P
    the PR within minutes.
 5. Fix or answer every CodeRabbit comment and resolve its threads. Rebase on the latest `develop`
    (a stacked PR: on its parent branch), push with `git push --force-with-lease`, then mark the PR
-   ready for review. After that, merge `develop` in only when there is a conflict or something
-   breaks. GitHub assigns one maintainer from [CODEOWNERS](.github/CODEOWNERS).
+   ready for review. Once a maintainer's review has started, don't rebase: merge `develop` (or the
+   parent branch) in, and only when there is a conflict or something breaks. GitHub
+   assigns one maintainer from [CODEOWNERS](.github/CODEOWNERS).
 
 ## Review and merge
 
