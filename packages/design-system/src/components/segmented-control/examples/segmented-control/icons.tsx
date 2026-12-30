@@ -1,4 +1,4 @@
-/** An icon next to a label helps recognition; icon-only segments, set with `icon` or with a lone `SegmentedControl.Icon` child, become square and need an `aria-label` each (the item warns in the console without one). Do not mix the two in one control. */
+/** An icon next to a label helps recognition; icon-only segments, set with `icon`, are square and need an `aria-label` each (the item warns in the console without one). Do not mix the two in one control. */
 import { RiCalendarLine, RiLayoutColumnLine, RiListCheck2 } from '@remixicon/react';
 import { SegmentedControl } from '@wideset/react';
 

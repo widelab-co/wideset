@@ -3,6 +3,8 @@ import type * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useBreadcrumbsEntry } from './Breadcrumbs.context';
+import { currentPageProps } from './Breadcrumbs.logic';
 import type { BreadcrumbsItemProps } from './Breadcrumbs.types';
 import {
   breadcrumbsItemLabelInsetClassName,
@@ -15,8 +17,10 @@ const BreadcrumbsItem = ({
   className,
   asChild = false,
   defaultMotion,
-  ...props
+  ...itemProps
 }: BreadcrumbsItemProps) => {
+  const entry = useBreadcrumbsEntry();
+  const props = entry?.isCurrent ? { ...itemProps, ...currentPageProps } : itemProps;
   const motion = useDefaultMotion(defaultMotion);
   const composedItemClassName = cn(
     'outline-ws-dynamic-primary-strong-default typography-caption-md h-ws-forms-sm min-h-ws-forms-sm rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-static-subtle gap-ws-3 px-ws-5 flex items-center',
@@ -35,7 +39,7 @@ const BreadcrumbsItem = ({
     tabIndex: props['aria-disabled'] === true ? -1 : (props.tabIndex ?? 0),
   };
 
-  return asChild ? (
+  const item = asChild ? (
     <Slot ref={ref as React.Ref<HTMLElement>} {...compProps}>
       {children}
     </Slot>
@@ -44,6 +48,8 @@ const BreadcrumbsItem = ({
       {children}
     </button>
   );
+
+  return entry ? <li>{item}</li> : item;
 };
 
 BreadcrumbsItem.displayName = 'Breadcrumbs.Item';

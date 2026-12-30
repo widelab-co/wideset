@@ -59,13 +59,12 @@ const SegmentedControlItem = ({
 }: SegmentedControlItemProps) => {
   const { size, variant, motion } = useSegmentedControlContext();
   // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
-  const childArray = flattenFragments(children);
-  const content = childArray.filter((child) => typeof child !== 'string' || child.trim() !== '');
-  const hasText = content.some((child) => typeof child === 'string' || typeof child === 'number');
+  const hasContent = flattenFragments(children).some(
+    (child) => typeof child !== 'string' || child.trim() !== '',
+  );
+  const iconOnly = Boolean(icon) && !hasContent;
   const ariaLabel = props['aria-label'];
   const ariaLabelledby = props['aria-labelledby'];
-  const isNamed = Boolean(ariaLabel?.trim() || ariaLabelledby?.trim());
-  const iconOnly = content.length === 0 ? Boolean(icon) : isNamed && !hasText && 'loneIcon';
   const itemRef = useRef<HTMLButtonElement>(null);
   const composedRef = useComposedRefs(ref, itemRef);
   const warned = useRef(false);

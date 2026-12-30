@@ -48,12 +48,9 @@ export type SegmentedControlIconProps = {
 } & Omit<ComponentProps<'div'>, 'ref'>;
 
 /**
- * Icon-only items (icon set, no children) must provide an accessible name. An item whose only
- * child is `SegmentedControl.Icon` is icon-only too and needs an `aria-label` the same way; the
- * type cannot tell it apart from a label, so the item checks it at runtime and warns.
- *
- * An item with an `aria-label` or `aria-labelledby` whose only content is a `SegmentedControl.Icon`,
- * also one rendered by your own component, gets the square icon-only padding.
+ * Set `icon` without children for an icon-only item: it is square and must have an accessible name.
+ * A `SegmentedControl.Icon` child always gets the label padding; without a label next to it the item
+ * still needs an accessible name and warns when it has none.
  */
 type SegmentedControlItemIconProps =
   | {

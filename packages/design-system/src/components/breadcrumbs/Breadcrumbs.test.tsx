@@ -114,6 +114,7 @@ describe('Breadcrumbs', () => {
       );
 
       expect(screen.queryByTestId('empty-divider')).not.toBeInTheDocument();
+      expect(screen.getAllByRole('listitem')).toHaveLength(2);
     });
 
     it('should render children instead of separator icon in BreadcrumbsDivider', () => {
@@ -314,6 +315,49 @@ describe('Breadcrumbs', () => {
 
       expect(screen.getByRole('button', { name: 'Settings' })).toBe(settings);
       expect(settings).toHaveFocus();
+    });
+  });
+
+  describe('Parts inside your own components', () => {
+    const OwnDivider = () => <Breadcrumbs.Divider>/</Breadcrumbs.Divider>;
+    const OwnCurrent = () => <Breadcrumbs.Item>Current</Breadcrumbs.Item>;
+
+    it('should not count a wrapped divider as a list item', () => {
+      render(
+        <Breadcrumbs>
+          <Breadcrumbs.Item>Home</Breadcrumbs.Item>
+          <OwnDivider />
+          <Breadcrumbs.Item>Settings</Breadcrumbs.Item>
+        </Breadcrumbs>,
+      );
+
+      expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    });
+
+    it('should mark a wrapped last item as the current page', () => {
+      render(
+        <Breadcrumbs separator="slash">
+          <Breadcrumbs.Item>Home</Breadcrumbs.Item>
+          <OwnCurrent />
+        </Breadcrumbs>,
+      );
+
+      const current = screen.getByRole('button', { current: 'page' });
+      expect(current).toHaveAccessibleName('Current');
+      expect(current).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('should give plain tags a list item and keep an own one', () => {
+      const { container } = render(
+        <Breadcrumbs>
+          <a href="/">Home</a>
+          <li>Settings</li>
+        </Breadcrumbs>,
+      );
+
+      expect(screen.getAllByRole('listitem')).toHaveLength(2);
+      expect(container.querySelector('li li')).toBeNull();
+      expect(screen.getByText('Settings')).toHaveAttribute('aria-current', 'page');
     });
   });
 

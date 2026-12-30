@@ -3,18 +3,9 @@ import { cn } from 'src/lib/utils';
 
 import { hoverTintMotion } from '../../motion/recipes';
 
-/**
- * The list item around a divider is invisible, which takes it out of the accessibility tree so it
- * is not counted as a crumb. The divider makes itself visible again.
- */
-export const breadcrumbsListClassName = cn(
-  'group gap-ws-3 m-0 flex list-none flex-nowrap items-center p-0',
-  '[&>li:has(>[data-slot=breadcrumbs-divider])]:invisible',
-);
-
 export const breadcrumbsDividerVariants = cva(
   cn(
-    'typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm visible flex items-center justify-center text-(--ws-static-stroke-strong)',
+    'typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm flex items-center justify-center text-(--ws-static-stroke-strong)',
   ),
   {
     variants: {

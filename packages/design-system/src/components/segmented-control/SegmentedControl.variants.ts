@@ -50,7 +50,6 @@ export const segmentedControlItemVariants = cva(
       },
       iconOnly: {
         true: '',
-        loneIcon: '',
         false: '',
       },
     },
@@ -58,21 +57,6 @@ export const segmentedControlItemVariants = cva(
       { size: 'sm', iconOnly: true, class: 'p-ws-4' },
       { size: 'md', iconOnly: true, class: 'p-ws-6' },
       { size: 'lg', iconOnly: true, class: 'p-ws-8' },
-      {
-        size: 'sm',
-        iconOnly: 'loneIcon',
-        class: 'has-[>[data-slot=segmented-control-icon]:only-child]:p-ws-4',
-      },
-      {
-        size: 'md',
-        iconOnly: 'loneIcon',
-        class: 'has-[>[data-slot=segmented-control-icon]:only-child]:p-ws-6',
-      },
-      {
-        size: 'lg',
-        iconOnly: 'loneIcon',
-        class: 'has-[>[data-slot=segmented-control-icon]:only-child]:p-ws-8',
-      },
     ],
     defaultVariants: {
       size: 'md',

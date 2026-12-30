@@ -31,6 +31,8 @@
 
 ## Gotchas
 
+- A component of your own used as a crumb renders one `Breadcrumbs.Item` or `Breadcrumbs.Divider`, or
+  its own `<li>`. Bare text and plain tags get their `<li>` from the root.
 - The last child is treated as the current page, whatever it is. Never end the list with a
   `Breadcrumbs.Divider`.
 - `Breadcrumbs.Divider` with neither `separator` nor children renders nothing.

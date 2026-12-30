@@ -6,7 +6,7 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for breadcrumbs with sl
   data-slot="breadcrumbs"
 >
   <ol
-    class="group gap-ws-3 m-0 flex list-none flex-nowrap items-center p-0 [&>li:has(>[data-slot=breadcrumbs-divider])]:invisible"
+    class="group gap-ws-3 m-0 flex list-none flex-nowrap items-center p-0"
   >
     <li>
       <button
@@ -23,7 +23,7 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for breadcrumbs with sl
     >
       <div
         aria-hidden="true"
-        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm visible flex items-center justify-center text-(--ws-static-stroke-strong) w-ws-4"
+        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm flex items-center justify-center text-(--ws-static-stroke-strong) w-ws-4"
         data-slot="breadcrumbs-divider"
       >
         <span
@@ -48,7 +48,7 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for breadcrumbs with sl
     >
       <div
         aria-hidden="true"
-        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm visible flex items-center justify-center text-(--ws-static-stroke-strong) w-ws-4"
+        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm flex items-center justify-center text-(--ws-static-stroke-strong) w-ws-4"
         data-slot="breadcrumbs-divider"
       >
         <span
@@ -80,7 +80,7 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for composable breadcru
   data-slot="breadcrumbs"
 >
   <ol
-    class="group gap-ws-3 m-0 flex list-none flex-nowrap items-center p-0 [&>li:has(>[data-slot=breadcrumbs-divider])]:invisible"
+    class="group gap-ws-3 m-0 flex list-none flex-nowrap items-center p-0"
   >
     <li>
       <button
@@ -92,10 +92,12 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for composable breadcru
         Page 1
       </button>
     </li>
-    <li>
+    <li
+      aria-hidden="true"
+    >
       <div
         aria-hidden="true"
-        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm visible flex items-center justify-center text-(--ws-static-stroke-strong)"
+        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm flex items-center justify-center text-(--ws-static-stroke-strong)"
         data-slot="breadcrumbs-divider"
       >
         /
@@ -111,10 +113,12 @@ exports[`Breadcrumbs > Snapshots > should match snapshot for composable breadcru
         Page 2
       </button>
     </li>
-    <li>
+    <li
+      aria-hidden="true"
+    >
       <div
         aria-hidden="true"
-        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm visible flex items-center justify-center text-(--ws-static-stroke-strong)"
+        class="typography-label-strong-sm h-ws-forms-sm min-h-ws-forms-sm flex items-center justify-center text-(--ws-static-stroke-strong)"
         data-slot="breadcrumbs-divider"
       >
         /

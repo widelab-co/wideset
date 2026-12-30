@@ -42,8 +42,8 @@ storybook: components-breadcrumbs--default
 </Breadcrumbs>
 ```
 
-The root renders `<nav aria-label="Breadcrumb">` with an ordered list; each child becomes a list
-item. Without `separator`, place `<Breadcrumbs.Divider separator="arrow" />` (or custom
+The root renders `<nav aria-label="Breadcrumb">` with an ordered list; each crumb and divider is
+a list item. Without `separator`, place `<Breadcrumbs.Divider separator="arrow" />` (or custom
 children) between items yourself.
 
 ## Choosing props
@@ -93,6 +93,8 @@ children) between items yourself.
 
 ## Gotchas
 
+- A component of your own used as a crumb renders one `Breadcrumbs.Item` or `Breadcrumbs.Divider`, or
+  its own `<li>`. Bare text and plain tags get their `<li>` from the root.
 - The last child is treated as the current page, whatever it is. Never end the list with a
   `Breadcrumbs.Divider`.
 - `Breadcrumbs.Divider` with neither `separator` nor children renders nothing.
