@@ -310,12 +310,20 @@ describe('unsupportedTailwind', () => {
     },
   );
 
-  it.each([null, '4.1.0', '^4', '4.0.0-beta.1', '10.0.0', 'latest', 'catalog:', '>=3', '^3 || ^4'])(
-    'accepts %s',
-    (tailwindVersion) => {
-      expect(unsupportedTailwind({ tailwindVersion })).toBeNull();
-    },
-  );
+  it.each([
+    null,
+    '4.1.0',
+    '^4',
+    '4.0.0-beta.1',
+    '10.0.0',
+    '0.0.0-insiders.Xe4b450a',
+    'latest',
+    'catalog:',
+    '>=3',
+    '^3 || ^4',
+  ])('accepts %s', (tailwindVersion) => {
+    expect(unsupportedTailwind({ tailwindVersion })).toBeNull();
+  });
 });
 
 describe('wideset init', () => {
@@ -327,11 +335,11 @@ describe('wideset init', () => {
     }
   };
 
-  it.each([['init'], ['init', '--dry-run'], ['add', 'button']])(
-    'stops before changing a project on Tailwind v3 (%s %s)',
-    async (...argv) => {
+  it.each(['init', 'init --dry-run', 'add button'])(
+    'stops before changing a project on Tailwind v3 (%s)',
+    async (command) => {
       useTailwind('^3.4.0', '3.4.19');
-      const { code, err, shadcn } = await run([...argv, '--registry', REGISTRY]);
+      const { code, err, shadcn } = await run([...command.split(' '), '--registry', REGISTRY]);
       expect(code).toBe(1);
       expect(err).toContain('This project uses Tailwind CSS 3.4.19');
       expect(err).toContain('https://tailwindcss.com/docs/upgrade-guide');
@@ -341,6 +349,17 @@ describe('wideset init', () => {
       expect(read('tsconfig.app.json')).toBe(VITE_TSCONFIG_APP);
     },
   );
+
+  it('finds Tailwind installed at the root of a monorepo', async () => {
+    useTailwind('catalog:');
+    write('node_modules/tailwindcss/package.json', JSON.stringify({ version: '3.4.19' }));
+    for (const file of ['package.json', 'tsconfig.app.json', 'vite.config.ts', 'src/main.tsx']) {
+      write(`apps/web/${file}`, read(file));
+    }
+    const { code, err } = await run(['init', '--cwd', join(dir, 'apps/web')]);
+    expect(code).toBe(1);
+    expect(err).toContain('This project uses Tailwind CSS 3.4.19');
+  });
 
   it('goes by the installed Tailwind, not the range in package.json', async () => {
     useTailwind('>=3', '3.4.19');
@@ -554,6 +573,7 @@ describe('wideset add', () => {
     const { code, out, shadcn } = await run(['add', 'button']);
     expect(code).toBe(0);
     expect(out).toContain('! This project uses Tailwind CSS ^3.4.0');
+    expect(out).toContain('Adding the files anyway.');
     expect(shadcn).toHaveLength(1);
   });
 

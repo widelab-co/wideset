@@ -31,7 +31,7 @@ variables, and a Figma library the code matches.
 - **Two ways in.** Install `@wideset/react` and get fixes through semver, or copy a component's
   source into your repo with the shadcn CLI and own it from then on.
 - **Sits next to your stack.** Every token class carries a `ws` prefix (`p-ws-4`,
-  `bg-ws-dynamic-primary-default`), so Wideset never overrides your Tailwind config or shadcn
+  `bg-ws-dynamic-primary-default`), so Wideset never overrides your Tailwind v4 config or shadcn
   theme.
 - **Rebrand without forking.** A brand is a set of CSS variable overrides; components follow, in
   light and dark.

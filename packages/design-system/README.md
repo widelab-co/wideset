@@ -68,9 +68,9 @@ import '@wideset/react/styles';
 @import '@wideset/react/theme';
 ```
 
-Every Wideset token class is `ws`-prefixed (`bg-ws-dynamic-primary-default`, `p-ws-4`, `rounded-ws-control-md`), so the stylesheets sit next to your own Tailwind setup or shadcn without overriding them.
+Every Wideset token class is `ws`-prefixed (`bg-ws-dynamic-primary-default`, `p-ws-4`, `rounded-ws-control-md`), so the stylesheets sit next to your own Tailwind v4 setup or shadcn without overriding them.
 
-Pure `styles` defines no Tailwind theme variable (`--font-sans`, `--spacing`, …) and carries no page reset. It does register the internal `--tw-*` properties of Tailwind v4, as any v4 build does. The only element rules it sets are the two components depend on: font smoothing on `body`, and `1em` sizing for Remix icons (they render `width`/`height` attributes that no class can override).
+Pure `styles` defines no Tailwind theme variable (`--font-sans`, `--spacing`, …) and carries no page reset. It does register Tailwind v4's internal `--tw-*` properties, one reason it cannot share a page with Tailwind v3. The only element rules it sets are the two components depend on: font smoothing on `body`, and `1em` sizing for Remix icons (they render `width`/`height` attributes that no class can override).
 
 #### Radix and animate plugins
 

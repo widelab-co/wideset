@@ -138,7 +138,7 @@
           "target": "styles/wideset.css"
         }
       ],
-      "docs": "Import it once at your app's entry point (main.tsx, or app/layout.tsx in Next.js): `import '@/styles/wideset.css'`. Or in a Tailwind entry file: `@import './wideset.css';` next to your other imports."
+      "docs": "Import it once at your app's entry point (main.tsx, or app/layout.tsx in Next.js): `import '@/styles/wideset.css'`. Or in a Tailwind v4 entry file: `@import './wideset.css';` next to your other imports. Tailwind v3 is not supported."
     },
     {
       "name": "skills",

@@ -413,7 +413,7 @@ async function add(ctx) {
 
   const project = detectProject(cwd);
   const tailwindProblem = unsupportedTailwind(project);
-  if (tailwindProblem) log(`! ${tailwindProblem}\n`);
+  if (tailwindProblem) log(`! ${tailwindProblem}\n  Adding the files anyway.\n`);
   const { srcDir } = project;
   const request = { cwd, srcDir, names: selected, items: index.items, base, fetchImpl };
   const findOutdatedFiles = await presentSharedFiles(request);

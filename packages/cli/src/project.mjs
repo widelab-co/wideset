@@ -9,7 +9,7 @@
   vite.config.ts is code; re-serialising either would drop the user's comments and formatting.
 */
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { CliError, NAMESPACE } from './registry.mjs';
 
@@ -97,17 +97,21 @@ export function detectProject(cwd) {
 // ---------------------------------------------------------------------------------------------
 // Tailwind
 
+const tailwindVersion = (cwd, deps) =>
+  deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+
 /**
- * Why Wideset does not work with this project's Tailwind, or null. A range that also allows v4, or
- * names no version (`latest`, `catalog:`), counts as supported.
+ * Why Wideset does not work with this project's Tailwind, or null. Only a plain version or range
+ * from v1 to v3 is rejected. Anything else counts as supported: `latest`, `>=3`, `catalog:`, and
+ * `0.0.0-insiders.…`, a nightly build of the current major.
  */
 export function unsupportedTailwind({ tailwindVersion: version }) {
   const major = /^[\^~=v\s]*(\d+)(\.[\w.*-]+)?\s*$/.exec(version ?? '')?.[1];
-  if (!major || Number(major) >= 4) return null;
+  if (!['1', '2', '3'].includes(major)) return null;
   return (
     `This project uses Tailwind CSS ${version}, which Wideset does not support. ` +
     'The build fails, or components lose their styles.\n' +
-    'Upgrade to Tailwind CSS v4 first: https://tailwindcss.com/docs/upgrade-guide'
+    'Upgrade to Tailwind CSS v4: https://tailwindcss.com/docs/upgrade-guide'
   );
 }
 
@@ -280,12 +284,17 @@ const readJson = (path) => {
   }
 };
 
-/** The version node_modules holds, else the range package.json asks for. */
-const installedVersion = (cwd, name, range) =>
-  readJson(join(cwd, 'node_modules', name, 'package.json'))?.version ?? range ?? null;
-
-const tailwindVersion = (cwd, deps) =>
-  deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+/**
+ * The version node_modules holds, else the range package.json asks for. Looks in the parent folders
+ * too: a monorepo may install a package at its root.
+ */
+function installedVersion(cwd, name, range) {
+  for (let folder = resolve(cwd); ; folder = dirname(folder)) {
+    const version = readJson(join(folder, 'node_modules', name, 'package.json'))?.version;
+    if (version) return version;
+    if (folder === dirname(folder)) return range ?? null;
+  }
+}
 
 /** The library version the installed skills describe, from wideset-setup's frontmatter. */
 function skillsInfo(cwd, deps) {
