@@ -77,7 +77,9 @@ One `ProgressStepper.Step` per step; statuses are computed from `activeStep`.
 
 - `activeStep` is 0-based; the first step is `0`.
 - Every `ProgressStepper.Step` needs `step` and `title`. It takes `status`, `orientation`,
-  `disabled` and the click handler from the root unless you set them on the step.
+  the click handler and its lock from the root unless you set them on the step. `disabled={false}` on
+  a step after the active one makes it clickable; it does not undo `disabled` on the root.
+- A `ProgressStepper.Step` outside a `ProgressStepper` throws.
 - `onStepChange` only reports a click; nothing moves until you update `activeStep`.
 - `ProgressStepper.Icon` is the numbered dot; you rarely need it outside a custom step.
 

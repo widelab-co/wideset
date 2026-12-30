@@ -32,7 +32,7 @@ export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
   onStepChange?: (step: number) => void;
   /** When `true`, future steps are also clickable, not just past and active steps. */
   allStepsClickable?: boolean;
-  /** Disables all step interactions. */
+  /** Disables all step interactions, whatever `disabled` is on a step. */
   disabled?: boolean;
   /** The steps: one `ProgressStepper.Step` each. */
   children?: ReactNode;

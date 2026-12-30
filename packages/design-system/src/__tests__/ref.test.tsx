@@ -29,6 +29,7 @@ import {
   NavigationBar,
   Pagination,
   Popup,
+  ProgressStepper,
   RadioButton,
   Select,
   SelectItemIndicator,
@@ -363,6 +364,11 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
       <Popup.Trigger>Share</Popup.Trigger>
       <Popup.Container ref={ref}>Link</Popup.Container>
     </Popup>
+  ),
+  ProgressStepperStep: (ref) => (
+    <ProgressStepper>
+      <ProgressStepper.Step ref={ref} step={0} title="Account" />
+    </ProgressStepper>
   ),
   RadioButton: (ref) => (
     <RadioButton.Group defaultValue="a" aria-label="Plan">

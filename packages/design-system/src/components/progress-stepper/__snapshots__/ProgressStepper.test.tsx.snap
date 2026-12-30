@@ -7,7 +7,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -41,11 +41,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -79,11 +80,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -117,11 +119,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -155,6 +158,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -168,7 +172,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -202,11 +206,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -241,11 +246,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -280,11 +286,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -319,6 +326,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for all orientation × cli
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -656,7 +664,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for children usage > Progr
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <div
@@ -702,11 +710,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for children usage > Progr
     </div>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <div
@@ -739,11 +748,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for children usage > Progr
     </div>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <div
@@ -776,6 +786,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for children usage > Progr
     </div>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -789,7 +800,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -823,11 +834,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -862,11 +874,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -901,11 +914,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -940,6 +954,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -952,7 +967,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
   data-slot="progress-stepper"
 >
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -999,11 +1014,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1050,12 +1066,13 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1089,11 +1106,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1128,6 +1146,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for controlled activeStep 
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -1141,7 +1160,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for custom className on ro
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1175,11 +1194,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for custom className on ro
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1214,11 +1234,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for custom className on ro
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1253,11 +1274,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for custom className on ro
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1292,6 +1314,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for custom className on ro
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -1305,7 +1328,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for default ProgressSteppe
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1339,11 +1362,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for default ProgressSteppe
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1378,11 +1402,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for default ProgressSteppe
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1417,11 +1442,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for default ProgressSteppe
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1456,6 +1482,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for default ProgressSteppe
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
@@ -1469,7 +1496,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for error state > Progress
 >
   <li
     aria-current="step"
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1503,11 +1530,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for error state > Progress
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1555,11 +1583,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for error state > Progress
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1594,11 +1623,12 @@ exports[`ProgressStepper Snapshots > matches snapshot for error state > Progress
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>
   <li
-    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:[&>[role=none]]:hidden rounded-none flex items-center"
+    class="gap-ws-9 outline-ws-dynamic-primary-strong-default focus-visible:outline-2 focus-visible:outline-offset-2 pointer-events-none not-last:grow last:*:data-[slot=progress-stepper-line]:hidden rounded-none flex items-center"
     data-slot="progress-stepper-step"
   >
     <button
@@ -1646,6 +1676,7 @@ exports[`ProgressStepper Snapshots > matches snapshot for error state > Progress
     </button>
     <div
       class="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+      data-slot="progress-stepper-line"
       role="none"
     />
   </li>

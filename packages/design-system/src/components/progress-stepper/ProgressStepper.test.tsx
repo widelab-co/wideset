@@ -303,14 +303,34 @@ describe('Accessibility', () => {
     expect(screen.getByRole('button', { name: /Billing/ })).toBeDisabled();
   });
 
-  it('lets a step override what it takes from the stepper', () => {
+  it('keeps every step disabled in a disabled stepper', () => {
     render(
       <ProgressStepper disabled onStepChange={() => {}}>
         <ProgressStepper.Step step={0} title="Account" disabled={false} />
       </ProgressStepper>,
     );
 
-    expect(screen.getByRole('button', { name: /Account/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Account/ })).toBeDisabled();
+  });
+
+  it('lets a step after the active one opt out of the lock', () => {
+    render(
+      <ProgressStepper onStepChange={() => {}}>
+        <ProgressStepper.Step step={0} title="Account" />
+        <ProgressStepper.Step step={1} title="Billing" disabled={false} />
+      </ProgressStepper>,
+    );
+
+    expect(screen.getByRole('button', { name: /Billing/ })).toBeEnabled();
+  });
+
+  it('throws for a step outside a stepper', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() => render(<ProgressStepper.Step step={0} title="Account" />)).toThrow(
+      'useProgressStepperContext must be used within a <ProgressStepper>',
+    );
+    consoleError.mockRestore();
   });
 
   it('names an interactive icon "Step n" by default', () => {

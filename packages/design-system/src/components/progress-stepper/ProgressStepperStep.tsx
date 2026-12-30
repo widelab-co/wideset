@@ -23,13 +23,13 @@ const ProgressStepperStep = ({
   ...props
 }: ProgressStepperStepProps) => {
   const stepper = useProgressStepperContext();
-  const orientation = orientationProp ?? stepper?.orientation;
-  const status = statusProp ?? (stepper ? getStepStatus(step, stepper.activeStep) : undefined);
-  const isLocked = stepper !== null && !stepper.allStepsClickable && step > stepper.activeStep;
-  const disabled = disabledProp ?? (stepper?.disabled || isLocked);
-  const onClick = onClickProp ?? stepper?.onStepChange;
-  const isActive = step === stepper?.activeStep;
-  const withLine = stepper !== null && orientation !== 'vertical';
+  const orientation = orientationProp ?? stepper.orientation;
+  const status = statusProp ?? getStepStatus(step, stepper.activeStep);
+  const isLocked = !stepper.allStepsClickable && step > stepper.activeStep;
+  const disabled = stepper.disabled || (disabledProp ?? isLocked);
+  const onClick = onClickProp ?? stepper.onStepChange;
+  const isActive = step === stepper.activeStep;
+  const withLine = orientation !== 'vertical';
   const isStepInteractive = orientation === 'vertical';
 
   const icon = (
@@ -124,7 +124,11 @@ const ProgressStepperStep = ({
       )}
 
       {withLine && (
-        <div className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)" role="none" />
+        <div
+          className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+          data-slot="progress-stepper-line"
+          role="none"
+        />
       )}
     </li>
   );
