@@ -1,30 +1,9 @@
 import { Button, useToast } from '@wideset/react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 import { ACCOUNT_EMAIL, LINK_LIFETIME, RESEND_COOLDOWN, ROUTES } from './data';
 import { TextButton } from './text-button';
-
-/**
- * Seconds left before an action may run again, and a way to start the wait over. It counts to a
- * deadline rather than counting ticks, so a throttled background tab still shows the right time.
- */
-function useCooldown(seconds: number) {
-  const [until, setUntil] = useState(() => Date.now() + seconds * 1000);
-  const [now, setNow] = useState(() => Date.now());
-  const left = Math.max(0, Math.ceil((until - now) / 1000));
-  const counting = left > 0;
-  useEffect(() => {
-    if (!counting) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [counting]);
-  const restart = () => {
-    const start = Date.now();
-    setNow(start);
-    setUntil(start + seconds * 1000);
-  };
-  return [left, restart] as const;
-}
+import { useCooldown } from './use-cooldown';
 
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;

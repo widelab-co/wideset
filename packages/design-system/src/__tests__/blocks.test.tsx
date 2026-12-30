@@ -1,7 +1,15 @@
-import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentType, StrictMode, useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Activity, type ComponentType, StrictMode, useState } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
 import type { AgentTurn, Turn } from '../blocks/agent-chat/model';
@@ -10,7 +18,7 @@ import ganttPanelSource from '../blocks/gantt/task-sidepanel.tsx?raw';
 import panelSource from '../blocks/task-sidepanel/task-sidepanel.tsx?raw';
 
 const authSources = import.meta.glob<string>(
-  '../blocks/{sign-in,sign-in-card,sign-up,forgot-password,check-email,two-factor,sso-sign-in,accept-invite,new-password,verify-email,signed-out,choose-workspace}/{app-icon,auth-card,sign-in-form}.tsx',
+  '../blocks/{sign-in,sign-in-card,sign-up,forgot-password,check-email,two-factor,sso-sign-in,accept-invite,new-password,verify-email,signed-out,choose-workspace}/{app-icon.tsx,auth-card.tsx,sign-in-form.tsx,use-cooldown.ts}',
   { query: '?raw', import: 'default', eager: true },
 );
 const AUTH_BLOCKS = [
@@ -89,6 +97,7 @@ const SHARED = {
   'app-icon.tsx': AUTH_BLOCKS,
   'auth-card.tsx': AUTH_BLOCKS,
   'sign-in-form.tsx': ['sign-in', 'sign-in-card'],
+  'use-cooldown.ts': ['forgot-password', 'check-email', 'new-password', 'verify-email'],
 };
 
 const modules = import.meta.glob<{ default: ComponentType }>('../blocks/*/index.tsx', {
@@ -144,6 +153,60 @@ describe('Rendering', () => {
     const { container } = render(<Block />);
     expect(container.firstElementChild).not.toBeNull();
   });
+});
+
+describe('Resend cooldown', () => {
+  const blockOf = (id: string) => entries.find(([entry]) => entry === id)![1].default;
+  const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it.each([
+    ['check-email', 'resend it'],
+    ['verify-email', 'resend the code'],
+  ])('%s offers to resend once the wait is over, then waits again', (id, name) => {
+    const Block = blockOf(id);
+    render(<Block />);
+    expect(screen.getByText('0:30')).toBeInTheDocument();
+
+    advance(29_000);
+    expect(screen.getByText('0:01')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name })).toBeNull();
+
+    advance(1000);
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(screen.getByText('0:30')).toBeInTheDocument();
+
+    advance(5000);
+    expect(screen.getByText('0:25')).toBeInTheDocument();
+  });
+
+  it.each(['check-email', 'verify-email'])(
+    '%s keeps counting to the same deadline while the screen is hidden',
+    (id) => {
+      const Block = blockOf(id);
+      const screenIn = (mode: 'visible' | 'hidden') => (
+        <Activity mode={mode}>
+          <Block />
+        </Activity>
+      );
+      const { rerender } = render(screenIn('visible'));
+      advance(10_000);
+      rerender(screenIn('hidden'));
+      advance(10_000);
+      rerender(screenIn('visible'));
+      advance(1000);
+
+      expect(screen.getByText('0:09')).toBeInTheDocument();
+    },
+  );
 });
 
 const markButtonsVisible = (container: HTMLElement) => {

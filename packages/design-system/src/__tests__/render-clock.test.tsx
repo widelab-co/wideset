@@ -36,9 +36,13 @@ const countClockReads = (element: React.ReactElement) => {
   return reads;
 };
 
-const exampleComponents = Object.entries(
-  import.meta.glob<{ default: ComponentType }>('../components/*/examples/*/*.tsx', { eager: true }),
-).map(([path, module]) => [path, module.default] as const);
+const exampleModules = import.meta.glob<{ default: ComponentType }>(
+  '../components/*/examples/*/*.tsx',
+  { eager: true },
+);
+const blockModules = import.meta.glob<{ default: ComponentType }>('../blocks/*/index.tsx', {
+  eager: true,
+});
 
 const TODAY = new Date(2026, 10, 3);
 
@@ -63,10 +67,13 @@ describe('rendering without reading the clock', () => {
     expect(countClockReads(element)).toBe(0);
   });
 
-  it('every example', () => {
-    expect(exampleComponents).not.toHaveLength(0);
-    const reading = exampleComponents
-      .filter(([, Example]) => countClockReads(createElement(Example)) > 0)
+  it.each([
+    ['example', exampleModules],
+    ['block', blockModules],
+  ])('every %s', (_name, modules) => {
+    expect(Object.keys(modules)).not.toHaveLength(0);
+    const reading = Object.entries(modules)
+      .filter(([, module]) => countClockReads(createElement(module.default)) > 0)
       .map(([path]) => path);
     expect(reading).toEqual([]);
   });

@@ -31,7 +31,8 @@ direction and keep their own look. The task side panel is one; Gantt shows the s
 task, as a byte-identical copy that a test keeps in step.
 
 Blocks share parts the same way, by copy, since a block never imports another. The account screens
-share their card and the two sign-in screens their form (`SHARED` in `src/__tests__/blocks.test.tsx`).
+share their card, the two sign-in screens their form, and the four that send an e-mail again their
+cooldown (`SHARED` in `src/__tests__/blocks.test.tsx`).
 The agent screens (`agent-*`) are one app shown screen by screen: its kit (the transcript, the
 composer, the shell) is edited in `agent-chat/` and then copied over every agent block that carries
 the file. A new kit file goes on the `AGENT_KIT` list in the same test, which fails when a copy
