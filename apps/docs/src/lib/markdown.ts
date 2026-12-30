@@ -2,6 +2,7 @@ import { type Entry, partsOf, relationsOf } from './catalog';
 import { examplesFor } from './examples';
 import { guidanceMarkdown } from './guidance';
 import type { Values } from './playground-kit';
+import { registryItemOf } from './registry';
 import { tokenUsage, type Use } from './tokenUsage';
 
 /** The part's JSDoc, minus the `Props for \`X\` —` lead-in; the root falls back to the page's sentence. */
@@ -135,7 +136,7 @@ export const componentMarkdown = (entry: Entry) => {
     `# ${entry.title}`,
     entry.description ?? '',
     guidanceMarkdown(entry.id) ? `## Usage\n\n${guidanceMarkdown(entry.id)}` : '',
-    `## Install\n\n${fence('bash', `npx wideset add ${entry.id}\n# or the package: npm install @wideset/react`)}`,
+    `## Install\n\n${fence('bash', `npx wideset add ${registryItemOf(entry)}\n# or the package: npm install @wideset/react`)}`,
     `## Import\n\n${fence('tsx', `import { ${parts.map((part) => part.exportName).join(', ')} } from '@wideset/react';`)}`,
     parts.length > 1 ? `## Parts\n\n${partLines.join('\n')}` : '',
     ...examples.map(
