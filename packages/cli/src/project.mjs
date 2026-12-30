@@ -87,10 +87,28 @@ export function detectProject(cwd) {
       'vite.config.mjs',
     ]),
     hasTailwind: Boolean(deps.tailwindcss),
+    tailwindVersion: tailwindVersion(cwd, deps),
     // A font the project chose itself; init then leaves the page font alone.
     fontPackages: Object.keys(deps).filter((name) => name.startsWith('@fontsource')),
     hasComponentsJson: existsSync(join(cwd, 'components.json')),
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Tailwind
+
+/**
+ * Why Wideset does not work with this project's Tailwind, or null. A range that also allows v4, or
+ * names no version (`latest`, `catalog:`), counts as supported.
+ */
+export function unsupportedTailwind({ tailwindVersion: version }) {
+  const major = /^[\^~=v\s]*(\d+)(\.[\w.*-]+)?\s*$/.exec(version ?? '')?.[1];
+  if (!major || Number(major) >= 4) return null;
+  return (
+    `This project uses Tailwind CSS ${version}, which Wideset does not support. ` +
+    'The build fails, or components lose their styles.\n' +
+    'Upgrade to Tailwind CSS v4 first: https://tailwindcss.com/docs/upgrade-guide'
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -266,6 +284,9 @@ const readJson = (path) => {
 const installedVersion = (cwd, name, range) =>
   readJson(join(cwd, 'node_modules', name, 'package.json'))?.version ?? range ?? null;
 
+const tailwindVersion = (cwd, deps) =>
+  deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+
 /** The library version the installed skills describe, from wideset-setup's frontmatter. */
 function skillsInfo(cwd, deps) {
   const paths = ['.agents/skills', '.claude/skills'].filter((dir) =>
@@ -298,7 +319,7 @@ export function projectInfo(cwd) {
     ? existsSync(join(cwd, project.srcDir, 'components/ui/wideset'))
     : false;
   const packaged = Boolean(deps['@wideset/react']);
-  const tailwind = deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+  const tailwind = tailwindVersion(cwd, deps);
 
   return {
     mode: packaged ? 'npm' : scaffolded || registry ? 'registry' : 'none',

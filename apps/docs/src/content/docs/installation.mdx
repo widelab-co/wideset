@@ -12,12 +12,13 @@ There are two ways to add Wideset. Pick one per project.
 | Updates  | None; the code is yours from then on            | Through semver                              |
 | Best for | Prototypes, heavily branded projects            | Long-lived products                         |
 
-Both need React 19.2 or later.
+Both need React 19.2 or later, and work with Tailwind CSS v4 or without Tailwind. Tailwind v3 is
+not supported: the build fails, or components lose their styles.
 
 ## Scaffold with the CLI
 
 The CLI copies a component's source into your project, with everything it depends on. It works
-in Vite and Next.js projects with TypeScript, with or without Tailwind.
+in Vite and Next.js projects with TypeScript. On Tailwind v3, `init` stops before it changes anything.
 
 ### 1. Run init
 

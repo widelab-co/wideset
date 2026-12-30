@@ -28,6 +28,7 @@ with AI assistants (`/llms.txt`, the shadcn MCP server).
 ### Prerequisites
 
 - **React 19.2 or later** — declared as a peer dependency, your app provides it
+- **Tailwind CSS v4, or no Tailwind** — Tailwind v3 is not supported: the build fails, or components lose their styles
 
 ### 1. Install the package
 
@@ -69,7 +70,7 @@ import '@wideset/react/styles';
 
 Every Wideset token class is `ws`-prefixed (`bg-ws-dynamic-primary-default`, `p-ws-4`, `rounded-ws-control-md`), so the stylesheets sit next to your own Tailwind setup or shadcn without overriding them.
 
-Pure `styles` defines no Tailwind variable (`--font-sans`, `--spacing`, …) and carries no page reset. The only element rules it sets are the two components depend on: font smoothing on `body`, and `1em` sizing for Remix icons (they render `width`/`height` attributes that no class can override).
+Pure `styles` defines no Tailwind theme variable (`--font-sans`, `--spacing`, …) and carries no page reset. It does register the internal `--tw-*` properties of Tailwind v4, as any v4 build does. The only element rules it sets are the two components depend on: font smoothing on `body`, and `1em` sizing for Remix icons (they render `width`/`height` attributes that no class can override).
 
 #### Radix and animate plugins
 
@@ -148,7 +149,8 @@ export default function RootLayout({ children }) {
 
 Every component is published as a [shadcn registry](https://ui.shadcn.com/docs/registry) item, and
 the `wideset` CLI installs them. The source lands in your repo, fully editable, though no automatic
-updates. Works in Vite and Next.js projects with TypeScript, with or without Tailwind.
+updates. Works in Vite and Next.js projects with TypeScript, with Tailwind CSS v4 or without
+Tailwind. On Tailwind v3, `init` stops before it changes anything.
 
 ```bash
 npx wideset init              # once: components.json, @/* alias, stylesheet import

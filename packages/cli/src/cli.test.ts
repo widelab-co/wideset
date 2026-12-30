@@ -15,6 +15,7 @@ import {
   addViteAlias,
   detectProject,
   parseJsonc,
+  unsupportedTailwind,
   withRegistry,
 } from './project.mjs';
 import { registryBase, suggest } from './registry.mjs';
@@ -299,7 +300,55 @@ describe('detectProject', () => {
   });
 });
 
+describe('unsupportedTailwind', () => {
+  it.each(['3.4.19', '^3.4.0', '~3.4', '3', '3.x', 'v3.4.1', '^2.2.19', '3.0.0-alpha.1'])(
+    'rejects %s',
+    (tailwindVersion) => {
+      expect(unsupportedTailwind({ tailwindVersion })).toContain(
+        `uses Tailwind CSS ${tailwindVersion}, which Wideset does not support`,
+      );
+    },
+  );
+
+  it.each([null, '4.1.0', '^4', '4.0.0-beta.1', '10.0.0', 'latest', 'catalog:', '>=3', '^3 || ^4'])(
+    'accepts %s',
+    (tailwindVersion) => {
+      expect(unsupportedTailwind({ tailwindVersion })).toBeNull();
+    },
+  );
+});
+
 describe('wideset init', () => {
+  const useTailwind = (range: string, installed?: string) => {
+    viteApp();
+    write('package.json', JSON.stringify({ devDependencies: { vite: '8', tailwindcss: range } }));
+    if (installed) {
+      write('node_modules/tailwindcss/package.json', JSON.stringify({ version: installed }));
+    }
+  };
+
+  it.each([['init'], ['init', '--dry-run'], ['add', 'button']])(
+    'stops before changing a project on Tailwind v3 (%s %s)',
+    async (...argv) => {
+      useTailwind('^3.4.0', '3.4.19');
+      const { code, err, shadcn } = await run([...argv, '--registry', REGISTRY]);
+      expect(code).toBe(1);
+      expect(err).toContain('This project uses Tailwind CSS 3.4.19');
+      expect(err).toContain('https://tailwindcss.com/docs/upgrade-guide');
+      expect(shadcn).toEqual([]);
+      expect(existsSync(join(dir, 'components.json'))).toBe(false);
+      expect(read('src/main.tsx')).toBe(VITE_MAIN);
+      expect(read('tsconfig.app.json')).toBe(VITE_TSCONFIG_APP);
+    },
+  );
+
+  it('goes by the installed Tailwind, not the range in package.json', async () => {
+    useTailwind('>=3', '3.4.19');
+    expect((await run(['init', '--registry', REGISTRY])).code).toBe(1);
+    useTailwind('>=3', '4.1.0');
+    expect((await run(['init', '--registry', REGISTRY])).code).toBe(0);
+  });
+
   it('sets up a create-vite app and adds the stylesheets through shadcn', async () => {
     viteApp();
     const { code, shadcn } = await run(['init', '--registry', REGISTRY]);
@@ -498,6 +547,14 @@ describe('wideset add', () => {
       'components.json',
       JSON.stringify({ registries: { '@wideset': `${REGISTRY}/{name}.json` } }),
     );
+  });
+
+  it('warns on Tailwind v3 in a project that is already set up, and still adds', async () => {
+    write('package.json', JSON.stringify({ devDependencies: { tailwindcss: '^3.4.0' } }));
+    const { code, out, shadcn } = await run(['add', 'button']);
+    expect(code).toBe(0);
+    expect(out).toContain('! This project uses Tailwind CSS ^3.4.0');
+    expect(shadcn).toHaveLength(1);
   });
 
   it('passes namespaced addresses to shadcn add', async () => {

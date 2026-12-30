@@ -17,6 +17,7 @@ import {
   detectProject,
   newComponentsJson,
   projectInfo,
+  unsupportedTailwind,
   viteAliasSnippet,
   withRegistry,
 } from './project.mjs';
@@ -128,6 +129,8 @@ async function init(ctx, { nested = false } = {}) {
       'No tsconfig.json found. Wideset components are TypeScript; create the app with a TypeScript template.',
     );
   }
+  const tailwindProblem = unsupportedTailwind(project);
+  if (tailwindProblem) throw new CliError(tailwindProblem);
   const manual = [];
   // In a dry run every change reads as "would", so the output is the plan.
   const say = (done, what) => log(`${done ? (dryRun ? 'would:' : '✔') : '·'} ${what}`);
@@ -408,7 +411,10 @@ async function add(ctx) {
     `Adding ${selected.length === 1 ? selected[0] : `${selected.length} ${opts.all ? 'components' : 'items'}`}\n`,
   );
 
-  const { srcDir } = detectProject(cwd);
+  const project = detectProject(cwd);
+  const tailwindProblem = unsupportedTailwind(project);
+  if (tailwindProblem) log(`! ${tailwindProblem}\n`);
+  const { srcDir } = project;
   const request = { cwd, srcDir, names: selected, items: index.items, base, fetchImpl };
   const findOutdatedFiles = await presentSharedFiles(request);
   const stylesheets = await presentStylesheets(request);

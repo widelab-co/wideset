@@ -13,6 +13,7 @@ Start by finding out what the project already has:
 - `@wideset/react` in `package.json` means package mode. `npx wideset info --json` reports the version, registry, aliases, Tailwind version and installed skills.
 - `components/ui/wideset/` in the source, or a `@wideset` entry under `registries` in `components.json`, means registry mode.
 - Neither means a new setup.
+- `tailwindcss` 3 or older is not supported: the build fails, or components lose their styles without an error. Tell the user and ask before upgrading the app to Tailwind v4. Do not work around it in the PostCSS config.
 
 ## Choose a mode
 
