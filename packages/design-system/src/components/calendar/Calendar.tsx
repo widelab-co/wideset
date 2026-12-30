@@ -8,7 +8,7 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { CalendarContext, type CalendarContextValue } from './Calendar.context';
 import { useToday } from './Calendar.hooks';
-import { clampMonth, getMonthBounds, getNavigationRange } from './Calendar.logic';
+import { clampMonth, getMonthBounds, getNavigationRange, toZone } from './Calendar.logic';
 import type { CalendarProps } from './Calendar.types';
 import {
   calendarClassNames,
@@ -17,28 +17,35 @@ import {
 } from './Calendar.variants';
 import { CalendarFooter } from './CalendarFooter';
 import { CalendarMonthCaption } from './CalendarMonthCaption';
+import { CalendarRoot } from './CalendarRoot';
 
-const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
-  if (defaultMonth) return startOfMonth(defaultMonth);
+const getInitialDate = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
+  if (defaultMonth) return defaultMonth;
 
   if (props.mode === 'range' && props.selected?.from instanceof Date) {
-    return startOfMonth(props.selected.from);
+    return props.selected.from;
   }
 
   if (props.mode === 'single' && props.selected instanceof Date) {
-    return startOfMonth(props.selected);
+    return props.selected;
   }
 
   if (props.mode === 'multiple' && props.selected?.length) {
-    return startOfMonth(new Date(Math.min(...props.selected.map((date) => date.getTime()))));
+    return new Date(Math.min(...props.selected.map((date) => date.getTime())));
   }
 
-  return props.today && startOfMonth(props.today);
+  return props.today;
+};
+
+const getInitialMonth = (props: CalendarProps, defaultMonth?: Date): Date | undefined => {
+  const date = toZone(getInitialDate(props, defaultMonth), props.timeZone);
+  return date && startOfMonth(date);
 };
 
 const todayOutsideView = (month: Date) => subMonths(month, 2);
 
 const Calendar = ({
+  ref,
   className,
   classNames,
   showOutsideDays = false,
@@ -67,6 +74,7 @@ const Calendar = ({
     toMonth,
     fromYear,
     toYear,
+    timeZone,
   } = props;
   const { startMonth, endMonth } = React.useMemo(
     () =>
@@ -77,8 +85,9 @@ const Calendar = ({
         toMonth,
         fromYear,
         toYear,
+        timeZone,
       }),
-    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear],
+    [startMonthProp, endMonthProp, fromMonth, toMonth, fromYear, toYear, timeZone],
   );
 
   const bounds = React.useMemo(
@@ -126,12 +135,9 @@ const Calendar = ({
 
   const context = React.useMemo<CalendarContextValue>(
     () => ({
-      displayMonth: currentMonth,
       bounds,
       dateLib,
       numberOfMonths: props.numberOfMonths,
-      startMonth,
-      endMonth,
       onMonthChange: handleMonthChange,
       onMonthSelect,
       onYearSelect,
@@ -140,14 +146,12 @@ const Calendar = ({
       monthGridLabels,
       yearGridLabels,
       motion,
+      ref,
     }),
     [
-      currentMonth,
       bounds,
       dateLib,
       props.numberOfMonths,
-      startMonth,
-      endMonth,
       handleMonthChange,
       onMonthSelect,
       onYearSelect,
@@ -156,11 +160,12 @@ const Calendar = ({
       monthGridLabels,
       yearGridLabels,
       motion,
+      ref,
     ],
   );
 
   return (
-    <CalendarContext.Provider value={context}>
+    <CalendarContext value={context}>
       <DayPicker
         key={props.autoFocus && !today ? 'awaiting-today' : 'today'}
         month={currentMonth}
@@ -180,15 +185,18 @@ const Calendar = ({
         )}
         components={{
           MonthCaption: CalendarMonthCaption,
+          Root: CalendarRoot,
           ...components,
         }}
         footer={footer && <CalendarFooter footer={footer} />}
         data-slot="calendar"
         data-pending={isPending || undefined}
         {...props}
+        fromMonth={toZone(fromMonth, timeZone)}
+        toMonth={toZone(toMonth, timeZone)}
         today={today ?? todayOutsideView(currentMonth)}
       />
-    </CalendarContext.Provider>
+    </CalendarContext>
   );
 };
 Calendar.displayName = 'Calendar';

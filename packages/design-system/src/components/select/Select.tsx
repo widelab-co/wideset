@@ -30,9 +30,7 @@ import { SelectSeparator } from './SelectSeparator';
 import { SelectTrigger } from './SelectTrigger';
 import { SelectValue } from './SelectValue';
 
-type SelectWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<SelectProps> & React.RefAttributes<HTMLButtonElement>
-> & {
+type SelectWithSubComponents = React.FC<SelectProps> & {
   Group: typeof SelectGroup;
   Value: typeof SelectValue;
   ItemText: typeof SelectItemText;
@@ -45,36 +43,34 @@ type SelectWithSubComponents = React.ForwardRefExoticComponent<
   Trigger: typeof SelectTrigger;
 };
 
-export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function Select(
-  {
-    options,
-    placeholder,
-    className,
-    variant = 'primary',
-    size,
-    preset,
-    hideArrow,
-    clearable,
-    id,
-    name,
-    children,
-    onClear,
-    onValueChange,
-    value,
-    defaultValue,
-    open,
-    defaultOpen,
-    onOpenChange,
-    dir,
-    required,
-    disabled,
-    hasSearch = false,
-    clearSelectionAriaLabel = 'Clear selection',
-    defaultMotion,
-    ...triggerProps
-  },
-  forwardedRef,
-) {
+export const Select = function Select({
+  ref: forwardedRef,
+  options,
+  placeholder,
+  className,
+  variant = 'primary',
+  size,
+  preset,
+  hideArrow,
+  clearable,
+  id,
+  name,
+  children,
+  onClear,
+  onValueChange,
+  value,
+  defaultValue,
+  open,
+  defaultOpen,
+  onOpenChange,
+  dir,
+  required,
+  disabled,
+  hasSearch = false,
+  clearSelectionAriaLabel = 'Clear selection',
+  defaultMotion,
+  ...triggerProps
+}: SelectProps) {
   const motion = useDefaultMotion(defaultMotion);
   const controlPart = useFormFieldControlPart();
   const isControlled = value !== undefined;
@@ -132,33 +128,6 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
       return;
     }
     event.stopPropagation();
-  };
-
-  const handleContentKeyDown = (event: React.KeyboardEvent) => {
-    if (
-      hasSearch &&
-      event.shiftKey &&
-      event.key === 'Tab' &&
-      event.target !== searchInputRef.current
-    ) {
-      event.preventDefault();
-      searchInputRef.current?.focus();
-      return;
-    }
-
-    if (hasSearch && event.key === 'ArrowUp' && event.target !== searchInputRef.current) {
-      const viewport = (event.currentTarget as HTMLElement).querySelector(
-        '[data-radix-select-viewport]',
-      );
-      const items = Array.from(
-        viewport?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ??
-          [],
-      );
-      if (items.length > 0 && event.target === items[0]) {
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    }
   };
 
   const optionsList = filteredOptions.map((option) => (
@@ -226,7 +195,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
   );
 
   return (
-    <SelectContext.Provider value={{ motion }}>
+    <SelectContext value={{ motion }}>
       {isComposable ? (
         <SelectPrimitive.Root
           onValueChange={handleValueChange}
@@ -273,7 +242,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
           ) : (
             trigger
           )}
-          <SelectContent onKeyDown={handleContentKeyDown}>
+          <SelectContent>
             {hasSearch && (
               <>
                 <Search
@@ -300,9 +269,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
           </SelectContent>
         </SelectPrimitive.Root>
       )}
-    </SelectContext.Provider>
+    </SelectContext>
   );
-}) as SelectWithSubComponents;
+} as SelectWithSubComponents;
 
 Select.displayName = 'Select';
 Select.Group = SelectGroup;

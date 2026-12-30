@@ -5,11 +5,12 @@ import type { IconProps } from './Avatar.types';
 import { avatarVariants } from './Avatar.variants';
 import { useAvatarGroupContext } from './AvatarGroup.context';
 
-const AvatarIcon = ({ size, shape, icon, className, status }: IconProps) => {
+const AvatarIcon = ({ ref, size, shape, icon, className, status }: IconProps) => {
   const context = useAvatarGroupContext();
 
   return (
     <div
+      ref={ref}
       data-slot="avatar-icon"
       aria-hidden="true"
       className={cn(

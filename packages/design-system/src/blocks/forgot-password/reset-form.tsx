@@ -1,5 +1,5 @@
 import { Button, FormField, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -19,7 +19,7 @@ export function ResetForm({ email, onEmailChange, onSent }: ResetFormProps) {
   const id = useId();
   const [error, setError] = useState<string>();
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = email.trim();
     const next = !value

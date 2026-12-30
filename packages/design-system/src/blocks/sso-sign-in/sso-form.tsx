@@ -1,6 +1,6 @@
 import { RiGoogleFill, RiMicrosoftFill } from '@remixicon/react';
 import { Button, Divider, FormField, TextInput, TextLink } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { ROUTES, SSO_DOMAINS } from './data';
 
@@ -20,7 +20,7 @@ export function SsoForm() {
   const domain = value.split('@')[1]?.toLowerCase() ?? '';
   const connection = EMAIL.test(value) ? SSO_DOMAINS[domain] : undefined;
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next = !value
       ? 'Enter your work e-mail.'

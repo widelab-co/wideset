@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
@@ -183,6 +184,14 @@ describe('registry build', () => {
       .get('block-media-viewer')!
       .files.find((file) => file.target.endsWith('/media-viewer.tsx'))!.content;
     expect(viewer.match(/ws-block-utility/g)).toHaveLength(1);
+  });
+
+  it('stamps the compiled stylesheets with the hash of their content', () => {
+    for (const name of ['styles', 'block-styles']) {
+      const [stamp, ...rest] = byName.get(name)!.files[0].content.split('\n');
+      const hash = createHash('sha256').update(rest.join('\n')).digest('hex');
+      expect(stamp).toContain(`wideset:sha256-${hash} `);
+    }
   });
 
   it('takes the block root only from what the entry renders', () => {
@@ -382,7 +391,7 @@ describe('registry build', () => {
   });
 
   it("marks components, contexts and hooks 'use client' and nothing else", () => {
-    const usesReact = /\b(createContext|forwardRef|use[A-Z]\w*)\s*[(<]/;
+    const usesReact = /\b(createContext|use[A-Z]\w*)\s*[(<]/;
     for (const item of items) {
       for (const file of item.files.filter((file) => /\.tsx?$/.test(file.path))) {
         const hasDirective = file.content.startsWith("'use client';\n");

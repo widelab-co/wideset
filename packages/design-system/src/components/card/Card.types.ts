@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 
 import type { cardVariants } from './Card.variants';
 import type { CardAction } from './CardAction';
@@ -17,7 +11,7 @@ import type { CardMedia } from './CardMedia';
 import type { CardTitle } from './CardTitle';
 
 /** A surface grouping related content, media, and actions. */
-export type CardProps = HTMLAttributes<HTMLDivElement> &
+export type CardProps = ComponentProps<'div'> &
   VariantProps<typeof cardVariants> & {
     /** Card content composed from the available Card subcomponents. */
     children?: ReactNode;
@@ -33,7 +27,7 @@ export type CardProps = HTMLAttributes<HTMLDivElement> &
   };
 
 /** The media area with a configurable aspect ratio. */
-export type CardMediaProps = HTMLAttributes<HTMLDivElement> & {
+export type CardMediaProps = ComponentProps<'div'> & {
   /** Additional CSS classes merged with the media container. */
   className?: string;
   /** Media rendered inside the card, typically an image, illustration, or video. */
@@ -43,7 +37,7 @@ export type CardMediaProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /** The content surface rendered within `Card`. */
-export type CardContentProps = HTMLAttributes<HTMLDivElement> & {
+export type CardContentProps = ComponentProps<'div'> & {
   /** Card body content rendered inside the scrollable content area. */
   children?: ReactNode;
   /** Additional CSS classes merged with the scroll container wrapping the content. */
@@ -53,7 +47,7 @@ export type CardContentProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /** The header area for a title and supporting content. */
-export type CardHeaderProps = HTMLAttributes<HTMLDivElement> & {
+export type CardHeaderProps = ComponentProps<'div'> & {
   /** Header content, usually Card.Title, Card.Description, and optional Card.Action elements. */
   children?: ReactNode;
   /** Additional CSS classes merged with the header styling. */
@@ -61,7 +55,7 @@ export type CardHeaderProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /** The action area beneath the main content. */
-export type CardFooterProps = HTMLAttributes<HTMLDivElement> & {
+export type CardFooterProps = ComponentProps<'div'> & {
   /** Footer content, usually action buttons or supplementary controls. */
   children?: ReactNode;
   /** Additional CSS classes merged with the footer styling. */
@@ -69,7 +63,7 @@ export type CardFooterProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /** The primary title text. */
-export type CardTitleProps = HTMLAttributes<HTMLHeadingElement> & {
+export type CardTitleProps = ComponentProps<'h3'> & {
   /** Renders onto the child instead of the default `<h3>`, to set the heading level. */
   asChild?: boolean;
   /** Card title content. */
@@ -79,7 +73,7 @@ export type CardTitleProps = HTMLAttributes<HTMLHeadingElement> & {
 };
 
 /** Supporting descriptive text. */
-export type CardDescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
+export type CardDescriptionProps = ComponentProps<'p'> & {
   /** Supporting description shown below the card title. */
   children?: ReactNode;
   /** Additional CSS classes merged with the description styling. */
@@ -87,16 +81,14 @@ export type CardDescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
 };
 
 /** An action styled for `Card`. */
-export type CardActionProps = HTMLAttributes<HTMLDivElement> & {
+export type CardActionProps = ComponentProps<'div'> & {
   /** Action content aligned with the card header, such as an icon button, badge, or tag. */
   children?: ReactNode;
   /** Additional CSS classes merged with the action container. */
   className?: string;
 };
 
-export type CardWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<CardProps> & RefAttributes<HTMLDivElement>
-> & {
+export type CardWithSubComponents = FC<CardProps> & {
   Content: typeof CardContent;
   Footer: typeof CardFooter;
   Header: typeof CardHeader;

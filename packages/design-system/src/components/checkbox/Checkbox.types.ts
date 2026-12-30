@@ -1,6 +1,6 @@
 import type * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, RefAttributes } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { checkboxVariants } from './Checkbox.variants';
@@ -15,7 +15,7 @@ export type CheckboxContextType = {
   onDescriptionIdChange?: (id: string | undefined) => void;
 };
 
-type CheckboxPropsBase = React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> &
+type CheckboxPropsBase = React.ComponentProps<typeof CheckboxPrimitive.Root> &
   MotionProps &
   VariantProps<typeof checkboxVariants>;
 
@@ -44,23 +44,21 @@ type CheckboxPropsWithoutLabel = CheckboxPropsBase & {
 export type CheckboxProps =
   CheckboxPropsWithLabel | CheckboxPropsWithChildren | CheckboxPropsWithoutLabel;
 
-export type CheckboxWithVariants = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<CheckboxProps> &
-    React.RefAttributes<React.ComponentRef<typeof CheckboxPrimitive.Root>>
-> & {
+export type CheckboxWithVariants = React.FC<CheckboxProps> & {
   Group: typeof CheckboxGroup;
   Label: typeof CheckboxLabel;
   Description: typeof CheckboxDescription;
 };
 
 /** The text label associated with `Checkbox`. */
-export type CheckboxLabelProps = HTMLAttributes<HTMLLabelElement> & {
-  /** ID of the control associated with this label. */
-  htmlFor?: string;
-};
+export type CheckboxLabelProps = HTMLAttributes<HTMLLabelElement> &
+  RefAttributes<HTMLLabelElement> & {
+    /** ID of the control associated with this label. */
+    htmlFor?: string;
+  };
 
 /** A layout container for related checkboxes. Name the group with `aria-labelledby` or `aria-label`. */
-export type CheckboxGroupProps = React.HTMLAttributes<HTMLDivElement> & {
+export type CheckboxGroupProps = React.ComponentProps<'div'> & {
   /** Layout direction of the checkbox group. Defaults to `vertical`. */
   orientation?: 'horizontal' | 'vertical';
 };

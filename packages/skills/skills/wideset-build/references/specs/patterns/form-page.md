@@ -34,7 +34,7 @@ import {
   TextInput,
   useToast,
 } from '@wideset/react';
-import { type FormEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
 type Errors = { name?: string; email?: string };
 
@@ -50,7 +50,7 @@ export function ProjectForm({
   const [saveFailed, setSaveFailed] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const next: Errors = {};

@@ -1,6 +1,6 @@
 import type * as RadixTabs from '@radix-ui/react-tabs';
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { IconSource, RemixiconProps } from '../../types/icon.types';
@@ -68,10 +68,10 @@ export type TabsItemProps = ComponentProps<typeof RadixTabs.Trigger> & {
 export type TabsContentProps = ComponentProps<typeof RadixTabs.Content>;
 
 /** The text label associated with `Tabs`. */
-export type TabsLabelProps = React.HTMLAttributes<HTMLSpanElement>;
+export type TabsLabelProps = ComponentProps<'span'>;
 
 /** A count displayed beside a tab label. */
-export type TabsCountProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type TabsCountProps = ComponentProps<'span'> & {
   /** The quantity, rendered as a `Count`: a number or a short capped value such as `99+`. */
   children?: React.ReactNode;
   /** Additional CSS classes for layout overrides. */
@@ -86,9 +86,7 @@ export type TabsIconProps = RemixiconProps & {
   disabled?: boolean;
 };
 
-export type TabsWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<TabsProps> & React.RefAttributes<HTMLDivElement>
-> & {
+export type TabsWithSubComponents = FC<TabsProps> & {
   Icon: typeof TabsIcon;
   Label: typeof TabsLabel;
   Count: typeof TabsCount;

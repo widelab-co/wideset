@@ -4,7 +4,15 @@ import {
   RiArrowRightDoubleLine,
   RiArrowRightSLine,
 } from '@remixicon/react';
-import { addMonths, isAfter, isBefore, isSameMonth, startOfMonth } from 'date-fns';
+import {
+  addMonths,
+  differenceInCalendarMonths,
+  isAfter,
+  isBefore,
+  isSameMonth,
+  min,
+  startOfMonth,
+} from 'date-fns';
 import { useState } from 'react';
 import { useDayPicker } from 'react-day-picker';
 import { Button } from 'src/components/button/Button';
@@ -12,6 +20,7 @@ import { IconButton } from 'src/components/button/IconButton';
 import { Popup } from 'src/components/popup/Popup';
 
 import { useCalendarContext } from './Calendar.context';
+import { getMonthIndex } from './Calendar.logic';
 import type { CalendarMonthCaptionProps } from './Calendar.types';
 import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
@@ -19,12 +28,9 @@ import { CalendarYearGrid } from './CalendarYearGrid';
 
 const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const {
-    displayMonth,
     bounds,
     dateLib,
     numberOfMonths = 1,
-    startMonth,
-    endMonth,
     onMonthChange,
     onMonthSelect,
     onYearSelect,
@@ -34,14 +40,14 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
     yearGridLabels,
     motion,
   } = useCalendarContext();
-  const { formatters } = useDayPicker();
+  const { formatters, months } = useDayPicker();
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
 
   const isPickerVisible = isMonthPickerOpen || isYearPickerOpen;
   const date = calendarMonth.date;
 
-  const firstMonth = startOfMonth(displayMonth);
+  const firstMonth = startOfMonth(min(months.map((month) => month.date)));
   const isFirstMonth = isSameMonth(date, firstMonth);
   const isLastMonth = isSameMonth(date, addMonths(firstMonth, numberOfMonths - 1));
   const isAtStart =
@@ -49,11 +55,15 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const isAtEnd =
     bounds.latestFirstMonth !== undefined && !isBefore(firstMonth, bounds.latestFirstMonth);
 
+  const offset = differenceInCalendarMonths(date, firstMonth);
+  const earliestMonth = bounds.earliestFirstMonth && addMonths(bounds.earliestFirstMonth, offset);
+  const latestMonth = bounds.latestFirstMonth && addMonths(bounds.latestFirstMonth, offset);
+
   const isMonthOutsideBounds = (month: number) => {
-    const candidate = new Date(date.getFullYear(), month, 1);
+    const candidate = date.getFullYear() * 12 + month;
     return (
-      (startMonth !== undefined && isBefore(candidate, startOfMonth(startMonth))) ||
-      (endMonth !== undefined && isAfter(candidate, startOfMonth(endMonth)))
+      (earliestMonth !== undefined && candidate < getMonthIndex(earliestMonth)) ||
+      (latestMonth !== undefined && candidate > getMonthIndex(latestMonth))
     );
   };
 
@@ -79,17 +89,13 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   };
 
   const handleMonthSelect = (m: number) => {
-    const next = new Date(date);
-    next.setMonth(m);
-    onMonthChange(next);
+    onMonthChange(dateLib.addMonths(dateLib.setMonth(date, m), -offset));
     setIsMonthPickerOpen(false);
     onMonthSelect?.(m);
   };
 
   const handleYearSelect = (y: number) => {
-    const next = new Date(date);
-    next.setFullYear(y);
-    onMonthChange(next);
+    onMonthChange(dateLib.addMonths(dateLib.setYear(date, y), -offset));
     setIsYearPickerOpen(false);
     onYearSelect?.(y);
   };
@@ -170,8 +176,8 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               baseYear={date.getFullYear()}
               yearsPerPage={yearsPerPage}
               selectedYear={date.getFullYear()}
-              minYear={startMonth?.getFullYear()}
-              maxYear={endMonth?.getFullYear()}
+              minYear={earliestMonth?.getFullYear()}
+              maxYear={latestMonth?.getFullYear()}
               formatYear={formatYear}
               onYearSelect={handleYearSelect}
               title={yearGridLabels?.title}

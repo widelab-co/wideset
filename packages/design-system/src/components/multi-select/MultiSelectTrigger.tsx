@@ -1,13 +1,8 @@
-import { type ComponentRef, forwardRef } from 'react';
-
 import { DropdownMenu } from '../dropdown/DropdownMenu';
 import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import type { MultiSelectTriggerProps } from './MultiSelect.types';
 
-export const MultiSelectTrigger = forwardRef<
-  ComponentRef<typeof DropdownMenu.Trigger>,
-  MultiSelectTriggerProps
->((props, ref) => {
+export const MultiSelectTrigger = ({ ref, ...props }: MultiSelectTriggerProps) => {
   const fieldAria = useFormFieldControl(props);
   const controlPart = useFormFieldControlPart();
   return (
@@ -19,6 +14,6 @@ export const MultiSelectTrigger = forwardRef<
       {...fieldAria}
     />
   );
-});
+};
 
 MultiSelectTrigger.displayName = 'MultiSelect.Trigger';

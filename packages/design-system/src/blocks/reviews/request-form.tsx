@@ -1,5 +1,5 @@
 import { FormField, Select, Textarea } from '@wideset/react';
-import { type FormEvent, useState } from 'react';
+import { type SyntheticEvent, useState } from 'react';
 
 import type { ReviewRequest } from './data';
 import { formatDate } from './format';
@@ -25,7 +25,7 @@ export function RequestForm({ id, requests, onSend }: RequestFormProps) {
   const [error, setError] = useState<string>();
   const request = requests.find((item) => item.id === requestId);
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     if (request) onSend(request, message.trim());
     else {

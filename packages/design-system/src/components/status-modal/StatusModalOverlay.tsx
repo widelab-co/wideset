@@ -1,5 +1,4 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -9,10 +8,12 @@ import {
   statusModalOverlayMotionVariants,
 } from './StatusModal.variants';
 
-const StatusModalOverlay = React.forwardRef<
-  React.ComponentRef<typeof ModalPrimitive.Overlay>,
-  StatusModalOverlayProps
->(({ className, defaultMotion, ...props }, ref) => {
+const StatusModalOverlay = ({
+  ref,
+  className,
+  defaultMotion,
+  ...props
+}: StatusModalOverlayProps) => {
   const motion = useDefaultMotion(defaultMotion);
 
   return (
@@ -27,7 +28,7 @@ const StatusModalOverlay = React.forwardRef<
       ref={ref}
     />
   );
-});
+};
 StatusModalOverlay.displayName = 'StatusModal.Overlay';
 
 export { StatusModalOverlay };

@@ -1,15 +1,7 @@
 // TODO(custom): the composer (the message card on a grey tray: a growing text area, the mode's tools, the model and Send, the attachments under it); Textarea does not grow and has no slot for actions inside its frame.
 import { RiArrowRightLine, RiFileLine, RiStopFill } from '@remixicon/react';
 import { Chip, cn, IconButton, Tooltip } from '@wideset/react';
-import {
-  type FormEvent,
-  type KeyboardEvent,
-  type ReactNode,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactNode, type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { IconAction } from './icon-action';
 import { SWAP } from './motion';
@@ -110,7 +102,7 @@ export function Composer({
     return () => window.removeEventListener('keydown', onKey);
   }, [running, onStop]);
 
-  const send = (event: FormEvent | KeyboardEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     const message = text.trim();
     // Nothing to send, or nowhere to send it: keep the cursor where the message goes.

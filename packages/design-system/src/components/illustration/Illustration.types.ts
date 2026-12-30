@@ -10,7 +10,7 @@ export type IllustrationName = 'calendar' | 'computer' | 'folder';
 export type IllustrationSize = NonNullable<VariantProps<typeof illustrationVariants>['size']>;
 
 /** Props for an illustration: a line drawing in the text colour with one primary accent. */
-export type IllustrationProps = Omit<React.SVGAttributes<SVGSVGElement>, 'children'> & {
+export type IllustrationProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   /** Which drawing to show. */
   illustration: IllustrationName;
   /**

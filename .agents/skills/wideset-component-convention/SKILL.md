@@ -69,33 +69,33 @@ Check each refactored component for:
 #### TypeScript Types
 
 - [ ] Types live in separate `Component.types.ts` file (not inline in `.tsx`)
-- [ ] Props extend the underlying element/component they render:  
-      • Native HTML → `React.XxxHTMLAttributes<HTMLXxxElement>`  
-      • Radix / external wrapper → `React.ComponentPropsWithoutRef<typeof Primitive.Root>`
-- [ ] Use `Omit<HTMLAttributes<El>, 'conflictingProp'>` when a native prop collides with a CVA variant (e.g. `size`)
+- [ ] Props extend the underlying element/component they render, `ref` included:  
+      • Native HTML → `React.ComponentProps<'button'>`; with no single matching tag, `React.HTMLAttributes<HTMLElement> & React.RefAttributes<HTMLElement>`  
+      • Radix / external wrapper → `React.ComponentProps<typeof Primitive.Root>`
+- [ ] Use `Omit<React.ComponentProps<'el'>, 'conflictingProp'>` when a native prop collides with a CVA variant (e.g. `size`)
 - [ ] CVA variant types extracted with `VariantProps<typeof variants>` (never hand-duplicated)
 - [ ] Mutually exclusive props modeled as discriminated unions with `never` (e.g. `label` xor `children`)
-- [ ] Compound type defined: `XWithSubComponents = React.ForwardRefExoticComponent<...> & { Icon: typeof XIcon; ... }`
+- [ ] Compound type defined: `XWithSubComponents = React.FC<XProps> & { Icon: typeof XIcon; ... }`
 - [ ] Props are camelCase even when they take a component: `icon={RiCheckLine}`, not `Icon={RiCheckLine}`; only subcomponents are PascalCase (`Button.Icon`)
 - [ ] Icon props are typed as `RemixiconComponentType` from `@remixicon/react`; `*.Icon` subcomponents that spread props onto the icon use `RemixiconProps` from `src/types/icon.types` — never an inline `React.ComponentType<React.SVGProps<SVGSVGElement>>`
 
 #### Component Patterns
 
-- [ ] Uses `React.forwardRef` for components rendering a native element or wrapping a Radix primitive
-- [ ] Compound components use `forwardRef(...) as XWithSubComponents` — never object-literal `const X = { Root, Icon }`
-- [ ] Pure logic/Provider containers skip `forwardRef` (no DOM node to forward)
+- [ ] A component rendering a native element or wrapping a Radix primitive takes `ref` as a prop: `({ ref, className, ...props }: XProps) =>`, never `forwardRef`
+- [ ] Compound components use `(({ ref, ... }: XProps) => ...) as XWithSubComponents` — never object-literal `const X = { Root, Icon }`
+- [ ] Pure logic/Provider containers take no `ref` (no DOM node to put it on)
 - [ ] Pure Radix wrappers may type-assert directly on the primitive: `Primitive.Root as typeof Primitive.Root & { Item: ... }`
 - [ ] `displayName` is set on every component file
 - [ ] Known props destructured, rest spread via `{...props}` to the base element
-- [ ] `ref` forwarded to the base element
-- [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the forwarded one via `useComposedRefs`, and the merged `ref` is written **after** `{...props}`: on React 19 a caller's `ref` arrives in `props` and would replace it
+- [ ] `ref` written on the base element
+- [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the caller's via `useComposedRefs`, and only the merged `ref` is written on the element
 - [ ] A test passes an outer `ref` and checks that it lands on the element; where jsdom can reproduce the behaviour built on the internal ref, the test also checks that it still works with the outer ref (e.g. focus returns to the trigger after clear)
-- [ ] A new public component that renders an element is not added to `NOT_YET_FORWARDING` in `src/__tests__/forward-ref.test.ts`; that list only shrinks
+- [ ] A new public component that renders an element passes `src/__tests__/ref.test.tsx`: its ref lands on the element with its own `data-slot` (or the target listed in `REF_TARGET`); a part whose ref belongs on an element without a `data-slot`, inside its own slot (the `<textarea>` in `Textarea`), is listed in `INSIDE_OWN_SLOT`; a part that needs its parent open or a nested context gets an entry in `FIXTURES`
 - [ ] `className` merged via `cn()` from `src/lib/utils` (never string concat or template literal)
 - [ ] Uses composition (children/subcomponents), not configuration props (e.g. `<Button><Button.Icon /></Button>` over `<Button icon="check" />`)
 - [ ] Compound subcomponents attached as properties (e.g. `Button.Icon = ButtonIcon`)
 - [ ] Public API uses a single top-level component (e.g. `<ComboBox>`), not Radix-style `.Root`. Providers, context, and primitive wrappers are hidden inside — users write `<ComboBox><ComboBox.Trigger /></ComboBox>`, never `<ComboBox.Root>` or `<ComboBox.Provider>`. See `Accordion` for reference.
-- [ ] Parent→child data shared via Context in `Component.context.tsx` when subcomponents need parent state
+- [ ] Parent→child data shared via Context in `Component.context.tsx` when subcomponents need parent state; the parent renders `<XContext value={…}>`, not `<XContext.Provider>`, which React 19 plans to deprecate
 - [ ] No parent inspects its child elements to decide what they are: not by type or name (`child.type === Part`, `displayName`), a marker prop (`child.props['data-slot']`) or position (`items[0]`). A part from a Server Component or inside the consumer's own component arrives wrapped. Parts read state from context; layout comes from CSS (`data-slot`, `:has`, `:empty`). Only `asChild` may look at its one child. The ESLint rule `wideset/no-child-identity` and `server-components.test.tsx` enforce it; files that still break it are listed in `src/__tests__/server-components/child-identity-debt.json`, which only shrinks (code owners approve it). Pattern: the parent puts what parts need in context, each part reads it and sets its own `data-*`, and the parent's layout reacts with CSS
 - [ ] Context hook throws with convention: `use{X}Context must be used within a <{X}>`
 - [ ] No comments in code, only JSDoc on public props in `*.types.ts`, on exports and at the top of an example file, and a one-line `// Keep:` over a workaround for something outside the repo (`wideset/no-comments` in ESLint)
@@ -281,7 +281,7 @@ When giving the verdict, explicitly call out gaps in: **API**, **exports**, **do
 
 - [x] Composition pattern used
 - [x] Compound components (Button.Icon)
-- [x] Ref forwarding
+- [x] `ref` as a prop
 - [ ] 🟡 Consider adding aria-label support
 
 ### Styling

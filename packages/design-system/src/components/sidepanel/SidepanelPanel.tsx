@@ -1,5 +1,4 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -8,15 +7,21 @@ import type { SidepanelPanelProps } from './Sidepanel.types';
 import { sidepanelPanelMotionVariants, sidepanelPanelVariants } from './Sidepanel.variants';
 import { SidepanelOverlay } from './SidepanelOverlay';
 
-const SidepanelPanel = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Content>,
-  SidepanelPanelProps
->(({ side = 'right', size, className, children, defaultMotion, ...props }, ref) => {
+const SidepanelPanel = ({
+  ref,
+  side = 'right',
+  size,
+  className,
+  children,
+  portalContainer,
+  defaultMotion,
+  ...props
+}: SidepanelPanelProps) => {
   const motion = useDefaultMotion(defaultMotion);
 
   return (
     <FormFieldControlReset>
-      <SidepanelPrimitive.Portal>
+      <SidepanelPrimitive.Portal container={portalContainer}>
         <SidepanelOverlay defaultMotion={motion} />
         <SidepanelPrimitive.Content
           ref={ref}
@@ -33,7 +38,7 @@ const SidepanelPanel = React.forwardRef<
       </SidepanelPrimitive.Portal>
     </FormFieldControlReset>
   );
-});
+};
 
 SidepanelPanel.displayName = 'Sidepanel.Panel';
 

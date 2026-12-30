@@ -1,12 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ComponentProps,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  ReactNode,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ThumbnailProps } from '../thumbnail/Thumbnail.types';
@@ -47,17 +40,15 @@ export type FileItemThumbnailProps = ThumbnailProps & {
 };
 
 /** The primary title text. */
-export type FileItemTitleProps = HTMLAttributes<HTMLSpanElement>;
+export type FileItemTitleProps = ComponentProps<'span'>;
 
 /** Several children are separated by a thin vertical rule — `1.2 MB | 2 seconds left`. */
-export type FileItemDescriptionProps = HTMLAttributes<HTMLSpanElement>;
+export type FileItemDescriptionProps = ComponentProps<'span'>;
 
 /** An upload-in-progress indicator. */
-export type FileItemLoadingProps = HTMLAttributes<HTMLSpanElement>;
+export type FileItemLoadingProps = ComponentProps<'span'>;
 
-export type FileItemWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<FileItemProps> & RefAttributes<HTMLDivElement>
-> & {
+export type FileItemWithSubComponents = FC<FileItemProps> & {
   Thumbnail: typeof FileItemThumbnail;
   Title: typeof FileItemTitle;
   Description: typeof FileItemDescription;

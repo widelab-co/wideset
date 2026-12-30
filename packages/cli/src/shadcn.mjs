@@ -5,6 +5,7 @@
 */
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { Readable } from 'node:stream';
 
 import { CliError } from './registry.mjs';
 
@@ -23,7 +24,15 @@ export function assertSafeArgs(args) {
   }
 }
 
-export function runShadcn(args, { cwd }) {
+function* no() {
+  while (true) yield 'n\n';
+}
+
+/**
+ * `keepFiles` answers "no" to shadcn's questions. shadcn asks before it overwrites a file even with
+ * --yes; with nobody to answer it stops there, half way through, and still exits with 0.
+ */
+export function runShadcn(args, { cwd, keepFiles = false }) {
   assertSafeArgs(args);
   return new Promise((done, reject) => {
     // When this CLI itself runs through npx, npx leaves its own package list in the environment
@@ -38,12 +47,17 @@ export function runShadcn(args, { cwd }) {
       {
         cwd,
         env,
-        stdio: 'inherit',
+        stdio: [keepFiles ? 'pipe' : 'inherit', 'inherit', 'inherit'],
         // npx is npx.cmd on Windows, which only runs through a shell.
         shell: process.platform === 'win32',
       },
     );
     child.on('error', reject);
+    if (keepFiles) {
+      // shadcn may exit with answers still in the pipe.
+      child.stdin.on('error', () => {});
+      Readable.from(no()).pipe(child.stdin);
+    }
     child.on('close', (status) =>
       // shadcn has already printed what went wrong; no stack trace on top of it.
       status === 0 ? done() : reject(new CliError(`shadcn ${args[0]} failed (see above).`)),

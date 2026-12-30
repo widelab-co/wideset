@@ -17,30 +17,28 @@ import {
   splitButtonWrapperVariants,
 } from './SplitButton.variants';
 
-const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(function SplitButton(
-  {
-    className,
-    type = 'button',
-    preset,
-    variant,
-    size,
-    children,
-    icon,
-    disabled,
-    menuContent,
-    open,
-    defaultOpen,
-    onOpenChange,
-    menuSide = 'bottom',
-    menuAlign = 'end',
-    iconDisabled,
-    iconAriaLabel = 'More options',
-    defaultMotion,
-    onClick,
-    ...props
-  },
+const SplitButton = function SplitButton({
   ref,
-) {
+  className,
+  type = 'button',
+  preset,
+  variant,
+  size,
+  children,
+  icon,
+  disabled,
+  menuContent,
+  open,
+  defaultOpen,
+  onOpenChange,
+  menuSide = 'bottom',
+  menuAlign = 'end',
+  iconDisabled,
+  iconAriaLabel = 'More options',
+  defaultMotion,
+  onClick,
+  ...props
+}: SplitButtonProps) {
   const motion = useDefaultMotion(defaultMotion);
 
   const handleOpenChange = React.useCallback(
@@ -60,7 +58,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
   );
 
   return (
-    <ButtonContext.Provider value={{ size, preset }}>
+    <ButtonContext value={{ size, preset }}>
       <DropdownMenu open={open} defaultOpen={defaultOpen} onOpenChange={handleOpenChange}>
         <div data-slot="split-button" className={splitButtonWrapperVariants({ className })}>
           <button
@@ -96,9 +94,9 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(functi
           </DropdownMenu.Content>
         )}
       </DropdownMenu>
-    </ButtonContext.Provider>
+    </ButtonContext>
   );
-}) as SplitButtonWithSubComponents;
+} as SplitButtonWithSubComponents;
 
 SplitButton.displayName = 'SplitButton';
 export const SplitButtonIcon = ButtonIcon;

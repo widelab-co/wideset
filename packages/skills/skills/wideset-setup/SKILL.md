@@ -87,6 +87,17 @@ Every component brings `styles/wideset.css`. Import it once in the app entry:
 import '@/styles/wideset.css';
 ```
 
+All components share that one compiled file, so a component added later may need a newer copy. `npx wideset add` updates it when that is safe. Otherwise it prints a line about the stylesheet, what a command would replace, and that command:
+
+- `!` about the stylesheet means classes are missing. Run the command.
+- `·` means the file only differs. Run the command only if a component looks wrong: the check cannot see class names put together at runtime.
+
+The command replaces every file of the items it lists, the ones "which they use" included. `styles` is `styles/wideset.css` and `block-styles` is `styles/wideset-blocks.css`. Before you run it, check all of those files for the user's edits (`git log`, `git diff HEAD` and `git status`, so staged and untracked files count too) and ask if there are any. Run it as printed, and read what it prints: it may name more components to update.
+
+Components also share code, such as `lib/wideset/icon.types.ts` or another component. A `!` line that lists such files means `add` kept them, a file it added uses them, and they differ from the registry's version: the project may not compile. Run the same command after the same check for edits, then type-check. If an older component now imports something the new files no longer have, update it with `npx wideset add <component> --overwrite`, and repeat `--cwd` if you used it. That also replaces the files the component depends on, and nothing lists them beforehand: check `components/ui/wideset`, `blocks/wideset`, `lib/wideset`, `hooks/wideset` and `styles` for the user's edits first, and ask if there are any.
+
+Do not add components with `npx shadcn add` from a script: with no terminal, shadcn stops at its overwrite question and still exits with 0. Never write styles into `wideset.css`; use another stylesheet imported after it.
+
 Apps without Tailwind also add `@wideset/preflight` and import `@/styles/wideset-preflight.css` first. For your own Tailwind build, add `@wideset/theme` and import `./styles/wideset-theme.css` after `tailwindcss` in the entry CSS.
 
 Shared code comes along with the components that need it. The list of items is `https://wideset.co/r/registry.json`.
@@ -128,7 +139,11 @@ The dotted form (`Card.Header`) is fine in client components. Every member has a
 
 In a Server Component, pass icons as elements: `<ButtonIcon icon={<RiCheckLine />} />`, not `icon={RiCheckLine}`. A component is a function, and React cannot pass a function to a Client Component (`next build` fails with "Functions cannot be passed directly to Client Components"). In client components either form works and looks the same. The component form works on every version; the element form needs a release that has it. If the `icon` type rejects an element, the installed `@wideset/react` (or the registry copy) is older: update it, or keep the component in a `'use client'` file.
 
+Anything else that passes a function, such as `onClick`, goes in a file that starts with `'use client'`. A few components still lay out their parts wrong, with no error, when a part is written in a Server Component; the current list is under Next.js in `https://wideset.co/docs/installation.md`.
+
 Components that need today's date (`Calendar`, `DateRangePicker` with `defaultDatePreset`) take it from the viewer's browser after hydration, so they prerender under `cacheComponents` (on in `create-next-app`) as they are. When the server knows the viewer's date, for example a dynamic route reading the time zone from a cookie, pass it as `today`.
+
+With webpack (the default in Next.js 15, `--webpack` in 16), a Server Component that imports from `@wideset/react` sends every Wideset component to the browser. Re-export the components that Server Components use from one file that starts with `'use client'` (`app/ui.ts`: `export { Card, CardHeader } from '@wideset/react'`), import them from there in every Server Component (`app/layout.tsx` with `ToastProvider` too), and take `cn` from `@wideset/react/utils`. `experimental.optimizePackageImports: ['@wideset/react']` in `next.config` does it without changing imports, but Next.js does not recommend it for production: ask before adding it. Turbopack, the default in Next.js 16, needs neither.
 
 ## The app's own global CSS
 
@@ -144,7 +159,9 @@ Mount these once, high in the tree, only when needed:
 - `ToastProvider`: required before anything calls `useToast()`
 - `MotionProvider`: only to turn built-in motion off or on for a subtree
 
-There is no theme provider. Dark mode is the `dark` class on `<html>` or on any wrapper; `useTheme()` reads and sets it.
+Neither takes a function, so in Next.js both go in `app/layout.tsx`, which stays a Server Component. The whole file (stylesheet, font, providers, the dark mode script) is under Root layout in `https://wideset.co/docs/installation.md`; for the Pages Router, `pages/_app.tsx` and `pages/_document.tsx` are on the same page.
+
+There is no theme provider. Dark mode is the `dark` class on `<html>` or on any wrapper; `useTheme()` reads and sets it but stores nothing. To remember a person's choice without a flash of the light theme, set the class from an inline script in `<head>` and store the choice from the toggle: `https://wideset.co/docs/theming.md` (Without a flash).
 
 ## Rebranding
 

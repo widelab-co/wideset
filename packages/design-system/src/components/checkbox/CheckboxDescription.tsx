@@ -3,10 +3,13 @@ import { cn } from 'src/lib/utils';
 
 import { CheckboxContext } from './Checkbox.context';
 
-export const CheckboxDescription = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ children, className, id: idProp, ...props }, ref) => {
+export const CheckboxDescription = ({
+  ref,
+  children,
+  className,
+  id: idProp,
+  ...props
+}: React.ComponentProps<'div'>) => {
   const context = React.useContext(CheckboxContext);
   const id = idProp ?? context?.descriptionId;
   const onDescriptionIdChange = context?.onDescriptionIdChange;
@@ -27,6 +30,6 @@ export const CheckboxDescription = React.forwardRef<
       {children}
     </div>
   );
-});
+};
 
 CheckboxDescription.displayName = 'Checkbox.Description';

@@ -2,7 +2,6 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
-  forwardRef,
   isValidElement,
   type KeyboardEvent,
   type MouseEvent,
@@ -41,9 +40,7 @@ import { MultiSelectValue } from './MultiSelectValue';
 
 const SELECT_ALL_VALUE = 'wideset_multi_select_all' as const;
 
-type MultiSelectWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<MultiSelectProps> & React.RefAttributes<HTMLButtonElement>
-> & {
+type MultiSelectWithSubComponents = React.FC<MultiSelectProps> & {
   Trigger: typeof MultiSelectTrigger;
   Content: typeof MultiSelectContent;
   Value: typeof MultiSelectValue;
@@ -53,42 +50,40 @@ type MultiSelectWithSubComponents = React.ForwardRefExoticComponent<
   Separator: typeof MultiSelectSeparator;
 };
 
-export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(function MultiSelect(
-  {
-    options = [],
-    className,
-    id,
-    name,
-    placeholder,
-    hideArrow,
-    size,
-    preset,
-    variant = 'primary',
-    children,
-    value,
-    defaultValue,
-    onValueChange,
-    disabled,
-    clearable,
-    onClear,
-    maxVisibleTags,
-    multiValuesLabel,
-    portalContainer,
-    open,
-    defaultOpen,
-    onOpenChange,
-    modal,
-    hasSelectAll = false,
-    hasSearch = false,
-    noResultsLabel = 'No results found',
-    selectAllLabel = 'Select all',
-    deselectAllLabel = 'Deselect all',
-    clearSelectionAriaLabel = 'Clear selection',
-    defaultMotion,
-    ...triggerProps
-  },
-  forwardedRef,
-) {
+export const MultiSelect = function MultiSelect({
+  ref: forwardedRef,
+  options = [],
+  className,
+  id,
+  name,
+  placeholder,
+  hideArrow,
+  size,
+  preset,
+  variant = 'primary',
+  children,
+  value,
+  defaultValue,
+  onValueChange,
+  disabled,
+  clearable,
+  onClear,
+  maxVisibleTags,
+  multiValuesLabel,
+  portalContainer,
+  open,
+  defaultOpen,
+  onOpenChange,
+  modal,
+  hasSelectAll = false,
+  hasSearch = false,
+  noResultsLabel = 'No results found',
+  selectAllLabel = 'Select all',
+  deselectAllLabel = 'Deselect all',
+  clearSelectionAriaLabel = 'Clear selection',
+  defaultMotion,
+  ...triggerProps
+}: MultiSelectProps) {
   const motion = useDefaultMotion(defaultMotion);
   const controlPart = useFormFieldControlPart();
   const isControlled = value !== undefined;
@@ -284,7 +279,7 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
   );
 
   return (
-    <SelectContext.Provider value={{ motion }}>
+    <SelectContext value={{ motion }}>
       {isComposable ? (
         <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
           {children}
@@ -424,9 +419,9 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(funct
           )}
         </div>
       )}
-    </SelectContext.Provider>
+    </SelectContext>
   );
-}) as MultiSelectWithSubComponents;
+} as MultiSelectWithSubComponents;
 
 MultiSelect.displayName = 'MultiSelect';
 MultiSelect.Trigger = MultiSelectTrigger;

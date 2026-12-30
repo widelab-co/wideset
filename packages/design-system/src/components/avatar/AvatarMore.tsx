@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { type Ref, useId } from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { MoreProps } from './Avatar.types';
@@ -9,7 +9,16 @@ import { avatarOrderStyle, useAvatarGroupContext, useAvatarGroupHues } from './A
  * Trailing slot in an `Avatar.Group` — an overflow badge, or an action. Inherits
  * `size` and `shape` from the group. Inert without an `onClick`.
  */
-const AvatarMore = ({ size, shape, className, children, onClick, style, ...props }: MoreProps) => {
+const AvatarMore = ({
+  ref,
+  size,
+  shape,
+  className,
+  children,
+  onClick,
+  style,
+  ...props
+}: MoreProps) => {
   const context = useAvatarGroupContext();
   const id = useId();
   const order = useAvatarGroupHues()?.order(id);
@@ -33,7 +42,13 @@ const AvatarMore = ({ size, shape, className, children, onClick, style, ...props
 
   if (!onClick) {
     return (
-      <span data-slot="avatar-more" className={styles} style={orderedStyle} {...props}>
+      <span
+        ref={ref as Ref<HTMLSpanElement>}
+        data-slot="avatar-more"
+        className={styles}
+        style={orderedStyle}
+        {...props}
+      >
         {children}
       </span>
     );
@@ -41,6 +56,7 @@ const AvatarMore = ({ size, shape, className, children, onClick, style, ...props
 
   return (
     <button
+      ref={ref as Ref<HTMLButtonElement>}
       data-slot="avatar-more"
       className={styles}
       style={orderedStyle}

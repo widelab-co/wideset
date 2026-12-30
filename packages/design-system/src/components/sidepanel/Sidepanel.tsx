@@ -1,50 +1,29 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
-import * as React from 'react';
 
-import type { SidepanelCloseProps, SidepanelProps, SidepanelTriggerProps } from './Sidepanel.types';
+import type { SidepanelProps } from './Sidepanel.types';
 import { SidepanelActions } from './SidepanelActions';
+import { SidepanelClose } from './SidepanelClose';
 import { SidepanelContent } from './SidepanelContent';
 import { SidepanelDescription } from './SidepanelDescription';
 import { SidepanelFooter } from './SidepanelFooter';
 import { SidepanelHeader } from './SidepanelHeader';
 import { SidepanelPanel } from './SidepanelPanel';
 import { SidepanelTitle } from './SidepanelTitle';
+import { SidepanelTrigger } from './SidepanelTrigger';
 
-const Sidepanel = ((props: SidepanelProps) => (
-  <SidepanelPrimitive.Root {...props} />
-)) as React.FC<SidepanelProps> & {
-  Close: typeof SidepanelClose;
-  Panel: typeof SidepanelPanel;
-  Description: typeof SidepanelDescription;
-  Footer: typeof SidepanelFooter;
-  Content: typeof SidepanelContent;
-  Header: typeof SidepanelHeader;
-  Title: typeof SidepanelTitle;
-  Actions: typeof SidepanelActions;
-  Trigger: typeof SidepanelTrigger;
-};
+function Sidepanel(props: SidepanelProps) {
+  return <SidepanelPrimitive.Root {...props} />;
+}
 
 Sidepanel.displayName = 'Sidepanel';
-export const SidepanelClose = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Close>,
-  SidepanelCloseProps
->((props, ref) => <SidepanelPrimitive.Close ref={ref} data-slot="sidepanel-close" {...props} />);
-SidepanelClose.displayName = 'Sidepanel.Close';
+Sidepanel.Actions = SidepanelActions;
 Sidepanel.Close = SidepanelClose;
-Sidepanel.Panel = SidepanelPanel;
+Sidepanel.Content = SidepanelContent;
 Sidepanel.Description = SidepanelDescription;
 Sidepanel.Footer = SidepanelFooter;
-Sidepanel.Content = SidepanelContent;
 Sidepanel.Header = SidepanelHeader;
+Sidepanel.Panel = SidepanelPanel;
 Sidepanel.Title = SidepanelTitle;
-Sidepanel.Actions = SidepanelActions;
-export const SidepanelTrigger = React.forwardRef<
-  React.ComponentRef<typeof SidepanelPrimitive.Trigger>,
-  SidepanelTriggerProps
->((props, ref) => (
-  <SidepanelPrimitive.Trigger ref={ref} data-slot="sidepanel-trigger" {...props} />
-));
-SidepanelTrigger.displayName = 'Sidepanel.Trigger';
 Sidepanel.Trigger = SidepanelTrigger;
 
-export { Sidepanel };
+export { Sidepanel, SidepanelClose, SidepanelTrigger };

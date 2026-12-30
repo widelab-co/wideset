@@ -1,5 +1,4 @@
 import { RiArrowDropDownFill } from '@remixicon/react';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { SpreadsheetColumnHeaderTriggerProps } from './Spreadsheet.types';
@@ -9,10 +8,12 @@ import type { SpreadsheetColumnHeaderTriggerProps } from './Spreadsheet.types';
  * Static/Text/Subtle right after the label. It takes no hover of its own: the header cell's
  * tint is the hover.
  */
-export const SpreadsheetColumnHeaderTrigger = React.forwardRef<
-  HTMLButtonElement,
-  SpreadsheetColumnHeaderTriggerProps
->(({ className, type = 'button', ...props }, ref) => (
+export const SpreadsheetColumnHeaderTrigger = ({
+  ref,
+  className,
+  type = 'button',
+  ...props
+}: SpreadsheetColumnHeaderTriggerProps) => (
   <button
     ref={ref}
     type={type}
@@ -26,6 +27,6 @@ export const SpreadsheetColumnHeaderTrigger = React.forwardRef<
   >
     <RiArrowDropDownFill aria-hidden="true" focusable="false" className="size-ws-9" />
   </button>
-));
+);
 
 SpreadsheetColumnHeaderTrigger.displayName = 'Spreadsheet.ColumnHeaderTrigger';

@@ -125,7 +125,16 @@ State: `value` + `onChange` (controlled), or nothing (uncontrolled, starts empty
 
 - Props split by target: `className` styles the outer frame; every other prop (`id`, `name`,
   `placeholder`, `aria-*`, `data-*`, the `ref`) goes to the `<input>`. A prop set on
-  `TextInput.Input` wins over the same prop on the root.
+  `TextInput.Input` wins over the same prop on the root, except `onChange`: both run, the one on
+  `TextInput.Input` first.
+- In a composed field, `value`, `disabled` and `readOnly` go on `TextInput`, never on
+  `TextInput.Input`: the frame and `TextInput.ClearButton` read them from the root.
+- With react-hook-form, use `Controller` and spread its `field` on `TextInput`. Give the field a
+  default value, `''` when it starts empty: with `undefined`, `TextInput` keeps its own value and a
+  reset leaves old text in the field. Don't use `register()`: it writes default and reset values
+  straight to the DOM, and `TextInput` replaces them with its own value on the next render.
+  Put your own `onBlur` on `TextInput` too, and call `field.onBlur()` in it: an `onBlur` on
+  `TextInput.Input` replaces the one from `field`, and the form never marks the field as touched.
 - `onChange` receives the change event, not a string (unlike `ComboBox`).
 - `TextInput.ClearButton`: `onClick` runs before clearing (call `event.preventDefault()` to keep
   the value); `onClear` runs after `onChange` has seen the empty value. Validate in `onChange`.

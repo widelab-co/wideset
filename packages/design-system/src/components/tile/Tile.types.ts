@@ -27,7 +27,7 @@ export type TileBodyProps = {
  * Use `Tile.Checkbox` / `Tile.Radio` for selection and `ActionTile` for an
  * action or a link.
  */
-export type TileProps = React.HTMLAttributes<HTMLDivElement> &
+export type TileProps = React.ComponentProps<'div'> &
   TileBodyProps & {
     /** Additional CSS classes merged with the rendered element. */
     className?: string;
@@ -36,13 +36,11 @@ export type TileProps = React.HTMLAttributes<HTMLDivElement> &
      * rare case where you own the element (a `<li>`, a `<label>`, ...).
      */
     asChild?: boolean;
-    /** Ref to the rendered element. */
-    ref?: React.Ref<HTMLDivElement>;
   };
 
 /** A selectable tile allowing independent selection. */
 export type TileCheckboxProps = Omit<
-  React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+  React.ComponentProps<typeof CheckboxPrimitive.Root>,
   'children' | 'asChild'
 > &
   TileBodyProps & {
@@ -52,7 +50,7 @@ export type TileCheckboxProps = Omit<
 
 /** A selectable tile belonging to a radio group. */
 export type TileRadioProps = Omit<
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>,
+  React.ComponentProps<typeof RadioGroupPrimitive.Item>,
   'children' | 'asChild'
 > &
   TileBodyProps & {
@@ -61,9 +59,7 @@ export type TileRadioProps = Omit<
   };
 
 /** A group of mutually exclusive radio options. */
-export type TileRadioGroupProps = React.ComponentPropsWithoutRef<
-  typeof RadioGroupPrimitive.Root
-> & {
+export type TileRadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive.Root> & {
   /** Additional CSS classes merged with the rendered element. */
   className?: string;
   /**
@@ -75,27 +71,19 @@ export type TileRadioGroupProps = React.ComponentPropsWithoutRef<
 };
 
 /** The primary title text. */
-export type TitleProps = React.HTMLAttributes<HTMLParagraphElement> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type TitleProps = React.ComponentProps<'p'>;
 
 /** Supporting descriptive text. */
-export type DescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+export type DescriptionProps = React.ComponentProps<'p'>;
 
 /** An icon rendered within `Tile`. */
-export type IconProps = React.HTMLAttributes<HTMLDivElement> & {
+export type IconProps = React.ComponentProps<'div'> & {
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
-  /** Ref to the rendered element. */
-  ref?: React.Ref<HTMLDivElement>;
 };
 
 /** A decorative selected-state indicator. */
-export type IndicatorProps = React.HTMLAttributes<HTMLDivElement>;
+export type IndicatorProps = React.ComponentProps<'div'>;
 
 export type TileWithSubComponents = ((props: TileProps) => React.ReactElement | null) & {
   displayName?: string;

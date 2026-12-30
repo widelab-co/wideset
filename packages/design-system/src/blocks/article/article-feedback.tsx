@@ -1,6 +1,6 @@
 import { RiCheckLine, RiThumbDownLine, RiThumbUpLine } from '@remixicon/react';
 import { Button, FormField, Textarea } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 type Step = 'ask' | 'missing' | 'thanks';
 
@@ -21,7 +21,7 @@ export function ArticleFeedback() {
     if (step === 'missing') field.current?.focus();
   }, [step]);
 
-  const send = (event: FormEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!missing.trim()) {
       setError('Write a few words, or select Cancel.');

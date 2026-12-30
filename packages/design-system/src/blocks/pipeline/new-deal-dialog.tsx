@@ -1,5 +1,5 @@
 import { Button, DatePicker, FormField, Modal, Select, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { account, CUSTOMERS, type Deal, PEOPLE, type StageId, STAGES } from './data';
 
@@ -35,7 +35,7 @@ export function NewDealDialog({
   };
   const shown = (field: keyof typeof errors) => (tried ? errors[field] : undefined);
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     setTried(true);
     const first = (Object.keys(errors) as (keyof typeof errors)[]).find((field) => errors[field]);

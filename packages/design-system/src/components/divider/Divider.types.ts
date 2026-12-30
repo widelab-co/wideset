@@ -1,9 +1,9 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { dividerLineVariants, dividerTextVariants } from './Divider.variants';
 
-export type DividerProps = HTMLAttributes<HTMLDivElement> &
+export type DividerProps = ComponentProps<'div'> &
   VariantProps<typeof dividerLineVariants> &
   Omit<VariantProps<typeof dividerTextVariants>, 'textAlign'> & {
     /** Controls whether the divider line is solid or dashed. */

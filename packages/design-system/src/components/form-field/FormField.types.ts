@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { HTMLAttributes, ReactElement, Ref } from 'react';
+import type { ComponentProps, FC, HTMLAttributes, Ref } from 'react';
 
 import type { FieldLabelProps, FieldLabelTooltipProps } from '../field-label/FieldLabel.types';
 import type { formFieldVariants } from './FormField.variants';
@@ -30,29 +30,12 @@ export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
    * label with an `id` (for `aria-labelledby` on custom content) gets no `for`.
    */
   htmlFor?: string;
-  /** Ref to the `label` element. */
-  ref?: Ref<HTMLLabelElement>;
 };
-export type FormFieldLabelSuffixProps = HTMLAttributes<HTMLSpanElement> & {
-  /** Ref to the rendered `span`. */
-  ref?: Ref<HTMLSpanElement>;
-};
-export type FormFieldTooltipProps = FieldLabelTooltipProps & {
-  /** Ref to the info `button`. */
-  ref?: Ref<HTMLButtonElement>;
-};
-export type FormFieldAsideProps = HTMLAttributes<HTMLDivElement> & {
-  /** Ref to the rendered `div`. */
-  ref?: Ref<HTMLDivElement>;
-};
-export type FormFieldDescriptionProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & {
-  /** Ref to the rendered `span`. */
-  ref?: Ref<HTMLSpanElement>;
-};
-export type FormFieldErrorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'> & {
-  /** Ref to the rendered `span`. */
-  ref?: Ref<HTMLSpanElement>;
-};
+export type FormFieldLabelSuffixProps = ComponentProps<'span'>;
+export type FormFieldTooltipProps = FieldLabelTooltipProps;
+export type FormFieldAsideProps = ComponentProps<'div'>;
+export type FormFieldDescriptionProps = Omit<ComponentProps<'span'>, 'id'>;
+export type FormFieldErrorProps = Omit<ComponentProps<'span'>, 'id'>;
 
 export type FormFieldControlProps = HTMLAttributes<HTMLDivElement> & {
   /**
@@ -67,8 +50,7 @@ export type FormFieldControlProps = HTMLAttributes<HTMLDivElement> & {
   ref?: Ref<HTMLElement>;
 };
 
-export type FormFieldWithSubComponents = ((props: FormFieldProps) => ReactElement | null) & {
-  displayName?: string;
+export type FormFieldWithSubComponents = FC<FormFieldProps> & {
   Label: typeof FormFieldLabel;
   Control: typeof FormFieldControl;
   LabelSuffix: typeof FormFieldLabelSuffix;

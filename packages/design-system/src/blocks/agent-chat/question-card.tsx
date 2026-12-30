@@ -1,6 +1,6 @@
 // TODO(custom): a question the agent needs answered before it goes on (the question, a few answers to pick from, Continue); Wideset has no card for a decision inside a transcript.
 import { Button, RadioButton, RadioButtonGroup } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import type { QuestionOption } from './model';
 
@@ -22,7 +22,7 @@ export function QuestionCard({ title, options, onAnswer }: QuestionCardProps) {
   const titleId = useId();
   const [value, setValue] = useState('');
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     const picked = options.find((option) => option.value === value);
     if (picked) onAnswer(picked.label);

@@ -28,8 +28,7 @@ export const registryTemplate = (base) => `${registryBase(base)}/{name}.json`;
 // along as a dependency or is added by `init`.
 export const isComponent = (item) => item.type === 'registry:ui';
 
-export async function fetchIndex(base, fetchImpl = globalThis.fetch) {
-  const url = `${registryBase(base)}/registry.json`;
+async function fetchJson(url, fetchImpl) {
   let response;
   try {
     response = await fetchImpl(url);
@@ -39,11 +38,25 @@ export async function fetchIndex(base, fetchImpl = globalThis.fetch) {
   if (!response.ok) {
     throw new CliError(`The Wideset registry at ${url} answered ${response.status}.`);
   }
-  const index = await response.json();
+  return response.json();
+}
+
+export async function fetchIndex(base, fetchImpl = globalThis.fetch) {
+  const url = `${registryBase(base)}/registry.json`;
+  const index = await fetchJson(url, fetchImpl);
   if (!Array.isArray(index?.items)) {
     throw new CliError(`${url} is not a registry index (no "items" array).`);
   }
   return index;
+}
+
+export async function fetchItem(base, name, fetchImpl = globalThis.fetch) {
+  const url = `${registryBase(base)}/${name}.json`;
+  const item = await fetchJson(url, fetchImpl);
+  if (typeof item?.files?.[0]?.content !== 'string') {
+    throw new CliError(`${url} is not a registry item with files.`);
+  }
+  return item;
 }
 
 // Small edit distance, enough to turn `buton` into "did you mean button?".

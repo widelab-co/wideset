@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -8,10 +7,13 @@ import type { SpreadsheetRowHeaderProps } from './Spreadsheet.types';
 import { spreadsheetCellVariants } from './Spreadsheet.variants';
 
 /** Figma (Clients screen): the row number column, a Text cell centred in Static/Text/Subtle. */
-export const SpreadsheetRowHeader = React.forwardRef<
-  HTMLTableCellElement,
-  SpreadsheetRowHeaderProps
->(({ align = 'center', className, children, ...props }, ref) => {
+export const SpreadsheetRowHeader = ({
+  ref,
+  align = 'center',
+  className,
+  children,
+  ...props
+}: SpreadsheetRowHeaderProps) => {
   const { size } = useSpreadsheetContext();
   const cell = useSpreadsheetCell();
   const { content } = cellContent(children, align);
@@ -28,6 +30,6 @@ export const SpreadsheetRowHeader = React.forwardRef<
       {content}
     </th>
   );
-});
+};
 
 SpreadsheetRowHeader.displayName = 'Spreadsheet.RowHeader';

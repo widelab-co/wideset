@@ -1,7 +1,7 @@
 // TODO(custom): person rows and a text-style button that opens the full list; Wideset has no person row (ListItem is a 32px menu row) and no text-style button.
 import { RiCloseLine } from '@remixicon/react';
 import { IconButton, Popup } from '@wideset/react';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { Person } from './data';
 import { PersonAvatar } from './person-avatar';
@@ -33,15 +33,13 @@ function PersonRow({ person, you }: { person: Person; you: boolean }) {
 }
 
 /** "and 34 others": an action read as part of the list, in the link colour, underlined. */
-const OthersButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>(
-  (props, ref) => (
-    <button
-      ref={ref}
-      type="button"
-      className="typography-label-sm text-ws-dynamic-primary-default hover:text-ws-dynamic-primary-hover active:text-ws-dynamic-primary-pressed rounded-ws-control-sm focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default cursor-pointer self-start decoration-from-font hover:underline"
-      {...props}
-    />
-  ),
+const OthersButton = ({ ref, ...props }: ComponentProps<'button'>) => (
+  <button
+    ref={ref}
+    type="button"
+    className="typography-label-sm text-ws-dynamic-primary-default hover:text-ws-dynamic-primary-hover active:text-ws-dynamic-primary-pressed rounded-ws-control-sm focus-visible:wds-focus-visible outline-ws-dynamic-primary-strong-default cursor-pointer self-start decoration-from-font hover:underline"
+    {...props}
+  />
 );
 OthersButton.displayName = 'OthersButton';
 
