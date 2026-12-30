@@ -3,7 +3,8 @@
  * number, `Tag` for a category, `StatusBadge` for a state, `Avatar` beside a name, `Checkbox`,
  * `Switch`, `ProgressBar` (80px wide), an icon. Text and mixed content stay on one line and end
  * in an ellipsis. Controls inside a cell need their own label, as they have no visible one:
- * name them after the column and the row.
+ * name them after the column and the row. If a component supplies text beside an icon or avatar,
+ * wrap that text in a truncating element. To show its full text on hover, pass `title` to the cell.
  */
 import { RiMastercardLine, RiStarFill, RiStarLine, RiVisaLine } from '@remixicon/react';
 import {

@@ -397,6 +397,24 @@ export default function Page() {
           </ModalHeader>
         </ModalContent>
       </Modal>
+      <Spreadsheet aria-label="Spreadsheet content">
+        <SpreadsheetBody>
+          <SpreadsheetRow>
+            <SpreadsheetCell id="spreadsheet-text">Total: {3}</SpreadsheetCell>
+            <SpreadsheetCell id="spreadsheet-mixed">
+              <Avatar size="xs" initials="AS" />
+              Adam {'Smith'}
+            </SpreadsheetCell>
+          </SpreadsheetRow>
+        </SpreadsheetBody>
+      </Spreadsheet>
+      <FileItem id="file-item-smoke" isLoading>
+        <FileItemThumbnail name="report.pdf" />
+        <FileItemInfo>
+          <FileItemTitle>report.pdf</FileItemTitle>
+          <FileItemDescription>48 MB{'4 seconds left'}</FileItemDescription>
+        </FileItemInfo>
+      </FileItem>
     </main>
   );
 }
@@ -408,6 +426,7 @@ const NEXT_PAGES = {
     marker: 'Scaffolded server card',
     imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
 
+import { Avatar } from '@/components/ui/wideset/avatar/Avatar';
 import { Button } from '@/components/ui/wideset/button/Button';
 import { buttonVariants } from '@/components/ui/wideset/button/Button.variants';
 import { Card } from '@/components/ui/wideset/card/Card';
@@ -416,11 +435,20 @@ import { CardHeader } from '@/components/ui/wideset/card/CardHeader';
 import { ButtonIcon } from '@/components/ui/wideset/button/ButtonIcon';
 import { IconButton } from '@/components/ui/wideset/button/IconButton';
 import { CardTitle } from '@/components/ui/wideset/card/CardTitle';
+import { FileItem } from '@/components/ui/wideset/file-upload/FileItem';
+import { FileItemDescription } from '@/components/ui/wideset/file-upload/FileItemDescription';
+import { FileItemInfo } from '@/components/ui/wideset/file-upload/FileItemInfo';
+import { FileItemThumbnail } from '@/components/ui/wideset/file-upload/FileItemThumbnail';
+import { FileItemTitle } from '@/components/ui/wideset/file-upload/FileItemTitle';
 import { Modal } from '@/components/ui/wideset/modal/Modal';
 import { ModalTrigger } from '@/components/ui/wideset/modal/ModalTrigger';
 import { ModalContent } from '@/components/ui/wideset/modal/ModalContent';
 import { ModalHeader } from '@/components/ui/wideset/modal/ModalHeader';
 import { ModalTitle } from '@/components/ui/wideset/modal/ModalTitle';
+import { Spreadsheet } from '@/components/ui/wideset/spreadsheet/Spreadsheet';
+import { SpreadsheetBody } from '@/components/ui/wideset/spreadsheet/SpreadsheetBody';
+import { SpreadsheetCell } from '@/components/ui/wideset/spreadsheet/SpreadsheetCell';
+import { SpreadsheetRow } from '@/components/ui/wideset/spreadsheet/SpreadsheetRow';
 import { Tabs } from '@/components/ui/wideset/tabs/Tabs';
 import { TabsContent } from '@/components/ui/wideset/tabs/TabsContent';
 import { TabsItem } from '@/components/ui/wideset/tabs/TabsItem';
@@ -439,18 +467,28 @@ import { cn } from '@/lib/wideset/utils';`,
     marker: 'Package server card',
     imports: `import { RiCheckLine, RiMoreLine } from '@remixicon/react';
 import {
+  Avatar,
   Button,
   ButtonIcon,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
+  FileItem,
+  FileItemDescription,
+  FileItemInfo,
+  FileItemThumbnail,
+  FileItemTitle,
   IconButton,
   Modal,
   ModalContent,
   ModalHeader,
   ModalTitle,
   ModalTrigger,
+  Spreadsheet,
+  SpreadsheetBody,
+  SpreadsheetCell,
+  SpreadsheetRow,
   Tabs,
   TabsContent,
   TabsItem,
@@ -607,6 +645,55 @@ import { ToastProvider } from '@/components/ui/wideset/toast/Toast.context';`,
   }),
 };
 
+function assertSpreadsheetHtml(html, route) {
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const cells = [...markup.matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/g)];
+  const text = cells.find(([, attributes]) => attributes.includes(' id="spreadsheet-text"'));
+  if (!text?.[1].includes(' title="Total: 3"')) {
+    throw new Error(`${route}: Spreadsheet text cell did not prerender its full title`);
+  }
+
+  const mixed = cells.find(([, attributes]) => attributes.includes(' id="spreadsheet-mixed"'));
+  const content = mixed?.[2] ?? '';
+  const hasAvatar = content.includes('data-slot="avatar"');
+  const hasLabel = /<span class="truncate">Adam Smith<\/span>/.test(content);
+  if (!hasAvatar || !hasLabel) {
+    throw new Error(
+      `${route}: Spreadsheet mixed cell did not prerender an avatar and truncating label`,
+    );
+  }
+}
+
+function assertFileItemLayout(document, route) {
+  const file = document.getElementById('file-item-smoke');
+  const row = file?.firstElementChild;
+  const thumbnail = row?.querySelector(':scope > [data-slot="file-item-thumbnail"]');
+  const info = row?.querySelector(':scope > [data-slot="file-item-info"]');
+  const title = info?.querySelector('[data-slot="file-item-title"]');
+  if (
+    !thumbnail ||
+    !info ||
+    thumbnail.nextElementSibling !== info ||
+    title?.textContent !== 'report.pdf'
+  ) {
+    throw new Error(
+      `${route}: FileItem did not prerender its thumbnail and filename in the same row`,
+    );
+  }
+
+  const entries = info.querySelector('[data-slot="file-item-description"]')?.children ?? [];
+  const [size, divider, timeLeft] = entries;
+  if (
+    entries.length !== 3 ||
+    size.textContent !== '48 MB' ||
+    !divider.classList.contains('border-l') ||
+    divider.getAttribute('aria-hidden') !== 'true' ||
+    timeLeft.textContent !== '4 seconds left'
+  ) {
+    throw new Error(`${route}: FileItem did not prerender both metadata entries with a divider`);
+  }
+}
+
 async function runNext(work, registry) {
   const app = join(work, 'next-app');
   rmSync(app, { recursive: true, force: true });
@@ -754,7 +841,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   log('next build (type-check + prerender)');
   await run('npx', ['next', 'build'], app, { quiet: true });
-
   const expectations = [
     ['index', 'Scaffolded server card'],
     ['pkg', 'Package server card'],
@@ -774,6 +860,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     for (const marker of markers) {
       if (!html.includes(marker)) {
         throw new Error(`${route} was built but does not render "${marker}"`);
+      }
+    }
+    if (route === 'index' || route === 'pkg') {
+      assertSpreadsheetHtml(html, route);
+      const { window } = new JSDOM(html);
+      try {
+        assertFileItemLayout(window.document, route);
+      } finally {
+        window.close();
       }
     }
     log(

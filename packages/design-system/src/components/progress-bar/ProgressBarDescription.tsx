@@ -17,6 +17,8 @@ const ProgressBarDescription = ({ ref, id, children, ...props }: ProgressBarDesc
     [hasText, descriptionId, registerDescription],
   );
 
+  if (!hasText && !showIcon) return null;
+
   return (
     <HelperText
       key={status}

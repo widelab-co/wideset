@@ -46,8 +46,10 @@ export function UploadStep({ file, onFile, onRemove }: UploadStepProps) {
         {file ? (
           <FileItem onRemove={onRemove}>
             <FileItem.Thumbnail name={file.name} />
-            <FileItem.Title>{file.name}</FileItem.Title>
-            <FileItem.Description>{formatSize(file.size)}</FileItem.Description>
+            <FileItem.Info>
+              <FileItem.Title>{file.name}</FileItem.Title>
+              <FileItem.Description>{formatSize(file.size)}</FileItem.Description>
+            </FileItem.Info>
           </FileItem>
         ) : (
           <FileUpload

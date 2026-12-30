@@ -1,39 +1,9 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`StatusBadge > Snapshots > should match snapshot for badge with icon 1`] = `
-<div>
-  <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
-    data-slot="status-badge"
-  >
-    <svg
-      aria-hidden="true"
-      class="remixicon h-ws-8 w-ws-8 first:not-last:-ml-ws-2 last:not-first:-mr-ws-2"
-      data-slot="status-badge-icon"
-      fill="currentColor"
-      focusable="false"
-      height="24"
-      viewBox="0 0 24 24"
-      width="24"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M13 19.9C15.2822 19.4367 17 17.419 17 15V12C17 11.299 16.8564 10.6219 16.5846 10H7.41538C7.14358 10.6219 7 11.299 7 12V15C7 17.419 8.71776 19.4367 11 19.9V14H13V19.9ZM5.5358 17.6907C5.19061 16.8623 5 15.9534 5 15H2V13H5V12C5 11.3573 5.08661 10.7348 5.2488 10.1436L3.0359 8.86602L4.0359 7.13397L6.05636 8.30049C6.11995 8.19854 6.18609 8.09835 6.25469 8H17.7453C17.8139 8.09835 17.88 8.19854 17.9436 8.30049L19.9641 7.13397L20.9641 8.86602L18.7512 10.1436C18.9134 10.7348 19 11.3573 19 12V13H22V15H19C19 15.9534 18.8094 16.8623 18.4642 17.6907L20.9641 19.134L19.9641 20.866L17.4383 19.4077C16.1549 20.9893 14.1955 22 12 22C9.80453 22 7.84512 20.9893 6.56171 19.4077L4.0359 20.866L3.0359 19.134L5.5358 17.6907ZM8 6C8 3.79086 9.79086 2 12 2C14.2091 2 16 3.79086 16 6H8Z"
-      />
-    </svg>
-    <div
-      data-slot="status-badge-label"
-    >
-      Label
-    </div>
-  </div>
-</div>
-`;
-
 exports[`StatusBadge > Snapshots > should match snapshot for badge with label 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     <svg
@@ -63,7 +33,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for badge with label 1`
 exports[`StatusBadge > Snapshots > should match snapshot for color="info" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-info text-ws-semantic-on-subtle-info"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-info text-ws-semantic-on-subtle-info"
     data-slot="status-badge"
   >
     Label
@@ -74,7 +44,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for color="info" 1`] = 
 exports[`StatusBadge > Snapshots > should match snapshot for color="negative" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-negative text-ws-semantic-on-subtle-negative"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-negative text-ws-semantic-on-subtle-negative"
     data-slot="status-badge"
   >
     Label
@@ -85,7 +55,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for color="negative" 1`
 exports[`StatusBadge > Snapshots > should match snapshot for color="neutral" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -96,7 +66,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for color="neutral" 1`]
 exports[`StatusBadge > Snapshots > should match snapshot for color="notice" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-notice text-ws-semantic-on-subtle-notice"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-notice text-ws-semantic-on-subtle-notice"
     data-slot="status-badge"
   >
     Label
@@ -107,7 +77,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for color="notice" 1`] 
 exports[`StatusBadge > Snapshots > should match snapshot for color="positive" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-positive text-ws-semantic-on-subtle-positive"
     data-slot="status-badge"
   >
     Label
@@ -118,7 +88,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for color="positive" 1`
 exports[`StatusBadge > Snapshots > should match snapshot for default badge 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -129,7 +99,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for default badge 1`] =
 exports[`StatusBadge > Snapshots > should match snapshot for emphasis="high" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default bg-ws-semantic-inverse-neutral text-ws-semantic-on-inverse-neutral typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default bg-ws-semantic-inverse-neutral text-ws-semantic-on-inverse-neutral typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md"
     data-slot="status-badge"
   >
     Label
@@ -140,7 +110,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for emphasis="high" 1`]
 exports[`StatusBadge > Snapshots > should match snapshot for emphasis="low" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -151,7 +121,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for emphasis="low" 1`] 
 exports[`StatusBadge > Snapshots > should match snapshot for shape="rounded" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-full bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-full bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -162,7 +132,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for shape="rounded" 1`]
 exports[`StatusBadge > Snapshots > should match snapshot for shape="square" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -173,7 +143,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for shape="square" 1`] 
 exports[`StatusBadge > Snapshots > should match snapshot for size="lg" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-13 min-w-ws-14 gap-ws-3 px-ws-6 has-[>svg:only-child]:w-ws-13 has-[>svg:only-child]:min-w-ws-13 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-13 min-w-ws-14 gap-ws-3 px-ws-6 has-[>svg:only-child]:min-w-ws-13 has-[>svg:only-child]:px-[calc((var(--spacing-ws-13)-var(--spacing-ws-9))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -184,7 +154,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for size="lg" 1`] = `
 exports[`StatusBadge > Snapshots > should match snapshot for size="md" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:w-ws-12 has-[>svg:only-child]:px-0 rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-label-strong-sm h-ws-12 min-w-ws-12 gap-ws-3 px-ws-5 has-[>svg:only-child]:px-[calc((var(--spacing-ws-12)-var(--spacing-ws-8))/2)] rounded-ws-control-md bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label
@@ -195,7 +165,7 @@ exports[`StatusBadge > Snapshots > should match snapshot for size="md" 1`] = `
 exports[`StatusBadge > Snapshots > should match snapshot for size="sm" 1`] = `
 <div>
   <div
-    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-caption-strong-md h-ws-11 min-w-ws-11 gap-ws-2 px-ws-4 has-[>svg:only-child]:w-ws-11 has-[>svg:only-child]:px-0 rounded-ws-control-sm bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
+    class="inline-flex shrink-0 items-center justify-center focus-visible:wds-focus-visible focus-visible:outline-ws-dynamic-primary-strong-default typography-caption-strong-md h-ws-11 min-w-ws-11 gap-ws-2 px-ws-4 has-[>svg:only-child]:px-[calc((var(--spacing-ws-11)-var(--spacing-ws-7))/2)] rounded-ws-control-sm bg-ws-semantic-neutral text-ws-semantic-on-subtle-neutral"
     data-slot="status-badge"
   >
     Label

@@ -10,6 +10,10 @@ export const isFiniteNumber = (value: unknown): value is number =>
 export const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
-/** False for `null`, `undefined`, booleans and `''`; `0` counts as content. */
+/**
+ * Whether `node` holds anything to render: `null`, `undefined`, booleans and empty strings do
+ * not count, also inside arrays; `0` does. Only the node is read, so a component that renders
+ * nothing still counts.
+ */
 export const hasContent = (node: React.ReactNode) =>
   React.Children.toArray(node).some((child) => child !== '');

@@ -1,4 +1,3 @@
-import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { StatusBadgeContext } from './StatusBadge.context';
@@ -6,35 +5,6 @@ import type { StatusBadgeProps, StatusBadgeWithSubComponents } from './StatusBad
 import { statusBadgeVariants } from './StatusBadge.variants';
 import { StatusBadgeIcon } from './StatusBadgeIcon';
 import { StatusBadgeLabel } from './StatusBadgeLabel';
-
-const isText = (node: unknown): node is string | number =>
-  typeof node === 'string' || typeof node === 'number';
-
-// Keep: CSS does not see text nodes, so bare text beside an icon would make it icon-only.
-function labelBareText(children: React.ReactNode) {
-  const items = React.Children.toArray(children);
-  const hasText = items.some((item) => isText(item) && String(item).trim() !== '');
-  if (!hasText || !items.some((item) => React.isValidElement(item))) return items;
-
-  const out: React.ReactNode[] = [];
-  let text = '';
-  const flush = () => {
-    if (text.trim() !== '') {
-      out.push(<StatusBadgeLabel key={`text-${out.length}`}>{text}</StatusBadgeLabel>);
-    }
-    text = '';
-  };
-  for (const item of items) {
-    if (isText(item)) {
-      text += item;
-    } else {
-      flush();
-      out.push(item);
-    }
-  }
-  flush();
-  return out;
-}
 
 const StatusBadge = (({
   ref,
@@ -54,7 +24,7 @@ const StatusBadge = (({
         className={cn(statusBadgeVariants({ color, size, emphasis, shape }), className)}
         {...props}
       >
-        {labelBareText(children)}
+        {children}
       </div>
     </StatusBadgeContext>
   );

@@ -1,7 +1,7 @@
 /**
- * Wrap the text in `StatusBadge.Label` whenever an icon sits next to it, so the spacing between
- * the two is right; the icon can go before or after the label. The icon is hidden from screen
- * readers, so an icon-only badge needs `role="img"` and an `aria-label` with the status.
+ * When an icon and text appear together, wrap the text in `StatusBadge.Label` or a custom element.
+ * The icon can go before or after the label. Give an icon-only badge `role="img"` and an
+ * `aria-label` with the status.
  */
 import { RiCheckboxCircleFill } from '@remixicon/react';
 import { StatusBadge } from '@wideset/react';

@@ -312,11 +312,13 @@ export function ExportDialog({
             <Modal.Body>
               <FileItem>
                 <FileItem.Thumbnail name={fileName} />
-                <FileItem.Title>{fileName}</FileItem.Title>
-                <FileItem.Description>
-                  {formatCustomers(rows.length)}
-                  {formatSize(size)}
-                </FileItem.Description>
+                <FileItem.Info>
+                  <FileItem.Title>{fileName}</FileItem.Title>
+                  <FileItem.Description>
+                    {formatCustomers(rows.length)}
+                    {formatSize(size)}
+                  </FileItem.Description>
+                </FileItem.Info>
               </FileItem>
             </Modal.Body>
             <Modal.Footer>

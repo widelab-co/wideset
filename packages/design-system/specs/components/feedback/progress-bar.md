@@ -130,6 +130,8 @@ The root carries `role="progressbar"`, the value, `ref`, `className` and `aria-*
   for the percentage, on a circle too.
 - Children replace the default parts entirely: once you pass any, include `ProgressBar.Track`
   yourself, or the bar has no track.
+- A wrapper that renders nothing can still count as content, so omit it when you want the default
+  track or accessible name to take over, or when there is no description to announce.
 - The bar fills its container's width; constrain the container, not the bar.
 
 ## API

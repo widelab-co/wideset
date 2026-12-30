@@ -101,8 +101,9 @@ A `<table role="grid">` inside a scroll container: `ColumnHeader` is a `th scope
 
 - Text, a right-aligned number, or one library component per cell: `Tag`, `StatusBadge`,
   `Checkbox`, `Switch`, `ProgressBar` in an 80px box (`w-ws-22`), `Avatar` beside a name, an icon.
-- Everything stays on one line and ends in an ellipsis; the full text of a text cell is in its
-  `title`.
+- Everything stays on one line. Text written in the cell ends in an ellipsis; text a component
+  returns needs its own `truncate` wrapper. A cell holding only text gets its full text as the
+  `title`; beside an avatar, icon or other component, pass `title` to the cell yourself.
 - Digits are tabular, so a column of numbers lines up; format with `Intl.NumberFormat`.
 - Column headers: a noun, sentence case, with a type icon (`RiHashtag` numbers, `RiCalendarLine`
   dates, `RiPriceTag3Line` categories).

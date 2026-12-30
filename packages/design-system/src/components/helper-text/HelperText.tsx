@@ -1,6 +1,5 @@
 import { RiAlertFill, RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
 import { cn } from 'src/lib/utils';
-import { hasContent } from 'src/logic/helpers';
 
 import type { HelperTextProps } from './HelperText.types';
 import { helperTextIconVariants, helperTextVariants } from './HelperText.variants';
@@ -19,8 +18,6 @@ export const HelperText = ({
   className,
   ...props
 }: HelperTextProps) => {
-  if (!hasContent(children) && !showIcon) return null;
-
   const Icon = iconsByState[state as keyof typeof iconsByState];
 
   return (

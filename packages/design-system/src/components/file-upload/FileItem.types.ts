@@ -1,11 +1,13 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ComponentProps, FC, ReactNode } from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ThumbnailProps } from '../thumbnail/Thumbnail.types';
 import type { fileItemVariants } from './FileItem.variants';
 import type { FileItemDescription } from './FileItemDescription';
-import type { FileItemLoading } from './FileItemLoading';
+import type { FileItemError } from './FileItemError';
+import type { FileItemInfo } from './FileItemInfo';
+import type { FileItemMessage } from './FileItemMessage';
 import type { FileItemThumbnail } from './FileItemThumbnail';
 import type { FileItemTitle } from './FileItemTitle';
 
@@ -14,17 +16,20 @@ export type FileItemProps = ComponentProps<'div'> &
   Pick<VariantProps<typeof fileItemVariants>, 'variant'> &
   MotionProps & {
     /**
-     * The upload is in flight: a spinner replaces the remove button and the
-     * row takes Figma's wider `Uploading` gap. Same as placing `FileItem.Loading`.
+     * The upload is in flight: a spinner replaces the remove button.
      */
     isLoading?: boolean;
-    /** The upload failed: danger tint (contained) and a warning icon. Figma's `Type=Error`. */
+    /**
+     * The upload failed: danger tint (contained) and a warning icon. Figma's `Type=Error`.
+     * Say what failed in `FileItem.Error`.
+     */
     hasError?: boolean;
-    /** Error headline under the row, in the negative colour. Implies `hasError`. */
-    error?: ReactNode;
     /** Shows the remove button (hidden while loading). */
     onRemove?: () => void;
-    /** Accessible label for the remove button. Defaults to `Remove <title>`. */
+    /**
+     * Accessible label for the remove button. Without it the button reads `Remove` followed by
+     * the `FileItem.Title`, or `Remove` alone when there is no title.
+     */
     removeLabel?: string;
   };
 
@@ -39,18 +44,26 @@ export type FileItemThumbnailProps = ThumbnailProps & {
   mimeType?: string;
 };
 
-/** The primary title text. */
-export type FileItemTitleProps = ComponentProps<'span'>;
+/** The primary title text. Its id is set by `FileItem`, which names the remove button after it. */
+export type FileItemTitleProps = Omit<ComponentProps<'span'>, 'id'>;
 
 /** Several children are separated by a thin vertical rule — `1.2 MB | 2 seconds left`. */
 export type FileItemDescriptionProps = ComponentProps<'span'>;
 
-/** An upload-in-progress indicator. */
-export type FileItemLoadingProps = ComponentProps<'span'>;
+/** Groups the title and description inside the file row. */
+export type FileItemInfoProps = ComponentProps<'div'>;
+
+/** The failed upload's headline, shown under the row. */
+export type FileItemErrorProps = ComponentProps<'span'>;
+
+/** Supporting text under the row, after the error headline. */
+export type FileItemMessageProps = ComponentProps<'div'>;
 
 export type FileItemWithSubComponents = FC<FileItemProps> & {
   Thumbnail: typeof FileItemThumbnail;
+  Info: typeof FileItemInfo;
   Title: typeof FileItemTitle;
   Description: typeof FileItemDescription;
-  Loading: typeof FileItemLoading;
+  Error: typeof FileItemError;
+  Message: typeof FileItemMessage;
 };

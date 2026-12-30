@@ -14,8 +14,10 @@ export function Attachment({ file }: { file: AttachmentData }) {
     <div className="border-ws-static-base rounded-ws-container-sm gap-ws-5 py-ws-5 pr-ws-5 pl-ws-7 flex w-[20rem] max-w-full items-center border">
       <FileItem variant="uncontained" className="min-w-0 flex-1">
         <FileItem.Thumbnail name={file.name} />
-        <FileItem.Title>{file.name}</FileItem.Title>
-        <FileItem.Description>{file.size}</FileItem.Description>
+        <FileItem.Info>
+          <FileItem.Title>{file.name}</FileItem.Title>
+          <FileItem.Description>{file.size}</FileItem.Description>
+        </FileItem.Info>
       </FileItem>
       <IconButton
         icon={RiDownloadLine}

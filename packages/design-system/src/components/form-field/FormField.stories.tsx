@@ -189,13 +189,17 @@ export const Composition: Story = {
             <FileUpload browse onBrowse={() => {}} />
             <FileItem onRemove={() => {}}>
               <FileItem.Thumbnail name="project-brief.pdf" />
-              <FileItem.Title>project-brief.pdf</FileItem.Title>
-              <FileItem.Description>2.4MB</FileItem.Description>
+              <FileItem.Info>
+                <FileItem.Title>project-brief.pdf</FileItem.Title>
+                <FileItem.Description>2.4MB</FileItem.Description>
+              </FileItem.Info>
             </FileItem>
             <FileItem isLoading>
               <FileItem.Thumbnail name="homepage-mockup.png" />
-              <FileItem.Title>homepage-mockup.png</FileItem.Title>
-              <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
+              <FileItem.Info>
+                <FileItem.Title>homepage-mockup.png</FileItem.Title>
+                <FileItem.Description>8.1MB{'12 seconds left'}</FileItem.Description>
+              </FileItem.Info>
             </FileItem>
           </div>
         </FormField>
