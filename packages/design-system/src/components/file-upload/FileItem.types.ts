@@ -44,7 +44,7 @@ export type FileItemThumbnailProps = ThumbnailProps & {
   mimeType?: string;
 };
 
-/** The primary title text. */
+/** The primary title text. Its id is set by `FileItem`, which names the remove button after it. */
 export type FileItemTitleProps = Omit<ComponentProps<'span'>, 'id'>;
 
 /** Several children are separated by a thin vertical rule — `1.2 MB | 2 seconds left`. */
