@@ -69,7 +69,8 @@ Set the control's `variant="danger"` when you also want its error styling.
 - A `TextInput`, `Textarea`, `Select`, `MultiSelect`, `DatePicker`, `DateRangePicker`,
   `TimePicker`, or the element inside `<FormField.Control asChild>`, without its own `id` connects
   to the label automatically. Any other control needs `htmlFor` on `FormField.Label` with the same
-  `id`: set both or neither. A label's `for` doesn't reach `ComboBox`, `Calendar` or a radio,
+  `id`: set both or neither. A label with its own `id` doesn't connect automatically: give it
+  `htmlFor` too. A label's `for` doesn't reach `ComboBox`, `Calendar` or a radio,
   checkbox or tile group: give the label an `id` and pass it to them as `aria-labelledby`.
 - Use `WrapperComponent="fieldset"` for a group of controls. Give the group an accessible
   name with `aria-label` or point its `aria-labelledby` at the label's `id`.
