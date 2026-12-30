@@ -350,13 +350,16 @@ describe('wideset init', () => {
     },
   );
 
-  it('finds Tailwind installed at the root of a monorepo', async () => {
-    useTailwind('catalog:');
-    write('node_modules/tailwindcss/package.json', JSON.stringify({ version: '3.4.19' }));
+  const useMonorepo = (range: string, installedAtRoot: string) => {
+    useTailwind(range, installedAtRoot);
     for (const file of ['package.json', 'tsconfig.app.json', 'vite.config.ts', 'src/main.tsx']) {
       write(`apps/web/${file}`, read(file));
     }
-    const { code, err } = await run(['init', '--cwd', join(dir, 'apps/web')]);
+    return ['--cwd', join(dir, 'apps/web')];
+  };
+
+  it('finds Tailwind installed at the root of a monorepo', async () => {
+    const { code, err } = await run(['init', ...useMonorepo('catalog:', '3.4.19')]);
     expect(code).toBe(1);
     expect(err).toContain('This project uses Tailwind CSS 3.4.19');
   });
@@ -364,10 +367,10 @@ describe('wideset init', () => {
   it.each([
     ['^4.1.0', '3.4.19', 0],
     ['^3.4.0', '4.1.0', 1],
-  ])('with %s declared, ignores %s left by another workspace', async (range, atRoot, exit) => {
-    useTailwind(range, atRoot);
-    expect((await run(['init', '--registry', REGISTRY])).code).toBe(exit);
-    expect(JSON.parse((await run(['info', '--json'])).out).tailwind).toEqual({
+  ])('with %s declared, ignores %s at the root of a monorepo', async (range, atRoot, exit) => {
+    const inApp = useMonorepo(range, atRoot);
+    expect((await run(['init', '--registry', REGISTRY, ...inApp])).code).toBe(exit);
+    expect(JSON.parse((await run(['info', '--json', ...inApp])).out).tailwind).toEqual({
       version: range,
       v4: exit === 0,
     });
