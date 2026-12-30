@@ -132,6 +132,8 @@ Anything else that passes a function, such as `onClick`, goes in a file that sta
 
 Components that need today's date (`Calendar`, `DateRangePicker` with `defaultDatePreset`) take it from the viewer's browser after hydration, so they prerender under `cacheComponents` (on in `create-next-app`) as they are. When the server knows the viewer's date, for example a dynamic route reading the time zone from a cookie, pass it as `today`.
 
+With webpack (the default in Next.js 15, `--webpack` in 16), a Server Component that imports from `@wideset/react` sends every Wideset component to the browser. Re-export the components that Server Components use from one file that starts with `'use client'` (`app/ui.ts`: `export { Card, CardHeader } from '@wideset/react'`), import them from there in every Server Component (`app/layout.tsx` with `ToastProvider` too), and take `cn` from `@wideset/react/utils`. `experimental.optimizePackageImports: ['@wideset/react']` in `next.config` does it without changing imports, but Next.js does not recommend it for production: ask before adding it. Turbopack, the default in Next.js 16, needs neither.
+
 ## The app's own global CSS
 
 Wideset's CSS is in cascade layers, and a rule outside any layer beats every layer. Read the app's global stylesheet before judging a broken layout:

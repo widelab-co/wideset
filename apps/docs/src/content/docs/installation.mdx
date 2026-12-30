@@ -172,6 +172,8 @@ export function Example() {
 
 ## Next.js
 
+On Next.js 15, also read [Bundle size with Next.js 15 and webpack](#bundle-size-with-nextjs-15-and-webpack).
+
 Wideset components are Client Components and each module starts with `'use client'`, so you can
 import them straight into a Server Component. Three rules apply there:
 
@@ -214,10 +216,59 @@ zone from a cookie, pass it as `today` and it is in the HTML from the start.
 
 `cn` works in Server Components too; `@wideset/react/utils` exports it on its own.
 
+### Bundle size with Next.js 15 and webpack
+
+This section is for apps built with webpack: Next.js 15 by default, and Next.js 16 with `--webpack`.
+Turbopack, the default in Next.js 16, does not have this problem.
+
+With webpack, when a Server Component imports one Wideset component, the browser downloads all of
+them, about 230 KB gzipped. The page works, but it loads slower than it should. You can fix it in
+one of two ways.
+
+**Import through your own file.** List the components you use in a file that starts with
+`'use client'`:
+
+```tsx
+// app/ui.ts
+'use client';
+
+export { Card, CardContent, CardHeader, CardTitle } from '@wideset/react';
+```
+
+Then import them from that file:
+
+```tsx
+// app/page.tsx: a Server Component
+import { Card, CardContent, CardHeader, CardTitle } from './ui';
+```
+
+Do this in every Server Component, layouts included. If one of them still imports from
+`@wideset/react`, its pages download everything again. This applies to `cn` too: import it from
+`@wideset/react/utils`.
+
+**Or turn on a Next.js option.** Your imports stay as they are:
+
+```ts
+// next.config.ts
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: ['@wideset/react'],
+  },
+};
+
+export default nextConfig;
+```
+
+The option is experimental, and Next.js
+[does not recommend it for production](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports).
+
 ### Root layout
 
 The stylesheet, the font, the [dark mode script](/docs/theming#without-a-flash) and the toast
-provider, in one file:
+provider, in one file. On Next.js 15, import `ToastProvider` from
+[your own file](#bundle-size-with-nextjs-15-and-webpack) instead of `@wideset/react`:
 
 ```tsx
 // app/layout.tsx
