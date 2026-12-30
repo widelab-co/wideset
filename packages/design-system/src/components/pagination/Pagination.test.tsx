@@ -517,4 +517,46 @@ describe('Overflow accessible names', () => {
     expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
   });
+
+  it('names the page select, apart from the page it shows', () => {
+    render(<Pagination pagesCount={5} defaultActivePage={3} type="overflow" />);
+
+    expect(screen.getByRole('combobox', { name: 'Page' })).toHaveTextContent('3');
+  });
+
+  it('names the page select by currentPageAriaLabel', () => {
+    render(<Pagination pagesCount={5} type="overflow" currentPageAriaLabel="Strona" />);
+
+    expect(screen.getByRole('combobox', { name: 'Strona' })).toBeInTheDocument();
+  });
+});
+
+describe('Rows per page accessible name', () => {
+  it('names the select by the visible label', () => {
+    render(<Pagination pagesCount={5} rowsPerPageOptions={[10, 25]} defaultItemsPerPage={25} />);
+
+    expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('25');
+  });
+
+  it('follows a label passed to the part', () => {
+    render(
+      <Pagination pagesCount={5} rowsPerPageOptions={[10, 25]}>
+        <Pagination.RowsPerPage label="Wiersze" />
+      </Pagination>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Wiersze' })).toBeInTheDocument();
+  });
+
+  it('names each select by its own label when a page has two paginations', () => {
+    render(
+      <>
+        <Pagination pagesCount={5} rowsPerPageOptions={[10]} rowsPerPageLabel="Invoices per page" />
+        <Pagination pagesCount={5} rowsPerPageOptions={[10]} rowsPerPageLabel="Orders per page" />
+      </>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Invoices per page' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Orders per page' })).toBeInTheDocument();
+  });
 });

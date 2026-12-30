@@ -35,6 +35,8 @@ export type PaginationProps = ComponentProps<'nav'> &
     prevPageAriaLabel?: string;
     /** Accessible label for the next-page button when it has no visible text. Defaults to `'Go to next page'`. */
     nextPageAriaLabel?: string;
+    /** Accessible label for the page select in overflow mode, read before the current page number. Defaults to `'Page'`. */
+    currentPageAriaLabel?: string;
     /** Returns the accessible label for the ellipsis page-range select. Receives the first and last hidden page numbers. Defaults to `` `Select page between ${from} and ${to}` ``. */
     selectPageAriaLabel?: (from: number, to: number) => string;
     /** Placeholder shown inside the ellipsis page-range select trigger. Defaults to `'...'`. */
@@ -81,6 +83,7 @@ export type PaginationContextValue = {
   navigationAriaLabel: string;
   prevPageAriaLabel: string;
   nextPageAriaLabel: string;
+  currentPageAriaLabel: string;
   selectPageAriaLabel: (from: number, to: number) => string;
   ellipsisPlaceholder: string;
   maxVisiblePages: number;
