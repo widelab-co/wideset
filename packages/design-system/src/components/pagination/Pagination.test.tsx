@@ -66,6 +66,29 @@ describe('Pagination', () => {
     expect(onChangeActivePage).toHaveBeenCalledWith(3);
   });
 
+  it('does not change rows per page in controlled mode until parent updates itemsPerPage', async () => {
+    const user = userEvent.setup();
+    const onChangeItemsPerPage = vi.fn();
+    const pagination = (itemsPerPage: number) => (
+      <Pagination
+        pagesCount={3}
+        rowsPerPageOptions={[5, 10, 20]}
+        itemsPerPage={itemsPerPage}
+        onChangeItemsPerPage={onChangeItemsPerPage}
+      />
+    );
+    const { rerender } = render(pagination(10));
+
+    await user.click(screen.getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: '20' }));
+
+    expect(onChangeItemsPerPage).toHaveBeenCalledWith(20);
+    expect(screen.getByRole('combobox')).toHaveTextContent('10');
+
+    rerender(pagination(20));
+    expect(screen.getByRole('combobox')).toHaveTextContent('20');
+  });
+
   it('does not change local page in controlled mode until parent updates activePage', () => {
     const onChangeActivePage = vi.fn();
     render(<Pagination pagesCount={5} activePage={2} onChangeActivePage={onChangeActivePage} />);

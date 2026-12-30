@@ -43,7 +43,6 @@ const Switch = (({
 
   React.useEffect(() => {
     if (extraDescriptions) {
-      // eslint-disable-next-line no-console
       console.warn('Switch: render one `Switch.Description` per switch; only one is announced.');
     }
   }, [extraDescriptions]);

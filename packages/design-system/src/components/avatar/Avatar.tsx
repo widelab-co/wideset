@@ -57,7 +57,6 @@ export const Avatar = (({
 
   useEffect(() => {
     if (unnamedButton) {
-      // eslint-disable-next-line no-console
       console.warn('Avatar: a clickable avatar with only an icon needs `aria-label`.');
     }
   }, [unnamedButton]);

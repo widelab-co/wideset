@@ -20,12 +20,6 @@ const AvatarImage = ({
 }: ImageProps) => {
   const context = useAvatarGroupContext();
 
-  const FallbackComponent = () =>
-    fallback ||
-    (initials && getVisibleInitials(initials, size || context?.size)) || (
-      <RiUser3Line aria-hidden="true" focusable="false" className="fill-ws-static-base" />
-    );
-
   return (
     <>
       <AvatarPrimitive.Image
@@ -55,7 +49,9 @@ const AvatarImage = ({
           }),
         )}
       >
-        <FallbackComponent />
+        {fallback || (initials && getVisibleInitials(initials, size || context?.size)) || (
+          <RiUser3Line aria-hidden="true" focusable="false" className="fill-ws-static-base" />
+        )}
       </AvatarPrimitive.Fallback>
     </>
   );

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { DateRange } from 'react-day-picker';
 import { formatDateToISOString, parseISODate } from 'src/logic/date';
 
@@ -64,10 +64,8 @@ const DateRangePicker = ({
 
   const isRangeControlled = selected !== undefined;
   const isPresetControlled = controlledPreset !== undefined;
-  const defaultPresetRange = useMemo(
-    () => (initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined),
-    [initialPreset, today, weekStartsOn],
-  );
+  const defaultPresetRange =
+    initialPreset && today ? getPresetRange(initialPreset, today, weekStartsOn) : undefined;
   const range = isRangeControlled ? selected : (internalRange ?? defaultPresetRange);
   const currentPreset = isPresetControlled
     ? controlledPreset

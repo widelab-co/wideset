@@ -386,6 +386,69 @@ describe('ComboBox', () => {
     });
   });
 
+  describe('highlight', () => {
+    const activeOption = (input: HTMLElement) =>
+      document.getElementById(input.getAttribute('aria-activedescendant') ?? '')?.textContent;
+
+    const openInput = async (user: ReturnType<typeof userEvent.setup>) => {
+      await user.click(screen.getByRole('combobox', { name: 'Country' }));
+      const input = await screen.findByRole('combobox', { name: 'Country', expanded: true });
+      await waitFor(() => expect(input).toHaveFocus());
+      return input;
+    };
+
+    it('should keep the highlighted option when the parent re-renders with a new options array', async () => {
+      const user = userEvent.setup();
+      const comboBox = () => <ComboBox aria-label="Country" options={[...options]} />;
+      const { rerender } = render(comboBox());
+
+      const input = await openInput(user);
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      expect(activeOption(input)).toBe('Germany');
+      rerender(comboBox());
+
+      expect(activeOption(input)).toBe('Germany');
+    });
+
+    it('should follow the highlighted option when options are added before it', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(<ComboBox aria-label="Country" options={options} />);
+
+      const input = await openInput(user);
+      await user.keyboard('{ArrowDown}');
+      rerender(
+        <ComboBox
+          aria-label="Country"
+          options={[{ label: 'Austria', value: 'austria' }, ...options]}
+        />,
+      );
+
+      expect(activeOption(input)).toBe('USA');
+    });
+
+    it('should highlight the first match again when the search changes', async () => {
+      const user = userEvent.setup();
+      render(<ComboBox aria-label="Country" options={options} />);
+
+      const input = await openInput(user);
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      await user.keyboard('a');
+
+      expect(activeOption(input)).toBe('Poland');
+    });
+
+    it('should start from the selected option each time it opens', async () => {
+      const user = userEvent.setup();
+      render(<ComboBox aria-label="Country" options={options} defaultValue="usa" />);
+
+      expect(activeOption(await openInput(user))).toBe('USA');
+      await user.keyboard('{ArrowDown}');
+      await user.keyboard('{Escape}');
+
+      expect(activeOption(await openInput(user))).toBe('USA');
+    });
+  });
+
   describe('controlled mode', () => {
     it('should reflect external value changes', () => {
       const { rerender } = render(

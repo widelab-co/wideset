@@ -163,14 +163,9 @@ export const ToastProvider = ({
   position = 'bottom-right',
   defaultMotion,
 }: ToastProviderProps) => {
-  const busRef = useRef<ToastBus | null>(null);
-  if (!busRef.current) {
-    busRef.current = createToastBus();
-  }
+  const [bus] = useState(createToastBus);
 
-  const dismissToast = useCallback((id: string) => {
-    busRef.current?.emitDismiss(id);
-  }, []);
+  const dismissToast = useCallback((id: string) => bus.emitDismiss(id), [bus]);
 
   const showToast = useCallback<ToastContextType['showToast']>(
     ({
@@ -195,11 +190,11 @@ export const ToastProvider = ({
         footer,
       };
 
-      busRef.current?.emitAdd(newToast);
+      bus.emitAdd(newToast);
 
       return id;
     },
-    [],
+    [bus],
   );
 
   const value = useMemo(() => ({ showToast, dismissToast }), [showToast, dismissToast]);
@@ -207,7 +202,7 @@ export const ToastProvider = ({
   return (
     <ToastContext value={value}>
       {children}
-      <ToastViewport bus={busRef.current} position={position} defaultMotion={defaultMotion} />
+      <ToastViewport bus={bus} position={position} defaultMotion={defaultMotion} />
     </ToastContext>
   );
 };

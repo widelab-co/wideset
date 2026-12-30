@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -40,7 +40,9 @@ const Pagination = ({
 
   const motion = useDefaultMotion(defaultMotion);
   const [localActivePage, setLocalActivePage] = useState(clampPage(defaultActivePage, pagesCount));
-  const [localItemsPerPage, setLocalItemsPerPage] = useState(itemsPerPage ?? defaultItemsPerPage);
+  const [internalItemsPerPage, setInternalItemsPerPage] = useState(defaultItemsPerPage);
+  const isItemsPerPageControlled = itemsPerPage !== undefined;
+  const localItemsPerPage = isItemsPerPageControlled ? itemsPerPage : internalItemsPerPage;
   const isControlled = activePage !== undefined;
   const currentPage = isControlled
     ? clampPage(activePage, pagesCount)
@@ -65,17 +67,14 @@ const Pagination = ({
 
       if (Number.isNaN(newItemsPerPage)) return;
 
-      setLocalItemsPerPage(newItemsPerPage);
+      if (!isItemsPerPageControlled) {
+        setInternalItemsPerPage(newItemsPerPage);
+      }
+
       onChangeItemsPerPage?.(newItemsPerPage);
     },
-    [onChangeItemsPerPage],
+    [isItemsPerPageControlled, onChangeItemsPerPage],
   );
-
-  useEffect(() => {
-    if (itemsPerPage !== undefined) {
-      setLocalItemsPerPage(itemsPerPage);
-    }
-  }, [itemsPerPage]);
 
   const contextValue = useMemo(
     () => ({

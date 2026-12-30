@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex */
 import { cn } from 'src/lib/utils';
 
 import { TableContext } from './Table.context';

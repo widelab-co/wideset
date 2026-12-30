@@ -1,7 +1,7 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
-import { useMemo, useRef, useState } from 'react';
+import { type RefObject, useMemo, useRef, useState } from 'react';
 import { IconButton } from 'src/components/button/IconButton';
 import { Checkbox } from 'src/components/checkbox/Checkbox';
 import { ListItem } from 'src/components/list-item/ListItem';
@@ -10,7 +10,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { useKeyboardNavigation } from './FilterButton.hooks';
-import { frozenAnchor } from './FilterButton.logic';
+import { createTriggerAnchor, type TriggerAnchor } from './FilterButton.logic';
 import type { FilterButtonProps } from './FilterButton.types';
 import {
   filterButtonClearPlaceholderVariants,
@@ -75,22 +75,9 @@ export const FilterButton = ({
 
   const hasSelection = selectedValues.length > 0;
 
-  const openRect = useRef<DOMRect | null>(null);
-  const makeAnchor = () => ({
-    getBoundingClientRect: () => {
-      const live = triggerRef.current?.getBoundingClientRect() ?? new DOMRect();
-      if (!openRect.current) return live;
-      const { left, top, width, height } = frozenAnchor(openRect.current, live);
-      return new DOMRect(left, top, width, height);
-    },
-    get contextElement() {
-      return triggerRef.current ?? undefined;
-    },
-  });
-  const anchorRef = useRef(makeAnchor());
+  const anchorRef = useRef<TriggerAnchor | null>(null);
   const handleOpenChange = (open: boolean) => {
-    openRect.current = open ? (triggerRef.current?.getBoundingClientRect() ?? null) : null;
-    anchorRef.current = makeAnchor();
+    if (triggerRef.current) anchorRef.current = createTriggerAnchor(triggerRef.current, open);
   };
 
   const displayedValue = useMemo(() => {
@@ -103,7 +90,7 @@ export const FilterButton = ({
 
   return (
     <Popup onOpenChange={handleOpenChange}>
-      <PopoverPrimitive.Anchor virtualRef={anchorRef} />
+      <PopoverPrimitive.Anchor virtualRef={anchorRef as RefObject<TriggerAnchor>} />
       <div data-slot="filter-button-wrapper" className="flex max-w-full items-center">
         <Popup.Trigger asChild>
           <button

@@ -137,7 +137,7 @@ export const MultiSelect = function MultiSelect({
   const areTagsVisible = hasValue && (tagsGrow || selectedOptions.length <= maxVisibleTags);
   const hasClearButton = clearable && hasValue && !disabled;
 
-  const setSelected = (newValues: string[]) => {
+  const changeSelected = (newValues: string[]) => {
     if (!isControlled) {
       setInternalValue(newValues);
     }
@@ -146,12 +146,11 @@ export const MultiSelect = function MultiSelect({
 
   const handleItemSelect = (optionValue: string, isSelected: boolean) => {
     if (isSelected) {
-      setSelected(selectedValues.filter((valueItem) => valueItem !== optionValue));
+      changeSelected(selectedValues.filter((valueItem) => valueItem !== optionValue));
       return;
     }
 
-    // eslint-disable-next-line no-restricted-syntax
-    setSelected([...selectedValues, optionValue]);
+    changeSelected([...selectedValues, optionValue]);
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -176,7 +175,7 @@ export const MultiSelect = function MultiSelect({
   const handleClearClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    setSelected([]);
+    changeSelected([]);
     onOpenChange?.(false);
     onClear?.();
     triggerRef.current?.focus();
@@ -197,9 +196,9 @@ export const MultiSelect = function MultiSelect({
   const handleSelectAllChange = () => {
     if (allFilteredSelected) {
       const filteredSet = new Set(selectableFilteredOptions.map((o) => o.value));
-      setSelected(selectedValues.filter((v) => !filteredSet.has(v)));
+      changeSelected(selectedValues.filter((v) => !filteredSet.has(v)));
     } else {
-      setSelected([
+      changeSelected([
         ...new Set([...selectedValues, ...selectableFilteredOptions.map((o) => o.value)]),
       ]);
     }
@@ -255,7 +254,7 @@ export const MultiSelect = function MultiSelect({
   };
 
   const handleValueRemove = (optionValue: string) => {
-    setSelected(selectedValues.filter((valueItem) => valueItem !== optionValue));
+    changeSelected(selectedValues.filter((valueItem) => valueItem !== optionValue));
   };
 
   const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
