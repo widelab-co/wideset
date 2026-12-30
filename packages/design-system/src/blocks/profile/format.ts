@@ -23,11 +23,7 @@ const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',
   timeZone: 'UTC',
 });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
 const relative = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
 
 const HOUR = 3_600_000;
@@ -42,7 +38,8 @@ export const formatOrdinal = (value: number) => `${value}${SUFFIX[ordinal.select
 export const formatDay = (iso: string) =>
   (iso.slice(0, 4) === NOW.slice(0, 4) ? dayThisYear : day).format(new Date(iso));
 /** The full date and time, for the `title` of a relative time. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${day.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 /** The time of day where someone is: `3:00 PM`. */
 export const formatLocalTime = (iso: string, timeZone: string) =>
   new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone }).format(new Date(iso));

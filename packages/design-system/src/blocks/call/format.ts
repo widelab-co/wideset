@@ -1,8 +1,13 @@
-// One locale for the whole screen; swap it for the user's.
+// One locale and time zone for the whole screen; swap them for the user's.
 const LOCALE = 'en-US';
+const ZONE = 'UTC';
 
 const twoDigits = new Intl.NumberFormat(LOCALE, { minimumIntegerDigits: 2 });
-const time = new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' });
+const time = new Intl.DateTimeFormat(LOCALE, {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: ZONE,
+});
 
 /** How long the call has run: "14:32", "1:02:05" past the hour. */
 export function formatClock(seconds: number) {

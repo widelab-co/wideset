@@ -11,7 +11,7 @@ import {
 } from '@remixicon/react';
 
 /** The sample's clock: every relative time on the page is measured from here (a Thursday). */
-export const NOW = new Date('2026-11-12T16:20:00');
+export const NOW = new Date('2026-11-12T16:20:00Z');
 
 export const workspace = { name: 'Lumen Studio' };
 
@@ -163,7 +163,7 @@ export const notifications: Notification[] = [
     target: 'Lanetrack',
     reason: 'mention',
     preview: 'Can you confirm the 12% multi-year discount before I send the order form?',
-    at: '2026-11-12T16:06:00',
+    at: '2026-11-12T16:06:00Z',
     read: true,
     subject: lanetrack,
     context: {
@@ -171,12 +171,12 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: marcus,
-          at: '2026-11-12T11:32:00',
+          at: '2026-11-12T11:32:00Z',
           text: 'Procurement came back: they will sign for three years if we hold this year’s price per seat.',
         },
         {
           author: maya,
-          at: '2026-11-12T16:06:00',
+          at: '2026-11-12T16:06:00Z',
           text: '@Nina Alvarez can you confirm the 12% multi-year discount before I send the order form? Legal signed off on the MSA this morning.',
         },
       ],
@@ -190,7 +190,7 @@ export const notifications: Notification[] = [
     target: 'Northwind Health',
     reason: 'assigned',
     preview: 'Expansion to 120 seats across four clinics',
-    at: '2026-11-12T15:02:00',
+    at: '2026-11-12T15:02:00Z',
     read: false,
     subject: {
       kind: 'Deal',
@@ -209,7 +209,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: marcus,
-          at: '2026-11-12T15:02:00',
+          at: '2026-11-12T15:02:00Z',
           text: 'They are moving all four clinics onto Scale in January. Can you own the commercial side? I will stay on for the rollout.',
         },
       ],
@@ -224,7 +224,7 @@ export const notifications: Notification[] = [
     trail: 'to Closed won',
     reason: 'following',
     preview: 'Negotiation → Closed won · $36,000 a year',
-    at: '2026-11-12T13:18:00',
+    at: '2026-11-12T13:18:00Z',
     read: false,
     subject: kestrel,
     context: { type: 'change', field: 'Stage', from: 'Negotiation', to: 'Closed won' },
@@ -237,7 +237,7 @@ export const notifications: Notification[] = [
     target: 'Halcyon Foods',
     reason: 'following',
     preview: 'INV-2214 · $2,400 · Card declined',
-    at: '2026-11-12T09:41:00',
+    at: '2026-11-12T09:41:00Z',
     read: false,
     subject: {
       kind: 'Invoice',
@@ -268,7 +268,7 @@ export const notifications: Notification[] = [
     target: 'Atlas Freight',
     reason: 'mention',
     preview: 'Atlas asked for a second SSO domain. Is that in Growth or only Scale?',
-    at: '2026-11-11T17:24:00',
+    at: '2026-11-11T17:24:00Z',
     read: false,
     subject: {
       kind: 'Account',
@@ -287,7 +287,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: jonas,
-          at: '2026-11-11T17:24:00',
+          at: '2026-11-11T17:24:00Z',
           text: '@Nina Alvarez Atlas asked for a second SSO domain for their Rotterdam office. Is that in Growth or only Scale?',
         },
       ],
@@ -301,7 +301,7 @@ export const notifications: Notification[] = [
     target: 'Brightwave',
     reason: 'following',
     preview: 'They want quarterly billing instead of annual. I said we would come back by Friday.',
-    at: '2026-11-11T14:10:00',
+    at: '2026-11-11T14:10:00Z',
     read: true,
     subject: brightwave,
     context: {
@@ -309,12 +309,12 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: nina,
-          at: '2026-11-10T10:05:00',
+          at: '2026-11-10T10:05:00Z',
           text: 'Sent the renewal quote. Same seats, Growth plan, 4% uplift.',
         },
         {
           author: kofi,
-          at: '2026-11-11T14:10:00',
+          at: '2026-11-11T14:10:00Z',
           text: 'They want quarterly billing instead of annual. I said we would come back by Friday.',
         },
       ],
@@ -328,7 +328,7 @@ export const notifications: Notification[] = [
     target: 'Ferro & Co',
     reason: 'assigned',
     preview: 'Send the updated security questionnaire · Due Friday',
-    at: '2026-11-11T10:47:00',
+    at: '2026-11-11T10:47:00Z',
     read: true,
     subject: {
       kind: 'Task',
@@ -346,7 +346,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: maya,
-          at: '2026-11-11T10:47:00',
+          at: '2026-11-11T10:47:00Z',
           text: 'Their IT team needs the 2026 version with the new data residency answers before the pilot starts.',
         },
       ],
@@ -360,7 +360,7 @@ export const notifications: Notification[] = [
     target: 'Q4 forecast',
     reason: 'following',
     preview: 'Commit and best case by region, updated every Monday',
-    at: '2026-11-11T09:15:00',
+    at: '2026-11-11T09:15:00Z',
     read: true,
     subject: {
       kind: 'Report',
@@ -377,7 +377,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: leila,
-          at: '2026-11-11T09:15:00',
+          at: '2026-11-11T09:15:00Z',
           text: 'Your Europe numbers are in. Could you check the Brightwave and Lanetrack lines before Monday’s call?',
         },
       ],
@@ -394,7 +394,7 @@ export const notifications: Notification[] = [
     trail: 'renews in 30 days',
     reason: 'following',
     preview: '$1,180 MRR on Growth · Renews Dec 10',
-    at: '2026-11-10T08:00:00',
+    at: '2026-11-10T08:00:00Z',
     read: true,
     subject: {
       kind: 'Account',
@@ -422,7 +422,7 @@ export const notifications: Notification[] = [
     target: 'Solace Clinics',
     reason: 'assigned',
     preview: 'Account handed over from Amara Nwosu',
-    at: '2026-11-10T15:36:00',
+    at: '2026-11-10T15:36:00Z',
     read: true,
     subject: {
       kind: 'Account',
@@ -441,7 +441,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: hana,
-          at: '2026-11-10T15:36:00',
+          at: '2026-11-10T15:36:00Z',
           text: 'Amara is moving to the partnerships team. Solace is healthy; their next review is in January.',
         },
       ],
@@ -455,7 +455,7 @@ export const notifications: Notification[] = [
     target: 'Kestrel Labs',
     reason: 'mention',
     preview: 'Pricing approved on our side, over to you for the order form.',
-    at: '2026-11-09T16:52:00',
+    at: '2026-11-09T16:52:00Z',
     read: true,
     subject: kestrel,
     context: {
@@ -463,7 +463,7 @@ export const notifications: Notification[] = [
       thread: [
         {
           author: priya,
-          at: '2026-11-09T16:52:00',
+          at: '2026-11-09T16:52:00Z',
           text: '@Nina Alvarez pricing approved on our side, over to you for the order form.',
         },
       ],
@@ -478,7 +478,7 @@ export const notifications: Notification[] = [
     trail: 'to Negotiation',
     reason: 'following',
     preview: 'Proposal → Negotiation · $21,600 a year',
-    at: '2026-11-09T11:20:00',
+    at: '2026-11-09T11:20:00Z',
     read: true,
     subject: brightwave,
     context: { type: 'change', field: 'Stage', from: 'Proposal', to: 'Negotiation' },

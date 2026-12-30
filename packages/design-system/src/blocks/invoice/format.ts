@@ -10,17 +10,21 @@ const date = new Intl.DateTimeFormat(LOCALE, {
   year: 'numeric',
   timeZone: 'UTC',
 });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
+const dayMonth = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'short',
   timeZone: 'UTC',
 });
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
 
 export const formatUsd = (value: number) => usd.format(value);
 export const formatPercent = (rate: number) => percent.format(rate);
 export const formatDate = (iso: string) => date.format(new Date(iso));
 /** Oct 1, 2026, 9:01 AM. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
-/** Oct 1 – 31, 2026. */
-export const formatPeriod = (from: string, to: string) =>
-  date.formatRange(new Date(from), new Date(to));
+export const formatDateTime = (iso: string) =>
+  `${date.format(new Date(iso))}, ${time.format(new Date(iso))}`;
+/** Oct 1 – Oct 31, 2026. */
+export const formatPeriod = (from: string, to: string) => {
+  const start = from.slice(0, 4) === to.slice(0, 4) ? dayMonth : date;
+  return `${start.format(new Date(from))} – ${date.format(new Date(to))}`;
+};

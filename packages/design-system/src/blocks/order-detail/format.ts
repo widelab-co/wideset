@@ -14,11 +14,7 @@ const date = new Intl.DateTimeFormat(LOCALE, {
   year: 'numeric',
   timeZone: 'UTC',
 });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
 const month = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Money is kept in whole cents: 532080 → $5,320.80. */
@@ -32,6 +28,7 @@ export const formatPercent = (rate: number) => percent.format(rate);
 /** Nov 5, 2026. */
 export const formatDate = (iso: string) => date.format(new Date(iso));
 /** Nov 5, 2026, 9:42 AM. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${date.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 /** March 2025. */
 export const formatMonth = (iso: string) => month.format(new Date(iso));

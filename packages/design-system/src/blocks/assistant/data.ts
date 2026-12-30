@@ -30,8 +30,8 @@ export const product = { name: 'Orbit' };
 export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
-/** "Now" on the page (local time): the afternoon after the call. */
-export const NOW = '2026-11-10T14:40';
+/** "Now" on the page (UTC): the afternoon after the call. */
+export const NOW = '2026-11-10T14:40Z';
 
 export type NavLink = {
   id: string;
@@ -75,7 +75,7 @@ export type Activity = {
   actor: Person;
   /** What they did, read after the actor's name. */
   action: string;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
 };
 
@@ -120,28 +120,28 @@ export const deal: Deal = {
       kind: 'call',
       actor: maya,
       action: 'logged the renewal call with Ingrid Solberg and Dana Whitfield',
-      at: '2026-11-10T11:46',
+      at: '2026-11-10T11:46Z',
     },
     {
       id: 'approval',
       kind: 'note',
       actor: priya,
       action: 'approved waiving the onboarding fee',
-      at: '2026-11-10T08:58',
+      at: '2026-11-10T08:58Z',
     },
     {
       id: 'email',
       kind: 'email',
       actor: ingrid,
       action: 'wrote about the revised quote for the 2027 renewal',
-      at: '2026-11-10T08:47',
+      at: '2026-11-10T08:47Z',
     },
     {
       id: 'margin',
       kind: 'note',
       actor: tom,
       action: 'added the margin check for both scenarios',
-      at: '2026-11-10T08:31',
+      at: '2026-11-10T08:31Z',
     },
   ],
 };

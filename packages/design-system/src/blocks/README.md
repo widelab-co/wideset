@@ -126,5 +126,10 @@ centre their panel on a plain white screen.
 - A row that does one thing (opens a task, expands a person) is one target across its whole
   width, with the hover fill on the whole row (in Gantt it runs on into the timeline); never only
   its text.
+- Text reads the same on a server and in every browser, or hydration fails. Every `Intl` formatter
+  names its locale and `timeZone`, sample times say their zone (`2026-11-10T14:30Z`), and a date
+  with a time or a range is joined from single formats (ESLint: `wideset/stable-format`). A block
+  that counts calendar days carries `time-zone.ts`, which holds its zone; the copies stay
+  identical. `src/__tests__/blocks-time-zone.test.tsx` renders every block in two zones.
 - Sample content is static, in `data.ts`. Interactions a starting point needs work (selection,
   tabs, toggles); nothing talks to a server.

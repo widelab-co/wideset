@@ -83,6 +83,11 @@ const AGENT_KIT = [
   'menu-sub.tsx',
   'menu-choice.tsx',
 ];
+const timeZoneSources = import.meta.glob<string>('../blocks/*/time-zone.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const AGENT_CODE_KIT = ['changes-counts.tsx'];
 
 const SHARED = {
@@ -125,6 +130,12 @@ describe('Shared copies', () => {
       for (const copy of copies) expect(copy).toBe(copies[0]);
     },
   );
+
+  it('keeps time-zone.ts identical in every block that carries it', () => {
+    const [first, ...copies] = Object.values(timeZoneSources);
+    expect(copies).not.toHaveLength(0);
+    expect(new Set([first, ...copies]).size).toBe(1);
+  });
 
   it.each([
     ...AGENT_KIT.map((file) => [file, 'agent-chat']),

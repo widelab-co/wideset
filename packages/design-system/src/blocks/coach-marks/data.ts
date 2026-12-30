@@ -27,7 +27,7 @@ export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
 /** The moment the sample is seen from, so relative dates stay put. */
-export const NOW = new Date('2026-11-10T16:00');
+export const NOW = new Date('2026-11-10T16:00Z');
 
 export type NavLink = {
   id: string;
@@ -74,7 +74,7 @@ export type Customer = {
   mrr: number;
   health: Health;
   owner: OwnerId;
-  /** Local date and time of the last e-mail, call or product event. */
+  /** UTC date and time of the last e-mail, call or product event. */
   lastActivity: string;
 };
 
@@ -140,16 +140,16 @@ const customer = (
 // One customer per line: name, domain, plan, MRR, health, owner, last activity.
 // prettier-ignore
 export const CUSTOMERS: Customer[] = [
-  customer('Halcyon Freight', 'halcyonfreight.com', 'enterprise', 18500, 'healthy', 'jonas', '2026-11-10T15:42'),
-  customer('Atlas Robotics', 'atlasrobotics.io', 'trial', 0, 'healthy', 'tom', '2026-11-10T14:55'),
-  customer('Northwind Health', 'northwindhealth.com', 'business', 2400, 'healthy', 'maya', '2026-11-10T13:05'),
-  customer('Kestrel Analytics', 'kestrel.io', 'business', 3600, 'healthy', 'tom', '2026-11-10T11:30'),
-  customer('Juniper Legal', 'juniperlegal.com', 'business', 1650, 'healthy', 'priya', '2026-11-10T09:12'),
-  customer('Cobalt Security', 'cobaltsec.io', 'enterprise', 8200, 'healthy', 'jonas', '2026-11-10T08:40'),
-  customer('Marlow & Finch', 'marlowfinch.com', 'team', 490, 'at-risk', 'elena', '2026-11-09T17:10'),
-  customer('Tidewater Energy', 'tidewater.energy', 'enterprise', 12800, 'healthy', 'daniel', '2026-11-07T10:15'),
-  customer('Brightline Dental', 'brightlinedental.com', 'team', 690, 'at-risk', 'priya', '2026-10-14T10:20'),
-  customer('Quarry Coffee Co.', 'quarrycoffee.com', 'team', 0, 'churned', 'maya', '2026-09-22T12:00'),
+  customer('Halcyon Freight', 'halcyonfreight.com', 'enterprise', 18500, 'healthy', 'jonas', '2026-11-10T15:42Z'),
+  customer('Atlas Robotics', 'atlasrobotics.io', 'trial', 0, 'healthy', 'tom', '2026-11-10T14:55Z'),
+  customer('Northwind Health', 'northwindhealth.com', 'business', 2400, 'healthy', 'maya', '2026-11-10T13:05Z'),
+  customer('Kestrel Analytics', 'kestrel.io', 'business', 3600, 'healthy', 'tom', '2026-11-10T11:30Z'),
+  customer('Juniper Legal', 'juniperlegal.com', 'business', 1650, 'healthy', 'priya', '2026-11-10T09:12Z'),
+  customer('Cobalt Security', 'cobaltsec.io', 'enterprise', 8200, 'healthy', 'jonas', '2026-11-10T08:40Z'),
+  customer('Marlow & Finch', 'marlowfinch.com', 'team', 490, 'at-risk', 'elena', '2026-11-09T17:10Z'),
+  customer('Tidewater Energy', 'tidewater.energy', 'enterprise', 12800, 'healthy', 'daniel', '2026-11-07T10:15Z'),
+  customer('Brightline Dental', 'brightlinedental.com', 'team', 690, 'at-risk', 'priya', '2026-10-14T10:20Z'),
+  customer('Quarry Coffee Co.', 'quarrycoffee.com', 'team', 0, 'churned', 'maya', '2026-09-22T12:00Z'),
 ];
 
 /** The controls the tour points at, each wrapped in a `TourSpot` on the page. */

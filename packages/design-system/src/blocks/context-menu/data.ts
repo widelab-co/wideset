@@ -60,7 +60,7 @@ export const settingsLinks: NavLink[] = [
 export const helpLink: NavLink = { id: 'help', label: 'Help and support', icon: RiQuestionLine };
 
 /** The moment the sample data is seen from, so relative dates stay put. */
-export const NOW = new Date('2026-11-10T16:00');
+export const NOW = new Date('2026-11-10T16:00Z');
 
 /** Where a customer's page lives, for Copy link and Open in new tab. */
 export const customerUrl = (id: string) => `https://app.orbit.so/lumen-studio/customers/${id}`;
@@ -125,16 +125,16 @@ const customer = (
 // One customer per line: name, domain, owner, health, tags, MRR, last activity.
 // prettier-ignore
 export const CUSTOMERS: Customer[] = [
-  customer('Halcyon Freight', 'halcyonfreight.com', 'jonas', 'healthy', ['key-account'], 18500, '2026-11-10T15:42'),
-  customer('Northwind Health', 'northwindhealth.com', 'maya', 'healthy', ['renewal'], 2400, '2026-11-10T13:05'),
-  customer('Kestrel Analytics', 'kestrel.io', 'tom', 'healthy', ['expansion'], 3600, '2026-11-10T11:30'),
-  customer('Cobalt Security', 'cobaltsec.io', 'daniel', 'healthy', ['key-account'], 8200, '2026-11-10T08:40'),
-  customer('Atlas Robotics', 'atlasrobotics.io', 'priya', 'at-risk', [], 1200, '2026-11-09T14:55'),
-  customer('Juniper Legal', 'juniperlegal.com', 'elena', 'healthy', [], 1650, '2026-11-09T09:12'),
-  customer('Tidewater Energy', 'tidewater.energy', 'jonas', 'healthy', ['key-account', 'expansion'], 12800, '2026-11-07T10:15'),
-  customer('Sable Insurance', 'sableinsurance.com', 'nina', 'at-risk', ['renewal'], 9600, '2026-11-06T10:05'),
-  customer('Fernhill Schools', 'fernhillschools.org', 'daniel', 'healthy', [], 890, '2026-11-04T16:30'),
-  customer('Marlow & Finch', 'marlowfinch.com', 'leo', 'at-risk', ['follow-up'], 490, '2026-10-28T17:10'),
+  customer('Halcyon Freight', 'halcyonfreight.com', 'jonas', 'healthy', ['key-account'], 18500, '2026-11-10T15:42Z'),
+  customer('Northwind Health', 'northwindhealth.com', 'maya', 'healthy', ['renewal'], 2400, '2026-11-10T13:05Z'),
+  customer('Kestrel Analytics', 'kestrel.io', 'tom', 'healthy', ['expansion'], 3600, '2026-11-10T11:30Z'),
+  customer('Cobalt Security', 'cobaltsec.io', 'daniel', 'healthy', ['key-account'], 8200, '2026-11-10T08:40Z'),
+  customer('Atlas Robotics', 'atlasrobotics.io', 'priya', 'at-risk', [], 1200, '2026-11-09T14:55Z'),
+  customer('Juniper Legal', 'juniperlegal.com', 'elena', 'healthy', [], 1650, '2026-11-09T09:12Z'),
+  customer('Tidewater Energy', 'tidewater.energy', 'jonas', 'healthy', ['key-account', 'expansion'], 12800, '2026-11-07T10:15Z'),
+  customer('Sable Insurance', 'sableinsurance.com', 'nina', 'at-risk', ['renewal'], 9600, '2026-11-06T10:05Z'),
+  customer('Fernhill Schools', 'fernhillschools.org', 'daniel', 'healthy', [], 890, '2026-11-04T16:30Z'),
+  customer('Marlow & Finch', 'marlowfinch.com', 'leo', 'at-risk', ['follow-up'], 490, '2026-10-28T17:10Z'),
 ];
 
 /** The row the menu is open on when the screen loads. */

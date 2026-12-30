@@ -135,22 +135,22 @@ export const chat: ChatMessage[] = [
   {
     id: 'chat-1',
     authorId: 'ingrid',
-    at: '2026-11-10T11:17',
+    at: '2026-11-10T11:17Z',
     text: 'The renewal is on Thursday’s agenda as item 3.',
   },
   {
     id: 'chat-2',
     authorId: 'jonas',
-    at: '2026-11-10T11:19',
+    at: '2026-11-10T11:19Z',
     text: 'Thank you, Ingrid. The revised quote follows today.',
   },
   {
     id: 'chat-3',
     authorId: 'dana',
-    at: '2026-11-10T11:24',
+    at: '2026-11-10T11:24Z',
     text: 'Could the 12 new seats be ready in December? We want to train the dispatchers before they go live.',
   },
 ];
 
-/** The moment a message sent now is stamped with (local time). */
-export const NOW = '2026-11-10T11:29';
+/** The moment a message sent now is stamped with (UTC). */
+export const NOW = '2026-11-10T11:29Z';

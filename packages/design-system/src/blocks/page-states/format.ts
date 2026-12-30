@@ -1,5 +1,6 @@
-// One locale for the whole screen; swap it for the user's.
+// One locale and time zone for the whole screen; swap them for the user's.
 const LOCALE = 'en-US';
+const ZONE = 'UTC';
 
 const usd = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
@@ -13,7 +14,7 @@ const date = new Intl.DateTimeFormat(LOCALE, {
   year: 'numeric',
   timeZone: 'UTC',
 });
-const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short' });
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZONE });
 
 /** $222,000: deal values are whole dollars. */
 export const formatUsd = (value: number) => usd.format(value);

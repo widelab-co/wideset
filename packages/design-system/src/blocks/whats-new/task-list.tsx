@@ -5,6 +5,7 @@ import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import type { Task } from './data';
 import { formatTime } from './format';
+import { dayOf } from './time-zone';
 
 /** A row of the list: 44px, a step taller than the table's under it, on the same lines and inset. */
 const ROW = 'h-ws-17 gap-ws-7 px-ws-9 flex items-center';
@@ -102,7 +103,7 @@ export function TaskList({ tasks, done, today, onDoneChange, onAdd }: TaskListPr
       key={task.id}
       task={task}
       done={isDone}
-      overdue={!isDone && task.due !== undefined && task.due.slice(0, 10) < today}
+      overdue={!isDone && task.due !== undefined && dayOf(task.due) < today}
       checkboxId={checkboxId(task)}
       onDoneChange={(value) => {
         moved.current = checkboxId(task);

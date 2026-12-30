@@ -10,16 +10,13 @@ const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',
   timeZone: 'UTC',
 });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+const fullDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: 'UTC' });
 const number = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 const usd = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
   currency: 'USD',
   notation: 'compact',
+  minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 });
 const percent = new Intl.NumberFormat(LOCALE, { style: 'percent' });
@@ -36,7 +33,8 @@ export const formatModified = (iso: string) => {
 };
 
 /** Nov 10, 2026, 9:12 AM: the full moment. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${fullDate.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 
 /** "Just now", "Today, 9:40 AM": when a comment was posted. */
 export const formatPosted = (iso: string) => (iso === NOW ? 'Just now' : formatModified(iso));

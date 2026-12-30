@@ -10,7 +10,7 @@ import { codeGroups as sessions, withThread } from './canon';
   in the sidebar says so too. Everything else is the canon's.
 */
 
-export const NOW = '2026-11-10T11:24:00';
+export const NOW = '2026-11-10T11:24:00Z';
 
 /** The canon's sessions, as they stand at this hour. */
 export const codeGroups = withThread(sessions, 'csv-export', (thread) => ({
@@ -91,7 +91,7 @@ export const repositories: Repository[] = [
         state: 'needs-you',
         branch: 'fix/vat-rounding',
         last: 'Asked to run `pnpm db:migrate --dry-run`',
-        lastAt: '2026-11-10T11:18:00',
+        lastAt: '2026-11-10T11:18:00Z',
         minutes: 4,
         request: {
           kind: 'approval',
@@ -111,7 +111,7 @@ export const repositories: Repository[] = [
         state: 'needs-you',
         branch: 'fix/calendar-sync-clock',
         last: 'Found it: the test crosses midnight UTC',
-        lastAt: '2026-11-10T11:02:00',
+        lastAt: '2026-11-10T11:02:00Z',
         minutes: 3,
         request: {
           kind: 'question',
@@ -126,7 +126,7 @@ export const repositories: Repository[] = [
         branch: 'feature/bookings-csv-export',
         pullRequest: { number: 482, state: 'Draft', checks: { total: 5, failed: 1 } },
         last: 'Handed the failing E2E test to a subagent',
-        lastAt: '2026-11-10T11:21:00',
+        lastAt: '2026-11-10T11:21:00Z',
         minutes: 47,
       },
       {
@@ -136,7 +136,7 @@ export const repositories: Repository[] = [
         child: true,
         branch: 'feature/bookings-csv-export',
         last: 'Ran `pnpm test:e2e bookings`: 1 failed',
-        lastAt: '2026-11-10T11:23:00',
+        lastAt: '2026-11-10T11:23:00Z',
         minutes: 3,
       },
       {
@@ -145,7 +145,7 @@ export const repositories: Repository[] = [
         state: 'paused',
         branch: 'refactor/room-to-space',
         last: 'Usage limit reached; resumes at 4:00 PM',
-        lastAt: '2026-11-10T10:09:00',
+        lastAt: '2026-11-10T10:09:00Z',
         minutes: 72,
       },
       {
@@ -155,7 +155,7 @@ export const repositories: Repository[] = [
         branch: 'feature/bookings-room-filter',
         pullRequest: { number: 476, state: 'Merged', checks: { total: 5, failed: 0 } },
         last: 'Answered the last review comment',
-        lastAt: '2026-11-09T16:40:00',
+        lastAt: '2026-11-09T16:40:00Z',
         minutes: 26,
       },
     ],
@@ -170,7 +170,7 @@ export const repositories: Repository[] = [
         state: 'failed',
         branch: 'chore/next-16',
         last: 'Build failed on `next-image-export`',
-        lastAt: '2026-11-10T09:31:00',
+        lastAt: '2026-11-10T09:31:00Z',
         minutes: 9,
       },
       {
@@ -179,7 +179,7 @@ export const repositories: Repository[] = [
         state: 'done',
         branch: 'feature/hub-2-pricing',
         last: 'Added Hub 2 at $349 with the trade-in line',
-        lastAt: '2026-11-10T08:47:00',
+        lastAt: '2026-11-10T08:47:00Z',
         minutes: 18,
       },
     ],

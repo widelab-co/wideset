@@ -11,11 +11,6 @@ const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   timeZone: 'UTC',
 });
 const day = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: 'UTC' });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
 const number = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 
 /** Whole calendar days between a date and today (UTC). */
@@ -32,7 +27,8 @@ export const formatModified = (iso: string) => {
 };
 
 /** Nov 10, 2026, 9:41 AM: the full moment, for a title attribute. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${day.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 
 /** 312 MB, 1.4 MB, 86 KB: binary units, as file managers show them. */
 export const formatSize = (bytes: number) => {

@@ -27,8 +27,8 @@ export const product = { name: 'Orbit' };
 export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
-/** The sample is frozen at this moment (local time). */
-export const NOW_AT = '2026-11-10T14:30';
+/** The sample is frozen at this moment (UTC). */
+export const NOW_AT = '2026-11-10T14:30Z';
 export const NOW = new Date(NOW_AT);
 
 export type NavLink = {
@@ -79,7 +79,7 @@ export type Comment = { id: string; author: Person; at: string; text: string };
 export type Post = {
   id: string;
   author: Person;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
   text: string;
   /** Oldest first. */
@@ -100,25 +100,25 @@ export const posts: Post[] = [
   {
     id: 'juniper-security',
     author: jonas,
-    at: '2026-11-10T13:55',
+    at: '2026-11-10T13:55Z',
     text: 'Juniper Legal signed off on the security review this morning. Their partners have the order form and I expect a signature by Friday. Thanks to Priya for turning the questionnaire around in a day.',
     comments: [
       {
         id: 'c1',
         author: priya,
-        at: '2026-11-10T13:58',
+        at: '2026-11-10T13:58Z',
         text: 'Glad it helped. Their security lead said it was the quickest review they have had.',
       },
       {
         id: 'c2',
         author: tom,
-        at: '2026-11-10T14:04',
+        at: '2026-11-10T14:04Z',
         text: 'Does Friday still hold if they ask for changes to the DPA?',
       },
       {
         id: 'c3',
         author: leo,
-        at: '2026-11-10T14:12',
+        at: '2026-11-10T14:12Z',
         text: 'If the DPA stalls, their general counsel gave me her personal mobile: +1 415 555 0136. She said to call any time, evenings too.',
       },
     ],
@@ -126,14 +126,14 @@ export const posts: Post[] = [
   {
     id: 'tidewater-onboarding',
     author: nina,
-    at: '2026-11-09T16:40',
+    at: '2026-11-09T16:40Z',
     text: 'Tidewater Energy finished onboarding two weeks early and all 60 seats are active. If you are talking to other energy companies, their procurement lead is happy to take a reference call.',
     comments: [],
   },
   {
     id: 'forecast-walkthrough',
     author: daniel,
-    at: '2026-11-06T11:15',
+    at: '2026-11-06T11:15Z',
     text: 'I recorded a ten-minute walkthrough of the new forecast view for anyone running a demo this week. It covers the commit and best-case columns and how to filter by owner.',
     comments: [],
   },

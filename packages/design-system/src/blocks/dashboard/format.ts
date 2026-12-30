@@ -13,6 +13,7 @@ const usdCompact = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
   currency: CURRENCY,
   notation: 'compact',
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
 const count = new Intl.NumberFormat(LOCALE);
@@ -50,6 +51,10 @@ export const formatShare = (value: number) => share.format(value);
 export const formatPoints = (value: number) => `${points.format(Math.abs(value) * 100)} pts`;
 export const formatDay = (dayNumber: number) => day.format(dateOf(dayNumber));
 export const formatMonth = (dayNumber: number) => month.format(dateOf(dayNumber));
-/** `Nov 1 – 10, 2026`, or one day: `Nov 10, 2026`. */
-export const formatRange = (from: number, to: number) =>
-  from === to ? fullDay.format(dateOf(from)) : fullDay.formatRange(dateOf(from), dateOf(to));
+/** `Nov 1 – Nov 10, 2026`, or one day: `Nov 10, 2026`. */
+export const formatRange = (from: number, to: number) => {
+  const [first, last] = [dateOf(from), dateOf(to)];
+  if (from === to) return fullDay.format(last);
+  const start = first.getUTCFullYear() === last.getUTCFullYear() ? day : fullDay;
+  return `${start.format(first)} – ${fullDay.format(last)}`;
+};

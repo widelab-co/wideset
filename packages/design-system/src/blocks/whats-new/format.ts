@@ -1,3 +1,5 @@
+import { dayOf, daysBetween, ZONE } from './time-zone';
+
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
 
@@ -20,12 +22,12 @@ const monthDay = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',
   timeZone: 'UTC',
 });
-// Times are local (`2026-11-10T11:30`, no zone): parsed and formatted in the reader's zone, so
-// the clock on screen is the one in the data.
-const time = new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' });
+const time = new Intl.DateTimeFormat(LOCALE, {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: ZONE,
+});
 const relative = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
-
-const DAY = 86_400_000;
 
 /** November 6, 2026: the day an update shipped. */
 export const formatDate = (iso: string) => fullDate.format(new Date(iso));
@@ -38,9 +40,8 @@ export const formatTime = (iso: string) => time.format(new Date(iso));
 
 /** A day as the week reads it: `Today`, `Tomorrow`, then `Thu, Nov 12`. */
 export function formatDay(iso: string, today: string) {
-  const day = iso.slice(0, 10);
-  const away = (Date.parse(day) - Date.parse(today)) / DAY;
-  if (away < 0 || away > 1) return shortDay.format(new Date(day));
+  const away = daysBetween(today, iso);
+  if (away < 0 || away > 1) return shortDay.format(new Date(dayOf(iso)));
   const text = relative.format(away, 'day');
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

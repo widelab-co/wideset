@@ -32,8 +32,12 @@ text-ws-static-subtle`, not in its own narrow column.
 
 ## Numbers
 
-- Format with `Intl.NumberFormat` and `Intl.DateTimeFormat` in the user's locale; never build
-  strings by hand.
+- Format with `Intl.NumberFormat` and `Intl.DateTimeFormat` in the user's locale and time zone, both
+  named in every formatter: left out, the server uses its own and hydration fails. Never build a
+  number or a date by hand.
+- Join a date with a time (`${date}, ${time}`) and the ends of a range (`${from} – ${to}`) from two
+  formatted values. `dateStyle` with `timeStyle`, `formatRange` and `timeZoneName` read differently
+  in Node, Chrome and Safari.
 - Round to what the reader can use: £18,420 on a dashboard, £18,420.36 on an invoice.
 - Dates: relative for the last few days ("12 min ago", "Yesterday"), absolute after that; the
   absolute value in a `title` or Tooltip when relative is shown.

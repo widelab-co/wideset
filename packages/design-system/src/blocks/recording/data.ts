@@ -29,7 +29,7 @@ export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
 /** "Now" for the relative times on the page: the afternoon after the call. */
-export const NOW = new Date('2026-11-10T15:00');
+export const NOW = new Date('2026-11-10T15:00Z');
 
 export type NavLink = {
   id: string;
@@ -82,7 +82,7 @@ export const speakers = [maya, oskar];
 export const call = {
   title: 'Discovery call with Atlas Robotics',
   customer: 'Atlas Robotics',
-  startedAt: '2026-11-10T11:30',
+  startedAt: '2026-11-10T11:30Z',
   /** Seconds. */
   duration: 1584,
   deal: { id: 'atlas-two-site-rollout', name: 'Two-site rollout' },
@@ -217,21 +217,21 @@ export const comments: Comment[] = [
     id: 'jonas-halcyon',
     author: jonas,
     at: 400,
-    postedAt: '2026-11-10T13:05',
+    postedAt: '2026-11-10T13:05Z',
     text: 'Halcyon is the right story here. I can join the demo and walk through their rollout.',
   },
   {
     id: 'priya-sso',
     author: priya,
     at: 680,
-    postedAt: '2026-11-10T13:40',
+    postedAt: '2026-11-10T13:40Z',
     text: 'I will ask security to have the pack ready before the 19th.',
   },
   {
     id: 'tom-trial',
     author: tom,
     at: 1038,
-    postedAt: '2026-11-10T14:10',
+    postedAt: '2026-11-10T14:10Z',
     text: 'Denver first fits their trial. I will extend it to the end of the month.',
   },
 ];

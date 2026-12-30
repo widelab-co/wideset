@@ -1,5 +1,9 @@
+// One time zone for the whole screen; swap it for the user's.
+const ZONE = 'UTC';
+
 const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
-const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: ZONE });
+const time = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: ZONE });
 
 /** How long ago, in the largest unit that fits: "Just now", "6 minutes ago", "2 hours ago", "yesterday". */
 export const formatAgo = (iso: string, now: string) => {
@@ -11,7 +15,8 @@ export const formatAgo = (iso: string, now: string) => {
 };
 
 /** The full date and time, for the title of a relative one. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${fullDate.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 
 /** How long a session has run: "4m", "1h 12m". */
 export const formatRunTime = (minutes: number) =>

@@ -5,6 +5,6 @@ const TIME = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Europe/Berlin',
 });
 
-/** A booking's hours as the page shows them: `10:00 – 10:30 AM`. */
+/** A booking's hours as the page shows them: `10:00 AM – 10:30 AM`. */
 export const formatTimeRange = (start: string, end: string) =>
-  TIME.formatRange(new Date(start), new Date(end));
+  `${TIME.format(new Date(start))} – ${TIME.format(new Date(end))}`;

@@ -1,22 +1,25 @@
 import { NOW } from './data';
+import { daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
-const DAY = 24 * 60 * 60_000;
 
-const time = new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' });
-const fullDay = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', month: 'long', day: 'numeric' });
-const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
-
-const startOfDay = (value: Date) =>
-  new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
-
-/** The calendar day of a local date and time: what the thread is grouped by. */
-export const dayOf = (iso: string) => iso.slice(0, 10);
+const time = new Intl.DateTimeFormat(LOCALE, {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: ZONE,
+});
+const fullDay = new Intl.DateTimeFormat(LOCALE, {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  timeZone: ZONE,
+});
+const fullDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: ZONE });
 
 /** The day over a group of messages: "Today", "Yesterday", "Friday, November 6". */
 export function formatDay(iso: string) {
-  const days = Math.round((startOfDay(new Date(NOW)) - startOfDay(new Date(iso))) / DAY);
+  const days = daysBetween(iso, NOW);
   if (days === 0) return 'Today';
   return days === 1 ? 'Yesterday' : fullDay.format(new Date(iso));
 }
@@ -25,4 +28,5 @@ export function formatDay(iso: string) {
 export const formatTime = (iso: string) => time.format(new Date(iso));
 
 /** The exact moment, for the `title` beside a short time. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${fullDate.format(new Date(iso))}, ${time.format(new Date(iso))}`;

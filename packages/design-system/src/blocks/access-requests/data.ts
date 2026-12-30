@@ -23,7 +23,7 @@ import {
 */
 
 /** The sample's clock: every relative date on the page is measured from here. */
-export const NOW = new Date('2026-11-10T14:30:00');
+export const NOW = new Date('2026-11-10T14:30:00Z');
 
 /** The product is Orbit; the workspace people ask to join is Lumen Studio. */
 export const product = { name: 'Orbit' };
@@ -111,7 +111,7 @@ export const requests: AccessRequest[] = [
     email: 'aiko@lumenstudio.co',
     note: 'Sales development, joining Jonas Weber’s team',
     source: 'Signed up with a lumenstudio.co e-mail',
-    requested: '2026-11-10T12:05:00',
+    requested: '2026-11-10T12:05:00Z',
   },
   {
     id: 'rafael',
@@ -120,7 +120,7 @@ export const requests: AccessRequest[] = [
     email: 'rafael@lumenstudio.co',
     note: 'Account executive in the Lisbon office',
     source: 'Signed up with a lumenstudio.co e-mail',
-    requested: '2026-11-10T09:40:00',
+    requested: '2026-11-10T09:40:00Z',
   },
   {
     id: 'hannah',
@@ -129,7 +129,7 @@ export const requests: AccessRequest[] = [
     email: 'hannah@marlowfinch.co',
     note: 'Marlow & Finch’s account lead, for the renewal',
     source: 'Through Priya Raman’s invite link',
-    requested: '2026-11-09T16:20:00',
+    requested: '2026-11-09T16:20:00Z',
   },
   {
     id: 'omar',
@@ -138,7 +138,7 @@ export const requests: AccessRequest[] = [
     email: 'omar@kestrelanalytics.io',
     note: 'Reviewing the Q4 forecast with Tom Becker',
     source: 'Through Tom Becker’s invite link',
-    requested: '2026-11-08T11:15:00',
+    requested: '2026-11-08T11:15:00Z',
   },
   {
     id: 'lucy',
@@ -147,7 +147,7 @@ export const requests: AccessRequest[] = [
     email: 'lucy@fenwickadvisory.co',
     note: 'Pricing consultant working with Elena Silva',
     source: 'Asked from the sign-in page',
-    requested: '2026-11-06T10:30:00',
+    requested: '2026-11-06T10:30:00Z',
   },
 ];
 
@@ -157,28 +157,28 @@ export const invitations: Invitation[] = [
     email: 'grace@lumenstudio.co',
     role: 'member',
     invitedBy: 'Maya Okafor',
-    sent: '2026-11-09T10:12:00',
+    sent: '2026-11-09T10:12:00Z',
   },
   {
     id: 'felix',
     email: 'felix@lumenstudio.co',
     role: 'admin',
     invitedBy: 'Jonas Weber',
-    sent: '2026-11-07T15:40:00',
+    sent: '2026-11-07T15:40:00Z',
   },
   {
     id: 'ines',
     email: 'ines@atlasrobotics.com',
     role: 'viewer',
     invitedBy: 'Daniel Reyes',
-    sent: '2026-11-01T09:05:00',
+    sent: '2026-11-01T09:05:00Z',
   },
   {
     id: 'samuel',
     email: 'samuel@lumenstudio.co',
     role: 'member',
     invitedBy: 'Maya Okafor',
-    sent: '2026-10-28T13:30:00',
+    sent: '2026-10-28T13:30:00Z',
   },
 ];
 
@@ -189,7 +189,7 @@ export const blocked: BlockedPerson[] = [
     initials: 'VL',
     email: 'victor@quillmetrics.io',
     blockedBy: 'Jonas Weber',
-    blocked: '2026-10-21T11:00:00',
+    blocked: '2026-10-21T11:00:00Z',
     reason: 'Works for a competitor; asked to join twice',
   },
   {
@@ -198,7 +198,7 @@ export const blocked: BlockedPerson[] = [
     initials: 'DW',
     email: 'dana@lumenstudio.co',
     blockedBy: 'Maya Okafor',
-    blocked: '2026-09-30T17:20:00',
+    blocked: '2026-09-30T17:20:00Z',
     reason: 'Left Lumen Studio in September',
   },
 ];

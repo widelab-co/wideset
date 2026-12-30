@@ -28,8 +28,8 @@ export const product = { name: 'Orbit' };
 export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
-/** The sample is frozen at this moment (local time). */
-export const NOW = '2026-11-10T09:12';
+/** The sample is frozen at this moment (UTC). */
+export const NOW = '2026-11-10T09:12Z';
 
 export type NavLink = {
   id: string;
@@ -134,7 +134,7 @@ export type Reaction = {
 export type Message = {
   id: string;
   author: Person;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
   text: string;
   /** A file shared with the message. */
@@ -194,32 +194,32 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-1',
         author: jonas,
-        at: '2026-11-09T16:52',
+        at: '2026-11-09T16:52Z',
         text: 'Ingrid just asked whether we can waive the onboarding fee for the 12 new seats. Their dispatchers are already trained.',
       },
       {
         id: 'halcyon-2',
         author: jonas,
-        at: '2026-11-09T16:53',
+        at: '2026-11-09T16:53Z',
         text: 'Their finance committee meets on Thursday at 10:00, so the quote has to be with her by Wednesday noon.',
       },
       {
         id: 'halcyon-3',
         author: priya,
-        at: '2026-11-09T17:10',
+        at: '2026-11-09T17:10Z',
         text: 'The two-year price is approved at 8 percent under list. For the fee I need a margin check before I sign off.',
         reactions: [{ kind: 'like', count: 2, mine: true }],
       },
       {
         id: 'halcyon-4',
         author: me,
-        at: '2026-11-09T17:24',
+        at: '2026-11-09T17:24Z',
         text: 'Thanks, Priya. I will build the quote on that price and leave the fee line open until you confirm.',
       },
       {
         id: 'halcyon-5',
         author: tom,
-        at: '2026-11-10T08:31',
+        at: '2026-11-10T08:31Z',
         text: marginNote,
         file: { name: 'halcyon-renewal-margin.xlsx', size: '48 KB' },
         reactions: [
@@ -230,20 +230,20 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-6',
         author: priya,
-        at: '2026-11-10T08:58',
+        at: '2026-11-10T08:58Z',
         text: 'Approved on that basis. Maya, you can waive the fee.',
         quote: { author: tom, text: marginNote },
       },
       {
         id: 'halcyon-7',
         author: jonas,
-        at: '2026-11-10T09:04',
+        at: '2026-11-10T09:04Z',
         text: 'Ingrid wrote again this morning. She is at her desk until noon if you want to walk her through it.',
       },
       {
         id: 'halcyon-8',
         author: jonas,
-        at: '2026-11-10T09:05',
+        at: '2026-11-10T09:05Z',
         text: 'Does the quote go out today?',
       },
     ],
@@ -261,26 +261,26 @@ export const conversations: Conversation[] = [
       {
         id: 'desk-1',
         author: daniel,
-        at: '2026-11-09T15:12',
+        at: '2026-11-09T15:12Z',
         text: 'Marlow & Finch want eight more seats for their Lisbon office on the renewal form. Same discount?',
       },
       {
         id: 'desk-2',
         author: priya,
-        at: '2026-11-09T15:40',
+        at: '2026-11-09T15:40Z',
         text: 'Same 10 percent, as long as they sign before the end of the month.',
         reactions: [{ kind: 'done', count: 1, mine: false }],
       },
       {
         id: 'desk-3',
         author: priya,
-        at: '2026-11-10T08:20',
+        at: '2026-11-10T08:20Z',
         text: 'Two approvals are waiting on me this morning. Both go out before lunch.',
       },
       {
         id: 'desk-4',
         author: tom,
-        at: '2026-11-10T08:44',
+        at: '2026-11-10T08:44Z',
         text: 'A reminder for this week: any discount above 15 percent needs a margin check from me before it goes out.',
       },
     ],
@@ -297,14 +297,14 @@ export const conversations: Conversation[] = [
       {
         id: 'team-1',
         author: elena,
-        at: '2026-11-09T10:05',
+        at: '2026-11-09T10:05Z',
         text: 'The forecast call moves to 2:00 PM on Wednesday. The link stays the same.',
         reactions: [{ kind: 'seen', count: 5, mine: true }],
       },
       {
         id: 'team-2',
         author: leo,
-        at: '2026-11-10T07:48',
+        at: '2026-11-10T07:48Z',
         text: 'Kestrel Analytics confirmed five people for the demo on Thursday. I will bring the sandbox with their sample data.',
       },
     ],
@@ -321,13 +321,13 @@ export const conversations: Conversation[] = [
       {
         id: 'forecast-1',
         author: nina,
-        at: '2026-11-09T09:30',
+        at: '2026-11-09T09:30Z',
         text: 'Commit is at 82 percent of the target with seven weeks to go.',
       },
       {
         id: 'forecast-2',
         author: elena,
-        at: '2026-11-09T09:41',
+        at: '2026-11-09T09:41Z',
         text: 'Best case reaches 96 percent if Halcyon Freight and Northwind Health both close this month.',
       },
     ],
@@ -336,10 +336,10 @@ export const conversations: Conversation[] = [
     {
       id: 'jonas-1',
       author: jonas,
-      at: '2026-11-10T08:50',
+      at: '2026-11-10T08:50Z',
       text: 'Can you take the Halcyon call if Ingrid wants one? I am with Atlas Robotics until 11:00.',
     },
-    { id: 'jonas-2', author: me, at: '2026-11-10T08:52', text: 'Yes, my morning is free.' },
+    { id: 'jonas-2', author: me, at: '2026-11-10T08:52Z', text: 'Yes, my morning is free.' },
   ]),
   direct(
     priya,
@@ -347,13 +347,13 @@ export const conversations: Conversation[] = [
       {
         id: 'priya-1',
         author: me,
-        at: '2026-11-10T08:36',
+        at: '2026-11-10T08:36Z',
         text: 'Thank you for turning the two-year price around so quickly.',
       },
       {
         id: 'priya-2',
         author: priya,
-        at: '2026-11-10T09:01',
+        at: '2026-11-10T09:01Z',
         text: 'The fee waiver is approved as well. The details are in the channel.',
       },
     ],
@@ -363,13 +363,13 @@ export const conversations: Conversation[] = [
     {
       id: 'tom-1',
       author: me,
-      at: '2026-11-09T17:26',
+      at: '2026-11-09T17:26Z',
       text: 'Could you run the Halcyon margin with and without the onboarding fee?',
     },
     {
       id: 'tom-2',
       author: tom,
-      at: '2026-11-09T17:41',
+      at: '2026-11-09T17:41Z',
       text: 'On it. You will have both first thing tomorrow.',
     },
   ]),
@@ -377,7 +377,7 @@ export const conversations: Conversation[] = [
     {
       id: 'elena-1',
       author: elena,
-      at: '2026-11-06T16:15',
+      at: '2026-11-06T16:15Z',
       text: 'Thank you for covering the Tidewater Energy walkthrough on Tuesday.',
     },
   ]),
@@ -385,7 +385,7 @@ export const conversations: Conversation[] = [
     {
       id: 'nina-1',
       author: nina,
-      at: '2026-11-06T17:02',
+      at: '2026-11-06T17:02Z',
       text: 'I am back on Thursday. Leo has my accounts until then.',
     },
   ]),
