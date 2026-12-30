@@ -37,8 +37,10 @@ import {
   Sidepanel,
   Slider,
   SplitButton,
+  Spreadsheet,
   StatusModal,
   Switch,
+  Table,
   Tabs,
   TextInput,
   Tile,
@@ -518,6 +520,93 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
       <SplitButton.TruncatedText ref={ref}>Save</SplitButton.TruncatedText>
     </SplitButton>
   ),
+  Spreadsheet: (ref) => (
+    <Spreadsheet ref={ref} aria-label="Clients">
+      <Spreadsheet.Body>
+        <Spreadsheet.Row>
+          <Spreadsheet.Cell>Acme</Spreadsheet.Cell>
+        </Spreadsheet.Row>
+      </Spreadsheet.Body>
+    </Spreadsheet>
+  ),
+  SpreadsheetBody: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Body ref={ref}>
+        <Spreadsheet.Row>
+          <Spreadsheet.Cell>Acme</Spreadsheet.Cell>
+        </Spreadsheet.Row>
+      </Spreadsheet.Body>
+    </Spreadsheet>
+  ),
+  SpreadsheetCell: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Body>
+        <Spreadsheet.Row>
+          <Spreadsheet.Cell ref={ref}>Acme</Spreadsheet.Cell>
+        </Spreadsheet.Row>
+      </Spreadsheet.Body>
+    </Spreadsheet>
+  ),
+  SpreadsheetColumnHeader: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Head>
+        <Spreadsheet.Row>
+          <Spreadsheet.ColumnHeader ref={ref}>Client</Spreadsheet.ColumnHeader>
+        </Spreadsheet.Row>
+      </Spreadsheet.Head>
+    </Spreadsheet>
+  ),
+  SpreadsheetColumnHeaderIcon: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Head>
+        <Spreadsheet.Row>
+          <Spreadsheet.ColumnHeader>
+            <Spreadsheet.ColumnHeaderIcon ref={ref} icon={RiCheckLine} />
+            Client
+          </Spreadsheet.ColumnHeader>
+        </Spreadsheet.Row>
+      </Spreadsheet.Head>
+    </Spreadsheet>
+  ),
+  SpreadsheetColumnHeaderTrigger: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Head>
+        <Spreadsheet.Row>
+          <Spreadsheet.ColumnHeader>
+            Client
+            <Spreadsheet.ColumnHeaderTrigger ref={ref} aria-label="Client options" />
+          </Spreadsheet.ColumnHeader>
+        </Spreadsheet.Row>
+      </Spreadsheet.Head>
+    </Spreadsheet>
+  ),
+  SpreadsheetHead: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Head ref={ref}>
+        <Spreadsheet.Row>
+          <Spreadsheet.ColumnHeader>Client</Spreadsheet.ColumnHeader>
+        </Spreadsheet.Row>
+      </Spreadsheet.Head>
+    </Spreadsheet>
+  ),
+  SpreadsheetRow: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Body>
+        <Spreadsheet.Row ref={ref}>
+          <Spreadsheet.Cell>Acme</Spreadsheet.Cell>
+        </Spreadsheet.Row>
+      </Spreadsheet.Body>
+    </Spreadsheet>
+  ),
+  SpreadsheetRowHeader: (ref) => (
+    <Spreadsheet aria-label="Clients">
+      <Spreadsheet.Body>
+        <Spreadsheet.Row>
+          <Spreadsheet.RowHeader ref={ref}>1</Spreadsheet.RowHeader>
+        </Spreadsheet.Row>
+      </Spreadsheet.Body>
+    </Spreadsheet>
+  ),
   StatusModalContent: (ref) => (
     <StatusModal open>
       <StatusModal.Content ref={ref}>
@@ -540,6 +629,80 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
     <Switch>
       <Switch.Label ref={ref}>Email</Switch.Label>
     </Switch>
+  ),
+  Table: (ref) => (
+    <Table ref={ref}>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>Acme</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  ),
+  TableBody: (ref) => (
+    <Table>
+      <Table.Body ref={ref}>
+        <Table.Row>
+          <Table.Cell>Acme</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  ),
+  TableCell: (ref) => (
+    <Table>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell ref={ref}>Acme</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  ),
+  TableCellDescription: (ref) => (
+    <Table>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>
+            Acme<Table.CellDescription ref={ref}>Client</Table.CellDescription>
+          </Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  ),
+  TableFoot: (ref) => (
+    <Table>
+      <Table.Foot ref={ref}>
+        <Table.Row>
+          <Table.Cell>Total</Table.Cell>
+        </Table.Row>
+      </Table.Foot>
+    </Table>
+  ),
+  TableHead: (ref) => (
+    <Table>
+      <Table.Head ref={ref}>
+        <Table.Row>
+          <Table.Header>Client</Table.Header>
+        </Table.Row>
+      </Table.Head>
+    </Table>
+  ),
+  TableHeader: (ref) => (
+    <Table>
+      <Table.Head>
+        <Table.Row>
+          <Table.Header ref={ref}>Client</Table.Header>
+        </Table.Row>
+      </Table.Head>
+    </Table>
+  ),
+  TableRow: (ref) => (
+    <Table>
+      <Table.Body>
+        <Table.Row ref={ref}>
+          <Table.Cell>Acme</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
   ),
   TabsItem: (ref) => (
     <Tabs defaultValue="a">
@@ -718,12 +881,15 @@ class LoadedImage {
 }
 
 describe('ref as a prop', () => {
+  const consoleError = vi.spyOn(console, 'error');
+
   beforeAll(() => {
     vi.stubGlobal('Image', LoadedImage);
   });
 
   afterAll(() => {
     vi.unstubAllGlobals();
+    consoleError.mockRestore();
   });
 
   it('finds the public components', () => {
@@ -748,4 +914,11 @@ describe('ref as a prop', () => {
       expect(element?.getAttribute('data-slot')).toBe(REF_TARGET[name] ?? kebab(name));
     },
   );
+
+  it('renders every component where HTML allows its element', () => {
+    const misplaced = consoleError.mock.calls.filter(([message]) =>
+      String(message).includes('hydration error'),
+    );
+    expect(misplaced).toEqual([]);
+  });
 });
