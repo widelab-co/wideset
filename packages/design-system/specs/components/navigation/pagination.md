@@ -81,8 +81,8 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 - The root is a `nav` landmark labelled by `navigationAriaLabel`; give it a specific label when
   a page has more than one ("Invoices pages").
 - The current page carries `aria-current="page"`; arrow buttons have their own names.
-- The rows-per-page select is named by its visible label, the `overflow` page select by
-  `currentPageAriaLabel` ("Page").
+- The rows-per-page select is named by its visible label, so don't leave that empty; the
+  `overflow` page select is named by `currentPageAriaLabel` ("Page").
 
 ## Do / Don't
 

@@ -21,7 +21,7 @@ export type PaginationProps = ComponentProps<'nav'> &
     defaultItemsPerPage?: number;
     /** Called whenever the rows-per-page selection changes. */
     onChangeItemsPerPage?: (itemsPerPage: number) => void;
-    /** Visible label shown before the rows-per-page select. */
+    /** Visible label shown before the rows-per-page select. It is also the select's accessible name, so don't leave it empty. */
     rowsPerPageLabel?: string;
     /** Visible previous button label in overflow mode. */
     prevLabel?: string;
@@ -52,7 +52,7 @@ export type PaginationProps = ComponentProps<'nav'> &
 /** The control choosing how many rows appear on a page. */
 export type PaginationRowsPerPageProps = ComponentProps<'div'> &
   MotionProps & {
-    /** Optional override for the rows-per-page label. */
+    /** Optional override for the rows-per-page label. It is also the select's accessible name, so don't leave it empty. */
     label?: string;
     /** Optional override for the selectable rows-per-page options. */
     options?: number[];
