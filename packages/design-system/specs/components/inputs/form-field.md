@@ -110,8 +110,8 @@ Set the control's `variant="danger"` when you also want its error styling.
   `aria-describedby` is kept next to the field's message. Without `asChild`,
   `FormField.Control` is a `div` for your own layout (an input beside a button), and the Wideset
   controls inside connect themselves.
-- Only Wideset controls and `FormField.Control` take the control's place. Any other element
-  written directly in the field lands out of place, with no error.
+- Any other element written directly in the field is placed like a control, but nothing connects
+  it to the label or the message.
 - Only the first control in a field connects to the label. For several inputs under one label,
   use `WrapperComponent="fieldset"`, name it with the label's `id`, and give each input an
   `aria-label`.
