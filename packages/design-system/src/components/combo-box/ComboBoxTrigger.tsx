@@ -25,7 +25,8 @@ import { comboBoxClearButtonVariants } from './ComboBoxTrigger.variants';
 
 const ComboBoxTrigger = ({ ref, ...triggerProps }: ComboBoxTriggerProps) => {
   const rootProps = useContext(ComboBoxRootPropsContext);
-  const composedRef = useComposedRefs(rootProps?.ref, ref);
+  const context = useComboBoxContext();
+  const composedRef = useComposedRefs(rootProps?.ref, ref, context.triggerRef);
   const {
     children,
     className,
@@ -59,7 +60,6 @@ const ComboBoxTrigger = ({ ref, ...triggerProps }: ComboBoxTriggerProps) => {
     className: cn(rootProps?.className, triggerProps.className),
     ref: composedRef,
   };
-  const context = useComboBoxContext();
   const motion = useDefaultMotion(defaultMotion ?? context.motion);
   const internalInputRef = useRef<HTMLInputElement>(null);
   const isOpen = open ?? context.open;

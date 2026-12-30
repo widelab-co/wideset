@@ -20,6 +20,7 @@ export const ComboBoxPopup = ({ className, defaultMotion, ...props }: ComboBoxPo
         'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
         className,
       )}
+      onEscapeKeyDown={(event) => event.preventDefault()}
       onOpenAutoFocus={(event) => event.preventDefault()}
       onCloseAutoFocus={(event) => event.preventDefault()}
       {...props}

@@ -7,7 +7,7 @@
 
 A composed `Select` or `ComboBox` no longer drops its `ref`, `className`, `size`, `preset`, `variant`, `placeholder`, `disabled` and HTML props: the trigger takes them, and the same prop on the trigger wins.
 
-`ComboBox` has a `filter` prop, shows "No results found" when nothing matches (`noResultsLabel`), and has a `ComboBox.Empty` part for composed use.
+`ComboBox` has a `filter` prop, shows "No results found" when nothing matches (`noResultsLabel`), and has a `ComboBox.Empty` part for composed use. Focus returns to the field after a pick, Escape or clearing.
 
 **Breaking:**
 

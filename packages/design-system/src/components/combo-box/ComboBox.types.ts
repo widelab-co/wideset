@@ -177,6 +177,7 @@ export type ComboBoxContextValue = Pick<ComboBoxRootProps, 'options' | 'disallow
     | 'onInputBlur'
   > & {
     contentId: string;
+    triggerRef: React.RefObject<HTMLDivElement | null>;
     onOpenChange: (open: boolean) => void;
     currentValue: string;
     search: string;

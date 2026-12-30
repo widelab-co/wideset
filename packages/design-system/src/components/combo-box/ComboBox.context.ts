@@ -55,6 +55,7 @@ export function useCreateComboBoxContextValue({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = useMemo(
     () => options.find((option) => option.value === currentValue),
@@ -91,6 +92,11 @@ export function useCreateComboBoxContextValue({
     },
     [isOpenControlled, onOpenChange],
   );
+
+  const closeAndFocusTrigger = useCallback(() => {
+    setOpenState(false);
+    triggerRef.current?.focus();
+  }, [setOpenState]);
 
   const setValue = useCallback(
     (nextValue: string) => {
@@ -145,9 +151,9 @@ export function useCreateComboBoxContextValue({
 
       setValue(option.value);
       setSearch('');
-      setOpenState(false);
+      closeAndFocusTrigger();
     },
-    [disabled, setValue, setOpenState],
+    [disabled, setValue, closeAndFocusTrigger],
   );
 
   const handleClear = useCallback(
@@ -158,9 +164,9 @@ export function useCreateComboBoxContextValue({
       setValue('');
       setSearch('');
       onClear?.();
-      setOpenState(false);
+      closeAndFocusTrigger();
     },
-    [setValue, onClear, setOpenState],
+    [setValue, onClear, closeAndFocusTrigger],
   );
 
   const handleInputChange = useCallback(
@@ -236,14 +242,14 @@ export function useCreateComboBoxContextValue({
           ) {
             handleSelect(filteredOptions[highlightedIndex]);
           } else if (!disallowCustomValue) {
-            setOpenState(false);
+            closeAndFocusTrigger();
           }
           break;
         }
         case 'Escape': {
           event.preventDefault();
           setSearch('');
-          setOpenState(false);
+          closeAndFocusTrigger();
           break;
         }
         case 'Tab': {
@@ -257,6 +263,7 @@ export function useCreateComboBoxContextValue({
     },
     [
       isOpen,
+      closeAndFocusTrigger,
       disallowCustomValue,
       filteredOptions,
       getNextEnabledIndex,
@@ -286,6 +293,7 @@ export function useCreateComboBoxContextValue({
     onOpenChange: handleOpenChange,
     options,
     inputRef,
+    triggerRef,
     currentValue,
     search,
     disallowCustomValue,

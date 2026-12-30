@@ -107,7 +107,8 @@ only). `onChange` gets the next string in both modes.
 
 - A `<label htmlFor>` does not reach the combobox. Name it with `aria-label`, or give
   `FormField` an `id` (it lands on the label) and pass that id as `aria-labelledby`.
-- Arrow keys move the highlight, Enter picks, Escape closes and drops the typed filter.
+- Arrow keys move the highlight, Enter picks, Escape closes and drops the typed filter. Focus
+  returns to the field after a pick, Escape or clearing.
 - The clear button is labelled "Clear selection"; translate with `clearSelectionAriaLabel`.
 
 ## Do / Don't

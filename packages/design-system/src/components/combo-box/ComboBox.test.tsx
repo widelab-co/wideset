@@ -507,6 +507,53 @@ describe('ComboBox', () => {
     });
   });
 
+  describe('focus after closing', () => {
+    const openWithKeyboard = async (props?: Partial<React.ComponentProps<typeof ComboBox>>) => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <ComboBox options={options} aria-label="Country" {...props} />
+          <button type="button">Next</button>
+        </>,
+      );
+      await user.tab();
+      await user.keyboard('{ArrowDown}');
+      await waitFor(() => expect(screen.getByRole('combobox', { expanded: true })).toHaveFocus());
+      return user;
+    };
+
+    it.each([
+      ['picking an option', '{Enter}', {}],
+      ['Escape', '{Escape}', {}],
+      ['accepting custom text', 'custom{Enter}', { allowCustomValue: true }],
+    ])('should return to the field after %s', async (_, keys, props) => {
+      const user = await openWithKeyboard(props);
+      await user.keyboard(keys);
+
+      expect(screen.getByRole('combobox', { expanded: false })).toHaveFocus();
+      await user.keyboard('{ArrowDown}');
+      await waitFor(() => expect(screen.getByRole('combobox', { expanded: true })).toHaveFocus());
+    });
+
+    it('should return to the field after clearing', async () => {
+      const user = userEvent.setup();
+      render(<ComboBox options={options} aria-label="Country" defaultValue="usa" clearable />);
+
+      await user.tab();
+      await user.tab();
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('combobox', { name: 'Country' })).toHaveFocus();
+    });
+
+    it('should stay where the user clicked outside', async () => {
+      const user = await openWithKeyboard();
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+
+      expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+    });
+  });
+
   describe('composed empty message', () => {
     it('should show ComboBox.Empty only when nothing matches', async () => {
       const user = userEvent.setup();
