@@ -46,6 +46,10 @@ The classes of all components are in one file, `styles/wideset.css`, which `add`
 safely can. Keep your own styles in another file: once you edit this one, `add` no longer updates
 it on its own. When a component you add looks wrong, see [Update a component](#update-a-component).
 
+Components also share code, such as `lib/wideset/utils.ts` or another component. `add` keeps the
+copies you have. When a new component uses one that differs from the registry's version, `add` lists
+the file and prints the command that updates it, because the project may not compile.
+
 ### 3. Use them
 
 ```tsx

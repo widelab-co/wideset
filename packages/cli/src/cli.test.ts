@@ -19,6 +19,7 @@ import {
 } from './project.mjs';
 import { registryBase, suggest } from './registry.mjs';
 import { assertSafeArgs, SHADCN_VERSION } from './shadcn.mjs';
+import { isSameCode } from './shared-files.mjs';
 import { isUntouched, itemsLosingClasses } from './stylesheets.mjs';
 
 // Files as `npm create vite@latest -- --template react-ts` writes them (create-vite 9).
@@ -738,6 +739,21 @@ describe('wideset add and the stylesheet', () => {
     expect(out).toContain('npx wideset add styles tabs --overwrite');
   });
 
+  it('keeps a stylesheet when an installed component writes its class as an object key', async () => {
+    write(CSS, stamped('.flex{}.hidden{}'));
+    write(`src/${ui}/tabs/tabs.tsx`, 'cn({ hidden: !isOpen })');
+    await add(['alert']);
+    expect(read(CSS)).toBe(stamped('.flex{}.hidden{}'));
+  });
+
+  it('does not call a stylesheet it has just added yours', async () => {
+    write('components.json', '{}');
+    write('tsconfig.json', '{}');
+    const { out } = await add(['alert', '--yes', '--registry', REGISTRY]);
+    expect(out).toContain('stylesheets: added @wideset/preflight and @wideset/styles');
+    expect(out).not.toContain('kept yours');
+  });
+
   it('keeps edited stylesheets when it sets the project up first', async () => {
     const edited = `${stamped(OLD)}.mine{}`;
     write('components.json', '{}');
@@ -854,6 +870,142 @@ describe('wideset add and the stylesheet', () => {
   });
 });
 
+describe('wideset add and shared files', () => {
+  const url = (name: string) => `${REGISTRY}/${name}.json`;
+  const ICONS = 'src/lib/wideset/icon.types.ts';
+  const BUTTON = 'src/components/ui/wideset/button/Button.tsx';
+  const oldIcons = 'export type IconProps = object;\n';
+  const files = {
+    'icon-types': [ICONS, 'export type IconProps = object;\nexport type IconSource = string;\n'],
+    button: [BUTTON, "import type { IconProps } from '@/lib/wideset/icon.types';\n"],
+    alert: ['src/components/ui/wideset/alert/Alert.tsx', "import { Button } from '../button';\n"],
+    card: ['src/components/ui/wideset/card/Card.tsx', 'export const Card = null;\n'],
+  };
+  const uses: Record<string, string[]> = { button: ['icon-types'], alert: ['button'] };
+  const ITEMS = Object.entries(files).map(([name, [path, content]]) => ({
+    name,
+    type: name === 'icon-types' ? 'registry:lib' : 'registry:ui',
+    registryDependencies: (uses[name] ?? []).map(url),
+    files: [{ target: path.replace('src/', ''), content }],
+  }));
+  const fetchImpl = (async (address: string) => {
+    const name = address.slice(REGISTRY.length + 1).replace(/\.json$/, '');
+    const body = name === 'registry' ? { items: ITEMS } : ITEMS.find((item) => item.name === name);
+    return { ok: true, status: 200, json: async () => body };
+  }) as unknown as typeof fetch;
+
+  async function add(argv: string[]) {
+    const out: string[] = [];
+    const install = (name: string, overwrite: boolean) => {
+      const [path, content] = files[name as keyof typeof files];
+      if (overwrite || !existsSync(join(dir, path))) write(path, content);
+      (uses[name] ?? []).forEach((dependency) => install(dependency, overwrite));
+    };
+    await main(['add', ...argv], {
+      cwd: dir,
+      env: {},
+      log: (line: string) => out.push(line),
+      error: (line: string) => out.push(line),
+      runShadcn: async (args: string[]) =>
+        args
+          .filter((arg) => arg.startsWith('@wideset/'))
+          .forEach((arg) => install(arg.slice('@wideset/'.length), args.includes('--overwrite'))),
+      fetchImpl,
+      interactive: false,
+    });
+    return out.join('\n');
+  }
+
+  beforeEach(() => {
+    write('package.json', '{}');
+    write('components.json', JSON.stringify({ registries: { '@wideset': url('{name}') } }));
+    write('src/main.tsx', '');
+  });
+
+  it('names the kept file a new component uses, with the command that updates it', async () => {
+    write(ICONS, oldIcons);
+    const out = await add(['button']);
+    expect(read(ICONS)).toBe(oldIcons);
+    expect(out).toContain(`the project may not compile:\n\n    ${ICONS}`);
+    expect(out).toContain('npx wideset add icon-types --overwrite');
+  });
+
+  it('has nothing left to report after the command it suggests', async () => {
+    write(ICONS, oldIcons);
+    await add(['button']);
+    expect(await add(['icon-types', '--overwrite'])).not.toContain('!');
+    expect(read(ICONS)).toBe(files['icon-types'][1]);
+  });
+
+  it('leaves out files that only kept files use', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, files.button[1]);
+    expect(await add(['alert'])).not.toContain('!');
+  });
+
+  it('says nothing when the kept files are current or the component does not use them', async () => {
+    write(ICONS, files['icon-types'][1]);
+    expect(await add(['button'])).not.toContain('!');
+    write(ICONS, oldIcons);
+    expect(await add(['card'])).not.toContain('!');
+  });
+
+  it('says nothing when it added no file', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, `${files.button[1]}// mine\n`);
+    expect(await add(['button'])).not.toContain('!');
+  });
+
+  it('ignores the import alias and the formatting of the project', () => {
+    const registry =
+      "import { cn } from '@/lib/wideset/utils';\n\nexport const a = (b) => cn(b);\n";
+    expect(
+      isSameCode(registry, 'import { cn } from "~/lib/wideset/utils"\nexport const a = b => cn(b)'),
+    ).toBe(true);
+    expect(isSameCode(registry, registry.replace('cn(b)', 'cn(b, 1)'))).toBe(false);
+  });
+
+  it.each([
+    ["export type { Icon, Source } from './a';", "export type { IconSource } from './a';"],
+    ['const a = (b + c) * d;', 'const a = b + c * d;'],
+    ['if (a) return; run();', 'if (a) return run();'],
+    ['if (a) return\nrun()', 'if (a) return run()'],
+    ['const b = a; [1].map(run);', 'const b = a[1].map(run);'],
+    ['const b = a; (c)();', 'const b = a(c)();'],
+    ['while (a); run();', 'while (a) run();'],
+    ['for (a;;) run();', 'for (;a;) run();'],
+    ['for (;;a) run();', 'for (a;;) run();'],
+    ['const a = /[//]/; export const b = 1;', 'const a = /[//]/; export const c = 1;'],
+    ['const a = /[ // ]/; export const b = 1;', 'const a = /[ // ]/; export const c = 1;'],
+    ['const a = `return\nready`;', 'const a = `return;\nready`;'],
+    ['const a = `${b ? `x  y` : c}`;', 'const a = `${b ? `x y` : c}`;'],
+    ['const a = `\\${b  c}`;', 'const a = `\\${b c}`;'],
+    ["const a = `${'b  }'}`;", "const a = `${'b }'}`;"],
+    ['const a = `${`b  }`}`;', 'const a = `${`b }`}`;'],
+    ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
+    ["const a = 'x, y';", "const a = 'x y';"],
+    ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
+  ])('tells %s from %s', (a, b) => {
+    expect(isSameCode(a, b)).toBe(false);
+  });
+
+  it('ignores comments and the parentheses and commas a formatter adds', () => {
+    const wide = "// A\nconst A = (p: 'a' | 'b') => <B c={p} d />;";
+    const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
+    expect(isSameCode(wide, narrow)).toBe(true);
+  });
+
+  it('ignores the formatting of code inside a template', () => {
+    expect(isSameCode("`a ${b ? 'c' : d}`", '`a ${\n  b ? "c" : d\n}`')).toBe(true);
+  });
+
+  it('ignores the semicolons a formatter leaves out', () => {
+    const semicolons = 'if (a) return;\n(b)();\n[1].map(run);\nif (b) { return; }\n(c)();\n';
+    const none = 'if (a) return\n;(b)()\n;[1].map(run)\nif (b) {\n  return\n}\n;(c)()\n';
+    expect(isSameCode(semicolons, none)).toBe(true);
+  });
+});
+
 describe('shellArg', () => {
   const paths = [
     'apps/web',
@@ -918,6 +1070,30 @@ describe('stylesheet checks', () => {
     expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
     expect(losing("const label = 'Clear filter';")).toEqual([]);
     expect(losing('const flex = 1;')).toEqual([]);
+    expect(losing('<div title="Read // notes" className="flex" />')).toEqual(['card']);
+    expect(losing("const all = 'src/**/*.ts'; cn('flex'); const rest = '**/*';")).toEqual(['card']);
+    expect(losing("const slash = /[//]/; cn('flex');")).toEqual(['card']);
+    expect(losing("const slash = /[ // ]/; cn('flex');")).toEqual(['card']);
+    expect(losing('<p>Read // notes <span className="flex" /></p>')).toEqual(['card']);
+    expect(losing('<p>\n  // notes <span className="flex" />\n</p>')).toEqual(['card']);
+    expect(losing('// a flex row\nconst a = 1;')).toEqual([]);
+    expect(losing("cn(\n  // See 'row')\n  'flex'\n)")).toEqual(['card']);
+    expect(losing("cn(\n  'grid', // See 'row')\n  'flex'\n)")).toEqual(['card']);
+    expect(losing('<p>src/* <b className="flex" /> lib/*</p>; /* end */')).toEqual(['card']);
+    expect(losing('cn(`${isOpen ? `flex` : `grid`}`)')).toEqual(['card']);
+    expect(losing("<p>Don't</p> // Figma's flex row")).toEqual([]);
+    expect(losing("/**\n * @example cn('flex')\n */\n{/* cn('flex') */}")).toEqual([]);
+  });
+
+  it('counts the keys of an object in cn, but not the options of a call inside it', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses([{ name: 'card', sources: [source] }], '.flex{}.hidden{}', '');
+    expect(losing('cn({ hidden: !isOpen })')).toEqual(['card']);
+    expect(losing("clsx('p-ws-2', { grid: isGrid, flex: isRow })")).toEqual(['card']);
+    expect(losing('cn(isOpen && { flex })')).toEqual(['card']);
+    expect(losing('cn(cardVariants({ hidden: true }), className)')).toEqual([]);
+    expect(losing('cn({ grid: isOpen ? flex : hidden })')).toEqual([]);
+    expect(losing('const state = { hidden: true };')).toEqual([]);
   });
 
   it('counts a lone word in a variant map, but not the name of a variant', () => {

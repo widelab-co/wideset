@@ -31,7 +31,8 @@ import {
   suggest,
 } from './registry.mjs';
 import { runShadcn as defaultRunShadcn } from './shadcn.mjs';
-import { isSameText, isUntouched, presentStylesheets } from './stylesheets.mjs';
+import { presentSharedFiles } from './shared-files.mjs';
+import { alsoReplaced, isSameText, isUntouched, presentStylesheets } from './stylesheets.mjs';
 
 const { version: VERSION } = createRequire(import.meta.url)('../package.json');
 
@@ -205,14 +206,15 @@ async function init(ctx, { nested = false } = {}) {
   // `add` sets the project up on its way to a component: it must not replace what is there.
   const isKept = (name) =>
     nested && existsSync(join(cwd, project.srcDir === '.' ? '' : project.srcDir, stylesheet(name)));
-  const added = items.filter((name) => !isKept(name)).map((name) => `${NAMESPACE}/${name}`);
+  const kept = items.filter(isKept);
+  const added = items.filter((name) => !kept.includes(name)).map((name) => `${NAMESPACE}/${name}`);
 
   // --silent: the items' own notes say "import it in main.tsx", which the next step does.
   if (!dryRun && added.length) {
     await runShadcn(['add', '--yes', '--overwrite', '--silent', ...added], { cwd });
   }
   if (added.length) say(true, `stylesheets: added ${added.join(' and ')}`);
-  for (const name of items.filter(isKept)) say(false, `${stylesheet(name)}: kept yours`);
+  for (const name of kept) say(false, `${stylesheet(name)}: kept yours`);
 
   const specifiers = items.map((name) => `@/${stylesheet(name)}`);
   if (project.entry) {
@@ -311,28 +313,25 @@ export function shellArg(value, platform = process.platform) {
   return isWindows ? `"${path}"` : `'${path.replaceAll("'", "'\\''")}'`;
 }
 
-// What still looks wrong once shadcn is done, and the one command that fixes it.
-function reportStylesheets(stylesheets, { log, opts }) {
-  const directory = opts.cwd && shellArg(opts.cwd);
-  for (const { name, path, registry, before, read, losingClasses, alsoReplaced } of stylesheets) {
-    const fix = (names) => {
-      const dependencies = alsoReplaced(names);
-      return (
-        `  This replaces the files of ${names.join(', ')}` +
-        (dependencies.length ? `, and of ${dependencies.join(', ')}, which they use` : '') +
-        `. Your edits to them are lost` +
-        (directory === null ? `. Run it in ${opts.cwd}` : '') +
-        `:\n\n  npx wideset add ${names.join(' ')} --overwrite` +
-        (directory ? ` --cwd ${directory}` : '')
-      );
-    };
+const listed = (paths, limit = 10) =>
+  [...paths.slice(0, limit), ...(paths.length > limit ? [`and ${paths.length - limit} more`] : [])]
+    .map((line) => `    ${line}\n`)
+    .join('');
+
+// What may still be wrong once shadcn is done, and the one command that fixes all of it.
+function report({ stylesheets, outdatedFiles, alsoReplaced }, { log, opts }) {
+  const update = new Set();
+  const add = (names) => names.forEach((name) => update.add(name));
+
+  for (const { name, path, registry, before, read, losingClasses } of stylesheets) {
     const current = read();
     const broken = losingClasses(before, current);
     if (broken.length) {
       log(
         `\n! ${path} was updated and no longer has classes used by ${broken.join(', ')}, ` +
-          `which may look wrong until updated too.\n${fix(broken)}`,
+          `which may look wrong until updated too.`,
       );
+      add(broken);
     }
     if (isSameText(current, registry)) continue;
     const incomplete = losingClasses(registry, current);
@@ -340,15 +339,37 @@ function reportStylesheets(stylesheets, { log, opts }) {
     log(
       (incomplete.length
         ? `\n! ${path} is out of date: it lacks classes used by ${incomplete.join(', ')}, ` +
-          `which may look wrong.\n`
+          `which may look wrong.`
         : `\n· ${path}: differs from the registry's version, left as it is. ` +
-          `No missing class was found; if a component looks wrong, update it.\n`) +
+          `No missing class was found; if a component looks wrong, update it.`) +
         (outdated.length
-          ? `  Update it together with ${outdated.join(', ')}, written for the old one.\n`
-          : '') +
-        fix([name, ...outdated]),
+          ? `\n  Update it together with ${outdated.join(', ')}, written for the old one.`
+          : ''),
     );
+    add([name, ...outdated]);
   }
+
+  if (outdatedFiles.length) {
+    log(
+      `\n! The files just added use these, which were kept and differ from the registry's version.\n` +
+        `  They may be out of date, and the project may not compile:\n\n` +
+        listed(outdatedFiles.flatMap(({ paths }) => paths)).trimEnd(),
+    );
+    add(outdatedFiles.map(({ name }) => name));
+  }
+
+  if (!update.size) return;
+  const names = [...update];
+  const dependencies = alsoReplaced(names);
+  const directory = opts.cwd && shellArg(opts.cwd);
+  log(
+    `\n  This replaces the files of ${names.join(', ')}` +
+      (dependencies.length ? `, and of ${dependencies.join(', ')}, which they use` : '') +
+      `. Your edits to them are lost` +
+      (directory === null ? `. Run it in ${opts.cwd}` : '') +
+      `:\n\n  npx wideset add ${names.join(' ')} --overwrite` +
+      (directory ? ` --cwd ${directory}` : ''),
+  );
 }
 
 async function add(ctx) {
@@ -388,14 +409,9 @@ async function add(ctx) {
   );
 
   const { srcDir } = detectProject(cwd);
-  const stylesheets = await presentStylesheets({
-    cwd,
-    srcDir,
-    names: selected,
-    items: index.items,
-    base,
-    fetchImpl,
-  });
+  const request = { cwd, srcDir, names: selected, items: index.items, base, fetchImpl };
+  const findOutdatedFiles = await presentSharedFiles(request);
+  const stylesheets = await presentStylesheets(request);
   if (!opts.overwrite) refreshStylesheets(stylesheets, log);
 
   const interactive = ctx.interactive && !opts.yes;
@@ -416,7 +432,14 @@ async function add(ctx) {
     ],
     { cwd, keepFiles: !interactive },
   );
-  reportStylesheets(stylesheets, ctx);
+  report(
+    {
+      stylesheets,
+      outdatedFiles: findOutdatedFiles(),
+      alsoReplaced: (names) => alsoReplaced(names, request),
+    },
+    ctx,
+  );
   return 0;
 }
 
