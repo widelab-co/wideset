@@ -26,10 +26,14 @@ import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { CalendarYearGrid } from './CalendarYearGrid';
 
+const DEFAULT_SELECT_MONTH_LABEL = 'Select month';
+const DEFAULT_SELECT_YEAR_LABEL = 'Select year';
+
 const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const {
     bounds,
     dateLib,
+    isPending,
     numberOfMonths = 1,
     onMonthChange,
     onMonthSelect,
@@ -46,8 +50,8 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
 
   const monthHintId = useId();
   const yearHintId = useId();
-  const monthPickerTitle = monthGridLabels?.title ?? 'Select month';
-  const yearPickerTitle = yearGridLabels?.title ?? 'Select year';
+  const monthPickerTitle = monthGridLabels?.title ?? DEFAULT_SELECT_MONTH_LABEL;
+  const yearPickerTitle = yearGridLabels?.title ?? DEFAULT_SELECT_YEAR_LABEL;
 
   const isPickerVisible = isMonthPickerOpen || isYearPickerOpen;
   const date = calendarMonth.date;
@@ -110,9 +114,13 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
       data-slot="calendar-month-caption"
       className="h-ws-18 relative flex w-full items-center justify-center"
     >
-      <span role="status" className="sr-only">
-        {formatters.formatCaption(date, dateLib.options, dateLib)}
-      </span>
+      {isFirstMonth && !isPending && (
+        <span role="status" className="sr-only">
+          {months
+            .map((month) => formatters.formatCaption(month.date, dateLib.options, dateLib))
+            .join(', ')}
+        </span>
+      )}
       {!isPickerVisible && isFirstMonth && (
         <div className="left-ws-3 gap-ws-5 absolute flex items-center">
           <IconButton
@@ -172,7 +180,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
           </Popup.Container>
         </Popup>
         <span id={monthHintId} hidden>
-          {ariaLabels?.selectMonth ?? 'Select month'}
+          {ariaLabels?.selectMonth ?? DEFAULT_SELECT_MONTH_LABEL}
         </span>
 
         <Popup open={isYearPickerOpen} onOpenChange={handleYearPickerOpenChange}>
@@ -212,7 +220,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
           </Popup.Container>
         </Popup>
         <span id={yearHintId} hidden>
-          {ariaLabels?.selectYear ?? 'Select year'}
+          {ariaLabels?.selectYear ?? DEFAULT_SELECT_YEAR_LABEL}
         </span>
       </div>
       {!isPickerVisible && isLastMonth && (

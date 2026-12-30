@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TZDate } from 'react-day-picker';
 import { pl } from 'react-day-picker/locale';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Calendar } from './Calendar';
@@ -193,18 +194,61 @@ describe('Calendar', () => {
       expect(status).toHaveTextContent('February 2025');
     });
 
-    it('names the month and year popups by their titles', async () => {
+    it('announces every month shown at once', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" numberOfMonths={2} defaultMonth={new Date(2025, 0, 1)} />);
+
+      await user.click(screen.getByRole('button', { name: 'Next month' }));
+
+      expect(screen.getByRole('status')).toHaveTextContent('February 2025, March 2025');
+    });
+
+    it('announces the month as formatCaption writes it', () => {
+      render(
+        <Calendar
+          mode="single"
+          month={new Date(2025, 0, 1)}
+          formatters={{ formatCaption: (month) => `M${month.getMonth() + 1}` }}
+        />,
+      );
+
+      expect(screen.getByRole('status')).toHaveTextContent('M1');
+    });
+
+    it('announces no month until the month to show is known', () => {
+      const status = 'role="status"';
+
+      expect(renderToString(<Calendar mode="single" />)).not.toContain(status);
+      expect(
+        renderToString(<Calendar mode="single" defaultMonth={new Date(2025, 0, 1)} />),
+      ).toContain(status);
+    });
+
+    it('names the month and year popups by their default titles', async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" month={new Date(2025, 0, 1)} />);
+
+      await user.click(screen.getByRole('button', { name: 'January' }));
+      expect(screen.getByRole('dialog', { name: 'Select month' })).toBeInTheDocument();
+      await user.keyboard('{Escape}');
+
+      await user.click(screen.getByRole('button', { name: '2025' }));
+      expect(screen.getByRole('dialog', { name: 'Select year' })).toBeInTheDocument();
+    });
+
+    it('names the month and year popups by the titles passed in', async () => {
       const user = userEvent.setup();
       render(
         <Calendar
           mode="single"
           month={new Date(2025, 0, 1)}
+          monthGridLabels={{ title: 'Pick a month' }}
           yearGridLabels={{ title: 'Pick a year' }}
         />,
       );
 
       await user.click(screen.getByRole('button', { name: 'January' }));
-      expect(screen.getByRole('dialog', { name: 'Select month' })).toBeInTheDocument();
+      expect(screen.getByRole('dialog', { name: 'Pick a month' })).toBeInTheDocument();
       await user.keyboard('{Escape}');
 
       await user.click(screen.getByRole('button', { name: '2025' }));
@@ -219,6 +263,12 @@ describe('Calendar', () => {
       expect(screen.getByRole('button', { description: 'Select month' })).toHaveTextContent(
         'styczeń',
       );
+    });
+
+    it('announces the month in the locale', () => {
+      render(<Calendar mode="single" month={new Date(2025, 0, 1)} locale={pl} />);
+
+      expect(screen.getByRole('status')).toHaveTextContent('styczeń 2025');
     });
 
     it('names the months in the month grid in the locale', async () => {

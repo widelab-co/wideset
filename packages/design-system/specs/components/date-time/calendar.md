@@ -70,7 +70,8 @@ const [day, setDay] = useState<Date | undefined>();
   remaining labels with `monthCaptionAriaLabels`, `monthGridLabels` (`title`, `ariaLabel`, and
   `months`, which replaces the locale's month names) and `yearGridLabels`.
 - To write the header's month or year differently, pass `formatters.formatMonthDropdown` or
-  `formatters.formatYearDropdown`; the year grid uses `formatYearDropdown` too.
+  `formatters.formatYearDropdown`; the year grid uses `formatYearDropdown` too. Pass
+  `formatters.formatCaption` with them: it writes the month for the screen reader announcement.
 
 ## Accessibility
 
@@ -79,9 +80,10 @@ const [day, setDay] = useState<Date | undefined>();
   and `selectYear` in `monthCaptionAriaLabels` describe what they do, and the `title` in
   `monthGridLabels` and `yearGridLabels` names the popup each one opens.
 - The navigation buttons are icon-only and named by `prevMonth`, `nextMonth`, `prevYear` and
-  `nextYear` in `monthCaptionAriaLabels`. All of these labels are English by default: translate
-  them in other languages.
-- When the month shown changes, the header announces it to screen readers in `locale`.
+  `nextYear` in `monthCaptionAriaLabels`.
+- When the month shown changes, the header announces it to screen readers, as
+  `formatters.formatCaption` writes it (by default the month and year in `locale`). With
+  `numberOfMonths` above 1, one announcement lists every month shown.
 - Arrows, months and years outside `startMonth`–`endMonth` are `aria-disabled`, not `disabled`:
   they keep focus when a bound is reached and are announced as unavailable.
 

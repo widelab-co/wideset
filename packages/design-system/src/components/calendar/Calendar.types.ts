@@ -15,17 +15,17 @@ export type CalendarProps = DayPickerProps &
     onYearSelect?: (year: number) => void;
     /** Accessible labels and descriptions for the buttons in the month caption. */
     monthCaptionAriaLabels?: {
-      /** Accessible label for navigation to the previous year. */
+      /** Accessible label for navigation to the previous year. Defaults to `'Previous year'`. */
       prevYear?: string;
-      /** Accessible label for navigation to the previous month. */
+      /** Accessible label for navigation to the previous month. Defaults to `'Previous month'`. */
       prevMonth?: string;
       /** Accessible description of the month picker trigger, whose name is the month it shows. Defaults to `'Select month'`. */
       selectMonth?: string;
       /** Accessible description of the year picker trigger, whose name is the year it shows. Defaults to `'Select year'`. */
       selectYear?: string;
-      /** Accessible label for navigation to the next month. */
+      /** Accessible label for navigation to the next month. Defaults to `'Next month'`. */
       nextMonth?: string;
-      /** Accessible label for navigation to the next year. */
+      /** Accessible label for navigation to the next year. Defaults to `'Next year'`. */
       nextYear?: string;
     };
     /** Labels for the month grid picker. */
