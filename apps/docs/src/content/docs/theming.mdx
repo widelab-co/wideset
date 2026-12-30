@@ -17,13 +17,51 @@ you the CSS to copy.
 
 ## Tokens
 
-Tokens come in three layers, and each one reads the layer above it in this table.
+Tokens come in three layers. Each one reads the layer above it, so the primary fill of a button
+is a chain of three variables. Only the middle layer knows about the theme: it is set once for
+light in `:root` and once for dark in `.dark`. Both palettes are always there, and the semantic
+token reads whichever role the theme has set.
 
-| Layer     | Example                                         | Override it to                                 |
-| --------- | ----------------------------------------------- | ---------------------------------------------- |
-| Primitive | `--ws-colors-light-brand-600`                   | Re-brand: every role built on it changes.      |
-| Dynamic   | `--ws-dynamic-fill-primary-default`             | Change one role and keep its dark mode switch. |
-| Semantic  | `--background-color-ws-dynamic-primary-default` | Change what a single class reads.              |
+```css
+/* Primitive: both palettes, in every theme */
+:root {
+  --ws-colors-light-brand-600: #4e3ee0;
+  --ws-colors-dark-brand-600: #554bc0;
+}
+
+/* Dynamic: the theme picks a palette here */
+:root {
+  --ws-dynamic-fill-primary-default: var(--ws-colors-light-brand-600);
+}
+.dark {
+  --ws-dynamic-fill-primary-default: var(--ws-colors-dark-brand-600);
+}
+
+/* Semantic: the same in both themes */
+:root,
+.dark {
+  --background-color-ws-dynamic-primary-default: var(--ws-dynamic-fill-primary-default);
+}
+```
+
+| Layer     | What it is                                                                                                                                                                                                               | Override it to                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Primitive | A value from the palette, such as `--ws-colors-light-brand-600`. Light and dark have a palette each.                                                                                                                     | Re-brand: every role built on it changes. Replace the light and the dark step.                        |
+| Dynamic   | A role, such as `--ws-dynamic-fill-primary-default`. It has a light value in `:root` and a dark one in `.dark`.                                                                                                          | Change one role everywhere it is used. Set it in `:root` and in `.dark`, as in [One role](#one-role). |
+| Semantic  | A role tied to one CSS property, the variable Tailwind makes a class from: `--background-color-ws-dynamic-primary-default` gives `bg-ws-dynamic-primary-default`. One role has one of these per property it is used for. | Change a single class: `outline-ws-dynamic-primary-default` reads the same role and stays as it was.  |
+
+You need the semantic layer without Tailwind too: the components are built from these classes,
+and the library's CSS ships them, so a button reads `--background-color-ws-dynamic-primary-default`
+whatever your app uses. Some parts read a dynamic role directly, such as the accent of an
+`Illustration` or the thumb of a `Slider`, so a semantic override does not reach them: to change a
+role everywhere, override the dynamic layer. In your own CSS, read the dynamic role, and it follows
+the theme the way the components do:
+
+```css
+.promo {
+  background: var(--ws-dynamic-fill-primary-default);
+}
+```
 
 Start as high in the table as covers what you want. [Tokens](/docs/tokens) lists every one, and
 the foundations pages ([Colors](/docs/colors), [Typography](/docs/typography),
@@ -116,34 +154,98 @@ one part of the page:
 document.documentElement.classList.toggle('dark');
 ```
 
-`useTheme()` from `@wideset/react` reads and sets the class for you: `isDarkTheme`,
+`useTheme()` from `@wideset/react` reads and sets the class on `<html>` for you: `isDarkTheme`,
 `toggleTheme`, `setDarkTheme` and `setLightTheme`.
 
-Wideset does not follow the system setting. Without the class the components are light, so your
-app chooses its theme. To follow the system, set the class before the first paint with an inline
-script in `<head>`:
-
-```html
-<script>
-  {
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => document.documentElement.classList.toggle('dark', system.matches);
-    apply();
-    system.addEventListener('change', apply);
-  }
-</script>
-```
-
-This always follows the system: when the setting changes, it replaces a theme chosen through
-`useTheme()`. To let people choose, store their choice and run this only when none is stored.
-
-In Next.js put it in the root layout with `dangerouslySetInnerHTML` and add
-`suppressHydrationWarning` to `<html>`, since the class is set before React hydrates.
+Wideset's stylesheet does not read the system setting: without the class the components are light.
+Following the system, or remembering what a person chose, is up to your app, and the script in
+[Without a flash](#without-a-flash) does both.
 
 Surfaces that draw their own background (`Card`, `Modal`, `Sidepanel`, `StatusModal`, `Popup` and
 the pop-ups of `ComboBox`, `DatePicker`, `DateRangePicker` and `FilterButton`) also set their text
 color, so their content stays readable on a page whose own text color is
-different. Text you place straight on the page takes the page's color.
+different. Text you place straight on the page takes the page's color. To turn the page dark with
+them, give `body` `--background-color-ws-static-background` and `--text-color-ws-static-base`.
+
+### Without a flash
+
+The class has to be on `<html>` before the first paint, or a dark page shows light while it loads.
+Set it with an inline script at the top of `<head>`. This one uses the theme a person chose, stored
+in `localStorage`, and follows the system, also when it changes, until they choose:
+
+```html
+<script>
+  (() => {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const stored = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+    const apply = () => {
+      const theme = stored();
+      document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+    };
+    apply();
+    system.addEventListener('change', apply);
+  })();
+</script>
+```
+
+It runs inside a function, because a `const` at the top of an inline script is global to the whole
+page. Where the browser blocks storage, reading it throws; the script then follows the system.
+
+The toggle switches the class and stores the choice. `useTheme()` does not store anything itself:
+
+```tsx
+'use client';
+
+import { RiContrast2Line } from '@remixicon/react';
+import { IconButton, useTheme } from '@wideset/react';
+
+export function ThemeToggle() {
+  const { isDarkTheme, toggleTheme } = useTheme();
+
+  return (
+    <IconButton
+      icon={RiContrast2Line}
+      aria-label="Switch theme"
+      onClick={() => {
+        toggleTheme();
+        try {
+          localStorage.setItem('theme', isDarkTheme ? 'light' : 'dark');
+        } catch {
+          // Storage is blocked: the choice lasts until the page reloads.
+        }
+      }}
+    />
+  );
+}
+```
+
+`isDarkTheme` is `false` on the server and until the page hydrates. A toggle that shows a sun or
+a moon from it shows the wrong one for a moment on a dark page; switch those icons in CSS, under
+`.dark`, or keep one icon for both.
+
+To follow the system again, remove the stored value and apply the system theme. The script keeps
+following it from then on:
+
+```ts
+try {
+  localStorage.removeItem('theme');
+} catch {
+  // Storage is blocked: the script cannot read a stored choice either, so it follows the system.
+}
+document.documentElement.classList.toggle(
+  'dark',
+  matchMedia('(prefers-color-scheme: dark)').matches,
+);
+```
+
+In Next.js the script goes in the root layout, with `suppressHydrationWarning` on `<html>`:
+[Root layout](/docs/installation#root-layout) has the whole file.
 
 ## One component
 

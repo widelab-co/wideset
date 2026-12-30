@@ -1,4 +1,3 @@
-import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { StatusBadgeContext } from './StatusBadge.context';
@@ -7,22 +6,29 @@ import { statusBadgeVariants } from './StatusBadge.variants';
 import { StatusBadgeIcon } from './StatusBadgeIcon';
 import { StatusBadgeLabel } from './StatusBadgeLabel';
 
-const StatusBadge = React.forwardRef<HTMLDivElement, StatusBadgeProps>(
-  ({ children, color, size, className, emphasis, shape, ...props }, ref) => {
-    return (
-      <StatusBadgeContext.Provider value={{ size }}>
-        <div
-          ref={ref}
-          data-slot="status-badge"
-          className={cn(statusBadgeVariants({ color, size, emphasis, shape }), className)}
-          {...props}
-        >
-          {children}
-        </div>
-      </StatusBadgeContext.Provider>
-    );
-  },
-) as StatusBadgeWithSubComponents;
+const StatusBadge = (({
+  ref,
+  children,
+  color,
+  size,
+  className,
+  emphasis,
+  shape,
+  ...props
+}: StatusBadgeProps) => {
+  return (
+    <StatusBadgeContext value={{ size }}>
+      <div
+        ref={ref}
+        data-slot="status-badge"
+        className={cn(statusBadgeVariants({ color, size, emphasis, shape }), className)}
+        {...props}
+      >
+        {children}
+      </div>
+    </StatusBadgeContext>
+  );
+}) as StatusBadgeWithSubComponents;
 
 StatusBadge.displayName = 'StatusBadge';
 StatusBadge.Icon = StatusBadgeIcon;

@@ -8,6 +8,8 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
+import { componentSources } from './src/styles/component-sources';
+
 const require = createRequire(import.meta.url);
 const tailwindcssPlugin = require('@tailwindcss/postcss');
 
@@ -145,29 +147,6 @@ export default defineConfig(({ mode }) => {
                 });
               }
 
-              // Tailwind v4: @tailwindcss/postcss ignores the JS `content` option.
-              // Inject an @source inline(...) directive so the generated utility classes
-              // are included in the output without writing a temporary file.
-              // Ship only classes that components use. Classes from stories, tests and docs pages
-              // would otherwise land in the package and clash with the consumer's own utilities.
-              // Blocks get their own utilities in the registry. Storybook and the docs site
-              // compile the classes they use.
-              const nonComponentSources = [
-                '../blocks',
-                '../**/*.stories.tsx',
-                '../**/*.test.ts',
-                '../**/*.test.tsx',
-                '../**/__snapshots__',
-                '../**/*.figma-spec.json',
-                '../**/*.mdx',
-                '../stories',
-                '../__tests__',
-                '../app',
-                '../main.tsx',
-                '../App.tsx',
-              ]
-                .map((glob) => `@source not '${glob}';\n`)
-                .join('');
               // Opt-in font classes: no component uses them (components inherit the page font),
               // but README and the Storybook docs tell consumers to reach for them.
               utilityClassNames.add('font-ws-sans');
@@ -175,19 +154,24 @@ export default defineConfig(({ mode }) => {
               utilityClassNames.add('font-ws-body');
               utilityClassNames.add('font-ws-mono');
 
+              // Tailwind v4: @tailwindcss/postcss ignores the JS `content` option.
+              // Inject an @source inline(...) directive so the generated utility classes
+              // are included in the output without writing a temporary file.
               const inlineSource =
                 `\n@source inline("${Array.from(utilityClassNames).join(' ')}");\n` +
-                nonComponentSources;
+                componentSources;
 
               // `extraSources` is appended, never prepended: the entry's own @import statements
               // must stay above every other statement (see the comment at the top of index.css).
+              // Keep: without it, the reset overrides component styles in consumers' Vite builds.
+              const layerOrder = '@layer properties, theme, base, components, utilities;\n';
               const compile = async (entry: string, extraSources = '') => {
                 const from = resolve(stylesSrcDir, entry);
                 const { css } = await postcss([tailwindcssPlugin()]).process(
                   readFileSync(from, 'utf-8') + extraSources,
                   { from, to: resolve(distDir, entry) },
                 );
-                return css;
+                return layerOrder + css;
               };
 
               // styles.css: tokens, component CSS and used Tailwind classes. No preflight, no font.

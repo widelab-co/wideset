@@ -1,5 +1,5 @@
 import { FormField, TextInput } from '@wideset/react';
-import { type FormEvent, useId, useState } from 'react';
+import { type SyntheticEvent, useId, useState } from 'react';
 
 import { samplePromo } from './data';
 
@@ -12,7 +12,7 @@ export function PromoCode({ onApply }: { onApply: () => void }) {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string>();
 
-  const apply = (event: FormEvent<HTMLFormElement>) => {
+  const apply = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const typed = code.trim();
     if (typed.toUpperCase() === samplePromo.code) onApply();

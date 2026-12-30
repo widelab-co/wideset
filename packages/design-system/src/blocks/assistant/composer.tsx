@@ -1,7 +1,7 @@
 // TODO(custom): assistant composer (text and actions in one field frame); Textarea has no ghost preset and no slot for actions inside its frame.
 import { RiArrowUpLine, RiStopFill } from '@remixicon/react';
 import { Button, IconButton } from '@wideset/react';
-import { type FormEvent, type KeyboardEvent, useRef, useState } from 'react';
+import { type SyntheticEvent, useRef, useState } from 'react';
 
 type ComposerProps = {
   /** An answer is streaming in: the field waits and Send becomes Stop. */
@@ -21,7 +21,7 @@ export function Composer({ streaming, primary, onSend, onStop }: ComposerProps) 
   const [draft, setDraft] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
 
-  const send = (event: FormEvent | KeyboardEvent) => {
+  const send = (event: SyntheticEvent) => {
     event.preventDefault();
     const text = draft.trim();
     // Nothing to send, or an answer still coming: keep the cursor where the question goes.

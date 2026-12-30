@@ -1,14 +1,15 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
 import type { SpreadsheetColumnHeaderIconProps } from './Spreadsheet.types';
 
 /** Figma: 14px (Size/8) in Static/Text/Subtle. */
-export const SpreadsheetColumnHeaderIcon = React.forwardRef<
-  SVGSVGElement,
-  SpreadsheetColumnHeaderIconProps
->(({ icon, className, ...props }, ref) => (
+export const SpreadsheetColumnHeaderIcon = ({
+  ref,
+  icon,
+  className,
+  ...props
+}: SpreadsheetColumnHeaderIconProps) => (
   <Icon
     icon={icon}
     ref={ref}
@@ -18,6 +19,6 @@ export const SpreadsheetColumnHeaderIcon = React.forwardRef<
     data-slot="spreadsheet-column-header-icon"
     {...props}
   />
-));
+);
 
 SpreadsheetColumnHeaderIcon.displayName = 'Spreadsheet.ColumnHeaderIcon';

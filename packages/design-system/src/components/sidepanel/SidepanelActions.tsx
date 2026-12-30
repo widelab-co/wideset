@@ -1,15 +1,18 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
-const SidepanelActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      data-slot="sidepanel-actions"
-      className={cn('top-ws-12 right-ws-12 gap-ws-5 absolute flex items-center', className)}
-      {...props}
-    />
-  ),
+import type { SidepanelActionsProps } from './Sidepanel.types';
+
+const SidepanelActions = ({ ref, className, ...props }: SidepanelActionsProps) => (
+  <div
+    ref={ref}
+    data-slot="sidepanel-actions"
+    className={cn(
+      'gap-ws-5 ms-auto flex max-w-full min-w-0 flex-wrap items-center justify-end',
+      className,
+    )}
+    {...props}
+    data-sidepanel-actions=""
+  />
 );
 SidepanelActions.displayName = 'Sidepanel.Actions';
 

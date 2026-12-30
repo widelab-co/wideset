@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -13,26 +12,30 @@ import { spreadsheetCellVariants } from './Spreadsheet.variants';
  * content is the library component itself. The cell gives every type the same frame: height,
  * padding, grid lines, state tints and one line of content.
  */
-export const SpreadsheetCell = React.forwardRef<HTMLTableCellElement, SpreadsheetCellProps>(
-  ({ align = 'left', className, children, ...props }, ref) => {
-    const { size } = useSpreadsheetContext();
-    const cell = useSpreadsheetCell();
-    const { content, title } = cellContent(children, align);
+export const SpreadsheetCell = ({
+  ref,
+  align = 'left',
+  className,
+  children,
+  ...props
+}: SpreadsheetCellProps) => {
+  const { size } = useSpreadsheetContext();
+  const cell = useSpreadsheetCell();
+  const { content, title } = cellContent(children, align);
 
-    return (
-      <td
-        ref={ref}
-        role="gridcell"
-        data-slot="spreadsheet-cell"
-        title={title}
-        {...props}
-        {...cell}
-        className={cn(spreadsheetCellVariants({ size, align }), className)}
-      >
-        {content}
-      </td>
-    );
-  },
-);
+  return (
+    <td
+      ref={ref}
+      role="gridcell"
+      data-slot="spreadsheet-cell"
+      title={title}
+      {...props}
+      {...cell}
+      className={cn(spreadsheetCellVariants({ size, align }), className)}
+    >
+      {content}
+    </td>
+  );
+};
 
 SpreadsheetCell.displayName = 'Spreadsheet.Cell';

@@ -1,6 +1,7 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as RadioGroup from '@radix-ui/react-radio-group';
-import React, { Children, Fragment, isValidElement, useEffect, useRef } from 'react';
+import type React from 'react';
+import { Children, Fragment, isValidElement, useEffect, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -53,65 +54,69 @@ const hasReferencedName = (item: HTMLElement, id: string) => {
   return Boolean(label && (hasOwnName(label) || hasVisibleName(label)));
 };
 
-const SegmentedControlItem = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
-  ({ className, children, icon, ...props }, ref) => {
-    const { size, variant, motion } = useSegmentedControlContext();
-    // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
-    const childArray = flattenFragments(children);
-    const hasIconChild = childArray.some(isIconChild);
-    const hasLabel = childArray.some((child) =>
-      typeof child === 'string' ? child.trim() !== '' : !isIconChild(child),
-    );
-    const iconOnly = !hasLabel && (Boolean(icon) || hasIconChild);
-    const ariaLabel = props['aria-label'];
-    const ariaLabelledby = props['aria-labelledby'];
-    const itemRef = useRef<HTMLButtonElement>(null);
-    const composedRef = useComposedRefs(ref, itemRef);
-    const warned = useRef(false);
+const SegmentedControlItem = ({
+  ref,
+  className,
+  children,
+  icon,
+  ...props
+}: SegmentedControlItemProps) => {
+  const { size, variant, motion } = useSegmentedControlContext();
+  // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
+  const childArray = flattenFragments(children);
+  const hasIconChild = childArray.some(isIconChild);
+  const hasLabel = childArray.some((child) =>
+    typeof child === 'string' ? child.trim() !== '' : !isIconChild(child),
+  );
+  const iconOnly = !hasLabel && (Boolean(icon) || hasIconChild);
+  const ariaLabel = props['aria-label'];
+  const ariaLabelledby = props['aria-labelledby'];
+  const itemRef = useRef<HTMLButtonElement>(null);
+  const composedRef = useComposedRefs(ref, itemRef);
+  const warned = useRef(false);
 
-    useEffect(() => {
-      const item = itemRef.current;
-      if (!item) return;
+  useEffect(() => {
+    const item = itemRef.current;
+    if (!item) return;
 
-      const unnamed =
-        !ariaLabel?.trim() &&
-        !ariaLabelledby?.split(/\s+/).some((id) => hasReferencedName(item, id)) &&
-        !hasVisibleName(item);
+    const unnamed =
+      !ariaLabel?.trim() &&
+      !ariaLabelledby?.split(/\s+/).some((id) => hasReferencedName(item, id)) &&
+      !hasVisibleName(item);
 
-      if (unnamed && !warned.current) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          'SegmentedControl.Item: icon-only items require a non-empty `aria-label` or `aria-labelledby` to have an accessible name.',
-        );
-      }
-      warned.current = unnamed;
-    });
+    if (unnamed && !warned.current) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        'SegmentedControl.Item: icon-only items require a non-empty `aria-label` or `aria-labelledby` to have an accessible name.',
+      );
+    }
+    warned.current = unnamed;
+  });
 
-    return (
-      <RadioGroup.Item
-        ref={composedRef}
-        className={cn(
-          segmentedControlItemVariants({ size, variant, iconOnly }),
-          segmentedControlItemMotionVariants({ enabled: motion }),
-          className,
-        )}
-        data-slot="segmented-control-item"
-        {...props}
-      >
-        {icon && (
-          <Icon
-            icon={icon}
-            data-slot="segmented-control-icon"
-            aria-hidden="true"
-            focusable="false"
-            className="size-ws-9 shrink-0"
-          />
-        )}
-        {children}
-      </RadioGroup.Item>
-    );
-  },
-);
+  return (
+    <RadioGroup.Item
+      ref={composedRef}
+      className={cn(
+        segmentedControlItemVariants({ size, variant, iconOnly }),
+        segmentedControlItemMotionVariants({ enabled: motion }),
+        className,
+      )}
+      data-slot="segmented-control-item"
+      {...props}
+    >
+      {icon && (
+        <Icon
+          icon={icon}
+          data-slot="segmented-control-icon"
+          aria-hidden="true"
+          focusable="false"
+          className="size-ws-9 shrink-0"
+        />
+      )}
+      {children}
+    </RadioGroup.Item>
+  );
+};
 
 SegmentedControlItem.displayName = 'SegmentedControl.Item';
 

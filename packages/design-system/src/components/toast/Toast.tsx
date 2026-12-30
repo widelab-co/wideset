@@ -4,7 +4,7 @@ import {
   RiErrorWarningFill,
   RiInformationFill,
 } from '@remixicon/react';
-import React, { forwardRef, isValidElement } from 'react';
+import React, { isValidElement } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -41,161 +41,151 @@ const containsToastSlot = (node: React.ReactNode, slot: React.ElementType): bool
   return React.Children.toArray(nested).some((child) => containsToastSlot(child, slot));
 };
 
-const Toast = forwardRef<HTMLDivElement, ToastProps>(
-  (
-    {
-      className,
-      status,
-      variant = 'basic',
-      progress,
-      footer,
-      duration,
-      onDismiss,
-      dismissAriaLabel = 'Dismiss',
-      progressAriaLabel = 'Progress',
-      children,
-      ...props
-    },
-    ref,
-  ) => {
-    const IconComponent = iconsMap[status as ToastStatus];
-    const isExpanded = variant === 'expanded';
-    const childArray = React.Children.toArray(children);
+const Toast = (({
+  ref,
+  className,
+  status,
+  variant = 'basic',
+  progress,
+  footer,
+  duration,
+  onDismiss,
+  dismissAriaLabel = 'Dismiss',
+  progressAriaLabel = 'Progress',
+  children,
+  ...props
+}: ToastProps) => {
+  const IconComponent = iconsMap[status as ToastStatus];
+  const isExpanded = variant === 'expanded';
+  const childArray = React.Children.toArray(children);
 
-    const messageSlot = childArray.find((child) => isToastSlot(child, ToastMessage)) as
-      React.ReactElement<ToastMessageProps> | undefined;
-    const descriptionSlot = childArray.find((child) => isToastSlot(child, ToastDescription)) as
-      React.ReactElement<ToastDescriptionProps> | undefined;
-    const actionSlots = childArray.filter((child) => isToastSlot(child, ToastAction));
-    const iconActionSlots = childArray.filter((child) => containsToastSlot(child, ToastIconAction));
-    const extraBasicActions = !isExpanded && actionSlots.length > 1;
+  const messageSlot = childArray.find((child) => isToastSlot(child, ToastMessage)) as
+    React.ReactElement<ToastMessageProps> | undefined;
+  const descriptionSlot = childArray.find((child) => isToastSlot(child, ToastDescription)) as
+    React.ReactElement<ToastDescriptionProps> | undefined;
+  const actionSlots = childArray.filter((child) => isToastSlot(child, ToastAction));
+  const iconActionSlots = childArray.filter((child) => containsToastSlot(child, ToastIconAction));
+  const extraBasicActions = !isExpanded && actionSlots.length > 1;
 
-    React.useEffect(() => {
-      if (extraBasicActions) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          'Toast: a basic toast shows one `Toast.Action`; use `variant="expanded"` for more.',
-        );
-      }
-    }, [extraBasicActions]);
+  React.useEffect(() => {
+    if (extraBasicActions) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        'Toast: a basic toast shows one `Toast.Action`; use `variant="expanded"` for more.',
+      );
+    }
+  }, [extraBasicActions]);
 
-    const messageContent = messageSlot
-      ? messageSlot.props.children
-      : childArray.filter(
-          (child) =>
-            !isToastSlot(child, ToastMessage) &&
-            !isToastSlot(child, ToastDescription) &&
-            !isToastSlot(child, ToastAction) &&
-            !containsToastSlot(child, ToastIconAction),
-        );
+  const messageContent = messageSlot
+    ? messageSlot.props.children
+    : childArray.filter(
+        (child) =>
+          !isToastSlot(child, ToastMessage) &&
+          !isToastSlot(child, ToastDescription) &&
+          !isToastSlot(child, ToastAction) &&
+          !containsToastSlot(child, ToastIconAction),
+      );
 
-    return (
-      <div
-        ref={ref}
-        data-slot="toast"
-        className={cn(toastVariants({ status, variant }), className)}
-        role={status === 'error' ? 'alert' : 'status'}
-        {...props}
-      >
-        <ToastStateProvider state={{ status, variant }}>
-          {isExpanded ? (
-            <div className="flex flex-1 flex-col">
-              <div className="gap-ws-7 px-ws-9 pb-ws-9 flex items-start">
-                {IconComponent && (
-                  <IconComponent
-                    aria-hidden="true"
-                    focusable="false"
-                    className={toastIconExpandedVariants({ status })}
-                  />
-                )}
-
-                <div className="flex-1">
-                  <div className="gap-ws-7 flex items-start justify-between">
-                    <div className="typography-body-md">
-                      <div
-                        data-slot="toast-message"
-                        className={cn(
-                          'typography-label-sm text-ws-static-base',
-                          Boolean(descriptionSlot) && 'mb-ws-5',
-                        )}
-                      >
-                        {messageContent}
-                      </div>
-                      {descriptionSlot}
-                    </div>
-
-                    {(iconActionSlots.length > 0 || onDismiss) && (
-                      <div className="flex shrink-0 items-start">
-                        {iconActionSlots}
-                        {onDismiss && (
-                          <IconButton
-                            icon={RiCloseLine}
-                            preset="ghost"
-                            variant="secondary"
-                            size="sm"
-                            aria-label={dismissAriaLabel}
-                            onClick={onDismiss}
-                            className={toastDismissVariants({ status })}
-                          />
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {actionSlots.length > 0 && (
-                    <div className="mt-ws-9 gap-ws-7 flex flex-wrap items-center">
-                      {actionSlots}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {footer && (
-                <div className="bg-ws-static-alpha-subtle typography-body-md text-ws-static-subtle px-ws-9 py-ws-7">
-                  {typeof footer === 'function' ? footer(duration ?? 0) : footer}
-                </div>
-              )}
-
-              {typeof progress === 'number' && (
-                <ProgressBar value={progress} aria-label={progressAriaLabel} />
-              )}
-            </div>
-          ) : (
-            <>
+  return (
+    <div
+      ref={ref}
+      data-slot="toast"
+      className={cn(toastVariants({ status, variant }), className)}
+      role={status === 'error' ? 'alert' : 'status'}
+      {...props}
+    >
+      <ToastStateProvider state={{ status, variant }}>
+        {isExpanded ? (
+          <div className="flex flex-1 flex-col">
+            <div className="gap-ws-7 px-ws-9 pb-ws-9 flex items-start">
               {IconComponent && (
                 <IconComponent
                   aria-hidden="true"
                   focusable="false"
-                  className="mr-ws-5 size-ws-11"
+                  className={toastIconExpandedVariants({ status })}
                 />
               )}
-              <div className="gap-ws-7 flex flex-1 items-center justify-between">
-                <div data-slot="toast-message" className="typography-label-strong-sm">
-                  {messageContent}
+
+              <div className="flex-1">
+                <div className="gap-ws-7 flex items-start justify-between">
+                  <div className="typography-body-md">
+                    <div
+                      data-slot="toast-message"
+                      className={cn(
+                        'typography-label-sm text-ws-static-base',
+                        Boolean(descriptionSlot) && 'mb-ws-5',
+                      )}
+                    >
+                      {messageContent}
+                    </div>
+                    {descriptionSlot}
+                  </div>
+
+                  {(iconActionSlots.length > 0 || onDismiss) && (
+                    <div className="flex shrink-0 items-start">
+                      {iconActionSlots}
+                      {onDismiss && (
+                        <IconButton
+                          icon={RiCloseLine}
+                          preset="ghost"
+                          variant="secondary"
+                          size="sm"
+                          aria-label={dismissAriaLabel}
+                          onClick={onDismiss}
+                          className={toastDismissVariants({ status })}
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
-                {actionSlots[0]}
-              </div>
-              <div className="ml-auto flex items-center leading-0">
-                {iconActionSlots}
-                {onDismiss && (
-                  <IconButton
-                    icon={RiCloseLine}
-                    preset="ghost"
-                    variant="inverse"
-                    size="sm"
-                    aria-label={dismissAriaLabel}
-                    onClick={onDismiss}
-                    className={toastDismissVariants({ status, variant })}
-                  />
+
+                {actionSlots.length > 0 && (
+                  <div className="mt-ws-9 gap-ws-7 flex flex-wrap items-center">{actionSlots}</div>
                 )}
               </div>
-            </>
-          )}
-        </ToastStateProvider>
-      </div>
-    );
-  },
-) as ToastWithSubComponents;
+            </div>
+
+            {footer && (
+              <div className="bg-ws-static-alpha-subtle typography-body-md text-ws-static-subtle px-ws-9 py-ws-7">
+                {typeof footer === 'function' ? footer(duration ?? 0) : footer}
+              </div>
+            )}
+
+            {typeof progress === 'number' && (
+              <ProgressBar value={progress} aria-label={progressAriaLabel} />
+            )}
+          </div>
+        ) : (
+          <>
+            {IconComponent && (
+              <IconComponent aria-hidden="true" focusable="false" className="mr-ws-5 size-ws-11" />
+            )}
+            <div className="gap-ws-7 flex flex-1 items-center justify-between">
+              <div data-slot="toast-message" className="typography-label-strong-sm">
+                {messageContent}
+              </div>
+              {actionSlots[0]}
+            </div>
+            <div className="ml-auto flex items-center leading-0">
+              {iconActionSlots}
+              {onDismiss && (
+                <IconButton
+                  icon={RiCloseLine}
+                  preset="ghost"
+                  variant="inverse"
+                  size="sm"
+                  aria-label={dismissAriaLabel}
+                  onClick={onDismiss}
+                  className={toastDismissVariants({ status, variant })}
+                />
+              )}
+            </div>
+          </>
+        )}
+      </ToastStateProvider>
+    </div>
+  );
+}) as ToastWithSubComponents;
 
 Toast.displayName = 'Toast';
 

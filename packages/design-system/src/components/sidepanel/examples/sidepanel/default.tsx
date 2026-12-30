@@ -1,6 +1,5 @@
 /** The playground's stage: the closed trigger of an order panel with a header, content and footer. */
-import { RiCloseLine } from '@remixicon/react';
-import { Button, IconButton, Sidepanel } from '@wideset/react';
+import { Button, Sidepanel } from '@wideset/react';
 import type { ComponentProps } from 'react';
 
 export default function SidepanelDefault(props: ComponentProps<typeof Sidepanel>) {
@@ -12,21 +11,14 @@ export default function SidepanelDefault(props: ComponentProps<typeof Sidepanel>
         </Button>
       </Sidepanel.Trigger>
       <Sidepanel.Panel>
-        <Sidepanel.Actions>
-          <Sidepanel.Close asChild>
-            <IconButton
-              aria-label="Close"
-              icon={RiCloseLine}
-              preset="border"
-              variant="secondary"
-              size="sm"
-              className="size-ws-forms-sm p-0"
-            />
-          </Sidepanel.Close>
-        </Sidepanel.Actions>
         <Sidepanel.Header>
-          <Sidepanel.Title>Order #4821</Sidepanel.Title>
-          <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+          <div>
+            <Sidepanel.Title>Order #4821</Sidepanel.Title>
+            <Sidepanel.Description>Awaiting shipment</Sidepanel.Description>
+          </div>
+          <Sidepanel.Actions>
+            <Sidepanel.Close />
+          </Sidepanel.Actions>
         </Sidepanel.Header>
         <Sidepanel.Content>
           <p className="typography-body-md text-ws-static-base">

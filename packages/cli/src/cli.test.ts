@@ -1,10 +1,12 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { main } from './cli.mjs';
+import { main, shellArg } from './cli.mjs';
 import {
   addAgentsPointer,
   addClaudeImport,
@@ -17,6 +19,8 @@ import {
 } from './project.mjs';
 import { registryBase, suggest } from './registry.mjs';
 import { assertSafeArgs, SHADCN_VERSION } from './shadcn.mjs';
+import { isSameCode } from './shared-files.mjs';
+import { isUntouched, itemsLosingClasses } from './stylesheets.mjs';
 
 // Files as `npm create vite@latest -- --template react-ts` writes them (create-vite 9).
 const VITE_TSCONFIG_APP = `{
@@ -529,6 +533,599 @@ describe('wideset add', () => {
       ['add', '--yes', '--silent', '@wideset/font'],
       ['add', '--yes', '@wideset/button'],
     ]);
+  });
+});
+
+describe('wideset add and the stylesheet', () => {
+  const CSS = 'src/styles/wideset.css';
+  const BLOCKS_CSS = 'src/styles/wideset-blocks.css';
+  const ui = 'components/ui/wideset';
+  const url = (name: string) => `${REGISTRY}/${name}.json`;
+  const stamped = (css: string) =>
+    `/* wideset:sha256-${createHash('sha256').update(css).digest('hex')} Generated. */\n${css}`;
+
+  const OLD = '.flex{}.tabs-old{}';
+  const CURRENT = '.flex{}.tabs-new{}.alert-grid{}';
+  const component = (name: string, content: string) => ({
+    name,
+    type: 'registry:ui',
+    registryDependencies: [url('styles')],
+    files: [{ target: `${ui}/${name}/${name}.tsx`, content }],
+  });
+  const ITEMS = [
+    component('alert', '<div className="flex alert-grid" />'),
+    {
+      ...component('tabs', '<div className="tabs-new" />'),
+      registryDependencies: [url('styles'), url('motion')],
+    },
+    {
+      name: 'motion',
+      type: 'registry:lib',
+      files: [{ target: 'lib/wideset/motion.ts', content: "export const fade = 'fade-new';" }],
+    },
+    {
+      name: 'block-home',
+      type: 'registry:block',
+      registryDependencies: [url('block-styles')],
+      files: [{ target: 'blocks/wideset/home/index.tsx', content: '<main className="md:grid" />' }],
+    },
+    {
+      name: 'styles',
+      type: 'registry:item',
+      files: [{ path: 'dist/styles.css', target: 'styles/wideset.css', content: stamped(CURRENT) }],
+    },
+    {
+      name: 'block-styles',
+      type: 'registry:item',
+      registryDependencies: [url('styles')],
+      files: [
+        {
+          path: 'src/styles/blocks.css',
+          target: 'styles/wideset-blocks.css',
+          content: stamped('.md\\:grid{}'),
+        },
+      ],
+    },
+    {
+      name: 'preflight',
+      type: 'registry:item',
+      files: [{ target: 'styles/wideset-preflight.css', content: '*{}' }],
+    },
+    {
+      name: 'font',
+      type: 'registry:item',
+      files: [{ target: 'styles/wideset-font.css', content: '' }],
+    },
+    {
+      name: 'utils',
+      type: 'registry:lib',
+      files: [{ target: 'lib/wideset/utils.ts', content: '' }],
+    },
+  ];
+  const itemNamed = (name: string) => ITEMS.find((item) => item.name === name)!;
+  const registryFetch = (async (address: string) => {
+    const name = address.slice(REGISTRY.length + 1).replace(/\.json$/, '');
+    const body = name === 'registry' ? { items: ITEMS } : itemNamed(name);
+    return { ok: Boolean(body), status: body ? 200 : 404, json: async () => body };
+  }) as unknown as typeof fetch;
+
+  async function add(
+    argv: string[],
+    { interactive = false, answer = 'n', cwd = dir, fetchImpl = registryFetch } = {},
+  ) {
+    const out: string[] = [];
+    const calls: { args: string[]; keepFiles?: boolean }[] = [];
+    const install = (project: string, name: string, overwrite: boolean) => {
+      const item = itemNamed(name);
+      const srcDir = existsSync(join(project, 'src')) ? 'src' : '.';
+      for (const { target, content } of item.files) {
+        const file = join(project, srcDir, target);
+        if (existsSync(file) && !overwrite && answer !== 'y') continue;
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, content);
+      }
+      for (const dependency of 'registryDependencies' in item ? item.registryDependencies! : []) {
+        install(project, dependency.slice(REGISTRY.length + 1).replace(/\.json$/, ''), overwrite);
+      }
+    };
+    const code = await main(['add', ...argv], {
+      cwd,
+      env: {},
+      log: (line: string) => out.push(line),
+      error: (line: string) => out.push(line),
+      runShadcn: async (
+        args: string[],
+        { cwd: project, keepFiles }: { cwd: string; keepFiles?: boolean },
+      ) => {
+        calls.push({ args, keepFiles });
+        args
+          .filter((arg) => arg.startsWith('@wideset/'))
+          .forEach((arg) =>
+            install(project, arg.slice('@wideset/'.length), args.includes('--overwrite')),
+          );
+      },
+      fetchImpl,
+      interactive,
+    });
+    return { code, out: out.join('\n'), calls };
+  }
+
+  beforeEach(() => {
+    write('package.json', '{}');
+    write('components.json', JSON.stringify({ registries: { '@wideset': url('{name}') } }));
+    write('src/main.tsx', '');
+  });
+
+  it('updates a copy nobody edited, before it adds the component', async () => {
+    write(CSS, stamped(OLD));
+    const { code, out, calls } = await add(['alert']);
+    expect(code).toBe(0);
+    expect(calls.map(({ args }) => args)).toEqual([['add', '--yes', '@wideset/alert']]);
+    expect(read(CSS)).toBe(stamped(CURRENT));
+    expect(out).toContain(`✔ ${CSS}: updated`);
+    expect(out).not.toContain('!');
+  });
+
+  it('updates a copy git checked out with Windows line endings', async () => {
+    write(CSS, stamped(`${OLD}\n`).replace(/\n/g, '\r\n'));
+    await add(['alert']);
+    expect(read(CSS)).toBe(stamped(CURRENT));
+  });
+
+  it('keeps an edited copy and names the component that lacks classes, with the command', async () => {
+    const edited = `${stamped(OLD)}.mine{}`;
+    write(CSS, edited);
+    const { code, out } = await add(['alert']);
+    expect(code).toBe(0);
+    expect(read(CSS)).toBe(edited);
+    expect(out).toContain(`! ${CSS} is out of date: it lacks classes used by alert`);
+    expect(out).toContain('npx wideset add styles --overwrite');
+  });
+
+  it('keeps a copy older than the stamp, since it cannot tell whether it was edited', async () => {
+    write(CSS, OLD);
+    const { out } = await add(['alert']);
+    expect(read(CSS)).toBe(OLD);
+    expect(out).toContain('npx wideset add styles --overwrite');
+  });
+
+  it('keeps an unedited copy when an installed component would lose classes', async () => {
+    write(CSS, stamped(OLD));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    const { out } = await add(['alert']);
+    expect(read(CSS)).toBe(stamped(OLD));
+    expect(out).toContain('Update it together with tabs');
+    expect(out).toContain('npx wideset add styles tabs --overwrite');
+  });
+
+  it('has nothing left to report after the command it suggests', async () => {
+    write(CSS, stamped(OLD));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    await add(['alert']);
+    const { out } = await add(['styles', 'tabs', '--overwrite']);
+    expect(read(CSS)).toBe(stamped(CURRENT));
+    expect(out).not.toMatch(/[!·]/);
+  });
+
+  it('names the components a replaced stylesheet no longer covers', async () => {
+    write(CSS, stamped(OLD));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    const { out } = await add(['alert', '--overwrite']);
+    expect(out).toContain('no longer has classes used by tabs');
+    expect(out).toContain('npx wideset add tabs --overwrite');
+  });
+
+  it('does not warn about an edited copy that has every class', async () => {
+    write(CSS, `${stamped(CURRENT)}.mine{}`);
+    const { out } = await add(['alert']);
+    expect(out).toContain(`· ${CSS}: differs from the registry's version`);
+    expect(out).not.toContain('!');
+  });
+
+  it('prints the command for a stylesheet that only differs, with all it replaces', async () => {
+    write(CSS, stamped(CURRENT));
+    write(BLOCKS_CSS, `${stamped('.md\\:grid{}')}.mine{}`);
+    const { out } = await add(['block-home']);
+    expect(out).toContain(`· ${BLOCKS_CSS}: differs from the registry's version`);
+    expect(out).toContain('replaces the files of block-styles, and of styles, which they use');
+    expect(out).toContain('npx wideset add block-styles --overwrite');
+  });
+
+  it('adds the components that need the old stylesheet to that command', async () => {
+    write(CSS, stamped('.flex{}.tabs-old{}.alert-grid{}'));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    const { out } = await add(['alert']);
+    expect(out).toContain(`· ${CSS}`);
+    expect(out).toContain('npx wideset add styles tabs --overwrite');
+  });
+
+  it('keeps a stylesheet when an installed component writes its class as an object key', async () => {
+    write(CSS, stamped('.flex{}.hidden{}'));
+    write(`src/${ui}/tabs/tabs.tsx`, 'cn({ hidden: !isOpen })');
+    await add(['alert']);
+    expect(read(CSS)).toBe(stamped('.flex{}.hidden{}'));
+  });
+
+  it('does not call a stylesheet it has just added yours', async () => {
+    write('components.json', '{}');
+    write('tsconfig.json', '{}');
+    const { out } = await add(['alert', '--yes', '--registry', REGISTRY]);
+    expect(out).toContain('stylesheets: added @wideset/preflight and @wideset/styles');
+    expect(out).not.toContain('kept yours');
+  });
+
+  it('keeps edited stylesheets when it sets the project up first', async () => {
+    const edited = `${stamped(OLD)}.mine{}`;
+    write('components.json', '{}');
+    write('tsconfig.json', '{}');
+    write(CSS, edited);
+    write('src/styles/wideset-preflight.css', '*{}.mine{}');
+    const { code, out } = await add(['alert', '--yes', '--registry', REGISTRY]);
+    expect(code).toBe(0);
+    expect(read(CSS)).toBe(edited);
+    expect(read('src/styles/wideset-preflight.css')).toBe('*{}.mine{}');
+    expect(out).toContain('npx wideset add styles --overwrite');
+  });
+
+  it('names the directory when a Windows shell cannot take it as an argument', async () => {
+    write(CSS, OLD);
+    const { platform } = process;
+    const cwd = join(dir, '..');
+    const named = `${basename(dir)}/$x/..`;
+    mkdirSync(join(dir, '$x'));
+    Object.defineProperty(process, 'platform', { value: 'win32' });
+    try {
+      const { out } = await add(['alert', '--cwd', named], { cwd });
+      expect(out).toContain(`Run it in ${named}`);
+      expect(out).toMatch(/npx wideset add styles --overwrite$/m);
+    } finally {
+      Object.defineProperty(process, 'platform', { value: platform });
+    }
+  });
+
+  it('leaves the stylesheet alone for an item that does not use it', async () => {
+    write(CSS, stamped(OLD));
+    const { out } = await add(['utils']);
+    expect(read(CSS)).toBe(stamped(OLD));
+    expect(out).not.toContain(CSS);
+  });
+
+  it('updates the block stylesheet for a block', async () => {
+    write(CSS, stamped(CURRENT));
+    write(BLOCKS_CSS, stamped('.old-block{}'));
+    const { out } = await add(['block-home']);
+    expect(read(BLOCKS_CSS)).toBe(itemNamed('block-styles').files[0].content);
+    expect(out).not.toContain('!');
+  });
+
+  it('keeps an edited wideset.css when it updates the block stylesheet, which depends on it', async () => {
+    const edited = `${stamped(CURRENT)}.mine{}`;
+    write(CSS, edited);
+    write(BLOCKS_CSS, stamped('.old-block{}'));
+    await add(['block-home']);
+    expect(read(BLOCKS_CSS)).toBe(itemNamed('block-styles').files[0].content);
+    expect(read(CSS)).toBe(edited);
+  });
+
+  it('keeps an edit saved while it reads the registry', async () => {
+    write(CSS, stamped('.old{}'));
+    write(BLOCKS_CSS, stamped('.old-block{}'));
+    const edited = `${stamped('.old{}')}.mine{}`;
+    const fetchImpl = (async (address: string) => {
+      if (address.endsWith('/block-styles.json')) write(CSS, edited);
+      return registryFetch(address);
+    }) as unknown as typeof fetch;
+    await add(['block-home'], { fetchImpl });
+    expect(read(CSS)).toBe(edited);
+  });
+
+  it('keeps the old stylesheet when shared code needs it', async () => {
+    write(CSS, stamped('.flex{}.fade-old{}'));
+    write('src/lib/wideset/motion.ts', "export const fade = 'fade-old';");
+    const { out } = await add(['alert']);
+    expect(read(CSS)).toBe(stamped('.flex{}.fade-old{}'));
+    expect(out).toContain('npx wideset add styles motion --overwrite');
+  });
+
+  it('names the installed dependencies the printed command replaces too', async () => {
+    write(CSS, stamped(OLD));
+    write(`src/${ui}/tabs/tabs.tsx`, '<div className="tabs-old" />');
+    write('src/lib/wideset/motion.ts', '');
+    const { out } = await add(['alert']);
+    expect(out).toContain('replaces the files of styles, tabs, and of motion, which they use');
+  });
+
+  it('prints a command that works from where this one ran', async () => {
+    write(CSS, OLD);
+    const relative = basename(dir);
+    const cwd = join(dir, '..');
+    const { out } = await add(['alert', '--cwd', relative], { cwd });
+    expect(out).toContain(`npx wideset add styles --overwrite --cwd ${relative}`);
+    const spaced = join(dir, 'my app');
+    mkdirSync(spaced);
+    for (const file of ['package.json', 'components.json']) {
+      writeFileSync(join(spaced, file), read(file));
+    }
+    mkdirSync(join(spaced, 'styles'));
+    writeFileSync(join(spaced, 'styles/wideset.css'), OLD);
+    const { out: inSpaced } = await add(['tabs', '--cwd', 'my app']);
+    expect(inSpaced).toContain(`--cwd ${shellArg('my app')}`);
+    expect(existsSync(join(spaced, ui, 'tabs/tabs.tsx'))).toBe(true);
+    expect(existsSync(join(dir, 'src', ui, 'tabs/tabs.tsx'))).toBe(false);
+  });
+
+  it("answers shadcn's questions itself unless a person is at the terminal", async () => {
+    const keepFiles = async (argv: string[], interactive: boolean) =>
+      (await add(argv, { interactive })).calls.at(-1)!.keepFiles;
+    expect(await keepFiles(['alert'], false)).toBe(true);
+    expect(await keepFiles(['alert'], true)).toBe(false);
+    expect(await keepFiles(['alert', '--yes'], true)).toBe(true);
+  });
+
+  it('tells a person which file shadcn is about to ask about', async () => {
+    write(CSS, `${stamped(OLD)}.mine{}`);
+    const { out } = await add(['alert'], { interactive: true, answer: 'y' });
+    expect(out).toContain(`shadcn will ask about styles.css: that is ${CSS}`);
+    expect(out).not.toContain('!');
+  });
+});
+
+describe('wideset add and shared files', () => {
+  const url = (name: string) => `${REGISTRY}/${name}.json`;
+  const ICONS = 'src/lib/wideset/icon.types.ts';
+  const BUTTON = 'src/components/ui/wideset/button/Button.tsx';
+  const oldIcons = 'export type IconProps = object;\n';
+  const files = {
+    'icon-types': [ICONS, 'export type IconProps = object;\nexport type IconSource = string;\n'],
+    button: [BUTTON, "import type { IconProps } from '@/lib/wideset/icon.types';\n"],
+    alert: ['src/components/ui/wideset/alert/Alert.tsx', "import { Button } from '../button';\n"],
+    card: ['src/components/ui/wideset/card/Card.tsx', 'export const Card = null;\n'],
+  };
+  const uses: Record<string, string[]> = { button: ['icon-types'], alert: ['button'] };
+  const ITEMS = Object.entries(files).map(([name, [path, content]]) => ({
+    name,
+    type: name === 'icon-types' ? 'registry:lib' : 'registry:ui',
+    registryDependencies: (uses[name] ?? []).map(url),
+    files: [{ target: path.replace('src/', ''), content }],
+  }));
+  const fetchImpl = (async (address: string) => {
+    const name = address.slice(REGISTRY.length + 1).replace(/\.json$/, '');
+    const body = name === 'registry' ? { items: ITEMS } : ITEMS.find((item) => item.name === name);
+    return { ok: true, status: 200, json: async () => body };
+  }) as unknown as typeof fetch;
+
+  async function add(argv: string[]) {
+    const out: string[] = [];
+    const install = (name: string, overwrite: boolean) => {
+      const [path, content] = files[name as keyof typeof files];
+      if (overwrite || !existsSync(join(dir, path))) write(path, content);
+      (uses[name] ?? []).forEach((dependency) => install(dependency, overwrite));
+    };
+    await main(['add', ...argv], {
+      cwd: dir,
+      env: {},
+      log: (line: string) => out.push(line),
+      error: (line: string) => out.push(line),
+      runShadcn: async (args: string[]) =>
+        args
+          .filter((arg) => arg.startsWith('@wideset/'))
+          .forEach((arg) => install(arg.slice('@wideset/'.length), args.includes('--overwrite'))),
+      fetchImpl,
+      interactive: false,
+    });
+    return out.join('\n');
+  }
+
+  beforeEach(() => {
+    write('package.json', '{}');
+    write('components.json', JSON.stringify({ registries: { '@wideset': url('{name}') } }));
+    write('src/main.tsx', '');
+  });
+
+  it('names the kept file a new component uses, with the command that updates it', async () => {
+    write(ICONS, oldIcons);
+    const out = await add(['button']);
+    expect(read(ICONS)).toBe(oldIcons);
+    expect(out).toContain(`the project may not compile:\n\n    ${ICONS}`);
+    expect(out).toContain('npx wideset add icon-types --overwrite');
+  });
+
+  it('has nothing left to report after the command it suggests', async () => {
+    write(ICONS, oldIcons);
+    await add(['button']);
+    expect(await add(['icon-types', '--overwrite'])).not.toContain('!');
+    expect(read(ICONS)).toBe(files['icon-types'][1]);
+  });
+
+  it('leaves out files that only kept files use', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, files.button[1]);
+    expect(await add(['alert'])).not.toContain('!');
+  });
+
+  it('says nothing when the kept files are current or the component does not use them', async () => {
+    write(ICONS, files['icon-types'][1]);
+    expect(await add(['button'])).not.toContain('!');
+    write(ICONS, oldIcons);
+    expect(await add(['card'])).not.toContain('!');
+  });
+
+  it('says nothing when it added no file', async () => {
+    write(ICONS, oldIcons);
+    write(BUTTON, `${files.button[1]}// mine\n`);
+    expect(await add(['button'])).not.toContain('!');
+  });
+
+  it('ignores the import alias and the formatting of the project', () => {
+    const registry =
+      "import { cn } from '@/lib/wideset/utils';\n\nexport const a = (b) => cn(b);\n";
+    expect(
+      isSameCode(registry, 'import { cn } from "~/lib/wideset/utils"\nexport const a = b => cn(b)'),
+    ).toBe(true);
+    expect(isSameCode(registry, registry.replace('cn(b)', 'cn(b, 1)'))).toBe(false);
+  });
+
+  it.each([
+    ["export type { Icon, Source } from './a';", "export type { IconSource } from './a';"],
+    ['const a = (b + c) * d;', 'const a = b + c * d;'],
+    ['if (a) return; run();', 'if (a) return run();'],
+    ['if (a) return\nrun()', 'if (a) return run()'],
+    ['const b = a; [1].map(run);', 'const b = a[1].map(run);'],
+    ['const b = a; (c)();', 'const b = a(c)();'],
+    ['while (a); run();', 'while (a) run();'],
+    ['for (a;;) run();', 'for (;a;) run();'],
+    ['for (;;a) run();', 'for (a;;) run();'],
+    ['const a = /[//]/; export const b = 1;', 'const a = /[//]/; export const c = 1;'],
+    ['const a = /[ // ]/; export const b = 1;', 'const a = /[ // ]/; export const c = 1;'],
+    ['const a = `return\nready`;', 'const a = `return;\nready`;'],
+    ['const a = `${b ? `x  y` : c}`;', 'const a = `${b ? `x y` : c}`;'],
+    ['const a = `\\${b  c}`;', 'const a = `\\${b c}`;'],
+    ["const a = `${'b  }'}`;", "const a = `${'b }'}`;"],
+    ['const a = `${`b  }`}`;', 'const a = `${`b }`}`;'],
+    ["const a = 'p-ws-2 flex';", "const a = 'p-ws-2flex';"],
+    ["const a = 'x, y';", "const a = 'x y';"],
+    ["const a = 'mine/wideset/b';", "const a = 'yours/wideset/b';"],
+  ])('tells %s from %s', (a, b) => {
+    expect(isSameCode(a, b)).toBe(false);
+  });
+
+  it('ignores comments and the parentheses and commas a formatter adds', () => {
+    const wide = "// A\nconst A = (p: 'a' | 'b') => <B c={p} d />;";
+    const narrow = "const A = (\n  p:\n    | 'a'\n    | 'b',\n) => (\n  <B c={p} d />\n)";
+    expect(isSameCode(wide, narrow)).toBe(true);
+  });
+
+  it('ignores the formatting of code inside a template', () => {
+    expect(isSameCode("`a ${b ? 'c' : d}`", '`a ${\n  b ? "c" : d\n}`')).toBe(true);
+  });
+
+  it('ignores the semicolons a formatter leaves out', () => {
+    const semicolons = 'if (a) return;\n(b)();\n[1].map(run);\nif (b) { return; }\n(c)();\n';
+    const none = 'if (a) return\n;(b)()\n;[1].map(run)\nif (b) {\n  return\n}\n;(c)()\n';
+    expect(isSameCode(semicolons, none)).toBe(true);
+  });
+});
+
+describe('shellArg', () => {
+  const paths = [
+    'apps/web',
+    'my app',
+    'apps\\\\web',
+    "it's",
+    'a"b',
+    '$HOME',
+    '`id`',
+    '~/app',
+    'a!b',
+  ];
+
+  it.skipIf(process.platform === 'win32')('reaches the program unchanged through a shell', () => {
+    for (const path of paths) {
+      const printed = execFileSync('sh', ['-c', `printf %s ${shellArg(path)}`], {
+        encoding: 'utf8',
+      });
+      expect(printed).toBe(path);
+    }
+  });
+
+  it('uses forward slashes on Windows, where a last backslash would escape the quote', () => {
+    expect(shellArg('apps\\web', 'win32')).toBe('apps/web');
+    expect(shellArg('apps\\my web\\', 'win32')).toBe('"apps/my web/"');
+    expect(shellArg('C:\\', 'win32')).toBe('C:/');
+  });
+
+  it('gives up on a Windows path that cmd or PowerShell would expand even in quotes', () => {
+    for (const path of ['%TEMP%', 'my $app', 'a`b']) expect(shellArg(path, 'win32')).toBeNull();
+  });
+});
+
+describe('stylesheet checks', () => {
+  it('recognises a file by the hash in its first line only while the rest is unchanged', () => {
+    const css = '.a{}';
+    const hash = createHash('sha256').update(css).digest('hex');
+    expect(isUntouched(`/* wideset:sha256-${hash} Generated. */\n${css}`)).toBe(true);
+    expect(isUntouched(`/* wideset:sha256-${hash} Generated. */\n${css}.b{}`)).toBe(false);
+    expect(isUntouched(css)).toBe(false);
+  });
+
+  it('counts a single word as a class only where classes are written', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses(
+        [{ name: 'card', sources: [source] }],
+        '.flex{}.gap-ws-2{}.container{}.filter{}',
+        '.gap-ws-2{}',
+      );
+    expect(losing('<div className="flex" />')).toEqual(['card']);
+    expect(losing("cn('flex', className)")).toEqual(['card']);
+    expect(losing("cva('flex')")).toEqual(['card']);
+    expect(losing("const base = 'gap-ws-2 flex';")).toEqual(['card']);
+    expect(losing("cn(className, isOpen && 'flex')")).toEqual(['card']);
+    expect(losing("cn(className, 'flex')")).toEqual(['card']);
+    expect(losing("cn(isOpen ? 'flex' : 'gap-ws-2')")).toEqual(['card']);
+    expect(losing("<div className={isOpen ? 'gap-ws-2' : 'flex'} />")).toEqual(['card']);
+    expect(losing("<table role={isGrid ? 'flex' : undefined} />")).toEqual([]);
+    expect(losing("cn(layout === 'flex' && 'gap-ws-2')")).toEqual([]);
+    expect(losing("cn(isOpen // Figma's flex row\n ? 'p-ws-2' : 'p-ws-4')")).toEqual([]);
+    expect(losing("cn(cardVariants({ layout: 'flex' }))")).toEqual([]);
+    expect(losing("type Props = Omit<PortalProps, 'container'>;")).toEqual([]);
+    expect(losing("const label = 'Clear filter';")).toEqual([]);
+    expect(losing('const flex = 1;')).toEqual([]);
+    expect(losing('<div title="Read // notes" className="flex" />')).toEqual(['card']);
+    expect(losing("const all = 'src/**/*.ts'; cn('flex'); const rest = '**/*';")).toEqual(['card']);
+    expect(losing("const slash = /[//]/; cn('flex');")).toEqual(['card']);
+    expect(losing("const slash = /[ // ]/; cn('flex');")).toEqual(['card']);
+    expect(losing('<p>Read // notes <span className="flex" /></p>')).toEqual(['card']);
+    expect(losing('<p>\n  // notes <span className="flex" />\n</p>')).toEqual(['card']);
+    expect(losing('// a flex row\nconst a = 1;')).toEqual([]);
+    expect(losing("cn(\n  // See 'row')\n  'flex'\n)")).toEqual(['card']);
+    expect(losing("cn(\n  'grid', // See 'row')\n  'flex'\n)")).toEqual(['card']);
+    expect(losing('<p>src/* <b className="flex" /> lib/*</p>; /* end */')).toEqual(['card']);
+    expect(losing('cn(`${isOpen ? `flex` : `grid`}`)')).toEqual(['card']);
+    expect(losing("<p>Don't</p> // Figma's flex row")).toEqual([]);
+    expect(losing("/**\n * @example cn('flex')\n */\n{/* cn('flex') */}")).toEqual([]);
+  });
+
+  it('counts the keys of an object in cn, but not the options of a call inside it', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses([{ name: 'card', sources: [source] }], '.flex{}.hidden{}', '');
+    expect(losing('cn({ hidden: !isOpen })')).toEqual(['card']);
+    expect(losing("clsx('p-ws-2', { grid: isGrid, flex: isRow })")).toEqual(['card']);
+    expect(losing('cn(isOpen && { flex })')).toEqual(['card']);
+    expect(losing('cn(cardVariants({ hidden: true }), className)')).toEqual([]);
+    expect(losing('cn({ grid: isOpen ? flex : hidden })')).toEqual([]);
+    expect(losing('const state = { hidden: true };')).toEqual([]);
+  });
+
+  it('counts a lone word in a variant map, but not the name of a variant', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses([{ name: 'tabs', sources: [source] }], '.hidden{}.border{}', '');
+    const map = (entry: string, rest = '') =>
+      `cva('p-ws-2', { variants: { preset: { ${entry} } }, ${rest} })`;
+    expect(losing(map("pills: 'hidden'"))).toEqual(['tabs']);
+    expect(losing(map("border: 'border'"))).toEqual(['tabs']);
+    expect(losing(map("border: ''", "defaultVariants: { preset: 'border' }"))).toEqual([]);
+    expect(
+      losing(map("border: ''", "compoundVariants: [{ preset: 'border', class: 'p-ws-4' }]")),
+    ).toEqual([]);
+    expect(losing("export const tabsClassNames = { chevron: 'hidden' };")).toEqual(['tabs']);
+    expect(losing("cva('p-ws-2'); const data = { type: 'hidden' };")).toEqual([]);
+    expect(
+      losing(map("border: ''", "compoundVariants: [{ preset: ['border'], class: 'p-ws-4' }]")),
+    ).toEqual([]);
+  });
+
+  it('finds escaped class names, and skips words in comments, slots and code', () => {
+    const losing = (source: string) =>
+      itemsLosingClasses(
+        [{ name: 'card', sources: [source] }],
+        '.hover\\:p-ws-4:hover{}.list-item{}.table{}',
+        '',
+      );
+    expect(losing(`cn('hover:p-ws-4')`)).toEqual(['card']);
+    expect(losing('/** Adds hover:p-ws-4 on demand. */')).toEqual([]);
+    expect(losing('<li data-slot="list-item" />')).toEqual([]);
+    expect(losing('const table = true;')).toEqual([]);
+    expect(losing("const classGroups = { 'list-item': [isWs] };")).toEqual([]);
   });
 });
 

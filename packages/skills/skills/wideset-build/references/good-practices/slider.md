@@ -17,14 +17,13 @@
 // Do: slider plus number inputs when the exact value matters
 const [value, setValue] = useState([20, 80]);
 <Slider value={value} onValueChange={setValue} aria-label="price" />
-<TextInput size="sm">
-  <TextInput.Input
-    aria-label="Minimum price"
-    type="number"
-    value={value[0]}
-    onChange={(e) => setValue([Number(e.target.value), value[1]])}
-  />
-</TextInput>
+<TextInput
+  size="sm"
+  aria-label="Minimum price"
+  type="number"
+  value={value[0]}
+  onChange={(e) => setValue([Number(e.target.value), value[1]])}
+/>
 ```
 
 ```tsx

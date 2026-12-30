@@ -1,5 +1,4 @@
 import { RiAlertFill, RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import type { HelperTextProps } from './HelperText.types';
@@ -11,28 +10,29 @@ const iconsByState = {
   success: RiCheckboxCircleFill,
 };
 
-export const HelperText = React.forwardRef<HTMLSpanElement, HelperTextProps>(
-  ({ children, state, showIcon, className, ...props }, ref) => {
-    const Icon = iconsByState[state as keyof typeof iconsByState];
+export const HelperText = ({
+  ref,
+  children,
+  state,
+  showIcon,
+  className,
+  ...props
+}: HelperTextProps) => {
+  const Icon = iconsByState[state as keyof typeof iconsByState];
 
-    return (
-      <span
-        ref={ref}
-        data-slot="helper-text"
-        role={state === 'error' ? 'alert' : undefined}
-        className={cn(helperTextVariants({ state }), className)}
-        {...props}
-      >
-        {showIcon && state && state !== 'default' && (
-          <Icon
-            aria-hidden="true"
-            focusable="false"
-            className={helperTextIconVariants({ state })}
-          />
-        )}
-        {children}
-      </span>
-    );
-  },
-);
+  return (
+    <span
+      ref={ref}
+      data-slot="helper-text"
+      role={state === 'error' ? 'alert' : undefined}
+      className={cn(helperTextVariants({ state }), className)}
+      {...props}
+    >
+      {showIcon && state && state !== 'default' && (
+        <Icon aria-hidden="true" focusable="false" className={helperTextIconVariants({ state })} />
+      )}
+      {children}
+    </span>
+  );
+};
 HelperText.displayName = 'HelperText';

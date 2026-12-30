@@ -1,10 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { IconSource } from '../../types/icon.types';
 import type { tagVariants } from './Tag.variants';
@@ -21,17 +16,15 @@ export type TagProps = {
   truncate?: boolean;
   /** When true, renders the tag as an icon-only variant with equal padding on all sides. */
   iconOnly?: boolean;
-} & Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
+} & Omit<ComponentProps<'div'>, 'color'> &
   VariantProps<typeof tagVariants>;
 
-export type TagWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<TagProps> & RefAttributes<HTMLDivElement>
-> & {
+export type TagWithSubComponents = FC<TagProps> & {
   Icon: typeof TagIcon;
 };
 
 /** An icon rendered within `Tag`. */
-export type TagIconProps = HTMLAttributes<HTMLDivElement> & {
+export type TagIconProps = ComponentProps<'div'> & {
   /** Remix icon (`RiCheckLine`), or an element (`<RiCheckLine />`) in a Server Component. */
   icon: IconSource;
 };

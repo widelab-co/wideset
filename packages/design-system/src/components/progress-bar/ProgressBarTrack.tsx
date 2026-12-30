@@ -1,6 +1,5 @@
 import * as ProgressPrimitive from '@radix-ui/react-progress';
 import { RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useProgressBarContext } from './ProgressBar.context';
@@ -50,47 +49,45 @@ const ProgressBarRing = ({ percent, motion }: { percent: number; motion: boolean
   </svg>
 );
 
-const ProgressBarTrack = React.forwardRef<HTMLDivElement, ProgressBarTrackProps>(
-  ({ className, ...props }, ref) => {
-    const { type, status, percent, motion } = useProgressBarContext();
+const ProgressBarTrack = ({ ref, className, ...props }: ProgressBarTrackProps) => {
+  const { type, status, percent, motion } = useProgressBarContext();
 
-    return (
-      <div
-        ref={ref}
-        data-slot="progress-bar-track"
-        className={cn(progressBarTrackVariants({ type }), className)}
-        {...props}
-      >
-        {type === 'bar' && (
-          <ProgressPrimitive.Indicator
-            className={cn(
-              progressBarIndicatorVariants({ status }),
-              progressBarIndicatorMotionVariants({ enabled: motion }),
-            )}
-            style={{ transform: `translateX(-${100 - percent}%)` }}
-          />
-        )}
-        {type === 'circle' && status === 'default' && (
-          <ProgressBarRing percent={percent} motion={motion} />
-        )}
-        {type === 'circle' && status === 'success' && (
-          <RiCheckboxCircleFill
-            aria-hidden="true"
-            focusable="false"
-            className={progressBarCircleIconVariants({ status: 'success' })}
-          />
-        )}
-        {type === 'circle' && status === 'error' && (
-          <RiErrorWarningFill
-            aria-hidden="true"
-            focusable="false"
-            className={progressBarCircleIconVariants({ status: 'error' })}
-          />
-        )}
-      </div>
-    );
-  },
-);
+  return (
+    <div
+      ref={ref}
+      data-slot="progress-bar-track"
+      className={cn(progressBarTrackVariants({ type }), className)}
+      {...props}
+    >
+      {type === 'bar' && (
+        <ProgressPrimitive.Indicator
+          className={cn(
+            progressBarIndicatorVariants({ status }),
+            progressBarIndicatorMotionVariants({ enabled: motion }),
+          )}
+          style={{ transform: `translateX(-${100 - percent}%)` }}
+        />
+      )}
+      {type === 'circle' && status === 'default' && (
+        <ProgressBarRing percent={percent} motion={motion} />
+      )}
+      {type === 'circle' && status === 'success' && (
+        <RiCheckboxCircleFill
+          aria-hidden="true"
+          focusable="false"
+          className={progressBarCircleIconVariants({ status: 'success' })}
+        />
+      )}
+      {type === 'circle' && status === 'error' && (
+        <RiErrorWarningFill
+          aria-hidden="true"
+          focusable="false"
+          className={progressBarCircleIconVariants({ status: 'error' })}
+        />
+      )}
+    </div>
+  );
+};
 ProgressBarTrack.displayName = 'ProgressBar.Track';
 
 export { ProgressBarTrack };

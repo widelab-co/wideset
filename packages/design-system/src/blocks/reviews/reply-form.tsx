@@ -1,5 +1,5 @@
 import { Button, Textarea } from '@wideset/react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 type ReplyFormProps = {
   /** Who wrote the review: the reply is addressed to them. */
@@ -20,7 +20,7 @@ export function ReplyForm({ to, onReply, onCancel }: ReplyFormProps) {
 
   useEffect(() => field.current?.focus(), []);
 
-  const post = (event: FormEvent) => {
+  const post = (event: SyntheticEvent) => {
     event.preventDefault();
     if (!empty) onReply(text.trim());
   };

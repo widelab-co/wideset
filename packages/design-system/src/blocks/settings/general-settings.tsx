@@ -1,5 +1,5 @@
 import { Divider, useToast } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useState } from 'react';
 
 import { DangerZone } from './danger-zone';
 import { type FieldErrors, general, type GeneralValues, sections } from './data';
@@ -69,7 +69,7 @@ export function GeneralSettings({
     });
   };
 
-  const save = (event: FormEvent<HTMLFormElement>) => {
+  const save = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validate(draft);
     setErrors(found);

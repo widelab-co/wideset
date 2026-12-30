@@ -18,6 +18,13 @@ export const appShellVariants = cva('flex h-dvh', {
   defaultVariants: { direction: 'inset' },
 });
 
+export const appShellSidebarSurface = {
+  flat: 'page',
+  frame: 'tinted',
+  inset: 'frame',
+  canvas: 'frame',
+} as const;
+
 /**
  * The page. Flat and Frame: full-bleed, the only scroll container. Inset: a white card 12px from
  * the top, right and bottom and 8px from the sidebar, 16px radius, `shadow-ws-low`; the page
@@ -36,3 +43,22 @@ export const appShellMainVariants = cva('ws-scrollbar min-w-0 flex-1 overflow-y-
   },
   defaultVariants: { direction: 'inset' },
 });
+
+export const appShellHeaderVariants = cva(
+  'typography-caption-md text-ws-static-subtle h-ws-18 gap-ws-5 px-ws-11 z-ws-sticky sticky top-0 flex shrink-0 items-center',
+  {
+    variants: {
+      direction: {
+        flat: 'bg-ws-static-foreground border-ws-static-subtle border-b',
+        frame: 'bg-ws-static-foreground border-ws-static-subtle border-b',
+        inset: 'bg-ws-static-foreground border-ws-static-base border-b',
+        canvas: 'bg-ws-static-background',
+      },
+    },
+    defaultVariants: { direction: 'inset' },
+  },
+);
+
+export const appShellActionsVariants = cva('gap-ws-5 ml-auto flex shrink-0 items-center');
+
+export const appShellTriggerVariants = cva('-ml-ws-5 shrink-0');

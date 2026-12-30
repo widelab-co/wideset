@@ -40,7 +40,7 @@ import {
 import { highlight } from '../lib/highlight';
 import { LADDERS, type Radius, STEPS } from '../lib/radius';
 import { isDark, loadAppearance, onAppearanceChange } from '../lib/theme';
-import { useCopy } from './parts';
+import { useCopy } from './useCopy';
 import { WidesetWordmark } from './Wordmark';
 
 /**
@@ -878,7 +878,7 @@ const Themes = () => {
   };
 
   return (
-    <Scope.Provider
+    <Scope
       value={{
         mode: theme.mode,
         pageDark,
@@ -1030,7 +1030,7 @@ const Themes = () => {
           </ThemeCard>
         </div>
       </div>
-    </Scope.Provider>
+    </Scope>
   );
 };
 

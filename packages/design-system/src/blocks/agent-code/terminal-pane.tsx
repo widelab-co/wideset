@@ -1,6 +1,6 @@
 import { RiAddLine, RiEraserLine, RiStopLine } from '@remixicon/react';
 import { Tabs, TextInput } from '@wideset/react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 import { BarAction } from './bar-action';
 import { CopyButton } from './copy-button';
@@ -44,7 +44,7 @@ export function TerminalPane() {
       runs.filter(({ state }) => state === 'running').map((one) => ({ ...one, output: [] })),
     );
 
-  const run = (event: FormEvent) => {
+  const run = (event: SyntheticEvent) => {
     event.preventDefault();
     const command = draft.trim();
     if (!command || running) return;

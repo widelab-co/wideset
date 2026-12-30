@@ -21,8 +21,8 @@ const AvatarGroup = ({
   children,
   ...props
 }: GroupProps) => (
-  <AvatarGroupContext.Provider value={{ size, shape, color, layout }}>
-    <AvatarGroupHuesContext.Provider value={createAvatarGroupHues()}>
+  <AvatarGroupContext value={{ size, shape, color, layout }}>
+    <AvatarGroupHuesContext value={createAvatarGroupHues()}>
       <div
         data-slot="avatar-group"
         className={cn('w-full', groupVariants({ size, layout, className }))}
@@ -30,8 +30,8 @@ const AvatarGroup = ({
       >
         {children}
       </div>
-    </AvatarGroupHuesContext.Provider>
-  </AvatarGroupContext.Provider>
+    </AvatarGroupHuesContext>
+  </AvatarGroupContext>
 );
 
 AvatarGroup.displayName = 'Avatar.Group';

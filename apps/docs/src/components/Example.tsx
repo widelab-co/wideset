@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { loadExample } from '../lib/exampleLoader';
 import type { ProjectPaths } from '../lib/importSource';
+import { trackTab } from '../lib/track';
 import { useFrameTheme } from '../lib/useFrameTheme';
 import ComponentCode from './ComponentCode';
 import FrameThemeButton from './FrameThemeButton';
@@ -118,7 +119,12 @@ const Example = ({
           )}
         </div>
       </div>
-      <Tabs defaultValue={caption ? 'description' : 'code'} divider={false} size="sm">
+      <Tabs
+        defaultValue={caption ? 'description' : 'code'}
+        onValueChange={trackTab}
+        divider={false}
+        size="sm"
+      >
         <div className="docs-card-rule border-t border-ws-static-base px-ws-9">
           <TabRow>
             <Tabs.List>

@@ -1,5 +1,5 @@
 import { Button, Textarea } from '@wideset/react';
-import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 type CommentComposerProps = {
   /** Names the field: "Comment on line 36", "Reply to Tom Becker". */
@@ -22,7 +22,7 @@ export function CommentComposer({ label, action, onSubmit, onCancel }: CommentCo
 
   useEffect(() => field.current?.focus(), []);
 
-  const submit = (event?: FormEvent) => {
+  const submit = (event?: SyntheticEvent) => {
     event?.preventDefault();
     if (text.trim()) onSubmit(text.trim());
   };

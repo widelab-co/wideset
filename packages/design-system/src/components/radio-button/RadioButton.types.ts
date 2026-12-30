@@ -1,6 +1,6 @@
 import type * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import type { VariantProps } from 'class-variance-authority';
-import type { LabelHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { radioVariants } from './RadioButton.variants';
@@ -14,11 +14,9 @@ export type RadioButtonContextType = {
   registerDescription?: (id: string) => () => void;
 };
 
-type RadioButtonItemPrimitiveProps = React.ComponentPropsWithoutRef<
-  typeof RadioGroupPrimitive.Item
->;
+type RadioButtonItemPrimitiveProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>;
 
-type RadioGroupPrimitiveProps = React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>;
+type RadioGroupPrimitiveProps = React.ComponentProps<typeof RadioGroupPrimitive.Root>;
 
 type RadioButtonPropsBase = Omit<
   RadioButtonItemPrimitiveProps,
@@ -63,10 +61,7 @@ type RadioButtonPropsWithoutLabel = RadioButtonPropsBase & {
 export type RadioButtonProps =
   RadioButtonPropsWithLabel | RadioButtonPropsWithChildren | RadioButtonPropsWithoutLabel;
 
-export type RadioButtonWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<RadioButtonProps> &
-    React.RefAttributes<React.ComponentRef<typeof RadioGroupPrimitive.Item>>
-> & {
+export type RadioButtonWithSubComponents = React.FC<RadioButtonProps> & {
   Group: typeof RadioButtonGroup;
   Label: typeof RadioButtonLabel;
   Description: typeof RadioButtonDescription;
@@ -106,7 +101,7 @@ export type RadioButtonGroupProps = Omit<
 };
 
 /** The text label associated with `RadioButton`. */
-export type RadioButtonLabelProps = Omit<LabelHTMLAttributes<HTMLLabelElement>, 'htmlFor'> & {
+export type RadioButtonLabelProps = Omit<ComponentProps<'label'>, 'htmlFor'> & {
   /** Explicit id of the radio controlled by this label. Falls back to the nearest `RadioButton` id. */
   htmlFor?: string;
 };

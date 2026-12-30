@@ -16,7 +16,7 @@ export type SwitchContextType = {
 };
 
 /** The text label associated with `Switch`. */
-export type SwitchLabelProps = React.ComponentPropsWithoutRef<typeof Label.Root>;
+export type SwitchLabelProps = React.ComponentProps<typeof Label.Root>;
 
 type SwitchPropsBase = Omit<React.ComponentProps<typeof RadixSwitch.Root>, 'children'> &
   MotionProps &
@@ -46,10 +46,7 @@ type SwitchPropsWithChildren = SwitchPropsBase & {
 /** A binary setting that takes effect immediately. */
 export type SwitchProps = SwitchPropsWithLabel | SwitchPropsWithChildren;
 
-export type SwitchWithVariants = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<SwitchProps> &
-    React.RefAttributes<React.ComponentRef<typeof RadixSwitch.Root>>
-> & {
+export type SwitchWithVariants = React.FC<SwitchProps> & {
   Label: typeof SwitchLabel;
   Description: typeof SwitchDescription;
 };

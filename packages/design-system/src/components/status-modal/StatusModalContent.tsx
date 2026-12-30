@@ -1,6 +1,5 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
-import * as React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -14,10 +13,7 @@ import {
 } from './StatusModal.variants';
 import { StatusModalOverlay } from './StatusModalOverlay';
 
-const StatusModalContent = React.forwardRef<
-  React.ComponentRef<typeof ModalPrimitive.Content>,
-  StatusModalContentProps
->((props, ref) => {
+const StatusModalContent = ({ ref, ...props }: StatusModalContentProps) => {
   const hasAriaDescribedBy = Object.hasOwn(props, 'aria-describedby');
 
   const {
@@ -77,7 +73,7 @@ const StatusModalContent = React.forwardRef<
           onEscapeKeyDown={handleClose}
           {...restProps}
         >
-          <StatusModalContext.Provider
+          <StatusModalContext
             value={{
               status: resolvedStatus,
               orientation: resolvedOrientation,
@@ -85,7 +81,7 @@ const StatusModalContent = React.forwardRef<
             }}
           >
             {children}
-          </StatusModalContext.Provider>
+          </StatusModalContext>
 
           {resolvedShowCloseButton && (
             <ModalPrimitive.Close className="top-ws-11 right-ws-11 absolute" asChild>
@@ -106,7 +102,7 @@ const StatusModalContent = React.forwardRef<
       </ModalPrimitive.Portal>
     </FormFieldControlReset>
   );
-});
+};
 StatusModalContent.displayName = 'StatusModal.Content';
 
 export { StatusModalContent };

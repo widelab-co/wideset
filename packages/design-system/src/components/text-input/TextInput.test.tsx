@@ -1,10 +1,11 @@
 import { RiCalendarLine, RiFileCopyLine, RiSearchLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import { TextInput } from './TextInput';
+import type { TextInputInputProps } from './TextInput.types';
 
 describe('TextInput', () => {
   describe('data-slot', () => {
@@ -118,6 +119,71 @@ describe('TextInput', () => {
       const input = screen.getByPlaceholderText('Input');
       await user.click(input);
       expect(handleFocus).toHaveBeenCalled();
+    });
+  });
+
+  describe('Numeric value', () => {
+    const PriceField = ({ initialValue }: { initialValue: number }) => {
+      const [price, setPrice] = useState(initialValue);
+      return (
+        <TextInput
+          type="number"
+          step="any"
+          value={price}
+          onChange={(event) => setPrice(Number(event.target.value))}
+        >
+          <TextInput.Input aria-label="Price" />
+          <TextInput.Suffix inner>
+            <TextInput.ClearButton />
+          </TextInput.Suffix>
+        </TextInput>
+      );
+    };
+
+    it('keeps a trailing zero while the user edits a decimal', () => {
+      render(<PriceField initialValue={1.05} />);
+      const input = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Price' });
+
+      fireEvent.change(input, { target: { value: '1.0' } });
+      expect(input.value).toBe('1.0');
+
+      fireEvent.change(input, { target: { value: '1.07' } });
+      expect(input.value).toBe('1.07');
+    });
+
+    it('shows the clear button for zero', () => {
+      render(<PriceField initialValue={0} />);
+      expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+    });
+
+    it('treats NaN from valueAsNumber as an empty field', async () => {
+      const QuantityField = () => {
+        const [quantity, setQuantity] = useState(5);
+        return (
+          <TextInput
+            type="number"
+            value={quantity}
+            onChange={(event) => setQuantity(event.target.valueAsNumber)}
+          >
+            <TextInput.Input aria-label="Quantity" />
+            <TextInput.Suffix inner>
+              <TextInput.ClearButton />
+            </TextInput.Suffix>
+          </TextInput>
+        );
+      };
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const user = userEvent.setup();
+      render(<QuantityField />);
+      const input = screen.getByRole('spinbutton', { name: 'Quantity' });
+
+      await user.clear(input);
+      const errors = [...consoleError.mock.calls];
+      consoleError.mockRestore();
+
+      expect(errors).toEqual([]);
+      expect(input).toHaveValue(null);
+      expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
     });
   });
 
@@ -596,6 +662,77 @@ describe('TextInput', () => {
       );
       const input = screen.getByPlaceholderText('Custom input');
       expect(input).toBeInTheDocument();
+    });
+
+    it('keeps what the user types when only TextInput.Input has an onChange', async () => {
+      const user = userEvent.setup();
+      const seen: string[] = [];
+      render(
+        <TextInput>
+          <TextInput.Input aria-label="Name" onChange={(event) => seen.push(event.target.value)} />
+          <TextInput.Suffix inner>
+            <TextInput.ClearButton />
+          </TextInput.Suffix>
+        </TextInput>,
+      );
+      const input = screen.getByRole('textbox', { name: 'Name' });
+
+      await user.type(input, 'ab');
+
+      expect(input).toHaveValue('ab');
+      expect(seen).toEqual(['a', 'ab']);
+      expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+    });
+
+    it('calls its own onChange, then the one on the root', async () => {
+      const user = userEvent.setup();
+      const calls: string[] = [];
+      const Field = () => {
+        const [value, setValue] = useState('');
+        return (
+          <TextInput
+            value={value}
+            onChange={(event) => {
+              calls.push('root');
+              setValue(event.target.value);
+            }}
+          >
+            <TextInput.Input aria-label="Name" onChange={() => calls.push('input')} />
+          </TextInput>
+        );
+      };
+      render(<Field />);
+      const input = screen.getByRole('textbox', { name: 'Name' });
+
+      await user.type(input, 'a');
+
+      expect(calls).toEqual(['input', 'root']);
+      expect(input).toHaveValue('a');
+    });
+
+    it('rejects the props the root owns, spread ones included', () => {
+      expectTypeOf<{ value: string; onChange: () => void }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ disabled: boolean }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ readOnly: boolean }>().not.toExtend<TextInputInputProps>();
+      expectTypeOf<{ onChange: () => void }>().toExtend<TextInputInputProps>();
+    });
+
+    it('keeps the state of the root when TextInput.Input gets undefined for it', () => {
+      render(
+        <TextInput value="Warsaw" disabled readOnly>
+          <TextInput.Input
+            aria-label="City"
+            value={undefined}
+            disabled={undefined}
+            readOnly={undefined}
+          />
+        </TextInput>,
+      );
+      const input = screen.getByRole('textbox', { name: 'City' });
+
+      expect(input).toHaveValue('Warsaw');
+      expect(input).toBeDisabled();
+      expect(input).toHaveAttribute('readonly');
     });
 
     it('should apply custom className to TextInput.Input', () => {

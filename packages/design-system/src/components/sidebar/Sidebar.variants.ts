@@ -24,14 +24,6 @@ export const sidebarVariants = cva(
   },
 );
 
-/** The sidebar surface each AppShell direction asks for. */
-export const sidebarSurfaceByDirection = {
-  flat: 'page',
-  frame: 'tinted',
-  inset: 'frame',
-  canvas: 'frame',
-} as const;
-
 export const sidebarMotionVariants = cva('', {
   variants: {
     enabled: { true: sidebarCollapseMotion, false: '' },

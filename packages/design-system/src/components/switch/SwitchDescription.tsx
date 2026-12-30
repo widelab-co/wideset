@@ -1,18 +1,20 @@
 import * as React from 'react';
-import { useIsomorphicLayoutEffect } from 'src/hooks/useIsomorphicLayoutEffect';
 import { cn } from 'src/lib/utils';
 
 import { SwitchContext } from './Switch.context';
 
-export const SwitchDescription = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ children, className, id: idProp, ...props }, ref) => {
+export const SwitchDescription = ({
+  ref,
+  children,
+  className,
+  id: idProp,
+  ...props
+}: React.ComponentProps<'div'>) => {
   const context = React.useContext(SwitchContext);
   const id = idProp ?? context?.descriptionId;
   const registerDescription = context?.registerDescription;
 
-  useIsomorphicLayoutEffect(
+  React.useLayoutEffect(
     () => (id ? registerDescription?.(id) : undefined),
     [id, registerDescription],
   );
@@ -28,6 +30,6 @@ export const SwitchDescription = React.forwardRef<
       {children}
     </div>
   );
-});
+};
 
 SwitchDescription.displayName = 'Switch.Description';

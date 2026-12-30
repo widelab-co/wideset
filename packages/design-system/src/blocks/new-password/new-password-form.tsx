@@ -1,6 +1,6 @@
 import { RiEyeLine, RiEyeOffLine } from '@remixicon/react';
 import { Button, FormField, TextInput } from '@wideset/react';
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { ACCOUNT_EMAIL, LINK_LIFETIME, MIN_PASSWORD_LENGTH } from './data';
 import { PasswordRules } from './password-rules';
@@ -50,7 +50,7 @@ export function NewPasswordForm({ onSaved, onExpired }: NewPasswordFormProps) {
   const mismatch = confirm !== '' && !matches && (left || confirm.length >= password.length);
   const ready = rules.every((rule) => rule.met) && matches;
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!ready || saving) return;
     setSaving(true);

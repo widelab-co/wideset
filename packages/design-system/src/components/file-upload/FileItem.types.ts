@@ -1,11 +1,5 @@
 import type { VariantProps } from 'class-variance-authority';
-import type {
-  ComponentProps,
-  ForwardRefExoticComponent,
-  HTMLAttributes,
-  PropsWithoutRef,
-  RefAttributes,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
 import type { MotionProps } from '../../motion/Motion.types';
 import type { ThumbnailProps } from '../thumbnail/Thumbnail.types';
@@ -51,24 +45,21 @@ export type FileItemThumbnailProps = ThumbnailProps & {
 };
 
 /** The primary title text. */
-/** The id is set by `FileItem`, which names the remove button after the title. */
-export type FileItemTitleProps = Omit<HTMLAttributes<HTMLSpanElement>, 'id'>;
+export type FileItemTitleProps = Omit<ComponentProps<'span'>, 'id'>;
 
 /** Several children are separated by a thin vertical rule — `1.2 MB | 2 seconds left`. */
-export type FileItemDescriptionProps = HTMLAttributes<HTMLSpanElement>;
+export type FileItemDescriptionProps = ComponentProps<'span'>;
 
 /** Groups the title and description inside the file row. */
-export type FileItemInfoProps = HTMLAttributes<HTMLDivElement>;
+export type FileItemInfoProps = ComponentProps<'div'>;
 
 /** The failed upload's headline, shown under the row. */
-export type FileItemErrorProps = HTMLAttributes<HTMLSpanElement>;
+export type FileItemErrorProps = ComponentProps<'span'>;
 
 /** Supporting text under the row, after the error headline. */
-export type FileItemMessageProps = HTMLAttributes<HTMLDivElement>;
+export type FileItemMessageProps = ComponentProps<'div'>;
 
-export type FileItemWithSubComponents = ForwardRefExoticComponent<
-  PropsWithoutRef<FileItemProps> & RefAttributes<HTMLDivElement>
-> & {
+export type FileItemWithSubComponents = FC<FileItemProps> & {
   Thumbnail: typeof FileItemThumbnail;
   Info: typeof FileItemInfo;
   Title: typeof FileItemTitle;

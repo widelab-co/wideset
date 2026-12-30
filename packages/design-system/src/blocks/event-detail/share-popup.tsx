@@ -39,10 +39,9 @@ export function SharePopup({ link, onCopy }: { link: string; onCopy: () => void 
         </Popup.Header>
         <Popup.Content>
           <div className="gap-ws-5 flex flex-col">
-            <TextInput size="sm" value={link} onChange={() => {}}>
+            <TextInput size="sm" value={link} readOnly>
               <TextInput.Input
                 id={fieldId}
-                readOnly
                 aria-label="Event link"
                 onFocus={(event) => event.target.select()}
               />

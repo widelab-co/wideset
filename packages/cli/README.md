@@ -22,6 +22,19 @@ has a `components.json` is left alone.
 In a project that already uses shadcn it keeps your `components.json` and only registers the
 `@wideset` namespace. Files land in `components/ui/wideset/`, `lib/wideset/` and `hooks/wideset/`.
 
+`add` never replaces a file you changed without your consent. In a terminal it asks, and answering `y`
+replaces the file, your edits included. In CI, in an agent's shell or with `--yes` it keeps your file
+and installs the rest. `--overwrite` replaces every file without asking. All components share one
+compiled stylesheet, `styles/wideset.css`. `add` updates it when you have not edited it and no
+installed component needs the old one. Otherwise it keeps the file and, when components lack classes,
+names them and prints the command that updates them. That command uses `--overwrite`, which also
+replaces the shared files those components depend on. The check reads class names from the source, so
+it can miss one that is put together at runtime: look over your components after an update.
+
+Components also share code, such as `lib/wideset/icon.types.ts` or another component. When `add`
+keeps such a file, a new component uses it and it differs from the registry's version, `add` lists it:
+it may be from an older release, and the project may not compile. The same command updates it.
+
 Blocks land under `blocks/wideset/<id>/` relative to the project's source directory. Import
 the default export from `@/blocks/wideset/<id>`. Browse the install commands and files in
 [Blocks](https://wideset.co/blocks). `npx wideset add --all` installs the component catalog.

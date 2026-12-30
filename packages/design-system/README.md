@@ -27,7 +27,7 @@ with AI assistants (`/llms.txt`, the shadcn MCP server).
 
 ### Prerequisites
 
-- **React 18 or 19** — declared as a peer dependency, your app provides it
+- **React 19.2 or later** — declared as a peer dependency, your app provides it
 
 ### 1. Install the package
 
@@ -210,6 +210,12 @@ npx shadcn@latest add @wideset/button @wideset/select
 import '@/styles/wideset.css';
 ```
 
+When you add components later, shadcn may ask to overwrite `styles.css`, which is `styles/wideset.css`.
+A new component may use classes your copy does not have, so answer yes. That replaces the whole file:
+if you edited it, move your styles to another stylesheet first. It can also drop classes that older
+components in your project still use, so add those again with `--overwrite`. `npx wideset add` checks
+both for you.
+
 Apps without Tailwind also add `@wideset/preflight` and import it first. Tailwind v4 apps can add `@wideset/theme` so their
 own build compiles the `ws` utility classes from the installed sources — it ships tokens and
 utilities only, without the element rules `styles` carries (font smoothing, `1em` Remix Icon
@@ -277,8 +283,9 @@ See **Foundation → Icons** in Storybook for live examples.
 
 Wideset components are Client Components: they use context, state and event handlers. Every
 component module starts with `'use client'`, so you can import them straight into a Server Component
-(an App Router file without `'use client'`), and only the components you import end up in the client
-bundle. Two rules apply there.
+(an App Router file without `'use client'`). With Turbopack, only the components you import end up in
+the client bundle; [webpack needs one more step](#bundle-size-with-nextjs-15-and-webpack). Two rules
+apply in a Server Component.
 
 **1. Use the named export, not the dot form.** A Server Component only receives a client module's
 named exports, so `Card.Header` is `undefined` on the server. Every sub-component is also exported
@@ -314,10 +321,37 @@ Handlers such as `onClick` are functions too: put that piece in a file that star
 `cn` works in Server Components from the main entry. `@wideset/react/utils` exports it alone,
 for code that needs the helper and nothing else.
 
+[wideset.co/docs/installation#nextjs](https://wideset.co/docs/installation#nextjs) keeps what
+changes between releases: the components that still need their parts in a Client Component, and
+what `cacheComponents` means for `Calendar` and `DateRangePicker`. It also has a complete
+`app/layout.tsx` (stylesheet, font, dark mode without a flash, providers) and the Pages Router
+setup.
+
+#### Bundle size with Next.js 15 and webpack
+
+This is for apps built with webpack: Next.js 15 by default, and Next.js 16 with `--webpack`. There,
+when a Server Component imports one Wideset component, the browser downloads all of them. To fix it,
+list the components you use in a file that starts with `'use client'`:
+
+```tsx
+// app/ui.ts
+'use client';
+
+export { Card, CardContent, CardHeader, CardTitle } from '@wideset/react';
+```
+
+In every Server Component, import from that file instead of `@wideset/react`, and import `cn` from
+`@wideset/react/utils`. Next.js also has an experimental option that does this without changing your
+imports. Both ways are on
+[wideset.co/docs/installation#bundle-size-with-nextjs-15-and-webpack](https://wideset.co/docs/installation#bundle-size-with-nextjs-15-and-webpack).
+
 ### Theming
 
 Components read CSS variables, so theming is overriding them in a stylesheet loaded after
-Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper. To re-brand, replace both
+Wideset's. Dark mode is the `.dark` class on `<html>` or any wrapper; to remember a person's choice
+without a flash of the light theme, set it from an inline script in `<head>`
+([wideset.co/docs/theming#without-a-flash](https://wideset.co/docs/theming#without-a-flash)).
+To re-brand, replace both
 brand ramps, `--ws-colors-light-brand-*` and `--ws-colors-dark-brand-*` (steps 100–1100),
 or dark mode keeps the old colour; the tinted backgrounds come from `*-brand-opacity-*` tokens,
 which are fixed colours, so derive them with `color-mix()`. The full recipe, and the other ways
@@ -328,8 +362,9 @@ to customise (one role, `className`, composition), are on
 
 - Radix UI, clsx, tailwind-merge, and class-variance-authority are **bundled** — you don't need to install them separately
 - TypeScript types ship with the package
-- The package is tree-shakeable: it ships one file per module with `sideEffects: false`, so your bundle contains only the components you import
-- Component modules start with `'use client'` for React Server Components. Bundlers that do not know the directive (Vite, Rollup, webpack outside Next.js) may log "Module level directives cause errors when bundled … was ignored"; it is harmless
+- The package is tree-shakeable: it ships one file per module and marks only its CSS as having side effects, so your bundle contains only the components you import. The exception is a [Server Component built with webpack](#bundle-size-with-nextjs-15-and-webpack)
+- Component modules start with `'use client'` for React Server Components. A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors when bundled … was ignored" for each of them; it is harmless
+- Parcel resolves `@wideset/react/styles` from version 2.9, and only with `"@parcel/resolver-default": { "packageExports": true }` in your `package.json`
 
 ---
 

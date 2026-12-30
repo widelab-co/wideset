@@ -12,7 +12,7 @@ There are two ways to add Wideset. Pick one per project.
 | Updates  | None; the code is yours from then on            | Through semver                              |
 | Best for | Prototypes, heavily branded projects            | Long-lived products                         |
 
-Both need React 18 or 19.
+Both need React 19.2 or later.
 
 ## Scaffold with the CLI
 
@@ -41,6 +41,15 @@ npx wideset add button select
 Files land in `components/ui/wideset/`, with their helpers in `lib/wideset/` and
 `hooks/wideset/`. `npx wideset list` shows every component, and `npx wideset add --all` installs
 them all.
+
+The classes of all components are compiled into one file, `styles/wideset.css`. `add` updates it
+when a new component needs that, and keeps it when you edited it or when a component you already
+have needs the old one. It then prints the command that updates them together. Put your own styles
+in another file, so `add` can keep this one current.
+
+Components also share code, such as `lib/wideset/utils.ts` or another component. `add` keeps the
+copies you have. When a new component uses one that differs from the registry's version, `add` lists
+the file and prints the command that updates it, because the project may not compile.
 
 ### 3. Use them
 
@@ -75,6 +84,13 @@ npx shadcn@latest add @wideset/button @wideset/select
 
 Then import `@/styles/wideset.css` once at your app's entry point. `wideset init` does that step
 for you.
+
+When you add a component later, shadcn asks whether to overwrite `styles.css`. That is
+`styles/wideset.css`: answer yes, or the new component may miss some of its classes. That replaces
+the whole file, so if you edited it, move your styles to another stylesheet first. It can also drop
+classes that older components in your project still use, so add those again with `--overwrite`.
+`npx wideset add` checks both for you. With no terminal to answer in, shadcn stops at that question
+without an error, so scripts and agents should use `npx wideset add`.
 
 An app without Tailwind also needs the browser reset. Add it and import it first:
 
@@ -172,8 +188,10 @@ export function Example() {
 
 ## Next.js
 
+On Next.js 15, also read [Bundle size with Next.js 15 and webpack](#bundle-size-with-nextjs-15-and-webpack).
+
 Wideset components are Client Components and each module starts with `'use client'`, so you can
-import them straight into a Server Component. Two rules apply there:
+import them straight into a Server Component. Three rules apply there:
 
 - Use the named export of a part. `Card.Header` is `undefined` in a Server Component, and
   `CardHeader` works.
@@ -211,6 +229,212 @@ export default function Page() {
 know, so they fill it in after hydration and prerender as they are, `cacheComponents` included.
 When the server does know the viewer's date, for example in a dynamic route that reads the time
 zone from a cookie, pass it as `today` and it is in the HTML from the start.
+
+`cn` works in Server Components too; `@wideset/react/utils` exports it on its own.
+
+### Bundle size with Next.js 15 and webpack
+
+This section is for apps built with webpack: Next.js 15 by default, and Next.js 16 with `--webpack`.
+Turbopack, the default in Next.js 16, does not have this problem.
+
+With webpack, when a Server Component imports one Wideset component, the browser downloads all of
+them, about 230 KB gzipped. The page works, but it loads slower than it should. You can fix it in
+one of two ways.
+
+**Import through your own file.** List the components you use in a file that starts with
+`'use client'`:
+
+```tsx
+// app/ui.ts
+'use client';
+
+export { Card, CardContent, CardHeader, CardTitle } from '@wideset/react';
+```
+
+Then import them from that file:
+
+```tsx
+// app/page.tsx: a Server Component
+import { Card, CardContent, CardHeader, CardTitle } from './ui';
+```
+
+Do this in every Server Component, layouts included. If one of them still imports from
+`@wideset/react`, its pages download everything again. This applies to `cn` too: import it from
+`@wideset/react/utils`.
+
+**Or turn on a Next.js option.** Your imports stay as they are:
+
+```ts
+// next.config.ts
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: ['@wideset/react'],
+  },
+};
+
+export default nextConfig;
+```
+
+The option is experimental, and Next.js
+[does not recommend it for production](https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports).
+
+### Root layout
+
+The stylesheet, the font, the [dark mode script](/docs/theming#without-a-flash) and the toast
+provider, in one file. On Next.js 15, import `ToastProvider` from
+[your own file](#bundle-size-with-nextjs-15-and-webpack) instead of `@wideset/react`:
+
+```tsx
+// app/layout.tsx
+import '@wideset/react/styles';
+import './globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import { Inter } from 'next/font/google';
+import type { ReactNode } from 'react';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-ws-sans' });
+
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The script is a string because the browser runs it from the HTML, before React loads: code in a
+component runs on the server or after hydration, too late to avoid the flash. It sets the `dark`
+class before React hydrates, and `suppressHydrationWarning` tells React that the class on `<html>`
+differs from the server's on purpose. `ToastProvider` and `MotionProvider` take no function, so they
+sit in this layout and it stays a Server Component. Add `MotionProvider` around `ToastProvider` only
+to turn motion off for the whole app.
+
+In `globals.css`, give `body` Wideset's font and page colours, which follow the `dark` class, and
+remove the `prefers-color-scheme` block the template adds
+([Existing global CSS](#existing-global-css)):
+
+```css
+body {
+  font-family: var(--font-ws-sans);
+  background: var(--background-color-ws-static-background);
+  color: var(--text-color-ws-static-base);
+}
+```
+
+### Pages Router
+
+The Pages Router has no Server Components, so the rules above do not apply there: the dotted form
+and both forms of `icon` work in every file. The stylesheet, the font and the providers go in
+`pages/_app.tsx`, and `styles/globals.css` changes as in [Root layout](#root-layout):
+
+```tsx
+// pages/_app.tsx
+import '@wideset/react/styles';
+import '@/styles/globals.css';
+
+import { ToastProvider } from '@wideset/react';
+import type { AppProps } from 'next/app';
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export default function App({ Component, pageProps }: AppProps) {
+  return (
+    <ToastProvider>
+      <style jsx global>{`
+        :root {
+          --font-ws-sans: ${inter.style.fontFamily};
+        }
+      `}</style>
+      <Component {...pageProps} />
+    </ToastProvider>
+  );
+}
+```
+
+The dark mode script goes in `pages/_document.tsx`. React does not hydrate that file, so `<Html>`
+needs no `suppressHydrationWarning`:
+
+```tsx
+// pages/_document.tsx
+import { Head, Html, Main, NextScript } from 'next/document';
+
+const themeScript = `(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  };
+  const apply = () => {
+    const theme = stored();
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : system.matches);
+  };
+  apply();
+  system.addEventListener('change', apply);
+})();`;
+
+export default function Document() {
+  return (
+    <Html lang="en">
+      <Head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  );
+}
+```
+
+## Other frameworks
+
+React Router, Astro and webpack 5 resolve the package's `exports` like Vite, so the steps in
+[Install the package](#install-the-package) apply. Parcel reads `exports` from version 2.9, and
+only when you turn it on; without it, `import '@wideset/react/styles'` fails with "Cannot load
+file './styles'". Add this to your `package.json`:
+
+```json
+{
+  "@parcel/resolver-default": {
+    "packageExports": true
+  }
+}
+```
+
+A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors
+when bundled … was ignored" once for every Wideset module it bundles. Rollup drops `'use client'`,
+a directive only Server Components need, so the warning is harmless.
 
 ## Existing global CSS
 

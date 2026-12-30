@@ -8,12 +8,13 @@ import { useAvatarGroupContext } from './AvatarGroup.context';
 /**
  * Avatar for an agent, rendered as the orb.
  */
-const AvatarAgent = ({ size, shape, status, alt = 'Agent', className }: AgentProps) => {
+const AvatarAgent = ({ ref, size, shape, status, alt = 'Agent', className }: AgentProps) => {
   const context = useAvatarGroupContext();
   const resolvedShape = shape || context?.shape || 'round';
 
   return (
     <img
+      ref={ref}
       data-slot="avatar-agent"
       alt={alt}
       className={cn(
