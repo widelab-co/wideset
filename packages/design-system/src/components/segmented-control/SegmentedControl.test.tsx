@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { SegmentedControl } from './SegmentedControl';
 
+const LONE_ICON_PADDING = 'has-[>[data-slot=segmented-control-icon]:only-child]:p-ws-6';
+
 describe('SegmentedControl', () => {
   describe('Basic rendering', () => {
     it('should render segmented control with items', () => {
@@ -599,8 +601,8 @@ describe('SegmentedControl', () => {
       );
 
       const [iconProp, iconChild] = screen.getAllByRole('radio');
-      expect(iconChild).toHaveClass('p-ws-6');
-      expect(iconChild.className).toBe(iconProp.className);
+      expect(iconProp).toHaveClass('p-ws-6');
+      expect(iconChild).toHaveClass(LONE_ICON_PADDING);
     });
 
     it('should style an item whose only child is SegmentedControl.Icon inside a Fragment as icon-only', () => {
@@ -614,7 +616,7 @@ describe('SegmentedControl', () => {
         </SegmentedControl>,
       );
 
-      expect(screen.getByRole('radio', { name: 'Done' })).toHaveClass('p-ws-6');
+      expect(screen.getByRole('radio', { name: 'Done' })).toHaveClass(LONE_ICON_PADDING);
     });
 
     it('should keep an item with SegmentedControl.Icon and a label in a Fragment as a labelled item', () => {
@@ -629,10 +631,25 @@ describe('SegmentedControl', () => {
         </SegmentedControl>,
       );
 
-      expect(screen.getByRole('radio', { name: 'Map' })).not.toHaveClass('p-ws-6');
+      expect(screen.getByRole('radio', { name: 'Map' })).not.toHaveClass(LONE_ICON_PADDING);
     });
 
-    it('should keep the label padding when a wrapper component renders the icon', () => {
+    it('should not treat an icon with text from another component as icon-only', () => {
+      const Trans = () => 'Map';
+
+      render(
+        <SegmentedControl defaultValue="item-1">
+          <SegmentedControl.Item value="item-1">
+            <SegmentedControl.Icon icon={RiCheckboxCircleFill} />
+            <Trans />
+          </SegmentedControl.Item>
+        </SegmentedControl>,
+      );
+
+      expect(screen.getByRole('radio', { name: 'Map' })).not.toHaveClass(LONE_ICON_PADDING);
+    });
+
+    it('should style an item as icon-only when a wrapper component renders the icon', () => {
       const DoneIcon = () => <SegmentedControl.Icon icon={RiCheckboxCircleFill} />;
 
       render(
@@ -643,7 +660,7 @@ describe('SegmentedControl', () => {
         </SegmentedControl>,
       );
 
-      expect(screen.getByRole('radio', { name: 'Done' })).not.toHaveClass('p-ws-6');
+      expect(screen.getByRole('radio', { name: 'Done' })).toHaveClass(LONE_ICON_PADDING);
     });
 
     it('should keep an item with SegmentedControl.Icon and a label as a labelled item', () => {
@@ -658,7 +675,7 @@ describe('SegmentedControl', () => {
         </SegmentedControl>,
       );
 
-      expect(screen.getByRole('radio', { name: 'Map' })).not.toHaveClass('p-ws-6');
+      expect(screen.getByRole('radio', { name: 'Map' })).not.toHaveClass(LONE_ICON_PADDING);
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
     });

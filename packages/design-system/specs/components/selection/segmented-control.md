@@ -110,7 +110,8 @@ const [view, setView] = useState('board');
   It also invokes the destination item's `onClick`; track selection with the group's
   `onValueChange` rather than item click handlers.
 - `icon` on the item makes an icon-only segment; for icon + label put `SegmentedControl.Icon` inside
-  the item's children instead.
+  the item's children instead. An item whose only child is a `SegmentedControl.Icon` gets the
+  icon-only padding once it has an `aria-label` or `aria-labelledby`.
 - `onValueChange` never receives an empty string.
 - Selection is always single; there is no `type` prop.
 - DOM hooks: `data-slot="segmented-control"`, `"segmented-control-item"`,

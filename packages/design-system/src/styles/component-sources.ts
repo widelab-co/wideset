@@ -37,7 +37,6 @@ export const UNUSED_CLASSES = [
   'table',
   'table-cell',
   'table-row',
-  'visible',
   'w-[20rem]',
 ];
 

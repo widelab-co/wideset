@@ -9,15 +9,8 @@ export const breadcrumbsDividersByType = {
   arrow: <RiArrowRightSLine aria-hidden="true" focusable="false" />,
 };
 
-const isDivider = (node: React.ReactNode): boolean =>
-  React.isValidElement(node) && node.type === BreadcrumbsDivider;
-
 const wrapInListItem = (node: React.ReactNode, key: string, isCurrent = false) => (
-  <li
-    key={key}
-    aria-hidden={isDivider(node) ? true : undefined}
-    aria-current={isCurrent ? 'page' : undefined}
-  >
+  <li key={key} aria-current={isCurrent ? 'page' : undefined}>
     {node}
   </li>
 );
@@ -54,7 +47,9 @@ export const separateBreadcrumbsItems = (
 
     if (!isLast && separatorType) {
       allElements.push(
-        wrapInListItem(<BreadcrumbsDivider separator={separatorType} />, `separator-${key}`),
+        <li key={`separator-${key}`} aria-hidden="true">
+          <BreadcrumbsDivider separator={separatorType} />
+        </li>,
       );
     }
 
