@@ -32,7 +32,7 @@ export const progressStepperStepVariants = cva(
       },
       withLine: {
         false: '',
-        true: 'grow',
+        true: 'not-last:grow last:[&>[role=none]]:hidden',
       },
       orientation: {
         horizontal: 'rounded-none',

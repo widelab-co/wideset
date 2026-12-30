@@ -26,41 +26,27 @@ storybook: components-progressstepper--default
 
 ## Anatomy
 
-Array-driven (preferred): statuses are computed from `activeStep`.
-
-```tsx
-<ProgressStepper
-  steps={[
-    { title: 'Account', caption: 'Your details' },
-    { title: 'Billing', caption: 'Plan and card' },
-    { title: 'Review', caption: 'Confirm and pay' },
-  ]}
-  activeStep={step}
-  onStepChange={setStep}
-/>
-```
-
-Composed, when you need full control; you then set every step's props yourself:
+One `ProgressStepper.Step` per step; statuses are computed from `activeStep`.
 
 ```tsx
 <ProgressStepper activeStep={step} onStepChange={setStep}>
-  <ProgressStepper.Step step={0} title="Account" orientation="horizontal" status="completed" />
-  <ProgressStepper.Step step={1} title="Billing" orientation="horizontal" status="active" />
-  <ProgressStepper.Step step={2} title="Review" orientation="horizontal" status="incomplete" />
+  <ProgressStepper.Step step={0} title="Account" caption="Your details" />
+  <ProgressStepper.Step step={1} title="Billing" caption="Plan and card" />
+  <ProgressStepper.Step step={2} title="Review" caption="Confirm and pay" />
 </ProgressStepper>
 ```
 
 ## Choosing props
 
-| Prop                | Value                                 | Use for                                                                                  |
-| ------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `orientation`       | `horizontal` (default)                | Above a full-width form; three to five short titles.                                     |
-|                     | `vertical`                            | A side column next to the form; more steps or longer captions.                           |
-| `activeStep`        | 0-based index                         | Earlier steps become `completed`, later `incomplete`. `steps.length` marks all complete. |
-| `status` (per step) | `error`                               | Flag a step the user must go back and fix; overrides the computed status.                |
-|                     | `completed` / `active` / `incomplete` | Manual override; normally leave it to `activeStep`.                                      |
-| `allStepsClickable` | boolean                               | Allow jumping ahead to future steps (default: only past and active).                     |
-| `disabled`          | boolean                               | Read-only stepper; no step can be clicked.                                               |
+| Prop                | Value                                 | Use for                                                                                       |
+| ------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `orientation`       | `horizontal` (default)                | Above a full-width form; three to five short titles.                                          |
+|                     | `vertical`                            | A side column next to the form; more steps or longer captions.                                |
+| `activeStep`        | 0-based index                         | Earlier steps become `completed`, later `incomplete`. The number of steps marks all complete. |
+| `status` (per step) | `error`                               | Flag a step the user must go back and fix; overrides the computed status.                     |
+|                     | `completed` / `active` / `incomplete` | Manual override; normally leave it to `activeStep`.                                           |
+| `allStepsClickable` | boolean                               | Allow jumping ahead to future steps (default: only past and active).                          |
+| `disabled`          | boolean                               | Read-only stepper; no step can be clicked.                                                    |
 
 ## States
 
@@ -85,15 +71,13 @@ Composed, when you need full control; you then set every step's props yourself:
 - Do keep `activeStep` in your state and change it in `onStepChange` and on Next / Back.
 - Do validate before moving forward; the stepper does not block navigation.
 - Don't use it as primary navigation between unrelated pages.
-- Don't mix `steps` and children; children win and `steps` is ignored.
+- Don't use the `steps` array: it is deprecated. Map your data to `ProgressStepper.Step`.
 
 ## Gotchas
 
 - `activeStep` is 0-based; the first step is `0`.
-- In composed mode the root does not compute status or pass `orientation`: every
-  `ProgressStepper.Step` needs `step`, `title`, `orientation` and usually `status`. The root only
-  sets the connecting lines, the active marker and `onStepChange`. Root `disabled` and
-  `allStepsClickable` do not reach composed steps; pass `disabled` per step.
+- Every `ProgressStepper.Step` needs `step` and `title`. It takes `status`, `orientation`,
+  `disabled` and the click handler from the root unless you set them on the step.
 - `onStepChange` only reports a click; nothing moves until you update `activeStep`.
 - `ProgressStepper.Icon` is the numbered dot; you rarely need it outside a custom step.
 

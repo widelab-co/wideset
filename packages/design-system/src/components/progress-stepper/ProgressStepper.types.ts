@@ -15,7 +15,7 @@ export type ProgressStepperOrientation = 'horizontal' | 'vertical';
 
 /** A sequence of named steps showing workflow progress. */
 export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
-  /** Array-driven step definitions. Each entry requires a `title`, optionally a `caption`, and optionally a `status` to override the computed state. Mutually exclusive with `children`. */
+  /** @deprecated Render a `ProgressStepper.Step` for each step instead. Ignored when there are `children`. */
   steps?: Array<{
     /** Title displayed for this item. */
     title: string;
@@ -24,7 +24,7 @@ export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
     /** Semantic status used for the icon and colors. */
     status?: ProgressStepperIconProps['status'];
   }>;
-  /** The 0-based index of the currently active step. Steps before this index are marked completed, steps after are incomplete. Set to the length of `steps` to mark all steps complete. */
+  /** The 0-based index of the currently active step. Steps before this index are marked completed, steps after are incomplete. Set to the number of steps to mark all steps complete. */
   activeStep?: number;
   /** Layout direction of the stepper. */
   orientation?: ProgressStepperOrientation;
@@ -34,7 +34,7 @@ export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
   allStepsClickable?: boolean;
   /** Disables all step interactions. */
   disabled?: boolean;
-  /** Compose steps manually using `ProgressStepper.Step`. Takes precedence over `steps`. */
+  /** The steps: one `ProgressStepper.Step` each. */
   children?: ReactNode;
 };
 
@@ -69,9 +69,14 @@ export type ProgressStepperStepProps = Omit<
     title: string;
     /** Supporting caption displayed below the title. */
     caption?: string;
-    /** Layout direction of the component. */
-    orientation: ProgressStepperOrientation;
+    /** Layout direction of the step. Defaults to the `orientation` of the `ProgressStepper`. */
+    orientation?: ProgressStepperOrientation;
   };
+
+export type ProgressStepperContextValue = Pick<
+  ProgressStepperProps,
+  'orientation' | 'disabled' | 'allStepsClickable' | 'onStepChange'
+> & { activeStep: number };
 
 export type ProgressStepperWithSubComponents = FC<ProgressStepperProps> & {
   Step: ComponentType<ProgressStepperStepProps>;

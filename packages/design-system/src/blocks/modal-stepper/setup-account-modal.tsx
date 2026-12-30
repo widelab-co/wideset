@@ -53,15 +53,7 @@ export function SetupAccountModal({ open, onOpenChange }: SetupAccountModalProps
             */}
             <ProgressStepper orientation="vertical" activeStep={step} onStepChange={setStep}>
               {STEPS.map(({ title }, index) => (
-                <ProgressStepper.Step
-                  key={title}
-                  step={index}
-                  title={title}
-                  orientation="vertical"
-                  status={index < step ? 'completed' : index === step ? 'active' : 'incomplete'}
-                  disabled={index > step}
-                  className="w-full"
-                />
+                <ProgressStepper.Step key={title} step={index} title={title} className="w-full" />
               ))}
             </ProgressStepper>
           </nav>
