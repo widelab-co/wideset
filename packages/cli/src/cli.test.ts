@@ -361,6 +361,18 @@ describe('wideset init', () => {
     expect(err).toContain('This project uses Tailwind CSS 3.4.19');
   });
 
+  it.each([
+    ['^4.1.0', '3.4.19', 0],
+    ['^3.4.0', '4.1.0', 1],
+  ])('with %s declared, ignores %s left by another workspace', async (range, atRoot, exit) => {
+    useTailwind(range, atRoot);
+    expect((await run(['init', '--registry', REGISTRY])).code).toBe(exit);
+    expect(JSON.parse((await run(['info', '--json'])).out).tailwind).toEqual({
+      version: range,
+      v4: exit === 0,
+    });
+  });
+
   it('goes by the installed Tailwind, not the range in package.json', async () => {
     useTailwind('>=3', '3.4.19');
     expect((await run(['init', '--registry', REGISTRY])).code).toBe(1);

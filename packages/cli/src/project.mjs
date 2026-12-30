@@ -106,8 +106,7 @@ const tailwindVersion = (cwd, deps) =>
  * `0.0.0-insiders.…`, a nightly build of the current major.
  */
 export function unsupportedTailwind({ tailwindVersion: version }) {
-  const major = /^[\^~=v\s]*(\d+)(\.[\w.*-]+)?\s*$/.exec(version ?? '')?.[1];
-  if (!['1', '2', '3'].includes(major)) return null;
+  if (!['1', '2', '3'].includes(plainMajor(version))) return null;
   return (
     `This project uses Tailwind CSS ${version}, which Wideset does not support. ` +
     'The build fails, or components lose their styles.\n' +
@@ -284,14 +283,21 @@ const readJson = (path) => {
   }
 };
 
+/** The major of a plain version or range (`^3.4.0`, `4.x`), null for anything else. */
+const plainMajor = (range) => /^[\^~=v\s]*(\d+)(\.[\w.*-]+)?\s*$/.exec(range ?? '')?.[1] ?? null;
+
 /**
  * The version node_modules holds, else the range package.json asks for. Looks in the parent folders
- * too: a monorepo may install a package at its root.
+ * too: a monorepo may install a package at its root. A version of another major than the range asks
+ * for is not this project's: an install is due, or another workspace brought it.
  */
 function installedVersion(cwd, name, range) {
   for (let folder = resolve(cwd); ; folder = dirname(folder)) {
     const version = readJson(join(folder, 'node_modules', name, 'package.json'))?.version;
-    if (version) return version;
+    if (version) {
+      const wanted = plainMajor(range);
+      return wanted && wanted !== plainMajor(version) ? range : version;
+    }
     if (folder === dirname(folder)) return range ?? null;
   }
 }
