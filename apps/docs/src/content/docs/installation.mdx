@@ -6,11 +6,11 @@ order: 3
 
 There are two ways to add Wideset. Pick one per project.
 
-|          | [Scaffold with the CLI](#scaffold-with-the-cli) | [Install the package](#install-the-package) |
-| -------- | ----------------------------------------------- | ------------------------------------------- |
-| Code     | Copied into your repo, yours to edit            | In `node_modules`, not editable             |
-| Updates  | None; the code is yours from then on            | Through semver                              |
-| Best for | Prototypes, heavily branded projects            | Long-lived products                         |
+|          | [Scaffold with the CLI](#scaffold-with-the-cli)               | [Install the package](#install-the-package) |
+| -------- | ------------------------------------------------------------- | ------------------------------------------- |
+| Code     | Copied into your repo, yours to edit                          | In `node_modules`, not editable             |
+| Updates  | [When you ask for them](#update-a-component), over your edits | Through semver                              |
+| Best for | Prototypes, heavily branded projects                          | Long-lived products                         |
 
 Both need React 19.2 or later.
 
@@ -42,10 +42,9 @@ Files land in `components/ui/wideset/`, with their helpers in `lib/wideset/` and
 `hooks/wideset/`. `npx wideset list` shows every component, and `npx wideset add --all` installs
 them all.
 
-The classes of all components are compiled into one file, `styles/wideset.css`. `add` updates it
-when a new component needs that, and keeps it when you edited it or when a component you already
-have needs the old one. It then prints the command that updates them together. Put your own styles
-in another file, so `add` can keep this one current.
+The classes of all components are in one file, `styles/wideset.css`, which `add` updates when it
+safely can. Keep your own styles in another file: once you edit this one, `add` no longer updates
+it on its own. When a component you add looks wrong, see [Update a component](#update-a-component).
 
 Components also share code, such as `lib/wideset/utils.ts` or another component. `add` keeps the
 copies you have. When a new component uses one that differs from the registry's version, `add` lists
@@ -70,6 +69,26 @@ npx wideset add block-calendar
 ```
 
 The [Blocks catalog](/blocks) has the command and the file list for each one.
+
+### Update a component
+
+Wideset keeps changing, and the files you copied stay as they are until you update them. Some of
+them are shared: the stylesheet, the helpers, and small components such as `Button` that larger
+ones are built from. A component you add today can therefore land next to older files, and then:
+
+- **It looks wrong or has no styles.** Your `styles/wideset.css` is older than the component.
+- **The build fails inside a Wideset file.** A shared file is older than the component expects.
+
+Both have the same fix. Commit your work, then replace the component with its current version:
+
+```bash
+npx wideset add select --overwrite
+```
+
+The command also replaces everything the component uses and the stylesheet,
+**your edits to those files included**. Read `git diff` afterwards and put back the edits you want
+to keep. If another component looks different after that, it was written for the older files:
+update it the same way.
 
 ### With the shadcn CLI
 

@@ -12,10 +12,30 @@ import { dependencyName, withDependencies } from './stylesheets.mjs';
 
 const isCode = ({ target }) => /\.tsx?$/.test(target ?? '');
 
+// `(run(), 2)` is one value and needs its parentheses. A comma inside a JSX element is text.
+function isSequence(tokens, open, close) {
+  const isJsx = tokens[open + 1] === '<';
+  const end = tokens[close - 1] === ',' ? close - 1 : close;
+  let depth = 0;
+  let elements = 0;
+  for (let index = open + 1; index < end; index += 1) {
+    const [previous, token, next] = tokens.slice(index - 1, index + 2);
+    if (isJsx && depth === 0) {
+      if (token === '<') elements += next === '/' ? -1 : 1;
+      if (token === '/' && next === '>' && previous !== '<') elements -= 1;
+    }
+    if ((elements ? '{' : '([{').includes(token)) depth += 1;
+    if ((elements ? '}' : ')]}').includes(token)) depth -= 1;
+    if (token === ',' && depth === 0 && elements === 0) return true;
+  }
+  return false;
+}
+
 // Around the one parameter of an arrow function, a whole expression, or JSX, parentheses change nothing.
 function isFormatting(tokens, open, close) {
   const [before, first, after] = [tokens[open - 1], tokens[open + 1], tokens[close + 1]];
   if (after === '=>') return close - open === 2;
+  if (isSequence(tokens, open, close)) return false;
   if (first === '<') return /^(?:=>|return|[=?:&|(,])$/.test(before);
   const isWhole =
     after === undefined || /^(?:[;:,)\]}]|(?!(?:as|satisfies|in|of|instanceof)$)\w+)$/.test(after);
@@ -24,12 +44,14 @@ function isFormatting(tokens, open, close) {
 
 // Without the semicolon at `index` the code would mean something else: `return; run()`, `a; [1]` or
 // `while (a); run()`. A formatter that leaves semicolons out keeps these, or ends the line instead.
-function isMeaningful(tokens, index, loopHeads) {
+// After the `}` of a block or a declaration it means nothing; after that of a value it may.
+function isMeaningful(tokens, index, heads, blockEnds) {
   const [previous, next = '}'] = [tokens[index - 1], tokens[index + 1]];
-  if (previous === ';' || previous === '}') return false;
+  if (previous === ';' || blockEnds.has(index - 1)) return false;
   if (/^[([`+/<-]/.test(next)) return true;
   return (
-    next !== '}' && (/^(?:return|break|continue|else)$/.test(previous) || loopHeads.has(index - 1))
+    next !== '}' &&
+    (/^(?:return|break|continue|yield|else)$/.test(previous) || heads.has(index - 1))
   );
 }
 
@@ -39,28 +61,93 @@ const formatlessTemplate = (template) =>
     code === undefined ? text : `\${${formatless(code).join(' ')}}`,
   );
 
+// Stands for a line break before `++` or `--`, which ends a statement unless the line before goes on.
+const LINE_BREAK = '\u23ce';
+const GOES_ON = /^(?:[^\w$)\]}'"`]|=>|else|do|typeof|void|delete|await|case|in|of|instanceof)$/;
+
+// The word before the `(` at `open`, unless it names a method: `if (a)`, but not `.catch(a)`.
+const keywordOf = (tokens, open) => (tokens[open - 2] === '.' ? undefined : tokens[open - 1]);
+
+// The tokens with a `;` for each such break that ends a statement, and the `)` of each `if (…)` and so on.
+function statementsOf(code) {
+  const tokens = [];
+  const heads = new Set();
+  const open = [];
+  for (const token of tokensOf(code)) {
+    const last = tokens.length - 1;
+    if (token === LINE_BREAK) {
+      if (last >= 0 && !GOES_ON.test(tokens[last]) && !heads.has(last)) tokens.push(';');
+      continue;
+    }
+    if (token === '(') open.push(tokens.length);
+    if (token === ')' && /^(?:if|while|for|switch|catch)$/.test(keywordOf(tokens, open.pop())))
+      heads.add(tokens.length);
+    tokens.push(token);
+  }
+  return { tokens, heads };
+}
+
+// `function a() {}` as a statement, not the value in `b = function () {}`.
+function isDeclaration(tokens, index) {
+  if (!/^(?:function|class|interface|enum|namespace)$/.test(tokens[index])) return false;
+  if (!/^(?:[\w$]+|[*{(])$/.test(tokens[index + 1])) return false;
+  let before = index - 1;
+  while (/^(?:async|abstract|declare|const)$/.test(tokens[before])) before -= 1;
+  return !/^(?:[^\w$;{})\]'"`]|=>|return|yield|typeof|void|delete|await|new|throw|case|in|of|instanceof|extends)$/.test(
+    tokens[before],
+  );
+}
+
+// After one of these a `{` starts an object type, not the body of a declaration.
+const BEFORE_TYPE = /^(?:[:|&<,=?]|=>|is|keyof|extends)$/;
+
 // What stays the same when shadcn writes the project's import alias and when a formatter runs.
 function formatless(code) {
-  const tokens = tokensOf(
+  const { tokens, heads } = statementsOf(
     outsideStrings(
       withoutComments(code),
-      /\b(?:return|break|continue)(?=[^\S\n]*\n)/,
-      (word) => `${word};`,
+      /\b(?:return|break|continue|yield)(?=[^\S\n]*\n)|\n\s*(?=\+\+|--)/,
+      (text) => (text.trim() ? `${text};` : LINE_BREAK),
     ),
   );
-  const loopHeads = new Set();
+  const blockEnds = new Set();
   const dropped = new Set();
   const open = [];
+  const openBraces = [];
+  const bodies = new Set();
+  let declaredAt;
   tokens.forEach((token, index) => {
-    const isTrailingComma = token === ',' && [')', ']', '}', '>'].includes(tokens[index + 1]);
+    const isTrailingComma =
+      token === ',' &&
+      tokens[index - 1] !== '[' &&
+      [')', ']', '}', '>'].includes(tokens[index + 1]);
     const isLeadingPipe = token === '|' && ['=', ':', '<', '(', ','].includes(tokens[index - 1]);
-    const isInLoopHead = tokens[open.at(-1) - 1] === 'for';
-    const isOptional = token === ';' && !isInLoopHead && !isMeaningful(tokens, index, loopHeads);
+    const isInLoopHead = keywordOf(tokens, open.at(-1)) === 'for';
+    const isOptional =
+      token === ';' && !isInLoopHead && !isMeaningful(tokens, index, heads, blockEnds);
     if (isOptional || isTrailingComma || isLeadingPipe) dropped.add(index);
     if (token === '(') open.push(index);
+    const depth = open.length + openBraces.length;
+    if (isDeclaration(tokens, index)) declaredAt = depth;
+    if (token === ';' && declaredAt === depth) declaredAt = undefined;
+    if (token === '{') {
+      if (declaredAt === depth && !BEFORE_TYPE.test(tokens[index - 1])) {
+        bodies.add(index);
+        declaredAt = undefined;
+      }
+      openBraces.push(index);
+    }
+    if (token === '}') {
+      const start = openBraces.pop();
+      if (
+        bodies.has(start) ||
+        heads.has(start - 1) ||
+        /^(?:else|do|try|catch|finally)$/.test(tokens[start - 1])
+      )
+        blockEnds.add(index);
+    }
     if (token !== ')') return;
     const start = open.pop();
-    if (/^(?:if|while|for)$/.test(tokens[start - 1])) loopHeads.add(index);
     if (isFormatting(tokens, start, index)) dropped.add(start).add(index);
   });
   return tokens

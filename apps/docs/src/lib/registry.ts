@@ -8,6 +8,7 @@ import type { Entry } from './catalog';
 type RegistryItem = {
   name: string;
   type: string;
+  dependencies?: string[];
   registryDependencies?: string[];
   files: { path: string; target: string; content: string }[];
 };
@@ -35,6 +36,8 @@ export type ManualFiles = {
   own: ManualFile[];
   /** Shared helpers it imports (`utils`, `motion`): other components use them too. */
   shared: ManualFile[];
+  /** The npm packages all of those files import, with their version ranges. */
+  packages: string[];
 };
 
 const toFiles = (item: RegistryItem) =>
@@ -70,21 +73,26 @@ export const registryItemOf = ({ id, sourceFiles }: Pick<Entry, 'id' | 'sourceFi
   return item.name;
 };
 
-/** Every source file an item needs: its own, then the shared helpers it imports, each once. */
+/**
+ * Everything an item needs, each once: its own source files, the shared helpers it imports, and
+ * the npm packages both import.
+ */
 export const manualFiles = (itemName: string): ManualFiles => {
+  const item = items[itemName];
+  if (!item) throw new Error(`Missing registry item ${itemName}`);
   const seen = new Set<string>();
   const shared: ManualFile[] = [];
+  const packages = new Set(item.dependencies);
   const visit = (name: string) => {
     if (seen.has(name) || STYLES.has(name) || !items[name]) return;
     seen.add(name);
     shared.push(...toFiles(items[name]));
+    items[name].dependencies?.forEach((dependency) => packages.add(dependency));
     depsOf(items[name]).forEach(visit);
   };
-  const item = items[itemName];
-  if (!item) throw new Error(`Missing registry item ${itemName}`);
   seen.add(itemName);
   depsOf(item).forEach(visit);
-  return { own: toFiles(item), shared };
+  return { own: toFiles(item), shared, packages: [...packages].sort() };
 };
 
 /**

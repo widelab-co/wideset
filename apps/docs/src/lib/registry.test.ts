@@ -8,6 +8,20 @@ import { manualFiles, registryItemOf } from './registry';
 vi.mock('./guidance', () => ({ guidanceMarkdown: () => '' }));
 vi.mock('./tokenUsage', () => ({ tokenUsage: () => ({ components: {} }) }));
 
+const PEERS = new Set(['react', 'react-dom']);
+const nameOf = (dependency: string) => dependency.replace(/(?<=.)@.*$/, '');
+const importedPackages = (code: string) =>
+  [...code.matchAll(/^(?:import|(?:import|export|\}).* from) '([^'.][^']*)';$/gm)]
+    .map(([, source]) => source)
+    .filter((source) => !source.startsWith('@/'))
+    .map((source) =>
+      source
+        .split('/')
+        .slice(0, source.startsWith('@') ? 2 : 1)
+        .join('/'),
+    )
+    .filter((name) => !PEERS.has(name));
+
 describe('the registry item of a component page', () => {
   it.each(entries.map((entry) => [entry.id, entry] as const))(
     '%s installs its component by CLI and by hand',
@@ -31,5 +45,32 @@ describe('the registry item of a component page', () => {
   it('refuses a component no item ships', () => {
     const page = { id: 'missing', sourceFiles: ['src/components/missing/Missing.tsx'] };
     expect(() => registryItemOf(page)).toThrow('No registry item ships');
+  });
+});
+
+describe('the npm packages of a component page', () => {
+  it.each(entries.map((entry) => [entry.id, entry] as const))(
+    '%s lists every package its files import',
+    (_, entry) => {
+      const { own, shared, packages } = manualFiles(registryItemOf(entry));
+      const listed = packages.map(nameOf);
+      const imported = new Set(
+        [...own, ...shared].flatMap((file) => importedPackages(file.content)),
+      );
+      expect([...imported].filter((name) => !listed.includes(name))).toEqual([]);
+    },
+  );
+
+  it('lists each package once, with the version range the CLI installs', () => {
+    const { packages } = manualFiles('inline-alert');
+    expect(packages.length).toBeGreaterThan(0);
+    expect(new Set(packages.map(nameOf)).size).toBe(packages.length);
+    for (const dependency of packages) expect(dependency).toMatch(/^@?[^@]+@\^\d/);
+  });
+
+  it('includes packages that only the shared helpers import', () => {
+    expect(manualFiles('inline-alert').packages.map(nameOf)).toEqual(
+      expect.arrayContaining(['clsx', 'tailwind-merge']),
+    );
   });
 });
