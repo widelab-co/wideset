@@ -356,6 +356,28 @@ describe('Agent research', () => {
     expect(getByText('1 read')).toBeInTheDocument();
   });
 
+  it('opens a folded plan for a new run in the Verbose view', async () => {
+    const { PlanCard } = await import('../blocks/agent-research/research-plan-card');
+    const user = userEvent.setup();
+    const plan = (live: boolean) => (
+      <PlanCard
+        steps={['Read the docs']}
+        live={live}
+        defaultOpen
+        locked={live}
+        onChange={() => {}}
+      />
+    );
+    const { rerender } = render(plan(false));
+    const row = screen.getByRole('button', { name: /Research plan/ });
+    await user.click(row);
+    expect(row).toHaveAttribute('aria-expanded', 'false');
+
+    rerender(plan(true));
+
+    expect(row).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('returns the focus to Edit plan when an edit ends', async () => {
     const { PlanCard } = await import('../blocks/agent-research/research-plan-card');
     const user = userEvent.setup();
@@ -376,6 +398,29 @@ describe('Agent research', () => {
     await user.click(getByRole('button', { name: 'Edit plan' }));
     await user.click(getByRole('button', { name: 'Cancel' }));
     expect(getByRole('button', { name: 'Edit plan' })).toHaveFocus();
+  });
+});
+
+describe('Import', () => {
+  it('records the import as it was when Import was pressed', async () => {
+    const { default: Import } = await import('../blocks/import');
+    const user = userEvent.setup();
+    const { container } = render(<Import />);
+
+    await user.upload(
+      container.querySelector<HTMLInputElement>('input[type="file"]')!,
+      new File(['name'], 'customers.csv', { type: 'text/csv' }),
+    );
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(screen.getByRole('combobox', { name: 'Orbit field for Company' }));
+    await user.click(await screen.findByRole('option', { name: 'Name' }));
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(screen.getByRole('button', { name: 'Import 243 customers' }));
+    await user.click(screen.getByRole('radio', { name: /Skip them/ }));
+
+    expect(
+      await screen.findByRole('heading', { name: '243 customers imported' }, { timeout: 3000 }),
+    ).toBeInTheDocument();
   });
 });
 

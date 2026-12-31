@@ -16,3 +16,22 @@ export function frozenAnchor(start: Box, live: Box): Box {
     height: live.height,
   };
 }
+
+export type TriggerAnchor = { getBoundingClientRect: () => DOMRect; contextElement: Element };
+
+/**
+ * What the list anchors to: the trigger, held at its present width when `frozen`. Popper takes an
+ * anchor up only when it is a new object, so each opening needs one of its own.
+ */
+export function createTriggerAnchor(trigger: Element, frozen: boolean): TriggerAnchor {
+  const start = frozen ? trigger.getBoundingClientRect() : undefined;
+  return {
+    contextElement: trigger,
+    getBoundingClientRect: () => {
+      const live = trigger.getBoundingClientRect();
+      if (!start) return live;
+      const { left, top, width, height } = frozenAnchor(start, live);
+      return new DOMRect(left, top, width, height);
+    },
+  };
+}

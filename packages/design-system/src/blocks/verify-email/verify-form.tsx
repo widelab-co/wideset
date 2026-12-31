@@ -126,7 +126,6 @@ export function VerifyForm({ onVerified }: { onVerified: () => void }) {
             setError(undefined);
             if (code.length === CODE_LENGTH) check(code);
           }}
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
       </FormField>

@@ -1,5 +1,5 @@
 // TODO(custom): the app's state around the open thread (the mode, the threads by group, which one is open, starting a new one); Wideset has no app shell state.
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import type { AgentTurn, Mode, Thread, ThreadGroup, Turn, Workplace } from './model';
 import { useSession } from './use-session';
@@ -74,24 +74,12 @@ export function useShell({
 
   // Whatever the thread waited for has been dealt with: it no longer says it needs you.
   const waited = thread?.state === 'needs-you' && !session.awaiting;
-  useEffect(() => {
-    if (!waited || !openId) return;
-    setGroups((current) => ({
-      ...current,
-      [mode]: mapThread(current[mode], openId, (item) => ({ ...item, state: undefined })),
-    }));
-  }, [waited, openId, mode]);
+  if (waited && openId) changeThread(openId, (item) => ({ ...item, state: undefined }));
 
   // Something in the open thread waits for you (a replayed approval too): the thread says so, and
   // keeps saying so when you open another one.
   const waits = thread !== undefined && thread.state !== 'needs-you' && session.awaiting;
-  useEffect(() => {
-    if (!waits || !openId) return;
-    setGroups((current) => ({
-      ...current,
-      [mode]: mapThread(current[mode], openId, (item) => ({ ...item, state: 'needs-you' })),
-    }));
-  }, [waits, openId, mode]);
+  if (waits && openId) changeThread(openId, (item) => ({ ...item, state: 'needs-you' }));
 
   const nextId = () => `new-${(ids.current += 1)}`;
 

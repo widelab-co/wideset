@@ -116,7 +116,6 @@ export function MediaViewer({
 
   return (
     // The dialog's own keys (Escape, the arrows, Tab) are handled on it, as Radix's dialogs do.
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
       ref={dialog}
       role="dialog"
@@ -182,7 +181,6 @@ export function MediaViewer({
                 that, so the keyboard can scroll it too. */}
             <div
               ref={stageRef}
-              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region must be reachable by keyboard
               tabIndex={0}
               role="region"
               aria-label="File"

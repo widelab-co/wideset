@@ -1,6 +1,6 @@
 import { RiSideBarLine } from '@remixicon/react';
 import type * as React from 'react';
-import { useHasMounted } from 'src/hooks/useHasMounted';
+import { useHydrated } from 'src/hooks/useHydrated';
 import { cn } from 'src/lib/utils';
 
 import { ButtonContext } from '../button/Button.context';
@@ -22,10 +22,10 @@ const AppShellTrigger = ({
   ...props
 }: AppShellTriggerProps) => {
   const { sidebar } = useAppShellContext();
-  const hasMounted = useHasMounted();
+  const hydrated = useHydrated();
 
   if (!sidebar) {
-    if (hasMounted) return null;
+    if (hydrated) return null;
 
     return (
       <ButtonContext value={{ size: 'sm', preset: 'ghost' }}>

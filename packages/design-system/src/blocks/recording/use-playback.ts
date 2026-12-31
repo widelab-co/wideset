@@ -31,9 +31,7 @@ export function usePlayback(duration: number, start = 0) {
     return () => window.clearInterval(id);
   }, [playing, rate, duration]);
 
-  useEffect(() => {
-    if (ended) setPlaying(false);
-  }, [ended]);
+  if (ended && playing) setPlaying(false);
 
   const seek = (to: number) => setTime(Math.min(duration, Math.max(0, to)));
   const play = () => {

@@ -167,6 +167,18 @@ describe('Avatar', () => {
       expect(images[0]).toHaveAttribute('src', 'https://images.com/photo-1.jpg');
       expect(screen.getByText('WD2')).toBeInTheDocument();
     });
+
+    it('should keep the fallback mounted when the avatar re-renders', () => {
+      const avatar = (alt: string) => (
+        <Avatar src="https://images.com/photo.jpg" alt={alt} fallback={<span>WD</span>} />
+      );
+
+      const { rerender } = render(avatar('Will'));
+      const mark = screen.getByText('WD');
+      rerender(avatar('Will Day'));
+
+      expect(screen.getByText('WD')).toBe(mark);
+    });
   });
 
   describe('More button', () => {

@@ -39,14 +39,16 @@ export function PlanCard({ steps, live, defaultOpen, locked, onChange }: PlanCar
   const editing = draft !== null;
 
   // Open for as long as the run follows it; folded once the run is over.
-  useEffect(() => {
+  const [lastLive, setLastLive] = useState(live);
+  const [lastDefaultOpen, setLastDefaultOpen] = useState(defaultOpen);
+  if (live !== lastLive || defaultOpen !== lastDefaultOpen) {
+    setLastLive(live);
+    setLastDefaultOpen(defaultOpen);
     setOpen(live || defaultOpen);
-  }, [live, defaultOpen]);
+  }
 
   // Locked while the card was being edited (a message was sent meanwhile): the edit ends.
-  useEffect(() => {
-    if (locked) setDraft(null);
-  }, [locked]);
+  if (locked && editing) setDraft(null);
 
   // Edit was pressed to write: the cursor is in the field. The edit ended: back to Edit.
   useEffect(() => {

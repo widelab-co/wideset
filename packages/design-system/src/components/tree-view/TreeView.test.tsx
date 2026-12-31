@@ -1,7 +1,7 @@
 import { RiFolderLine, RiFolderOpenLine } from '@remixicon/react';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef, Profiler, type ReactNode, useState } from 'react';
+import { createRef, Profiler, type ReactNode, useEffect, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -496,7 +496,9 @@ describe('TreeView', () => {
       let removeChangelog = () => {};
       const Rest = () => {
         const [shown, setShown] = useState(true);
-        removeChangelog = () => setShown(false);
+        useEffect(() => {
+          removeChangelog = () => setShown(false);
+        }, []);
         return shown ? (
           <TreeView.Item value="CHANGELOG.md">
             <TreeView.Row>

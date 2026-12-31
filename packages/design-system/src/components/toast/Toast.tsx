@@ -69,7 +69,6 @@ const Toast = (({
 
   React.useEffect(() => {
     if (extraBasicActions) {
-      // eslint-disable-next-line no-console
       console.warn(
         'Toast: a basic toast shows one `Toast.Action`; use `variant="expanded"` for more.',
       );

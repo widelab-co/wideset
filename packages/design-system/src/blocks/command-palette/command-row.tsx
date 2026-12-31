@@ -28,7 +28,6 @@ export function CommandRow({
   const { icon: Icon, name, context, keys } = command;
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- the field holds the focus and its Enter runs the active option
     <div
       id={id}
       role="option"

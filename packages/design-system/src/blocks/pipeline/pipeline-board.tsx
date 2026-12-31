@@ -52,13 +52,11 @@ export function PipelineBoard({
   /** The card the press started on: it takes the pointer when the drag starts. */
   const handle = useRef<HTMLElement | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  const [focusId, setFocusId] = useState<string>();
+  const [toFocus, setToFocus] = useState<{ id: string }>();
 
   useEffect(() => {
-    if (!focusId) return;
-    document.getElementById(`deal-${focusId}`)?.focus();
-    setFocusId(undefined);
-  }, [focusId]);
+    if (toFocus) document.getElementById(`deal-${toFocus.id}`)?.focus();
+  }, [toFocus]);
 
   const inStage = (stage: StageId) => deals.filter((deal) => deal.stage === stage);
   const stageLabel = (stage: StageId) => STAGES.find(({ id }) => id === stage)!.label;
@@ -71,7 +69,7 @@ export function PipelineBoard({
     setAnnouncement(
       `${deal.customer}, ${deal.name} moved to ${stageLabel(stage)}, ${at + 1} of ${others.length + 1}`,
     );
-    if (keepFocus) setFocusId(deal.id);
+    if (keepFocus) setToFocus({ id: deal.id });
   };
 
   /** The column under the pointer, and the slot among its cards. */

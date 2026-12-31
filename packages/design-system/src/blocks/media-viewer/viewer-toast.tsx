@@ -1,7 +1,7 @@
 // TODO(custom): a toast drawn inside the viewer; ToastProvider portals its stack to the body and
 // takes no container, so it cannot sit in the viewer's dark scope.
 import { Toast } from '@wideset/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 export type ViewerToastData = {
   /** Changes with every toast, so a new one starts its own clock. */
@@ -40,13 +40,12 @@ export function ViewerToast({
     }
     onDismiss();
   };
-  const dismissRef = useRef(dismiss);
-  dismissRef.current = dismiss;
+  const dismissOnTimeout = useEffectEvent(dismiss);
 
   const paused = hovered || focused;
   useEffect(() => {
     if (paused) return;
-    const timer = setTimeout(() => dismissRef.current(), DURATION);
+    const timer = setTimeout(() => dismissOnTimeout(), DURATION);
     return () => clearTimeout(timer);
   }, [toast.key, paused]);
 

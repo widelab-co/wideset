@@ -317,6 +317,15 @@ describe('registry build', () => {
     }
   });
 
+  it('ships no file with a lint directive, an error where the plugin of its rule is missing', () => {
+    const directive = /\beslint-(?:disable|enable)|\/\*\s*eslint\s/;
+    const offenders = items
+      .flatMap((item) => item.files)
+      .filter((file) => directive.test(file.content))
+      .map((file) => file.path);
+    expect(offenders).toEqual([]);
+  });
+
   it('leaves no src/ specifier in shipped code', () => {
     for (const item of items) {
       for (const file of item.files.filter((file) => /\.tsx?$/.test(file.path))) {

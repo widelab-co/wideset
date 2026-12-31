@@ -1,6 +1,6 @@
 // TODO(custom): one tool call as a transcript row (how it went, what it did, what came of it, its detail under it); Wideset has no step, log or tool-call part.
 import { cn } from '@wideset/react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import { ApprovalCard } from './approval-card';
 import { Fold } from './fold';
@@ -68,9 +68,11 @@ export function StepRow({ step, defaultOpen, live, nested = false, card, onAnswe
   const result = resultOf(step);
 
   // The run has come to stand at this step: it opens.
-  useEffect(() => {
+  const [lastHolding, setLastHolding] = useState(holding);
+  if (holding !== lastHolding) {
+    setLastHolding(holding);
     if (holding) setOpen(true);
-  }, [holding]);
+  }
 
   return (
     <div className={cn(live && ARRIVE)}>

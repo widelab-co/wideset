@@ -1,6 +1,6 @@
 import { RiCheckDoubleLine } from '@remixicon/react';
 import { AppShell, Button, Toast, ToastProvider, useToast } from '@wideset/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import {
   account,
@@ -57,21 +57,20 @@ function Inbox() {
 
   // The arrow keys move the selection through the open tab while focus is on the page or in the
   // list; the sidebar, the detail and the menus keep their own keys.
-  const move = useRef<(step: number) => void>(() => {});
-  move.current = (step) => {
+  const move = useEffectEvent((step: number) => {
     const index = shown.findIndex((n) => n.id === selectedId);
     const next = shown[Math.min(Math.max(index + step, 0), shown.length - 1)];
     if (!next || next.id === selectedId) return;
     select(next.id);
     rows.current.get(next.id)?.focus();
-  };
+  });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       const target = event.target as Element;
       if (target !== document.body && !target.closest(LIST)) return;
       event.preventDefault();
-      move.current(event.key === 'ArrowDown' ? 1 : -1);
+      move(event.key === 'ArrowDown' ? 1 : -1);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

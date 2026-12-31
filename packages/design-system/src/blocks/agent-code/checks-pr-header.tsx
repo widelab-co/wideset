@@ -21,7 +21,6 @@ export function PullRequestHeader() {
           {title} <span className="text-ws-static-subtle tabular-nums">#{number}</span>
         </h2>
         <BarAction asChild icon={RiExternalLinkLine} label="Open on the git host">
-          {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton slots its icon into the anchor, which BarAction names by its label */}
           <a href={href} target="_blank" rel="noreferrer" />
         </BarAction>
       </div>

@@ -95,7 +95,6 @@ export function NewPasswordForm({ onSaved, onExpired }: NewPasswordFormProps) {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             aria-describedby={`${id}-rules`}
-            // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
             autoFocus
           >
             <TextInput.Input type={type} />

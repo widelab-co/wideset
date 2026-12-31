@@ -17,22 +17,22 @@ export function WorkflowName({
 }) {
   const [draft, setDraft] = useState<string>();
   // Enter and Escape hand the focus back to the pencil; a click elsewhere keeps it there.
-  const [refocus, setRefocus] = useState(false);
+  const refocusRef = useRef(false);
   const pencilRef = useRef<HTMLButtonElement>(null);
   // Set once Enter or Escape has closed the field, so the blur of its removal changes nothing.
   const closedRef = useRef(false);
 
   useEffect(() => {
-    if (draft !== undefined || !refocus) return;
+    if (draft !== undefined || !refocusRef.current) return;
+    refocusRef.current = false;
     pencilRef.current?.focus();
-    setRefocus(false);
-  }, [draft, refocus]);
+  }, [draft]);
 
   const close = (keep: boolean, fromKeyboard = false) => {
     if (closedRef.current) return;
     closedRef.current = true;
     if (keep && draft?.trim()) onChange(draft.trim());
-    setRefocus(fromKeyboard);
+    refocusRef.current = fromKeyboard;
     setDraft(undefined);
   };
 
@@ -40,7 +40,6 @@ export function WorkflowName({
     return (
       <input
         // The field appears because the pencil was pressed: the focus belongs in it.
-        // eslint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
         aria-label="Workflow name"
         value={draft}

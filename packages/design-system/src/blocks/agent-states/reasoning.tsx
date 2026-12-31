@@ -1,7 +1,7 @@
 // TODO(custom): the agent's reasoning as one line (a shimmering "Thinking" with the seconds, then "Thought for 12s") that opens to its text; Wideset has no reasoning or disclosure-line part.
 import { RiBrainLine } from '@remixicon/react';
 import { cn } from '@wideset/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { Fold } from './fold';
 import { formatDuration } from './format';
@@ -27,9 +27,12 @@ export function Reasoning({ block, defaultOpen, live }: ReasoningProps) {
   const running = Boolean(block.running);
 
   // Done thinking: the text folds away by itself, unless the view keeps reasoning open.
-  useEffect(() => {
-    if (!running && !defaultOpen) setOpen(false);
-  }, [running, defaultOpen]);
+  const folds = !running && !defaultOpen;
+  const [lastFolds, setLastFolds] = useState(folds);
+  if (folds !== lastFolds) {
+    setLastFolds(folds);
+    if (folds) setOpen(false);
+  }
 
   return (
     <div className={cn(live && ARRIVE)}>

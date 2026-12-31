@@ -115,7 +115,6 @@ function NewFolderField({
             </TextInput.Prefix>
             <TextInput.Input
               // A field that appears because it was asked for takes the focus.
-              // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               placeholder="Folder name"
               aria-label="New folder name"
@@ -245,7 +244,6 @@ export function FolderTree({
             )}
           >
             {/* The keyboard opens and closes with Right and Left; the chevron is for the pointer. */}
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <span
               aria-hidden="true"
               onClick={(event) => {

@@ -13,6 +13,7 @@ import {
 } from 'react';
 
 import type { SelectOptionType } from '../select/Select.types';
+import { getHighlightedIndex, getNextEnabledIndex } from './ComboBox.logic';
 import type { ComboBoxContextValue, ComboBoxRootProps } from './ComboBox.types';
 
 export const ComboBoxContext = createContext<ComboBoxContextValue | undefined>(undefined);
@@ -40,8 +41,6 @@ export function useCreateComboBoxContextValue({
   const isOpenControlled = open !== undefined;
   const isOpen = isOpenControlled ? open : internalOpen;
 
-  const [highlightedIndex, setHighlightedIndex] = useState(0);
-
   const inputRef = useRef<HTMLInputElement>(null);
 
   const selectedOption = useMemo(
@@ -57,23 +56,14 @@ export function useCreateComboBoxContextValue({
     [options, search],
   );
 
-  const getFirstEnabledIndex = useCallback(
-    () => filteredOptions.findIndex((option) => !option.disabled),
-    [filteredOptions],
-  );
-
-  const getLastEnabledIndex = useCallback(() => {
-    for (let index = filteredOptions.length - 1; index >= 0; index -= 1) {
-      if (!filteredOptions[index]?.disabled) return index;
-    }
-
-    return -1;
-  }, [filteredOptions]);
-
-  const getSelectedEnabledIndex = useCallback(
-    () => filteredOptions.findIndex((option) => option.value === currentValue && !option.disabled),
-    [currentValue, filteredOptions],
-  );
+  const [movedTo, setMovedTo] = useState<string>();
+  const highlightScope = isOpen ? `${search}/${currentValue}` : undefined;
+  const [lastHighlightScope, setLastHighlightScope] = useState(highlightScope);
+  if (highlightScope !== lastHighlightScope) {
+    setLastHighlightScope(highlightScope);
+    if (isOpen) setMovedTo(undefined);
+  }
+  const highlightedIndex = getHighlightedIndex(filteredOptions, movedTo, currentValue);
 
   const setOpenState = useCallback(
     (nextOpen: boolean) => {
@@ -90,34 +80,6 @@ export function useCreateComboBoxContextValue({
     },
     [isControlled, onChange],
   );
-
-  useEffect(() => {
-    if (!search) return;
-
-    setHighlightedIndex(getFirstEnabledIndex());
-  }, [getFirstEnabledIndex, search]);
-
-  useEffect(() => {
-    if (!filteredOptions.length) {
-      setHighlightedIndex(-1);
-      return;
-    }
-
-    setHighlightedIndex((previousIndex) => {
-      if (filteredOptions[previousIndex] && !filteredOptions[previousIndex].disabled) {
-        return previousIndex;
-      }
-
-      return getFirstEnabledIndex();
-    });
-  }, [filteredOptions, getFirstEnabledIndex]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const selectedEnabledIndex = getSelectedEnabledIndex();
-    setHighlightedIndex(selectedEnabledIndex >= 0 ? selectedEnabledIndex : getFirstEnabledIndex());
-  }, [isOpen, getFirstEnabledIndex, getSelectedEnabledIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -180,23 +142,12 @@ export function useCreateComboBoxContextValue({
     [disabled, disallowCustomValue, setOpenState],
   );
 
-  const getNextEnabledIndex = useCallback(
-    (currentIndex: number, direction: 1 | -1): number => {
-      if (!filteredOptions.length) return -1;
-
-      if (currentIndex < 0) {
-        return direction === 1 ? getFirstEnabledIndex() : getLastEnabledIndex();
-      }
-
-      for (let step = 1; step <= filteredOptions.length; step += 1) {
-        const nextIndex =
-          (currentIndex + step * direction + filteredOptions.length) % filteredOptions.length;
-        if (!filteredOptions[nextIndex]?.disabled) return nextIndex;
-      }
-
-      return currentIndex;
-    },
-    [filteredOptions, getFirstEnabledIndex, getLastEnabledIndex],
+  const moveHighlight = useCallback(
+    (direction: 1 | -1) =>
+      setMovedTo(
+        filteredOptions[getNextEnabledIndex(filteredOptions, highlightedIndex, direction)]?.value,
+      ),
+    [filteredOptions, highlightedIndex],
   );
 
   const handleInputKeyDown = useCallback<KeyboardEventHandler<HTMLInputElement>>(
@@ -207,14 +158,14 @@ export function useCreateComboBoxContextValue({
           if (!isOpen) {
             setOpenState(true);
           } else {
-            setHighlightedIndex((previousIndex) => getNextEnabledIndex(previousIndex, 1));
+            moveHighlight(1);
           }
           break;
         }
         case 'ArrowUp': {
           event.preventDefault();
           if (isOpen) {
-            setHighlightedIndex((previousIndex) => getNextEnabledIndex(previousIndex, -1));
+            moveHighlight(-1);
           }
           break;
         }
@@ -250,9 +201,9 @@ export function useCreateComboBoxContextValue({
       isOpen,
       disallowCustomValue,
       filteredOptions,
-      getNextEnabledIndex,
       handleSelect,
       highlightedIndex,
+      moveHighlight,
       setOpenState,
     ],
   );
@@ -265,11 +216,10 @@ export function useCreateComboBoxContextValue({
 
   const getOptionId = useCallback((index: number) => `${contentId}-option-${index}`, [contentId]);
 
-  const handleItemMouseEnter = useCallback((index: number) => {
-    if (index < 0) return;
-
-    setHighlightedIndex(index);
-  }, []);
+  const handleItemMouseEnter = useCallback(
+    (index: number) => setMovedTo(filteredOptions[index]?.value),
+    [filteredOptions],
+  );
 
   return {
     contentId,

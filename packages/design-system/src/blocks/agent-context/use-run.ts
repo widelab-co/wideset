@@ -43,9 +43,7 @@ export function useRun(turns: Turn[], opening?: { id: string; at: number }) {
     return () => window.clearInterval(id);
   }, [ticking]);
 
-  useEffect(() => {
-    if (done) setRun(null);
-  }, [done]);
+  if (done) setRun(null);
 
   const start = useCallback((id: string, from = 0) => setRun({ id, at: from }), []);
   const stop = useCallback(() => setRun(null), []);

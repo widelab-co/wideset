@@ -85,7 +85,6 @@ const SegmentedControlItem = ({
       !hasVisibleName(item);
 
     if (unnamed && !warned.current) {
-      // eslint-disable-next-line no-console
       console.warn(
         'SegmentedControl.Item: icon-only items require a non-empty `aria-label` or `aria-labelledby` to have an accessible name.',
       );

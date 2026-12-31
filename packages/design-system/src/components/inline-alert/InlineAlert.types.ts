@@ -46,7 +46,7 @@ export type InlineAlertMessageProps = Omit<ComponentProps<'span'>, 'children'> &
  * Inherits the full `Button` API and defaults to `preset="border"`, `variant="secondary"`,
  * and `size="sm"` when those props are not provided.
  */
-export interface InlineAlertActionProps extends ButtonProps {}
+export type InlineAlertActionProps = ButtonProps;
 
 export type InlineAlertWithSubComponents = FC<InlineAlertProps> & {
   Title: FC<InlineAlertTitleProps>;
