@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { TreeViewLevelContext, useTreeViewItemContext } from './TreeView.context';
@@ -19,7 +20,7 @@ const TreeViewGroup = ({ ref, className, children, ...props }: TreeViewGroupProp
         role="group"
         data-slot="tree-view-group"
         className={cn(treeViewGroupVariants(), className)}
-        {...props}
+        {...omitUndefined(props)}
       >
         {children}
       </ul>

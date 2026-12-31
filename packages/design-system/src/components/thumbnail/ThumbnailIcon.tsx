@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -16,7 +17,7 @@ export const ThumbnailIcon = ({ ref, size, icon, className, ...props }: Thumbnai
       aria-hidden="true"
       focusable="false"
       className={cn(thumbnailIconVariants({ size: size || context?.size || 'md' }), className)}
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 };

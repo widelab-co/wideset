@@ -1,5 +1,6 @@
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import type * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -49,7 +50,7 @@ const SidebarItem = ({
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : undefined}
       onClick={disabled ? (e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault() : onClick}
-      {...props}
+      {...omitUndefined(props)}
     >
       {asChild ? <Slottable>{children}</Slottable> : null}
       {icon ? (

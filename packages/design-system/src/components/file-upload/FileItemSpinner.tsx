@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 
 /**
  * Two-tone loading spinner: a 40%-opacity ring with a solid quarter arc on top.
@@ -12,7 +13,7 @@ const FileItemSpinner = (props: ComponentProps<'svg'>) => (
     height="1em"
     fill="none"
     viewBox="8 8 16 16"
-    {...props}
+    {...omitUndefined(props)}
   >
     <path
       fill="currentColor"

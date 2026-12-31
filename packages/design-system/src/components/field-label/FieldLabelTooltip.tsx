@@ -1,4 +1,5 @@
 import { RiInformationFill } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Tooltip } from '../tooltip/Tooltip';
@@ -22,7 +23,7 @@ export const FieldLabelTooltip = ({
           'text-ws-static-subtle focus-visible:wds-focus-visible h-ws-11 inline-flex shrink-0 items-center justify-center rounded-full',
           className,
         )}
-        {...props}
+        {...omitUndefined(props)}
       >
         <RiInformationFill aria-hidden="true" focusable="false" className="h-ws-9 w-ws-9" />
       </button>

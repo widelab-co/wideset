@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -15,7 +16,7 @@ const NavigationBarIcon = ({ icon, className, ...props }: NavigationBarIconProps
       focusable="false"
       data-slot="navigation-bar-icon"
       className={cn(navigationBarIconVariants({ active }), className)}
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 };

@@ -1,5 +1,6 @@
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import { useEffect, useId } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import type { AvatarProps, AvatarWithSubComponents } from './Avatar.types';
@@ -123,7 +124,7 @@ export const Avatar = (({
       role={onClick ? 'button' : named ? 'img' : undefined}
       tabIndex={onClick ? 0 : undefined}
       data-slot="avatar"
-      {...rest}
+      {...omitUndefined(rest)}
       style={order === undefined ? rest.style : { ...rest.style, ...avatarOrderStyle(order) }}
       // Keep: children of an img or a button are not read, so the status joins the name.
       aria-label={label && status ? `${label}, ${status}` : label}

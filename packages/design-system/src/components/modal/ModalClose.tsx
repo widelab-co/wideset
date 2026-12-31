@@ -1,5 +1,6 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -31,7 +32,7 @@ const ModalClose = ({ ref, asChild, className, children, ...props }: ModalCloseP
         className={cn('size-ws-forms-sm shrink-0 p-0', className)}
         defaultMotion={motion}
         data-slot="modal-close"
-        {...props}
+        {...omitUndefined(props)}
       />
     </ModalPrimitive.Close>
   );

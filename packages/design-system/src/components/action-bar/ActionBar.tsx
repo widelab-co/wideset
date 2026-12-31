@@ -1,6 +1,7 @@
 import { RiCloseLine } from '@remixicon/react';
 import { useMemo } from 'react';
 
+import { omitUndefined } from '../../lib/omitUndefined';
 import { cn } from '../../lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
@@ -57,7 +58,7 @@ export const ActionBar = ({
         hasLeading && hasActions && 'gap-ws-19',
         className,
       )}
-      {...props}
+      {...omitUndefined(props)}
     >
       {hasLeading && (
         <div className="gap-ws-9 flex items-center">

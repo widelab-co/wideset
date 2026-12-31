@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import type { DividerLineProps, DividerProps } from './Divider.types';
@@ -47,7 +48,7 @@ export const Divider = ({
       className={cn(dividerVariants({ withText: Boolean(text) }), className)}
       role="separator"
       data-slot="divider"
-      {...props}
+      {...omitUndefined(props)}
     >
       {text ? (
         <>

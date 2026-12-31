@@ -5,6 +5,7 @@ import {
   RiInformationFill,
 } from '@remixicon/react';
 import React, { isValidElement } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -92,7 +93,7 @@ const Toast = (({
       data-slot="toast"
       className={cn(toastVariants({ status, variant }), className)}
       role={status === 'error' ? 'alert' : 'status'}
-      {...props}
+      {...omitUndefined(props)}
     >
       <ToastStateProvider state={{ status, variant }}>
         {isExpanded ? (

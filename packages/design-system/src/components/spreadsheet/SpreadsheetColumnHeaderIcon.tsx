@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -17,7 +18,7 @@ export const SpreadsheetColumnHeaderIcon = ({
     focusable="false"
     className={cn('size-ws-8 text-ws-static-subtle shrink-0', className)}
     data-slot="spreadsheet-column-header-icon"
-    {...props}
+    {...omitUndefined(props)}
   />
 );
 

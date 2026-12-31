@@ -1,5 +1,6 @@
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { FieldLabel } from '../field-label/FieldLabel';
@@ -38,7 +39,7 @@ const TileRadioGroup = ({
       aria-labelledby={label && !isLabelled ? labelId : undefined}
       className={cn('gap-ws-5 flex', orientation === 'vertical' && 'flex-col', className)}
       data-slot="tile-radio-group"
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 

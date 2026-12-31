@@ -1,4 +1,5 @@
 import { RiCheckLine, RiErrorWarningFill } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import type { ProgressStepperIconProps } from './ProgressStepper.types';
@@ -64,7 +65,7 @@ const ProgressStepperIcon = ({
         type="button"
         disabled={!!disabled}
         data-slot="progress-stepper-icon"
-        {...(props as React.ComponentProps<'button'>)}
+        {...omitUndefined(props as React.ComponentProps<'button'>)}
       >
         {getContent()}
       </button>

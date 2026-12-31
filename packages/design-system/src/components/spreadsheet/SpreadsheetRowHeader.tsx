@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -23,7 +24,7 @@ export const SpreadsheetRowHeader = ({
       ref={ref}
       scope="row"
       data-slot="spreadsheet-row-header"
-      {...props}
+      {...omitUndefined(props)}
       {...cell}
       className={cn(spreadsheetCellVariants({ size, align, part: 'rowHeader' }), className)}
     >

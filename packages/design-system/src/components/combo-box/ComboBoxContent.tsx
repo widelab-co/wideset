@@ -1,4 +1,5 @@
 import React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -31,7 +32,7 @@ const ComboBoxContent = ({
       )}
       onOpenAutoFocus={(e) => e.preventDefault()}
       onCloseAutoFocus={(e) => e.preventDefault()}
-      {...props}
+      {...omitUndefined(props)}
     >
       <ul
         id={contentId}

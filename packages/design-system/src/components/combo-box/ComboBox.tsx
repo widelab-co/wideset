@@ -1,5 +1,6 @@
 import React from 'react';
 import { TextInput } from 'src/components/text-input/TextInput';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useComboBoxContext } from './ComboBox.context';
@@ -54,7 +55,7 @@ const ComboBoxBody = ({
         disabled={disabled}
         hasPrefix={hasPrefix}
         placeholder={placeholder}
-        {...props}
+        {...omitUndefined(props)}
       >
         {triggerChildren}
       </ComboBoxTrigger>

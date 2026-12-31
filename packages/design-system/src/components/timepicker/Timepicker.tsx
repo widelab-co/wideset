@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 
 import { Select } from '../select/Select';
 import { generateTimePickerSteps, stepsToOptions } from './Timepicker.logic';
@@ -25,8 +26,8 @@ export const TimePicker = ({
     <Select
       data-slot="time-picker"
       options={options}
-      placeholder={selectProps.placeholder ?? 'Time'}
-      {...selectProps}
+      placeholder="Time"
+      {...omitUndefined(selectProps)}
     />
   );
 };

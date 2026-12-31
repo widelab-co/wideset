@@ -1,4 +1,5 @@
 import { type Ref, useId } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import type { MoreProps } from './Avatar.types';
@@ -62,7 +63,7 @@ const AvatarMore = ({
       style={orderedStyle}
       onClick={onClick}
       type="button"
-      {...props}
+      {...omitUndefined(props)}
     >
       {children}
     </button>

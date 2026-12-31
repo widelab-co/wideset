@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { ILLUSTRATION_ART } from './Illustration.art';
@@ -31,7 +32,7 @@ export const Illustration = ({
       aria-labelledby={title ? titleId : undefined}
       aria-hidden={named ? undefined : true}
       focusable="false"
-      {...props}
+      {...omitUndefined(props)}
       className={cn(illustrationVariants({ size }), className)}
     >
       {title ? <title id={titleId}>{title}</title> : null}

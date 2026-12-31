@@ -1,5 +1,6 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { SpreadsheetContext } from './Spreadsheet.context';
@@ -48,7 +49,7 @@ export const Spreadsheet = (({
         data-slot="spreadsheet"
         // Keep: Firefox makes an overflowing scroller a tab stop of its own.
         tabIndex={-1}
-        {...props}
+        {...omitUndefined(props)}
         className={cn(SPREADSHEET_CLASS, className)}
       >
         <table

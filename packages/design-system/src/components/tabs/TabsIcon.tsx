@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -14,7 +15,7 @@ const TabsIcon = ({ icon, className, disabled, ...props }: TabsIconProps) => (
       className,
     )}
     data-slot="tabs-icon"
-    {...props}
+    {...omitUndefined(props)}
   />
 );
 

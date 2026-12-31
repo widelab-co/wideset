@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Tooltip } from '../tooltip/Tooltip';
@@ -47,7 +48,7 @@ const ProgressTrackerStep: React.FC<ProgressTrackerStepProps> = ({
       }}
       className={stepBaseClassName}
       data-slot="progress-tracker-step"
-      {...(props as React.ComponentProps<'button'>)}
+      {...omitUndefined(props as React.ComponentProps<'button'>)}
     />
   ) : (
     <div
@@ -64,7 +65,7 @@ const ProgressTrackerStep: React.FC<ProgressTrackerStepProps> = ({
         <Tooltip.Trigger asChild>{stepElement}</Tooltip.Trigger>
         <Tooltip.Content
           side="bottom"
-          {...tooltip}
+          {...omitUndefined(tooltip)}
           className={cn('typography-body-strong-md', tooltip.className)}
         />
       </Tooltip>

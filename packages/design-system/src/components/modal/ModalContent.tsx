@@ -1,4 +1,5 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -53,7 +54,7 @@ const ModalContent = ({ ref, ...props }: ModalContentProps) => {
             if (persistent) event.preventDefault();
             onEscapeKeyDown?.(event);
           }}
-          {...restProps}
+          {...omitUndefined(restProps)}
         >
           <ModalContext value={{ showCloseButton, motion }}>
             {children}

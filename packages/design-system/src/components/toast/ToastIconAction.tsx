@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -22,7 +23,7 @@ const ToastIconAction = ({ ref, className, ...props }: ToastIconActionProps) => 
       variant={variant === 'expanded' ? 'secondary' : 'inverse'}
       size="sm"
       className={cn(toastDismissVariants({ status, variant }), className)}
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 };

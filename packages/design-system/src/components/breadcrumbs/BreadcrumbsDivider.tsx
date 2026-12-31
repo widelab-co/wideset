@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { breadcrumbsDividersByType } from './Breadcrumbs.logic';
@@ -18,7 +19,7 @@ const BreadcrumbsDivider = ({
       aria-hidden="true"
       className={cn(breadcrumbsDividerVariants({ separator }), className)}
       data-slot="breadcrumbs-divider"
-      {...props}
+      {...omitUndefined(props)}
     >
       {children ?? (separator ? breadcrumbsDividersByType[separator] : null)}
     </div>

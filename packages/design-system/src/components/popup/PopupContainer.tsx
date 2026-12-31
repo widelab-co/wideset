@@ -1,5 +1,6 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -46,7 +47,10 @@ const PopupContainer = ({
         if (persistent) event.preventDefault();
         onEscapeKeyDown?.(event);
       }}
-      {...props}
+      {...omitUndefined(props)}
+      {...('aria-describedby' in props && {
+        'aria-describedby': props['aria-describedby'],
+      })}
     >
       <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
     </PopoverPrimitive.Content>

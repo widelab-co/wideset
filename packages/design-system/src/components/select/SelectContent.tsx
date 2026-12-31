@@ -1,5 +1,6 @@
 import * as SelectPrimitive from '@radix-ui/react-select';
 import type * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -74,7 +75,7 @@ export const SelectContent = ({
         collisionPadding={10}
         className={cn(selectMenuContentVariants(), className)}
         onKeyDownCapture={onKeyDownCapture}
-        {...props}
+        {...omitUndefined(props)}
       >
         {children}
       </DropdownMenu.Content>
@@ -98,7 +99,7 @@ export const SelectContent = ({
           onKeyDownCapture?.(event);
           if (!event.defaultPrevented) keepKeysWithSearch(event);
         }}
-        {...props}
+        {...omitUndefined(props)}
       >
         <SelectPrimitive.Viewport className={selectViewportVariants()}>
           <FormFieldControlReset>{children}</FormFieldControlReset>

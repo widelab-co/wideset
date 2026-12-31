@@ -1,5 +1,6 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -26,7 +27,7 @@ const SidepanelClose = ({ ref, asChild, className, children, ...props }: Sidepan
         size="sm"
         className={cn(sidepanelCloseClassName, className)}
         data-slot="sidepanel-close"
-        {...props}
+        {...omitUndefined(props)}
         aria-label={props['aria-label'] ?? 'Close sidepanel'}
       />
     </SidepanelPrimitive.Close>

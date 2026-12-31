@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import type * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -40,7 +41,7 @@ const BreadcrumbsItem = ({
       {children}
     </Slot>
   ) : (
-    <button ref={ref} type="button" {...compProps}>
+    <button ref={ref} type="button" {...omitUndefined(compProps)}>
       {children}
     </button>
   );
