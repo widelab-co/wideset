@@ -361,7 +361,7 @@ to customise (one role, `className`, composition), are on
 ### Notes
 
 - Radix UI, clsx, tailwind-merge, and class-variance-authority are **bundled** — you don't need to install them separately
-- TypeScript types ship with the package
+- TypeScript types ship with the package; a CommonJS project with `module` set to `node16` or later needs TypeScript 5.3
 - The package is tree-shakeable: it ships one file per module and marks only its CSS as having side effects, so your bundle contains only the components you import. The exception is a [Server Component built with webpack](#bundle-size-with-nextjs-15-and-webpack)
 - Component modules start with `'use client'` for React Server Components. A Rollup build (Rollup itself, or Vite 7 and earlier) logs "Module level directives cause errors when bundled … was ignored" for each of them; it is harmless
 - Parcel resolves `@wideset/react/styles` from version 2.9, and only with `"@parcel/resolver-default": { "packageExports": true }` in your `package.json`
@@ -410,7 +410,7 @@ Before you report:
 
 - `dist/index.mjs` — ESM bundle
 - `dist/index.cjs` — CommonJS bundle
-- `dist/index.d.ts` — TypeScript types
+- `dist/index.d.ts` — TypeScript types (`dist/index.d.cts` for CommonJS)
 - `dist/styles.css` — compiled stylesheet (tokens + component CSS)
 - `dist/preflight.css` — browser reset for apps without Tailwind
 - `dist/theme.css` — `@theme` / `@utility` source of wideset tokens for Tailwind v4 apps

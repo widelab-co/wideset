@@ -35,6 +35,20 @@ export default defineConfig(({ mode }) => {
             '**/__snapshots__/**',
             '**/__tests__/**',
           ],
+          // Keep: without .d.cts, TypeScript reads the CommonJS build's types as ESM (TS1479).
+          afterBuild: () => {
+            for (const name of ['index', 'utils']) {
+              const types = readFileSync(resolve(__dirname, `dist/${name}.d.ts`), 'utf-8');
+              writeFileSync(
+                resolve(__dirname, `dist/${name}.d.cts`),
+                // Keep: react-day-picker's CommonJS types fail in node16 and clash with its ESM ones.
+                types.replace(
+                  /^import (?:type )?(.+ from 'react-day-picker');$/gm,
+                  "import type $1 with { 'resolution-mode': 'import' };",
+                ),
+              );
+            }
+          },
         }),
         {
           name: 'process-css',
@@ -206,6 +220,7 @@ export default defineConfig(({ mode }) => {
 
               for (const name of ['styles', 'preflight', 'theme']) {
                 writeFileSync(resolve(distDir, `${name}.d.ts`), 'export {};\n');
+                writeFileSync(resolve(distDir, `${name}.d.cts`), 'export {};\n');
               }
 
               const distFiles = readdirSync(distDir);

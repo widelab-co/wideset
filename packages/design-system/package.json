@@ -32,7 +32,7 @@
         "default": "./dist/index.mjs"
       },
       "require": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
     },
@@ -42,22 +42,31 @@
         "default": "./dist/utils.mjs"
       },
       "require": {
-        "types": "./dist/utils.d.ts",
+        "types": "./dist/utils.d.cts",
         "default": "./dist/utils.cjs"
       }
     },
     "./styles": {
-      "types": "./dist/styles.d.ts",
+      "types": {
+        "import": "./dist/styles.d.ts",
+        "require": "./dist/styles.d.cts"
+      },
       "style": "./dist/styles.css",
       "default": "./dist/styles.css"
     },
     "./preflight": {
-      "types": "./dist/preflight.d.ts",
+      "types": {
+        "import": "./dist/preflight.d.ts",
+        "require": "./dist/preflight.d.cts"
+      },
       "style": "./dist/preflight.css",
       "default": "./dist/preflight.css"
     },
     "./theme": {
-      "types": "./dist/theme.d.ts",
+      "types": {
+        "import": "./dist/theme.d.ts",
+        "require": "./dist/theme.d.cts"
+      },
       "style": "./dist/theme.css",
       "default": "./dist/theme.css"
     },
@@ -74,7 +83,7 @@
     "build": "vite build --mode library",
     "build:dev": "tsc && vite build",
     "build:lib": "vite build --mode library",
-    "check:dts": "tsc -p tsconfig.dts-check.json",
+    "check:dts": "tsc -p tsconfig.dts-check.json && tsc -p tsconfig.dts-check-cjs.json",
     "build:lib:watch": "vite build --mode library --watch",
     "build:registry": "pnpm build:lib && node scripts/build-registry.mjs",
     "build:storybook": "pnpm build:registry && storybook build",

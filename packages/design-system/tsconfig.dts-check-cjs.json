@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.dts-check.json",
+  "compilerOptions": {
+    "module": "node16",
+    "moduleResolution": "node16",
+    "noUncheckedSideEffectImports": true
+  },
+  "files": ["scripts/cjs-consumer.cts"]
+}
