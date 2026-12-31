@@ -1,13 +1,5 @@
 import react from '@vitejs/plugin-react-swc';
-import {
-  copyFileSync,
-  existsSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
 import { createRequire } from 'module';
 import { dirname, resolve } from 'path';
 import postcss from 'postcss';
@@ -46,9 +38,14 @@ export default defineConfig(({ mode }) => {
           // Keep: without .d.cts, TypeScript reads the CommonJS build's types as ESM (TS1479).
           afterBuild: () => {
             for (const name of ['index', 'utils']) {
-              copyFileSync(
-                resolve(__dirname, `dist/${name}.d.ts`),
+              const types = readFileSync(resolve(__dirname, `dist/${name}.d.ts`), 'utf-8');
+              writeFileSync(
                 resolve(__dirname, `dist/${name}.d.cts`),
+                // Keep: react-day-picker's CommonJS types fail in node16 and clash with its ESM ones.
+                types.replace(
+                  /^import (?:type )?(.+ from 'react-day-picker');$/gm,
+                  "import type $1 with { 'resolution-mode': 'import' };",
+                ),
               );
             }
           },
