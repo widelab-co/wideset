@@ -1,7 +1,15 @@
-import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentType, StrictMode, useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Activity, type ComponentType, type ReactElement, StrictMode, useState } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BLOCKS, PANELS } from '../blocks';
 import type { AgentTurn, Turn } from '../blocks/agent-chat/model';
@@ -10,7 +18,7 @@ import ganttPanelSource from '../blocks/gantt/task-sidepanel.tsx?raw';
 import panelSource from '../blocks/task-sidepanel/task-sidepanel.tsx?raw';
 
 const authSources = import.meta.glob<string>(
-  '../blocks/{sign-in,sign-in-card,sign-up,forgot-password,check-email,two-factor,sso-sign-in,accept-invite,new-password,verify-email,signed-out,choose-workspace}/{app-icon,auth-card,sign-in-form}.tsx',
+  '../blocks/{sign-in,sign-in-card,sign-up,forgot-password,check-email,two-factor,sso-sign-in,accept-invite,new-password,verify-email,signed-out,choose-workspace}/{app-icon.tsx,auth-card.tsx,sign-in-form.tsx,use-cooldown.ts}',
   { query: '?raw', import: 'default', eager: true },
 );
 const AUTH_BLOCKS = [
@@ -89,6 +97,7 @@ const SHARED = {
   'app-icon.tsx': AUTH_BLOCKS,
   'auth-card.tsx': AUTH_BLOCKS,
   'sign-in-form.tsx': ['sign-in', 'sign-in-card'],
+  'use-cooldown.ts': ['forgot-password', 'check-email', 'new-password', 'verify-email'],
 };
 
 const modules = import.meta.glob<{ default: ComponentType }>('../blocks/*/index.tsx', {
@@ -101,6 +110,21 @@ const listed = [...BLOCKS, ...PANELS];
 afterEach(() => {
   cleanup();
 });
+
+const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+const leaveAndComeBack = (
+  element: ReactElement,
+  { shown, away, back }: { shown: number; away: number; back: number },
+) => {
+  const screenIn = (mode: 'visible' | 'hidden') => <Activity mode={mode}>{element}</Activity>;
+  const { rerender } = render(screenIn('visible'));
+  advance(shown);
+  rerender(screenIn('hidden'));
+  advance(away);
+  rerender(screenIn('visible'));
+  advance(back);
+};
 
 describe('Manifest', () => {
   it('lists every block folder in the manifest, and nothing else', () => {
@@ -143,6 +167,51 @@ describe('Rendering', () => {
     expect(typeof Block).toBe('function');
     const { container } = render(<Block />);
     expect(container.firstElementChild).not.toBeNull();
+  });
+});
+
+describe('Resend cooldown', () => {
+  const blockOf = (id: string) => entries.find(([entry]) => entry === id)![1].default;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  describe.each([
+    ['check-email', 'resend it'],
+    ['verify-email', 'resend the code'],
+  ])('%s', (id, name) => {
+    const Block = blockOf(id);
+
+    it('offers to resend once the wait is over', () => {
+      render(<Block />);
+      advance(29_000);
+      expect(screen.getByText('0:01')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name })).toBeNull();
+
+      advance(1000);
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    });
+
+    it('starts the wait over after resending', () => {
+      render(<Block />);
+      advance(30_000);
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(screen.getByText('0:30')).toBeInTheDocument();
+
+      advance(5000);
+      expect(screen.getByText('0:25')).toBeInTheDocument();
+    });
+
+    it('keeps counting to the same deadline while the screen is hidden', () => {
+      leaveAndComeBack(<Block />, { shown: 10_000, away: 10_000, back: 1000 });
+      expect(screen.getByText('0:09')).toBeInTheDocument();
+    });
   });
 });
 
@@ -423,6 +492,21 @@ describe('Agent code', () => {
       expect(panel).toHaveAttribute('role', 'tabpanel');
     }
     expect(getByRole('tabpanel', { name: 'Changes' })).toBeVisible();
+  });
+
+  it('keeps counting the running tasks from when the pane opened while the screen is hidden', async () => {
+    const { default: AgentCode } = await import('../blocks/agent-code');
+    const { TASKS } = await import('../blocks/agent-code/tasks-data');
+    const { formatDuration } = await import('../blocks/agent-code/format');
+    const running = TASKS.find((task) => task.state === 'running')!;
+    vi.useFakeTimers();
+    try {
+      leaveAndComeBack(<AgentCode pane="tasks" />, { shown: 10_000, away: 10_000, back: 1000 });
+      expect(screen.getByText(formatDuration(running.seconds! + 21))).toBeInTheDocument();
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+    }
   });
 
   it('starts a new session in the repository it was started from', async () => {
