@@ -74,13 +74,15 @@ State: `activePage` + `onChangeActivePage` (controlled) or `defaultActivePage`; 
 - Visible strings default to English: `rowsPerPageLabel` ("Rows per page"), `prevLabel`,
   `nextLabel`, `ofLabel`. Translate them through these props.
 - Screen-reader strings: `navigationAriaLabel`, `prevPageAriaLabel`, `nextPageAriaLabel`,
-  `selectPageAriaLabel(from, to)`. Translate them too.
+  `currentPageAriaLabel`, `selectPageAriaLabel(from, to)`. Translate them too.
 
 ## Accessibility
 
 - The root is a `nav` landmark labelled by `navigationAriaLabel`; give it a specific label when
   a page has more than one ("Invoices pages").
 - The current page carries `aria-current="page"`; arrow buttons have their own names.
+- The rows-per-page select is named by its visible label, so don't leave that empty; the
+  `overflow` page select is named by `currentPageAriaLabel` ("Page").
 
 ## Do / Don't
 

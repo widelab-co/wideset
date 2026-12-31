@@ -25,6 +25,7 @@ const PaginationOverflow = ({
     ofLabel: contextOfLabel,
     prevPageAriaLabel,
     nextPageAriaLabel,
+    currentPageAriaLabel,
     motion: paginationMotion,
   } = usePaginationContext();
   const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
@@ -61,6 +62,7 @@ const PaginationOverflow = ({
 
       <div className="gap-ws-7 flex items-center">
         <Select
+          aria-label={currentPageAriaLabel}
           className="w-ws-21"
           options={pageSelectOptions}
           value={localActivePage.toString()}

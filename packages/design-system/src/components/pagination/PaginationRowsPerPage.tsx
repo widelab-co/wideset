@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { Select } from 'src/components/select/Select';
 import { cn } from 'src/lib/utils';
 
@@ -21,6 +21,7 @@ const PaginationRowsPerPage = ({
     motion: paginationMotion,
   } = usePaginationContext();
   const motion = useDefaultMotion(defaultMotion ?? paginationMotion);
+  const labelId = useId();
 
   const rowsPerPageSelectOptions = useMemo(
     () =>
@@ -39,10 +40,11 @@ const PaginationRowsPerPage = ({
       className={cn('gap-ws-7 flex items-center', className)}
       {...props}
     >
-      <div className="text-ws-static-base typography-label-sm whitespace-nowrap">
+      <div id={labelId} className="text-ws-static-base typography-label-sm whitespace-nowrap">
         {label ?? rowsPerPageLabel}
       </div>
       <Select
+        aria-labelledby={labelId}
         className="w-ws-22"
         options={rowsPerPageSelectOptions}
         value={localItemsPerPage.toString()}

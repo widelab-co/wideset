@@ -21,7 +21,7 @@ export type PaginationProps = ComponentProps<'nav'> &
     defaultItemsPerPage?: number;
     /** Called whenever the rows-per-page selection changes. */
     onChangeItemsPerPage?: (itemsPerPage: number) => void;
-    /** Visible label shown before the rows-per-page select. */
+    /** Visible label shown before the rows-per-page select. It is also the select's accessible name, so don't leave it empty. */
     rowsPerPageLabel?: string;
     /** Visible previous button label in overflow mode. */
     prevLabel?: string;
@@ -35,6 +35,8 @@ export type PaginationProps = ComponentProps<'nav'> &
     prevPageAriaLabel?: string;
     /** Accessible label for the next-page button when it has no visible text. Defaults to `'Go to next page'`. */
     nextPageAriaLabel?: string;
+    /** Accessible label for the page select in overflow mode. Defaults to `'Page'`. */
+    currentPageAriaLabel?: string;
     /** Returns the accessible label for the ellipsis page-range select. Receives the first and last hidden page numbers. Defaults to `` `Select page between ${from} and ${to}` ``. */
     selectPageAriaLabel?: (from: number, to: number) => string;
     /** Placeholder shown inside the ellipsis page-range select trigger. Defaults to `'...'`. */
@@ -50,7 +52,7 @@ export type PaginationProps = ComponentProps<'nav'> &
 /** The control choosing how many rows appear on a page. */
 export type PaginationRowsPerPageProps = ComponentProps<'div'> &
   MotionProps & {
-    /** Optional override for the rows-per-page label. */
+    /** Optional override for the rows-per-page label. It is also the select's accessible name, so don't leave it empty. */
     label?: string;
     /** Optional override for the selectable rows-per-page options. */
     options?: number[];
@@ -81,6 +83,7 @@ export type PaginationContextValue = {
   navigationAriaLabel: string;
   prevPageAriaLabel: string;
   nextPageAriaLabel: string;
+  currentPageAriaLabel: string;
   selectPageAriaLabel: (from: number, to: number) => string;
   ellipsisPlaceholder: string;
   maxVisiblePages: number;

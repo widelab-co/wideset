@@ -137,6 +137,13 @@ Use it when content is already split into pages and users need either direct pag
     navigationAriaLabel: { table: { category: 'Content', type: { summary: 'string' } } },
     prevPageAriaLabel: { table: { category: 'Content', type: { summary: 'string' } } },
     nextPageAriaLabel: { table: { category: 'Content', type: { summary: 'string' } } },
+    currentPageAriaLabel: {
+      table: {
+        category: 'Content',
+        type: { summary: 'string' },
+        defaultValue: { summary: 'Page' },
+      },
+    },
     ellipsisPlaceholder: { table: { category: 'Behavior', type: { summary: 'string' } } },
     type: {
       control: 'radio',
