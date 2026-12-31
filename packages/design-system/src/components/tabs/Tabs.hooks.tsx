@@ -21,10 +21,11 @@ export const useTabsIndicator = (enabled: boolean) => {
     const { signal } = controller;
     let lastActive: HTMLElement | null = null;
 
-    const resizeObserver = new ResizeObserver(() => measure());
+    const resizeObserver =
+      typeof ResizeObserver === 'function' ? new ResizeObserver(() => measure()) : undefined;
 
     const measure = () => {
-      node.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver.observe(item));
+      node.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver?.observe(item));
 
       const active = node.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
       if (!active) {
@@ -47,7 +48,7 @@ export const useTabsIndicator = (enabled: boolean) => {
     const mutationObserver = new MutationObserver(measure);
 
     measure();
-    resizeObserver.observe(node);
+    resizeObserver?.observe(node);
     mutationObserver.observe(node, {
       subtree: true,
       childList: true,
@@ -58,7 +59,7 @@ export const useTabsIndicator = (enabled: boolean) => {
 
     return () => {
       controller.abort();
-      resizeObserver.disconnect();
+      resizeObserver?.disconnect();
       mutationObserver.disconnect();
     };
   }, [enabled, node]);

@@ -181,15 +181,16 @@ export const useSpreadsheetLayout = (
           column += cell.colSpan;
         }
       }
-      measured.forEach((cell) => resizeObserver.observe(cell));
+      measured.forEach((cell) => resizeObserver?.observe(cell));
 
       scroller.style.scrollPaddingTop = `${table.tHead?.offsetHeight ?? 0}px`;
       scroller.style.scrollPaddingLeft = `${offset(stickyColumns)}px`;
       remember();
     };
 
-    const resizeObserver = new ResizeObserver(() => sync());
-    resizeObserver.observe(table);
+    const resizeObserver =
+      typeof ResizeObserver === 'function' ? new ResizeObserver(() => sync()) : undefined;
+    resizeObserver?.observe(table);
     sync();
     const unsubscribe = store.subscribe(remember);
     const mutationObserver = new MutationObserver((records) => {
@@ -205,7 +206,7 @@ export const useSpreadsheetLayout = (
 
     return () => {
       unsubscribe();
-      resizeObserver.disconnect();
+      resizeObserver?.disconnect();
       mutationObserver.disconnect();
     };
   }, [scrollerRef, tableRef, stickyColumns, store, focusWithin]);

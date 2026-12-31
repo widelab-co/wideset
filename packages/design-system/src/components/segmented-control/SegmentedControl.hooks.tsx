@@ -23,12 +23,13 @@ export const useSelectionPill = (enabled: boolean) => {
     const { signal } = controller;
     let lastSelected: HTMLElement | null = null;
 
-    const resizeObserver = new ResizeObserver(() => measure());
+    const resizeObserver =
+      typeof ResizeObserver === 'function' ? new ResizeObserver(() => measure()) : undefined;
 
     const measure = () => {
       node
         .querySelectorAll(':scope > [role="radio"]')
-        .forEach((item) => resizeObserver.observe(item));
+        .forEach((item) => resizeObserver?.observe(item));
 
       const selected = node.querySelector<HTMLElement>(':scope > [data-state="checked"]');
       if (!selected) {
@@ -53,7 +54,7 @@ export const useSelectionPill = (enabled: boolean) => {
     const mutationObserver = new MutationObserver(measure);
 
     measure();
-    resizeObserver.observe(node);
+    resizeObserver?.observe(node);
     mutationObserver.observe(node, {
       subtree: true,
       childList: true,
@@ -64,7 +65,7 @@ export const useSelectionPill = (enabled: boolean) => {
 
     return () => {
       controller.abort();
-      resizeObserver.disconnect();
+      resizeObserver?.disconnect();
       mutationObserver.disconnect();
     };
   }, [enabled, node]);
