@@ -258,6 +258,13 @@ design can bind it.
 ## Pull requests and releases
 
 - Branch from `develop`, name it `<type>/<description>` (`feature/…`, `fix/…`, `chore/…`).
+- Before asking a maintainer for review, rebase on the latest `develop` (a stacked PR: on its parent
+  branch) and push with `git push --force-with-lease`; CodeRabbit may already have reviewed. Once a
+  maintainer's review has started, don't rebase: merge `develop` (or the parent branch) in, and only
+  when there is a conflict or something breaks.
+  When generated files conflict, regenerate them instead of merging by hand: snapshots with
+  `pnpm --filter @wideset/react exec vitest run <test file> -u` (then read the diff), skills copies
+  with `pnpm build:skills`. Then rerun `pnpm typecheck && pnpm test`.
 - Commits: conventional style, e.g. `feat(button): …`, `fix(modal): …`, `docs: …`, `chore(ci): …`.
 - A change to a file that ships (`src/` or `packages/cli/src/`, minus stories, tests, snapshots, Figma specs
   (`*.figma-spec.json`) and `.mdx`/`.md`; plus `packages/cli/package.json`, which pins shadcn) needs a changeset (`pnpm changeset`, one consumer-facing
