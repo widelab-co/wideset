@@ -20,7 +20,7 @@ export type FilterButtonProps = {
   /** Placeholder shown in the trigger when no options are selected. */
   placeholder?: string;
   /** Called with the full array of selected option values whenever selection changes. */
-  onChange: (value: string[]) => void;
+  onChange?: (value: string[]) => void;
   /** Controlled array of selected option values. */
   value?: string[];
   /** Initial selected option values in uncontrolled mode. */

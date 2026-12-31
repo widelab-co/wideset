@@ -229,9 +229,7 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
   ),
   FileUploadDropzone: (ref) => <FileUpload.Dropzone ref={ref} browse onBrowse={() => {}} />,
   FileUploadTrigger: (ref) => <FileUpload.Trigger ref={ref} onBrowse={() => {}} label="Attach" />,
-  FilterButton: (ref) => (
-    <FilterButton ref={ref} label="Status" options={OPTIONS} onChange={() => {}} />
-  ),
+  FilterButton: (ref) => <FilterButton ref={ref} label="Status" options={OPTIONS} />,
   Illustration: (ref) => <Illustration ref={ref} illustration="computer" />,
   ModalContent: (ref) => (
     <Modal open>

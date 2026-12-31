@@ -179,6 +179,27 @@ describe('FilterButton', () => {
     });
   });
 
+  describe('Without onChange', () => {
+    it('selects an option on its own', async () => {
+      const user = userEvent.setup();
+      render(<FilterButton options={options} />);
+
+      await user.click(screen.getByRole('button', { name: 'Filter' }));
+      await user.click(screen.getByRole('option', { name: 'USA' }));
+
+      expect(screen.getByRole('option', { name: 'USA' })).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('clears the selection on its own', async () => {
+      const user = userEvent.setup();
+      render(<FilterButton options={options} defaultValue={['poland']} />);
+
+      await user.click(screen.getByRole('button', { name: 'Clear filter' }));
+
+      expect(screen.getByRole('button', { name: 'Filter' })).toBeInTheDocument();
+    });
+  });
+
   describe('Clear button', () => {
     it('is a sibling of the trigger, not nested inside it', () => {
       render(<FilterButton options={options} defaultValue={['poland']} onChange={() => {}} />);
