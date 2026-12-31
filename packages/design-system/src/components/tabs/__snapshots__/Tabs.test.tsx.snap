@@ -58,8 +58,8 @@ exports[`Tabs Snapshots > matches snapshot for disabled tab item 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -125,8 +125,8 @@ exports[`Tabs Snapshots > matches snapshot for disabled tabs 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) opacity-0"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); opacity: 0; transition-property: none;"
     />
   </div>
 </div>
@@ -188,8 +188,8 @@ exports[`Tabs Snapshots > matches snapshot for fullWidth type > Tabs with regula
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -251,8 +251,8 @@ exports[`Tabs Snapshots > matches snapshot for fullWidth type > Tabs with regula
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -314,8 +314,8 @@ exports[`Tabs Snapshots > matches snapshot for ghost type > Tabs with regular ty
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 rounded-ws-control-lg bg-ws-dynamic-tertiary-alpha-strong-default inset-y-0 -z-[var(--ws-z-index-base)]"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 rounded-ws-control-lg bg-ws-dynamic-tertiary-alpha-strong-default inset-y-0 -z-[var(--ws-z-index-base)] transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -377,8 +377,8 @@ exports[`Tabs Snapshots > matches snapshot for ghost type > Tabs with regular ty
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 rounded-ws-control-lg bg-ws-dynamic-tertiary-alpha-strong-default inset-y-0 -z-[var(--ws-z-index-base)]"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 rounded-ws-control-lg bg-ws-dynamic-tertiary-alpha-strong-default inset-y-0 -z-[var(--ws-z-index-base)] transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -556,8 +556,8 @@ exports[`Tabs Snapshots > matches snapshot for regular type > Tabs with regular 
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -619,8 +619,8 @@ exports[`Tabs Snapshots > matches snapshot for regular type > Tabs with regular 
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -668,8 +668,8 @@ exports[`Tabs Snapshots > matches snapshot for tabs with custom children 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -731,8 +731,8 @@ exports[`Tabs Snapshots > matches snapshot for tabs with divider 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -797,8 +797,8 @@ exports[`Tabs Snapshots > matches snapshot for tabs with icon and count 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>
@@ -860,8 +860,8 @@ exports[`Tabs Snapshots > matches snapshot for tabs without divider 1`] = `
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default)"
-      style="width: 0px; transform: translateX(0px);"
+      class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] bg-(--border-color-ws-dynamic-secondary-strong-default) transition-[transform,width,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)"
+      style="width: 0px; transform: translateX(0px); transition-property: none;"
     />
   </div>
 </div>

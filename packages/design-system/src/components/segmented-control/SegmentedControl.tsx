@@ -68,16 +68,11 @@ const SegmentedControl = (({
           {...fieldAria}
         >
           {children}
-          {motion && selection.pill && (
+          {selection.mounted && (
             <span
+              ref={selection.pillRef}
               aria-hidden
-              className={segmentedControlPillVariants({ size, animate: selection.pill.animate })}
-              style={{
-                width: selection.pill.width,
-                height: selection.pill.height,
-                transform: `translate(${selection.pill.x}px, ${selection.pill.y}px)`,
-                opacity: selection.pill.visible ? 1 : 0,
-              }}
+              className={segmentedControlPillVariants({ size })}
             />
           )}
         </RadioGroup.Root>

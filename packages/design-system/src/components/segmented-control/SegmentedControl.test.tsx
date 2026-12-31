@@ -1,5 +1,5 @@
 import { RiCheckboxCircleFill, RiCloseLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -1013,7 +1013,7 @@ describe('SegmentedControl', () => {
       });
       const pill = screen.getByRole('radiogroup').querySelector(':scope > span[aria-hidden]');
       expect(pill).toBeInTheDocument();
-      expect(pill).not.toHaveClass('transition-[transform,width,height,opacity]');
+      expect(pill).toHaveStyle({ transitionProperty: 'none' });
 
       await user.tab();
       await user.keyboard('[ArrowRight>]');
@@ -1021,6 +1021,7 @@ describe('SegmentedControl', () => {
         expect(grid).toHaveFocus();
         expect(grid).toBeChecked();
         expect(pill).toHaveStyle({ transform: 'translate(100px, 0px)', width: '120px' });
+        expect(pill).not.toHaveStyle({ transitionProperty: 'none' });
         expect(pill).toHaveClass(
           'transition-[transform,width,height,opacity]',
           'duration-(--ws-motion-duration-fast)',
@@ -1028,6 +1029,31 @@ describe('SegmentedControl', () => {
       });
       await user.keyboard('[/ArrowRight]');
     });
+  });
+});
+
+describe('SegmentedControl outside act', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('moves the pill without a React update that a test would have to wrap in act', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <SegmentedControl aria-label="View" defaultValue="first">
+        <SegmentedControl.Item value="first">First</SegmentedControl.Item>
+        <SegmentedControl.Item value="second">Second</SegmentedControl.Item>
+      </SegmentedControl>,
+    );
+    const second = screen.getByRole('radio', { name: 'Second' });
+    Object.defineProperty(second, 'offsetWidth', { value: 120 });
+    const pill = second.parentElement?.querySelector(':scope > span[aria-hidden]');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(consoleError).not.toHaveBeenCalled();
+
+    fireEvent.click(second);
+    await waitFor(() => expect(pill).toHaveStyle({ width: '120px' }));
+    expect(consoleError).not.toHaveBeenCalled();
   });
 });
 

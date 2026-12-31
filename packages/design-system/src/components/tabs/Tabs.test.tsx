@@ -1,8 +1,8 @@
 import { RiCheckboxBlankCircleLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { RemixiconProps } from '../../types/icon.types';
 import { Tabs } from './Tabs';
@@ -697,7 +697,7 @@ describe('Tabs', () => {
       });
       const indicator = screen.getByRole('tablist').querySelector(':scope > span[aria-hidden]');
       expect(indicator).toBeInTheDocument();
-      expect(indicator).not.toHaveClass('transition-[transform,width,opacity]');
+      expect(indicator).toHaveStyle({ transitionProperty: 'none' });
 
       await user.tab();
       await user.keyboard('[ArrowRight>]');
@@ -705,6 +705,7 @@ describe('Tabs', () => {
         expect(tab2).toHaveFocus();
         expect(tab2).toHaveAttribute('aria-selected', 'true');
         expect(indicator).toHaveStyle({ transform: 'translateX(100px)', width: '120px' });
+        expect(indicator).not.toHaveStyle({ transitionProperty: 'none' });
         expect(indicator).toHaveClass(
           'transition-[transform,width,opacity]',
           'duration-(--ws-motion-duration-fast)',
@@ -712,6 +713,33 @@ describe('Tabs', () => {
       });
       await user.keyboard('[/ArrowRight]');
     });
+  });
+});
+
+describe('Tabs outside act', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('moves the indicator without a React update that a test would have to wrap in act', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Tabs defaultValue="first">
+        <Tabs.List>
+          <Tabs.Item value="first">First</Tabs.Item>
+          <Tabs.Item value="second">Second</Tabs.Item>
+        </Tabs.List>
+      </Tabs>,
+    );
+    const second = screen.getByRole('tab', { name: 'Second' });
+    Object.defineProperty(second, 'offsetWidth', { value: 120 });
+    const indicator = second.parentElement?.querySelector(':scope > span[aria-hidden]');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(consoleError).not.toHaveBeenCalled();
+
+    fireEvent.mouseDown(second);
+    await waitFor(() => expect(indicator).toHaveStyle({ width: '120px' }));
+    expect(consoleError).not.toHaveBeenCalled();
   });
 });
 

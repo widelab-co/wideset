@@ -1,23 +1,13 @@
-import { useLayoutEffect, useState } from 'react';
-
-export type SelectionPill = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  visible: boolean;
-  animate: boolean;
-};
-
-const isSamePill = (a: SelectionPill, b: SelectionPill) =>
-  (Object.keys(a) as (keyof SelectionPill)[]).every((key) => a[key] === b[key]);
+import { useLayoutEffect, useRef, useState } from 'react';
 
 export const useSelectionPill = (enabled: boolean) => {
   const [node, setNode] = useState<HTMLDivElement | null>(null);
-  const [pill, setPill] = useState<SelectionPill | null>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const mounted = enabled && node !== null;
 
   useLayoutEffect(() => {
-    if (!enabled || !node) return;
+    const pill = pillRef.current;
+    if (!mounted || !pill) return;
 
     const controller = new AbortController();
     const { signal } = controller;
@@ -32,22 +22,20 @@ export const useSelectionPill = (enabled: boolean) => {
 
       const selected = node.querySelector<HTMLElement>(':scope > [data-state="checked"]');
       if (!selected) {
-        setPill((previous) => previous && { ...previous, visible: false });
+        pill.style.opacity = '0';
         return;
       }
 
       const moved = lastSelected !== null && lastSelected !== selected;
       lastSelected = selected;
 
-      const next: SelectionPill = {
-        x: selected.offsetLeft,
-        y: selected.offsetTop,
-        width: selected.offsetWidth,
-        height: selected.offsetHeight,
-        visible: !selected.hasAttribute('data-disabled'),
-        animate: moved,
-      };
-      setPill((previous) => (previous && isSamePill(previous, next) ? previous : next));
+      Object.assign(pill.style, {
+        width: `${selected.offsetWidth}px`,
+        height: `${selected.offsetHeight}px`,
+        transform: `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`,
+        opacity: selected.hasAttribute('data-disabled') ? '0' : '1',
+        transitionProperty: moved ? '' : 'none',
+      });
     };
 
     const mutationObserver = new MutationObserver(measure);
@@ -67,7 +55,7 @@ export const useSelectionPill = (enabled: boolean) => {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, [enabled, node]);
+  }, [mounted, node]);
 
-  return { ref: setNode, pill };
+  return { ref: setNode, pillRef, mounted };
 };
