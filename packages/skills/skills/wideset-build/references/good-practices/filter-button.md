@@ -24,8 +24,7 @@
 
 ## Gotchas
 
-- `onChange` is required, also in uncontrolled mode, and receives the whole array, not the
-  toggled value.
+- `onChange` receives the whole array, not the toggled value.
 - Pass `value` as an array; `undefined` switches to uncontrolled mode.
 - Native button props (`className`, `aria-*`, `ref`) land on the trigger, not the wrapper.
 - There is no single-select mode; every option is a checkbox.

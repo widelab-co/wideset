@@ -180,7 +180,7 @@ export const Default: Story = {
 
 export const Sizes: Story = {
   ...exampleStory(SizesExample, sizesSource),
-  args: { options: sampleOptions, onChange: () => {} },
+  args: { options: sampleOptions },
 };
 
 export const PlaceholderAndLabel: Story = {
@@ -255,7 +255,6 @@ export const DefaultValue: Story = {
   placeholder="Select country"
   label="Filter"
   defaultValue={['poland']}
-  onChange={() => {}}
 />`,
       },
     },
@@ -263,7 +262,6 @@ export const DefaultValue: Story = {
   argTypes: {
     value: { table: { disable: true } },
   },
-  render: (args) => <FilterButton {...args} onChange={args.onChange ?? (() => {})} />,
   args: {
     ...Default.args,
     placeholder: 'Select country',
@@ -273,7 +271,7 @@ export const DefaultValue: Story = {
 
 export const States: Story = {
   ...exampleStory(StatesExample, statesSource),
-  args: { options: sampleOptions, onChange: () => {} },
+  args: { options: sampleOptions },
 };
 
 export const Composition: Story = {

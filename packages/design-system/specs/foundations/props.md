@@ -13,7 +13,7 @@ The handler is not always `onChange`. Check this table first.
 | `Select`, `TimePicker`                         | `string`         | `value`         | `onValueChange(value)`                                   |
 | `ComboBox`                                     | `string`         | `value`         | `onChange(value)`                                        |
 | `MultiSelect`                                  | `string[]`       | `value`         | `onValueChange(values)`                                  |
-| `FilterButton`                                 | `string[]`       | `value`         | `onChange(values)`, required                             |
+| `FilterButton`                                 | `string[]`       | `value`         | `onChange(values)`                                       |
 | `RadioButtonGroup`, `SegmentedControl`, `Tabs` | `string`         | `value`         | `onValueChange(value)`                                   |
 | `Checkbox`, `Switch`                           | `boolean`        | `checked`       | `onCheckedChange(checked)`                               |
 | `Slider`                                       | `number[]`       | `value`         | `onValueChange(values)`                                  |

@@ -14,8 +14,6 @@ const SELECTED: Record<string, string[]> = {
   two: ['active', 'paused'],
 };
 
-const ignore = () => {};
-
 export default playground({
   from: 'FilterButtonProps',
   // `selected` is a styling variant the component sets itself from the selection; passing
@@ -42,7 +40,6 @@ export default playground({
       label="Status"
       placeholder="Status"
       defaultValue={SELECTED[String(v.selection)]}
-      onChange={ignore}
       {...props()}
     />
   ),

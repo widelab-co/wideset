@@ -57,14 +57,14 @@ export const FilterButton = ({
       setInnerValue(updatedValues);
     }
 
-    onChange(updatedValues);
+    onChange?.(updatedValues);
   };
 
   const handleReset = () => {
     const emptyValue: string[] = [];
 
     setInnerValue(emptyValue);
-    onChange(emptyValue);
+    onChange?.(emptyValue);
   };
 
   const { getItemProps, focusFirstEnabled } = useKeyboardNavigation({
