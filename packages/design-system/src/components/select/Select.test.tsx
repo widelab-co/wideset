@@ -990,6 +990,19 @@ describe('Select Keyboard navigation', () => {
       expect(search).toHaveFocus();
     });
 
+    it('does not leave the selected option highlighted when focus returns to the field', async () => {
+      const user = userEvent.setup();
+      render(<Select options={baseOptions} hasSearch defaultValue="usa" />);
+      await user.click(screen.getByRole('combobox'));
+      await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+
+      expect(screen.getByRole('option', { name: 'USA' })).not.toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+
+      expect(document.querySelectorAll('[data-highlighted]')).toHaveLength(1);
+    });
+
     it('Enter selects the option under the mouse', async () => {
       const user = userEvent.setup();
       await openAndWaitForSearch(user);

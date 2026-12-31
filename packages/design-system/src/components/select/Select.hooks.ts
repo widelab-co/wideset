@@ -80,7 +80,7 @@ export const useSearchFocus = () => {
   };
 
   // Keep: Radix focuses the selected option when the list is placed or that option remounts
-  const onFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
+  const onFocus = (event: FocusEvent<HTMLDivElement>) => {
     if (isMovingToOption.current) return;
 
     const input = getSearchInput(event.currentTarget);
@@ -108,5 +108,5 @@ export const useSearchFocus = () => {
     hoveredOption.current = null;
   };
 
-  return { onKeyDownCapture, onFocusCapture, onPointerMoveCapture, onPointerLeave };
+  return { onKeyDownCapture, onFocus, onPointerMoveCapture, onPointerLeave };
 };

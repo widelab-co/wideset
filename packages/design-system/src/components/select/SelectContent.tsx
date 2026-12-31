@@ -24,7 +24,7 @@ export const SelectContent = ({
   portalContainer,
   defaultMotion,
   onKeyDownCapture,
-  onFocusCapture,
+  onFocus,
   onPointerMoveCapture,
   onPointerLeave,
   ...props
@@ -43,7 +43,7 @@ export const SelectContent = ({
         collisionPadding={10}
         className={cn(selectMenuContentVariants(), className)}
         onKeyDownCapture={onKeyDownCapture}
-        onFocusCapture={onFocusCapture}
+        onFocus={onFocus}
         onPointerMoveCapture={onPointerMoveCapture}
         onPointerLeave={onPointerLeave}
         {...props}
@@ -70,9 +70,9 @@ export const SelectContent = ({
           onKeyDownCapture?.(event);
           if (!event.defaultPrevented) searchFocus.onKeyDownCapture(event);
         }}
-        onFocusCapture={(event) => {
-          onFocusCapture?.(event);
-          searchFocus.onFocusCapture(event);
+        onFocus={(event) => {
+          onFocus?.(event);
+          searchFocus.onFocus(event);
         }}
         onPointerMoveCapture={(event) => {
           onPointerMoveCapture?.(event);
