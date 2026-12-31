@@ -410,7 +410,7 @@ Before you report:
 
 - `dist/index.mjs` — ESM bundle
 - `dist/index.cjs` — CommonJS bundle
-- `dist/index.d.ts` — TypeScript types
+- `dist/index.d.ts` — TypeScript types (`dist/index.d.cts` for CommonJS)
 - `dist/styles.css` — compiled stylesheet (tokens + component CSS)
 - `dist/preflight.css` — browser reset for apps without Tailwind
 - `dist/theme.css` — `@theme` / `@utility` source of wideset tokens for Tailwind v4 apps

@@ -1,5 +1,13 @@
 import react from '@vitejs/plugin-react-swc';
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
+import {
+  copyFileSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'fs';
 import { createRequire } from 'module';
 import { dirname, resolve } from 'path';
 import postcss from 'postcss';
@@ -35,6 +43,15 @@ export default defineConfig(({ mode }) => {
             '**/__snapshots__/**',
             '**/__tests__/**',
           ],
+          // Keep: without .d.cts, TypeScript reads the CommonJS build's types as ESM (TS1479).
+          afterBuild: () => {
+            for (const name of ['index', 'utils']) {
+              copyFileSync(
+                resolve(__dirname, `dist/${name}.d.ts`),
+                resolve(__dirname, `dist/${name}.d.cts`),
+              );
+            }
+          },
         }),
         {
           name: 'process-css',
@@ -206,6 +223,7 @@ export default defineConfig(({ mode }) => {
 
               for (const name of ['styles', 'preflight', 'theme']) {
                 writeFileSync(resolve(distDir, `${name}.d.ts`), 'export {};\n');
+                writeFileSync(resolve(distDir, `${name}.d.cts`), 'export {};\n');
               }
 
               const distFiles = readdirSync(distDir);
