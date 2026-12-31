@@ -1,28 +1,34 @@
 import { cn } from 'src/lib/utils';
 
+import { useProgressStepperContext } from './ProgressStepper.context';
 import type { ProgressStepperStepProps } from './ProgressStepper.types';
 import { progressStepperStepVariants } from './ProgressStepper.variants';
 import { ProgressStepperIcon } from './ProgressStepperIcon';
 
-type ProgressStepperStepInternalProps = ProgressStepperStepProps & {
-  withLine?: boolean;
-  isActive?: boolean;
+const getStepStatus = (step: number, activeStep: number) => {
+  if (step < activeStep) return 'completed';
+  return step === activeStep ? 'active' : 'incomplete';
 };
 
 const ProgressStepperStep = ({
   ref,
   title,
   caption,
-  withLine,
-  isActive,
-  orientation,
+  orientation: orientationProp,
   className,
   step,
-  status,
-  disabled,
-  onClick,
+  status: statusProp,
+  disabled: disabledProp,
+  onClick: onClickProp,
   ...props
-}: ProgressStepperStepInternalProps) => {
+}: ProgressStepperStepProps) => {
+  const stepper = useProgressStepperContext();
+  const orientation = orientationProp ?? stepper.orientation;
+  const status = statusProp ?? getStepStatus(step, stepper.activeStep);
+  const isLocked = !stepper.allStepsClickable && step > stepper.activeStep;
+  const disabled = stepper.disabled || (disabledProp ?? isLocked);
+  const onClick = onClickProp ?? stepper.onStepChange;
+  const isActive = step === stepper.activeStep;
   const isStepInteractive = orientation === 'vertical';
 
   const icon = (
@@ -66,7 +72,6 @@ const ProgressStepperStep = ({
     progressStepperStepVariants({
       status,
       disabled,
-      withLine,
       orientation,
     }),
     isStepInteractive
@@ -116,9 +121,11 @@ const ProgressStepperStep = ({
         <div className={stepContentClass}>{content}</div>
       )}
 
-      {withLine && (
-        <div className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)" role="none" />
-      )}
+      <div
+        className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+        data-slot="progress-stepper-line"
+        role="none"
+      />
     </li>
   );
 };
