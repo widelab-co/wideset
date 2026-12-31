@@ -1,9 +1,11 @@
 import { RiAlertFill, RiCalendarLine, RiInformationFill } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
+import type React from 'react';
 import { Fragment } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { DropdownMenu } from '../dropdown/DropdownMenu';
 import { Breadcrumbs } from './Breadcrumbs';
 
 describe('Breadcrumbs', () => {
@@ -321,6 +323,9 @@ describe('Breadcrumbs', () => {
   describe('Parts inside your own components', () => {
     const OwnDivider = () => <Breadcrumbs.Divider>/</Breadcrumbs.Divider>;
     const OwnCurrent = () => <Breadcrumbs.Item>Current</Breadcrumbs.Item>;
+    const Link = ({ children, ...props }: React.ComponentProps<'a'>) => (
+      <a {...props}>{children}</a>
+    );
 
     it('should not count a wrapped divider as a list item', () => {
       render(
@@ -345,6 +350,58 @@ describe('Breadcrumbs', () => {
       const current = screen.getByRole('button', { current: 'page' });
       expect(current).toHaveAccessibleName('Current');
       expect(current).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('should keep a last item that opens a menu usable', () => {
+      render(
+        <Breadcrumbs separator="slash">
+          <Breadcrumbs.Item>Home</Breadcrumbs.Item>
+          <DropdownMenu>
+            <DropdownMenu.Trigger asChild>
+              <Breadcrumbs.Item>Project</Breadcrumbs.Item>
+            </DropdownMenu.Trigger>
+          </DropdownMenu>
+        </Breadcrumbs>,
+      );
+
+      const current = screen.getByRole('button', { current: 'page' });
+      expect(current).toHaveAccessibleName('Project');
+      expect(current).toHaveAttribute('tabindex', '0');
+      expect(current).toHaveAttribute('aria-disabled', 'false');
+    });
+
+    it('should keep the current page active with aria-disabled={false}', () => {
+      render(
+        <Breadcrumbs>
+          <Breadcrumbs.Item aria-disabled={false}>Current</Breadcrumbs.Item>
+        </Breadcrumbs>,
+      );
+
+      expect(screen.getByRole('button', { current: 'page' })).toHaveAttribute('tabindex', '0');
+    });
+
+    it('should leave the list item and current page to a component that is not a part', () => {
+      render(
+        <Breadcrumbs>
+          <Link href="/projects">Projects</Link>
+        </Breadcrumbs>,
+      );
+
+      expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
+      expect(screen.getByRole('link')).not.toHaveAttribute('aria-current');
+    });
+
+    it('should give a component inside Breadcrumbs.Item asChild both', () => {
+      render(
+        <Breadcrumbs>
+          <Breadcrumbs.Item asChild>
+            <Link href="/projects">Projects</Link>
+          </Breadcrumbs.Item>
+        </Breadcrumbs>,
+      );
+
+      expect(screen.getAllByRole('listitem')).toHaveLength(1);
+      expect(screen.getByRole('link')).toHaveAttribute('aria-current', 'page');
     });
 
     it('should give plain tags a list item and keep an own one', () => {

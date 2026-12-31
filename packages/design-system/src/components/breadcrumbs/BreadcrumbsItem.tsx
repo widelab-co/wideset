@@ -20,7 +20,14 @@ const BreadcrumbsItem = ({
   ...itemProps
 }: BreadcrumbsItemProps) => {
   const entry = useBreadcrumbsEntry();
-  const props = entry?.isCurrent ? { ...itemProps, ...currentPageProps } : itemProps;
+  const opensPopup = Boolean(itemProps['aria-haspopup']);
+  const props = entry?.isCurrent
+    ? {
+        ...itemProps,
+        'aria-current': currentPageProps['aria-current'],
+        'aria-disabled': itemProps['aria-disabled'] ?? !opensPopup,
+      }
+    : itemProps;
   const motion = useDefaultMotion(defaultMotion);
   const composedItemClassName = cn(
     'outline-ws-dynamic-primary-strong-default typography-caption-md h-ws-forms-sm min-h-ws-forms-sm rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-static-subtle gap-ws-3 px-ws-5 flex items-center',
