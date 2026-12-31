@@ -16,6 +16,7 @@ export type CalendarContextValue = Pick<
 > & {
   bounds: MonthBounds;
   dateLib: DateLib;
+  isPending: boolean;
   onMonthChange: (month: Date) => void;
   motion: boolean;
   ref: CalendarProps['ref'];

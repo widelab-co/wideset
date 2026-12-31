@@ -158,6 +158,12 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
               class="h-ws-18 relative flex w-full items-center justify-center"
               data-slot="calendar-month-caption"
             >
+              <span
+                class="sr-only"
+                role="status"
+              >
+                August 2025
+              </span>
               <div
                 class="left-ws-3 gap-ws-5 absolute flex items-center"
               >
@@ -210,9 +216,9 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
                 class="gap-ws-3 flex items-center justify-center"
               >
                 <button
+                  aria-describedby=":id-3:"
                   aria-expanded="false"
                   aria-haspopup="dialog"
-                  aria-label="Select month"
                   class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none [:where(&>*)]:-mx-ws-2 gap-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) px-ws-3"
                   data-slot="popup-trigger"
                   data-state="closed"
@@ -220,10 +226,16 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
                 >
                   August
                 </button>
+                <span
+                  hidden=""
+                  id=":id-3:"
+                >
+                  Select month
+                </span>
                 <button
+                  aria-describedby=":id-4:"
                   aria-expanded="false"
                   aria-haspopup="dialog"
-                  aria-label="Select year"
                   class="w-fit whitespace-nowrap box-border relative inline-flex cursor-pointer items-center justify-center focus-visible:wds-focus-visible focus-visible:select-none disabled:pointer-events-none disabled:cursor-default typography-label-strong-sm h-ws-forms-sm rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-dynamic-secondary-default outline-ws-dynamic-primary-strong-default hover:bg-ws-dynamic-secondary-alpha-hover hover:text-ws-dynamic-secondary-hover active:bg-ws-dynamic-secondary-alpha-pressed active:text-ws-dynamic-secondary-pressed disabled:text-ws-dynamic-secondary-disabled disabled:bg-none [:where(&>*)]:-mx-ws-2 gap-ws-4 transition-[background-color,border-color,color,box-shadow,scale,opacity] duration-(--ws-motion-duration-quick) ease-(--ws-motion-ease-out) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:duration-(--ws-motion-duration-micro) not-[[aria-haspopup]:not([aria-haspopup=false]),[role=combobox]]:active:not-disabled:not-aria-disabled:scale-(--ws-motion-scale-small) px-ws-3"
                   data-slot="popup-trigger"
                   data-state="closed"
@@ -231,6 +243,12 @@ exports[`DatePicker > Snapshots > should match snapshot when opened 1`] = `
                 >
                   2025
                 </button>
+                <span
+                  hidden=""
+                  id=":id-4:"
+                >
+                  Select year
+                </span>
               </div>
               <div
                 class="right-ws-3 gap-ws-5 absolute flex items-center"

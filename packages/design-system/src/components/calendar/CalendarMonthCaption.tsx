@@ -13,7 +13,7 @@ import {
   min,
   startOfMonth,
 } from 'date-fns';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useDayPicker } from 'react-day-picker';
 import { Button } from 'src/components/button/Button';
 import { IconButton } from 'src/components/button/IconButton';
@@ -26,10 +26,14 @@ import { calendarNavButtonClassName } from './Calendar.variants';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { CalendarYearGrid } from './CalendarYearGrid';
 
+const DEFAULT_SELECT_MONTH_LABEL = 'Select month';
+const DEFAULT_SELECT_YEAR_LABEL = 'Select year';
+
 const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const {
     bounds,
     dateLib,
+    isPending,
     numberOfMonths = 1,
     onMonthChange,
     onMonthSelect,
@@ -43,6 +47,11 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
   const { formatters, months } = useDayPicker();
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
+
+  const monthHintId = useId();
+  const yearHintId = useId();
+  const monthPickerTitle = monthGridLabels?.title ?? DEFAULT_SELECT_MONTH_LABEL;
+  const yearPickerTitle = yearGridLabels?.title ?? DEFAULT_SELECT_YEAR_LABEL;
 
   const isPickerVisible = isMonthPickerOpen || isYearPickerOpen;
   const date = calendarMonth.date;
@@ -105,6 +114,13 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
       data-slot="calendar-month-caption"
       className="h-ws-18 relative flex w-full items-center justify-center"
     >
+      {isFirstMonth && !isPending && (
+        <span role="status" className="sr-only">
+          {months
+            .map((month) => formatters.formatCaption(month.date, dateLib.options, dateLib))
+            .join(', ')}
+        </span>
+      )}
       {!isPickerVisible && isFirstMonth && (
         <div className="left-ws-3 gap-ws-5 absolute flex items-center">
           <IconButton
@@ -140,16 +156,22 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               size="sm"
               defaultMotion={motion}
               className="px-ws-3"
-              aria-label={ariaLabels?.selectMonth ?? 'Select month'}
+              aria-describedby={monthHintId}
             >
               {formatters.formatMonthDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
-          <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
+          <Popup.Container
+            align="center"
+            sideOffset={4}
+            className="w-auto"
+            defaultMotion={motion}
+            aria-label={monthPickerTitle}
+          >
             <CalendarMonthGrid
               selectedMonth={date.getMonth()}
               onMonthSelect={handleMonthSelect}
-              title={monthGridLabels?.title}
+              title={monthPickerTitle}
               ariaLabel={monthGridLabels?.ariaLabel}
               months={monthLabels}
               isMonthDisabled={isMonthOutsideBounds}
@@ -157,6 +179,9 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             />
           </Popup.Container>
         </Popup>
+        <span id={monthHintId} hidden>
+          {ariaLabels?.selectMonth ?? DEFAULT_SELECT_MONTH_LABEL}
+        </span>
 
         <Popup open={isYearPickerOpen} onOpenChange={handleYearPickerOpenChange}>
           <Popup.Trigger asChild>
@@ -166,12 +191,18 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               size="sm"
               defaultMotion={motion}
               className="px-ws-3"
-              aria-label={ariaLabels?.selectYear ?? 'Select year'}
+              aria-describedby={yearHintId}
             >
               {formatters.formatYearDropdown(date, dateLib)}
             </Button>
           </Popup.Trigger>
-          <Popup.Container align="center" sideOffset={4} className="w-auto" defaultMotion={motion}>
+          <Popup.Container
+            align="center"
+            sideOffset={4}
+            className="w-auto"
+            defaultMotion={motion}
+            aria-label={yearPickerTitle}
+          >
             <CalendarYearGrid
               baseYear={date.getFullYear()}
               yearsPerPage={yearsPerPage}
@@ -180,7 +211,7 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
               maxYear={latestMonth?.getFullYear()}
               formatYear={formatYear}
               onYearSelect={handleYearSelect}
-              title={yearGridLabels?.title}
+              title={yearPickerTitle}
               ariaLabel={yearGridLabels?.ariaLabel}
               prevYearsAriaLabel={yearGridLabels?.prevYears}
               nextYearsAriaLabel={yearGridLabels?.nextYears}
@@ -188,6 +219,9 @@ const CalendarMonthCaption = ({ calendarMonth }: CalendarMonthCaptionProps) => {
             />
           </Popup.Container>
         </Popup>
+        <span id={yearHintId} hidden>
+          {ariaLabels?.selectYear ?? DEFAULT_SELECT_YEAR_LABEL}
+        </span>
       </div>
       {!isPickerVisible && isLastMonth && (
         <div className="right-ws-3 gap-ws-5 absolute flex items-center">

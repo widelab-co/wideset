@@ -11,7 +11,7 @@ import {
 const CalendarMonthGrid = ({
   selectedMonth,
   onMonthSelect,
-  title = 'Select month',
+  title,
   ariaLabel = 'Month selection',
   months,
   isMonthDisabled,

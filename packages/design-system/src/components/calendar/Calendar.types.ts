@@ -13,24 +13,24 @@ export type CalendarProps = DayPickerProps &
     onMonthSelect?: (month: number) => void;
     /** Fired when a year is picked from the year popover. Receives the four-digit year. */
     onYearSelect?: (year: number) => void;
-    /** Accessible labels for the month caption navigation buttons and pickers. */
+    /** Accessible labels and descriptions for the buttons in the month caption. */
     monthCaptionAriaLabels?: {
-      /** Accessible label for navigation to the previous year. */
+      /** Accessible label for navigation to the previous year. Defaults to `'Previous year'`. */
       prevYear?: string;
-      /** Accessible label for navigation to the previous month. */
+      /** Accessible label for navigation to the previous month. Defaults to `'Previous month'`. */
       prevMonth?: string;
-      /** Accessible label for the month picker trigger. */
+      /** Accessible description of the month picker trigger, whose name is the month it shows. Defaults to `'Select month'`. */
       selectMonth?: string;
-      /** Accessible label for the year picker trigger. */
+      /** Accessible description of the year picker trigger, whose name is the year it shows. Defaults to `'Select year'`. */
       selectYear?: string;
-      /** Accessible label for navigation to the next month. */
+      /** Accessible label for navigation to the next month. Defaults to `'Next month'`. */
       nextMonth?: string;
-      /** Accessible label for navigation to the next year. */
+      /** Accessible label for navigation to the next year. Defaults to `'Next year'`. */
       nextYear?: string;
     };
     /** Labels for the month grid picker. */
     monthGridLabels?: {
-      /** Title shown above the month grid. Defaults to `'Select month'`. */
+      /** Title shown above the month grid, also the name of its popup. Defaults to `'Select month'`. */
       title?: string;
       /** Accessible label for the month listbox. Defaults to `'Month selection'`. */
       ariaLabel?: string;
@@ -39,7 +39,7 @@ export type CalendarProps = DayPickerProps &
     };
     /** Labels for the year grid picker. */
     yearGridLabels?: {
-      /** Title shown above the year grid. Defaults to `'Select year'`. */
+      /** Title shown above the year grid, also the name of its popup. Defaults to `'Select year'`. */
       title?: string;
       /** Accessible label for the year listbox. Defaults to `'Year selection'`. */
       ariaLabel?: string;
@@ -62,8 +62,8 @@ export type CalendarMonthGridProps = MotionProps & {
   selectedMonth?: number;
   /** Fired when a month cell is clicked. Receives the month index (0–11). */
   onMonthSelect?: (month: number) => void;
-  /** Title shown above the month grid. Defaults to `'Select month'`. */
-  title?: string;
+  /** Title shown above the month grid. */
+  title: string;
   /** Accessible label for the month listbox. Defaults to `'Month selection'`. */
   ariaLabel?: string;
   /** The 12 month labels, January first. */
@@ -88,8 +88,8 @@ export type CalendarYearGridProps = MotionProps & {
   formatYear?: (year: number) => string;
   /** Fired when a year cell is clicked. Receives the four-digit year. */
   onYearSelect?: (year: number) => void;
-  /** Title shown above the year grid. Defaults to `'Select year'`. */
-  title?: string;
+  /** Title shown above the year grid. */
+  title: string;
   /** Accessible label for the year listbox. Defaults to `'Year selection'`. */
   ariaLabel?: string;
   /** Accessible label for the previous-years button. Defaults to `'Previous years'`. */

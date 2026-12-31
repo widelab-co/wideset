@@ -137,6 +137,7 @@ const Calendar = ({
     () => ({
       bounds,
       dateLib,
+      isPending,
       numberOfMonths: props.numberOfMonths,
       onMonthChange: handleMonthChange,
       onMonthSelect,
@@ -151,6 +152,7 @@ const Calendar = ({
     [
       bounds,
       dateLib,
+      isPending,
       props.numberOfMonths,
       handleMonthChange,
       onMonthSelect,
