@@ -1,13 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
 export const useTabsIndicator = (enabled: boolean) => {
-  const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const [list, setList] = useState<HTMLDivElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
-  const mounted = enabled && node !== null;
+  const rendersIndicator = enabled && list !== null;
 
   useLayoutEffect(() => {
     const indicator = indicatorRef.current;
-    if (!mounted || !indicator) return;
+    if (!rendersIndicator || !indicator) return;
 
     const controller = new AbortController();
     const { signal } = controller;
@@ -16,9 +16,9 @@ export const useTabsIndicator = (enabled: boolean) => {
     const resizeObserver = new ResizeObserver(() => measure());
 
     const measure = () => {
-      node.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver.observe(item));
+      list.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver.observe(item));
 
-      const active = node.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
+      const active = list.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
       if (!active) {
         indicator.style.opacity = '0';
         return;
@@ -38,8 +38,8 @@ export const useTabsIndicator = (enabled: boolean) => {
     const mutationObserver = new MutationObserver(measure);
 
     measure();
-    resizeObserver.observe(node);
-    mutationObserver.observe(node, {
+    resizeObserver.observe(list);
+    mutationObserver.observe(list, {
       subtree: true,
       childList: true,
       attributes: true,
@@ -52,7 +52,7 @@ export const useTabsIndicator = (enabled: boolean) => {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, [mounted, node]);
+  }, [rendersIndicator, list]);
 
-  return { ref: setNode, indicatorRef, mounted };
+  return { listRef: setList, indicatorRef, rendersIndicator };
 };

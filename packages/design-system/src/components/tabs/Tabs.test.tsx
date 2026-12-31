@@ -716,15 +716,15 @@ describe('Tabs', () => {
   });
 });
 
-describe('Tabs outside act', () => {
+describe('Tabs indicator updates', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('moves the indicator without a React update that a test would have to wrap in act', async () => {
+  const renderChoices = (defaultValue?: string) => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     render(
-      <Tabs defaultValue="first">
+      <Tabs defaultValue={defaultValue}>
         <Tabs.List>
           <Tabs.Item value="first">First</Tabs.Item>
           <Tabs.Item value="second">Second</Tabs.Item>
@@ -734,12 +734,37 @@ describe('Tabs outside act', () => {
     const second = screen.getByRole('tab', { name: 'Second' });
     Object.defineProperty(second, 'offsetWidth', { value: 120 });
     const indicator = second.parentElement?.querySelector(':scope > span[aria-hidden]');
-    await new Promise((resolve) => setTimeout(resolve));
+    return { consoleError, second, indicator };
+  };
+
+  // Keep: Testing Library's waitFor turns React's act warnings off while it waits.
+  const observersToRun = () => new Promise((resolve) => setTimeout(resolve));
+
+  it('needs no act() after mounting', async () => {
+    const { consoleError } = renderChoices('first');
+    await observersToRun();
     expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('needs no act() after the selection changes', async () => {
+    const { consoleError, second, indicator } = renderChoices('first');
+    await observersToRun();
+    consoleError.mockClear();
 
     fireEvent.mouseDown(second);
-    await waitFor(() => expect(indicator).toHaveStyle({ width: '120px' }));
+    await observersToRun();
+    expect(indicator).toHaveStyle({ width: '120px' });
     expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('stays hidden until something is selected, then appears in place', async () => {
+    const { second, indicator } = renderChoices();
+    expect(indicator).toHaveStyle({ opacity: '0' });
+
+    fireEvent.mouseDown(second);
+    await observersToRun();
+    expect(indicator).toHaveStyle({ width: '120px', transitionProperty: 'none' });
+    expect(indicator).not.toHaveStyle({ opacity: '0' });
   });
 });
 

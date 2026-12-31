@@ -10,8 +10,8 @@ import { tabsIndicatorVariants, tabsListVariants } from './Tabs.variants';
 const TabsList = ({ ref, className, children, ...props }: TabsListProps) => {
   const { size, type, divider, motion } = useTabsContext();
   const travels = type !== 'pills';
-  const indicator = useTabsIndicator(travels);
-  const composedRef = useComposedRefs(ref, indicator.ref);
+  const { listRef, indicatorRef, rendersIndicator } = useTabsIndicator(travels);
+  const composedRef = useComposedRefs(ref, listRef);
 
   return (
     <RadixTabs.List
@@ -21,9 +21,9 @@ const TabsList = ({ ref, className, children, ...props }: TabsListProps) => {
       {...props}
     >
       {children}
-      {indicator.mounted && (
+      {rendersIndicator && (
         <span
-          ref={indicator.indicatorRef}
+          ref={indicatorRef}
           aria-hidden
           className={tabsIndicatorVariants({ type, animate: motion })}
         />

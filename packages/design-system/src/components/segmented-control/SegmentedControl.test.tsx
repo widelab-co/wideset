@@ -1032,15 +1032,15 @@ describe('SegmentedControl', () => {
   });
 });
 
-describe('SegmentedControl outside act', () => {
+describe('SegmentedControl pill updates', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('moves the pill without a React update that a test would have to wrap in act', async () => {
+  const renderChoices = (defaultValue?: string) => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     render(
-      <SegmentedControl aria-label="View" defaultValue="first">
+      <SegmentedControl aria-label="View" defaultValue={defaultValue}>
         <SegmentedControl.Item value="first">First</SegmentedControl.Item>
         <SegmentedControl.Item value="second">Second</SegmentedControl.Item>
       </SegmentedControl>,
@@ -1048,12 +1048,37 @@ describe('SegmentedControl outside act', () => {
     const second = screen.getByRole('radio', { name: 'Second' });
     Object.defineProperty(second, 'offsetWidth', { value: 120 });
     const pill = second.parentElement?.querySelector(':scope > span[aria-hidden]');
-    await new Promise((resolve) => setTimeout(resolve));
+    return { consoleError, second, pill };
+  };
+
+  // Keep: Testing Library's waitFor turns React's act warnings off while it waits.
+  const observersToRun = () => new Promise((resolve) => setTimeout(resolve));
+
+  it('needs no act() after mounting', async () => {
+    const { consoleError } = renderChoices('first');
+    await observersToRun();
     expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('needs no act() after the selection changes', async () => {
+    const { consoleError, second, pill } = renderChoices('first');
+    await observersToRun();
+    consoleError.mockClear();
 
     fireEvent.click(second);
-    await waitFor(() => expect(pill).toHaveStyle({ width: '120px' }));
+    await observersToRun();
+    expect(pill).toHaveStyle({ width: '120px' });
     expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('stays hidden until something is selected, then appears in place', async () => {
+    const { second, pill } = renderChoices();
+    expect(pill).toHaveStyle({ opacity: '0' });
+
+    fireEvent.click(second);
+    await observersToRun();
+    expect(pill).toHaveStyle({ width: '120px', transitionProperty: 'none' });
+    expect(pill).not.toHaveStyle({ opacity: '0' });
   });
 });
 

@@ -1,13 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
 export const useSelectionPill = (enabled: boolean) => {
-  const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
-  const mounted = enabled && node !== null;
+  const rendersPill = enabled && root !== null;
 
   useLayoutEffect(() => {
     const pill = pillRef.current;
-    if (!mounted || !pill) return;
+    if (!rendersPill || !pill) return;
 
     const controller = new AbortController();
     const { signal } = controller;
@@ -16,11 +16,11 @@ export const useSelectionPill = (enabled: boolean) => {
     const resizeObserver = new ResizeObserver(() => measure());
 
     const measure = () => {
-      node
+      root
         .querySelectorAll(':scope > [role="radio"]')
         .forEach((item) => resizeObserver.observe(item));
 
-      const selected = node.querySelector<HTMLElement>(':scope > [data-state="checked"]');
+      const selected = root.querySelector<HTMLElement>(':scope > [data-state="checked"]');
       if (!selected) {
         pill.style.opacity = '0';
         return;
@@ -33,7 +33,7 @@ export const useSelectionPill = (enabled: boolean) => {
         width: `${selected.offsetWidth}px`,
         height: `${selected.offsetHeight}px`,
         transform: `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`,
-        opacity: selected.hasAttribute('data-disabled') ? '0' : '1',
+        opacity: selected.hasAttribute('data-disabled') ? '0' : '',
         transitionProperty: moved ? '' : 'none',
       });
     };
@@ -41,8 +41,8 @@ export const useSelectionPill = (enabled: boolean) => {
     const mutationObserver = new MutationObserver(measure);
 
     measure();
-    resizeObserver.observe(node);
-    mutationObserver.observe(node, {
+    resizeObserver.observe(root);
+    mutationObserver.observe(root, {
       subtree: true,
       childList: true,
       attributes: true,
@@ -55,7 +55,7 @@ export const useSelectionPill = (enabled: boolean) => {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, [mounted, node]);
+  }, [rendersPill, root]);
 
-  return { ref: setNode, pillRef, mounted };
+  return { rootRef: setRoot, pillRef, rendersPill };
 };
