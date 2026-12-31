@@ -365,18 +365,18 @@ to customise (one role, `className`, composition), are on
 map it to an empty module. Vitest needs no mapping.
 
 ```js
-// jest.config.js
+// jest.config.cjs
 module.exports = {
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   moduleNameMapper: {
-    '^@wideset/react/(styles|preflight|theme)$': '<rootDir>/test/style-stub.js',
+    '^@wideset/react/(styles|preflight|theme)$': '<rootDir>/test/style-stub.cjs',
   },
 };
 ```
 
 ```js
-// test/style-stub.js
+// test/style-stub.cjs
 module.exports = {};
 ```
 
