@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -129,7 +130,7 @@ const Pagination = ({
           rowsPerPageOptions ? 'justify-between' : 'justify-end',
           className,
         )}
-        {...props}
+        {...omitUndefined(props)}
       >
         {children ?? (
           <>

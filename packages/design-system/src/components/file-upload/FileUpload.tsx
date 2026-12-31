@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -32,7 +33,7 @@ const FileUpload = (({
         <input
           type="file"
           tabIndex={-1}
-          {...inputProps}
+          {...omitUndefined(inputProps)}
           disabled={disabled || inputProps.disabled}
           className={cn('sr-only', inputProps.className)}
         />

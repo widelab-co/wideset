@@ -1,5 +1,6 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import type React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useFormFieldControl } from '../form-field/FormField.context';
@@ -39,8 +40,8 @@ export const TextInputInput = ({ ref, className, onChange, ...ownProps }: TextIn
       type="text"
       aria-invalid={variant === 'danger' || undefined}
       data-disabled={disabled}
-      {...inputProps}
-      {...ownProps}
+      {...omitUndefined(inputProps ?? {})}
+      {...omitUndefined(ownProps)}
       {...fieldAria}
       disabled={disabled}
       readOnly={inputProps?.readOnly}

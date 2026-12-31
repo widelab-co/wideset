@@ -6,6 +6,7 @@ import {
   RiInformationFill,
 } from '@remixicon/react';
 import { useState } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -68,7 +69,7 @@ const SystemAlert = (({
         data-slot="system-alert"
         className={cn(systemAlertVariants({ status, emphasis }), className)}
         role={status === 'negative' ? 'alert' : 'status'}
-        {...props}
+        {...omitUndefined(props)}
       >
         {IconComponent && (
           <IconComponent

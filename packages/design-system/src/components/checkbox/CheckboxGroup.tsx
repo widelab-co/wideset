@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
@@ -21,7 +22,7 @@ const CheckboxGroup = ({
       )}
       role="group"
       data-slot="checkbox-group"
-      {...props}
+      {...omitUndefined(props)}
       {...fieldAria}
     >
       <FormFieldControlReset>{children}</FormFieldControlReset>

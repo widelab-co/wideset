@@ -1,4 +1,5 @@
 import { RiCloseLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -39,7 +40,7 @@ export const TextInputClearButton = ({
       iconClassName={cn(textInputClearButtonIconVariants({ size }), iconClassName)}
       className={cn(textInputClearButtonVariants({ size }), className)}
       defaultMotion={defaultMotion ?? motion}
-      {...props}
+      {...omitUndefined(props)}
       data-affix-content="icon-button"
       // Keep: mouse-down moves focus to the button before the click lands.
       onMouseDown={(event) => {

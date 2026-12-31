@@ -1,5 +1,6 @@
 import { RiCalendarLine } from '@remixicon/react';
 import React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -45,7 +46,7 @@ const DatePickerTrigger = ({
       disabled={disabled}
       type="button"
       data-slot="date-picker-trigger"
-      {...props}
+      {...omitUndefined(props)}
       {...fieldAria}
     >
       <FormFieldControlReset>

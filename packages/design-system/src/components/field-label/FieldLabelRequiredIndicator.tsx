@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useFieldLabelContext } from './FieldLabel.context';
@@ -18,7 +19,7 @@ export const FieldLabelRequiredIndicator = ({
       aria-hidden="true"
       data-slot="field-label-required-indicator"
       className={cn('text-ws-semantic-negative typography-label-sm shrink-0', className)}
-      {...props}
+      {...omitUndefined(props)}
     >
       {children}
     </span>

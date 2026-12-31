@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -25,7 +26,7 @@ export const TextInputIconButton = ({
       }}
       className={cn(className)}
       defaultMotion={defaultMotion ?? motion}
-      {...props}
+      {...omitUndefined(props)}
       data-affix-content="icon-button"
       size={ICON_BUTTON_SIZE[size ?? 'md']}
     />

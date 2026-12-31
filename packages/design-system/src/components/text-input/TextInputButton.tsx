@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Button } from '../button/Button';
@@ -25,7 +26,7 @@ export const TextInputButton = ({
       }}
       className={cn(BUTTON_PADDING_RESET[size ?? 'md'], className)}
       defaultMotion={defaultMotion ?? motion}
-      {...props}
+      {...omitUndefined(props)}
       data-affix-content="text"
       size={size}
     />

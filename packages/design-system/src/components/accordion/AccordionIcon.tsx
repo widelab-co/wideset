@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -16,7 +17,7 @@ const AccordionIcon = ({ className, icon, ...props }: AccordionIconProps) => (
         'text-ws-static-strong radix-disabled:text-ws-static-strong size-ws-9',
         className,
       )}
-      {...props}
+      {...omitUndefined(props)}
     />
   </span>
 );

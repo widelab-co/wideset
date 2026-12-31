@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -16,7 +17,7 @@ const TreeViewIcon = ({ ref, icon, expandedIcon, className, ...props }: TreeView
       aria-hidden="true"
       data-slot="tree-view-icon"
       className={cn('size-ws-9 mr-ws-2 shrink-0', treeViewQuietPartClassName, className)}
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 };

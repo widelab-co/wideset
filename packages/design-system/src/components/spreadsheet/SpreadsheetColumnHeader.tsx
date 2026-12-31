@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -30,7 +31,7 @@ export const SpreadsheetColumnHeader = ({
       scope="col"
       data-slot="spreadsheet-column-header"
       title={title}
-      {...props}
+      {...omitUndefined(props)}
       {...cell}
       aria-sort={ariaSort(sortDirection)}
       className={cn(spreadsheetCellVariants({ size, align, part: 'columnHeader' }), className)}

@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -298,7 +299,7 @@ export const MultiSelect = function MultiSelect({
                 variant={variant}
                 hideArrow={hideArrow}
                 shouldUsePrimitive={false}
-                {...triggerProps}
+                {...omitUndefined(triggerProps)}
                 ref={composedTriggerRef}
                 onKeyDown={handleTriggerKeyDown}
                 data-disabled={disabled}

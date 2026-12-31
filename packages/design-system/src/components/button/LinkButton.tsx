@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import type React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -34,7 +35,7 @@ const LinkButton = (({
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled}
       data-slot="link-button"
-      {...props}
+      {...omitUndefined(props)}
       onClickCapture={
         disabled
           ? (event: React.MouseEvent<HTMLAnchorElement>) => {

@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import type { Ref } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { Icon } from '../icon/Icon';
@@ -12,7 +13,7 @@ const SegmentedControlIcon = ({ icon, className, ref, ...props }: SegmentedContr
       data-slot="segmented-control-icon"
       aria-hidden="true"
       className={cn('size-ws-9 shrink-0', className)}
-      {...props}
+      {...omitUndefined(props)}
     >
       <Icon icon={icon} focusable="false" />
     </Slot>

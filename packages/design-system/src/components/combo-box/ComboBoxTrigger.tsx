@@ -1,6 +1,7 @@
 import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import type React from 'react';
 import { useRef } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -152,7 +153,7 @@ const ComboBoxTrigger = ({
             hasPrefix && 'pl-0',
             className,
           )}
-          {...props}
+          {...omitUndefined(props)}
         >
           {children}
           {isOpen ? (

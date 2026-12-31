@@ -7,12 +7,17 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "cn()",
-      "description": "clsx + tailwind-merge configured for the ws-* token scales. Every Wideset component imports it.",
+      "description": "clsx + tailwind-merge configured for the ws-* token scales, and omitUndefined, which keeps a default when a prop is passed as undefined. Every Wideset component imports them.",
       "files": [
         {
           "path": "src/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/wideset/utils.ts"
+        },
+        {
+          "path": "src/lib/omitUndefined.ts",
+          "type": "registry:lib",
+          "target": "lib/wideset/omitUndefined.ts"
         }
       ]
     },

@@ -1,4 +1,5 @@
 import { RiCloseLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -30,7 +31,7 @@ const ChipIconButton = ({
         className,
       )}
       data-slot="chip-icon-button"
-      {...props}
+      {...omitUndefined(props)}
     />
   );
 };

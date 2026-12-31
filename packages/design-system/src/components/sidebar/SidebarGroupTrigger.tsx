@@ -1,4 +1,5 @@
 import { RiArrowRightSLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useSidebarContext, useSidebarGroupContext } from './Sidebar.context';
@@ -49,7 +50,7 @@ const SidebarGroupTrigger = ({
 
         if (!e.defaultPrevented) toggle();
       }}
-      {...props}
+      {...omitUndefined(props)}
     >
       <RiArrowRightSLine
         aria-hidden="true"

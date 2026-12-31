@@ -1,4 +1,5 @@
 import { RiAlertFill, RiCheckboxCircleFill, RiErrorWarningFill } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
@@ -29,7 +30,7 @@ export const HelperText = ({
       data-slot="helper-text"
       role={state === 'error' ? 'alert' : undefined}
       className={cn(helperTextVariants({ state }), className)}
-      {...props}
+      {...omitUndefined(props)}
     >
       {showIcon && state && state !== 'default' && (
         <Icon aria-hidden="true" focusable="false" className={helperTextIconVariants({ state })} />

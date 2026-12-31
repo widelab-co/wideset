@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex */
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { TableContext } from './Table.context';
@@ -51,7 +52,7 @@ const TableRoot = ({
       <table
         data-slot="table"
         tabIndex={isSticky ? 0 : undefined}
-        {...props}
+        {...omitUndefined(props)}
         role={selectionMode ? 'grid' : undefined}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         className={cn(

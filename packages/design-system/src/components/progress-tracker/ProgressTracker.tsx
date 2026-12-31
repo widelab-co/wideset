@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { ProgressTrackerContext } from './ProgressTracker.context';
@@ -63,7 +64,7 @@ const ProgressTracker = (({
               'aria-valuemax': stepsCount,
             })}
         data-slot="progress-tracker"
-        {...props}
+        {...omitUndefined(props)}
       >
         {renderedSteps}
       </div>

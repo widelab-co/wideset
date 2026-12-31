@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import type { IndicatorProps } from './Tile.types';
@@ -20,7 +21,7 @@ const TileIndicator = ({ ref, className, ...props }: IndicatorProps) => (
     aria-hidden="true"
     className={cn(tileIndicatorTrackVariants(), className)}
     data-slot="tile-indicator"
-    {...props}
+    {...omitUndefined(props)}
   >
     <span className={tileIndicatorThumbVariants()} />
   </div>

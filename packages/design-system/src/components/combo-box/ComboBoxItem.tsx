@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useCallback } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -98,7 +99,7 @@ const ComboBoxItem = ({
       onKeyDown={handleKeyDown}
       onMouseEnter={handleMouseEnter}
       className={cn('list-none', className)}
-      {...props}
+      {...omitUndefined(props)}
     >
       <ListItem
         variant={itemVariant}

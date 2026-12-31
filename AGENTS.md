@@ -116,7 +116,10 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
 - **Behaviour.** Write `ref` and spread `...props` onto the root element. Merge `className` with
   `cn()`. Every rendered part carries `data-slot="<kebab of its export>"` (`TabsList` → `tabs-list`),
   written before `{...props}` so a caller (or a parent part) can override it; the docs anatomy
-  picture finds parts by it. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
+  picture finds parts by it. A prop passed as `undefined` acts like one left out: when a default
+  (`aria-label`, `role`, `type`, `variant`, …) stands before the spread, spread
+  `{...omitUndefined(props)}` (`src/lib/omitUndefined.ts`);
+  `src/__tests__/explicit-undefined-guard.test.ts` lists the ones that do not. Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
   A component that renders an element takes `ref` as a prop (React 19; ESLint rejects `forwardRef`): it
   destructures `ref` and writes it on that element, so the ref arrives even when the component does

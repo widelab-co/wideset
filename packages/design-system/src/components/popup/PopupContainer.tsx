@@ -19,6 +19,7 @@ const PopupContainer = ({
   onInteractOutside,
   portalContainer,
   defaultMotion,
+  'aria-labelledby': ariaLabelledBy,
   ...props
 }: PopupContainerProps) => {
   const motion = useDefaultMotion(defaultMotion);
@@ -29,7 +30,7 @@ const PopupContainer = ({
     <PopoverPrimitive.Content
       ref={ref}
       data-slot="popup-container"
-      aria-labelledby={props['aria-label'] ? undefined : titleId}
+      aria-labelledby={ariaLabelledBy ?? (props['aria-label'] ? undefined : titleId)}
       aria-describedby={descriptionId}
       align={align}
       sideOffset={sideOffset}

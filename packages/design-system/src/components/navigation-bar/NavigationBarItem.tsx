@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -47,7 +48,7 @@ const NavigationBarItem = ({
         tabIndex={disabled ? -1 : undefined}
         onClick={disabled ? undefined : onClick}
         onClickCapture={disabled ? blockClick : onClickCapture}
-        {...props}
+        {...omitUndefined(props)}
       />
     </NavigationBarItemContext>
   );

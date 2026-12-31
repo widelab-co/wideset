@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useSpreadsheetContext } from './Spreadsheet.context';
@@ -29,7 +30,7 @@ export const SpreadsheetCell = ({
       role="gridcell"
       data-slot="spreadsheet-cell"
       title={title}
-      {...props}
+      {...omitUndefined(props)}
       {...cell}
       className={cn(spreadsheetCellVariants({ size, align }), className)}
     >

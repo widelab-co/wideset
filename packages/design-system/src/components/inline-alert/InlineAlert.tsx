@@ -6,6 +6,7 @@ import {
   RiInformationFill,
 } from '@remixicon/react';
 import { useState } from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { IconButton } from '../button/IconButton';
@@ -85,7 +86,7 @@ const InlineAlert = (({
       data-slot="inline-alert"
       className={cn(inlineAlertVariants({ status, orientation }), className)}
       role={status === 'error' ? 'alert' : 'status'}
-      {...props}
+      {...omitUndefined(props)}
     >
       {icon}
       <div data-slot="inline-alert-content" className={inlineAlertContentVariants({ orientation })}>
