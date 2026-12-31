@@ -358,6 +358,48 @@ which are fixed colours, so derive them with `color-mix()`. The full recipe, and
 to customise (one role, `className`, composition), are on
 [wideset.co/docs/theming](https://wideset.co/docs/theming).
 
+### Testing
+
+**Stylesheets in Jest.** Jest cannot read CSS, and the usual `\.css$` mapping misses
+`@wideset/react/styles`, because that path has no extension. If a test loads a file that imports it,
+map it to an empty module. Vitest needs no mapping.
+
+```js
+// jest.config.js
+module.exports = {
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
+  moduleNameMapper: {
+    '^@wideset/react/(styles|preflight|theme)$': '<rootDir>/test/style-stub.js',
+  },
+};
+```
+
+```js
+// test/style-stub.js
+module.exports = {};
+```
+
+**Missing browser features in jsdom.** Radix, which Wideset is built on, calls a few functions that
+jsdom does not have. Without them, `Slider` or a `Checkbox` inside a `<form>` throws
+`ResizeObserver is not defined`, and `Select` fails when a test opens it. Add empty versions to your
+setup file (`setupFilesAfterEnv` in Jest, `setupFiles` in Vitest):
+
+```ts
+// test/setup.ts
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+Element.prototype.scrollIntoView ??= () => {};
+Element.prototype.hasPointerCapture ??= () => false;
+Element.prototype.setPointerCapture ??= () => {};
+Element.prototype.releasePointerCapture ??= () => {};
+```
+
+happy-dom has all of these already, but version 21 cannot render `Spreadsheet`.
+
 ### Notes
 
 - Radix UI, clsx, tailwind-merge, and class-variance-authority are **bundled** — you don't need to install them separately
