@@ -24,7 +24,7 @@ storybook: components-inlinealert--default
 - Brief feedback on an action that floats above the page and goes away → `Toast`.
 - A message for the whole product, above everything (outage, failed payment) → `SystemAlert`.
 - The user must respond before continuing → `StatusModal` or `Modal`.
-- An error on one field → `errorText` on its `FormField`.
+- An error on one field → `FormField.Error`.
 
 ## Anatomy
 

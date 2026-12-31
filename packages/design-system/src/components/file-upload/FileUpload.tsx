@@ -1,6 +1,7 @@
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
+import { useFormFieldControlPart } from '../form-field/FormField.context';
 import type { FileUploadProps, FileUploadWithSubComponents } from './FileUpload.types';
 import { FileUploadDropzone } from './FileUploadDropzone';
 import { FileUploadTrigger } from './FileUploadTrigger';
@@ -25,9 +26,16 @@ const FileUpload = (({
   ...props
 }: FileUploadProps) => {
   const motion = useDefaultMotion(defaultMotion);
+  const controlPart = useFormFieldControlPart();
 
   return (
-    <div ref={ref} data-slot="file-upload" className={cn('flex flex-col', className)} {...props}>
+    <div
+      ref={ref}
+      data-slot="file-upload"
+      {...controlPart}
+      className={cn('flex flex-col', className)}
+      {...props}
+    >
       {inputProps && (
         <input
           type="file"

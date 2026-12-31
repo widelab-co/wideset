@@ -43,8 +43,9 @@ export function ProfileSection({
   return (
     <SettingsSection title="Profile" description="How you appear to your teammates in Orbit.">
       <div className="gap-ws-11 flex flex-col">
-        <FormField label="Photo" id="account-photo-label">
-          <div
+        <FormField>
+          <FormField.Label id="account-photo-label">Photo</FormField.Label>
+          <FormField.Control
             role="group"
             aria-labelledby="account-photo-label"
             className="gap-ws-9 flex items-center"
@@ -89,10 +90,11 @@ export function ProfileSection({
                 event.target.value = '';
               }}
             />
-          </div>
+          </FormField.Control>
         </FormField>
 
-        <FormField label="Name" htmlFor="account-name" errorText={errors.name}>
+        <FormField invalid={Boolean(errors.name)}>
+          <FormField.Label htmlFor="account-name">Name</FormField.Label>
           <TextInput
             id="account-name"
             size="sm"
@@ -102,9 +104,13 @@ export function ProfileSection({
             value={values.name}
             onChange={(event) => onChange({ name: event.target.value })}
           />
+          <FormField.Error>{errors.name}</FormField.Error>
         </FormField>
 
-        <FormField label="Job title" htmlFor="account-jobTitle" suffix="(optional)">
+        <FormField>
+          <FormField.Label htmlFor="account-jobTitle">
+            Job title <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+          </FormField.Label>
           <TextInput
             id="account-jobTitle"
             size="sm"
@@ -114,11 +120,10 @@ export function ProfileSection({
           />
         </FormField>
 
-        <FormField
-          label="E-mail"
-          htmlFor="account-email"
-          aside={
-            editing ? undefined : (
+        <FormField invalid={Boolean(errors.email)}>
+          <FormField.Label htmlFor="account-email">E-mail</FormField.Label>
+          <FormField.Aside>
+            {editing ? undefined : (
               <span className="gap-ws-2 flex items-center">
                 <RiCheckboxCircleFill
                   aria-hidden="true"
@@ -126,17 +131,8 @@ export function ProfileSection({
                 />
                 Verified
               </span>
-            )
-          }
-          helperText={
-            errors.email || waiting
-              ? undefined
-              : editing
-                ? 'We send a link to the new address; it takes over once the link is opened.'
-                : 'You sign in with it, and notifications go here.'
-          }
-          errorText={errors.email}
-        >
+            )}
+          </FormField.Aside>
           <TextInput
             id="account-email"
             type="email"
@@ -147,6 +143,14 @@ export function ProfileSection({
             value={values.email}
             onChange={(event) => onChange({ email: event.target.value })}
           />
+          <FormField.Description>
+            {errors.email || waiting
+              ? undefined
+              : editing
+                ? 'We send a link to the new address; it takes over once the link is opened.'
+                : 'You sign in with it, and notifications go here.'}
+          </FormField.Description>
+          <FormField.Error>{errors.email}</FormField.Error>
         </FormField>
         {waiting && (
           // Drawn as FormField's helper line, which cannot hold a button.

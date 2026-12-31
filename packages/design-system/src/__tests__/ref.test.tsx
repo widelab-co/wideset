@@ -22,6 +22,7 @@ import {
   DropdownMenu,
   FileUpload,
   FilterButton,
+  FormField,
   Illustration,
   Modal,
   MultiSelect,
@@ -232,6 +233,11 @@ const FIXTURES: Record<string, (ref: CallbackRef) => ReactElement> = {
   FileUploadTrigger: (ref) => <FileUpload.Trigger ref={ref} onBrowse={() => {}} label="Attach" />,
   FilterButton: (ref) => (
     <FilterButton ref={ref} label="Status" options={OPTIONS} onChange={() => {}} />
+  ),
+  FormFieldError: (ref) => (
+    <FormField invalid>
+      <FormField.Error ref={ref}>Enter an email.</FormField.Error>
+    </FormField>
   ),
   Illustration: (ref) => <Illustration ref={ref} illustration="computer" />,
   ModalContent: (ref) => (

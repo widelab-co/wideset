@@ -5,6 +5,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { Button } from '../button/Button';
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import type { FileUploadDropzoneProps } from './FileUpload.types';
 import {
   dropzoneMotionVariants,
@@ -40,6 +41,15 @@ export const FileUploadDropzone = ({
   const motion = useDefaultMotion(defaultMotion);
   const zoneRef = useComposedRefs<HTMLElement>(ref, zoneProps?.ref);
   const type = browse ? 'button' : 'area';
+  const controlPart = useFormFieldControlPart();
+  const fieldAria = useFormFieldControl(
+    browse
+      ? {}
+      : {
+          'aria-describedby': zoneProps?.['aria-describedby'],
+          'aria-invalid': zoneProps?.['aria-invalid'],
+        },
+  );
 
   const dropzoneLabel = isDragActive
     ? (labels?.dropzoneActive ?? 'Drop files here')
@@ -54,6 +64,7 @@ export const FileUploadDropzone = ({
   const areaProps =
     type === 'area'
       ? {
+          ...fieldAria,
           role: 'button',
           tabIndex: disabled ? -1 : 0,
           'aria-disabled': disabled || undefined,
@@ -69,6 +80,7 @@ export const FileUploadDropzone = ({
   return (
     <div
       data-slot="file-upload-dropzone"
+      {...controlPart}
       {...dropOnly(zoneProps)}
       {...areaProps}
       ref={zoneRef}
@@ -100,6 +112,7 @@ export const FileUploadDropzone = ({
         <span className="typography-label-sm text-center">{dropzoneLabel}</span>
         {browse && (
           <Button
+            {...fieldAria}
             variant="secondary"
             preset="border"
             size="sm"

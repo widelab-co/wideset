@@ -1,7 +1,11 @@
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import { cn } from 'src/lib/utils';
 
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import type { RadioButtonGroupProps } from './RadioButton.types';
 
 const RadioButtonGroup = ({
@@ -12,6 +16,7 @@ const RadioButtonGroup = ({
   ...props
 }: RadioButtonGroupProps) => {
   const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
   return (
     <FormFieldControlReset>
       <RadioGroupPrimitive.Root
@@ -24,6 +29,7 @@ const RadioButtonGroup = ({
           className,
         )}
         data-slot="radio-button-group"
+        {...controlPart}
         {...props}
         {...fieldAria}
       >

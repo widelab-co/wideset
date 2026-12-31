@@ -34,7 +34,10 @@ export function PricingSection({ id, draft, errors, onChange }: PricingSectionPr
       description="What customers pay, and what each sale leaves Lumen Studio."
     >
       <div className="gap-x-ws-9 gap-y-ws-11 grid grid-cols-2 items-start">
-        <FormField label="Price" htmlFor={`${id}-price`} required errorText={errors.price}>
+        <FormField invalid={Boolean(errors.price)}>
+          <FormField.Label htmlFor={`${id}-price`} required>
+            Price
+          </FormField.Label>
           <MoneyInput
             id={`${id}-price`}
             name="price"
@@ -43,32 +46,34 @@ export function PricingSection({ id, draft, errors, onChange }: PricingSectionPr
             value={draft.price}
             onChange={(price) => onChange({ price })}
           />
+          <FormField.Error>{errors.price}</FormField.Error>
         </FormField>
-        <FormField
-          label="Compare-at price"
-          htmlFor={`${id}-compare-at`}
-          helperText="The price before a discount, shown struck through."
-        >
+        <FormField>
+          <FormField.Label htmlFor={`${id}-compare-at`}>Compare-at price</FormField.Label>
           <MoneyInput
             id={`${id}-compare-at`}
             name="compareAt"
             value={draft.compareAt}
             onChange={(compareAt) => onChange({ compareAt })}
           />
+          <FormField.Description>
+            The price before a discount, shown struck through.
+          </FormField.Description>
         </FormField>
-        <FormField
-          label="Cost per item"
-          htmlFor={`${id}-cost`}
-          helperText="Lumen Studio’s cost. Customers don’t see it."
-        >
+        <FormField>
+          <FormField.Label htmlFor={`${id}-cost`}>Cost per item</FormField.Label>
           <MoneyInput
             id={`${id}-cost`}
             name="cost"
             value={draft.cost}
             onChange={(cost) => onChange({ cost })}
           />
+          <FormField.Description>
+            Lumen Studio’s cost. Customers don’t see it.
+          </FormField.Description>
         </FormField>
-        <FormField label="Tax class" htmlFor={`${id}-tax`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-tax`}>Tax class</FormField.Label>
           <Select
             id={`${id}-tax`}
             name="taxClass"

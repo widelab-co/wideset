@@ -66,7 +66,8 @@ export function NameDialog({
             <Modal.Description>{description}</Modal.Description>
           </Modal.Header>
           <Modal.Body>
-            <FormField label={label} htmlFor={fieldId} errorText={error}>
+            <FormField invalid={Boolean(error)}>
+              <FormField.Label htmlFor={fieldId}>{label}</FormField.Label>
               <TextInput
                 id={fieldId}
                 autoComplete="off"
@@ -78,6 +79,7 @@ export function NameDialog({
                   setError(undefined);
                 }}
               />
+              <FormField.Error>{error}</FormField.Error>
             </FormField>
           </Modal.Body>
           <Modal.Footer>

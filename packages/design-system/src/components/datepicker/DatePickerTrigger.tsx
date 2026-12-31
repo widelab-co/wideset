@@ -3,7 +3,12 @@ import React from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlId,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import { TextInput } from '../text-input/TextInput';
 import type { DatePickerTriggerProps } from './DatePicker.types';
 import { datePickerTriggerMotionVariants, datePickerTriggerVariants } from './DatePicker.variants';
@@ -24,8 +29,10 @@ const DatePickerTrigger = ({
   const motion = useDefaultMotion(defaultMotion);
   const isGhost = preset === 'ghost';
   const valueId = React.useId();
+  const id = useFormFieldControlId(props.id);
+  const controlPart = useFormFieldControlPart();
   // Keep: a button named from outside no longer reads its content, so the value describes it.
-  const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || props.id);
+  const isNamedExternally = Boolean(props['aria-label'] || props['aria-labelledby'] || id);
   const describedBy =
     [ariaDescribedBy, isNamedExternally && value ? valueId : undefined].filter(Boolean).join(' ') ||
     undefined;
@@ -45,7 +52,9 @@ const DatePickerTrigger = ({
       disabled={disabled}
       type="button"
       data-slot="date-picker-trigger"
+      {...controlPart}
       {...props}
+      id={id}
       {...fieldAria}
     >
       <FormFieldControlReset>

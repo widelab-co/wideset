@@ -40,12 +40,8 @@ export function ShareLink({
   };
 
   return (
-    <FormField
-      className={className}
-      label="Your referral link"
-      htmlFor={id}
-      helperText="A team that signs up through it counts as yours."
-    >
+    <FormField className={className}>
+      <FormField.Label htmlFor={id}>Your referral link</FormField.Label>
       <FieldWithAction
         id={id}
         readOnly
@@ -70,6 +66,9 @@ export function ShareLink({
           </>
         }
       />
+      <FormField.Description>
+        A team that signs up through it counts as yours.
+      </FormField.Description>
     </FormField>
   );
 }

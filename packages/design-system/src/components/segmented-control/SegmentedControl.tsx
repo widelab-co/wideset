@@ -4,7 +4,11 @@ import { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import { SegmentedControlContext } from './SegmentedControl.context';
 import { useSelectionPill } from './SegmentedControl.hooks';
 import type {
@@ -35,6 +39,7 @@ const SegmentedControl = (({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const motion = useDefaultMotion(defaultMotion);
   const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
   const selection = useSelectionPill(motion);
   const composedRef = useComposedRefs(ref, selection.ref);
 
@@ -64,6 +69,7 @@ const SegmentedControl = (({
           onValueChange={handleValueChange}
           disabled={disabled}
           data-slot="segmented-control"
+          {...controlPart}
           {...props}
           {...fieldAria}
         >

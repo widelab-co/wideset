@@ -1,6 +1,7 @@
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { cn } from 'src/lib/utils';
 
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import type { TileCheckboxProps } from './Tile.types';
 import { selectableTileVariants } from './Tile.variants';
 import { TileBody } from './TileBody';
@@ -24,18 +25,25 @@ const TileCheckbox = ({
   icon,
   title,
   ...props
-}: TileCheckboxProps) => (
-  <CheckboxPrimitive.Root
-    ref={ref}
-    data-slot="tile-checkbox"
-    className={cn(selectableTileVariants(), className)}
-    {...props}
-  >
-    <TileBody description={description} icon={icon} title={title}>
-      {children}
-    </TileBody>
-  </CheckboxPrimitive.Root>
-);
+}: TileCheckboxProps) => {
+  const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
+
+  return (
+    <CheckboxPrimitive.Root
+      ref={ref}
+      data-slot="tile-checkbox"
+      className={cn(selectableTileVariants(), className)}
+      {...controlPart}
+      {...props}
+      {...fieldAria}
+    >
+      <TileBody description={description} icon={icon} title={title}>
+        {children}
+      </TileBody>
+    </CheckboxPrimitive.Root>
+  );
+};
 
 TileCheckbox.displayName = 'Tile.Checkbox';
 

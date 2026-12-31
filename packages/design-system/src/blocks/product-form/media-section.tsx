@@ -59,46 +59,51 @@ export function MediaSection({ id, photos, errors, onChange }: MediaSectionProps
       title="Media"
       description="Photos for lists and the product page. The first one is the cover."
     >
-      <FormField
-        label="Photos"
-        required
-        helperText="PNG or JPG, up to 20 MB each."
-        errorText={errors.photos}
-      >
-        <ul aria-label="Photos" className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]">
-          {photos.map((photo, index) => (
-            <PhotoTile
-              key={photo.id}
-              photo={photo}
-              index={index}
-              count={photos.length}
-              onMove={(to) => move(index, to)}
-              onRemove={() => {
-                onChange({ photos: photos.filter((p) => p.id !== photo.id) });
-                // The tile and its button go; focus waits on the drop zone instead of the page.
-                document.getElementById(zoneId)?.focus();
-              }}
-            />
-          ))}
-          <li className="flex min-w-0">
-            <FileUpload
-              ref={upload}
-              className="aspect-square min-w-0 flex-1 self-start"
-              labels={{ dropzone: 'Add photos', dropzoneActive: 'Drop to add' }}
-              isDragActive={dragging}
-              zoneProps={drop}
-              inputProps={{
-                accept: 'image/png,image/jpeg',
-                multiple: true,
-                onChange: (event) => {
-                  add(event.target.files);
-                  event.target.value = '';
-                },
-              }}
-              onBrowse={() => upload.current?.querySelector('input')?.click()}
-            />
-          </li>
-        </ul>
+      <FormField invalid={Boolean(errors.photos)}>
+        <FormField.Label id={`${id}-photos-label`} required>
+          Photos
+        </FormField.Label>
+        <FormField.Control asChild>
+          <ul
+            aria-labelledby={`${id}-photos-label`}
+            className="gap-ws-7 grid grid-cols-[repeat(4,minmax(0,1fr))]"
+          >
+            {photos.map((photo, index) => (
+              <PhotoTile
+                key={photo.id}
+                photo={photo}
+                index={index}
+                count={photos.length}
+                onMove={(to) => move(index, to)}
+                onRemove={() => {
+                  onChange({ photos: photos.filter((p) => p.id !== photo.id) });
+                  // The tile and its button go; focus waits on the drop zone instead of the page.
+                  document.getElementById(zoneId)?.focus();
+                }}
+              />
+            ))}
+            <li className="flex min-w-0">
+              <FileUpload
+                ref={upload}
+                className="aspect-square min-w-0 flex-1 self-start"
+                labels={{ dropzone: 'Add photos', dropzoneActive: 'Drop to add' }}
+                isDragActive={dragging}
+                zoneProps={drop}
+                inputProps={{
+                  accept: 'image/png,image/jpeg',
+                  multiple: true,
+                  onChange: (event) => {
+                    add(event.target.files);
+                    event.target.value = '';
+                  },
+                }}
+                onBrowse={() => upload.current?.querySelector('input')?.click()}
+              />
+            </li>
+          </ul>
+        </FormField.Control>
+        <FormField.Description>PNG or JPG, up to 20 MB each.</FormField.Description>
+        <FormField.Error>{errors.photos}</FormField.Error>
       </FormField>
     </FormSection>
   );

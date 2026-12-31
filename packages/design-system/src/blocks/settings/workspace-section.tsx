@@ -28,71 +28,74 @@ export function WorkspaceSection({
       <SectionHeader id="settings-workspace-title" title="Workspace" />
 
       <div className="gap-ws-11 flex flex-col">
-        <FormField
-          label="Logo"
-          id="settings-logo-label"
-          helperText="On invoices and e-mails to customers. Square, 256 px or more."
-        >
-          <div
-            role="group"
-            aria-labelledby="settings-logo-label"
-            className="gap-ws-9 flex items-center"
-          >
-            {values.logo ? (
-              <Avatar
-                shape="square"
-                size="xl"
-                src={values.logo}
-                alt={`${values.name} logo`}
-                initials={workspace.initials}
-              />
-            ) : (
-              <Avatar
-                shape="square"
-                size="xl"
-                initials={workspace.initials}
-                color={workspace.color}
-              />
-            )}
-            <div className="gap-ws-5 flex">
-              <Button
-                id="settings-logo"
-                size="sm"
-                variant="secondary"
-                preset="border"
-                onClick={() => fileInput.current?.click()}
-              >
-                {values.logo ? 'Change logo' : 'Upload logo'}
-              </Button>
-              {values.logo && (
+        <FormField>
+          <FormField.Label id="settings-logo-label">Logo</FormField.Label>
+          <FormField.Control asChild>
+            <div
+              role="group"
+              aria-labelledby="settings-logo-label"
+              className="gap-ws-9 flex items-center"
+            >
+              {values.logo ? (
+                <Avatar
+                  shape="square"
+                  size="xl"
+                  src={values.logo}
+                  alt={`${values.name} logo`}
+                  initials={workspace.initials}
+                />
+              ) : (
+                <Avatar
+                  shape="square"
+                  size="xl"
+                  initials={workspace.initials}
+                  color={workspace.color}
+                />
+              )}
+              <div className="gap-ws-5 flex">
                 <Button
+                  id="settings-logo"
                   size="sm"
                   variant="secondary"
-                  preset="ghost"
-                  onClick={() => onChange({ logo: null })}
+                  preset="border"
+                  onClick={() => fileInput.current?.click()}
                 >
-                  Remove
+                  {values.logo ? 'Change logo' : 'Upload logo'}
                 </Button>
-              )}
+                {values.logo && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    preset="ghost"
+                    onClick={() => onChange({ logo: null })}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </div>
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/png,image/jpeg,image/svg+xml"
+                hidden
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (!file) return;
+                  const url = URL.createObjectURL(file);
+                  objectUrls.current.push(url);
+                  onChange({ logo: url });
+                  event.target.value = '';
+                }}
+              />
             </div>
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/png,image/jpeg,image/svg+xml"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                const url = URL.createObjectURL(file);
-                objectUrls.current.push(url);
-                onChange({ logo: url });
-                event.target.value = '';
-              }}
-            />
-          </div>
+          </FormField.Control>
+          <FormField.Description>
+            On invoices and e-mails to customers. Square, 256 px or more.
+          </FormField.Description>
         </FormField>
 
-        <FormField label="Name" htmlFor="settings-name" errorText={errors.name}>
+        <FormField invalid={Boolean(errors.name)}>
+          <FormField.Label htmlFor="settings-name">Name</FormField.Label>
           <TextInput
             id="settings-name"
             size="sm"
@@ -102,14 +105,11 @@ export function WorkspaceSection({
             value={values.name}
             onChange={(event) => onChange({ name: event.target.value })}
           />
+          <FormField.Error>{errors.name}</FormField.Error>
         </FormField>
 
-        <FormField
-          label="URL"
-          htmlFor="settings-slug"
-          helperText="Changing it breaks links people have saved."
-          errorText={errors.slug}
-        >
+        <FormField invalid={Boolean(errors.slug)}>
+          <FormField.Label htmlFor="settings-slug">URL</FormField.Label>
           <TextInput
             id="settings-slug"
             size="sm"
@@ -125,13 +125,12 @@ export function WorkspaceSection({
             <TextInput.Prefix>orbit.app/</TextInput.Prefix>
             <TextInput.Input />
           </TextInput>
+          <FormField.Description>Changing it breaks links people have saved.</FormField.Description>
+          <FormField.Error>{errors.slug}</FormField.Error>
         </FormField>
 
-        <FormField
-          label="Currency"
-          htmlFor="settings-currency"
-          helperText="New deals and revenue reports use it."
-        >
+        <FormField>
+          <FormField.Label htmlFor="settings-currency">Currency</FormField.Label>
           <Select
             id="settings-currency"
             size="sm"
@@ -140,13 +139,11 @@ export function WorkspaceSection({
             value={values.currency}
             onValueChange={(currency) => onChange({ currency })}
           />
+          <FormField.Description>New deals and revenue reports use it.</FormField.Description>
         </FormField>
 
-        <FormField
-          label="Time zone"
-          htmlFor="settings-timeZone"
-          helperText="Reports and the Monday digest follow it."
-        >
+        <FormField>
+          <FormField.Label htmlFor="settings-timeZone">Time zone</FormField.Label>
           <Select
             id="settings-timeZone"
             size="sm"
@@ -156,6 +153,7 @@ export function WorkspaceSection({
             value={values.timeZone}
             onValueChange={(timeZone) => onChange({ timeZone })}
           />
+          <FormField.Description>Reports and the Monday digest follow it.</FormField.Description>
         </FormField>
       </div>
     </section>

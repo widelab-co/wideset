@@ -2,7 +2,7 @@ import * as SliderPrimitive from '@radix-ui/react-slider';
 import { useState } from 'react';
 import { cn } from 'src/lib/utils';
 
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import type { SliderProps, SliderWithVariants } from './Slider.types';
 import { SliderLabel } from './SliderLabel';
 import { SliderThumb } from './SliderThumb';
@@ -28,6 +28,7 @@ const Slider = (({
   'aria-invalid': ariaInvalid,
   ...props
 }: SliderProps) => {
+  const controlPart = useFormFieldControlPart();
   const fieldAria = useFormFieldControl({
     'aria-describedby': ariaDescribedBy,
     'aria-invalid': ariaInvalid,
@@ -58,6 +59,7 @@ const Slider = (({
     <div
       ref={ref}
       data-slot="slider"
+      {...controlPart}
       className={cn(isSideLayout && 'gap-ws-9 flex items-center', className)}
     >
       {isLeftLabelVisible && <SliderLabel>{min}</SliderLabel>}

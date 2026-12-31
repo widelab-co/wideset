@@ -1,8 +1,8 @@
 /**
  * Primary is the default. Danger marks a choice that failed validation, such as a required field
- * left empty on submit; put the reason in the FormField's `errorText`, which the field links to
- * the control with `aria-describedby`, because the red border alone does not reach screen reader
- * users.
+ * left empty on submit; put the reason in `FormField.Error` on a FormField with `invalid`, which
+ * the field links to the control with `aria-describedby`, because the red border alone does not
+ * reach screen reader users.
  */
 import { Select } from '@wideset/react';
 

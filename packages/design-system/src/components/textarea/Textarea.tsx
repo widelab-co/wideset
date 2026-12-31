@@ -1,7 +1,11 @@
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useFormFieldControl } from '../form-field/FormField.context';
+import {
+  useFormFieldControl,
+  useFormFieldControlId,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import type { TextareaProps } from './Textarea.types';
 import {
   textareaMotionVariants,
@@ -21,6 +25,8 @@ const Textarea = ({
   ...props
 }: TextareaProps) => {
   const motion = useDefaultMotion(defaultMotion);
+  const id = useFormFieldControlId(props.id);
+  const controlPart = useFormFieldControlPart();
   const fieldAria = useFormFieldControl({
     'aria-describedby': props['aria-describedby'],
     'aria-invalid': props['aria-invalid'] ?? (variant === 'danger' || undefined),
@@ -31,6 +37,7 @@ const Textarea = ({
   return (
     <div
       data-slot="textarea"
+      {...controlPart}
       className={cn(
         textareaWrapperVariants({ size, disabled, variant, resize }),
         textareaMotionVariants({ enabled: motion }),
@@ -44,6 +51,7 @@ const Textarea = ({
         disabled={disabled}
         ref={ref}
         {...props}
+        id={id}
         {...fieldAria}
         className={cn(textareaVariants({ size }), widthClass, contentClassName)}
       />

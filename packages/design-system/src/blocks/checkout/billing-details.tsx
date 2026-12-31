@@ -92,24 +92,35 @@ export function BillingDetails({ details, onChange }: BillingDetailsProps) {
   return (
     <form noValidate onSubmit={save} className="gap-ws-11 flex flex-col">
       <div className="gap-ws-9 grid grid-cols-2 items-start">
-        <FormField label="Company" htmlFor={`${id}-company`} errorText={errors.company}>
+        <FormField invalid={Boolean(errors.company)}>
+          <FormField.Label htmlFor={`${id}-company`}>Company</FormField.Label>
           <TextInput {...text('company')} ref={firstField} autoComplete="organization" />
+          <FormField.Error>{errors.company}</FormField.Error>
         </FormField>
-        <FormField label="VAT number" htmlFor={`${id}-vatNumber`} errorText={errors.vatNumber}>
+        <FormField invalid={Boolean(errors.vatNumber)}>
+          <FormField.Label htmlFor={`${id}-vatNumber`}>VAT number</FormField.Label>
           <TextInput {...text('vatNumber')} autoComplete="off" placeholder="GB 123 4567 89" />
+          <FormField.Error>{errors.vatNumber}</FormField.Error>
         </FormField>
       </div>
-      <FormField label="Address" htmlFor={`${id}-address`} errorText={errors.address}>
+      <FormField invalid={Boolean(errors.address)}>
+        <FormField.Label htmlFor={`${id}-address`}>Address</FormField.Label>
         <TextInput {...text('address')} autoComplete="street-address" />
+        <FormField.Error>{errors.address}</FormField.Error>
       </FormField>
       <div className="gap-ws-9 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,2fr)] items-start">
-        <FormField label="City" htmlFor={`${id}-city`} errorText={errors.city}>
+        <FormField invalid={Boolean(errors.city)}>
+          <FormField.Label htmlFor={`${id}-city`}>City</FormField.Label>
           <TextInput {...text('city')} autoComplete="address-level2" />
+          <FormField.Error>{errors.city}</FormField.Error>
         </FormField>
-        <FormField label="Postal code" htmlFor={`${id}-postalCode`} errorText={errors.postalCode}>
+        <FormField invalid={Boolean(errors.postalCode)}>
+          <FormField.Label htmlFor={`${id}-postalCode`}>Postal code</FormField.Label>
           <TextInput {...text('postalCode')} autoComplete="postal-code" />
+          <FormField.Error>{errors.postalCode}</FormField.Error>
         </FormField>
-        <FormField label="Country" htmlFor={`${id}-country`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-country`}>Country</FormField.Label>
           <Select
             id={`${id}-country`}
             name="country"

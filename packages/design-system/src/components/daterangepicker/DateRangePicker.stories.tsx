@@ -268,18 +268,10 @@ export const Composition: Story = {
     },
   },
   render: (args: DateRangePickerProps) => (
-    <FormField
-      label="Travel dates"
-      htmlFor="travel-dates"
-      helperText="Select your departure and return dates."
-      helperTextId="travel-help"
-    >
-      <DateRangePicker
-        className="w-72"
-        {...args}
-        id="travel-dates"
-        aria-describedby="travel-help"
-      />
+    <FormField>
+      <FormField.Label htmlFor="travel-dates">Travel dates</FormField.Label>
+      <DateRangePicker className="w-72" {...args} id="travel-dates" />
+      <FormField.Description>Select your departure and return dates.</FormField.Description>
     </FormField>
   ),
   args: {

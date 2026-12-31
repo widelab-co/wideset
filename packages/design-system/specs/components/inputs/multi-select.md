@@ -85,7 +85,7 @@ Open state: `open` / `defaultOpen` / `onOpenChange`; `modal` blocks the page whi
   set `disabled` on that option instead.
 - Search with no match shows `noResultsLabel` ("No results found").
 - Danger: set it after submit or blur ("choose at least one"); the reason goes in `FormField`'s
-  `errorText`.
+  `FormField.Error`.
 
 ## Content
 
@@ -94,7 +94,8 @@ Open state: `open` / `defaultOpen` / `onOpenChange`; `modal` blocks the page whi
 
 ## Accessibility
 
-- Name it: `FormField` `htmlFor` + `id` on MultiSelect (it lands on the trigger), or `aria-label`.
+- Name it with `FormField.Label`, which links to it without an `id`, or with `aria-label`. With
+  `MultiSelect.Trigger`, set `htmlFor` on the label and the same `id` on the trigger.
 - Options are menu checkbox items: Space or Enter toggles, arrows move, the menu stays open.
 
 ## Do / Don't

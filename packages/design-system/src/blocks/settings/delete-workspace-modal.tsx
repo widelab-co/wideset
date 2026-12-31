@@ -44,7 +44,10 @@ export function DeleteWorkspaceModal({
           </Modal.Description>
         </Modal.Header>
         <Modal.Body>
-          <FormField label={`To confirm, type “${workspaceName}”`} htmlFor={inputId}>
+          <FormField>
+            <FormField.Label
+              htmlFor={inputId}
+            >{`To confirm, type “${workspaceName}”`}</FormField.Label>
             <TextInput
               id={inputId}
               size="sm"

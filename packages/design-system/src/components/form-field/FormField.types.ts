@@ -1,37 +1,61 @@
 import type { VariantProps } from 'class-variance-authority';
-import type { ReactNode, Ref } from 'react';
+import type { ComponentProps, FC, HTMLAttributes, Ref } from 'react';
 
-import type { FieldLabelProps } from '../field-label/FieldLabel.types';
+import type { FieldLabelProps, FieldLabelTooltipProps } from '../field-label/FieldLabel.types';
 import type { formFieldVariants } from './FormField.variants';
+import type { FormFieldAside } from './FormFieldAside';
+import type { FormFieldControl } from './FormFieldControl';
+import type { FormFieldDescription } from './FormFieldDescription';
+import type { FormFieldError } from './FormFieldError';
+import type { FormFieldLabel } from './FormFieldLabel';
+import type { FormFieldLabelSuffix } from './FormFieldLabelSuffix';
+import type { FormFieldTooltip } from './FormFieldTooltip';
 
 /** A labeled field wrapper with helper and validation text. */
-export type FormFieldProps = VariantProps<typeof formFieldVariants> & {
-  /** The control. Wideset controls in it, and a single plain element, are linked to the helper or error text. */
-  children: ReactNode;
-  /** Additional classes added to the root element. */
-  className?: string;
-  /** Wrapper element. Use `fieldset` to label a group of related controls. */
-  WrapperComponent?: 'div' | 'fieldset';
-  /** Validation message displayed in place of helper text when provided. */
-  errorText?: string;
-  /** Supporting text displayed when there is no error message. */
-  helperText?: string;
-  /** Id of the helper or error text. Generated when omitted. */
-  helperTextId?: string;
-  /**
-   * Field label content. Connect it to the control with matching IDs.
-   * Pass `null` when the control supplies its own label and needs helper or error text.
-   */
-  label: ReactNode;
-  /** Quiet text after the label, such as "(optional)". */
-  suffix?: string;
-  /** Extra explanation behind an info button next to the label. */
-  tooltip?: ReactNode;
-  /** Accessible name of the tooltip button. Defaults to `'More information'`. */
-  tooltipAriaLabel?: string;
-  /** Quiet content at the far end of the label row, such as a counter or a link. */
-  aside?: ReactNode;
-} & Omit<FieldLabelProps, 'children' | 'className' | 'ref'> & {
-    /** Ref to the rendered element: the `div`, or the `fieldset` when `WrapperComponent` is `fieldset`. */
+export type FormFieldProps = HTMLAttributes<HTMLDivElement | HTMLFieldSetElement> &
+  VariantProps<typeof formFieldVariants> & {
+    /** Shows `FormField.Error` in place of `FormField.Description` and marks the control invalid. */
+    invalid?: boolean;
+    /** Use a fieldset for a group of related controls. Defaults to div. */
+    WrapperComponent?: 'div' | 'fieldset';
+    /** Ref to the root `div` or `fieldset`. */
     ref?: Ref<HTMLDivElement | HTMLFieldSetElement>;
   };
+
+export type FormFieldLabelProps = Omit<FieldLabelProps, 'htmlFor'> & {
+  /**
+   * ID of the control. Leave it out, and the control's `id` too, for a `TextInput`, `Textarea`,
+   * `Select`, `MultiSelect`, `DatePicker`, `DateRangePicker`, `TimePicker` or the element inside `FormField.Control` with `asChild`: the first one
+   * in the field takes the field's id. Set both or neither: `htmlFor` alone points at nothing. A
+   * label with an `id` (for `aria-labelledby` on custom content) gets no `for`.
+   */
+  htmlFor?: string;
+};
+export type FormFieldLabelSuffixProps = ComponentProps<'span'>;
+export type FormFieldTooltipProps = FieldLabelTooltipProps;
+export type FormFieldAsideProps = ComponentProps<'div'>;
+export type FormFieldDescriptionProps = Omit<ComponentProps<'span'>, 'id'>;
+export type FormFieldErrorProps = Omit<ComponentProps<'span'>, 'id'>;
+
+export type FormFieldControlProps = HTMLAttributes<HTMLDivElement> & {
+  /**
+   * Hand the field's control id, `aria-describedby` and `aria-invalid` to the one child element:
+   * a native input or a custom control. The child's own `id` is kept for the label, and its own
+   * `aria-describedby` is kept next to the field's message. Without it, the part is a `div` that
+   * holds controls of your own layout, and the Wideset controls inside link to the field
+   * themselves.
+   */
+  asChild?: boolean;
+  /** Ref to the rendered `div`, or with `asChild` to the child element. */
+  ref?: Ref<HTMLElement>;
+};
+
+export type FormFieldWithSubComponents = FC<FormFieldProps> & {
+  Label: typeof FormFieldLabel;
+  Control: typeof FormFieldControl;
+  LabelSuffix: typeof FormFieldLabelSuffix;
+  Tooltip: typeof FormFieldTooltip;
+  Aside: typeof FormFieldAside;
+  Description: typeof FormFieldDescription;
+  Error: typeof FormFieldError;
+};

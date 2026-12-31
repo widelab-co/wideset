@@ -73,7 +73,8 @@ export function InviteDialog({
         </Modal.Header>
         <Modal.Body>
           <form id={id} noValidate onSubmit={send} className="gap-ws-11 flex flex-col">
-            <FormField label="E-mail" htmlFor={`${id}-email`} errorText={tried ? error : undefined}>
+            <FormField invalid={tried && Boolean(error)}>
+              <FormField.Label htmlFor={`${id}-email`}>E-mail</FormField.Label>
               <TextInput
                 id={`${id}-email`}
                 type="email"
@@ -83,12 +84,10 @@ export function InviteDialog({
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
               />
+              <FormField.Error>{error}</FormField.Error>
             </FormField>
-            <FormField
-              label="Role"
-              htmlFor={`${id}-role`}
-              helperText={ROLES.find((option) => option.value === role)!.hint}
-            >
+            <FormField>
+              <FormField.Label htmlFor={`${id}-role`}>Role</FormField.Label>
               <Select
                 id={`${id}-role`}
                 className="w-full"
@@ -96,6 +95,9 @@ export function InviteDialog({
                 value={role}
                 onValueChange={(value) => setRole(value as Role)}
               />
+              <FormField.Description>
+                {ROLES.find((option) => option.value === role)!.hint}
+              </FormField.Description>
             </FormField>
           </form>
         </Modal.Body>

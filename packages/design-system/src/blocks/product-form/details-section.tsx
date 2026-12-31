@@ -23,7 +23,10 @@ export function DetailsSection({ id, draft, errors, onChange }: DetailsSectionPr
       title="Details"
       description="What customers read about it, in lists and on its page."
     >
-      <FormField label="Name" htmlFor={`${id}-name`} required errorText={errors.name}>
+      <FormField invalid={Boolean(errors.name)}>
+        <FormField.Label htmlFor={`${id}-name`} required>
+          Name
+        </FormField.Label>
         <TextInput
           id={`${id}-name`}
           name="name"
@@ -34,12 +37,10 @@ export function DetailsSection({ id, draft, errors, onChange }: DetailsSectionPr
           value={draft.name}
           onChange={(event) => onChange({ name: event.target.value })}
         />
+        <FormField.Error>{errors.name}</FormField.Error>
       </FormField>
-      <FormField
-        label="Short description"
-        htmlFor={`${id}-summary`}
-        helperText="One line under the name in lists and on quotes."
-      >
+      <FormField>
+        <FormField.Label htmlFor={`${id}-summary`}>Short description</FormField.Label>
         <TextInput
           id={`${id}-summary`}
           name="summary"
@@ -49,16 +50,19 @@ export function DetailsSection({ id, draft, errors, onChange }: DetailsSectionPr
           value={draft.summary}
           onChange={(event) => onChange({ summary: event.target.value })}
         />
+        <FormField.Description>
+          One line under the name in lists and on quotes.
+        </FormField.Description>
       </FormField>
-      <FormField
-        label="Description"
-        htmlFor={`${id}-description`}
-        aside={
-          <span className="tabular-nums">
-            {formatCount(draft.description.length)} / {formatCount(DESCRIPTION_LIMIT)}
-          </span>
-        }
-      >
+      <FormField>
+        <FormField.Label htmlFor={`${id}-description`}>Description</FormField.Label>
+        <FormField.Aside>
+          {
+            <span className="tabular-nums">
+              {formatCount(draft.description.length)} / {formatCount(DESCRIPTION_LIMIT)}
+            </span>
+          }
+        </FormField.Aside>
         <Textarea
           id={`${id}-description`}
           name="description"
@@ -70,7 +74,8 @@ export function DetailsSection({ id, draft, errors, onChange }: DetailsSectionPr
         />
       </FormField>
       <div className="gap-ws-9 grid grid-cols-2">
-        <FormField label="Category" htmlFor={`${id}-category`}>
+        <FormField>
+          <FormField.Label htmlFor={`${id}-category`}>Category</FormField.Label>
           <Select
             id={`${id}-category`}
             name="category"

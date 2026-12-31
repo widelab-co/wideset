@@ -69,16 +69,8 @@ export function SsoForm() {
         aria-label="Single sign-on"
         className="gap-ws-12 flex flex-col"
       >
-        <FormField
-          label="Work e-mail"
-          htmlFor={`${id}-email`}
-          helperText={
-            connection
-              ? `${connection.workspace} uses ${connection.provider}: continue to sign in.`
-              : 'We’ll find your company’s sign-in page.'
-          }
-          errorText={error}
-        >
+        <FormField invalid={Boolean(error)}>
+          <FormField.Label htmlFor={`${id}-email`}>Work e-mail</FormField.Label>
           <TextInput
             id={`${id}-email`}
             name="email"
@@ -95,6 +87,12 @@ export function SsoForm() {
               setError(undefined);
             }}
           />
+          <FormField.Description>
+            {connection
+              ? `${connection.workspace} uses ${connection.provider}: continue to sign in.`
+              : 'We’ll find your company’s sign-in page.'}
+          </FormField.Description>
+          <FormField.Error>{error}</FormField.Error>
         </FormField>
         <Button type="submit" size="lg" className="w-full">
           {connection ? `Continue with ${connection.provider}` : 'Continue with SSO'}

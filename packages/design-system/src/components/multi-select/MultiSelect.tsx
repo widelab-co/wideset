@@ -15,6 +15,7 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
 import { DropdownMenu } from '../dropdown/DropdownMenu';
+import { useFormFieldControlPart } from '../form-field/FormField.context';
 import { Search } from '../search/Search';
 import { Select } from '../select/Select';
 import { SelectContext } from '../select/Select.context';
@@ -84,6 +85,7 @@ export const MultiSelect = function MultiSelect({
   ...triggerProps
 }: MultiSelectProps) {
   const motion = useDefaultMotion(defaultMotion);
+  const controlPart = useFormFieldControlPart();
   const isControlled = value !== undefined;
   const isOpenControlled = open !== undefined;
 
@@ -283,7 +285,7 @@ export const MultiSelect = function MultiSelect({
           {children}
         </DropdownMenu>
       ) : (
-        <div data-slot="multi-select" className="flex w-full items-center">
+        <div data-slot="multi-select" {...controlPart} className="flex w-full items-center">
           <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
             <DropdownMenu.Trigger asChild>
               <SelectTrigger

@@ -1,6 +1,10 @@
 import { cn } from 'src/lib/utils';
 
-import { FormFieldControlReset, useFormFieldControl } from '../form-field/FormField.context';
+import {
+  FormFieldControlReset,
+  useFormFieldControl,
+  useFormFieldControlPart,
+} from '../form-field/FormField.context';
 import type { CheckboxGroupProps } from './Checkbox.types';
 
 const CheckboxGroup = ({
@@ -11,6 +15,7 @@ const CheckboxGroup = ({
   ...props
 }: CheckboxGroupProps) => {
   const fieldAria = useFormFieldControl(props);
+  const controlPart = useFormFieldControlPart();
   return (
     <div
       ref={ref}
@@ -21,6 +26,7 @@ const CheckboxGroup = ({
       )}
       role="group"
       data-slot="checkbox-group"
+      {...controlPart}
       {...props}
       {...fieldAria}
     >

@@ -29,14 +29,16 @@ export default function CardDivider() {
             className="gap-ws-11 flex flex-col"
             onSubmit={(event) => event.preventDefault()}
           >
-            <FormField label="Full name" htmlFor="card-billing-name">
+            <FormField>
+              <FormField.Label htmlFor="card-billing-name">Full name</FormField.Label>
               <TextInput
                 id="card-billing-name"
                 placeholder="e.g. Anna Kowalska"
                 autoComplete="name"
               />
             </FormField>
-            <FormField label="Email address" htmlFor="card-billing-email">
+            <FormField>
+              <FormField.Label htmlFor="card-billing-email">Email address</FormField.Label>
               <TextInput
                 id="card-billing-email"
                 type="email"

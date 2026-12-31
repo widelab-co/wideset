@@ -28,11 +28,13 @@ storybook: form-radiobutton-radiobuttongroup--default
 ## Anatomy
 
 ```tsx
-<FormField label="Payment method" WrapperComponent="fieldset" helperText="Select one option">
+<FormField WrapperComponent="fieldset">
+  <FormField.Label>Payment method</FormField.Label>
   <RadioButtonGroup aria-label="Payment method" defaultValue="card">
     <RadioButton value="card" label="Card" />
     <RadioButton value="bank-transfer" label="Bank transfer" />
   </RadioButtonGroup>
+  <FormField.Description>Select one option</FormField.Description>
 </FormField>
 ```
 

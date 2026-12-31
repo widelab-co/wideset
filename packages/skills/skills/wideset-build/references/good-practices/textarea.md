@@ -16,8 +16,10 @@
 
 ```tsx
 // Do
-<FormField label="Reason" htmlFor="reason" errorText="Tell us why you are leaving.">
+<FormField invalid>
+  <FormField.Label htmlFor="reason">Reason</FormField.Label>
   <Textarea id="reason" variant="danger" required />
+  <FormField.Error>Tell us why you are leaving.</FormField.Error>
 </FormField>
 
 // Don't: a one-line value in a textarea

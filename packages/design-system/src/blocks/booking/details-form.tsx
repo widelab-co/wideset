@@ -34,13 +34,10 @@ export function DetailsForm({ initial, onBack, onBook }: DetailsFormProps) {
 
   return (
     <form noValidate onSubmit={submit} className="gap-ws-11 flex flex-col">
-      <FormField
-        label="Agenda"
-        htmlFor={agendaId}
-        required
-        helperText="One topic a line. It goes in the invitation."
-        errorText={error}
-      >
+      <FormField invalid={Boolean(error)}>
+        <FormField.Label htmlFor={agendaId} required>
+          Agenda
+        </FormField.Label>
         <Textarea
           id={agendaId}
           size="sm"
@@ -52,9 +49,12 @@ export function DetailsForm({ initial, onBack, onBook }: DetailsFormProps) {
             if (error) setError(undefined);
           }}
         />
+        <FormField.Description>One topic a line. It goes in the invitation.</FormField.Description>
+        <FormField.Error>{error}</FormField.Error>
       </FormField>
 
-      <FormField label="Who else to invite" htmlFor={guestsId}>
+      <FormField>
+        <FormField.Label htmlFor={guestsId}>Who else to invite</FormField.Label>
         <MultiSelect
           id={guestsId}
           size="sm"
@@ -68,7 +68,10 @@ export function DetailsForm({ initial, onBack, onBook }: DetailsFormProps) {
         />
       </FormField>
 
-      <FormField label={`Note to ${firstName}`} htmlFor={noteId} suffix="Optional">
+      <FormField>
+        <FormField.Label htmlFor={noteId}>
+          {`Note to ${firstName}`} <FormField.LabelSuffix>Optional</FormField.LabelSuffix>
+        </FormField.Label>
         <Textarea
           id={noteId}
           size="sm"

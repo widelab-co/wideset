@@ -5,7 +5,7 @@ import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import { Popup } from '../popup/Popup';
 import {
   selectClearButtonIconVariants,
@@ -55,6 +55,7 @@ const ComboBoxTrigger = ({
   const motion = useDefaultMotion(defaultMotion ?? context.motion);
   const internalInputRef = useRef<HTMLInputElement>(null);
   const isOpen = open ?? context.open;
+  const controlPart = useFormFieldControlPart();
   const fieldAria = useFormFieldControl({
     'aria-describedby': ariaDescribedBy,
     'aria-invalid': ariaInvalid,
@@ -134,6 +135,7 @@ const ComboBoxTrigger = ({
           ref={ref}
           id={id}
           data-slot="combo-box-trigger"
+          {...controlPart}
           role={isOpen ? undefined : 'combobox'}
           {...(isOpen
             ? {

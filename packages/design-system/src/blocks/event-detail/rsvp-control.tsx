@@ -135,11 +135,8 @@ export function RsvpControl({ answer, onAnswer, email, answerBy }: RsvpControlPr
             </SegmentedControl>
 
             {askDiet ? (
-              <FormField
-                label="Dietary needs"
-                htmlFor={dietId}
-                helperText="Optional. The kitchen plans the food from it."
-              >
+              <FormField>
+                <FormField.Label htmlFor={dietId}>Dietary needs</FormField.Label>
                 <Select
                   id={dietId}
                   size="sm"
@@ -149,6 +146,9 @@ export function RsvpControl({ answer, onAnswer, email, answerBy }: RsvpControlPr
                   value={diet}
                   onValueChange={setDiet}
                 />
+                <FormField.Description>
+                  Optional. The kitchen plans the food from it.
+                </FormField.Description>
               </FormField>
             ) : null}
 

@@ -7,7 +7,7 @@ import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
-import { useFormFieldControl } from '../form-field/FormField.context';
+import { useFormFieldControl, useFormFieldControlPart } from '../form-field/FormField.context';
 import { SwitchContext } from './Switch.context';
 import type { SwitchProps, SwitchWithVariants } from './Switch.types';
 import {
@@ -56,6 +56,7 @@ const Switch = (({
     [...new Set([...(ariaDescribedBy?.split(/\s+/) ?? []), partDescriptionId])]
       .filter(Boolean)
       .join(' ') || undefined;
+  const controlPart = useFormFieldControlPart();
   const fieldAria = useFormFieldControl({
     'aria-describedby': describedBy,
     'aria-invalid': props['aria-invalid'],
@@ -78,6 +79,7 @@ const Switch = (({
       id={switchId}
       disabled={disabled}
       data-slot="switch"
+      {...controlPart}
       {...props}
       {...fieldAria}
     >
@@ -100,7 +102,7 @@ const Switch = (({
       }}
     >
       {label ? (
-        <Label.Root htmlFor={switchId} className={containerClassName}>
+        <Label.Root htmlFor={switchId} {...controlPart} className={containerClassName}>
           {switchRoot}
           <span
             data-slot="switch-label"
@@ -113,7 +115,7 @@ const Switch = (({
           </span>
         </Label.Root>
       ) : (
-        <div className={containerClassName}>
+        <div {...controlPart} className={containerClassName}>
           {switchRoot}
           {children && <div className="gap-ws-3 flex flex-col">{children}</div>}
         </div>

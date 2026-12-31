@@ -56,12 +56,11 @@ export function RequestAccess() {
         </div>
       ) : (
         <form onSubmit={send} className="gap-ws-12 flex flex-col">
-          <FormField
-            label={`Message to ${owner.firstName}`}
-            suffix="(optional)"
-            htmlFor={messageId}
-            helperText={`A reason helps ${owner.firstName} decide.`}
-          >
+          <FormField>
+            <FormField.Label htmlFor={messageId}>
+              {`Message to ${owner.firstName}`}{' '}
+              <FormField.LabelSuffix>(optional)</FormField.LabelSuffix>
+            </FormField.Label>
             <Textarea
               id={messageId}
               size="sm"
@@ -70,6 +69,7 @@ export function RequestAccess() {
               onChange={(event) => setMessage(event.target.value)}
               placeholder="I’m preparing the Q4 board pack…"
             />
+            <FormField.Description>{`A reason helps ${owner.firstName} decide.`}</FormField.Description>
           </FormField>
           <div className="gap-ws-5 flex justify-end">
             {back}

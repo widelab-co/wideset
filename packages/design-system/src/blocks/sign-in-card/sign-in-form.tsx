@@ -50,7 +50,8 @@ export function SignInForm() {
       <h1 id={`${id}-title`} className="typography-title-md text-ws-static-strong mb-ws-5">
         Sign in to Wideset
       </h1>
-      <FormField label="E-mail or username" htmlFor={`${id}-username`} errorText={errors.username}>
+      <FormField invalid={Boolean(errors.username)}>
+        <FormField.Label htmlFor={`${id}-username`}>E-mail or username</FormField.Label>
         <TextInput
           id={`${id}-username`}
           name="username"
@@ -64,8 +65,10 @@ export function SignInForm() {
           // eslint-disable-next-line jsx-a11y/no-autofocus -- the screen has one task, and it starts here
           autoFocus
         />
+        <FormField.Error>{errors.username}</FormField.Error>
       </FormField>
-      <FormField label="Password" htmlFor={`${id}-password`} errorText={errors.password}>
+      <FormField invalid={Boolean(errors.password)}>
+        <FormField.Label htmlFor={`${id}-password`}>Password</FormField.Label>
         <TextInput
           id={`${id}-password`}
           name="password"
@@ -76,6 +79,7 @@ export function SignInForm() {
           variant={errors.password ? 'danger' : 'primary'}
           onChange={() => clear('password')}
         />
+        <FormField.Error>{errors.password}</FormField.Error>
       </FormField>
       <Checkbox name="remember" label="Keep me signed in" />
       <Button type="submit" size="lg" className="w-full">

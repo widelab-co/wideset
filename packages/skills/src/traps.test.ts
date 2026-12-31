@@ -58,15 +58,19 @@ const SNIPPETS: Record<string, { wrong: string; right: string }> = {
     right: `<Select clearable placeholder="No manager" options={[{ value: 'ada', label: 'Ada' }]} />`,
   },
   'checkbox-group-field': {
-    wrong: `<FormField label="Notify me by"><Checkbox label="Email" /><Checkbox label="SMS" /></FormField>`,
-    right: `<FormField label="Notify me by" id="notify"><CheckboxGroup aria-labelledby="notify"><Checkbox label="Email" /></CheckboxGroup></FormField>`,
+    wrong: `<FormField><FormField.Label>Notify me by</FormField.Label><Checkbox label="Email" /><Checkbox label="SMS" /></FormField>`,
+    right: `<FormField WrapperComponent="fieldset"><FormField.Label id="notify">Notify me by</FormField.Label><CheckboxGroup aria-labelledby="notify"><Checkbox label="Email" /></CheckboxGroup></FormField>`,
   },
   'composed-select-field': {
-    wrong: `<FormField label="Country" htmlFor="country" helperText="Where we ship">
+    wrong: `<FormField>
+      <FormField.Label htmlFor="country">Country</FormField.Label>
       <Select id="country"><Select.Trigger><Select.Value /></Select.Trigger><Select.Content /></Select>
+      <FormField.Description>Where we ship</FormField.Description>
     </FormField>`,
-    right: `<FormField label="Country" htmlFor="country" helperText="Where we ship" helperTextId="country-help">
-      <Select><Select.Trigger id="country" aria-describedby="country-help"><Select.Value /></Select.Trigger><Select.Content /></Select>
+    right: `<FormField>
+      <FormField.Label htmlFor="country">Country</FormField.Label>
+      <Select><Select.Trigger id="country"><Select.Value /></Select.Trigger><Select.Content /></Select>
+      <FormField.Description>Where we ship</FormField.Description>
     </FormField>`,
   },
   'tile-selectable': {
@@ -120,6 +124,15 @@ describe('traps', () => {
 
   it('rejects an unknown trap', () => {
     expect(() => checkTraps('<div />', ['nope'])).toThrow(/unknown/);
+  });
+
+  it('accepts a composed Select that its label links to by itself', () => {
+    const field = (label: string) =>
+      `<FormField>${label}<Select><Select.Trigger /><Select.Content /></Select></FormField>`;
+    const check = (label: string) => checkTraps(field(label), ['composed-select-field']);
+    expect(check('<FormField.Label>Country</FormField.Label>')).toEqual([]);
+    expect(check('<FormField.Label id="country">Country</FormField.Label>')).toHaveLength(1);
+    expect(check('')).toHaveLength(1);
   });
 });
 

@@ -24,7 +24,8 @@ export function RegionSection({
       description="The language Orbit uses, and how it writes times, dates and amounts."
     >
       <div className="gap-ws-11 flex flex-col">
-        <FormField label="Language" htmlFor="account-language">
+        <FormField>
+          <FormField.Label htmlFor="account-language">Language</FormField.Label>
           <Select
             id="account-language"
             size="sm"
@@ -35,11 +36,8 @@ export function RegionSection({
           />
         </FormField>
 
-        <FormField
-          label="Time zone"
-          htmlFor="account-timeZone"
-          helperText="Due dates, reminders and the Monday digest follow it."
-        >
+        <FormField>
+          <FormField.Label htmlFor="account-timeZone">Time zone</FormField.Label>
           <Select
             id="account-timeZone"
             size="sm"
@@ -49,13 +47,13 @@ export function RegionSection({
             value={values.timeZone}
             onValueChange={(timeZone) => onChange({ timeZone })}
           />
+          <FormField.Description>
+            Due dates, reminders and the Monday digest follow it.
+          </FormField.Description>
         </FormField>
 
-        <FormField
-          label="Date and number format"
-          htmlFor="account-format"
-          helperText={`Now reads ${example.when}; an amount reads ${example.amount}.`}
-        >
+        <FormField>
+          <FormField.Label htmlFor="account-format">Date and number format</FormField.Label>
           <Select
             id="account-format"
             size="sm"
@@ -64,6 +62,7 @@ export function RegionSection({
             value={values.format}
             onValueChange={(format) => onChange({ format })}
           />
+          <FormField.Description>{`Now reads ${example.when}; an amount reads ${example.amount}.`}</FormField.Description>
         </FormField>
       </div>
     </SettingsSection>

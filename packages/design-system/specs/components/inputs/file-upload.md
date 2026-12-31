@@ -77,11 +77,11 @@ the hidden input lives elsewhere; normally set `type` on `FileUpload` instead.
 - Drag active: the label changes to "Drop files here" and the Browse button steps aside.
 - Disabled: out of the tab order, ignores the pointer and drops; the hidden input is disabled too.
 - No error state on FileUpload itself. A rejected or failed file is a `FileItem` with `error`; a
-  rule for the whole field ("attach at least one file") goes in `FormField`'s `errorText`.
+  rule for the whole field ("attach at least one file") goes in `FormField.Error`.
 
 ## Content
 
-- Say the accepted types and the size limit next to the zone (`FormField` `helperText`):
+- Say the accepted types and the size limit next to the zone (`FormField.Description`):
   "PDF, PNG or JPG, up to 10 MB."
 - Keep the default labels short if you translate them; they are instructions, not titles.
 
