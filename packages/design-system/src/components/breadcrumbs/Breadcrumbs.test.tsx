@@ -1,5 +1,6 @@
 import { RiAlertFill, RiCalendarLine, RiInformationFill } from '@remixicon/react';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type React from 'react';
 import { Fragment } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -379,6 +380,40 @@ describe('Breadcrumbs', () => {
 
       expect(screen.getByRole('button', { current: 'page' })).toHaveAttribute('tabindex', '0');
     });
+
+    it('should open a menu whose trigger is inside an item with aria-disabled={false}', async () => {
+      const user = userEvent.setup();
+      render(
+        <Breadcrumbs>
+          <DropdownMenu>
+            <Breadcrumbs.Item asChild aria-disabled={false}>
+              <DropdownMenu.Trigger>Project</DropdownMenu.Trigger>
+            </Breadcrumbs.Item>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item>Other project</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Breadcrumbs>,
+      );
+      await user.click(screen.getByRole('button', { name: 'Project' }));
+
+      expect(screen.getByRole('menuitem', { name: 'Other project' })).toBeInTheDocument();
+    });
+
+    it.each([{ 'aria-haspopup': 'false' }, { 'aria-disabled': 'true' }] as const)(
+      'should keep the current page out of the tab order with %o',
+      (props) => {
+        render(
+          <Breadcrumbs>
+            <Breadcrumbs.Item {...props}>Current</Breadcrumbs.Item>
+          </Breadcrumbs>,
+        );
+
+        const current = screen.getByRole('button', { current: 'page' });
+        expect(current).toHaveAttribute('tabindex', '-1');
+        expect(current).toHaveClass('wds-disabled');
+      },
+    );
 
     it('should leave the list item and current page to a component that is not a part', () => {
       render(

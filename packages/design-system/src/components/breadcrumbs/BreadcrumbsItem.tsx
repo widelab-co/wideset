@@ -20,7 +20,8 @@ const BreadcrumbsItem = ({
   ...itemProps
 }: BreadcrumbsItemProps) => {
   const entry = useBreadcrumbsEntry();
-  const opensPopup = Boolean(itemProps['aria-haspopup']);
+  const popup = itemProps['aria-haspopup'];
+  const opensPopup = Boolean(popup) && popup !== 'false';
   const props = entry?.isCurrent
     ? {
         ...itemProps,
@@ -28,10 +29,11 @@ const BreadcrumbsItem = ({
         'aria-disabled': itemProps['aria-disabled'] ?? !opensPopup,
       }
     : itemProps;
+  const isDisabled = props['aria-disabled'] === true || props['aria-disabled'] === 'true';
   const motion = useDefaultMotion(defaultMotion);
   const composedItemClassName = cn(
     'outline-ws-dynamic-primary-strong-default typography-caption-md h-ws-forms-sm min-h-ws-forms-sm rounded-ws-control-lg bg-ws-dynamic-secondary-alpha-default text-ws-static-subtle gap-ws-3 px-ws-5 flex items-center',
-    props['aria-disabled'] === true
+    isDisabled
       ? 'text-ws-static-base wds-disabled'
       : 'focus-visible:wds-focus-visible hover:bg-ws-dynamic-secondary-alpha-hover focus-visible:bg-ws-dynamic-secondary-alpha-hover active:bg-ws-dynamic-secondary-alpha-pressed cursor-pointer',
     !asChild && breadcrumbsItemLabelInsetClassName,
@@ -43,7 +45,7 @@ const BreadcrumbsItem = ({
     'data-slot': 'breadcrumbs-item',
     className: composedItemClassName,
     ...props,
-    tabIndex: props['aria-disabled'] === true ? -1 : (props.tabIndex ?? 0),
+    tabIndex: isDisabled ? -1 : (props.tabIndex ?? 0),
   };
 
   const item = asChild ? (

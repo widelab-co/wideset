@@ -34,9 +34,11 @@
 - In a component of your own, render the crumb with `Breadcrumbs.Item`: it brings its `<li>` and is
   marked as the current page when it is last. A component that renders its own `<li>` instead sets
   `aria-current="page"` itself. Bare text and plain tags get both from the root.
-- The current page can't be clicked or reached with Tab, unless it is a `DropdownMenu.Trigger` or
-  another popup trigger (a project switcher). Set `aria-disabled={false}` on the item to keep it
-  active for anything else, such as a tooltip.
+- A `Breadcrumbs.Item` that is the current page can't be clicked or reached with Tab. For a menu or
+  another popup there (a project switcher), put the trigger outside:
+  `<DropdownMenu.Trigger asChild><Breadcrumbs.Item>…`. The item cannot see a trigger inside it, so
+  `<Breadcrumbs.Item asChild><DropdownMenu.Trigger>…` needs `aria-disabled={false}` on the item, as
+  does an item in a tooltip that must stay active.
 - One component of your own renders one crumb. When the last child returns several, all of them are
   marked as the current page and their links stop working. Put a list directly in `Breadcrumbs`, as
   a `map` or a fragment.
