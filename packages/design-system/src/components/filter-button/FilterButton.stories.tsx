@@ -266,6 +266,7 @@ export const DefaultValue: Story = {
     ...Default.args,
     placeholder: 'Select country',
     defaultValue: ['poland'],
+    onChange: undefined,
   },
 };
 
