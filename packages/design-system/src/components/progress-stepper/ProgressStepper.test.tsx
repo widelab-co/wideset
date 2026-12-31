@@ -296,3 +296,115 @@ describe('Accessibility', () => {
     expect(screen.getByRole('button', { name: 'Krok 2' })).toBeInTheDocument();
   });
 });
+
+describe('Composed steps', () => {
+  const renderSteps = (allStepsClickable?: boolean) =>
+    render(
+      <ProgressStepper
+        activeStep={1}
+        allStepsClickable={allStepsClickable}
+        onStepChange={() => undefined}
+      >
+        <ProgressStepper.Step step={0} title="Account" />
+        <ProgressStepper.Step step={1} title="Billing" />
+        <ProgressStepper.Step step={2} title="Review" />
+      </ProgressStepper>,
+    );
+
+  it('locks steps after the active one', () => {
+    renderSteps();
+
+    expect(screen.getByRole('button', { name: /Account/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Billing/ })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Review/ })).toBeDisabled();
+  });
+
+  it('unlocks them with allStepsClickable', () => {
+    renderSteps(true);
+
+    expect(screen.getByRole('button', { name: /Review/ })).toBeEnabled();
+  });
+
+  describe('inside a component of your own', () => {
+    const OwnStep = (props: { step: number; title: string }) => <ProgressStepper.Step {...props} />;
+    const renderOwnSteps = (props?: Partial<ProgressStepperProps>) =>
+      render(
+        <ProgressStepper activeStep={1} onStepChange={() => undefined} {...props}>
+          <OwnStep step={0} title="Account" />
+          <OwnStep step={1} title="Billing" />
+        </ProgressStepper>,
+      );
+
+    it('marks the active step', () => {
+      renderOwnSteps();
+
+      expect(screen.getByRole('listitem', { current: 'step' })).toHaveTextContent('Billing');
+    });
+
+    it('calls onStepChange with the clicked step', async () => {
+      const onStepChange = vi.fn();
+      renderOwnSteps({ onStepChange });
+      await userEvent.click(screen.getByRole('button', { name: /Account/ }));
+
+      expect(onStepChange).toHaveBeenCalledExactlyOnceWith(0);
+    });
+
+    it('is disabled by a disabled stepper', () => {
+      renderOwnSteps({ disabled: true });
+
+      expect(screen.getByRole('button', { name: /Billing/ })).toBeDisabled();
+    });
+  });
+
+  it('takes the orientation from the stepper', () => {
+    const { container } = render(
+      <ProgressStepper orientation="vertical">
+        <ProgressStepper.Step step={0} title="Account" />
+        <ProgressStepper.Step step={1} title="Billing" />
+      </ProgressStepper>,
+    );
+
+    expect(container.querySelector('[data-slot="progress-stepper-line"]')).toBeNull();
+  });
+
+  it('lets className stop a step from growing', () => {
+    render(
+      <ProgressStepper>
+        <ProgressStepper.Step step={0} title="Account" className="grow-0" />
+        <ProgressStepper.Step step={1} title="Billing" />
+      </ProgressStepper>,
+    );
+
+    expect(getSteps()[0].className.split(' ')).not.toContain('grow');
+  });
+
+  it('keeps every step disabled in a disabled stepper', () => {
+    render(
+      <ProgressStepper disabled onStepChange={() => {}}>
+        <ProgressStepper.Step step={0} title="Account" disabled={false} />
+      </ProgressStepper>,
+    );
+
+    expect(screen.getByRole('button', { name: /Account/ })).toBeDisabled();
+  });
+
+  it('lets a step after the active one opt out of the lock', () => {
+    render(
+      <ProgressStepper onStepChange={() => {}}>
+        <ProgressStepper.Step step={0} title="Account" />
+        <ProgressStepper.Step step={1} title="Billing" disabled={false} />
+      </ProgressStepper>,
+    );
+
+    expect(screen.getByRole('button', { name: /Billing/ })).toBeEnabled();
+  });
+
+  it('throws for a step outside a stepper', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() => render(<ProgressStepper.Step step={0} title="Account" />)).toThrow(
+      'useProgressStepperContext must be used within a <ProgressStepper>',
+    );
+    consoleError.mockRestore();
+  });
+});

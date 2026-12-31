@@ -1,7 +1,6 @@
 [
   "components/breadcrumbs/Breadcrumbs.logic.tsx",
   "components/file-upload/FileItem.tsx",
-  "components/progress-stepper/ProgressStepper.tsx",
   "components/segmented-control/SegmentedControlItem.tsx",
   "components/toast/Toast.tsx"
 ]

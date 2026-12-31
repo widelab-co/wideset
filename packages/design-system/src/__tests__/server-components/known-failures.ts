@@ -6,7 +6,6 @@ export const knownFailures: Record<string, string[]> = {
     'components/file-upload/examples/file-item/thumbnails.tsx',
     'components/file-upload/examples/file-item/variants.tsx',
   ],
-  ProgressStepper: ['__tests__/server-components/fixtures/progress-stepper.tsx'],
   SegmentedControl: ['__tests__/server-components/fixtures/segmented-control.tsx'],
   Toast: [
     'components/toast/examples/toast/default.tsx',

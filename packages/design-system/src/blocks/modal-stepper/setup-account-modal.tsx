@@ -47,21 +47,9 @@ export function SetupAccountModal({ open, onOpenChange }: SetupAccountModalProps
             <p id={`${id}-setup`} className="typography-subtitle-xs text-ws-static-strong h-ws-13">
               Set up account
             </p>
-            {/*
-              Composed, so each step can fill its row as in Figma (`w-full`: the array form sizes a
-              step to its title). A step ahead stays closed until the ones before it are done.
-            */}
             <ProgressStepper orientation="vertical" activeStep={step} onStepChange={setStep}>
               {STEPS.map(({ title }, index) => (
-                <ProgressStepper.Step
-                  key={title}
-                  step={index}
-                  title={title}
-                  orientation="vertical"
-                  status={index < step ? 'completed' : index === step ? 'active' : 'incomplete'}
-                  disabled={index > step}
-                  className="w-full"
-                />
+                <ProgressStepper.Step key={title} step={index} title={title} className="w-full" />
               ))}
             </ProgressStepper>
           </nav>

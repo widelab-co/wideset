@@ -16,14 +16,14 @@
 - Do keep `activeStep` in your state and change it in `onStepChange` and on Next / Back.
 - Do validate before moving forward; the stepper does not block navigation.
 - Don't use it as primary navigation between unrelated pages.
-- Don't mix `steps` and children; children win and `steps` is ignored.
+- Don't use the `steps` array: it is deprecated. Map your data to `ProgressStepper.Step`.
 
 ## Gotchas
 
 - `activeStep` is 0-based; the first step is `0`.
-- In composed mode the root does not compute status or pass `orientation`: every
-  `ProgressStepper.Step` needs `step`, `title`, `orientation` and usually `status`. The root only
-  sets the connecting lines, the active marker and `onStepChange`. Root `disabled` and
-  `allStepsClickable` do not reach composed steps; pass `disabled` per step.
+- Every `ProgressStepper.Step` needs `step` and `title`. It takes `status`, `orientation`,
+  the click handler and its lock from the root unless you set them on the step. `disabled={false}` on
+  a step after the active one makes it clickable; it does not undo `disabled` on the root.
+- A `ProgressStepper.Step` outside a `ProgressStepper` throws.
 - `onStepChange` only reports a click; nothing moves until you update `activeStep`.
 - `ProgressStepper.Icon` is the numbered dot; you rarely need it outside a custom step.

@@ -38,32 +38,35 @@ export default playground({
   render: (v, { props }) => (
     // Horizontal steps take their own width: squeezed, a step's line runs into the next circle.
     <div className={v.orientation === 'vertical' ? 'w-[16rem]' : 'w-max max-w-full'}>
-      <ProgressStepper {...props()} steps={steps(v)} activeStep={Number(v.activeStep)} />
+      <ProgressStepper {...props()} activeStep={Number(v.activeStep)} onStepChange={() => {}}>
+        {steps(v).map((step, index) => (
+          <ProgressStepper.Step key={step.title} step={index} {...step} />
+        ))}
+      </ProgressStepper>
     </div>
   ),
   code: (v, { attrs }) => {
     const lines = steps(v).map(
-      (step) =>
-        `    { ${Object.entries(step)
-          .map(([key, value]) => `${key}: '${value}'`)
-          .join(', ')} },`,
+      (step, index) =>
+        `  <ProgressStepper.Step step={${index}} ${Object.entries(step)
+          .map(([key, value]) => `${key}="${value}"`)
+          .join(' ')} />`,
     );
-    const rest = [`activeStep={${v.activeStep}}`, ...attrs().trim().split(' ')].filter(Boolean);
-    return `<ProgressStepper\n  steps={[\n${lines.join('\n')}\n  ]}\n${rest
-      .map((line) => `  ${line}`)
-      .join('\n')}\n/>`;
+    const root = [
+      `activeStep={${v.activeStep}}`,
+      'onStepChange={setStep}',
+      ...attrs().trim().split(' '),
+    ].filter(Boolean);
+    return `<ProgressStepper ${root.join(' ')}>\n${lines.join('\n')}\n</ProgressStepper>`;
   },
   // The stage's checkout at its own width: narrower, the steps squeeze and a line overlaps.
   anatomy: () => (
     <div className="w-max">
-      <ProgressStepper
-        steps={[
-          { title: 'Account', caption: 'Your details' },
-          { title: 'Billing', caption: 'Plan and card' },
-          { title: 'Review', caption: 'Confirm and pay' },
-        ]}
-        activeStep={1}
-      />
+      <ProgressStepper activeStep={1}>
+        <ProgressStepper.Step step={0} title="Account" caption="Your details" />
+        <ProgressStepper.Step step={1} title="Billing" caption="Plan and card" />
+        <ProgressStepper.Step step={2} title="Review" caption="Confirm and pay" />
+      </ProgressStepper>
     </div>
   ),
 });
