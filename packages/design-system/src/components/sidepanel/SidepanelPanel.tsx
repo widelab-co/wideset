@@ -1,4 +1,5 @@
 import * as SidepanelPrimitive from '@radix-ui/react-dialog';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -31,7 +32,10 @@ const SidepanelPanel = ({
             sidepanelPanelMotionVariants({ enabled: motion, side }),
             className,
           )}
-          {...props}
+          {...omitUndefined(props)}
+          {...('aria-describedby' in props && {
+            'aria-describedby': props['aria-describedby'],
+          })}
         >
           {children}
         </SidepanelPrimitive.Content>

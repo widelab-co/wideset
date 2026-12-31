@@ -1,5 +1,6 @@
 import * as ModalPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -71,7 +72,7 @@ const StatusModalContent = ({ ref, ...props }: StatusModalContentProps) => {
           onOpenAutoFocus={handleOpenAutoFocus}
           onPointerDownOutside={handleClose}
           onEscapeKeyDown={handleClose}
-          {...restProps}
+          {...omitUndefined(restProps)}
         >
           <StatusModalContext
             value={{

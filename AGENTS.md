@@ -121,7 +121,7 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   (`src/lib/omitUndefined.ts`) or destructure the prop with a default;
   `src/__tests__/explicit-undefined-guard.test.ts` fails otherwise. Exception:
   `aria-describedby={undefined}` removes the description of an overlay (`Modal.Content`,
-  `StatusModal.Content`, `Sidepanel.Panel`, `Popup.Container`), so their props are not wrapped.
+  `StatusModal.Content`, `Sidepanel.Panel`, `Popup.Container`), so they pass it on unwrapped.
   Controlled and uncontrolled both work: `isControlled = value !== undefined`, callback
   fires in both modes. Context hooks throw `use{X}Context must be used within a <{X}>`.
   A component that renders an element takes `ref` as a prop (React 19; ESLint rejects `forwardRef`): it

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -172,15 +172,52 @@ describe('a prop passed as undefined', () => {
     expect(screen.getByRole('button', { name: 'Close modal' })).toBeInTheDocument();
   });
 
-  it('keeps the name a Popup.Container takes from its title', () => {
-    render(
-      <Popup open>
-        <Popup.Container aria-labelledby={undefined}>
-          <Popup.Title>Filters</Popup.Title>
-        </Popup.Container>
-      </Popup>,
-    );
+  it.each(
+    Object.entries({
+      Modal: (
+        <Modal open>
+          <Modal.Content role={undefined} aria-labelledby={undefined}>
+            <Modal.Title>Filters</Modal.Title>
+          </Modal.Content>
+        </Modal>
+      ),
+      StatusModal: (
+        <StatusModal open>
+          <StatusModal.Content role={undefined} aria-labelledby={undefined}>
+            <StatusModal.Title>Filters</StatusModal.Title>
+          </StatusModal.Content>
+        </StatusModal>
+      ),
+      Sidepanel: (
+        <Sidepanel open>
+          <Sidepanel.Panel role={undefined} aria-labelledby={undefined}>
+            <Sidepanel.Title>Filters</Sidepanel.Title>
+          </Sidepanel.Panel>
+        </Sidepanel>
+      ),
+      Popup: (
+        <Popup open>
+          <Popup.Container role={undefined} aria-labelledby={undefined}>
+            <Popup.Title>Filters</Popup.Title>
+          </Popup.Container>
+        </Popup>
+      ),
+    }),
+  )('keeps the role of a %s and the name from its title', (_, overlay) => {
+    render(overlay);
     expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+  });
+
+  it('keeps a persistent StatusModal open on Escape', () => {
+    render(
+      <StatusModal defaultOpen>
+        <StatusModal.Content persistent onEscapeKeyDown={undefined}>
+          <StatusModal.Title>Payment failed</StatusModal.Title>
+        </StatusModal.Content>
+      </StatusModal>,
+    );
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('still removes the description of an overlay', () => {

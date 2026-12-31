@@ -1,5 +1,6 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import * as React from 'react';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -19,7 +20,6 @@ const PopupContainer = ({
   onInteractOutside,
   portalContainer,
   defaultMotion,
-  'aria-labelledby': ariaLabelledBy,
   ...props
 }: PopupContainerProps) => {
   const motion = useDefaultMotion(defaultMotion);
@@ -30,7 +30,7 @@ const PopupContainer = ({
     <PopoverPrimitive.Content
       ref={ref}
       data-slot="popup-container"
-      aria-labelledby={ariaLabelledBy ?? (props['aria-label'] ? undefined : titleId)}
+      aria-labelledby={props['aria-label'] ? undefined : titleId}
       aria-describedby={descriptionId}
       align={align}
       sideOffset={sideOffset}
@@ -47,7 +47,10 @@ const PopupContainer = ({
         if (persistent) event.preventDefault();
         onEscapeKeyDown?.(event);
       }}
-      {...props}
+      {...omitUndefined(props)}
+      {...('aria-describedby' in props && {
+        'aria-describedby': props['aria-describedby'],
+      })}
     >
       <PopupContainerContext value={contextValue}>{children}</PopupContainerContext>
     </PopoverPrimitive.Content>

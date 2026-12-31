@@ -87,7 +87,7 @@ Check each refactored component for:
 - [ ] Pure Radix wrappers may type-assert directly on the primitive: `Primitive.Root as typeof Primitive.Root & { Item: ... }`
 - [ ] `displayName` is set on every component file
 - [ ] Known props destructured, rest spread via `{...props}` to the base element
-- [ ] A default written before the spread (`aria-label`, `role`, `type`, `variant`, …) survives an explicit `undefined`: `{...omitUndefined(props)}` from `src/lib/omitUndefined`, or the prop destructured with a default (`src/__tests__/explicit-undefined-guard.test.ts` fails otherwise). Not on an overlay's content, where `aria-describedby={undefined}` removes the description
+- [ ] A default written before the spread (`aria-label`, `role`, `type`, `variant`, …) survives an explicit `undefined`: `{...omitUndefined(props)}` from `src/lib/omitUndefined`, or the prop destructured with a default (`src/__tests__/explicit-undefined-guard.test.ts` fails otherwise). An overlay's content passes `aria-describedby` on unwrapped: `undefined` removes the description there
 - [ ] `ref` written on the base element
 - [ ] The component's own ref on that element (focus after clear, keyboard handling) is merged with the caller's via `useComposedRefs`, and only the merged `ref` is written on the element
 - [ ] A test passes an outer `ref` and checks that it lands on the element; where jsdom can reproduce the behaviour built on the internal ref, the test also checks that it still works with the outer ref (e.g. focus returns to the trigger after clear)
