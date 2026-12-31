@@ -27,6 +27,7 @@ export const SelectContent = ({
   onFocus,
   onPointerMoveCapture,
   onPointerLeave,
+  onInput,
   ...props
 }: SelectContentProps) => {
   const { motion: selectMotion } = useSelectContext();
@@ -46,6 +47,7 @@ export const SelectContent = ({
         onFocus={onFocus}
         onPointerMoveCapture={onPointerMoveCapture}
         onPointerLeave={onPointerLeave}
+        onInput={onInput}
         {...props}
       >
         {children}
@@ -80,7 +82,11 @@ export const SelectContent = ({
         }}
         onPointerLeave={(event) => {
           onPointerLeave?.(event);
-          searchFocus.onPointerLeave();
+          searchFocus.forgetHoveredOption();
+        }}
+        onInput={(event) => {
+          onInput?.(event);
+          searchFocus.forgetHoveredOption();
         }}
         {...props}
       >

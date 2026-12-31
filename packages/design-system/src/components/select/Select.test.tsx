@@ -1012,6 +1012,29 @@ describe('Select Keyboard navigation', () => {
       expect(screen.getByRole('combobox')).toHaveTextContent('USA');
     });
 
+    it('Enter selects the option under the mouse after it was hovered from the list', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.keyboard('{ArrowDown}');
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('a');
+      expect(screen.getByRole('searchbox')).toHaveFocus();
+      await user.pointer({ target: screen.getByRole('option', { name: 'USA' }), coords: { x: 2 } });
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('USA');
+    });
+
+    it('Enter does not select a hovered option after text is pasted', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+      await user.paste('an');
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('searchbox')).toHaveValue('an');
+    });
+
     it('ArrowDown continues from the option under the mouse', async () => {
       const user = userEvent.setup();
       await openAndWaitForSearch(user);

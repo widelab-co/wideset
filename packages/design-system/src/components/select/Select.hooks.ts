@@ -44,7 +44,10 @@ export const useSearchFocus = () => {
       if (event.key === 'Enter' && hovered?.isConnected) {
         event.preventDefault();
         event.stopPropagation();
-        hovered.click();
+        moveToOption(hovered);
+        hovered.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+        );
         return;
       }
 
@@ -104,9 +107,9 @@ export const useSearchFocus = () => {
     hoveredOption.current = option?.getAttribute('aria-disabled') === 'true' ? null : option;
   };
 
-  const onPointerLeave = () => {
+  const forgetHoveredOption = () => {
     hoveredOption.current = null;
   };
 
-  return { onKeyDownCapture, onFocus, onPointerMoveCapture, onPointerLeave };
+  return { onKeyDownCapture, onFocus, onPointerMoveCapture, forgetHoveredOption };
 };
