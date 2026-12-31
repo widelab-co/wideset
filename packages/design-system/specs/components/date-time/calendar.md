@@ -112,6 +112,10 @@ const [range, setRange] = useState<Range | undefined>();
 - Here `disabled` blocks days; on the pickers the same rule is `disabledDates`.
 - `className` goes on the calendar's root; `classNames` merges per-part overrides, which restyle
   the component and drift from Figma: avoid them.
+- In a CommonJS project with TypeScript's `module` set to `node16` or later, import `locale` from
+  `date-fns/locale`: the one from `react-day-picker/locale` is a type error there, in
+  `DateRangePicker` too. Translate "Today" and "selected", which screen readers announce, with
+  `labels.labelDayButton`.
 - DOM hook: `data-slot="calendar"`.
 
 ## API
