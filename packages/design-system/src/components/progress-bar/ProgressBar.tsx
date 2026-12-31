@@ -1,6 +1,7 @@
 import * as ProgressPrimitive from '@radix-ui/react-progress';
 import * as React from 'react';
 import { usePartIds } from 'src/hooks/usePartIds';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 import { hasContent } from 'src/logic/helpers';
 
@@ -81,7 +82,7 @@ const ProgressBar = (({
         data-slot="progress-bar"
         data-type={type}
         data-status={status}
-        {...props}
+        {...omitUndefined(props)}
         aria-label={label}
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}

@@ -3,6 +3,7 @@ import { enUS } from 'date-fns/locale/en-US';
 import * as React from 'react';
 import { DateLib, DayPicker } from 'react-day-picker';
 import { DATE_PARSE_REFERENCE } from 'src/consts';
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
@@ -49,6 +50,7 @@ const Calendar = ({
   className,
   classNames,
   showOutsideDays = false,
+  hideNavigation = true,
   components,
   footer,
   yearsPerPage = 16,
@@ -171,7 +173,7 @@ const Calendar = ({
         month={currentMonth}
         onMonthChange={handleMonthChange}
         showOutsideDays={showOutsideDays}
-        hideNavigation
+        hideNavigation={hideNavigation}
         className={cn(calendarRootClassName, className)}
         classNames={Object.fromEntries(
           Object.entries(calendarClassNames).map(([key, value]) => [
@@ -186,7 +188,7 @@ const Calendar = ({
         components={{
           MonthCaption: CalendarMonthCaption,
           Root: CalendarRoot,
-          ...components,
+          ...omitUndefined(components ?? {}),
         }}
         footer={footer && <CalendarFooter footer={footer} />}
         data-slot="calendar"

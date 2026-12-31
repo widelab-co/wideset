@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   Avatar,
   Breadcrumbs,
+  Calendar,
   Divider,
   Illustration,
   InlineAlert,
@@ -15,6 +16,8 @@ import {
   Pagination,
   Popup,
   ProgressTracker,
+  Sidepanel,
+  StatusModal,
   SystemAlert,
   TextInput,
   Tile,
@@ -69,6 +72,32 @@ const CASES: Record<string, Case> = {
     omitted: <ProgressTracker steps={[{}, {}]} />,
     explicit: <ProgressTracker steps={[{}, {}]} role={undefined} />,
     expected: 'role="progressbar"',
+  },
+  'TreeView.Item role and aria-labelledby': {
+    omitted: (
+      <TreeView>
+        <TreeView.Item value="readme">
+          <TreeView.Row>
+            <TreeView.Label>Readme</TreeView.Label>
+          </TreeView.Row>
+        </TreeView.Item>
+      </TreeView>
+    ),
+    explicit: (
+      <TreeView>
+        <TreeView.Item value="readme" role={undefined} aria-labelledby={undefined}>
+          <TreeView.Row>
+            <TreeView.Label>Readme</TreeView.Label>
+          </TreeView.Row>
+        </TreeView.Item>
+      </TreeView>
+    ),
+    expected: 'role="treeitem"',
+  },
+  'Calendar hideNavigation': {
+    omitted: <Calendar mode="single" today={new Date(2026, 0, 15)} />,
+    explicit: <Calendar mode="single" today={new Date(2026, 0, 15)} hideNavigation={undefined} />,
+    expected: 'data-slot="calendar"',
   },
   'TreeView tabIndex': {
     omitted: <TreeView />,
@@ -162,6 +191,16 @@ describe('a prop passed as undefined', () => {
             <Modal.Title>Invite</Modal.Title>
           </Modal.Content>
         </Modal>
+        <StatusModal open>
+          <StatusModal.Content aria-describedby={undefined}>
+            <StatusModal.Title>Payment failed</StatusModal.Title>
+          </StatusModal.Content>
+        </StatusModal>
+        <Sidepanel open>
+          <Sidepanel.Panel aria-describedby={undefined}>
+            <Sidepanel.Title>Details</Sidepanel.Title>
+          </Sidepanel.Panel>
+        </Sidepanel>
         <Popup open>
           <Popup.Container aria-describedby={undefined}>
             <Popup.Title>Filters</Popup.Title>
@@ -170,7 +209,9 @@ describe('a prop passed as undefined', () => {
         </Popup>
       </>,
     );
-    for (const dialog of screen.getAllByRole('dialog', { hidden: true })) {
+    const dialogs = screen.getAllByRole('dialog', { hidden: true });
+    expect(dialogs).toHaveLength(4);
+    for (const dialog of dialogs) {
       expect(dialog).not.toHaveAttribute('aria-describedby');
     }
   });

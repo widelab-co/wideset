@@ -31,11 +31,27 @@ describe('defaults that an explicit undefined would erase', () => {
     ['a prop that holds props', 'const A = ({ tooltip }) => <Tip side="bottom" {...tooltip} />;'],
     [
       'props gathered first',
-      'const A = ({ ...props }) => { const all = { id: 1, ...props }; return <i role="a" {...all} />; };',
+      'const A = ({ ...props }) => { const all = { className: "x", ...props }; return <i role="a" {...all} />; };',
+    ],
+    ['props with a fallback', 'const A = ({ field }) => <input type="text" {...(field ?? {})} />;'],
+    ['a member', 'const A = (props) => <Tip side="bottom" {...props.tooltip!} />;'],
+    [
+      'a shorthand key',
+      'const A = ({ ...props }) => { const size = 1; return f({ size, ...props }); };',
+    ],
+    [
+      'props another component in the file takes apart',
+      'const A = ({ ...props }) => <i role="a" {...props} />; const B = ({ role, ...props }) => role;',
     ],
     ['an object', 'const A = ({ ...props }) => f({ role: "a", ...props });'],
   ])('are found before %s', (_, code) => {
     expect(overwritableDefaults(code)).toHaveLength(1);
+  });
+
+  it('include values the component spreads itself', () => {
+    const code =
+      'const A = ({ ...props }) => { const own = useOwn(); return <i {...own} {...props} />; };';
+    expect(overwritableDefaults(code)).toEqual(['Component.tsx:1 ...own']);
   });
 
   it.each([

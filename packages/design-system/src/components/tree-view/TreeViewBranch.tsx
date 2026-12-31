@@ -1,3 +1,4 @@
+import { omitUndefined } from 'src/lib/omitUndefined';
 import { cn } from 'src/lib/utils';
 
 import { TreeViewItemContext } from './TreeView.context';
@@ -26,7 +27,7 @@ const TreeViewBranch = ({
         {...nodeProps}
         data-slot="tree-view-branch"
         className={cn(treeViewItemVariants(), className)}
-        {...props}
+        {...omitUndefined(props)}
         ref={composedRef}
       >
         {children}

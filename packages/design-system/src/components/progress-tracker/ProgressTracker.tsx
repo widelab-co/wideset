@@ -45,7 +45,11 @@ const ProgressTracker = (({
         return child;
       })
     : steps?.map((step, index) => (
-        <ProgressTrackerStep key={`progress-step-${index}`} stepIndex={index} {...step} />
+        <ProgressTrackerStep
+          key={`progress-step-${index}`}
+          stepIndex={index}
+          {...omitUndefined(step)}
+        />
       ));
 
   return (

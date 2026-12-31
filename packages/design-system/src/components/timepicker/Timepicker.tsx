@@ -26,7 +26,7 @@ export const TimePicker = ({
     <Select
       data-slot="time-picker"
       options={options}
-      placeholder={selectProps.placeholder ?? 'Time'}
+      placeholder="Time"
       {...omitUndefined(selectProps)}
     />
   );
