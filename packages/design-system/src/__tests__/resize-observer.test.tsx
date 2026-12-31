@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SegmentedControl } from '../components/segmented-control/SegmentedControl';
+import { Spreadsheet } from '../components/spreadsheet/Spreadsheet';
 import { Tabs } from '../components/tabs/Tabs';
 
 const examples = Object.entries(
@@ -13,12 +14,14 @@ const examples = Object.entries(
 // Keep: Radix's own Slider thumb creates a ResizeObserver without checking that it exists.
 const PAGES_RADIX_BREAKS = ['slider'];
 
-const throws = (Example: ComponentType) => {
+const failsForLackOfIt = (Example: ComponentType) => {
   try {
     render(<Example />);
     return false;
-  } catch {
-    return true;
+  } catch (error) {
+    const causes = error instanceof AggregateError ? error.errors : [error];
+    if (causes.every((cause) => /ResizeObserver/.test(String(cause)))) return true;
+    throw error;
   } finally {
     cleanup();
   }
@@ -40,9 +43,11 @@ describe('without ResizeObserver', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders every example, except those Radix itself breaks', () => {
+  it('mounts every example, except those Radix itself breaks', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    const broken = examples.filter(({ Example }) => throws(Example)).map(({ page }) => page);
+    const broken = examples
+      .filter(({ Example }) => failsForLackOfIt(Example))
+      .map(({ page }) => page);
     expect([...new Set(broken)]).toEqual(PAGES_RADIX_BREAKS);
   });
 
@@ -79,6 +84,29 @@ describe('without ResizeObserver', () => {
     await user.click(grid);
     await waitFor(() =>
       expect(pill).toHaveStyle({ transform: 'translate(100px, 0px)', width: '120px' }),
+    );
+  });
+
+  it('pins the first cell of a Spreadsheet row added later', async () => {
+    const Clients = ({ names }: { names: string[] }) => (
+      <Spreadsheet aria-label="Clients">
+        <Spreadsheet.Body>
+          {names.map((name) => (
+            <Spreadsheet.Row key={name}>
+              <Spreadsheet.RowHeader>{name}</Spreadsheet.RowHeader>
+              <Spreadsheet.Cell>Active</Spreadsheet.Cell>
+            </Spreadsheet.Row>
+          ))}
+        </Spreadsheet.Body>
+      </Spreadsheet>
+    );
+    const { rerender } = render(<Clients names={['Tech Nova']} />);
+    rerender(<Clients names={['Tech Nova', 'Eco Solutions']} />);
+
+    await waitFor(() =>
+      expect(screen.getByRole('rowheader', { name: 'Eco Solutions' })).toHaveAttribute(
+        'data-sticky',
+      ),
     );
   });
 });
