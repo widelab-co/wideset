@@ -11,10 +11,6 @@ import {
   segmentedControlItemMotionVariants,
   segmentedControlItemVariants,
 } from './SegmentedControl.variants';
-import { SegmentedControlIcon } from './SegmentedControlIcon';
-
-const isIconChild = (child: React.ReactNode) =>
-  isValidElement(child) && child.type === SegmentedControlIcon;
 
 const flattenFragments = (children: React.ReactNode): React.ReactNode[] =>
   Children.toArray(children).flatMap((child) =>
@@ -63,12 +59,10 @@ const SegmentedControlItem = ({
 }: SegmentedControlItemProps) => {
   const { size, variant, motion } = useSegmentedControlContext();
   // Keep: Children.toArray keeps whitespace-only strings, which name nothing.
-  const childArray = flattenFragments(children);
-  const hasIconChild = childArray.some(isIconChild);
-  const hasLabel = childArray.some((child) =>
-    typeof child === 'string' ? child.trim() !== '' : !isIconChild(child),
+  const hasContent = flattenFragments(children).some(
+    (child) => typeof child !== 'string' || child.trim() !== '',
   );
-  const iconOnly = !hasLabel && (Boolean(icon) || hasIconChild);
+  const iconOnly = Boolean(icon) && !hasContent;
   const ariaLabel = props['aria-label'];
   const ariaLabelledby = props['aria-labelledby'];
   const itemRef = useRef<HTMLButtonElement>(null);

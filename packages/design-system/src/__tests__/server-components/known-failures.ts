@@ -1,5 +1,4 @@
 export const knownFailures: Record<string, string[]> = {
-  Breadcrumbs: ['__tests__/server-components/fixtures/breadcrumbs.tsx'],
   ComboBox: ['__tests__/server-components/fixtures/combo-box.tsx'],
   FileItem: [
     'components/file-upload/examples/file-item/default.tsx',
@@ -8,7 +7,6 @@ export const knownFailures: Record<string, string[]> = {
     'components/file-upload/examples/file-item/variants.tsx',
   ],
   MultiSelect: ['__tests__/server-components/fixtures/multi-select.tsx'],
-  SegmentedControl: ['__tests__/server-components/fixtures/segmented-control.tsx'],
   Select: ['__tests__/server-components/fixtures/select.tsx'],
   Toast: [
     'components/toast/examples/toast/default.tsx',

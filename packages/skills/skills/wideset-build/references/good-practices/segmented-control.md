@@ -35,8 +35,8 @@ const [view, setView] = useState('board');
 - Arrow navigation selects the focused segment and calls `onValueChange` when selection changes.
   It also invokes the destination item's `onClick`; track selection with the group's
   `onValueChange` rather than item click handlers.
-- `icon` on the item makes an icon-only segment; for icon + label put `SegmentedControl.Icon` inside
-  the item's children instead.
+- `icon` on the item is the only way to make a square icon-only segment. `SegmentedControl.Icon` is for
+  icon + label and always gets the label padding, also when it is the only child.
 - `onValueChange` never receives an empty string.
 - Selection is always single; there is no `type` prop.
 - DOM hooks: `data-slot="segmented-control"`, `"segmented-control-item"`,

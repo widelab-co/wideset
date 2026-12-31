@@ -1,5 +1,6 @@
 import { cn } from 'src/lib/utils';
 
+import { useBreadcrumbsEntry } from './Breadcrumbs.context';
 import { breadcrumbsDividersByType } from './Breadcrumbs.logic';
 import type { BreadcrumbsDividerProps } from './Breadcrumbs.types';
 import { breadcrumbsDividerVariants } from './Breadcrumbs.variants';
@@ -11,8 +12,11 @@ const BreadcrumbsDivider = ({
   children,
   ...props
 }: BreadcrumbsDividerProps) => {
+  const entry = useBreadcrumbsEntry();
+
   if (!separator && !children) return null;
-  return (
+
+  const divider = (
     <div
       ref={ref}
       aria-hidden="true"
@@ -23,6 +27,8 @@ const BreadcrumbsDivider = ({
       {children ?? (separator ? breadcrumbsDividersByType[separator] : null)}
     </div>
   );
+
+  return entry ? <li aria-hidden="true">{divider}</li> : divider;
 };
 
 BreadcrumbsDivider.displayName = 'Breadcrumbs.Divider';

@@ -182,11 +182,9 @@
       // Exactly the files in src/__tests__/server-components/child-identity-debt.json;
       // no-child-identity-rule.test.ts fails when the two differ.
       "files": [
-        "packages/design-system/src/components/breadcrumbs/Breadcrumbs.logic.tsx",
         "packages/design-system/src/components/combo-box/ComboBox.tsx",
         "packages/design-system/src/components/file-upload/FileItem.tsx",
         "packages/design-system/src/components/multi-select/MultiSelect.tsx",
-        "packages/design-system/src/components/segmented-control/SegmentedControlItem.tsx",
         "packages/design-system/src/components/select/Select.tsx",
         "packages/design-system/src/components/toast/Toast.tsx"
       ],

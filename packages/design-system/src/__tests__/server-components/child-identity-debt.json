@@ -1,9 +1,7 @@
 [
-  "components/breadcrumbs/Breadcrumbs.logic.tsx",
   "components/combo-box/ComboBox.tsx",
   "components/file-upload/FileItem.tsx",
   "components/multi-select/MultiSelect.tsx",
-  "components/segmented-control/SegmentedControlItem.tsx",
   "components/select/Select.tsx",
   "components/toast/Toast.tsx"
 ]

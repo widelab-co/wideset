@@ -1,6 +1,7 @@
 import { RiArrowRightSLine } from '@remixicon/react';
 import React from 'react';
 
+import { BreadcrumbsEntryContext } from './Breadcrumbs.context';
 import type { BreadcrumbsProps } from './Breadcrumbs.types';
 import { BreadcrumbsDivider } from './BreadcrumbsDivider';
 
@@ -8,19 +9,6 @@ export const breadcrumbsDividersByType = {
   slash: <span aria-hidden="true">/</span>,
   arrow: <RiArrowRightSLine aria-hidden="true" focusable="false" />,
 };
-
-const isDivider = (node: React.ReactNode): boolean =>
-  React.isValidElement(node) && node.type === BreadcrumbsDivider;
-
-const wrapInListItem = (node: React.ReactNode, key: string, isCurrent = false) => (
-  <li
-    key={key}
-    aria-hidden={isDivider(node) ? true : undefined}
-    aria-current={isCurrent ? 'page' : undefined}
-  >
-    {node}
-  </li>
-);
 
 const flattenBreadcrumbsItems = (
   children: React.ReactNode,
@@ -37,7 +25,27 @@ const flattenBreadcrumbsItems = (
     return [{ node, key: JSON.stringify(keys) }];
   });
 
-const currentPageProps = { 'aria-current': 'page', 'aria-disabled': true } as const;
+export const currentPageProps = { 'aria-current': 'page', 'aria-disabled': true } as const;
+
+const CURRENT_ENTRY = { isCurrent: true };
+const OTHER_ENTRY = { isCurrent: false };
+
+const renderEntry = (node: React.ReactNode, isCurrent: boolean) => {
+  if (!React.isValidElement(node)) {
+    return <li aria-current={isCurrent ? 'page' : undefined}>{node}</li>;
+  }
+
+  if (typeof node.type === 'string') {
+    const tag = isCurrent ? React.cloneElement(node, currentPageProps) : node;
+    return node.type === 'li' ? tag : <li>{tag}</li>;
+  }
+
+  return (
+    <BreadcrumbsEntryContext value={isCurrent ? CURRENT_ENTRY : OTHER_ENTRY}>
+      {node}
+    </BreadcrumbsEntryContext>
+  );
+};
 
 export const separateBreadcrumbsItems = (
   children: React.ReactNode,
@@ -45,19 +53,18 @@ export const separateBreadcrumbsItems = (
 ) => {
   const items = flattenBreadcrumbsItems(children);
 
-  return items.reduce((allElements: React.ReactNode[], { node, key }, index) => {
+  return items.map(({ node, key }, index) => {
     const isLast = index === items.length - 1;
-    const isElement = React.isValidElement<typeof currentPageProps>(node);
-    const item = isLast && isElement ? React.cloneElement(node, currentPageProps) : node;
 
-    allElements.push(wrapInListItem(item, `item-${key}`, isLast && !isElement));
-
-    if (!isLast && separatorType) {
-      allElements.push(
-        wrapInListItem(<BreadcrumbsDivider separator={separatorType} />, `separator-${key}`),
-      );
-    }
-
-    return allElements;
-  }, []);
+    return (
+      <React.Fragment key={key}>
+        {renderEntry(node, isLast)}
+        {!isLast && separatorType && (
+          <BreadcrumbsEntryContext value={OTHER_ENTRY}>
+            <BreadcrumbsDivider separator={separatorType} />
+          </BreadcrumbsEntryContext>
+        )}
+      </React.Fragment>
+    );
+  });
 };

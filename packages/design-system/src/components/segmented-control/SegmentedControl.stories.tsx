@@ -176,7 +176,7 @@ export const Composition: Story = {
     docs: {
       description: {
         story:
-          'Use the `icon` prop on `SegmentedControl.Item` for icon-only items, or compose `SegmentedControl.Icon` as a child for icon + label combinations. An item whose only child is `SegmentedControl.Icon` is icon-only too and needs an `aria-label`.',
+          'Use the `icon` prop on `SegmentedControl.Item` for icon-only items, or compose `SegmentedControl.Icon` as a child for icon + label combinations. Icon-only items need an `aria-label`.',
       },
     },
   },
