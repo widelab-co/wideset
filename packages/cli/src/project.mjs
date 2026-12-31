@@ -9,7 +9,7 @@
   vite.config.ts is code; re-serialising either would drop the user's comments and formatting.
 */
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { CliError, NAMESPACE } from './registry.mjs';
 
@@ -87,10 +87,31 @@ export function detectProject(cwd) {
       'vite.config.mjs',
     ]),
     hasTailwind: Boolean(deps.tailwindcss),
+    tailwindVersion: tailwindVersion(cwd, deps),
     // A font the project chose itself; init then leaves the page font alone.
     fontPackages: Object.keys(deps).filter((name) => name.startsWith('@fontsource')),
     hasComponentsJson: existsSync(join(cwd, 'components.json')),
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Tailwind
+
+const tailwindVersion = (cwd, deps) =>
+  deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+
+/**
+ * Why Wideset does not work with this project's Tailwind, or null. Only a plain version or range
+ * from v1 to v3 is rejected. Anything else counts as supported: `latest`, `>=3`, `catalog:`, and
+ * `0.0.0-insiders.…`, a nightly build of the current major.
+ */
+export function unsupportedTailwind({ tailwindVersion: version }) {
+  if (!['1', '2', '3'].includes(plainMajor(version))) return null;
+  return (
+    `This project uses Tailwind CSS ${version}, which Wideset does not support. ` +
+    'The build fails, or components lose their styles.\n' +
+    'Upgrade to Tailwind CSS v4: https://tailwindcss.com/docs/upgrade-guide'
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -262,9 +283,24 @@ const readJson = (path) => {
   }
 };
 
-/** The version node_modules holds, else the range package.json asks for. */
-const installedVersion = (cwd, name, range) =>
-  readJson(join(cwd, 'node_modules', name, 'package.json'))?.version ?? range ?? null;
+/** The major of a plain version or range (`^3.4.0`, `4.x`), null for anything else. */
+const plainMajor = (range) => /^[\^~=v\s]*(\d+)(\.[\w.*-]+)?\s*$/.exec(range ?? '')?.[1] ?? null;
+
+/**
+ * The version node_modules holds, else the range package.json asks for. Looks in the parent folders
+ * too: a monorepo may install a package at its root. A version of another major than the range asks
+ * for is not this project's: an install is due, or another workspace brought it.
+ */
+function installedVersion(cwd, name, range) {
+  for (let folder = resolve(cwd); ; folder = dirname(folder)) {
+    const version = readJson(join(folder, 'node_modules', name, 'package.json'))?.version;
+    if (version) {
+      const wanted = plainMajor(range);
+      return wanted && wanted !== plainMajor(version) ? range : version;
+    }
+    if (folder === dirname(folder)) return range ?? null;
+  }
+}
 
 /** The library version the installed skills describe, from wideset-setup's frontmatter. */
 function skillsInfo(cwd, deps) {
@@ -298,7 +334,7 @@ export function projectInfo(cwd) {
     ? existsSync(join(cwd, project.srcDir, 'components/ui/wideset'))
     : false;
   const packaged = Boolean(deps['@wideset/react']);
-  const tailwind = deps.tailwindcss ? installedVersion(cwd, 'tailwindcss', deps.tailwindcss) : null;
+  const tailwind = tailwindVersion(cwd, deps);
 
   return {
     mode: packaged ? 'npm' : scaffolded || registry ? 'registry' : 'none',
