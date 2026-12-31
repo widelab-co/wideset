@@ -38,7 +38,7 @@ export default playground({
   render: (v, { props }) => (
     // Horizontal steps take their own width: squeezed, a step's line runs into the next circle.
     <div className={v.orientation === 'vertical' ? 'w-[16rem]' : 'w-max max-w-full'}>
-      <ProgressStepper {...props()} activeStep={Number(v.activeStep)}>
+      <ProgressStepper {...props()} activeStep={Number(v.activeStep)} onStepChange={() => {}}>
         {steps(v).map((step, index) => (
           <ProgressStepper.Step key={step.title} step={index} {...step} />
         ))}
@@ -52,7 +52,11 @@ export default playground({
           .map(([key, value]) => `${key}="${value}"`)
           .join(' ')} />`,
     );
-    const root = [`activeStep={${v.activeStep}}`, ...attrs().trim().split(' ')].filter(Boolean);
+    const root = [
+      `activeStep={${v.activeStep}}`,
+      'onStepChange={setStep}',
+      ...attrs().trim().split(' '),
+    ].filter(Boolean);
     return `<ProgressStepper ${root.join(' ')}>\n${lines.join('\n')}\n</ProgressStepper>`;
   },
   // The stage's checkout at its own width: narrower, the steps squeeze and a line overlaps.

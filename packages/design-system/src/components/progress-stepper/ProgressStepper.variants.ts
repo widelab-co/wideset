@@ -30,12 +30,8 @@ export const progressStepperStepVariants = cva(
         false: '',
         true: 'pointer-events-none',
       },
-      withLine: {
-        false: '',
-        true: 'not-last:grow last:*:data-[slot=progress-stepper-line]:hidden',
-      },
       orientation: {
-        horizontal: 'rounded-none',
+        horizontal: 'grow rounded-none last:grow-0 last:*:data-[slot=progress-stepper-line]:hidden',
         vertical: 'rounded-ws-control-lg cursor-pointer',
       },
     },
@@ -66,7 +62,6 @@ export const progressStepperStepVariants = cva(
     ],
     defaultVariants: {
       disabled: false,
-      withLine: false,
       orientation: 'horizontal',
     },
   },

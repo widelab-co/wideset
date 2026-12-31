@@ -29,7 +29,6 @@ const ProgressStepperStep = ({
   const disabled = stepper.disabled || (disabledProp ?? isLocked);
   const onClick = onClickProp ?? stepper.onStepChange;
   const isActive = step === stepper.activeStep;
-  const withLine = orientation !== 'vertical';
   const isStepInteractive = orientation === 'vertical';
 
   const icon = (
@@ -73,7 +72,6 @@ const ProgressStepperStep = ({
     progressStepperStepVariants({
       status,
       disabled,
-      withLine,
       orientation,
     }),
     isStepInteractive
@@ -123,13 +121,11 @@ const ProgressStepperStep = ({
         <div className={stepContentClass}>{content}</div>
       )}
 
-      {withLine && (
-        <div
-          className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
-          data-slot="progress-stepper-line"
-          role="none"
-        />
-      )}
+      <div
+        className="h-px min-w-[1rem] flex-1 grow bg-(--ws-static-stroke-base)"
+        data-slot="progress-stepper-line"
+        role="none"
+      />
     </li>
   );
 };

@@ -15,7 +15,7 @@ export type ProgressStepperOrientation = 'horizontal' | 'vertical';
 
 /** A sequence of named steps showing workflow progress. */
 export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
-  /** @deprecated Render a `ProgressStepper.Step` for each step instead. Ignored when there are `children`. */
+  /** The steps as data. Deprecated: render a `ProgressStepper.Step` for each step instead. Ignored when there are `children`. @deprecated Render a `ProgressStepper.Step` for each step instead. */
   steps?: Array<{
     /** Title displayed for this item. */
     title: string;
@@ -30,7 +30,7 @@ export type ProgressStepperProps = Omit<ComponentProps<'ol'>, 'children'> & {
   orientation?: ProgressStepperOrientation;
   /** Called with the 0-based step index when the user clicks a step. */
   onStepChange?: (step: number) => void;
-  /** When `true`, future steps are also clickable, not just past and active steps. */
+  /** When `true`, future steps are also clickable, not just past and active steps. Needs `onStepChange`. */
   allStepsClickable?: boolean;
   /** Disables all step interactions, whatever `disabled` is on a step. */
   disabled?: boolean;
@@ -61,7 +61,14 @@ export type ProgressStepperStepProps = Omit<
 > &
   Omit<
     ProgressStepperIconProps,
-    'interactive' | 'title' | 'orientation' | 'stepAriaLabel' | 'ref'
+    | 'interactive'
+    | 'title'
+    | 'orientation'
+    | 'stepAriaLabel'
+    | 'ref'
+    | 'status'
+    | 'disabled'
+    | 'onClick'
   > & {
     /** Ref to the rendered `li`. */
     ref?: Ref<HTMLLIElement>;
@@ -69,8 +76,14 @@ export type ProgressStepperStepProps = Omit<
     title: string;
     /** Supporting caption displayed below the title. */
     caption?: string;
-    /** Layout direction of the step. Defaults to the `orientation` of the `ProgressStepper`. */
+    /** Layout direction of the step. Defaults to the `orientation` of the `ProgressStepper`. @default from the stepper */
     orientation?: ProgressStepperOrientation;
+    /** Status used for the icon and colors. Defaults to the one computed from the stepper's `activeStep`. */
+    status?: ProgressStepperIconProps['status'];
+    /** Disables the step. Left out, a step after the active one is locked unless the stepper has `allStepsClickable`; `false` unlocks it. A disabled stepper disables every step. @default from the stepper */
+    disabled?: ProgressStepperIconProps['disabled'];
+    /** Called with the zero-based step index when the step is clicked. Replaces the stepper's `onStepChange` for this step. */
+    onClick?: ProgressStepperIconProps['onClick'];
   };
 
 export type ProgressStepperContextValue = Pick<
