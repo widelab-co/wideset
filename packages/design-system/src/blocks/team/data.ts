@@ -11,7 +11,7 @@ import {
 } from '@remixicon/react';
 
 /** The sample's clock: every relative date on the page is measured from here. */
-export const NOW = new Date('2026-11-10T14:30:00');
+export const NOW = new Date('2026-11-10T14:30:00Z');
 
 export const workspace = {
   name: 'Lumen Studio',
@@ -72,7 +72,7 @@ export const members: Member[] = [
     email: 'hana@lumen.studio',
     role: 'owner',
     teams: ['Leadership'],
-    lastActive: '2026-11-10T14:30:00',
+    lastActive: '2026-11-10T14:30:00Z',
     twoFactor: true,
   },
   {
@@ -82,7 +82,7 @@ export const members: Member[] = [
     email: 'marcus@lumen.studio',
     role: 'admin',
     teams: ['Revenue Ops'],
-    lastActive: '2026-11-10T13:48:00',
+    lastActive: '2026-11-10T13:48:00Z',
     twoFactor: true,
   },
   {
@@ -92,7 +92,7 @@ export const members: Member[] = [
     email: 'priya@lumen.studio',
     role: 'admin',
     teams: ['Revenue Ops', 'Finance'],
-    lastActive: '2026-11-10T09:15:00',
+    lastActive: '2026-11-10T09:15:00Z',
     twoFactor: true,
   },
   {
@@ -102,7 +102,7 @@ export const members: Member[] = [
     email: 'amara@lumen.studio',
     role: 'member',
     teams: ['Sales'],
-    lastActive: '2026-11-10T11:02:00',
+    lastActive: '2026-11-10T11:02:00Z',
     twoFactor: false,
   },
   {
@@ -112,7 +112,7 @@ export const members: Member[] = [
     email: 'jonas@lumen.studio',
     role: 'member',
     teams: ['Customer Success'],
-    lastActive: '2026-11-09T16:40:00',
+    lastActive: '2026-11-09T16:40:00Z',
     twoFactor: true,
   },
   {
@@ -122,7 +122,7 @@ export const members: Member[] = [
     email: 'kofi@lumen.studio',
     role: 'member',
     teams: ['Sales'],
-    lastActive: '2026-11-10T08:05:00',
+    lastActive: '2026-11-10T08:05:00Z',
     twoFactor: true,
   },
   {
@@ -132,7 +132,7 @@ export const members: Member[] = [
     email: 'leila@lumen.studio',
     role: 'member',
     teams: ['Customer Success', 'Sales'],
-    lastActive: '2026-11-08T10:05:00',
+    lastActive: '2026-11-08T10:05:00Z',
     twoFactor: true,
   },
   {
@@ -142,7 +142,7 @@ export const members: Member[] = [
     email: 'sofia@lumen.studio',
     role: 'member',
     teams: ['Marketing'],
-    lastActive: '2026-11-07T09:30:00',
+    lastActive: '2026-11-07T09:30:00Z',
     twoFactor: false,
   },
   {
@@ -152,7 +152,7 @@ export const members: Member[] = [
     email: 'tomas@lumen.studio',
     role: 'member',
     teams: ['Sales'],
-    lastActive: '2026-11-10T14:18:00',
+    lastActive: '2026-11-10T14:18:00Z',
     twoFactor: true,
   },
   {
@@ -162,7 +162,7 @@ export const members: Member[] = [
     email: 'wei@lumen.studio',
     role: 'member',
     teams: ['Data'],
-    lastActive: '2026-11-06T17:20:00',
+    lastActive: '2026-11-06T17:20:00Z',
     twoFactor: true,
   },
   {
@@ -172,7 +172,7 @@ export const members: Member[] = [
     email: 'daniel@lumen.studio',
     role: 'viewer',
     teams: ['Finance'],
-    lastActive: '2026-10-21T15:00:00',
+    lastActive: '2026-10-21T15:00:00Z',
     twoFactor: true,
   },
   {
@@ -182,7 +182,7 @@ export const members: Member[] = [
     email: 'nadia@northfold.co',
     role: 'viewer',
     teams: ['Marketing'],
-    lastActive: '2026-10-28T12:00:00',
+    lastActive: '2026-10-28T12:00:00Z',
     twoFactor: true,
   },
 ];
@@ -196,21 +196,21 @@ export const invitations: Invitation[] = [
     email: 'noah@lumen.studio',
     role: 'member',
     invitedBy: 'Marcus Bell',
-    sent: '2026-11-09T10:20:00',
+    sent: '2026-11-09T10:20:00Z',
   },
   {
     id: 'ines',
     email: 'ines@lumen.studio',
     role: 'admin',
     invitedBy: 'Priya Raman',
-    sent: '2026-11-05T15:00:00',
+    sent: '2026-11-05T15:00:00Z',
   },
   {
     id: 'ravi',
     email: 'ravi@kettle.design',
     role: 'viewer',
     invitedBy: 'Hana Kobayashi',
-    sent: '2026-10-31T09:00:00',
+    sent: '2026-10-31T09:00:00Z',
   },
 ];
 

@@ -212,6 +212,16 @@
       }
     },
     {
+      // Consumer code is rendered on a server too, where Intl fills in what is left out differently.
+      "files": [
+        "packages/design-system/src/blocks/**/*.{ts,tsx}",
+        "packages/design-system/src/components/*/examples/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "wideset/stable-format": "error"
+      }
+    },
+    {
       // Blocks (starting points) are copied whole: the package by name, their own files by a
       // relative path inside the block (./), never a library file or another block (../).
       "files": ["packages/design-system/src/blocks/**/*.{ts,tsx}"],

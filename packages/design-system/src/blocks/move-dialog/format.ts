@@ -1,38 +1,33 @@
 import { NOW } from './data';
+import { dayOf, daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
-const DAY = 24 * 60 * 60 * 1000;
 
-const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZONE });
 const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   month: 'short',
   day: 'numeric',
-  timeZone: 'UTC',
+  timeZone: ZONE,
 });
-const day = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: 'UTC' });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+const day = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: ZONE });
 const number = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 
-/** Whole calendar days between a date and today (UTC). */
-export const daysAgo = (iso: string) =>
-  Math.round((Date.parse(NOW.slice(0, 10)) - Date.parse(iso.slice(0, 10))) / DAY);
+/** Whole calendar days between a moment and today. */
+const daysAgo = (iso: string) => daysBetween(iso, NOW);
 
 /** "Today, 9:41 AM", "Yesterday", "Nov 3", "Aug 12, 2025": as near as it is. */
 export const formatModified = (iso: string) => {
   const days = daysAgo(iso);
   if (days === 0) return `Today, ${time.format(new Date(iso))}`;
   if (days === 1) return 'Yesterday';
-  if (iso.slice(0, 4) === NOW.slice(0, 4)) return dayThisYear.format(new Date(iso));
+  if (dayOf(iso).slice(0, 4) === dayOf(NOW).slice(0, 4)) return dayThisYear.format(new Date(iso));
   return day.format(new Date(iso));
 };
 
 /** Nov 10, 2026, 9:41 AM: the full moment, for a title attribute. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${day.format(new Date(iso))}, ${time.format(new Date(iso))}`;
 
 /** 312 MB, 1.4 MB, 86 KB: binary units, as file managers show them. */
 export const formatSize = (bytes: number) => {

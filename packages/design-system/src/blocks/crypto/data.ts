@@ -54,7 +54,7 @@ export const TRANSACTIONS: {
     coin: 'BTC',
     direction: 'sent',
     address: 'dk2de',
-    at: '2026-11-06T16:50',
+    at: '2026-11-06T16:50Z',
   },
   {
     id: 'tx-2',
@@ -62,7 +62,7 @@ export const TRANSACTIONS: {
     coin: 'ETH',
     direction: 'sent',
     address: 'r224s1',
-    at: '2026-11-06T14:30',
+    at: '2026-11-06T14:30Z',
   },
   {
     id: 'tx-3',
@@ -70,7 +70,7 @@ export const TRANSACTIONS: {
     coin: 'BTC',
     direction: 'sent',
     address: 'y8349',
-    at: '2026-11-06T12:22',
+    at: '2026-11-06T12:22Z',
   },
   {
     id: 'tx-4',
@@ -78,7 +78,7 @@ export const TRANSACTIONS: {
     coin: 'BTC',
     direction: 'sent',
     address: 'y8349',
-    at: '2026-11-06T12:22',
+    at: '2026-11-06T12:22Z',
   },
 ];
 

@@ -1,18 +1,20 @@
 import { NOW } from './data';
+import { dayOf, daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
 const MINUTE = 60_000;
-const DAY = 24 * 60 * MINUTE;
 
-const time = new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' });
-const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' });
-const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
+const time = new Intl.DateTimeFormat(LOCALE, {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: ZONE,
+});
+const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: ZONE });
+const fullDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeZone: ZONE });
 
-const startOfDay = (value: Date) =>
-  new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
 /** Whole calendar days between `iso` and now: 0 today, 1 yesterday. */
-const daysAgo = (iso: string) => Math.round((startOfDay(NOW) - startOfDay(new Date(iso))) / DAY);
+const daysAgo = (iso: string) => daysBetween(iso, NOW);
 
 /** The list's day groups, newest first. Weeks start on Monday. */
 export const GROUPS = ['Today', 'Yesterday', 'Earlier this week', 'Older'] as const;
@@ -22,7 +24,7 @@ export function groupOf(iso: string): Group {
   const days = daysAgo(iso);
   if (days === 0) return 'Today';
   if (days === 1) return 'Yesterday';
-  const sinceMonday = (NOW.getDay() + 6) % 7;
+  const sinceMonday = (new Date(dayOf(NOW)).getUTCDay() + 6) % 7;
   return days <= sinceMonday ? 'Earlier this week' : 'Older';
 }
 
@@ -42,4 +44,5 @@ export function formatWhen(iso: string) {
 }
 
 /** The exact moment, for the `title` beside a relative time. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${fullDate.format(new Date(iso))}, ${time.format(new Date(iso))}`;

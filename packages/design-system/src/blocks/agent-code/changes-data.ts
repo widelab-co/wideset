@@ -3,7 +3,7 @@ import type { AvatarColor } from '@wideset/react';
 import { type Anchor, countChanges, type Hunk, parsePatch } from './changes-diff';
 
 /** The moment the screen shows: the afternoon of 10 November 2026. */
-export const NOW = new Date('2026-11-10T16:30:00');
+export const NOW = new Date('2026-11-10T16:30:00Z');
 
 export type Person = { name: string; initials: string; color: AvatarColor };
 
@@ -282,7 +282,7 @@ export const THREADS: Thread[] = [
       {
         id: 't1-c1',
         author: TOM,
-        postedAt: '2026-11-10T14:12:00',
+        postedAt: '2026-11-10T14:12:00Z',
         text: 'This is the UTC day, so in the first hour after midnight in Berlin the file is named for yesterday. Use the local date for the name.',
       },
     ],
@@ -297,7 +297,7 @@ export const THREADS: Thread[] = [
       {
         id: 't2-c1',
         author: TOM,
-        postedAt: '2026-11-10T14:20:00',
+        postedAt: '2026-11-10T14:20:00Z',
         text: 'This misses a value with a line break in it. A two-line note will split the row once the file is opened in a spreadsheet.',
       },
     ],

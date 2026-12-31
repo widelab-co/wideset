@@ -69,7 +69,7 @@ export type Task = {
   title: string;
   /** The customer it is about, when it is about one. */
   customer?: string;
-  /** When it is due, as a local date and time; a task added on the page has only today. */
+  /** When it is due, as a UTC date and time; a task added on the page has only today. */
   due?: string;
 };
 
@@ -79,32 +79,32 @@ export const tasks: Task[] = [
     id: 'redlines',
     title: 'Send the contract redlines back',
     customer: 'Juniper Legal',
-    due: '2026-11-09T16:00',
+    due: '2026-11-09T16:00Z',
   },
   {
     id: 'attendees',
     title: 'Confirm who is joining Thursday’s demo',
     customer: 'Kestrel Analytics',
-    due: '2026-11-10T08:30',
+    due: '2026-11-10T08:30Z',
   },
-  { id: 'forecast', title: 'Update the November forecast', due: '2026-11-10T09:00' },
+  { id: 'forecast', title: 'Update the November forecast', due: '2026-11-10T09:00Z' },
   {
     id: 'quote',
     title: 'Send the revised quote',
     customer: 'Halcyon Freight',
-    due: '2026-11-10T10:00',
+    due: '2026-11-10T10:00Z',
   },
   {
     id: 'pricing',
     title: 'Prepare the pricing review',
     customer: 'Northwind Health',
-    due: '2026-11-10T13:30',
+    due: '2026-11-10T13:30Z',
   },
   {
     id: 'notes',
     title: 'Log notes from the discovery call',
     customer: 'Atlas Robotics',
-    due: '2026-11-10T16:30',
+    due: '2026-11-10T16:30Z',
   },
 ];
 
@@ -115,7 +115,7 @@ export type Meeting = {
   id: string;
   title: string;
   customer: string;
-  /** When it starts, as a local date and time. */
+  /** When it starts, as a UTC date and time. */
   start: string;
   minutes: number;
 };
@@ -126,28 +126,28 @@ export const meetings: Meeting[] = [
     id: 'atlas',
     title: 'Discovery call',
     customer: 'Atlas Robotics',
-    start: '2026-11-10T11:30',
+    start: '2026-11-10T11:30Z',
     minutes: 45,
   },
   {
     id: 'northwind',
     title: 'Pricing review',
     customer: 'Northwind Health',
-    start: '2026-11-10T14:00',
+    start: '2026-11-10T14:00Z',
     minutes: 30,
   },
   {
     id: 'juniper',
     title: 'Contract walkthrough',
     customer: 'Juniper Legal',
-    start: '2026-11-11T10:00',
+    start: '2026-11-11T10:00Z',
     minutes: 60,
   },
   {
     id: 'kestrel',
     title: 'Product demo',
     customer: 'Kestrel Analytics',
-    start: '2026-11-12T15:00',
+    start: '2026-11-12T15:00Z',
     minutes: 45,
   },
 ];

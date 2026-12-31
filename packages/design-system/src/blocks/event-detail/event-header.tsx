@@ -48,7 +48,8 @@ export function EventHeader({ actions }: { actions: ReactNode }) {
             dateTime={event.start}
             className="text-ws-static-strong font-ws-medium tabular-nums"
           >
-            {formatLongDate(event.start)}, {formatTimeRange(event.start, event.end)}
+            {formatLongDate(event.start)}, {formatTimeRange(event.start, event.end)}{' '}
+            {event.timeZoneName}
           </time>
         </Fact>
         <Fact icon={RiMapPin2Line}>

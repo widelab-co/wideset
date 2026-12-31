@@ -1,24 +1,23 @@
 import { NOW } from './data';
+import { daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
 const MINUTE = 60 * 1000;
-const DAY = 24 * 60 * MINUTE;
 
-const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: 'UTC' });
-const day = new Intl.DateTimeFormat(LOCALE, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZONE });
+const day = new Intl.DateTimeFormat(LOCALE, { month: 'short', day: 'numeric', timeZone: ZONE });
 const clock = new Intl.DateTimeFormat(LOCALE, {
   hour: '2-digit',
   minute: '2-digit',
   second: '2-digit',
   fractionalSecondDigits: 3,
   hourCycle: 'h23',
-  timeZone: 'UTC',
+  timeZone: ZONE,
 });
 const ago = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
 
-const daysAgo = (iso: string) =>
-  Math.round((Date.parse(NOW.slice(0, 10)) - Date.parse(iso.slice(0, 10))) / DAY);
+const daysAgo = (iso: string) => daysBetween(iso, NOW);
 
 /** "Today, 10:12 AM", "Yesterday, 4:40 PM", "Nov 6, 11:05 AM": when a version was saved. */
 export const formatSavedAt = (iso: string) => {

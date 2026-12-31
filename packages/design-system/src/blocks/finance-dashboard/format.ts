@@ -10,10 +10,10 @@ const usdWhole = new Intl.NumberFormat(LOCALE, {
 });
 const percent = new Intl.NumberFormat(LOCALE, { style: 'percent', minimumFractionDigits: 2 });
 // Dates are calendar days (`2025-02-12`), parsed as UTC midnight: format them in UTC too.
-const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const dayPadded = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
+// Keep: en-GB writes "Sept" in Node and Chrome, "Sep" in Safari, and the mismatch breaks hydration.
+const monthDay = new Intl.DateTimeFormat('en-US', {
   month: 'short',
+  day: 'numeric',
   timeZone: 'UTC',
 });
 const isoDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC' });
@@ -23,6 +23,12 @@ export const formatUsd = (value: number) => usd.format(value);
 export const formatUsdWhole = (value: number) => usdWhole.format(value);
 /** Unsigned: the arrow beside it carries the direction. */
 export const formatChange = (value: number) => percent.format(Math.abs(value));
-export const formatDay = (iso: string) => day.format(new Date(iso));
-export const formatDayPadded = (iso: string) => dayPadded.format(new Date(iso));
+export const formatDay = (iso: string) => {
+  const [month, day] = monthDay.format(new Date(iso)).split(' ');
+  return `${day} ${month}`;
+};
+export const formatDayPadded = (iso: string) => {
+  const [month, day] = monthDay.format(new Date(iso)).split(' ');
+  return `${day.padStart(2, '0')} ${month}`;
+};
 export const formatDate = (iso: string) => isoDate.format(new Date(iso));

@@ -41,8 +41,8 @@ export const account: Person = {
   color: 'orange',
 };
 
-/** The sample is frozen at this moment (local time). */
-export const NOW = '2026-11-10T09:12';
+/** The sample is frozen at this moment (UTC). */
+export const NOW = '2026-11-10T09:12Z';
 
 export type NavLink = {
   id: string;
@@ -77,7 +77,7 @@ export type Attachment = { name: string; size: string };
 export type Message = {
   id: string;
   from: Person;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
   /** The text, one paragraph per entry. */
   body: string[];
@@ -157,7 +157,7 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-quote-1',
         from: ingrid,
-        at: '2026-11-05T14:14',
+        at: '2026-11-05T14:14Z',
         body: [
           'Hi Maya, thank you for the call on Tuesday.',
           'Before the renewal goes to our finance committee we need two things from you: the price per seat if we commit to two years, and whether the 12 extra dispatcher seats can start in January instead of at signing.',
@@ -166,7 +166,7 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-quote-2',
         from: account,
-        at: '2026-11-06T09:02',
+        at: '2026-11-06T09:02Z',
         body: [
           'Hi Ingrid, both are possible. I am checking the two-year price with our deal desk and will send you a revised quote by Tuesday.',
         ],
@@ -174,7 +174,7 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-quote-3',
         from: ingrid,
-        at: '2026-11-09T16:40',
+        at: '2026-11-09T16:40Z',
         body: [
           'Thanks, Maya. One more question from our CFO: can the onboarding fee for the new seats be waived? The team that will use them is already trained.',
         ],
@@ -182,7 +182,7 @@ export const conversations: Conversation[] = [
       {
         id: 'halcyon-quote-4',
         from: ingrid,
-        at: '2026-11-10T08:47',
+        at: '2026-11-10T08:47Z',
         body: [
           'Good morning Maya,',
           'The finance committee meets on Thursday at 10:00. If the revised quote is with me by noon tomorrow, I can still put it on the agenda. After that the renewal moves to the December meeting, and our current term ends before then.',
@@ -201,7 +201,7 @@ export const conversations: Conversation[] = [
     'Northwind Health',
     'Expansion to four clinics',
     'Pricing review this afternoon',
-    '2026-11-10T08:12',
+    '2026-11-10T08:12Z',
     [
       'Confirming 1:30 PM. I am bringing our procurement lead, so please include the volume tiers above 100 seats.',
     ],
@@ -213,7 +213,7 @@ export const conversations: Conversation[] = [
     'Kestrel Analytics',
     'New business',
     'Who is joining on Thursday',
-    '2026-11-10T07:35',
+    '2026-11-10T07:35Z',
     [
       'Five of us will join the demo: two engineers, our security lead, the head of analytics and me. Could you send the invite to everyone on this thread?',
     ],
@@ -225,7 +225,7 @@ export const conversations: Conversation[] = [
     'Juniper Legal',
     'Master agreement',
     'Redlines on sections 7 and 11',
-    '2026-11-09T17:20',
+    '2026-11-09T17:20Z',
     [
       'Our comments are in the attached draft. The liability cap in section 11 is the only point still open on our side.',
     ],
@@ -237,7 +237,7 @@ export const conversations: Conversation[] = [
     'Marlow & Finch',
     'Renewal 2027',
     'Renewal discount',
-    '2026-11-09T15:05',
+    '2026-11-09T15:05Z',
     [
       'Thank you for approving the 10 percent. We will sign the order form this week, as soon as Hugo is back in the office.',
     ],
@@ -248,7 +248,7 @@ export const conversations: Conversation[] = [
     'Atlas Robotics',
     'Discovery',
     'Agenda for the discovery call',
-    '2026-11-09T11:48',
+    '2026-11-09T11:48Z',
     [
       'As promised, here is what we would like to cover: our current tooling, the three workflows we want to replace first, and how the rollout would work across two sites.',
     ],
@@ -260,7 +260,7 @@ export const conversations: Conversation[] = [
     'Cobalt Security',
     'Security review',
     'Vendor security questionnaire',
-    '2026-11-06T16:31',
+    '2026-11-06T16:31Z',
     [
       'Could you complete the attached questionnaire before our review board meets on November 18? Sections 3 and 4 matter most to us.',
     ],
@@ -272,7 +272,7 @@ export const conversations: Conversation[] = [
     'Tidewater Energy',
     'Growth plan',
     'October invoice',
-    '2026-11-06T10:22',
+    '2026-11-06T10:22Z',
     [
       'We have not received the invoice for October yet. Could you resend it to our accounts payable address?',
     ],
@@ -283,7 +283,7 @@ export const conversations: Conversation[] = [
     'Kestrel Analytics',
     'New business',
     'Single sign-on during the trial',
-    '2026-11-05T13:10',
+    '2026-11-05T13:10Z',
     [
       'Is single sign-on available during the trial, or only once we are on a paid plan? Our security team will ask on Thursday.',
     ],
@@ -294,7 +294,7 @@ export const conversations: Conversation[] = [
     'Marlow & Finch',
     'Renewal 2027',
     'Seats for the Lisbon office',
-    '2026-11-04T09:40',
+    '2026-11-04T09:40Z',
     [
       'We are opening in Lisbon in February and will need eight more seats. Can they go on the same order form as the renewal?',
     ],
@@ -305,7 +305,7 @@ export const conversations: Conversation[] = [
     'Tidewater Energy',
     'Growth plan',
     'Thank you for the walkthrough',
-    '2026-11-03T15:56',
+    '2026-11-03T15:56Z',
     [
       'The forecast view was exactly what our regional leads asked for. I have shared the recording with them.',
     ],

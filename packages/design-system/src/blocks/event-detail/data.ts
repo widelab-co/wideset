@@ -88,6 +88,8 @@ export const event = {
   start: '2026-12-03T13:30:00Z',
   end: '2026-12-03T17:30:00Z',
   timeZone: 'Europe/London',
+  /** What the zone is called on the day: GMT in winter, BST in summer. */
+  timeZoneName: 'GMT',
   format: 'In person',
   venue: {
     name: 'Lumen Studio',

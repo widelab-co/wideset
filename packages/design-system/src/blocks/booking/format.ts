@@ -19,12 +19,9 @@ export const formatTime = (iso: string, timeZone: string) =>
     new Date(iso),
   );
 
-/** 9:30 – 10:15 AM, in the given zone; the caller names the zone by its city. */
+/** 9:30 AM – 10:15 AM, in the given zone; the caller names the zone by its city. */
 export const formatTimeRange = (from: string, to: string, timeZone: string) =>
-  new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit', timeZone }).formatRange(
-    new Date(from),
-    new Date(to),
-  );
+  `${formatTime(from, timeZone)} – ${formatTime(to, timeZone)}`;
 
 /** Friday, November 13, 2026, in the given zone. */
 export const formatLongDate = (iso: string, timeZone: string) =>

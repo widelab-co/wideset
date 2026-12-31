@@ -105,7 +105,7 @@ export type Meeting = {
   id: string;
   title: string;
   customer: string;
-  /** When it starts, as a local date and time. */
+  /** When it starts, as a UTC date and time. */
   start: string;
   minutes: number;
 };
@@ -116,27 +116,27 @@ export const meetings: Meeting[] = [
     id: 'northwind',
     title: 'Pricing review',
     customer: 'Northwind Health',
-    start: '2026-11-10T16:00',
+    start: '2026-11-10T16:00Z',
     minutes: 30,
   },
   {
     id: 'juniper',
     title: 'Contract walkthrough',
     customer: 'Juniper Legal',
-    start: '2026-11-11T10:00',
+    start: '2026-11-11T10:00Z',
     minutes: 60,
   },
   {
     id: 'kestrel',
     title: 'Product demo',
     customer: 'Kestrel Analytics',
-    start: '2026-11-12T15:00',
+    start: '2026-11-12T15:00Z',
     minutes: 45,
   },
 ];
 
 /** The sample's clock: Tuesday, November 10, 3:40 PM. */
-export const NOW = '2026-11-10T15:40';
+export const NOW = '2026-11-10T15:40Z';
 
 export type Person = { name: string; initials: string };
 
@@ -157,7 +157,7 @@ export type Notification = {
   trail?: string;
   /** Mentions have their own tab. */
   mention?: boolean;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
   read: boolean;
   /** An access request, answered in place. */
@@ -178,7 +178,7 @@ export const notifications: Notification[] = [
     action: 'mentioned you in',
     target: 'Halcyon Freight',
     mention: true,
-    at: '2026-11-10T15:28',
+    at: '2026-11-10T15:28Z',
     read: false,
   },
   {
@@ -186,7 +186,7 @@ export const notifications: Notification[] = [
     actor: tom,
     action: 'asked to view',
     target: 'Q4 pipeline review',
-    at: '2026-11-10T14:52',
+    at: '2026-11-10T14:52Z',
     read: false,
     request: { status: 'pending' },
   },
@@ -196,7 +196,7 @@ export const notifications: Notification[] = [
     action: 'moved',
     target: 'Northwind Health',
     trail: 'to Proposal',
-    at: '2026-11-10T13:10',
+    at: '2026-11-10T13:10Z',
     read: false,
   },
   {
@@ -205,7 +205,7 @@ export const notifications: Notification[] = [
     icon: RiBankCardLine,
     action: 'Payment received from',
     target: 'Tidewater Energy',
-    at: '2026-11-10T09:05',
+    at: '2026-11-10T09:05Z',
     read: true,
   },
   {
@@ -214,7 +214,7 @@ export const notifications: Notification[] = [
     action: 'mentioned you in',
     target: 'Kestrel Analytics',
     mention: true,
-    at: '2026-11-09T17:24',
+    at: '2026-11-09T17:24Z',
     read: true,
   },
   {
@@ -223,7 +223,7 @@ export const notifications: Notification[] = [
     action: 'shared',
     target: 'Q4 forecast',
     trail: 'with you',
-    at: '2026-11-09T09:15',
+    at: '2026-11-09T09:15Z',
     read: true,
   },
   {
@@ -233,7 +233,7 @@ export const notifications: Notification[] = [
     action: '',
     target: 'Juniper Legal',
     trail: 'renews in 30 days',
-    at: '2026-11-09T08:00',
+    at: '2026-11-09T08:00Z',
     read: true,
   },
 ];

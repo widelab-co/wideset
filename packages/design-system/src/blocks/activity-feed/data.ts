@@ -26,8 +26,8 @@ export const product = { name: 'Orbit' };
 export const workspace = { name: 'Lumen Studio', initials: 'LS' };
 export const account = { name: 'Maya Okafor', email: 'maya@lumenstudio.co', initials: 'MO' };
 
-/** The sample is frozen at this moment (local time); what is posted on the page is posted now. */
-export const NOW_AT = '2026-11-10T14:30';
+/** The sample is frozen at this moment (UTC); what is posted on the page is posted now. */
+export const NOW_AT = '2026-11-10T14:30Z';
 export const NOW = new Date(NOW_AT);
 
 export type NavLink = {
@@ -136,7 +136,7 @@ export type Post = {
   id: string;
   kind: PostKind;
   author: Person;
-  /** Local date and time. */
+  /** UTC date and time. */
   at: string;
   text: string;
   subject?: Subject;
@@ -157,7 +157,7 @@ export const posts: Post[] = [
     id: 'pricing',
     kind: 'announcement',
     author: elena,
-    at: '2026-11-09T09:05',
+    at: '2026-11-09T09:05Z',
     text: 'The new price list goes live on Monday, November 16. Quotes sent before then keep the old prices until they expire, so nothing needs reissuing this week.',
     subject: { kind: 'File', name: 'Price list, November 2026', detail: 'PDF' },
     likes: 14,
@@ -169,7 +169,7 @@ export const posts: Post[] = [
     id: 'juniper-security',
     kind: 'update',
     author: jonas,
-    at: '2026-11-10T13:55',
+    at: '2026-11-10T13:55Z',
     text: 'Juniper Legal signed off on the security review this morning. Their partners have the order form and I expect a signature by Friday. Thanks to Priya for turning the questionnaire around in a day.',
     subject: { kind: 'Deal', name: 'Juniper Legal, annual plan', detail: '$32,000 a year' },
     likes: 5,
@@ -179,25 +179,25 @@ export const posts: Post[] = [
       {
         id: 'c1',
         author: priya,
-        at: '2026-11-10T13:58',
+        at: '2026-11-10T13:58Z',
         text: 'Glad it helped. Their security lead said it was the quickest review they have had.',
       },
       {
         id: 'c2',
         author: tom,
-        at: '2026-11-10T14:04',
+        at: '2026-11-10T14:04Z',
         text: 'Does Friday still hold if they ask for changes to the DPA?',
       },
       {
         id: 'c3',
         author: jonas,
-        at: '2026-11-10T14:10',
+        at: '2026-11-10T14:10Z',
         text: 'It should. The DPA went back with our edits on Monday and they have not pushed back.',
       },
       {
         id: 'c4',
         author: me,
-        at: '2026-11-10T14:16',
+        at: '2026-11-10T14:16Z',
         text: 'Good. Tell me if it slips past Friday and I will call their CFO.',
       },
     ],
@@ -206,7 +206,7 @@ export const posts: Post[] = [
     id: 'marlow-won',
     kind: 'event',
     author: priya,
-    at: '2026-11-10T12:20',
+    at: '2026-11-10T12:20Z',
     text: 'won a deal with Marlow & Finch',
     subject: { kind: 'Deal', name: 'Marlow & Finch, two-year renewal', detail: '$21,000 a year' },
     likes: 9,
@@ -218,7 +218,7 @@ export const posts: Post[] = [
     id: 'tidewater-onboarding',
     kind: 'update',
     author: nina,
-    at: '2026-11-09T16:40',
+    at: '2026-11-09T16:40Z',
     text: 'Tidewater Energy finished onboarding two weeks early and all 60 seats are active. If you are talking to other energy companies, their procurement lead is happy to take a reference call.',
     subject: { kind: 'Customer', name: 'Tidewater Energy', detail: 'Customer' },
     likes: 3,
@@ -228,7 +228,7 @@ export const posts: Post[] = [
       {
         id: 'c5',
         author: leo,
-        at: '2026-11-09T17:05',
+        at: '2026-11-09T17:05Z',
         text: 'A reference would help with two utilities I am talking to. I will message you.',
       },
     ],
@@ -237,7 +237,7 @@ export const posts: Post[] = [
     id: 'forecast-walkthrough',
     kind: 'update',
     author: daniel,
-    at: '2026-11-06T11:15',
+    at: '2026-11-06T11:15Z',
     text: 'I recorded a ten-minute walkthrough of the new forecast view for anyone running a demo this week. It covers the commit and best-case columns and how to filter by owner.',
     subject: { kind: 'File', name: 'Forecast view walkthrough', detail: 'Video, 10 min' },
     likes: 0,

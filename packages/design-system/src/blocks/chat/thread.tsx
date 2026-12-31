@@ -3,8 +3,9 @@ import { useEffect, useRef } from 'react';
 
 import { COLUMN } from './column';
 import type { Message, ReactionKind } from './data';
-import { dayOf, formatDay } from './format';
+import { formatDay } from './format';
 import { MessageGroup } from './message-group';
+import { dayOf } from './time-zone';
 
 type Item =
   | { type: 'day'; key: string; at: string }

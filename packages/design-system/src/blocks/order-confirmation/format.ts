@@ -20,6 +20,6 @@ export const formatUsd = (value: number) => usd.format(value);
 export const formatPercent = (rate: number) => percent.format(rate);
 /** Nov 10, 2026. */
 export const formatDate = (iso: string) => date.format(new Date(iso));
-/** Nov 10 – 30: a stretch inside one year, which the page already names. */
+/** Nov 10 – Nov 30: a stretch inside one year, which the page already names. */
 export const formatDays = (from: string, to: string) =>
-  dayMonth.formatRange(new Date(from), new Date(to));
+  `${dayMonth.format(new Date(from))} – ${dayMonth.format(new Date(to))}`;

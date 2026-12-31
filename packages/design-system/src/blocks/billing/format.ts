@@ -39,6 +39,8 @@ export const formatDate = (iso: string) => date.format(new Date(iso));
 export const formatDayMonth = (iso: string) => dayMonth.format(new Date(iso));
 /** A card's expiry, `2026-12` → 12/2026. */
 export const formatExpiry = (yearMonth: string) => monthYear.format(new Date(`${yearMonth}-01`));
-/** 1–30 Nov 2026. */
-export const formatPeriod = (from: string, to: string) =>
-  date.formatRange(new Date(from), new Date(to));
+/** Nov 1 – Nov 30, 2026. */
+export const formatPeriod = (from: string, to: string) => {
+  const start = from.slice(0, 4) === to.slice(0, 4) ? dayMonth : date;
+  return `${start.format(new Date(from))} – ${date.format(new Date(to))}`;
+};

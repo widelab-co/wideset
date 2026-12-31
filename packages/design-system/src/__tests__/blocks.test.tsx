@@ -27,6 +27,11 @@ const AUTH_BLOCKS = [
   'signed-out',
   'choose-workspace',
 ];
+const timeZoneSources = import.meta.glob<string>('../blocks/*/time-zone.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const agentSources = import.meta.glob<string>('../blocks/agent-*/*.{ts,tsx}', {
   query: '?raw',
   import: 'default',
@@ -125,6 +130,12 @@ describe('Shared copies', () => {
       for (const copy of copies) expect(copy).toBe(copies[0]);
     },
   );
+
+  it('keeps time-zone.ts identical in every block that carries it', () => {
+    const copies = Object.values(timeZoneSources);
+    expect(copies.length).toBeGreaterThan(1);
+    expect(new Set(copies).size).toBe(1);
+  });
 
   it.each([
     ...AGENT_KIT.map((file) => [file, 'agent-chat']),

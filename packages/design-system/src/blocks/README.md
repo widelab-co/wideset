@@ -126,5 +126,18 @@ centre their panel on a plain white screen.
 - A row that does one thing (opens a task, expands a person) is one target across its whole
   width, with the hover fill on the whole row (in Gantt it runs on into the timeline); never only
   its text.
+- Text reads the same on a server and in every browser, or hydration fails:
+  - every `Intl` formatter names its locale, and a date formatter its `timeZone`;
+  - sample times say their zone (`2026-11-10T14:30Z`);
+  - a date with a time, or a range, is joined from single formats, and a zone's name is written out;
+  - an English short month comes from `en-US` ("Sep"; British English and others also read "Sept");
+  - a compact amount with `maximumFractionDigits` sets `minimumFractionDigits` too.
+
+  ESLint (`wideset/stable-format`) catches the common spellings, and
+  `src/__tests__/blocks-time-zone.test.tsx` renders every block in two zones.
+
+- A block keeps the zone its times are read in as `ZONE`, so a consumer swaps it in one place. One
+  that turns a time into a calendar day ("Today", "3 days ago") carries `time-zone.ts` with it; the
+  copies stay identical. A bare day (`2026-11-10`) is formatted in UTC whatever the zone.
 - Sample content is static, in `data.ts`. Interactions a starting point needs work (selection,
   tabs, toggles); nothing talks to a server.

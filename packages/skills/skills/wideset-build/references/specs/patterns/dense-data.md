@@ -54,6 +54,15 @@ it is a list → `Table` (see [List and filters](list-and-filters.md)).
   down a column. In a `Table` add `tabular-nums` to the number cells.
 - Format with `Intl.NumberFormat` and `Intl.DateTimeFormat`; the same decimals down a column; the
   currency in every cell or once in the header, never both.
+- Name the locale in every formatter, and the `timeZone` in every date formatter. Without them a
+  server formats in its own and the browser in the reader's, and hydration fails or a `title` keeps
+  the server's time.
+- Join a date and a time, or the two ends of a range, yourself: `${date}, ${time}` and
+  `${from} – ${to}`. `dateStyle` with `timeStyle`, `formatRange` and `timeZoneName` give different
+  text in Node, Chrome and Safari.
+- In English, take a short month from `en-US`: `en-GB`, `en-AU` and others write September as "Sept"
+  or "Sep", depending on the browser. In a compact amount set `minimumFractionDigits` beside
+  `maximumFractionDigits`, or Node 22 writes `$150.0K` where browsers write `$150K`.
 - An empty value is an empty cell in a spreadsheet; the grid lines already show it.
 
 ## Structure
@@ -76,7 +85,7 @@ import { Spreadsheet, Tag } from '@wideset/react';
 
 type Client = { id: string; name: string; customers?: number; country?: string; added?: Date };
 
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'short' });
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeZone: 'UTC' });
 
 export function ClientSheet({ clients }: { clients: Client[] }) {
   return (

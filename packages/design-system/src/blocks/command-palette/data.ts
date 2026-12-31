@@ -109,7 +109,7 @@ export type Meeting = {
   id: string;
   title: string;
   customer: string;
-  /** When it starts, as a local date and time. */
+  /** When it starts, as a UTC date and time. */
   start: string;
   minutes: number;
 };
@@ -120,21 +120,21 @@ export const meetings: Meeting[] = [
     id: 'northwind',
     title: 'Pricing review',
     customer: 'Northwind Health',
-    start: '2026-11-10T16:00',
+    start: '2026-11-10T16:00Z',
     minutes: 30,
   },
   {
     id: 'juniper',
     title: 'Contract walkthrough',
     customer: 'Juniper Legal',
-    start: '2026-11-11T10:00',
+    start: '2026-11-11T10:00Z',
     minutes: 60,
   },
   {
     id: 'kestrel',
     title: 'Product demo',
     customer: 'Kestrel Analytics',
-    start: '2026-11-12T15:00',
+    start: '2026-11-12T15:00Z',
     minutes: 45,
   },
 ];

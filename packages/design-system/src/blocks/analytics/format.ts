@@ -30,8 +30,10 @@ export const formatPercent = (value: number, decimals = 1) => percent(decimals).
 export const formatPoints = (value: number, decimals = 1) =>
   `${points(decimals).format(Math.abs(value) * 100)} pts`;
 export const formatDay = (iso: string) => day.format(new Date(iso));
-export const formatRange = (from: string, to: string) =>
-  dayAndYear.formatRange(new Date(from), new Date(to));
+export const formatRange = (from: string, to: string) => {
+  const start = from.slice(0, 4) === to.slice(0, 4) ? day : dayAndYear;
+  return `${start.format(new Date(from))} – ${dayAndYear.format(new Date(to))}`;
+};
 /** Seconds as m:ss. */
 export const formatDuration = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;

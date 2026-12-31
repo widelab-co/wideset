@@ -1,4 +1,5 @@
 import { NOW } from './data';
+import { dayOf } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
@@ -19,7 +20,7 @@ export const formatSince = (iso: string) => {
   if (minutes > -1) return 'Just now';
   if (minutes > -60) return relative.format(minutes, 'minute');
   if (minutes > -24 * 60) return relative.format(Math.round(minutes / 60), 'hour');
-  return day.format(new Date(iso));
+  return day.format(new Date(dayOf(iso)));
 };
 
-export const formatDay = (iso: string) => fullDay.format(new Date(iso));
+export const formatDay = (iso: string) => fullDay.format(new Date(dayOf(iso)));

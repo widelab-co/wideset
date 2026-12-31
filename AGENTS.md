@@ -54,7 +54,7 @@ pnpm-workspace.yaml            workspaces, dependency overrides, approved instal
 turbo.json                     task pipeline (build, typecheck, lint, prettier, test, build:storybook)
 .changeset/                    Changesets config and pending changesets
 .agents/skills/                contributor agent skills (code review, conventions, Storybook docs)
-tools/eslint-plugin-wideset/   this repository's own ESLint rules (no-comments, no-child-identity), linked as a dev dependency
+tools/eslint-plugin-wideset/   this repository's own ESLint rules (no-comments, no-child-identity, stable-format), linked as a dev dependency
 ```
 
 Inside `packages/design-system/`. Every `src/…` and `.storybook/` path in this file, in
@@ -187,7 +187,9 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   another block (ESLint enforces it), and uses `ws` tokens only. A file standing in for a component
   Wideset lacks starts with `// TODO(custom): <what it is, what Wideset lacks>`; files that only
   compose Wideset or the block's own parts need no marker. The registry builds a `block-<id>` item
-  from each manifest entry. Blocks are released with the docs site. A block-only change takes
+  from each manifest entry. Dates and numbers read the same on a server and in every browser
+  (`wideset/stable-format`): name the locale, and a date's `timeZone`; join a range or a date with a
+  time from single formats. Blocks are released with the docs site. A block-only change takes
   `pnpm changeset --empty`. See `src/blocks/README.md` for block and registry rules.
 
 ## Storybook and tests
@@ -212,7 +214,8 @@ The full checklist is the `wideset-component-convention` skill. The rules that m
   docs page, printed verbatim as its code, so it is consumer code: it imports
   `@wideset/react` (resolved to `src/index.ts` in Storybook, Vitest, tsc and the docs; ESLint
   allows that name only in examples), uses realistic content and `ws` tokens, and starts with a
-  JSDoc that is its description in both places. `index.ts` lists the examples in reading order;
+  JSDoc that is its description in both places. Its dates and numbers follow
+  `wideset/stable-format`, as in blocks. `index.ts` lists the examples in reading order;
   `default.tsx` is the docs playground's stage. Dev-only stories stay in the stories file.
   `src/__tests__/examples.test.tsx` checks the layout, the descriptions, that every example is a
   story and that each renders. See the `wideset-component-docs` skill.

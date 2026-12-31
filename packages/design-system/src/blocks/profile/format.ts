@@ -1,4 +1,5 @@
 import { NOW } from './data';
+import { dayOf, daysBetween, ZONE } from './time-zone';
 
 // One locale for the whole screen; swap it for the user's.
 const LOCALE = 'en-US';
@@ -23,15 +24,10 @@ const dayThisYear = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',
   timeZone: 'UTC',
 });
-const dateTime = new Intl.DateTimeFormat(LOCALE, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+const time = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: ZONE });
 const relative = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
 
 const HOUR = 3_600_000;
-const DAY = 24 * HOUR;
 
 export const formatUsd = (value: number) => usd.format(value);
 /** A share of a whole, in whole percent: `91%`. */
@@ -40,9 +36,12 @@ export const formatShare = (value: number) => share.format(value);
 export const formatOrdinal = (value: number) => `${value}${SUFFIX[ordinal.select(value)] ?? 'th'}`;
 /** A day, with its year only when it is not this year's: `Nov 27`, `Jan 22, 2027`. */
 export const formatDay = (iso: string) =>
-  (iso.slice(0, 4) === NOW.slice(0, 4) ? dayThisYear : day).format(new Date(iso));
+  (dayOf(iso).slice(0, 4) === dayOf(NOW).slice(0, 4) ? dayThisYear : day).format(
+    new Date(dayOf(iso)),
+  );
 /** The full date and time, for the `title` of a relative time. */
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  `${day.format(new Date(dayOf(iso)))}, ${time.format(new Date(iso))}`;
 /** The time of day where someone is: `3:00 PM`. */
 export const formatLocalTime = (iso: string, timeZone: string) =>
   new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone }).format(new Date(iso));
@@ -52,15 +51,15 @@ export const formatLocalTime = (iso: string, timeZone: string) =>
  * ("Yesterday", "3 days ago"), then the date (with the year once it is another year's).
  */
 export function formatAgo(iso: string, now: string) {
-  const days = (Date.parse(now.slice(0, 10)) - Date.parse(iso.slice(0, 10))) / DAY;
-  const date = new Date(iso);
+  const days = daysBetween(iso, now);
   const text =
     days === 0
-      ? relative.format(-Math.max(1, Math.round((Date.parse(now) - date.getTime()) / HOUR)), 'hour')
+      ? relative.format(
+          -Math.max(1, Math.round((Date.parse(now) - Date.parse(iso)) / HOUR)),
+          'hour',
+        )
       : days < 4
         ? relative.format(-days, 'day')
-        : (date.getUTCFullYear() === new Date(now).getUTCFullYear() ? dayThisYear : day).format(
-            date,
-          );
+        : formatDay(iso);
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
