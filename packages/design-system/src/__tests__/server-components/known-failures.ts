@@ -8,7 +8,6 @@ export const knownFailures: Record<string, string[]> = {
     'components/file-upload/examples/file-item/variants.tsx',
   ],
   MultiSelect: ['__tests__/server-components/fixtures/multi-select.tsx'],
-  ProgressStepper: ['__tests__/server-components/fixtures/progress-stepper.tsx'],
   SegmentedControl: ['__tests__/server-components/fixtures/segmented-control.tsx'],
   Select: ['__tests__/server-components/fixtures/select.tsx'],
   Toast: [

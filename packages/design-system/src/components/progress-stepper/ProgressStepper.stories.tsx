@@ -8,7 +8,7 @@ import orientationSource from './examples/progress-stepper/orientation?raw';
 import StatusesExample from './examples/progress-stepper/statuses';
 import statusesSource from './examples/progress-stepper/statuses?raw';
 import { ProgressStepper } from './ProgressStepper';
-import type { ProgressStepperProps } from './ProgressStepper.types';
+import type { ProgressStepperProps, ProgressStepperStepProps } from './ProgressStepper.types';
 import { ProgressStepperStep } from './ProgressStepperStep';
 
 const orientations: ProgressStepperProps['orientation'][] = ['horizontal', 'vertical'];
@@ -24,16 +24,16 @@ const meta = {
       description: {
         component: `ProgressStepper shows the current stage of a sequential workflow.
 
-Steps are driven by the \`steps\` array and a controlled \`activeStep\`. Each step's status is computed automatically. Set the active step index as the length of the \`steps\` array to mark all steps complete.
+Render one \`ProgressStepper.Step\` per step and control \`activeStep\`. Each step's status is computed automatically. Set \`activeStep\` to the number of steps to mark all steps complete.
 
 By default only past and active steps are clickable. Set \`allStepsClickable\` to allow navigation to future steps.
 
 Use ProgressTracker for compact status segments without step titles.
 
-**Optional Composition:**
-\`\`\`
+\`\`\`tsx
 <ProgressStepper activeStep={1} onStepChange={setStep}>
-  <ProgressStepper.Step />
+  <ProgressStepper.Step step={0} title="Account" />
+  <ProgressStepper.Step step={1} title="Billing" />
 </ProgressStepper>
 \`\`\``,
       },
@@ -87,16 +87,7 @@ Use ProgressTracker for compact status segments without step titles.
         type: { summary: '(step: number) => void' },
       },
     },
-    steps: {
-      control: false,
-      table: {
-        category: 'Content',
-        type: {
-          summary:
-            'Array<{ title: string; caption?: string; status?: ProgressStepperIconProps["status"] }>',
-        },
-      },
-    },
+    steps: { table: { disable: true } },
     children: {
       control: false,
       table: {
@@ -111,14 +102,17 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const baseSteps: NonNullable<ProgressStepperProps['steps']> = [
+const renderSteps = (steps: Omit<ProgressStepperStepProps, 'step'>[]) =>
+  steps.map((step, index) => <ProgressStepperStep key={step.title} step={index} {...step} />);
+
+const baseSteps: Omit<ProgressStepperStepProps, 'step'>[] = [
   { title: 'Title 1', caption: 'Caption' },
   { title: 'Title 2', caption: 'Caption' },
   { title: 'Title 3', caption: 'Caption' },
   { title: 'Title 4', caption: 'Caption' },
 ];
 
-const errorSteps: NonNullable<ProgressStepperProps['steps']> = [
+const errorSteps: Omit<ProgressStepperStepProps, 'step'>[] = [
   { title: 'Title 1', caption: 'Caption', status: 'error' },
   { title: 'Title 2', caption: 'Caption' },
   { title: 'Title 3', caption: 'Caption' },
@@ -145,7 +139,7 @@ export const Default: Story = {
     return <ProgressStepper {...args} activeStep={step} onStepChange={setStep} />;
   },
   args: {
-    steps: baseSteps,
+    children: renderSteps(baseSteps),
     activeStep: 2,
   },
 };
@@ -222,7 +216,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'Compare the normal progress states with a failed step. Set `status: "error"` on a step definition to mark it as failed.',
+          'Compare the normal progress states with a failed step. Set `status="error"` on a step to mark it as failed.',
       },
     },
   },
@@ -238,7 +232,9 @@ export const States: Story = {
       <div className="gap-ws-8 flex flex-col">
         <section className="gap-ws-4 flex flex-col">
           <p>Completed, active, and incomplete steps</p>
-          <ProgressStepper {...args} steps={baseSteps} activeStep={step} onStepChange={setStep} />
+          <ProgressStepper {...args} activeStep={step} onStepChange={setStep}>
+            {renderSteps(baseSteps)}
+          </ProgressStepper>
         </section>
         <section className="gap-ws-4 flex flex-col">
           <p>Error state</p>
@@ -248,62 +244,7 @@ export const States: Story = {
     );
   },
   args: {
-    steps: errorSteps,
+    children: renderSteps(errorSteps),
     activeStep: 2,
   },
-};
-
-export const Composition: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Use `ProgressStepper.Step` children for full manual control over each step's `status` and `orientation`. `onStepChange` is forwarded to each step automatically — click any step to navigate.",
-      },
-    },
-  },
-  argTypes: {
-    steps: { table: { disable: true } },
-  },
-  render: function Render(args: ProgressStepperProps) {
-    const getComposedStatus = (
-      index: number,
-      activeStep: number,
-    ): 'completed' | 'active' | 'incomplete' => {
-      if (index < activeStep) return 'completed';
-      if (index === activeStep) return 'active';
-      return 'incomplete';
-    };
-
-    const [{ activeStep = 1 }, updateArgs] = useArgs<ProgressStepperProps>();
-    const step = activeStep;
-    const setStep = (nextStep: number) => {
-      updateArgs({ activeStep: nextStep });
-      args.onStepChange?.(nextStep);
-    };
-    return (
-      <ProgressStepper {...args} activeStep={step} onStepChange={setStep} allStepsClickable>
-        <ProgressStepper.Step
-          step={0}
-          title="Title 1"
-          orientation="horizontal"
-          status={getComposedStatus(0, step)}
-        />
-        <ProgressStepper.Step
-          step={1}
-          title="Title 2"
-          orientation="horizontal"
-          status={getComposedStatus(1, step)}
-        />
-        <ProgressStepper.Step
-          step={2}
-          title="Title 3"
-          orientation="horizontal"
-          status={getComposedStatus(2, step)}
-        />
-        <ProgressStepper.Step step={3} title="Title 4" orientation="horizontal" status="error" />
-      </ProgressStepper>
-    );
-  },
-  args: {},
 };

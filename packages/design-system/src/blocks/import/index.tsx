@@ -180,11 +180,14 @@ function ImportPage({ collapsed, onToggleSidebar, sidebarId }: PageProps) {
                 <Card.Header>
                   <ProgressStepper
                     aria-label="Import steps"
-                    steps={STEPS}
                     activeStep={step === DONE ? STEPS.length : step}
                     disabled={step === DONE || importing}
                     onStepChange={(index) => index < step && setStep(index)}
-                  />
+                  >
+                    {STEPS.map(({ title }, index) => (
+                      <ProgressStepper.Step key={title} step={index} title={title} />
+                    ))}
+                  </ProgressStepper>
                 </Card.Header>
                 <div className="p-ws-11 flex flex-col">
                   {step === UPLOAD && (

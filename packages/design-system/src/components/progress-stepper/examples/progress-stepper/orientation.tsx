@@ -12,11 +12,19 @@ export default function ProgressStepperOrientation() {
     <div className="gap-ws-16 flex flex-col items-center">
       <div className="gap-ws-7 flex flex-col items-center">
         <span className="typography-caption-md text-ws-static-subtle">Horizontal</span>
-        <ProgressStepper orientation="horizontal" steps={steps} activeStep={1} />
+        <ProgressStepper orientation="horizontal" activeStep={1}>
+          {steps.map((step, index) => (
+            <ProgressStepper.Step key={step.title} step={index} {...step} />
+          ))}
+        </ProgressStepper>
       </div>
       <div className="gap-ws-7 flex flex-col items-center">
         <span className="typography-caption-md text-ws-static-subtle">Vertical</span>
-        <ProgressStepper orientation="vertical" steps={steps} activeStep={1} />
+        <ProgressStepper orientation="vertical" activeStep={1}>
+          {steps.map((step, index) => (
+            <ProgressStepper.Step key={step.title} step={index} {...step} />
+          ))}
+        </ProgressStepper>
       </div>
     </div>
   );
