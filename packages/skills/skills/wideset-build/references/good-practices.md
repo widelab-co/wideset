@@ -20,7 +20,7 @@ One file per component: when to use it, when not, do and don't, and gotchas. Rea
 - [Search](good-practices/search.md): **deprecated**, compose TextInput instead.
 - [Select](good-practices/select.md): exactly one value from a known list.
 - [MultiSelect](good-practices/multi-select.md): several values from a known list.
-- [ComboBox](good-practices/combo-box.md): one value found by typing, optionally a custom value.
+- [ComboBox](good-practices/combo-box.md): one value typed or picked from suggestions.
 - [FormField](good-practices/form-field.md): label + helper/error text around one control.
 - [FileUpload](good-practices/file-upload.md): a presentational dropzone; your library owns the files.
 - [FileItem](good-practices/file-item.md): one row per file: uploading, done or failed.

@@ -1,50 +1,28 @@
 import React from 'react';
-import { cn } from 'src/lib/utils';
 
-import { useDefaultMotion } from '../../motion/MotionProvider';
-import { Popup } from '../popup/Popup';
-import { selectContentVariants } from '../select/Select.variants';
-import { useComboBoxContext } from './ComboBox.context';
+import { ComboBoxRootPropsContext, useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxContentProps } from './ComboBox.types';
+import { ComboBoxPopup } from './ComboBoxPopup';
 
-const ComboBoxContent = ({
-  ref,
-  children,
-  className,
-  defaultMotion,
-  ...props
-}: ComboBoxContentProps) => {
-  const { contentId, filteredOptions, motion: comboBoxMotion } = useComboBoxContext();
-  const motion = useDefaultMotion(defaultMotion ?? comboBoxMotion);
+const ComboBoxContent = ({ children, ...props }: ComboBoxContentProps) => {
+  const { contentId, filteredOptions } = useComboBoxContext();
 
   return filteredOptions.length > 0 ? (
-    <Popup.Container
-      ref={ref}
-      data-slot="combo-box-content"
-      defaultMotion={motion}
-      sideOffset={4}
-      collisionPadding={10}
-      className={cn(
-        selectContentVariants({ position: 'popper' }),
-        'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
-        className,
-      )}
-      onOpenAutoFocus={(e) => e.preventDefault()}
-      onCloseAutoFocus={(e) => e.preventDefault()}
-      {...props}
-    >
+    <ComboBoxPopup data-slot="combo-box-content" {...props}>
       <ul
         id={contentId}
         role="listbox"
         className="p-ws-3 ws-scrollbar max-h-[18rem] overflow-y-auto"
       >
-        {typeof children === 'function'
-          ? filteredOptions.map((option) => (
-              <React.Fragment key={option.value}>{children(option)}</React.Fragment>
-            ))
-          : children}
+        <ComboBoxRootPropsContext value={null}>
+          {typeof children === 'function'
+            ? filteredOptions.map((option) => (
+                <React.Fragment key={option.value}>{children(option)}</React.Fragment>
+              ))
+            : children}
+        </ComboBoxRootPropsContext>
       </ul>
-    </Popup.Container>
+    </ComboBoxPopup>
   ) : null;
 };
 

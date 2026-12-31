@@ -1,19 +1,17 @@
 import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { RiCloseLine } from '@remixicon/react';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
 import { ListItem } from '../list-item/ListItem';
-import { Search } from '../search/Search';
 import { SelectContext } from './Select.context';
 import type { SelectProps } from './Select.types';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
-  selectSearchVariants,
   selectTriggerClearButtonVariants,
   selectTriggerClearPaddingVariants,
   selectValuePrefixVariants,
@@ -82,13 +80,6 @@ export const Select = function Select({
     return (options ?? []).filter((o) => o.label.toLowerCase().includes(searchQuery.toLowerCase()));
   }, [options, searchQuery, hasSearch]);
 
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-
-  const searchRef = useCallback((input: HTMLInputElement | null) => {
-    searchInputRef.current = input;
-    if (input) setTimeout(() => input.focus(), 0);
-  }, []);
-
   const handleValueChange = (newValue: string) => {
     if (!isControlled) {
       setInternalValue(newValue);
@@ -111,21 +102,6 @@ export const Select = function Select({
     handleOpenChange(false);
     onClear?.();
     triggerRef.current?.focus();
-  };
-
-  const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const viewport = event.currentTarget.closest('[data-radix-select-viewport]');
-      const items = Array.from(
-        viewport?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ??
-          [],
-      );
-      if (items.length === 0) return;
-      (event.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
-      return;
-    }
-    event.stopPropagation();
   };
 
   const optionsList = filteredOptions.map((option) => (
@@ -187,14 +163,23 @@ export const Select = function Select({
     </SelectTrigger>
   );
 
-  const isComposable = React.Children.toArray(children).some(
-    (child) =>
-      React.isValidElement(child) && (child.type === SelectTrigger || child.type === SelectContent),
-  );
+  const rootTriggerProps = {
+    ref: forwardedRef,
+    id,
+    className,
+    placeholder,
+    variant,
+    size,
+    preset,
+    hideArrow,
+    disabled,
+    ...triggerProps,
+  };
+  const isComposed = React.Children.toArray(children).length > 0;
 
   return (
-    <SelectContext value={{ motion }}>
-      {isComposable ? (
+    <SelectContext value={{ motion, triggerProps: isComposed ? rootTriggerProps : undefined }}>
+      {isComposed ? (
         <SelectPrimitive.Root
           onValueChange={handleValueChange}
           value={currentValue}
@@ -243,22 +228,10 @@ export const Select = function Select({
           <SelectContent>
             {hasSearch && (
               <>
-                <Search
-                  ref={searchRef}
-                  data-slot="select-search"
-                  className={selectSearchVariants()}
+                <SelectSearch
                   value={searchQuery}
-                  size="sm"
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setTimeout(() => searchInputRef.current?.focus(), 0);
-                  }}
-                  onClear={() => {
-                    setSearchQuery('');
-                    setTimeout(() => searchInputRef.current?.focus(), 0);
-                  }}
-                  onKeyDown={handleSearchKeyDown}
-                  defaultMotion={motion}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onClear={() => setSearchQuery('')}
                 />
                 <SelectSeparator className="-mx-ws-3 shrink-0" />
               </>

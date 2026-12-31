@@ -1,73 +1,15 @@
 import React from 'react';
-import { TextInput } from 'src/components/text-input/TextInput';
-import { cn } from 'src/lib/utils';
 
-import { useComboBoxContext } from './ComboBox.context';
+import { ComboBoxRootPropsContext } from './ComboBox.context';
 import type { ComboBoxProps, ComboBoxWithSubComponents } from './ComboBox.types';
 import { ComboBoxContent } from './ComboBoxContent';
+import { ComboBoxDefaultBody } from './ComboBoxDefaultBody';
+import { ComboBoxEmpty } from './ComboBoxEmpty';
 import { ComboBoxIcon } from './ComboBoxIcon';
 import { ComboBoxItem } from './ComboBoxItem';
 import { ComboBoxPrefix } from './ComboBoxPrefix';
 import { ComboBoxRoot } from './ComboBoxRoot';
 import { ComboBoxTrigger } from './ComboBoxTrigger';
-
-const ComboBoxBody = ({
-  className,
-  children,
-  placeholder,
-  size,
-  preset,
-  disabled,
-  variant,
-  ...props
-}: Omit<
-  ComboBoxProps,
-  | 'options'
-  | 'clearable'
-  | 'disallowCustomValue'
-  | 'value'
-  | 'defaultValue'
-  | 'onChange'
-  | 'onClear'
->) => {
-  const { options, currentValue, filteredOptions } = useComboBoxContext();
-
-  const selectedOption = options?.find((option) => option.value === currentValue);
-
-  const triggerChildren =
-    children ??
-    (selectedOption?.prefix ? <TextInput.Prefix>{selectedOption.prefix}</TextInput.Prefix> : null);
-
-  const hasPrefix = React.Children.toArray(triggerChildren).some(
-    (child) =>
-      React.isValidElement(child) &&
-      (child.type === TextInput.Prefix || child.type === ComboBoxPrefix),
-  );
-
-  return (
-    <>
-      <ComboBoxTrigger
-        className={cn('relative w-[16rem]', className)}
-        size={size}
-        variant={variant}
-        preset={preset}
-        disabled={disabled}
-        hasPrefix={hasPrefix}
-        placeholder={placeholder}
-        {...props}
-      >
-        {triggerChildren}
-      </ComboBoxTrigger>
-      {filteredOptions.length > 0 && (
-        <ComboBoxContent>
-          {filteredOptions.map((option) => (
-            <ComboBoxItem key={option.value} value={option.value} />
-          ))}
-        </ComboBoxContent>
-      )}
-    </>
-  );
-};
 
 const ComboBox = (({
   options,
@@ -75,7 +17,7 @@ const ComboBox = (({
   className,
   children,
   clearable,
-  disallowCustomValue,
+  filter,
   value,
   defaultValue,
   onChange,
@@ -87,17 +29,14 @@ const ComboBox = (({
   defaultMotion,
   ...props
 }: ComboBoxProps) => {
-  const isComposable = React.Children.toArray(children).some(
-    (child) =>
-      React.isValidElement(child) &&
-      (child.type === ComboBoxTrigger || child.type === ComboBoxContent),
-  );
+  const isComposed = React.Children.toArray(children).length > 0;
+  const triggerProps = { className, placeholder, size, preset, disabled, variant, ...props };
 
   return (
     <ComboBoxRoot
       options={options}
       clearable={clearable}
-      disallowCustomValue={disallowCustomValue}
+      filter={filter}
       value={value}
       defaultValue={defaultValue}
       onChange={onChange}
@@ -105,21 +44,9 @@ const ComboBox = (({
       disabled={disabled}
       defaultMotion={defaultMotion}
     >
-      {isComposable ? (
-        children
-      ) : (
-        <ComboBoxBody
-          className={className}
-          placeholder={placeholder}
-          size={size}
-          preset={preset}
-          disabled={disabled}
-          variant={variant}
-          {...props}
-        >
-          {children}
-        </ComboBoxBody>
-      )}
+      <ComboBoxRootPropsContext value={triggerProps}>
+        {isComposed ? children : <ComboBoxDefaultBody />}
+      </ComboBoxRootPropsContext>
     </ComboBoxRoot>
   );
 }) as ComboBoxWithSubComponents;
@@ -128,6 +55,7 @@ ComboBox.displayName = 'ComboBox';
 ComboBox.Trigger = ComboBoxTrigger;
 ComboBox.Content = ComboBoxContent;
 ComboBox.Item = ComboBoxItem;
+ComboBox.Empty = ComboBoxEmpty;
 ComboBox.Prefix = ComboBoxPrefix;
 ComboBox.Icon = ComboBoxIcon;
 

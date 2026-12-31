@@ -1,12 +1,14 @@
+import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import type React from 'react';
-import { useRef } from 'react';
+import { useContext, useRef } from 'react';
 import { cn } from 'src/lib/utils';
 
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { IconButton } from '../button/IconButton';
 import { useFormFieldControl } from '../form-field/FormField.context';
 import { Popup } from '../popup/Popup';
+import { mergeTriggerProps } from '../select/Select.logic';
 import {
   selectClearButtonIconVariants,
   selectClearButtonSize,
@@ -17,41 +19,43 @@ import {
 } from '../select/Select.variants';
 import { TextInput } from '../text-input/TextInput';
 import { TextInputContext } from '../text-input/TextInput.context';
-import { useComboBoxContext } from './ComboBox.context';
+import { ComboBoxRootPropsContext, useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxTriggerProps } from './ComboBox.types';
 import { comboBoxTriggerMotionVariants } from './ComboBox.variants';
 import { comboBoxClearButtonVariants } from './ComboBoxTrigger.variants';
 
-const ComboBoxTrigger = ({
-  ref,
-  children,
-  className,
-  size,
-  variant,
-  preset,
-  disabled,
-  hasPrefix,
-  open,
-  inputRef,
-  inputValue,
-  displayedLabel,
-  placeholder,
-  hasClearButton,
-  clearSelectionAriaLabel = 'Clear selection',
-  onInputChange,
-  onInputKeyDown,
-  onInputBlur,
-  onClick,
-  onKeyDown,
-  defaultMotion,
-  id,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  'aria-describedby': ariaDescribedBy,
-  'aria-invalid': ariaInvalid,
-  ...props
-}: ComboBoxTriggerProps) => {
+const ComboBoxTrigger = ({ ref, ...triggerProps }: ComboBoxTriggerProps) => {
+  const rootProps = useContext(ComboBoxRootPropsContext);
   const context = useComboBoxContext();
+  const composedRef = useComposedRefs(rootProps?.ref, ref, context.triggerRef);
+  const {
+    children,
+    className,
+    size,
+    variant,
+    preset,
+    disabled,
+    hasPrefix,
+    open,
+    inputRef,
+    inputValue,
+    displayedLabel,
+    placeholder,
+    hasClearButton,
+    clearSelectionAriaLabel = 'Clear selection',
+    onInputChange,
+    onInputKeyDown,
+    onInputBlur,
+    onClick,
+    onKeyDown,
+    defaultMotion,
+    id,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid,
+    ...props
+  } = { ...mergeTriggerProps(rootProps, triggerProps), ref: composedRef };
   const motion = useDefaultMotion(defaultMotion ?? context.motion);
   const internalInputRef = useRef<HTMLInputElement>(null);
   const isOpen = open ?? context.open;
@@ -60,10 +64,10 @@ const ComboBoxTrigger = ({
     'aria-invalid': ariaInvalid,
   });
 
-  const resolvedInputRef = inputRef ?? context.inputRef ?? internalInputRef;
+  const resolvedInputRef = context.inputRef ?? internalInputRef;
   const resolvedInputValue = inputValue ?? context.inputValue;
   const resolvedDisplayedLabel = displayedLabel ?? context.displayedLabel;
-  const resolvedHasClearButton = hasClearButton ?? context.hasClearButton;
+  const resolvedHasClearButton = !disabled && (hasClearButton ?? context.hasClearButton);
 
   const comboboxProps = {
     'aria-controls': context.contentId,
@@ -124,6 +128,7 @@ const ComboBoxTrigger = ({
         variant,
         disabled,
         inputRef: resolvedInputRef,
+        forwardedInputRef: inputRef,
         currentValue: String(resolvedInputValue ?? ''),
         handleChange: handleInputChange,
         motion,
@@ -131,7 +136,6 @@ const ComboBoxTrigger = ({
     >
       <Popup.Trigger asChild>
         <div
-          ref={ref}
           id={id}
           data-slot="combo-box-trigger"
           role={isOpen ? undefined : 'combobox'}
@@ -145,6 +149,7 @@ const ComboBoxTrigger = ({
           data-disabled={disabled}
           tabIndex={disabled ? -1 : 0}
           onKeyDown={handleTriggerKeyDown}
+          onClickCapture={disabled ? (event) => event.stopPropagation() : undefined}
           className={cn(
             selectTriggerVariants({ size, preset, variant }),
             comboBoxTriggerMotionVariants({ enabled: motion }),
@@ -154,7 +159,7 @@ const ComboBoxTrigger = ({
           )}
           {...props}
         >
-          {children}
+          <ComboBoxRootPropsContext value={null}>{children}</ComboBoxRootPropsContext>
           {isOpen ? (
             <TextInput.Input
               onKeyDown={handleInputKeyDown}
@@ -182,6 +187,7 @@ const ComboBoxTrigger = ({
           )}
           {resolvedHasClearButton && (
             <IconButton
+              onMouseDown={(event) => event.preventDefault()}
               onClick={context.onClear}
               aria-label={clearSelectionAriaLabel}
               defaultMotion={motion}

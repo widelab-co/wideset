@@ -2,7 +2,6 @@ import { useComposedRefs } from '@radix-ui/react-compose-refs';
 import { RiCloseLine } from '@remixicon/react';
 import {
   Children,
-  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   useCallback,
@@ -27,6 +26,7 @@ import {
 } from '../select/Select.variants';
 import { SelectContent } from '../select/SelectContent';
 import { SelectTrigger } from '../select/SelectTrigger';
+import { MultiSelectRootPropsContext } from './MultiSelect.context';
 import type { MultiSelectProps } from './MultiSelect.types';
 import { multiSelectTriggerVariants, multiSelectValueRowVariants } from './MultiSelect.variants';
 import { MultiSelectContent } from './MultiSelectContent';
@@ -267,20 +267,28 @@ export const MultiSelect = function MultiSelect({
     handleValueRemove(selectedValues[selectedValues.length - 1]);
   };
 
-  const isComposable = Children.toArray(children).some(
-    (child) =>
-      isValidElement(child) &&
-      (child.type === MultiSelectTrigger ||
-        child.type === MultiSelectContent ||
-        child.type === DropdownMenu.Trigger ||
-        child.type === SelectContent),
-  );
+  const isComposed = Children.toArray(children).length > 0;
+  const submittedValues = isComposed ? (value ?? []) : selectedValues;
+  const formValues = name && !disabled ? submittedValues : [];
 
   return (
     <SelectContext value={{ motion }}>
-      {isComposable ? (
+      {formValues.map((formValue) => (
+        <input
+          key={formValue}
+          type="hidden"
+          name={name}
+          value={formValue}
+          form={triggerProps.form}
+        />
+      ))}
+      {isComposed ? (
         <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
-          {children}
+          <MultiSelectRootPropsContext
+            value={{ ref: forwardedRef, id, className, disabled, ...triggerProps }}
+          >
+            {children}
+          </MultiSelectRootPropsContext>
         </DropdownMenu>
       ) : (
         <div data-slot="multi-select" className="flex w-full items-center">
@@ -289,7 +297,6 @@ export const MultiSelect = function MultiSelect({
               <SelectTrigger
                 data-slot="multi-select-trigger"
                 id={id}
-                name={name}
                 type="button"
                 disabled={disabled}
                 className={cn(multiSelectTriggerVariants({ size, tagsGrow }), className)}

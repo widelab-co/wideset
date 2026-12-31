@@ -6,6 +6,7 @@ import { useDefaultMotion } from '../../motion/MotionProvider';
 import { DropdownMenu } from '../dropdown/DropdownMenu';
 import { FormFieldControlReset } from '../form-field/FormField.context';
 import { useSelectContext } from './Select.context';
+import { useSearchFocus } from './Select.hooks';
 import type { SelectContentProps } from './Select.types';
 import {
   selectContentMotionVariants,
@@ -13,42 +14,6 @@ import {
   selectMenuContentVariants,
   selectViewportVariants,
 } from './Select.variants';
-
-const isShortcut = (event: React.KeyboardEvent) =>
-  (event.ctrlKey || event.metaKey) && !event.getModifierState('AltGraph');
-
-const isTypingKey = (event: React.KeyboardEvent) =>
-  !isShortcut(event) && (event.key.length === 1 || event.key === 'Backspace');
-
-const focusSearch = (input: HTMLInputElement) => {
-  input.focus();
-  input.setSelectionRange(input.value.length, input.value.length);
-};
-
-const keepKeysWithSearch = (event: React.KeyboardEvent<HTMLDivElement>) => {
-  const search = event.currentTarget.querySelector('[data-slot="select-search"]');
-  const input = search?.querySelector('input');
-  if (!search || !input || search.contains(event.target as Node)) return;
-
-  const firstOption = event.currentTarget.querySelector(
-    '[role="option"]:not([aria-disabled="true"])',
-  );
-  const returnsToSearch =
-    (event.key === 'Tab' && event.shiftKey) ||
-    (event.key === 'ArrowUp' && event.target === firstOption);
-
-  if (returnsToSearch) {
-    event.preventDefault();
-    event.stopPropagation();
-    focusSearch(input);
-    return;
-  }
-
-  if (isTypingKey(event)) {
-    event.stopPropagation();
-    focusSearch(input);
-  }
-};
 
 export const SelectContent = ({
   ref,
@@ -59,10 +24,15 @@ export const SelectContent = ({
   portalContainer,
   defaultMotion,
   onKeyDownCapture,
+  onFocus,
+  onPointerMoveCapture,
+  onPointerLeave,
+  onInput,
   ...props
 }: SelectContentProps) => {
   const { motion: selectMotion } = useSelectContext();
   const motion = useDefaultMotion(defaultMotion ?? selectMotion);
+  const searchFocus = useSearchFocus();
 
   if (!shouldUsePrimitive) {
     return (
@@ -74,6 +44,10 @@ export const SelectContent = ({
         collisionPadding={10}
         className={cn(selectMenuContentVariants(), className)}
         onKeyDownCapture={onKeyDownCapture}
+        onFocus={onFocus}
+        onPointerMoveCapture={onPointerMoveCapture}
+        onPointerLeave={onPointerLeave}
+        onInput={onInput}
         {...props}
       >
         {children}
@@ -96,7 +70,23 @@ export const SelectContent = ({
         position={position}
         onKeyDownCapture={(event) => {
           onKeyDownCapture?.(event);
-          if (!event.defaultPrevented) keepKeysWithSearch(event);
+          if (!event.defaultPrevented) searchFocus.onKeyDownCapture(event);
+        }}
+        onFocus={(event) => {
+          onFocus?.(event);
+          searchFocus.onFocus(event);
+        }}
+        onPointerMoveCapture={(event) => {
+          onPointerMoveCapture?.(event);
+          searchFocus.onPointerMoveCapture(event);
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          searchFocus.forgetHoveredOption();
+        }}
+        onInput={(event) => {
+          onInput?.(event);
+          searchFocus.forgetHoveredOption();
         }}
         {...props}
       >

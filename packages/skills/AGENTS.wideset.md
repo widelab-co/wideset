@@ -40,7 +40,7 @@ Font: the page font is variable Inter, set through `--font-ws-sans`; `wideset in
 - Textarea: free text over several lines.
 - Select: exactly one value from a known list.
 - MultiSelect: several values from a known list.
-- ComboBox: one value found by typing, optionally a custom value.
+- ComboBox: one value typed or picked from suggestions.
 - FormField: label + helper/error text around one control.
 - FileUpload: a presentational dropzone; your library owns the files.
 - FileItem: one row per file: uploading, done or failed.

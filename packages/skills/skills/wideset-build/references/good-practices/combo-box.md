@@ -2,14 +2,11 @@
 
 ## When to use
 
-- A long list the user knows by name (cities, customers, projects): typing is faster than
-  scrolling.
 - Suggestions where a value outside the list is allowed (a new tag, a free-text city).
-- With `disallowCustomValue`: a long list where only existing options are valid, chosen by typing.
 
 ## When not to use
 
-- A short or unfamiliar list the user needs to browse → `Select` (add `hasSearch` if long).
+- Only listed options are valid (country, currency, project) → `Select` (add `hasSearch` if long).
 - Several values → `MultiSelect`.
 - Free text with no suggestions → `TextInput`.
 - A search box that filters a page, not a value → a composed `TextInput` with `type="search"`.
@@ -31,13 +28,18 @@
 ## Gotchas
 
 - `onChange` receives a string, not an event, and not `onValueChange` as on Select.
-- With custom values allowed, `onChange` fires on every keystroke with the partial text. Validate
-  on blur or submit, not in `onChange`.
+- A `value` that matches no option shows as it is, like typed text.
+- `filter` decides what matches; for options already filtered on a server, return `true`.
+- `onChange` fires on every keystroke with the partial text. Validate on blur or submit, not in
+  `onChange`.
 - Every `ComboBox.Item` `value` needs a matching `options` entry; without one the item has no
   label and a click only closes the list, it selects nothing.
-- In simple mode, children that are not `ComboBox.Trigger` / `ComboBox.Content` render inside the
-  trigger (a `ComboBox.Prefix`). Once you render `ComboBox.Trigger`, put `size`, `preset`,
-  `variant`, `placeholder`, `className` and `aria-*` on it, not on the root, and set `hasPrefix`
-  when it holds a `ComboBox.Prefix` (simple mode detects it).
+- In simple mode the only child is one `ComboBox.Prefix`, which draws the default trigger around
+  itself. A second one draws a second field, and `TextInput.Prefix` throws there; put several parts
+  in one `ComboBox.Prefix`, or compose with `ComboBox.Trigger`.
+- Any other children switch to composed mode. A `ComboBox.Trigger` takes `ref`, `size`,
+  `preset`, `variant`, `placeholder`, `className` and `aria-*` from the root; the same prop on
+  the trigger wins, except that a disabled root always disables it. Set `hasPrefix` on it when it holds a `ComboBox.Prefix` (simple mode detects
+  it).
 - No `name`: nothing is submitted with a native form. Read the value from state.
 - The trigger has a fixed default width; `className="w-full"` fills a form column.

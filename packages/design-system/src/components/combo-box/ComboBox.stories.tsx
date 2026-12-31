@@ -7,6 +7,7 @@ import { Avatar } from '../avatar/Avatar';
 import { Button } from '../button/Button';
 import { ComboBox } from './ComboBox';
 import type { ComboBoxOption } from './ComboBox.types';
+import { ComboBoxEmpty } from './ComboBoxEmpty';
 import { ComboBoxItem } from './ComboBoxItem';
 import { ComboBoxTrigger } from './ComboBoxTrigger';
 import IconsExample from './examples/combo-box/icons';
@@ -34,13 +35,17 @@ const meta = {
   title: 'Form/ComboBox',
   tags: ['autodocs'],
   component: ComboBox,
-  subcomponents: { 'ComboBox.Trigger': ComboBoxTrigger, 'ComboBox.Item': ComboBoxItem },
+  subcomponents: {
+    'ComboBox.Trigger': ComboBoxTrigger,
+    'ComboBox.Item': ComboBoxItem,
+    'ComboBox.Empty': ComboBoxEmpty,
+  },
   parameters: {
     docs: {
       description: {
-        component: `ComboBox combines a text input with a filtered option list. Pick an option or type a custom value. Use \`disallowCustomValue\` to constrain input to existing options.
+        component: `ComboBox combines a text input with a filtered option list. Typing filters the list; picking an option sets the value, and typed text becomes the value on every keystroke, whether it matches an option or not.
 
-Use Select when users must choose an existing value without entering custom text.
+Use Select when only the listed options are valid; add \`hasSearch\` for a long list.
 
 **Composition:** ComboBox works standalone via the \`options\` prop, or you can compose the trigger and content for full rendering control:
 
@@ -50,6 +55,7 @@ Use Select when users must choose an existing value without entering custom text
   <ComboBox.Content>
     {(option) => <ComboBox.Item value={option.value} />} {/* one row per option */}
   </ComboBox.Content>
+  <ComboBox.Empty>No countries found</ComboBox.Empty> {/* shown when nothing matches */}
 </ComboBox>
 \`\`\``,
       },
@@ -129,12 +135,11 @@ Use Select when users must choose an existing value without entering custom text
         defaultValue: { summary: 'false' },
       },
     },
-    disallowCustomValue: {
-      control: 'boolean',
+    filter: {
+      control: false,
       table: {
         category: 'Behavior',
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
+        type: { summary: '(option: ComboBoxOption, search: string) => boolean' },
       },
     },
     onChange: {
@@ -159,13 +164,12 @@ export const Default: Story = {
     variant: 'primary',
     clearable: false,
     disabled: false,
-    disallowCustomValue: false,
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Minimal working example with active controls. By default custom values are allowed — type to filter, pick an option, or commit free text.',
+          'Minimal working example with active controls. Type to filter and pick an option; typed text becomes the value as you type.',
       },
     },
   },
@@ -266,7 +270,7 @@ export const CustomValue: Story = {
     docs: {
       description: {
         story:
-          'In the default mode (custom values allowed), typed text that matches no option is committed as the value on Enter or blur. Use this for free-text-with-suggestions fields like tags or URLs.',
+          'Typed text becomes the value as the user types, even when it matches no option. Use this for free-text-with-suggestions fields like tags or URLs.',
       },
     },
   },
@@ -380,6 +384,7 @@ export const Composition: Story = {
           placeholder="Select country"
         />
         <ComboBox.Content>{(option) => <ComboBox.Item value={option.value} />}</ComboBox.Content>
+        <ComboBox.Empty>No countries found</ComboBox.Empty>
       </ComboBox>
     );
   },

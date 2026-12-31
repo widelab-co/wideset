@@ -16,7 +16,7 @@ props.
 - [Search](../../../good-practices/search.md): deprecated; compose a search field from `TextInput`.
 - [Select](../../../good-practices/select.md): exactly one value from a known list; `hasSearch` for long lists.
 - [MultiSelect](../../../good-practices/multi-select.md): several values from a known list, shown as tags or a count.
-- [ComboBox](../../../good-practices/combo-box.md): one value found by typing, optionally a value not in the list.
+- [ComboBox](../../../good-practices/combo-box.md): one value typed or picked from suggestions; it may be one not in the list.
 - [FormField](../../../good-practices/form-field.md): label, helper and error text around any control above.
 - [FileUpload](../../../good-practices/file-upload.md): the dropzone or button that adds files; your file library owns
   them.

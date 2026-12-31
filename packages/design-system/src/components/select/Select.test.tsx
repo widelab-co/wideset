@@ -982,6 +982,77 @@ describe('Select Keyboard navigation', () => {
       await waitFor(() => expect(search).toHaveFocus());
     });
 
+    it('keeps the caret in the search while the mouse moves over the options', async () => {
+      const user = userEvent.setup();
+      const search = await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+
+      expect(search).toHaveFocus();
+    });
+
+    it('does not leave the selected option highlighted when focus returns to the field', async () => {
+      const user = userEvent.setup();
+      render(<Select options={baseOptions} hasSearch defaultValue="usa" />);
+      await user.click(screen.getByRole('combobox'));
+      await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+
+      expect(screen.getByRole('option', { name: 'USA' })).not.toHaveAttribute('data-highlighted');
+
+      await user.keyboard('{ArrowDown}');
+
+      expect(document.querySelectorAll('[data-highlighted]')).toHaveLength(1);
+    });
+
+    it('Enter selects the option under the mouse', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('USA');
+    });
+
+    it('Enter selects the option under the mouse after it was hovered from the list', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.keyboard('{ArrowDown}');
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('a');
+      expect(screen.getByRole('searchbox')).toHaveFocus();
+      await user.pointer({ target: screen.getByRole('option', { name: 'USA' }), coords: { x: 2 } });
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('USA');
+    });
+
+    it('Enter does not select a hovered option after text is pasted', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+      await user.paste('an');
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('searchbox')).toHaveValue('an');
+    });
+
+    it('ArrowDown continues from the option under the mouse', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('{ArrowDown}');
+
+      expect(screen.getByRole('option', { name: 'Germany' })).toHaveFocus();
+    });
+
+    it('selects an option clicked after the mouse moved over it', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+      await user.click(screen.getByRole('option', { name: 'Poland' }));
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('Poland');
+    });
+
     it('Shift+Tab from option returns focus to search', async () => {
       const user = userEvent.setup();
       const search = await openAndWaitForSearch(user);
@@ -1333,5 +1404,41 @@ describe('Select Snapshots', () => {
       );
       expect(container.firstChild).toMatchSnapshot();
     });
+  });
+});
+
+describe('Select composed trigger', () => {
+  it('takes ref, props and disabled from the root, and its own props win', () => {
+    const rootRef = createRef<HTMLButtonElement>();
+    const triggerRef = createRef<HTMLButtonElement>();
+    render(
+      <Select ref={rootRef} disabled aria-label="Country" className="from-root" placeholder="Root">
+        <Select.Trigger ref={triggerRef} placeholder="Trigger" />
+        <Select.Content>
+          <Select.Option value="poland">Poland</Select.Option>
+        </Select.Content>
+      </Select>,
+    );
+
+    const trigger = screen.getByRole('combobox', { name: 'Country' });
+    expect(rootRef.current).toBe(trigger);
+    expect(triggerRef.current).toBe(trigger);
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveAttribute('data-disabled', 'true');
+    expect(trigger).toHaveClass('from-root');
+    expect(trigger).toHaveTextContent('Trigger');
+  });
+
+  it('keeps disabled from the root when the trigger passes undefined', () => {
+    render(
+      <Select disabled aria-label="Country">
+        <Select.Trigger disabled={undefined} />
+      </Select>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Country' })).toHaveAttribute(
+      'data-disabled',
+      'true',
+    );
   });
 });

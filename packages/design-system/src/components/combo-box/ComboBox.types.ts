@@ -8,16 +8,17 @@ import type { TextInput } from '../text-input/TextInput';
 import type { TextInputIconProps, TextInputProps } from '../text-input/TextInput.types';
 import type { TextInputPrefixProps } from '../text-input/TextInputPrefix';
 import type { ComboBoxContent } from './ComboBoxContent';
+import type { ComboBoxEmpty } from './ComboBoxEmpty';
 import type { ComboBoxItem } from './ComboBoxItem';
 import type { ComboBoxTrigger } from './ComboBoxTrigger';
 
-/** A searchable selection control that can accept custom values. Name it with `aria-label` or `aria-labelledby`; a `<label htmlFor>` does not reach it. */
+/** A text field with suggestions: the value is a picked option or the typed text. Name it with `aria-label` or `aria-labelledby`; a `<label htmlFor>` does not reach it. */
 export type ComboBoxProps = Omit<
   React.ComponentProps<'div'>,
   'children' | 'className' | 'onChange' | 'defaultValue'
 > &
   MotionProps & {
-    /** Sub-components for composable usage (`ComboBox.Trigger`, `ComboBox.Content`, `ComboBox.Item`). Use instead of the default rendering when you need custom layouts or full rendering control. */
+    /** Sub-components for composable usage (`ComboBox.Trigger`, `ComboBox.Content`, `ComboBox.Item`, `ComboBox.Empty`) when you need custom layouts or full rendering control, or one `ComboBox.Prefix` alone to put a prefix in the default trigger. */
     children?: React.ReactNode;
     /** Array of options to display in the dropdown. Each item requires `value` and `label`. */
     options?: SelectProps['options'];
@@ -37,9 +38,9 @@ export type ComboBoxProps = Omit<
     onClear?: () => void;
     /** Disables the combobox: it cannot be opened, typed into, or cleared, and is removed from the tab order. */
     disabled?: boolean;
-    /** Restricts the value to existing options. When enabled, typed text only filters the list instead of becoming a custom value; clearing the input deselects. */
-    disallowCustomValue?: boolean;
-    /** Controlled selected value. Matches an option `value`, or any custom string when custom values are allowed. */
+    /** Decides which options stay in the list for the typed text. By default an option stays when its label contains the text. */
+    filter?: ComboBoxFilter;
+    /** Controlled selected value. Matches an option `value`, or any typed text. */
     value?: string;
     /** Initial value for uncontrolled usage. Seeds the selection on first render only; ignored afterwards. */
     defaultValue?: string;
@@ -53,11 +54,21 @@ export type ComboBoxWithSubComponents = React.FC<ComboBoxProps> & {
   Trigger: typeof ComboBoxTrigger;
   Content: typeof ComboBoxContent;
   Item: typeof ComboBoxItem;
+  Empty: typeof ComboBoxEmpty;
   Prefix: typeof TextInput.Prefix;
   Icon: typeof TextInput.Icon;
 };
 
 export type ComboBoxOption = SelectOptionType;
+
+/** Returns `true` to keep the option in the list for the typed text. */
+export type ComboBoxFilter = (option: ComboBoxOption, search: string) => boolean;
+
+/** The surface shared by the option list and the empty message. */
+export type ComboBoxPopupProps = React.ComponentProps<typeof Popup.Container> & MotionProps;
+
+/** Shown in place of the list when no option matches. */
+export type ComboBoxEmptyProps = React.ComponentProps<'div'> & MotionProps;
 
 /** The content surface rendered within `ComboBox`. */
 export type ComboBoxContentProps = Omit<React.ComponentProps<'div'>, 'children'> &
@@ -85,8 +96,8 @@ export type ComboBoxRootProps = React.ComponentProps<typeof Popup> &
     defaultValue?: string;
     /** Shows a clear button when a value is selected. */
     clearable?: boolean;
-    /** Restricts selection to the supplied options; typed text filters the list. */
-    disallowCustomValue?: boolean;
+    /** Decides which options stay in the list for the typed text. */
+    filter?: ComboBoxFilter;
     /** Disables interaction with the control. */
     disabled?: boolean;
     /** Called with the next value in both controlled and uncontrolled usage. */
@@ -125,7 +136,7 @@ export type ComboBoxTriggerProps = React.ComponentProps<'div'> &
     hasPrefix?: boolean;
     /** Overrides the open state. By default derived from the parent `ComboBox`. */
     open?: boolean;
-    /** Ref to the filter input rendered while open. By default provided by the parent `ComboBox`. */
+    /** Ref to the filter input rendered while open. */
     inputRef?: React.RefObject<HTMLInputElement | null>;
     /** Overrides the filter input value. By default derived from the parent `ComboBox` search/selection state. */
     inputValue?: string;
@@ -145,7 +156,7 @@ export type ComboBoxTriggerProps = React.ComponentProps<'div'> &
     onInputBlur?: React.FocusEventHandler<HTMLInputElement>;
   };
 
-export type ComboBoxContextValue = Pick<ComboBoxRootProps, 'options' | 'disallowCustomValue'> &
+export type ComboBoxContextValue = Pick<ComboBoxRootProps, 'options'> &
   Pick<
     ComboBoxTriggerProps,
     | 'open'
@@ -158,6 +169,7 @@ export type ComboBoxContextValue = Pick<ComboBoxRootProps, 'options' | 'disallow
     | 'onInputBlur'
   > & {
     contentId: string;
+    triggerRef: React.RefObject<HTMLDivElement | null>;
     onOpenChange: (open: boolean) => void;
     currentValue: string;
     search: string;
@@ -168,11 +180,12 @@ export type ComboBoxContextValue = Pick<ComboBoxRootProps, 'options' | 'disallow
     onSelect: (option: ComboBoxOption) => void;
     onItemMouseEnter: (index: number) => void;
     onClear: (event: React.MouseEvent<HTMLButtonElement>) => void;
+    onEscape: () => void;
     motion?: boolean;
   };
 
 /** `ComboBox.Icon` is `TextInput.Icon`; same props. */
 export type ComboBoxIconProps = TextInputIconProps;
 
-/** `ComboBox.Prefix` is `TextInput.Prefix`; same props. */
+/** Same props as `TextInput.Prefix`. Outside a `ComboBox.Trigger` it must be the only child of `ComboBox`. */
 export type ComboBoxPrefixProps = TextInputPrefixProps;

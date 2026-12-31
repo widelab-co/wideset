@@ -35,8 +35,7 @@ storybook: form-select-select--default
 ## When not to use
 
 - Several values → `MultiSelect`.
-- The user may type a value that is not in the list, or the list is filtered as they type →
-  `ComboBox`.
+- The user may type a value that is not in the list → `ComboBox`.
 - Two to five options that should stay visible → `RadioButton.Group`.
 - A list of actions or commands rather than a value → `DropdownMenu`.
 - Free text → `TextInput`.
@@ -117,7 +116,8 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 
 - Name it: `FormField` `htmlFor` + `id` on Select (it lands on the trigger), or `aria-label`.
 - Radix gives the listbox roles, typeahead and arrow keys.
-- With a search field, typing on an option goes into the field (instead of typeahead), and ArrowUp
+- With a search field, focus stays in the field while the list opens, filters or is hovered; arrow
+  keys move it to the options. Typing on an option goes into the field (instead of typeahead), and ArrowUp
   on the first option or Shift+Tab returns to it. Both `hasSearch` and `Select.Search` do this.
 - The clear button is labelled "Clear selection"; translate with `clearSelectionAriaLabel`.
 
@@ -137,14 +137,12 @@ Open state: `open` / `defaultOpen` / `onOpenChange`.
 
 ## Gotchas
 
-- In simple mode, `className`, `aria-*` and other HTML props go to the trigger.
-- In simple mode, `ref` goes to the trigger button too, so `asChild` wrappers (a toolbar item, a
-  tooltip trigger) can register and focus it. In composed mode, put the `ref` on `Select.Trigger`.
-- In composed mode, the root only holds state (`value`, `defaultValue`, `onValueChange`, `open`,
-  `disabled`, `required`, `name`). `id`, `size`, `preset`, `variant`, `className` and `aria-*` go on
-  `Select.Trigger`; `options`, `clearable` and `hasSearch` do nothing. `FormField`'s
-  `aria-describedby` does not reach the trigger either: pass `helperTextId` to FormField and set
-  `aria-describedby` on `Select.Trigger` yourself.
+- `ref`, `className`, `aria-*` and other HTML props on the root go to the trigger, so `asChild`
+  wrappers (a toolbar item, a tooltip trigger) can register and focus it.
+- In composed mode, `Select.Trigger` takes them from the root too, with `id`, `size`, `preset`,
+  `variant`, `placeholder`, `hideArrow` and `disabled`; the same prop on the trigger wins,
+  except that a disabled root always disables it.
+  `options`, `clearable` and `hasSearch` do nothing.
 - An option `value` cannot be `''`: the empty string is how Select means "no value".
 - The trigger has a fixed default width; `className="w-full"` fills a form column.
 - `preset="ghost"` shows its arrow only while the field is hovered, keyboard-focused or open

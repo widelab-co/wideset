@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { MultiSelect } from './MultiSelect';
@@ -1003,5 +1003,65 @@ describe('MultiSelect data-slot', () => {
       expect(slot('multi-select-option')).toHaveLength(1);
       expect(slot('multi-select-separator')).toHaveLength(1);
     });
+  });
+});
+
+describe('MultiSelect in a native form', () => {
+  const submitted = () =>
+    new FormData(screen.getByTestId<HTMLFormElement>('form')).getAll('countries');
+
+  it('submits one entry per selected value', async () => {
+    const user = userEvent.setup();
+    render(
+      <form data-testid="form">
+        <MultiSelect name="countries" options={baseOptions} defaultValue={['poland', 'usa']} />
+      </form>,
+    );
+    expect(submitted()).toEqual(['poland', 'usa']);
+
+    await user.click(screen.getByRole('button', { name: /Poland/ }));
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Poland' }));
+    expect(submitted()).toEqual(['usa']);
+  });
+
+  it('submits nothing when disabled', () => {
+    render(
+      <form data-testid="form">
+        <MultiSelect name="countries" options={baseOptions} defaultValue={['poland']} disabled />
+      </form>,
+    );
+    expect(submitted()).toEqual([]);
+  });
+});
+
+describe('MultiSelect composed trigger', () => {
+  const Teams = (props: ComponentProps<typeof MultiSelect>) => (
+    <form data-testid="form">
+      <MultiSelect name="teams" aria-label="Teams" {...props}>
+        <MultiSelect.Trigger disabled={undefined}>Teams</MultiSelect.Trigger>
+      </MultiSelect>
+    </form>
+  );
+  const submitted = () => new FormData(screen.getByTestId<HTMLFormElement>('form')).getAll('teams');
+
+  it('takes ref and disabled from the root', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(<Teams ref={ref} disabled />);
+
+    const trigger = screen.getByRole('button', { name: 'Teams' });
+    expect(ref.current).toBe(trigger);
+    expect(trigger).toBeDisabled();
+  });
+
+  it('ignores defaultValue, which the composed options cannot change', () => {
+    render(<Teams defaultValue={['design']} />);
+
+    expect(submitted()).toEqual([]);
+  });
+
+  it('submits the value passed to the root', () => {
+    render(<Teams value={['design', 'dev']} />);
+
+    expect(submitted()).toEqual(['design', 'dev']);
   });
 });
