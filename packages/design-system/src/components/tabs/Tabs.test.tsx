@@ -1,8 +1,8 @@
 import { RiCheckboxBlankCircleLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { RemixiconProps } from '../../types/icon.types';
 import { Tabs } from './Tabs';
@@ -697,7 +697,7 @@ describe('Tabs', () => {
       });
       const indicator = screen.getByRole('tablist').querySelector(':scope > span[aria-hidden]');
       expect(indicator).toBeInTheDocument();
-      expect(indicator).not.toHaveClass('transition-[transform,width,opacity]');
+      expect(indicator).toHaveStyle({ transitionProperty: 'none' });
 
       await user.tab();
       await user.keyboard('[ArrowRight>]');
@@ -705,6 +705,7 @@ describe('Tabs', () => {
         expect(tab2).toHaveFocus();
         expect(tab2).toHaveAttribute('aria-selected', 'true');
         expect(indicator).toHaveStyle({ transform: 'translateX(100px)', width: '120px' });
+        expect(indicator).not.toHaveStyle({ transitionProperty: 'none' });
         expect(indicator).toHaveClass(
           'transition-[transform,width,opacity]',
           'duration-(--ws-motion-duration-fast)',
@@ -712,6 +713,58 @@ describe('Tabs', () => {
       });
       await user.keyboard('[/ArrowRight]');
     });
+  });
+});
+
+describe('Tabs indicator updates', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const renderChoices = (defaultValue?: string) => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Tabs defaultValue={defaultValue}>
+        <Tabs.List>
+          <Tabs.Item value="first">First</Tabs.Item>
+          <Tabs.Item value="second">Second</Tabs.Item>
+        </Tabs.List>
+      </Tabs>,
+    );
+    const second = screen.getByRole('tab', { name: 'Second' });
+    Object.defineProperty(second, 'offsetWidth', { value: 120 });
+    const indicator = second.parentElement?.querySelector(':scope > span[aria-hidden]');
+    return { consoleError, second, indicator };
+  };
+
+  // Keep: Testing Library's waitFor turns React's act warnings off while it waits.
+  const observersToRun = () => new Promise((resolve) => setTimeout(resolve));
+
+  it('needs no act() after mounting', async () => {
+    const { consoleError } = renderChoices('first');
+    await observersToRun();
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('needs no act() after the selection changes', async () => {
+    const { consoleError, second, indicator } = renderChoices('first');
+    await observersToRun();
+    consoleError.mockClear();
+
+    fireEvent.mouseDown(second);
+    await observersToRun();
+    expect(indicator).toHaveStyle({ width: '120px' });
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('stays hidden until something is selected, then appears in place', async () => {
+    const { second, indicator } = renderChoices();
+    expect(indicator).toHaveStyle({ opacity: '0' });
+
+    fireEvent.mouseDown(second);
+    await observersToRun();
+    expect(indicator).toHaveStyle({ width: '120px', transitionProperty: 'none' });
+    expect(indicator).not.toHaveStyle({ opacity: '0' });
   });
 });
 

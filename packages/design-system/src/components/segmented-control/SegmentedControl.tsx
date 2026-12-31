@@ -35,8 +35,8 @@ const SegmentedControl = (({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const motion = useDefaultMotion(defaultMotion);
   const fieldAria = useFormFieldControl(props);
-  const selection = useSelectionPill(motion);
-  const composedRef = useComposedRefs(ref, selection.ref);
+  const { rootRef, pillRef, rendersPill } = useSelectionPill(motion);
+  const composedRef = useComposedRefs(ref, rootRef);
 
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
@@ -68,17 +68,8 @@ const SegmentedControl = (({
           {...fieldAria}
         >
           {children}
-          {motion && selection.pill && (
-            <span
-              aria-hidden
-              className={segmentedControlPillVariants({ size, animate: selection.pill.animate })}
-              style={{
-                width: selection.pill.width,
-                height: selection.pill.height,
-                transform: `translate(${selection.pill.x}px, ${selection.pill.y}px)`,
-                opacity: selection.pill.visible ? 1 : 0,
-              }}
-            />
+          {rendersPill && (
+            <span ref={pillRef} aria-hidden className={segmentedControlPillVariants({ size })} />
           )}
         </RadioGroup.Root>
       </FormFieldControlReset>

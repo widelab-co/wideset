@@ -1,5 +1,5 @@
 import { RiCheckboxCircleFill, RiCloseLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -1013,7 +1013,7 @@ describe('SegmentedControl', () => {
       });
       const pill = screen.getByRole('radiogroup').querySelector(':scope > span[aria-hidden]');
       expect(pill).toBeInTheDocument();
-      expect(pill).not.toHaveClass('transition-[transform,width,height,opacity]');
+      expect(pill).toHaveStyle({ transitionProperty: 'none' });
 
       await user.tab();
       await user.keyboard('[ArrowRight>]');
@@ -1021,6 +1021,7 @@ describe('SegmentedControl', () => {
         expect(grid).toHaveFocus();
         expect(grid).toBeChecked();
         expect(pill).toHaveStyle({ transform: 'translate(100px, 0px)', width: '120px' });
+        expect(pill).not.toHaveStyle({ transitionProperty: 'none' });
         expect(pill).toHaveClass(
           'transition-[transform,width,height,opacity]',
           'duration-(--ws-motion-duration-fast)',
@@ -1028,6 +1029,56 @@ describe('SegmentedControl', () => {
       });
       await user.keyboard('[/ArrowRight]');
     });
+  });
+});
+
+describe('SegmentedControl pill updates', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const renderChoices = (defaultValue?: string) => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <SegmentedControl aria-label="View" defaultValue={defaultValue}>
+        <SegmentedControl.Item value="first">First</SegmentedControl.Item>
+        <SegmentedControl.Item value="second">Second</SegmentedControl.Item>
+      </SegmentedControl>,
+    );
+    const second = screen.getByRole('radio', { name: 'Second' });
+    Object.defineProperty(second, 'offsetWidth', { value: 120 });
+    const pill = second.parentElement?.querySelector(':scope > span[aria-hidden]');
+    return { consoleError, second, pill };
+  };
+
+  // Keep: Testing Library's waitFor turns React's act warnings off while it waits.
+  const observersToRun = () => new Promise((resolve) => setTimeout(resolve));
+
+  it('needs no act() after mounting', async () => {
+    const { consoleError } = renderChoices('first');
+    await observersToRun();
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('needs no act() after the selection changes', async () => {
+    const { consoleError, second, pill } = renderChoices('first');
+    await observersToRun();
+    consoleError.mockClear();
+
+    fireEvent.click(second);
+    await observersToRun();
+    expect(pill).toHaveStyle({ width: '120px' });
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it('stays hidden until something is selected, then appears in place', async () => {
+    const { second, pill } = renderChoices();
+    expect(pill).toHaveStyle({ opacity: '0' });
+
+    fireEvent.click(second);
+    await observersToRun();
+    expect(pill).toHaveStyle({ width: '120px', transitionProperty: 'none' });
+    expect(pill).not.toHaveStyle({ opacity: '0' });
   });
 });
 

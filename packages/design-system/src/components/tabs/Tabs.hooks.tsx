@@ -1,21 +1,13 @@
-import { useLayoutEffect, useState } from 'react';
-
-export type TabsIndicator = {
-  x: number;
-  width: number;
-  visible: boolean;
-  animate: boolean;
-};
-
-const isSameIndicator = (a: TabsIndicator, b: TabsIndicator) =>
-  (Object.keys(a) as (keyof TabsIndicator)[]).every((key) => a[key] === b[key]);
+import { useLayoutEffect, useRef, useState } from 'react';
 
 export const useTabsIndicator = (enabled: boolean) => {
-  const [node, setNode] = useState<HTMLDivElement | null>(null);
-  const [indicator, setIndicator] = useState<TabsIndicator | null>(null);
+  const [list, setList] = useState<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const rendersIndicator = enabled && list !== null;
 
   useLayoutEffect(() => {
-    if (!enabled || !node) return;
+    const indicator = indicatorRef.current;
+    if (!rendersIndicator || !indicator) return;
 
     const controller = new AbortController();
     const { signal } = controller;
@@ -24,31 +16,30 @@ export const useTabsIndicator = (enabled: boolean) => {
     const resizeObserver = new ResizeObserver(() => measure());
 
     const measure = () => {
-      node.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver.observe(item));
+      list.querySelectorAll('[role="tab"]').forEach((item) => resizeObserver.observe(item));
 
-      const active = node.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
+      const active = list.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
       if (!active) {
-        setIndicator((previous) => previous && { ...previous, visible: false });
+        indicator.style.opacity = '0';
         return;
       }
 
       const moved = lastActive !== null && lastActive !== active;
       lastActive = active;
 
-      const next: TabsIndicator = {
-        x: active.offsetLeft,
-        width: active.offsetWidth,
-        visible: !active.hasAttribute('data-disabled'),
-        animate: moved,
-      };
-      setIndicator((previous) => (previous && isSameIndicator(previous, next) ? previous : next));
+      Object.assign(indicator.style, {
+        width: `${active.offsetWidth}px`,
+        transform: `translateX(${active.offsetLeft}px)`,
+        opacity: active.hasAttribute('data-disabled') ? '0' : '',
+        transitionProperty: moved ? '' : 'none',
+      });
     };
 
     const mutationObserver = new MutationObserver(measure);
 
     measure();
-    resizeObserver.observe(node);
-    mutationObserver.observe(node, {
+    resizeObserver.observe(list);
+    mutationObserver.observe(list, {
       subtree: true,
       childList: true,
       attributes: true,
@@ -61,7 +52,7 @@ export const useTabsIndicator = (enabled: boolean) => {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, [enabled, node]);
+  }, [rendersIndicator, list]);
 
-  return { ref: setNode, indicator };
+  return { listRef: setList, indicatorRef, rendersIndicator };
 };

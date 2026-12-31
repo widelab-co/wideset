@@ -84,7 +84,10 @@ export const segmentedControlGlideVariants = cva('', {
 });
 
 export const segmentedControlPillVariants = cva(
-  'bg-ws-static-highlight-strong shadow-ws-low pointer-events-none absolute top-0 left-0 -z-[var(--ws-z-index-base)]',
+  cn(
+    'bg-ws-static-highlight-strong shadow-ws-low pointer-events-none absolute top-0 left-0 -z-[var(--ws-z-index-base)]',
+    'transition-[transform,width,height,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)',
+  ),
   {
     variants: {
       size: {
@@ -92,11 +95,7 @@ export const segmentedControlPillVariants = cva(
         md: 'rounded-ws-control-md',
         lg: 'rounded-ws-control-lg',
       },
-      animate: {
-        true: 'transition-[transform,width,height,opacity] duration-(--ws-motion-duration-fast) ease-(--ws-motion-ease-smooth-out)',
-        false: '',
-      },
     },
-    defaultVariants: { size: 'md', animate: false },
+    defaultVariants: { size: 'md' },
   },
 );
