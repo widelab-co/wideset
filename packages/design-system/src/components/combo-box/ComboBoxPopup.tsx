@@ -7,7 +7,7 @@ import { useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxPopupProps } from './ComboBox.types';
 
 export const ComboBoxPopup = ({ className, defaultMotion, ...props }: ComboBoxPopupProps) => {
-  const { motion: comboBoxMotion } = useComboBoxContext();
+  const { motion: comboBoxMotion, inputRef, onEscape } = useComboBoxContext();
   const motion = useDefaultMotion(defaultMotion ?? comboBoxMotion);
 
   return (
@@ -20,7 +20,10 @@ export const ComboBoxPopup = ({ className, defaultMotion, ...props }: ComboBoxPo
         'max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)] min-w-[var(--radix-popover-trigger-width)]',
         className,
       )}
-      onEscapeKeyDown={(event) => event.preventDefault()}
+      onEscapeKeyDown={(event) => {
+        event.preventDefault();
+        if (event.target !== inputRef?.current) onEscape();
+      }}
       onOpenAutoFocus={(event) => event.preventDefault()}
       onCloseAutoFocus={(event) => event.preventDefault()}
       {...props}

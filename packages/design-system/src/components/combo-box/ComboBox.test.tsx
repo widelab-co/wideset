@@ -1,5 +1,5 @@
 import { RiCheckboxBlankCircleLine } from '@remixicon/react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -18,6 +18,11 @@ const options = [
 const MockIcon = (props: RemixiconProps) => (
   <RiCheckboxBlankCircleLine data-testid="mock-icon" {...props} />
 );
+
+const openByClick = async (user: ReturnType<typeof userEvent.setup>, text: string) => {
+  await user.click(screen.getByText(text));
+  await waitFor(() => expect(screen.getByRole('combobox', { expanded: true })).toHaveFocus());
+};
 
 describe('ComboBox', () => {
   describe('rendering', () => {
@@ -153,7 +158,7 @@ describe('ComboBox', () => {
       const user = userEvent.setup();
       render(<ComboBox options={options} placeholder="Select country" />);
 
-      await user.click(screen.getByText('Select country'));
+      await openByClick(user, 'Select country');
       await user.keyboard('pol');
 
       await waitFor(() => {
@@ -167,7 +172,7 @@ describe('ComboBox', () => {
       const user = userEvent.setup();
       render(<ComboBox options={options} placeholder="Select country" />);
 
-      await user.click(screen.getByText('Select country'));
+      await openByClick(user, 'Select country');
       await user.keyboard('pol');
 
       await waitFor(() => {
@@ -175,44 +180,6 @@ describe('ComboBox', () => {
           'data-highlighted',
           'true',
         );
-      });
-    });
-
-    it('should clear the search filter after blur', async () => {
-      const user = userEvent.setup();
-      render(<ComboBox options={options} placeholder="Select country" />);
-
-      await user.click(screen.getByText('Select country'));
-      await user.keyboard('pol');
-      await user.tab();
-      await user.click(screen.getByText('Select country'));
-
-      await waitFor(() => {
-        expect(screen.queryByDisplayValue('pol')).not.toBeInTheDocument();
-        expect(screen.getByDisplayValue('')).toBeInTheDocument();
-        const listItems = screen.getAllByRole('option');
-        expect(listItems).toHaveLength(options.length);
-      });
-    });
-
-    it('should clear the search filter after clicking outside', async () => {
-      const user = userEvent.setup();
-      render(
-        <>
-          <ComboBox options={options} placeholder="Select country" />
-          <button type="button">Outside</button>
-        </>,
-      );
-
-      await user.click(screen.getByText('Select country'));
-      await user.keyboard('pol');
-      await user.click(screen.getByText('Outside'));
-      await user.click(screen.getByText('Select country'));
-
-      await waitFor(() => {
-        expect(screen.queryByDisplayValue('pol')).not.toBeInTheDocument();
-        expect(screen.getByDisplayValue('')).toBeInTheDocument();
-        expect(screen.getAllByRole('option')).toHaveLength(options.length);
       });
     });
   });
@@ -278,7 +245,7 @@ describe('ComboBox', () => {
       const user = userEvent.setup();
       render(<ComboBox options={options} placeholder="Select country" clearable />);
 
-      await user.click(screen.getByText('Select country'));
+      await openByClick(user, 'Select country');
       await user.keyboard('pol');
 
       await waitFor(() => {
@@ -396,7 +363,7 @@ describe('ComboBox', () => {
       const user = userEvent.setup();
       render(<ComboBox options={options} placeholder="Select country" onChange={onChange} />);
 
-      await user.click(screen.getByText('Select country'));
+      await openByClick(user, 'Select country');
       await user.keyboard('{ArrowDown}');
       await user.keyboard('{Enter}');
 
@@ -420,7 +387,7 @@ describe('ComboBox', () => {
         />,
       );
 
-      await user.click(screen.getByText('Select country'));
+      await openByClick(user, 'Select country');
       await user.keyboard('{Enter}');
 
       await waitFor(() => {
@@ -441,51 +408,6 @@ describe('ComboBox', () => {
     });
   });
 
-  describe('without custom values', () => {
-    it('should drop typed text that matches no option', async () => {
-      const onChange = vi.fn();
-      const user = userEvent.setup();
-      render(<ComboBox options={options} placeholder="Select country" onChange={onChange} />);
-
-      await user.click(screen.getByText('Select country'));
-      await user.keyboard('custom{Enter}');
-      await user.tab();
-
-      expect(onChange).not.toHaveBeenCalled();
-      expect(screen.getByText('Select country')).toBeInTheDocument();
-    });
-
-    it('should say that nothing matches', async () => {
-      const user = userEvent.setup();
-      render(<ComboBox options={options} placeholder="Country" noResultsLabel="No countries" />);
-
-      await user.click(screen.getByText('Country'));
-      await user.keyboard('xyz');
-
-      expect(await screen.findByRole('status')).toHaveTextContent('No countries');
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    });
-
-    it('should keep free text for callers that set disallowCustomValue to false', async () => {
-      const onChange = vi.fn();
-      const user = userEvent.setup();
-      render(
-        <ComboBox
-          options={options}
-          placeholder="Country"
-          disallowCustomValue={false}
-          onChange={onChange}
-        />,
-      );
-
-      await user.click(screen.getByText('Country'));
-      await user.keyboard('custom');
-
-      expect(onChange).toHaveBeenLastCalledWith('custom');
-      expect(screen.queryByRole('status')).not.toBeInTheDocument();
-    });
-  });
-
   describe('filter', () => {
     it('should decide which options match the typed text', async () => {
       const user = userEvent.setup();
@@ -497,13 +419,40 @@ describe('ComboBox', () => {
         />,
       );
 
-      await user.click(screen.getByText('Country'));
+      await openByClick(user, 'Country');
       await user.keyboard('U');
 
       expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
         'USA',
         'UK',
       ]);
+    });
+  });
+
+  describe('highlight', () => {
+    it('should stay when the parent re-renders with an inline filter and options', async () => {
+      const Field = () => (
+        <ComboBox
+          options={options.map((option) => ({ ...option }))}
+          placeholder="Country"
+          filter={(option, search) => option.label.includes(search)}
+        />
+      );
+      const user = userEvent.setup();
+      const { rerender } = render(<Field />);
+      await openByClick(user, 'Country');
+      await user.keyboard('U{ArrowDown}');
+      expect(screen.getByRole('option', { name: 'UK' })).toHaveAttribute(
+        'data-highlighted',
+        'true',
+      );
+
+      rerender(<Field />);
+
+      expect(screen.getByRole('option', { name: 'UK' })).toHaveAttribute(
+        'data-highlighted',
+        'true',
+      );
     });
   });
 
@@ -523,11 +472,11 @@ describe('ComboBox', () => {
     };
 
     it.each([
-      ['picking an option', '{Enter}', {}],
-      ['Escape', '{Escape}', {}],
-      ['accepting custom text', 'custom{Enter}', { allowCustomValue: true }],
-    ])('should return to the field after %s', async (_, keys, props) => {
-      const user = await openWithKeyboard(props);
+      ['picking an option', '{Enter}'],
+      ['Escape', '{Escape}'],
+      ['accepting custom text', 'custom{Enter}'],
+    ])('should return to the field after %s', async (_, keys) => {
+      const user = await openWithKeyboard();
       await user.keyboard(keys);
 
       expect(screen.getByRole('combobox', { expanded: false })).toHaveFocus();
@@ -546,11 +495,100 @@ describe('ComboBox', () => {
       expect(screen.getByRole('combobox', { name: 'Country' })).toHaveFocus();
     });
 
+    it('should run onClear and return to the field after clearing typed text with the mouse', async () => {
+      const onClear = vi.fn();
+      const user = await openWithKeyboard({ clearable: true, onClear });
+      await user.keyboard('custom');
+      await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+
+      expect(onClear).toHaveBeenCalledOnce();
+      expect(screen.getByRole('combobox', { expanded: false })).toHaveFocus();
+    });
+
+    it.each(['onChange', 'onClear'] as const)(
+      'should leave focus where %s moves it',
+      async (handler) => {
+        const user = await openWithKeyboard({
+          clearable: true,
+          defaultValue: 'usa',
+          [handler]: () => screen.getByRole('button', { name: 'Next' }).focus(),
+        });
+        if (handler === 'onChange') await user.keyboard('{Enter}');
+        else await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+
+        expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+      },
+    );
+
+    it('should not report a blur when an option is picked', async () => {
+      const onInputBlur = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <ComboBox options={options}>
+          <ComboBox.Trigger aria-label="Country" onInputBlur={onInputBlur} />
+          <ComboBox.Content>{(option) => <ComboBox.Item value={option.value} />}</ComboBox.Content>
+        </ComboBox>,
+      );
+      await user.click(screen.getByRole('combobox'));
+      await waitFor(() => expect(screen.getByRole('combobox', { expanded: true })).toHaveFocus());
+      await user.keyboard('pol{Enter}');
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('Poland');
+      expect(onInputBlur).not.toHaveBeenCalled();
+    });
+
+    it('should focus the input and close on Escape with an own inputRef', async () => {
+      const inputRef = React.createRef<HTMLInputElement>();
+      const user = userEvent.setup();
+      render(
+        <ComboBox options={options}>
+          <ComboBox.Trigger aria-label="Country" inputRef={inputRef} />
+          <ComboBox.Content>{(option) => <ComboBox.Item value={option.value} />}</ComboBox.Content>
+        </ComboBox>,
+      );
+      await user.click(screen.getByRole('combobox'));
+      await waitFor(() => expect(inputRef.current).toHaveFocus());
+      await user.keyboard('{Escape}');
+
+      expect(screen.getByRole('combobox', { expanded: false })).toHaveFocus();
+    });
+
     it('should stay where the user clicked outside', async () => {
       const user = await openWithKeyboard();
       await user.click(screen.getByRole('button', { name: 'Next' }));
 
       expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+    });
+  });
+
+  describe('composed trigger', () => {
+    it('should not open or clear when only the trigger is disabled', async () => {
+      const user = userEvent.setup();
+      render(
+        <ComboBox options={options} defaultValue="usa" clearable>
+          <ComboBox.Trigger aria-label="Country" disabled />
+          <ComboBox.Content>{(option) => <ComboBox.Item value={option.value} />}</ComboBox.Content>
+        </ComboBox>,
+      );
+      await user.click(screen.getByRole('combobox'));
+
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Clear selection' })).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['the trigger passes undefined', undefined],
+      ['the trigger passes false', false],
+    ])('should stay disabled by the root when %s', (_, disabled) => {
+      render(
+        <ComboBox options={options} disabled aria-label="Country">
+          <ComboBox.Trigger disabled={disabled} />
+        </ComboBox>,
+      );
+
+      const trigger = screen.getByRole('combobox', { name: 'Country' });
+      expect(trigger).toHaveAttribute('data-disabled', 'true');
+      expect(trigger).toHaveAttribute('tabindex', '-1');
     });
   });
 
@@ -575,20 +613,56 @@ describe('ComboBox', () => {
     });
   });
 
-  describe('allowCustomValue', () => {
-    it('should update custom value while typing', async () => {
+  describe('custom text', () => {
+    it('should keep typed text that equals an option value as typed', async () => {
       const onChange = vi.fn();
       const user = userEvent.setup();
       render(
         <ComboBox
-          allowCustomValue
-          options={options}
-          placeholder="Type or select"
+          options={[{ value: 'us', label: 'United States' }]}
+          placeholder="Country"
           onChange={onChange}
         />,
       );
+      await openByClick(user, 'Country');
+      await user.keyboard('usb');
 
-      await user.click(screen.getByText('Type or select'));
+      expect(onChange).toHaveBeenLastCalledWith('usb');
+    });
+
+    it('should not pick an option with Enter during IME composition', async () => {
+      const onChange = vi.fn();
+      const user = userEvent.setup();
+      render(<ComboBox options={options} placeholder="Country" onChange={onChange} />);
+      await openByClick(user, 'Country');
+      fireEvent.keyDown(screen.getByRole('combobox', { expanded: true }), {
+        key: 'Enter',
+        isComposing: true,
+      });
+
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('should list every option again after the value is reset from outside', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <ComboBox options={options} aria-label="Country" value="pol" clearable />,
+      );
+      await user.click(screen.getByRole('combobox'));
+      await waitFor(() => expect(screen.getByRole('combobox', { expanded: true })).toHaveFocus());
+      await user.keyboard('a');
+      rerender(<ComboBox options={options} aria-label="Country" value="" clearable />);
+
+      expect(screen.getAllByRole('option')).toHaveLength(options.length);
+      expect(screen.queryByRole('button', { name: 'Clear selection' })).not.toBeInTheDocument();
+    });
+
+    it('should update custom value while typing', async () => {
+      const onChange = vi.fn();
+      const user = userEvent.setup();
+      render(<ComboBox options={options} placeholder="Type or select" onChange={onChange} />);
+
+      await openByClick(user, 'Type or select');
       await user.keyboard('custom');
 
       await waitFor(() => {
@@ -599,16 +673,9 @@ describe('ComboBox', () => {
     it('should accept typed custom value on Enter', async () => {
       const onChange = vi.fn();
       const user = userEvent.setup();
-      render(
-        <ComboBox
-          allowCustomValue
-          options={options}
-          placeholder="Type or select"
-          onChange={onChange}
-        />,
-      );
+      render(<ComboBox options={options} placeholder="Type or select" onChange={onChange} />);
 
-      await user.click(screen.getByText('Type or select'));
+      await openByClick(user, 'Type or select');
       await user.keyboard('custom text{Enter}');
 
       await waitFor(() => {
@@ -618,9 +685,9 @@ describe('ComboBox', () => {
 
     it('should filter options while typing custom value', async () => {
       const user = userEvent.setup();
-      render(<ComboBox allowCustomValue options={options} placeholder="Type or select" />);
+      render(<ComboBox options={options} placeholder="Type or select" />);
 
-      await user.click(screen.getByText('Type or select'));
+      await openByClick(user, 'Type or select');
       await user.keyboard('pol');
 
       await waitFor(() => {
@@ -634,16 +701,9 @@ describe('ComboBox', () => {
     it('should commit typed custom value on blur', async () => {
       const onChange = vi.fn();
       const user = userEvent.setup();
-      render(
-        <ComboBox
-          allowCustomValue
-          options={options}
-          placeholder="Type or select"
-          onChange={onChange}
-        />,
-      );
+      render(<ComboBox options={options} placeholder="Type or select" onChange={onChange} />);
 
-      await user.click(screen.getByText('Type or select'));
+      await openByClick(user, 'Type or select');
       await user.keyboard('custom blur');
       await user.tab();
 
@@ -661,7 +721,6 @@ describe('ComboBox', () => {
 
         return (
           <ComboBox
-            allowCustomValue
             options={options}
             placeholder="Type or select"
             value={value}
@@ -672,7 +731,7 @@ describe('ComboBox', () => {
 
       render(<ControlledComboBox />);
 
-      await user.click(screen.getByText('Type or select'));
+      await openByClick(user, 'Type or select');
       await user.keyboard('controlled blur');
       await user.tab();
 
@@ -683,11 +742,9 @@ describe('ComboBox', () => {
 
     it('should show typed custom value after blur when clearable is enabled', async () => {
       const user = userEvent.setup();
-      render(
-        <ComboBox allowCustomValue options={options} placeholder="Type or select" clearable />,
-      );
+      render(<ComboBox options={options} placeholder="Type or select" clearable />);
 
-      await user.click(screen.getByText('Type or select'));
+      await openByClick(user, 'Type or select');
       await user.keyboard('clearable blur');
       await user.tab();
 
@@ -698,14 +755,7 @@ describe('ComboBox', () => {
 
     it('should show selected option label when reopened in custom value mode', async () => {
       const user = userEvent.setup();
-      render(
-        <ComboBox
-          allowCustomValue
-          options={options}
-          placeholder="Type or select"
-          defaultValue="poland"
-        />,
-      );
+      render(<ComboBox options={options} placeholder="Type or select" defaultValue="poland" />);
 
       await user.click(screen.getByText('Poland'));
 

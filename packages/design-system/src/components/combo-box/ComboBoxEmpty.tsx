@@ -1,4 +1,4 @@
-import { useComboBoxContext } from './ComboBox.context';
+import { ComboBoxRootPropsContext, useComboBoxContext } from './ComboBox.context';
 import type { ComboBoxEmptyProps } from './ComboBox.types';
 import { ComboBoxPopup } from './ComboBoxPopup';
 
@@ -9,7 +9,7 @@ const ComboBoxEmpty = ({ children = 'No results found', ...props }: ComboBoxEmpt
     <ComboBoxPopup data-slot="combo-box-empty" {...props}>
       <div role="status" className="p-ws-3">
         <div className="typography-label-sm text-ws-dynamic-secondary-default px-ws-7 py-ws-5">
-          {children}
+          <ComboBoxRootPropsContext value={null}>{children}</ComboBoxRootPropsContext>
         </div>
       </div>
     </ComboBoxPopup>

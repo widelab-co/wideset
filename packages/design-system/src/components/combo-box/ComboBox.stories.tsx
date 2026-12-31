@@ -43,9 +43,9 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `ComboBox combines a text input with a filtered option list. Typing filters the list; picking an option sets the value. Use \`allowCustomValue\` to accept typed text that matches no option.
+        component: `ComboBox combines a text input with a filtered option list. Typing filters the list; picking an option sets the value, and typed text becomes the value on every keystroke, whether it matches an option or not.
 
-Use Select when the list is short enough to browse without typing.
+Use Select when only the listed options are valid; add \`hasSearch\` for a long list.
 
 **Composition:** ComboBox works standalone via the \`options\` prop, or you can compose the trigger and content for full rendering control:
 
@@ -135,28 +135,11 @@ Use Select when the list is short enough to browse without typing.
         defaultValue: { summary: 'false' },
       },
     },
-    allowCustomValue: {
-      control: 'boolean',
-      table: {
-        category: 'Behavior',
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
-      },
-    },
-    disallowCustomValue: { table: { disable: true } },
     filter: {
       control: false,
       table: {
         category: 'Behavior',
         type: { summary: '(option: ComboBoxOption, search: string) => boolean' },
-      },
-    },
-    noResultsLabel: {
-      control: 'text',
-      table: {
-        category: 'Content',
-        type: { summary: 'string' },
-        defaultValue: { summary: 'No results found' },
       },
     },
     onChange: {
@@ -181,13 +164,12 @@ export const Default: Story = {
     variant: 'primary',
     clearable: false,
     disabled: false,
-    allowCustomValue: false,
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Minimal working example with active controls. Type to filter and pick an option; text that matches nothing is dropped.',
+          'Minimal working example with active controls. Type to filter and pick an option; typed text becomes the value as you type.',
       },
     },
   },
@@ -264,7 +246,6 @@ export const CustomValue: Story = {
       <div className="gap-ws-4 flex flex-col">
         <ComboBox
           {...args}
-          allowCustomValue
           className="w-72"
           options={sampleOptions}
           placeholder="Type or select"
@@ -289,7 +270,7 @@ export const CustomValue: Story = {
     docs: {
       description: {
         story:
-          'With `allowCustomValue`, typed text becomes the value as the user types, even when it matches no option. Use this for free-text-with-suggestions fields like tags or URLs.',
+          'Typed text becomes the value as the user types, even when it matches no option. Use this for free-text-with-suggestions fields like tags or URLs.',
       },
     },
   },

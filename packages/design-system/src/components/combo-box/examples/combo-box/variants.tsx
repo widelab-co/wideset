@@ -1,6 +1,6 @@
 /**
- * Primary is the default. Danger marks a value that failed validation, such as free text that
- * matches no city when one is required; put the reason in the FormField's `errorText`,
+ * Primary is the default. Danger marks a value that failed validation, such as a
+ * required city left empty; put the reason in the FormField's `errorText`,
  * which FormField links to the control, because the red border alone does not reach screen reader
  * users.
  */

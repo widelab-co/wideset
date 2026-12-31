@@ -26,6 +26,7 @@ import {
 } from '../select/Select.variants';
 import { SelectContent } from '../select/SelectContent';
 import { SelectTrigger } from '../select/SelectTrigger';
+import { MultiSelectRootPropsContext } from './MultiSelect.context';
 import type { MultiSelectProps } from './MultiSelect.types';
 import { multiSelectTriggerVariants, multiSelectValueRowVariants } from './MultiSelect.variants';
 import { MultiSelectContent } from './MultiSelectContent';
@@ -266,8 +267,9 @@ export const MultiSelect = function MultiSelect({
     handleValueRemove(selectedValues[selectedValues.length - 1]);
   };
 
-  const formValues = name && !disabled ? selectedValues : [];
   const isComposed = Children.toArray(children).length > 0;
+  const submittedValues = isComposed ? (value ?? []) : selectedValues;
+  const formValues = name && !disabled ? submittedValues : [];
 
   return (
     <SelectContext value={{ motion }}>
@@ -282,7 +284,11 @@ export const MultiSelect = function MultiSelect({
       ))}
       {isComposed ? (
         <DropdownMenu open={currentOpen} onOpenChange={handleOpenChange} modal={modal}>
-          {children}
+          <MultiSelectRootPropsContext
+            value={{ ref: forwardedRef, id, className, disabled, ...triggerProps }}
+          >
+            {children}
+          </MultiSelectRootPropsContext>
         </DropdownMenu>
       ) : (
         <div data-slot="multi-select" className="flex w-full items-center">

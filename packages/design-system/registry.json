@@ -361,7 +361,7 @@
       "name": "combo-box",
       "type": "registry:ui",
       "title": "ComboBox",
-      "description": "Select combined with a text input: type to filter the option list and pick an option, or allow custom values.",
+      "description": "Select combined with a text input: filter the option list and either pick an option or type a custom value.",
       "files": [
         {
           "path": "src/components/combo-box/ComboBox.tsx",

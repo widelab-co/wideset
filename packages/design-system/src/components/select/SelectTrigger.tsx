@@ -6,6 +6,7 @@ import { cn } from 'src/lib/utils';
 import { useDefaultMotion } from '../../motion/MotionProvider';
 import { useFormFieldControl } from '../form-field/FormField.context';
 import { useSelectContext } from './Select.context';
+import { mergeTriggerProps } from './Select.logic';
 import type { SelectTriggerProps } from './Select.types';
 import {
   selectTriggerIconVariants,
@@ -28,12 +29,7 @@ export const SelectTrigger = ({ ref, ...ownProps }: SelectTriggerProps) => {
     defaultMotion,
     'aria-label': ariaLabel,
     ...props
-  } = {
-    ...rootProps,
-    ...ownProps,
-    className: cn(rootProps?.className, ownProps.className),
-    ref: composedRef,
-  };
+  } = { ...mergeTriggerProps(rootProps, ownProps), ref: composedRef };
   const motion = useDefaultMotion(defaultMotion ?? selectMotion);
   const fieldAria = useFormFieldControl(props);
   const triggerClassName = cn(

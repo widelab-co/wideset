@@ -1,8 +1,7 @@
 /**
- * Typing filters the list and highlights the matching part of each option; when nothing matches, a
- * message takes its place. With `allowCustomValue` the typed text becomes the value even when no
- * option matches. A disabled combo box cannot be opened, typed into or cleared, and is skipped by the
- * keyboard.
+ * Typing filters the list and highlights the matching part of each option. The typed text is the
+ * value until an option is picked. A disabled combo box cannot be opened, typed into or
+ * cleared, and is skipped by the keyboard.
  */
 import { ComboBox } from '@wideset/react';
 

@@ -17,10 +17,7 @@ const ComboBox = (({
   className,
   children,
   clearable,
-  allowCustomValue,
-  disallowCustomValue = true,
   filter,
-  noResultsLabel,
   value,
   defaultValue,
   onChange,
@@ -33,14 +30,12 @@ const ComboBox = (({
   ...props
 }: ComboBoxProps) => {
   const isComposed = React.Children.toArray(children).length > 0;
-  const isStrict = allowCustomValue === undefined ? disallowCustomValue : !allowCustomValue;
   const triggerProps = { className, placeholder, size, preset, disabled, variant, ...props };
 
   return (
     <ComboBoxRoot
       options={options}
       clearable={clearable}
-      disallowCustomValue={isStrict}
       filter={filter}
       value={value}
       defaultValue={defaultValue}
@@ -50,7 +45,7 @@ const ComboBox = (({
       defaultMotion={defaultMotion}
     >
       <ComboBoxRootPropsContext value={triggerProps}>
-        {isComposed ? children : <ComboBoxDefaultBody noResultsLabel={noResultsLabel} />}
+        {isComposed ? children : <ComboBoxDefaultBody />}
       </ComboBoxRootPropsContext>
     </ComboBoxRoot>
   );

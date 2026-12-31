@@ -53,7 +53,7 @@ Sources of truth, in order: Figma → code → specs.
 - [Search](../good-practices/search.md): **deprecated**, compose TextInput instead.
 - [Select](../good-practices/select.md): exactly one value from a known list.
 - [MultiSelect](../good-practices/multi-select.md): several values from a known list.
-- [ComboBox](../good-practices/combo-box.md): one value found by typing, optionally a custom value.
+- [ComboBox](../good-practices/combo-box.md): one value typed or picked from suggestions.
 - [FormField](../good-practices/form-field.md): label + helper/error text around one control.
 - [FileUpload](../good-practices/file-upload.md): a presentational dropzone; your library owns the
   files.

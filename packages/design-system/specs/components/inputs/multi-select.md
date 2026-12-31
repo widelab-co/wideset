@@ -113,14 +113,17 @@ Open state: `open` / `defaultOpen` / `onOpenChange`; `modal` blocks the page whi
   `formData.getAll(name)`.
 - `onValueChange` receives the whole new array, not the toggled value.
 - In simple mode, `ref` goes to the trigger button, so `asChild` wrappers (a toolbar item, a
-  tooltip trigger) can register and focus it. In composed mode, put the `ref` on
-  `MultiSelect.Trigger`.
+  tooltip trigger) can register and focus it. In composed mode it reaches
+  `MultiSelect.Trigger` too.
 - `preset="ghost"` shows its arrow only while the field is hovered, keyboard-focused or open
   (always on touch screens), like a ghost `Select`.
-- In composed mode the root passes only `open`, `onOpenChange` and `modal`. `value`,
-  `onValueChange`, `disabled`, `options`, `variant` and the rest do nothing; each
-  `MultiSelect.Option` needs `option`, `isSelected`, `isDisabled` and `onSelect` from you, and
-  `MultiSelect.Content` needs `shouldUsePrimitive={false}`.
+- In composed mode you own the selection: each `MultiSelect.Option` needs `option`, `isSelected`,
+  `isDisabled` and `onSelect` from you, and `MultiSelect.Content` needs
+  `shouldUsePrimitive={false}`. To submit it with `name`, pass the same `value` to the root; without
+  it nothing is submitted.
+- `MultiSelect.Trigger` takes `ref`, `id`, `disabled`, `className`, `aria-*` and other HTML props
+  from the root; the same prop on the trigger wins, except that a disabled root always disables it.
+  `options`, `onValueChange`, `variant`, `size` and the rest do nothing.
 - `MultiSelect.Value` is driven entirely by props (`selectedOptions`, `areTagsVisible`, …); it
   is for rebuilding the trigger, not for reading the value.
 - The list portals to `document.body`; pass `portalContainer` only for a custom stacking root.

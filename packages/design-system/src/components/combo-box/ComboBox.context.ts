@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -33,7 +34,6 @@ export function useCreateComboBoxContextValue({
   value,
   defaultValue,
   clearable,
-  disallowCustomValue,
   filter = labelContains,
   disabled,
   open,
@@ -56,11 +56,18 @@ export function useCreateComboBoxContextValue({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
+  const focusedBeforeClose = useRef<Element | null>(null);
 
   const selectedOption = useMemo(
     () => options.find((option) => option.value === currentValue),
     [currentValue, options],
   );
+
+  const [previousValue, setPreviousValue] = useState(currentValue);
+  if (previousValue !== currentValue) {
+    setPreviousValue(currentValue);
+    if (search !== currentValue && (selectedOption || currentValue === '')) setSearch('');
+  }
 
   const filteredOptions = useMemo(
     () => (search ? options.filter((option) => filter(option, search)) : options),
@@ -80,9 +87,12 @@ export function useCreateComboBoxContextValue({
     return -1;
   }, [filteredOptions]);
 
-  const getSelectedEnabledIndex = useCallback(
-    () => filteredOptions.findIndex((option) => option.value === currentValue && !option.disabled),
-    [currentValue, filteredOptions],
+  const selectedEnabledIndex = filteredOptions.findIndex(
+    (option) => option.value === currentValue && !option.disabled,
+  );
+  const initialIndex = selectedEnabledIndex >= 0 ? selectedEnabledIndex : getFirstEnabledIndex();
+  const listedOptionsKey = JSON.stringify(
+    filteredOptions.map((option) => [option.value, Boolean(option.disabled)]),
   );
 
   const setOpenState = useCallback(
@@ -93,10 +103,27 @@ export function useCreateComboBoxContextValue({
     [isOpenControlled, onOpenChange],
   );
 
-  const closeAndFocusTrigger = useCallback(() => {
-    setOpenState(false);
-    triggerRef.current?.focus();
-  }, [setOpenState]);
+  const returnFocus = useCallback((focusedBefore: Element) => {
+    const focused = document.activeElement;
+    if (focused === focusedBefore || focused === document.body) triggerRef.current?.focus();
+  }, []);
+
+  const closeAndReturnFocus = useCallback(
+    (beforeClose?: () => void) => {
+      const focusedBefore = document.activeElement ?? document.body;
+      beforeClose?.();
+      setOpenState(false);
+
+      if (isOpen) focusedBeforeClose.current = focusedBefore;
+      else returnFocus(focusedBefore);
+    },
+    [isOpen, returnFocus, setOpenState],
+  );
+
+  useLayoutEffect(() => {
+    if (!isOpen && focusedBeforeClose.current) returnFocus(focusedBeforeClose.current);
+    focusedBeforeClose.current = null;
+  }, [isOpen, returnFocus]);
 
   const setValue = useCallback(
     (nextValue: string) => {
@@ -107,53 +134,26 @@ export function useCreateComboBoxContextValue({
   );
 
   useEffect(() => {
-    if (!search) return;
-
-    setHighlightedIndex(getFirstEnabledIndex());
-  }, [getFirstEnabledIndex, search]);
-
-  useEffect(() => {
-    if (!filteredOptions.length) {
-      setHighlightedIndex(-1);
-      return;
-    }
-
-    setHighlightedIndex((previousIndex) => {
-      if (filteredOptions[previousIndex] && !filteredOptions[previousIndex].disabled) {
-        return previousIndex;
-      }
-
-      return getFirstEnabledIndex();
-    });
-  }, [filteredOptions, getFirstEnabledIndex]);
+    if (isOpen) setHighlightedIndex(initialIndex);
+  }, [isOpen, search, currentValue, listedOptionsKey, initialIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const selectedEnabledIndex = getSelectedEnabledIndex();
-    setHighlightedIndex(selectedEnabledIndex >= 0 ? selectedEnabledIndex : getFirstEnabledIndex());
-  }, [isOpen, getFirstEnabledIndex, getSelectedEnabledIndex]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    requestAnimationFrame(() => {
-      inputRef.current?.focus();
-      if (disallowCustomValue && !search && selectedOption?.label) {
-        inputRef.current?.select();
-      }
-    });
-  }, [isOpen, disallowCustomValue, search, selectedOption?.label]);
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen]);
 
   const handleSelect = useCallback(
     (option: SelectOptionType) => {
       if (disabled || option.disabled) return;
 
-      setValue(option.value);
-      setSearch('');
-      closeAndFocusTrigger();
+      closeAndReturnFocus(() => {
+        setValue(option.value);
+        setSearch('');
+      });
     },
-    [disabled, setValue, closeAndFocusTrigger],
+    [disabled, setValue, closeAndReturnFocus],
   );
 
   const handleClear = useCallback(
@@ -161,38 +161,33 @@ export function useCreateComboBoxContextValue({
       event.preventDefault();
       event.stopPropagation();
 
-      setValue('');
-      setSearch('');
-      onClear?.();
-      closeAndFocusTrigger();
+      closeAndReturnFocus(() => {
+        setValue('');
+        setSearch('');
+        onClear?.();
+      });
     },
-    [setValue, onClear, closeAndFocusTrigger],
+    [setValue, onClear, closeAndReturnFocus],
   );
 
   const handleInputChange = useCallback(
     (nextValue: string) => {
       if (disabled) return;
 
-      if (!disallowCustomValue) {
-        setValue(nextValue);
-      } else if (nextValue === '') {
-        setValue('');
-      }
-
+      setValue(nextValue);
       setSearch(nextValue);
     },
-    [disabled, disallowCustomValue, setValue],
+    [disabled, setValue],
   );
 
   const handleOpenChange = useCallback(
     (nextOpen: boolean) => {
       if (disabled) return;
 
-      if (!nextOpen && disallowCustomValue) setSearch('');
-
+      if (nextOpen && selectedOption) setSearch('');
       setOpenState(nextOpen);
     },
-    [disabled, disallowCustomValue, setOpenState],
+    [disabled, selectedOption, setOpenState],
   );
 
   const getNextEnabledIndex = useCallback(
@@ -214,8 +209,15 @@ export function useCreateComboBoxContextValue({
     [filteredOptions, getFirstEnabledIndex, getLastEnabledIndex],
   );
 
+  const handleEscape = useCallback(() => {
+    setSearch('');
+    closeAndReturnFocus();
+  }, [closeAndReturnFocus]);
+
   const handleInputKeyDown = useCallback<KeyboardEventHandler<HTMLInputElement>>(
     (event) => {
+      if (event.nativeEvent.isComposing) return;
+
       switch (event.key) {
         case 'ArrowDown': {
           event.preventDefault();
@@ -241,30 +243,26 @@ export function useCreateComboBoxContextValue({
             !filteredOptions[highlightedIndex].disabled
           ) {
             handleSelect(filteredOptions[highlightedIndex]);
-          } else if (!disallowCustomValue) {
-            closeAndFocusTrigger();
+          } else {
+            closeAndReturnFocus();
           }
           break;
         }
         case 'Escape': {
           event.preventDefault();
-          setSearch('');
-          closeAndFocusTrigger();
+          handleEscape();
           break;
         }
         case 'Tab': {
-          if (isOpen) {
-            if (disallowCustomValue) setSearch('');
-            setOpenState(false);
-          }
+          if (isOpen) setOpenState(false);
           break;
         }
       }
     },
     [
       isOpen,
-      closeAndFocusTrigger,
-      disallowCustomValue,
+      closeAndReturnFocus,
+      handleEscape,
       filteredOptions,
       getNextEnabledIndex,
       handleSelect,
@@ -274,10 +272,8 @@ export function useCreateComboBoxContextValue({
   );
 
   const handleInputBlur = useCallback<FocusEventHandler<HTMLInputElement>>(() => {
-    if (disallowCustomValue) setSearch('');
-
     setOpenState(false);
-  }, [disallowCustomValue, setOpenState]);
+  }, [setOpenState]);
 
   const getOptionId = useCallback((index: number) => `${contentId}-option-${index}`, [contentId]);
 
@@ -296,11 +292,8 @@ export function useCreateComboBoxContextValue({
     triggerRef,
     currentValue,
     search,
-    disallowCustomValue,
-    displayedLabel: selectedOption?.label ?? (disallowCustomValue ? '' : currentValue),
-    inputValue: disallowCustomValue
-      ? search || selectedOption?.label || ''
-      : (selectedOption?.label ?? currentValue),
+    displayedLabel: selectedOption?.label ?? currentValue,
+    inputValue: search === currentValue ? search : (selectedOption?.label ?? currentValue),
     hasClearButton: Boolean(clearable && !disabled && (currentValue !== '' || search !== '')),
     filteredOptions,
     highlightedIndex,
@@ -310,6 +303,7 @@ export function useCreateComboBoxContextValue({
     onInputChange: handleInputChange,
     onInputKeyDown: handleInputKeyDown,
     onInputBlur: handleInputBlur,
+    onEscape: handleEscape,
     onSelect: handleSelect,
     onItemMouseEnter: handleItemMouseEnter,
     onClear: handleClear,

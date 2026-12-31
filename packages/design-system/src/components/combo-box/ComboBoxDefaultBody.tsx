@@ -4,19 +4,12 @@ import { cn } from 'src/lib/utils';
 import { TextInput } from '../text-input/TextInput';
 import { ComboBoxRootPropsContext, useComboBoxContext } from './ComboBox.context';
 import { ComboBoxContent } from './ComboBoxContent';
-import { ComboBoxEmpty } from './ComboBoxEmpty';
 import { ComboBoxItem } from './ComboBoxItem';
 import { ComboBoxTrigger } from './ComboBoxTrigger';
 
-export const ComboBoxDefaultBody = ({
-  children,
-  noResultsLabel,
-}: {
-  children?: ReactNode;
-  noResultsLabel?: string;
-}) => {
+export const ComboBoxDefaultBody = ({ children }: { children?: ReactNode }) => {
   const rootProps = useContext(ComboBoxRootPropsContext);
-  const { options, currentValue, filteredOptions, disallowCustomValue } = useComboBoxContext();
+  const { options, currentValue, filteredOptions } = useComboBoxContext();
   const optionPrefix = options?.find((option) => option.value === currentValue)?.prefix;
   const prefix = children ?? (optionPrefix && <TextInput.Prefix>{optionPrefix}</TextInput.Prefix>);
 
@@ -35,7 +28,6 @@ export const ComboBoxDefaultBody = ({
           ))}
         </ComboBoxContent>
       )}
-      {disallowCustomValue && <ComboBoxEmpty>{noResultsLabel}</ComboBoxEmpty>}
     </>
   );
 };

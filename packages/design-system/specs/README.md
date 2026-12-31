@@ -67,7 +67,7 @@ in the snippet will point into `node_modules/@wideset/react/` then.
 - [Search](components/inputs/search.md): **deprecated**, compose TextInput instead.
 - [Select](components/inputs/select.md): exactly one value from a known list.
 - [MultiSelect](components/inputs/multi-select.md): several values from a known list.
-- [ComboBox](components/inputs/combo-box.md): one value found by typing, optionally a custom value.
+- [ComboBox](components/inputs/combo-box.md): one value typed or picked from suggestions.
 - [FormField](components/inputs/form-field.md): label + helper/error text around one control.
 - [FileUpload](components/inputs/file-upload.md): a presentational dropzone; your library owns the
   files.

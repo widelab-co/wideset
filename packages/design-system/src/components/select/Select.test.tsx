@@ -982,6 +982,41 @@ describe('Select Keyboard navigation', () => {
       await waitFor(() => expect(search).toHaveFocus());
     });
 
+    it('keeps the caret in the search while the mouse moves over the options', async () => {
+      const user = userEvent.setup();
+      const search = await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+
+      expect(search).toHaveFocus();
+    });
+
+    it('Enter selects the option under the mouse', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('{Enter}');
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('USA');
+    });
+
+    it('ArrowDown continues from the option under the mouse', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'USA' }));
+      await user.keyboard('{ArrowDown}');
+
+      expect(screen.getByRole('option', { name: 'Germany' })).toHaveFocus();
+    });
+
+    it('selects an option clicked after the mouse moved over it', async () => {
+      const user = userEvent.setup();
+      await openAndWaitForSearch(user);
+      await user.hover(screen.getByRole('option', { name: 'Poland' }));
+      await user.click(screen.getByRole('option', { name: 'Poland' }));
+
+      expect(screen.getByRole('combobox')).toHaveTextContent('Poland');
+    });
+
     it('Shift+Tab from option returns focus to search', async () => {
       const user = userEvent.setup();
       const search = await openAndWaitForSearch(user);
@@ -1356,5 +1391,18 @@ describe('Select composed trigger', () => {
     expect(trigger).toHaveAttribute('data-disabled', 'true');
     expect(trigger).toHaveClass('from-root');
     expect(trigger).toHaveTextContent('Trigger');
+  });
+
+  it('keeps disabled from the root when the trigger passes undefined', () => {
+    render(
+      <Select disabled aria-label="Country">
+        <Select.Trigger disabled={undefined} />
+      </Select>,
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Country' })).toHaveAttribute(
+      'data-disabled',
+      'true',
+    );
   });
 });
