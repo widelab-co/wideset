@@ -70,7 +70,7 @@ import { Button, MotionProvider } from '@wideset/react';
 
 Components that accept `defaultMotion` include Accordion, ActionBar, ActionTile, Breadcrumbs,
 Button, IconButton, LinkButton, SplitButton, Calendar, Checkbox, Chip, ComboBox, DatePicker,
-DateRangePicker, DropdownMenu, FileItem, FileUpload, FilterButton, ListItem, Modal,
+DateRangePicker, DropdownMenu, FileItem, FileUpload, FilterButton, ListItem, Meter, Modal,
 MultiSelect, Pagination, Popup, ProgressBar, RadioButton, SegmentedControl, Select, Sidebar,
 Sidepanel, Slider, StatusModal, Switch, Tabs, TextInput, Textarea, Toast and Tooltip.
 

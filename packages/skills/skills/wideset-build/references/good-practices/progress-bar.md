@@ -7,6 +7,7 @@
 
 ## When not to use
 
+- Usage or an amount against a limit or goal (storage, seats, money raised) → `Meter`.
 - Progress through discrete steps without titles → `ProgressTracker`.
 - Steps with titles the user moves through → `ProgressStepper`.
 - A file row that is still uploading, without a percentage → `FileItem` with `isLoading`.
